@@ -19828,7 +19828,7 @@ export type SaveAccountData = {
             company?: string;
         };
         /**
-         * The Organization to act in, when you are not in its Organization account. You must directly administer it, or be a Scope3 platform operator. Omit it to act in this account.
+         * The Organization to act in, when you are not in its Organization account. You must directly administer it, or be an Apostra platform operator. Omit it to act in this account.
          */
         organizationId?: number;
         /**
@@ -30278,7 +30278,7 @@ export type SaveCreativeSessionData = {
          */
         sessionGeneration?: string;
         /**
-         * Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Scope3-funded engine.
+         * Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.
          */
         engine?: {
             /**
@@ -44933,7 +44933,7 @@ export type SaveSignalRequestManagedSignalDraftAdapterConfig = Array<SaveSignalR
 
 export type SaveSignalRequestSignalAccessGrant = {
     /**
-     * Scope3 advertiser id.
+     * Apostra advertiser id.
      */
     advertiserId: string;
     visibility: SaveSignalRequestSignalAccessGrantVisibility;

@@ -12030,7 +12030,7 @@ class SaveAccountInput(TypedDict):
     settings: NotRequired[SaveAccountInputSettings]
     '\n    Safe display settings only, saved at once. Send it alone, not with another change.\n    '
     organizationId: NotRequired[int]
-    '\n    The Organization to act in, when you are not in its Organization account. You must directly administer it, or be a Scope3 platform operator. Omit it to act in this account.\n    '
+    '\n    The Organization to act in, when you are not in its Organization account. You must directly administer it, or be an Apostra platform operator. Omit it to act in this account.\n    '
     isArchived: NotRequired[bool]
     '\n    true archives the Account and false restores it, each after website approval. Needs id and reason; send it alone.\n    '
     accountType: NotRequired[Literal["buyer", "seller", "developer"]]
@@ -18163,7 +18163,7 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     sessionGeneration: NotRequired[str]
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
-    '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Scope3-funded engine.\n    '
+    '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
     draft: NotRequired[SaveCreativeSessionInputDraft]
     '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
@@ -18195,7 +18195,7 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     sessionGeneration: NotRequired[str]
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
-    '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Scope3-funded engine.\n    '
+    '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
     draft: NotRequired[SaveCreativeSessionInputDraft]
     '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
@@ -26575,7 +26575,7 @@ class SaveSignalRequestManagedSignalDraftRangeValue(TypedDict):
 
 class SaveSignalRequestSignalAccessGrant(TypedDict):
     advertiserId: str
-    '\n    Scope3 advertiser id.\n    '
+    '\n    Apostra advertiser id.\n    '
     visibility: SaveSignalRequestSignalAccessGrantVisibility
     price: NotRequired[SaveSignalRequestSignalPricingOption]
     '\n    Price for this advertiser.\n    '

@@ -48515,7 +48515,7 @@ paths:
                 organizationId:
                   description: >-
                     The Organization to act in, when you are not in its Organization account. You must directly
-                    administer it, or be a Scope3 platform operator. Omit it to act in this account.
+                    administer it, or be an Apostra platform operator. Omit it to act in this account.
                   type: integer
                   exclusiveMinimum: 0
                   maximum: 9007199254740991
@@ -61885,7 +61885,7 @@ paths:
                   additionalProperties: false
                   description: >-
                     Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or
-                    Scope3-funded engine.
+                    Apostra-funded engine.
                 draft:
                   description: >-
                     Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts:
@@ -74465,11 +74465,11 @@ paths:
       summary: >-
         Save Seller identity, capabilities, buyer-visible listing (mediaKit is a deprecated alias), one Distribution
         change, an admission, the intake hold, demo, or use-case stances. Send useCases in its own save_seller call.
-        Scope3 eligibility and Market Maker entitlements are read-only here.
+        Apostra eligibility and Market Maker entitlements are read-only here.
       description: >-
         Save Seller identity, capabilities, buyer-visible listing (mediaKit is a deprecated alias), one Distribution
         change, an admission, the intake hold, demo, or use-case stances. Send useCases in its own save_seller call.
-        Scope3 eligibility and Market Maker entitlements are read-only here.
+        Apostra eligibility and Market Maker entitlements are read-only here.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -148112,7 +148112,7 @@ components:
         advertiserId:
           type: string
           pattern: ^\d+$
-          description: Scope3 advertiser id.
+          description: Apostra advertiser id.
         visibility:
           $ref: '#/components/schemas/save_signal_request_SignalAccessGrantVisibility'
         price:
