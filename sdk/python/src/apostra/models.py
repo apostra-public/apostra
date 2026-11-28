@@ -12047,6 +12047,8 @@ class SaveAccountInput(TypedDict):
     '\n    With id of a buyer account: whether new spend waits for website approval. true saves; false needs reason and approval. Send it alone.\n    '
     autonomyPaused: NotRequired[bool]
     '\n    With id of a buyer account: true stops every Project\'s lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Project. Send it alone, with only reason and dryRun.\n    '
+    pacingBands: NotRequired[SaveAccountInputPacingBandsValue | None]
+    '\n    With id of a buyer account: the bands, in percent of the pacing index, that a buy\'s paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.\n    '
     reason: NotRequired[str]
     '\n    Why this change is needed, shown to the approver. Required to create, rename, archive, restore or turn spend approval off. Optional with autonomyPaused, kept with the stop.\n    '
     dryRun: NotRequired[bool]
@@ -12056,13 +12058,21 @@ class SaveAccountInput(TypedDict):
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
 
+class SaveAccountInputPacingBandsValue(TypedDict):
+    farBehindBelow: float
+    '\n    Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.\n    '
+    behindBelow: float
+    '\n    Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be below aheadFrom.\n    '
+    aheadFrom: float
+    '\n    Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is on_pace.\n    '
+
 class SaveAccountInputSettings(TypedDict):
     company: NotRequired[str]
     '\n    Company label shown for this Account.\n    '
 
 class SaveAccountResultActionPreview(TypedDict):
     action: Literal["preview"]
-    change: Literal["create", "rename", "archive", "restore", "disable_spend_approval", "enable_spend_approval", "stop_autonomy", "clear_autonomy_stop"]
+    change: Literal["create", "rename", "archive", "restore", "disable_spend_approval", "enable_spend_approval", "stop_autonomy", "clear_autonomy_stop", "set_pacing_bands", "clear_pacing_bands"]
     canRequest: bool
     '\n    Whether the same call without dryRun would be recorded.\n    '
     name: str
@@ -12170,8 +12180,18 @@ class SaveAccountSuccessSaveAccountObject(TypedDict):
     settings: SaveAccountSuccessSaveAccountObjectSettings
     requireSpendApproval: bool | None
     '\n    Whether new spend waits for website approval: a boolean on a buyer account, null otherwise.\n    '
+    pacingBands: SaveAccountSuccessSaveAccountObjectPacingBandsValue | None
+    '\n    The bands, in percent of the pacing index, that paceVerdict is judged against. null means the defaults, 85, 95 and 110.\n    '
 
 SaveAccountResultObject: TypeAlias = SaveAccountSuccessSaveAccountObject
+
+class SaveAccountSuccessSaveAccountObjectPacingBandsValue(TypedDict):
+    farBehindBelow: float
+    '\n    Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.\n    '
+    behindBelow: float
+    '\n    Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be below aheadFrom.\n    '
+    aheadFrom: float
+    '\n    Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is on_pace.\n    '
 
 class SaveAccountSuccessSaveAccountObjectSettings(TypedDict):
     company: str

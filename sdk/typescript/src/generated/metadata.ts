@@ -946,7 +946,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company saves at once. autonomyPaused stops or clears a buyer account's stop."
+    "summary": "Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once."
   },
   "save_advertiser": {
     "path": "/tools/save_advertiser",

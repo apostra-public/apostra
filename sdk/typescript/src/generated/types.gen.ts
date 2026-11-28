@@ -19864,6 +19864,23 @@ export type SaveAccountData = {
          */
         autonomyPaused?: boolean;
         /**
+         * With id of a buyer account: the bands, in percent of the pacing index, that a buy's paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.
+         */
+        pacingBands?: {
+            /**
+             * Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.
+             */
+            farBehindBelow: number;
+            /**
+             * Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be below aheadFrom.
+             */
+            behindBelow: number;
+            /**
+             * Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is on_pace.
+             */
+            aheadFrom: number;
+        } | null;
+        /**
          * Why this change is needed, shown to the approver. Required to create, rename, archive, restore or turn spend approval off. Optional with autonomyPaused, kept with the stop.
          */
         reason?: string;
@@ -19989,7 +20006,7 @@ export type SaveAccountResponses = {
             projectsPaused?: SaveAccountSuccessProjectsPaused;
         } | {
             action: 'preview';
-            change: 'create' | 'rename' | 'archive' | 'restore' | 'disable_spend_approval' | 'enable_spend_approval' | 'stop_autonomy' | 'clear_autonomy_stop';
+            change: 'create' | 'rename' | 'archive' | 'restore' | 'disable_spend_approval' | 'enable_spend_approval' | 'stop_autonomy' | 'clear_autonomy_stop' | 'set_pacing_bands' | 'clear_pacing_bands';
             /**
              * Whether the same call without dryRun would be recorded.
              */
@@ -20127,6 +20144,23 @@ export type SaveAccountSuccessSaveAccountObject = {
      * Whether new spend waits for website approval: a boolean on a buyer account, null otherwise.
      */
     requireSpendApproval: boolean | null;
+    /**
+     * The bands, in percent of the pacing index, that paceVerdict is judged against. null means the defaults, 85, 95 and 110.
+     */
+    pacingBands: {
+        /**
+         * Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.
+         */
+        farBehindBelow: number;
+        /**
+         * Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be below aheadFrom.
+         */
+        behindBelow: number;
+        /**
+         * Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is on_pace.
+         */
+        aheadFrom: number;
+    } | null;
 };
 
 export type SaveAdvertiserAccessData = {
