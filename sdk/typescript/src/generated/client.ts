@@ -835,14 +835,14 @@ export class Apostra extends Transport {
   /** Review a Buyer child under the selected Organization: name, role, capacity, plan coverage, operator, inherited access and other effects. Read-only; nothing is created. Show the review to the person, then call request_buyer_child_account. Returns the data together with response headers and request ID. */
   reviewBuyerChildAccountWithResponse(input: ReviewBuyerChildAccountInput, options?: RequestOptions): Promise<ResponseDetails<ReviewBuyerChildAccountResult>> { return this.requestDetailed("review_buyer_child_account", input, options) }
   /**
-   * Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company saves at once. autonomyPaused stops or clears a buyer account's stop.
+   * Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once.
    *
    * @example
    * await client.saveAccount(input, { idempotencyKey: 'stable-key' })
    */
   saveAccount(input: SaveAccountInput, options: WriteRequestOptions): Promise<SaveAccountResult> { return this.request("save_account", input, options) }
 
-  /** Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company saves at once. autonomyPaused stops or clears a buyer account's stop. Returns the data together with response headers and request ID. */
+  /** Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once. Returns the data together with response headers and request ID. */
   saveAccountWithResponse(input: SaveAccountInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveAccountResult>> { return this.requestDetailed("save_account", input, options) }
   /**
    * Save advertiser/mappings. privateNotes: owning Buyer only. Confirm markets/channels (footprintProposal); needs_input=ask; never recreate for currency. identityContract:confirmed-v1; preview resolveBrand; read advertiser.brandRef. Unknown brand: ask website, brandName; register unverified AAO entry.

@@ -48443,13 +48443,13 @@ paths:
     post:
       operationId: save_account
       summary: >-
-        Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website
-        approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews.
-        settings.company saves at once. autonomyPaused stops or clears a buyer account's stop.
+        Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by
+        an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company,
+        autonomyPaused and pacingBands (paceVerdict bands) save at once.
       description: >-
-        Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website
-        approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews.
-        settings.company saves at once. autonomyPaused stops or clears a buyer account's stop.
+        Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by
+        an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company,
+        autonomyPaused and pacingBands (paceVerdict bands) save at once.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -48566,6 +48566,40 @@ paths:
                     clears the account stop, for an administrator; it resumes no Project. Send it alone, with only
                     reason and dryRun.
                   type: boolean
+                pacingBands:
+                  description: >-
+                    With id of a buyer account: the bands, in percent of the pacing index, that a buy's paceVerdict is
+                    judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is
+                    on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves
+                    at once for an administrator. Send it alone, with only dryRun.
+                  anyOf:
+                    - type: object
+                      properties:
+                        farBehindBelow:
+                          type: number
+                          exclusiveMinimum: 0
+                          maximum: 1000
+                          description: Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.
+                        behindBelow:
+                          type: number
+                          exclusiveMinimum: 0
+                          maximum: 1000
+                          description: >-
+                            Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be
+                            below aheadFrom.
+                        aheadFrom:
+                          type: number
+                          exclusiveMinimum: 0
+                          maximum: 1000
+                          description: >-
+                            Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy
+                            is on_pace.
+                      required:
+                        - farBehindBelow
+                        - behindBelow
+                        - aheadFrom
+                      additionalProperties: false
+                    - type: 'null'
                 reason:
                   description: >-
                     Why this change is needed, shown to the approver. Required to create, rename, archive, restore or
@@ -48705,6 +48739,8 @@ paths:
                               - enable_spend_approval
                               - stop_autonomy
                               - clear_autonomy_stop
+                              - set_pacing_bands
+                              - clear_pacing_bands
                           canRequest:
                             type: boolean
                             description: Whether the same call without dryRun would be recorded.
@@ -126369,6 +126405,38 @@ components:
             - type: boolean
             - type: 'null'
           description: 'Whether new spend waits for website approval: a boolean on a buyer account, null otherwise.'
+        pacingBands:
+          anyOf:
+            - type: object
+              properties:
+                farBehindBelow:
+                  type: number
+                  exclusiveMinimum: 0
+                  maximum: 1000
+                  description: Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.
+                behindBelow:
+                  type: number
+                  exclusiveMinimum: 0
+                  maximum: 1000
+                  description: >-
+                    Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be below
+                    aheadFrom.
+                aheadFrom:
+                  type: number
+                  exclusiveMinimum: 0
+                  maximum: 1000
+                  description: >-
+                    Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is
+                    on_pace.
+              required:
+                - farBehindBelow
+                - behindBelow
+                - aheadFrom
+              additionalProperties: false
+            - type: 'null'
+          description: >-
+            The bands, in percent of the pacing index, that paceVerdict is judged against. null means the defaults, 85,
+            95 and 110.
       required:
         - id
         - name
@@ -126380,6 +126448,7 @@ components:
         - organizationId
         - settings
         - requireSpendApproval
+        - pacingBands
       additionalProperties: false
     save_account_success_AgentApprovalRequired:
       type: object

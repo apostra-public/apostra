@@ -365,11 +365,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.ReviewBuyerChildAccountResult], self._request_with_response("review_buyer_child_account", input, account_id=account_id, timeout=timeout))
 
     def save_account(self, input: models.SaveAccountInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveAccountResult:
-        "Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company saves at once. autonomyPaused stops or clears a buyer account's stop."
+        "Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once."
         return cast("models.SaveAccountResult", self._request("save_account", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_account_with_response(self, input: models.SaveAccountInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveAccountResult]:
-        "Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company saves at once. autonomyPaused stops or clears a buyer account's stop. Returns the data together with response headers and request ID."
+        "Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveAccountResult], self._request_with_response("save_account", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_advertiser(self, input: models.SaveAdvertiserInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveAdvertiserResult:
@@ -1126,11 +1126,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.ReviewBuyerChildAccountResult], await self._request_with_response("review_buyer_child_account", input, account_id=account_id, timeout=timeout))
 
     async def save_account(self, input: models.SaveAccountInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveAccountResult:
-        "Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company saves at once. autonomyPaused stops or clears a buyer account's stop."
+        "Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once."
         return cast("models.SaveAccountResult", await self._request("save_account", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_account_with_response(self, input: models.SaveAccountInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveAccountResult]:
-        "Create a child Account (omit id), rename one, or archive or restore it (isArchived), each recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company saves at once. autonomyPaused stops or clears a buyer account's stop. Returns the data together with response headers and request ID."
+        "Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveAccountResult], await self._request_with_response("save_account", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_advertiser(self, input: models.SaveAdvertiserInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveAdvertiserResult:
