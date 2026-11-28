@@ -8169,7 +8169,7 @@ export type GetDeliveryResponses = {
                         campaignName: string;
                         management: 'managed' | 'tracked';
                         /**
-                         * no_creative_rows: nothing stored for the range carries a creative list. history_pending: the ad account history backfill is still reading and has not reached the start of the range.
+                         * no_creative_rows: the campaign has a flight that overlaps the range, and nothing stored for the range carries a creative list; it may simply not have delivered. A campaign whose every buy ended before the range starts is not listed. history_pending: the ad account history backfill is still reading and has not reached the start of the range.
                          */
                         reason: 'no_creative_rows' | 'history_pending';
                         nextAction?: {

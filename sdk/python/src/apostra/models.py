@@ -511,7 +511,7 @@ class GetDeliveryResultReportCampaignCreativeDeliveryCoverageUnreadCampaignsItem
     campaignName: str
     management: Literal["managed", "tracked"]
     reason: Literal["no_creative_rows", "history_pending"]
-    '\n    no_creative_rows: nothing stored for the range carries a creative list. history_pending: the ad account history backfill is still reading and has not reached the start of the range.\n    '
+    '\n    no_creative_rows: the campaign has a flight that overlaps the range, and nothing stored for the range carries a creative list; it may simply not have delivered. A campaign whose every buy ended before the range starts is not listed. history_pending: the ad account history backfill is still reading and has not reached the start of the range.\n    '
     nextAction: NotRequired[GetDeliveryResultReportCampaignCreativeDeliveryCoverageUnreadCampaignsItemNextAction]
 
 class GetDeliveryResultReportCampaignCreativeDeliveryCoverageUnreadCampaignsItemNextAction(TypedDict):
