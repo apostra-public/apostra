@@ -46916,6 +46916,10 @@ export type SearchData = {
              */
             unreadOnly?: boolean;
             /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
+            /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
             releaseView?: 'for_you' | 'explore' | 'all' | 'board';
@@ -47579,6 +47583,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
@@ -48325,6 +48333,10 @@ export type SearchData = {
              */
             unreadOnly?: boolean;
             /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
+            /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
             releaseView?: 'for_you' | 'explore' | 'all' | 'board';
@@ -48985,6 +48997,10 @@ export type SearchData = {
              */
             unreadOnly?: boolean;
             /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
+            /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
             releaseView?: 'for_you' | 'explore' | 'all' | 'board';
@@ -49641,6 +49657,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
@@ -50301,6 +50321,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
@@ -50961,6 +50985,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
@@ -51777,6 +51805,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
@@ -52608,6 +52640,10 @@ export type SearchData = {
              */
             unreadOnly?: boolean;
             /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
+            /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
             releaseView?: 'for_you' | 'explore' | 'all' | 'board';
@@ -53357,6 +53393,10 @@ export type SearchData = {
              */
             unreadOnly?: boolean;
             /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
+            /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
             releaseView?: 'for_you' | 'explore' | 'all' | 'board';
@@ -54019,6 +54059,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
@@ -54683,6 +54727,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
@@ -55348,6 +55396,10 @@ export type SearchData = {
              */
             unreadOnly?: boolean;
             /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
+            /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
             releaseView?: 'for_you' | 'explore' | 'all' | 'board';
@@ -56011,6 +56063,10 @@ export type SearchData = {
              * For kind notification: only the notifications you have not read.
              */
             unreadOnly?: boolean;
+            /**
+             * For notification: situations or notices only.
+             */
+            kind?: 'situation' | 'notice';
             /**
              * For release_update: for_you (default), explore, all, or board (features by stage).
              */
