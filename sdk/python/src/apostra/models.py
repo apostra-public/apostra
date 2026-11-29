@@ -18171,7 +18171,7 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     selectedVariantId: NotRequired[str]
     '\n    Exact generated output to select. On a composer draft it also fills the draft\'s slots from that concept.\n    '
     approvedVariantId: NotRequired[str]
-    '\n    Exact selected output to approve for finalisation.\n    '
+    '\n    Exact output to approve for finalisation. Also selects it.\n    '
     expectedRevision: NotRequired[int]
     '\n    Session revision being changed. Required to updateDraft, select or approve.\n    '
     finalization: NotRequired[SaveCreativeSessionInputFinalization]
@@ -18203,7 +18203,7 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     selectedVariantId: NotRequired[str]
     '\n    Exact generated output to select. On a composer draft it also fills the draft\'s slots from that concept.\n    '
     approvedVariantId: NotRequired[str]
-    '\n    Exact selected output to approve for finalisation.\n    '
+    '\n    Exact output to approve for finalisation. Also selects it.\n    '
     expectedRevision: NotRequired[int]
     '\n    Session revision being changed. Required to updateDraft, select or approve.\n    '
     finalization: NotRequired[SaveCreativeSessionInputFinalization]
