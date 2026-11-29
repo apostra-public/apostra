@@ -30497,7 +30497,7 @@ export type SaveCreativeSessionData = {
          */
         selectedVariantId?: string;
         /**
-         * Exact selected output to approve for finalisation.
+         * Exact output to approve for finalisation. Also selects it.
          */
         approvedVariantId?: string;
         /**

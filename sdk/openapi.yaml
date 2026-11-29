@@ -62461,7 +62461,7 @@ paths:
                   type: string
                   minLength: 1
                 approvedVariantId:
-                  description: Exact selected output to approve for finalisation.
+                  description: Exact output to approve for finalisation. Also selects it.
                   type: string
                   minLength: 1
                 expectedRevision:
