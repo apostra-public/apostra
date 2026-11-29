@@ -79086,6 +79086,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -81183,6 +81189,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -84146,6 +84158,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -86235,6 +86253,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -88321,6 +88345,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -90407,6 +90437,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -92500,6 +92536,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -96368,6 +96410,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -100197,6 +100245,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -103172,6 +103226,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -105268,6 +105328,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -107361,6 +107427,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -109454,6 +109526,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string
@@ -111548,6 +111626,12 @@ paths:
                         unreadOnly:
                           description: 'For kind notification: only the notifications you have not read.'
                           type: boolean
+                        kind:
+                          description: 'For notification: situations or notices only.'
+                          type: string
+                          enum:
+                            - situation
+                            - notice
                         releaseView:
                           description: 'For release_update: for_you (default), explore, all, or board (features by stage).'
                           type: string

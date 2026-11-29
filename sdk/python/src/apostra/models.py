@@ -27542,6 +27542,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -27916,6 +27918,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -28220,6 +28224,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -28553,6 +28559,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -28933,6 +28941,8 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -29275,6 +29285,8 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -29629,6 +29641,8 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -30005,6 +30019,8 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -30343,6 +30359,8 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -30681,6 +30699,8 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -30983,6 +31003,8 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -31407,6 +31429,8 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -31849,6 +31873,8 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
@@ -32189,6 +32215,8 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
     unreadOnly: NotRequired[bool]
     '\n    For kind notification: only the notifications you have not read.\n    '
+    kind: NotRequired[Literal["situation", "notice"]]
+    '\n    For notification: situations or notices only.\n    '
     releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
     '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
     tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
