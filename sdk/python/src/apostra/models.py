@@ -420,7 +420,7 @@ class GenerateVariantsSuccessGalleryVariantsItemPreview(TypedDict):
 class GetDeliveryInput(TypedDict):
     metrics: NotRequired[list[Literal["impressions", "spend", "clicks", "views", "completed_views", "quartile_100", "conversions", "leads", "conversion_value", "viewable_impressions", "measurable_impressions", "cpm", "cost_per_click", "ctr", "completion_rate", "viewable_rate", "cost_per_acquisition", "roas", "grps", "reach", "frequency", "sellBooked", "sellRealized", "buyBooked", "buyRealized", "spreadBooked", "spreadRealized", "marginBookedPct", "marginRealizedPct", "bookedComplete", "realizedComplete"]]]
     '\n    Metrics; omit for report defaults.\n    '
-    dimensions: NotRequired[list[Literal["date", "advertiser", "campaign", "channel_group", "channel", "buyer", "media_buy", "package", "inventory_source", "deal_terms_version", "statement_line", "seller", "sales_agent", "property", "creative"] | str]]
+    dimensions: NotRequired[list[Literal["date", "advertiser", "campaign", "channel_group", "channel", "buyer", "media_buy", "package", "inventory_source", "deal_terms_version", "statement_line", "seller", "sales_agent", "property", "creative", "audience"] | str]]
     '\n    Group-by dimensions; campaign delivery also accepts labels.<dimension_key>, and property (tracker impressions per site or app, with date). Omit for leaf grain.\n    '
     sponsoredBuyerCustomerId: NotRequired[str]
     '\n    Server-issued self-serve buyer child scope from the Campaigns Page launch.\n    '
@@ -1279,6 +1279,11 @@ class GetDeliverySuccessCreativeHistoryCoverageFailure(TypedDict):
     message: str
 
 GetDeliverySuccessCurrencyConversionsOmitted: TypeAlias = int
+
+class GetDeliverySuccessDeliveryAudienceDimension(TypedDict):
+    id: str
+    name: str | None
+    source: Literal["platform", "third_party", "unknown"]
 
 class GetDeliverySuccessDeliveryConversion(TypedDict):
     currency: str
@@ -2355,7 +2360,7 @@ class GetDeliverySuccessQueryRange(TypedDict):
     lifetime: NotRequired[Literal[True]]
 
 class GetDeliverySuccessRowsItem(TypedDict):
-    dimensions: dict[str, str | float | None | list[str] | GetDeliverySuccessRowsItemDimensionsValueValue]
+    dimensions: dict[str, str | float | None | list[str] | GetDeliverySuccessDeliveryAudienceDimension | GetDeliverySuccessRowsItemDimensionsValueValue]
     metrics: dict[str, GetDeliverySuccessRowsItemMetricsValue]
     authority: Literal["seller_reported_delivery", "seller_reported_buyer_projection", "seller_spread_ledger", "synthetic_demo"]
     source: GetDeliverySuccessRowsItemSource

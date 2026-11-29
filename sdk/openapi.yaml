@@ -37021,6 +37021,7 @@ paths:
                           - sales_agent
                           - property
                           - creative
+                          - audience
                       - type: string
                         pattern: ^labels\.[a-z][a-z0-9_]{0,63}$
                 range:
@@ -119640,6 +119641,26 @@ components:
       type: string
       minLength: 3
       maxLength: 3
+    get_delivery_success_DeliveryAudienceDimension:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type:
+            - string
+            - 'null'
+        source:
+          type: string
+          enum:
+            - platform
+            - third_party
+            - unknown
+      required:
+        - id
+        - name
+        - source
+      additionalProperties: false
     get_delivery_success_MetricDatumReachUnit:
       anyOf:
         - type: string
@@ -122710,6 +122731,7 @@ components:
                 - type: array
                   items:
                     type: string
+                - $ref: '#/components/schemas/get_delivery_success_DeliveryAudienceDimension'
                 - type: object
                   properties:
                     id:
