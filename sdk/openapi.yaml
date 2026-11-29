@@ -72706,7 +72706,9 @@ paths:
                   $ref: '#/components/schemas/save_project_request_ClientRequestId'
                   type: string
                 name:
-                  description: The Project name, up to 200 characters. Required to create.
+                  description: >-
+                    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what
+                    the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
                   type: string
                   minLength: 1
                   maxLength: 200

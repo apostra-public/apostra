@@ -40411,7 +40411,7 @@ export type SaveProjectData = {
          */
         clientRequestId?: SaveProjectRequestClientRequestId;
         /**
-         * The Project name, up to 200 characters. Required to create.
+         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
          */
         name?: string;
         /**
