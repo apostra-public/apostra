@@ -2333,6 +2333,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -2683,6 +2684,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -3856,6 +3870,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -4205,6 +4220,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -5350,6 +5378,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -5699,6 +5728,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -6831,6 +6873,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -7181,6 +7224,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -8313,6 +8369,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -8663,6 +8720,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -9802,6 +9872,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -10153,6 +10224,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -11536,6 +11620,19 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: brandCheck
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: attachTargets
                         required:
                           - include
@@ -12657,6 +12754,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -13008,6 +13106,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -14141,6 +14252,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -14492,6 +14604,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -15880,6 +16005,19 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: brandCheck
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: attachTargets
                         required:
                           - include
@@ -17256,6 +17394,19 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: brandCheck
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: attachTargets
                         required:
                           - include
@@ -18375,6 +18526,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -18726,6 +18878,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -19857,6 +20022,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -20208,6 +20374,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -21345,6 +21524,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -21695,6 +21875,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -22832,6 +23025,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -23182,6 +23376,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -24319,6 +24526,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -24669,6 +24877,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -25806,6 +26027,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -26156,6 +26378,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -27293,6 +27528,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -27644,6 +27880,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -29032,6 +29281,19 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: brandCheck
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: attachTargets
                         required:
                           - include
@@ -30408,6 +30670,19 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: brandCheck
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: attachTargets
                         required:
                           - include
@@ -31533,6 +31808,7 @@ paths:
                           - preview
                           - platform_preview
                           - attachTargets
+                          - brandCheck
                           - items
                           - history
                           - report
@@ -31883,6 +32159,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -33259,6 +33548,19 @@ paths:
                           include:
                             contains:
                               const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
                         required:
                           - include
                       then:
@@ -77744,14 +78046,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -77773,6 +78075,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -79840,14 +80143,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -79869,6 +80172,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -81937,14 +82241,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -81966,6 +82270,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -82801,14 +83106,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -82830,6 +83135,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -84898,14 +85204,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -84927,6 +85233,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -86979,14 +87286,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -87008,6 +87315,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -89068,14 +89376,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -89097,6 +89405,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -91156,14 +91465,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -91185,6 +91494,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -93241,14 +93551,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -93270,6 +93580,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       not: {}
                     destination:
@@ -94123,14 +94434,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -94152,6 +94463,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       not: {}
                     destination:
@@ -95016,14 +95328,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -95045,6 +95357,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -97111,14 +97424,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -97140,6 +97453,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -97991,14 +98305,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -98020,6 +98334,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -98842,14 +99157,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -98871,6 +99186,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -100937,14 +101253,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -100966,6 +101282,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -101815,14 +102132,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -101844,6 +102161,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -103910,14 +104228,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -103939,6 +104257,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -106002,14 +106321,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -106031,6 +106350,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -108094,14 +108414,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -108123,6 +108443,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -110187,14 +110508,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One projection. material: evidence_matches (page-text matches for query; use no filters) or
-                        browse (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and
-                        result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy:
-                        progress. Buyer creative: delivery, assets (tag, click URL). Buyer wholesale_product:
+                        One projection. material: evidence_matches (page-text matches for query; no filters) or browse
+                        (rows go to the app). seller: commitmentRecord. rfp: outcome (each RFP's response and result).
+                        campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer
+                        creative: delivery, assets (tag, click URL), brandCheck. Buyer wholesale_product:
                         executionReadiness; executionResources (filter.productId, filter.resourceKind); or creativeFit
-                        (filter.assetId): does each product fit that Library asset. Seller wholesale_product:
-                        price_paid. ad_server_targeting: authoring (a save_signal draft, reach and status per value;
-                        mapping kinds). inventory_source_item: adServerMetadata (app only).
+                        (filter.assetId): does each fit that Library asset. Seller wholesale_product: price_paid.
+                        ad_server_targeting: authoring (save_signal draft, reach and status per value; mapping kinds).
+                        inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -110216,6 +110537,7 @@ paths:
                           - outcome
                           - delivery
                           - assets
+                          - brandCheck
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
