@@ -113978,16 +113978,6 @@ paths:
                             description: >-
                               Copy fields every image format of the campaign's products requires; a save without one is
                               refused.
-                          accepted_authored_fields:
-                            description: Copy fields the campaign image formats have a place for.
-                            type: array
-                            items:
-                              type: string
-                              enum:
-                                - headline
-                                - primary_text
-                                - cta
-                                - brand_name
                         required:
                           - campaign_id
                           - required_authored_fields
