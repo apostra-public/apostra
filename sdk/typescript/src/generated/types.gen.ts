@@ -7448,7 +7448,7 @@ export type GetDeliveryData = {
         /**
          * Group-by dimensions; campaign delivery also accepts labels.<dimension_key>, and property (tracker impressions per site or app, with date). Omit for leaf grain.
          */
-        dimensions?: Array<'date' | 'advertiser' | 'campaign' | 'channel_group' | 'channel' | 'buyer' | 'media_buy' | 'package' | 'inventory_source' | 'deal_terms_version' | 'statement_line' | 'seller' | 'sales_agent' | 'property' | 'creative' | string>;
+        dimensions?: Array<'date' | 'advertiser' | 'campaign' | 'channel_group' | 'channel' | 'buyer' | 'media_buy' | 'package' | 'inventory_source' | 'deal_terms_version' | 'statement_line' | 'seller' | 'sales_agent' | 'property' | 'creative' | 'audience' | string>;
         /**
          * Dates (max 90 days) or lifetime for delivery. Margin: one closed calendar month, a publisher statement.
          */
@@ -8626,6 +8626,12 @@ export type GetDeliverySuccessCreativeHistoryCoverage = {
 export type GetDeliverySuccessCurrencyConversions = Array<GetDeliverySuccessDeliveryCurrencyConversion>;
 
 export type GetDeliverySuccessCurrencyConversionsOmitted = number;
+
+export type GetDeliverySuccessDeliveryAudienceDimension = {
+    id: string;
+    name: string | null;
+    source: 'platform' | 'third_party' | 'unknown';
+};
 
 export type GetDeliverySuccessDeliveryConversion = {
     currency: string;
@@ -9913,7 +9919,7 @@ export type GetDeliverySuccessQuery = {
 
 export type GetDeliverySuccessRows = Array<{
     dimensions: {
-        [key: string]: string | number | null | Array<string> | {
+        [key: string]: string | number | null | Array<string> | GetDeliverySuccessDeliveryAudienceDimension | {
             id: string | number;
             name?: string | null;
             status?: string;
