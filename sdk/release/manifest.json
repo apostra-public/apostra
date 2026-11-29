@@ -4448,6 +4448,7 @@
       "SaveSessionSuccessReceiptMessageEventId": "scalar",
       "SaveSignalError": "other",
       "SaveSignalInput": "other",
+      "SaveSignalInputEligibleOperatorsItem": "object",
       "SaveSignalInputMaterialCandidate": "object",
       "SaveSignalInputStateArchived": "object",
       "SaveSignalInputWithDraft": "object",

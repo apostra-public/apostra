@@ -26461,6 +26461,10 @@ SaveSessionSuccessReceiptDeliveryRef: TypeAlias = str
 
 SaveSessionSuccessReceiptMessageEventId: TypeAlias = str
 
+class SaveSignalInputEligibleOperatorsItem(TypedDict):
+    operator: str
+    '\n    Operator domain.\n    '
+
 class SaveSignalInputMaterialCandidate(TypedDict):
     sourceMaterialId: str
     '\n    Source Material id returned by get(material).\n    '
@@ -26484,6 +26488,10 @@ class SaveSignalInputStateArchived(TypedDict):
     '\n    Required to archive a catalog signal: it also archives targeting profiles using it.\n    '
     dryRun: NotRequired[bool]
     '\n    Managed draft, new signal only: run the save checks and the ad server check, and save nothing.\n    '
+    eligibleOperators: NotRequired[list[SaveSignalInputEligibleOperatorsItem] | None]
+    '\n    Curators alone allowed to see it. Replaces; [] none; null opens; omit keeps.\n    '
+    confirmVisibilityImpact: NotRequired[bool]
+    '\n    Required to restrict an open signal.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -26504,6 +26512,10 @@ class SaveSignalInputWithDraft(TypedDict):
     '\n    Required to archive a catalog signal: it also archives targeting profiles using it.\n    '
     dryRun: NotRequired[bool]
     '\n    Managed draft, new signal only: run the save checks and the ad server check, and save nothing.\n    '
+    eligibleOperators: NotRequired[list[SaveSignalInputEligibleOperatorsItem] | None]
+    '\n    Curators alone allowed to see it. Replaces; [] none; null opens; omit keeps.\n    '
+    confirmVisibilityImpact: NotRequired[bool]
+    '\n    Required to restrict an open signal.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -36481,6 +36493,8 @@ class UploadCreativeAssetResultCampaignComposition(TypedDict):
     '\n    Optional creative name for the upload experience.\n    '
     required_authored_fields: list[Literal["headline", "primary_text", "cta", "brand_name"]]
     '\n    Copy fields every image format of the campaign\'s products requires; a save without one is refused.\n    '
+    accepted_authored_fields: NotRequired[list[Literal["headline", "primary_text", "cta", "brand_name"]]]
+    '\n    Copy fields the campaign image formats have a place for.\n    '
 
 UploadCreativeAssetSuccessAdvertiserId: TypeAlias = str
 

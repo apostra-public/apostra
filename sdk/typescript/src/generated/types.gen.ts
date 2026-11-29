@@ -44726,6 +44726,19 @@ export type SaveSignalData = {
          */
         dryRun?: boolean;
         /**
+         * Curators alone allowed to see it. Replaces; [] none; null opens; omit keeps.
+         */
+        eligibleOperators?: Array<{
+            /**
+             * Operator domain.
+             */
+            operator: string;
+        }> | null;
+        /**
+         * Required to restrict an open signal.
+         */
+        confirmVisibilityImpact?: boolean;
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -61310,6 +61323,10 @@ export type UploadCreativeAssetResponses = {
                  * Copy fields every image format of the campaign's products requires; a save without one is refused.
                  */
                 required_authored_fields: Array<'headline' | 'primary_text' | 'cta' | 'brand_name'>;
+                /**
+                 * Copy fields the campaign image formats have a place for.
+                 */
+                accepted_authored_fields?: Array<'headline' | 'primary_text' | 'cta' | 'brand_name'>;
             };
         };
         error: null;
