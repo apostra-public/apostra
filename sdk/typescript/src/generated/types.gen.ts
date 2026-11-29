@@ -61323,10 +61323,6 @@ export type UploadCreativeAssetResponses = {
                  * Copy fields every image format of the campaign's products requires; a save without one is refused.
                  */
                 required_authored_fields: Array<'headline' | 'primary_text' | 'cta' | 'brand_name'>;
-                /**
-                 * Copy fields the campaign image formats have a place for.
-                 */
-                accepted_authored_fields?: Array<'headline' | 'primary_text' | 'cta' | 'brand_name'>;
             };
         };
         error: null;

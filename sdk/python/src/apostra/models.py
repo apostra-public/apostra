@@ -36493,8 +36493,6 @@ class UploadCreativeAssetResultCampaignComposition(TypedDict):
     '\n    Optional creative name for the upload experience.\n    '
     required_authored_fields: list[Literal["headline", "primary_text", "cta", "brand_name"]]
     '\n    Copy fields every image format of the campaign\'s products requires; a save without one is refused.\n    '
-    accepted_authored_fields: NotRequired[list[Literal["headline", "primary_text", "cta", "brand_name"]]]
-    '\n    Copy fields the campaign image formats have a place for.\n    '
 
 UploadCreativeAssetSuccessAdvertiserId: TypeAlias = str
 
