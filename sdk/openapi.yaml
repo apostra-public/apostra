@@ -39929,6 +39929,7 @@ paths:
                                                 - chain_indeterminate
                                                 - posting_unavailable
                                                 - period_identity_unknown
+                                                - outside_answered_scope
                                             - type: 'null'
                                         failureCode:
                                           anyOf:
@@ -47613,6 +47614,9 @@ paths:
                                       type: array
                                       items:
                                         type: string
+                                        pattern: ^[\s\S]{1,1000}$
+                                        minLength: 1
+                                        maxLength: 1000
                                   required:
                                     - kind
                                   additionalProperties: false
@@ -130950,6 +130954,9 @@ components:
                                 type: array
                                 items:
                                   type: string
+                                  pattern: ^[\s\S]{1,1000}$
+                                  minLength: 1
+                                  maxLength: 1000
                             required:
                               - kind
                             additionalProperties: false
