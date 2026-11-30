@@ -27418,7 +27418,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -27794,7 +27794,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -28100,7 +28100,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -28435,7 +28435,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -28817,7 +28817,7 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -29161,7 +29161,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -29517,7 +29517,7 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -29895,7 +29895,7 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -30575,7 +30575,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: str
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -31173,7 +31173,7 @@ class SearchInputKindCreativeSessionWithFilterCampaignIdDestination(TypedDict):
 
 class SearchInputKindCreativeSessionWithFilterCampaignIdFilter(TypedDict):
     campaignId: str
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
     '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
 
@@ -31305,7 +31305,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: str
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -31749,7 +31749,7 @@ class SearchInputKindProposalFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: str
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
@@ -32091,7 +32091,7 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
     '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.\n    '
+    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
     needsSorting: NotRequired[bool]
     '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
     createdByBuyerAgentId: NotRequired[str]
