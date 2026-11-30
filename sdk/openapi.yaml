@@ -1683,6 +1683,7 @@ paths:
                                     - creative_pre_provider_invalid_format
                                     - creative_pre_provider_invalid_request
                                     - creative_engine_reconnect_required
+                                    - creative_compliance_unsatisfied
                                     - generated_audio_too_short
                                     - generated_audio_undecodable
                                     - provider_error
