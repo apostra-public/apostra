@@ -1497,6 +1497,8 @@
       "GetStatusResultAgentsResultsItemStuckOnNextAction": "object",
       "GetStatusResultAgentsResultsItemStuckOnValue": "object",
       "GetStatusResultBlockersItem": "object",
+      "GetStatusResultBrandIdentity": "object",
+      "GetStatusResultBrandIdentityBrandRef": "object",
       "GetStatusResultCaller": "object",
       "GetStatusResultCallerAppsItem": "object",
       "GetStatusResultChanges": "object",
