@@ -79216,7 +79216,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -81320,7 +81319,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -84290,7 +84288,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -86386,7 +86383,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -88478,7 +88474,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -90571,7 +90566,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -92670,7 +92664,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -96546,7 +96539,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -100382,7 +100374,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -103364,7 +103355,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -105467,7 +105457,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -107567,7 +107556,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -109667,7 +109655,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
@@ -111768,7 +111755,6 @@ paths:
                             - agent
                         advertiserIds:
                           description: 'For kind session: up to 50 exact advertiser ids. Use ids from search, never names.'
-                          minItems: 1
                           maxItems: 50
                           type: array
                           items:
