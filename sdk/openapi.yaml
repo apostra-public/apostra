@@ -37365,8 +37365,8 @@ paths:
                       maxLength: 200
                     minSpend:
                       description: >-
-                        With rollup: leave out rows that spent less. A ranking by a rate gets a server-chosen floor,
-                        echoed in the answer.
+                        With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which
+                        gets a server-chosen one, echoed in the answer.
                       type: number
                       minimum: 0
                   additionalProperties: false
@@ -37399,7 +37399,11 @@ paths:
                     - creative
                     - creative_name
                 sort:
-                  description: 'With rollup: rank by an AdCP metric; default spend, desc.'
+                  description: >-
+                    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and
+                    cost_per_click rank on a figure pulled toward the advertiser average by how much evidence each row
+                    has (a prior fitted from the advertiser’s own ads), and each row carries its likely range, its
+                    chance of beating the goal and a label (answer.rollup.ranking says what was fitted and which goal).
                   type: object
                   properties:
                     sort_by:
@@ -122766,6 +122770,81 @@ components:
           description: >-
             true when a seller cut a package creative list on a day in the range, so a creative it left out is in no
             row.
+        ranking:
+          description: >-
+            Set when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: how rows were ranked. Per currency,
+            the prior is fitted from the advertiser’s own ads (strength_events is its strength in events; fit says
+            whether it was fitted, bounded or fell back to a default for want of data), and goal is what each row is
+            compared with. interval_level is the width of each row’s range, and verdict_cutoff the probability for
+            likely_beats_goal (likely_below_goal is its mirror).
+          type: object
+          properties:
+            method:
+              type: string
+              const: empirical_bayes
+            event:
+              type: string
+              enum:
+                - purchases
+                - clicks
+            interval_level:
+              type: number
+            verdict_cutoff:
+              type: number
+            pools:
+              type: array
+              items:
+                type: object
+                properties:
+                  currency:
+                    type:
+                      - string
+                      - 'null'
+                  prior:
+                    type: object
+                    properties:
+                      strength_events:
+                        type: number
+                      mean:
+                        type: number
+                      fit:
+                        type: string
+                        enum:
+                          - fitted
+                          - bounded_min
+                          - bounded_max
+                          - default
+                    required:
+                      - strength_events
+                      - mean
+                      - fit
+                    additionalProperties: false
+                  goal:
+                    type: object
+                    properties:
+                      source:
+                        type: string
+                        enum:
+                          - campaign_goal
+                          - account_average
+                      value:
+                        type: number
+                    required:
+                      - source
+                      - value
+                    additionalProperties: false
+                required:
+                  - currency
+                  - prior
+                  - goal
+                additionalProperties: false
+          required:
+            - method
+            - event
+            - interval_level
+            - verdict_cutoff
+            - pools
+          additionalProperties: false
         rows:
           type: array
           items:
@@ -122828,6 +122907,63 @@ components:
         creative_in_library:
           description: true only when every creative in the row is.
           type: boolean
+        ranked_value:
+          description: >-
+            The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the
+            posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much
+            evidence it has. The row’s own figure stays beside it, in the metric’s own field.
+          type: number
+        range:
+          description: >-
+            The credible interval of the metric (rollup.ranking.interval_level, 80%): the true figure is likely between
+            low and high. Set with ranked_value.
+          type: object
+          properties:
+            low:
+              type: number
+            high:
+              type: number
+          required:
+            - low
+            - high
+          additionalProperties: false
+        p_beats_goal:
+          description: >-
+            The probability the ad’s true figure beats the goal (rollup.ranking.goal says which goal): higher for roas
+            and ctr, lower for cost_per_acquisition and cost_per_click. Set with ranked_value.
+          type: number
+        verdict:
+          description: >-
+            The label from p_beats_goal: likely_beats_goal at 0.9 or more (the goal is below the whole range),
+            likely_below_goal at 0.1 or less, otherwise too_close_to_call.
+          type: string
+          enum:
+            - likely_beats_goal
+            - too_close_to_call
+            - likely_below_goal
+        goal_source:
+          description: 'What the goal is: the campaign’s own optimization goal, or the advertiser average of the metric.'
+          type: string
+          enum:
+            - campaign_goal
+            - account_average
+        evidence:
+          description: >-
+            The events behind the figure: purchases for roas and cost_per_acquisition, clicks for ctr and
+            cost_per_click.
+          type: object
+          properties:
+            event:
+              type: string
+              enum:
+                - purchases
+                - clicks
+            count:
+              type: number
+          required:
+            - event
+            - count
+          additionalProperties: false
       required:
         - key
         - creative_ids
@@ -123006,8 +123142,8 @@ components:
               maxLength: 200
             minSpend:
               description: >-
-                With rollup: leave out rows that spent less. A ranking by a rate gets a server-chosen floor, echoed in
-                the answer.
+                With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a
+                server-chosen one, echoed in the answer.
               type: number
               minimum: 0
           additionalProperties: false
