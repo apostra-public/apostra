@@ -7710,7 +7710,7 @@ export type GetDeliveryData = {
         /**
          * campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys (answer.rollup).
          */
-        rollup?: 'creative' | 'creative_name';
+        rollup?: 'creative' | 'creative_name' | 'tag';
         /**
          * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on a figure pulled toward the advertiser average by how much evidence each row has (a prior fitted from the advertiser’s own ads), and each row carries its likely range, its chance of beating the goal and a label (answer.rollup.ranking says what was fitted and which goal).
          */
@@ -7858,6 +7858,7 @@ export type GetDeliveryResponses = {
             by_package?: never;
             media_buy_deliveries?: never;
             rollup?: never;
+            tag_rollup?: never;
         } | {
             report: 'campaign_delivery';
             query: GetDeliverySuccessQuery;
@@ -7910,6 +7911,7 @@ export type GetDeliveryResponses = {
             by_package?: never;
             media_buy_deliveries?: never;
             rollup?: never;
+            tag_rollup?: never;
         } | {
             report: 'margin';
             query: GetDeliverySuccessQuery;
@@ -7962,6 +7964,7 @@ export type GetDeliveryResponses = {
             by_package?: never;
             media_buy_deliveries?: never;
             rollup?: never;
+            tag_rollup?: never;
         } | {
             report: 'live_campaign_delivery';
             query: {
@@ -8218,6 +8221,7 @@ export type GetDeliveryResponses = {
             by_package?: never;
             media_buy_deliveries?: never;
             rollup?: never;
+            tag_rollup?: never;
         } | {
             report: 'campaign_property_delivery';
             query: GetDeliverySuccessQuery;
@@ -8257,6 +8261,7 @@ export type GetDeliveryResponses = {
             by_package?: never;
             media_buy_deliveries?: never;
             rollup?: never;
+            tag_rollup?: never;
         } | {
             report: 'live_ad_delivery';
             query: {
@@ -8312,6 +8317,7 @@ export type GetDeliveryResponses = {
             propertyDelivery?: never;
             media_buy_deliveries?: never;
             rollup?: never;
+            tag_rollup?: never;
         } | {
             report: 'campaign_creative_delivery';
             query: {
@@ -8333,6 +8339,10 @@ export type GetDeliveryResponses = {
              * Set when the request set rollup; media_buy_deliveries is then empty.
              */
             rollup?: GetDeliverySuccessCampaignCreativeRollup;
+            /**
+             * Set when the request set rollup: tag; media_buy_deliveries is then empty.
+             */
+            tag_rollup?: GetDeliverySuccessCreativeTagRollup;
             coverage: {
                 mediaBuysInScope: number;
                 fromDate?: string;
@@ -8854,6 +8864,176 @@ export type GetDeliverySuccessCreativeHistoryCoverage = {
         reason: string;
         message: string;
     };
+};
+
+export type GetDeliverySuccessCreativeTagRollup = {
+    method: 'creative_resampling';
+    seed: number;
+    resamples: number;
+    range_level: number;
+    min_creatives: number;
+    min_events: number;
+    max_creatives: number;
+    caption: string;
+    scope: {
+        advertiser_ids: Array<string>;
+        campaign_count: number;
+        campaigns: Array<{
+            campaign_id: string;
+            campaign_name: string;
+        }>;
+        campaigns_truncated: boolean;
+    };
+    currencies: Array<{
+        currency: string | null;
+        creatives: number;
+        creatives_tagged: number;
+        /**
+         * All creatives in scope, for context only.
+         */
+        account_average: {
+            roas?: number;
+            cost_per_acquisition?: number;
+            ctr?: number;
+            cost_per_click?: number;
+        };
+        themes: Array<{
+            theme: 'format' | 'people' | 'text_on_picture' | 'style';
+            creatives_in_theme: number;
+            /**
+             * Creatives left out of this theme as not sure of.
+             */
+            left_out_review_band: number;
+            values: Array<{
+                value: string;
+                creatives: number;
+                /**
+                 * Distinct pictures: creatives that share a picture count once.
+                 */
+                clusters: number;
+                spend: number;
+                /**
+                 * Empty for a thin value; a figure with too few events is absent.
+                 */
+                figures: {
+                    roas?: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas;
+                    cost_per_acquisition?: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisition;
+                    ctr?: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtr;
+                    cost_per_click?: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClick;
+                };
+                thin?: {
+                    reason: 'too_few_creatives';
+                    min_creatives: number;
+                };
+            }>;
+            comparisons: Array<{
+                first: string;
+                /**
+                 * The opposite value, or rest when the theme has more than two.
+                 */
+                second: string;
+                metric: 'roas' | 'cost_per_acquisition' | 'ctr' | 'cost_per_click';
+                /**
+                 * first’s figure over second’s.
+                 */
+                ratio: number;
+                range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItemRange;
+                /**
+                 * The share of resamples in which first’s figure was the better one.
+                 */
+                p_first_better: number;
+                /**
+                 * Which direction is better for this metric.
+                 */
+                better: 'higher' | 'lower';
+            }>;
+        }>;
+    }>;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItemRange = {
+    low: number;
+    high: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisition = {
+    /**
+     * The metric over all creatives of this value together.
+     */
+    value: number;
+    /**
+     * The central 80% over resamples of distinct pictures.
+     */
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisitionRange;
+    /**
+     * Purchases or clicks behind it.
+     */
+    events: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisitionRange = {
+    low: number;
+    high: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClick = {
+    /**
+     * The metric over all creatives of this value together.
+     */
+    value: number;
+    /**
+     * The central 80% over resamples of distinct pictures.
+     */
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClickRange;
+    /**
+     * Purchases or clicks behind it.
+     */
+    events: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClickRange = {
+    low: number;
+    high: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtr = {
+    /**
+     * The metric over all creatives of this value together.
+     */
+    value: number;
+    /**
+     * The central 80% over resamples of distinct pictures.
+     */
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtrRange;
+    /**
+     * Purchases or clicks behind it.
+     */
+    events: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtrRange = {
+    low: number;
+    high: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas = {
+    /**
+     * The metric over all creatives of this value together.
+     */
+    value: number;
+    /**
+     * The central 80% over resamples of distinct pictures.
+     */
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoasRange;
+    /**
+     * Purchases or clicks behind it.
+     */
+    events: number;
+};
+
+export type GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoasRange = {
+    low: number;
+    high: number;
 };
 
 export type GetDeliverySuccessCurrencyConversions = Array<GetDeliverySuccessDeliveryCurrencyConversion>;

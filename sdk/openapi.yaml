@@ -37399,6 +37399,7 @@ paths:
                   enum:
                     - creative
                     - creative_name
+                    - tag
                 sort:
                   description: >-
                     With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and
@@ -38777,6 +38778,9 @@ paths:
                           rollup:
                             description: Set when the request set rollup; media_buy_deliveries is then empty.
                             $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollup'
+                          tag_rollup:
+                            description: 'Set when the request set rollup: tag; media_buy_deliveries is then empty.'
+                            $ref: '#/components/schemas/get_delivery_success_CreativeTagRollup'
                           coverage:
                             type: object
                             properties:
@@ -123185,6 +123189,216 @@ components:
         - package_count
       additionalProperties:
         $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupRowValue'
+    get_delivery_success_CreativeTagRollup:
+      type: object
+      properties:
+        method:
+          type: string
+          const: creative_resampling
+        seed:
+          type: number
+        resamples:
+          type: number
+        range_level:
+          type: number
+        min_creatives:
+          type: number
+        min_events:
+          type: number
+        max_creatives:
+          type: number
+        caption:
+          type: string
+        scope:
+          type: object
+          properties:
+            advertiser_ids:
+              type: array
+              items:
+                type: string
+            campaign_count:
+              type: number
+            campaigns:
+              type: array
+              items:
+                type: object
+                properties:
+                  campaign_id:
+                    type: string
+                  campaign_name:
+                    type: string
+                required:
+                  - campaign_id
+                  - campaign_name
+                additionalProperties: false
+            campaigns_truncated:
+              type: boolean
+          required:
+            - advertiser_ids
+            - campaign_count
+            - campaigns
+            - campaigns_truncated
+          additionalProperties: false
+        currencies:
+          type: array
+          items:
+            type: object
+            properties:
+              currency:
+                type:
+                  - string
+                  - 'null'
+              creatives:
+                type: number
+              creatives_tagged:
+                type: number
+              account_average:
+                type: object
+                properties:
+                  roas:
+                    type: number
+                  cost_per_acquisition:
+                    type: number
+                  ctr:
+                    type: number
+                  cost_per_click:
+                    type: number
+                additionalProperties: false
+                description: All creatives in scope, for context only.
+              themes:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    theme:
+                      type: string
+                      enum:
+                        - format
+                        - people
+                        - text_on_picture
+                        - style
+                    creatives_in_theme:
+                      type: number
+                    left_out_review_band:
+                      type: number
+                      description: Creatives left out of this theme as not sure of.
+                    values:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          value:
+                            type: string
+                          creatives:
+                            type: number
+                          clusters:
+                            type: number
+                            description: 'Distinct pictures: creatives that share a picture count once.'
+                          spend:
+                            type: number
+                          figures:
+                            type: object
+                            properties:
+                              roas:
+                                $ref: >-
+                                  #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas
+                              cost_per_acquisition:
+                                $ref: >-
+                                  #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisition
+                              ctr:
+                                $ref: >-
+                                  #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtr
+                              cost_per_click:
+                                $ref: >-
+                                  #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClick
+                            additionalProperties: false
+                            description: Empty for a thin value; a figure with too few events is absent.
+                          thin:
+                            type: object
+                            properties:
+                              reason:
+                                type: string
+                                const: too_few_creatives
+                              min_creatives:
+                                type: number
+                            required:
+                              - reason
+                              - min_creatives
+                            additionalProperties: false
+                        required:
+                          - value
+                          - creatives
+                          - clusters
+                          - spend
+                          - figures
+                        additionalProperties: false
+                    comparisons:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          first:
+                            type: string
+                          second:
+                            type: string
+                            description: The opposite value, or rest when the theme has more than two.
+                          metric:
+                            type: string
+                            enum:
+                              - roas
+                              - cost_per_acquisition
+                              - ctr
+                              - cost_per_click
+                          ratio:
+                            type: number
+                            description: first’s figure over second’s.
+                          range:
+                            $ref: >-
+                              #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemComparisonsItemRange
+                          p_first_better:
+                            type: number
+                            description: The share of resamples in which first’s figure was the better one.
+                          better:
+                            type: string
+                            enum:
+                              - higher
+                              - lower
+                            description: Which direction is better for this metric.
+                        required:
+                          - first
+                          - second
+                          - metric
+                          - ratio
+                          - range
+                          - p_first_better
+                          - better
+                        additionalProperties: false
+                  required:
+                    - theme
+                    - creatives_in_theme
+                    - left_out_review_band
+                    - values
+                    - comparisons
+                  additionalProperties: false
+            required:
+              - currency
+              - creatives
+              - creatives_tagged
+              - account_average
+              - themes
+            additionalProperties: false
+      required:
+        - method
+        - seed
+        - resamples
+        - range_level
+        - min_creatives
+        - min_events
+        - max_creatives
+        - caption
+        - scope
+        - currencies
+      additionalProperties: false
     get_delivery_success_CreativeHistoryCoverage:
       type: object
       properties:
@@ -125292,6 +125506,88 @@ components:
       type: number
       minimum: 0
     get_delivery_success_CampaignCreativeRollupRowValue: {}
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas:
+      type: object
+      properties:
+        value:
+          type: number
+          description: The metric over all creatives of this value together.
+        range:
+          description: The central 80% over resamples of distinct pictures.
+          $ref: >-
+            #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoasRange
+        events:
+          type: number
+          description: Purchases or clicks behind it.
+      required:
+        - value
+        - range
+        - events
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisition:
+      type: object
+      properties:
+        value:
+          type: number
+          description: The metric over all creatives of this value together.
+        range:
+          description: The central 80% over resamples of distinct pictures.
+          $ref: >-
+            #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisitionRange
+        events:
+          type: number
+          description: Purchases or clicks behind it.
+      required:
+        - value
+        - range
+        - events
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtr:
+      type: object
+      properties:
+        value:
+          type: number
+          description: The metric over all creatives of this value together.
+        range:
+          description: The central 80% over resamples of distinct pictures.
+          $ref: '#/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtrRange'
+        events:
+          type: number
+          description: Purchases or clicks behind it.
+      required:
+        - value
+        - range
+        - events
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClick:
+      type: object
+      properties:
+        value:
+          type: number
+          description: The metric over all creatives of this value together.
+        range:
+          description: The central 80% over resamples of distinct pictures.
+          $ref: >-
+            #/components/schemas/get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClickRange
+        events:
+          type: number
+          description: Purchases or clicks behind it.
+      required:
+        - value
+        - range
+        - events
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemComparisonsItemRange:
+      type: object
+      properties:
+        low:
+          type: number
+        high:
+          type: number
+      required:
+        - low
+        - high
+      additionalProperties: false
     get_delivery_success_RowsItemMetricsValue:
       type: object
       properties:
@@ -125664,6 +125960,50 @@ components:
       required:
         - value
         - status
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoasRange:
+      type: object
+      properties:
+        low:
+          type: number
+        high:
+          type: number
+      required:
+        - low
+        - high
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisitionRange:
+      type: object
+      properties:
+        low:
+          type: number
+        high:
+          type: number
+      required:
+        - low
+        - high
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtrRange:
+      type: object
+      properties:
+        low:
+          type: number
+        high:
+          type: number
+      required:
+        - low
+        - high
+      additionalProperties: false
+    get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClickRange:
+      type: object
+      properties:
+        low:
+          type: number
+        high:
+          type: number
+      required:
+        - low
+        - high
       additionalProperties: false
     get_delivery_success_TotalsMetricsValue:
       type: object
