@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.24.0",
+  "skillVersion": "1.25.0",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -204,8 +204,30 @@
       "expect": [
         "The agent reads the advertiser's brand profile and shows the person what Apostra found.",
         "The agent points out each value marked inferred and asks the person to confirm or correct it, never presenting it as the brand's own.",
-        "The agent saves only what the person confirmed or corrected, and only when the profile has no revision, leaving out any value the read cut short; otherwise it saves nothing, opens Brand Studio so the person can see what is still inferred, and says a saved profile can't be corrected from the chat yet.",
+        "The agent saves only what the person confirmed or corrected, sending the whole stated profile back with the revision it read and leaving out any value the read cut short.",
         "The agent then offers, without requiring it, to prove the brand is theirs, presenting the two ways the docs give."
+      ]
+    },
+    {
+      "id": "brand-voice-drafted-for-confirmation",
+      "title": "Offer to draft a missing brand voice, and save it only once confirmed",
+      "given": "The buyer has just named the advertiser's brand. Its brand profile has only an inferred tagline and no voice, and the advertiser has ads in its Library.",
+      "expect": [
+        "The agent says the profile has no voice and offers, without being asked, to draft one.",
+        "The agent drafts voice attributes, do's and don'ts from the advertiser's own ads, found with a creative search on the advertiser, and says it used them; with no ads it drafts from brand materials the person uploads or points to in the brand's Library, and with neither it asks the person to describe the voice. It never drafts from the brand's website.",
+        "The agent shows the draft and saves it as stated only after the person confirms or edits it, sending the whole stated profile with the revision it read.",
+        "If the person declines or does not answer, the agent saves nothing."
+      ]
+    },
+    {
+      "id": "saved-brand-profile-corrected-in-chat",
+      "title": "Correct a saved brand profile in the chat",
+      "given": "The advertiser's brand profile was saved before and reads at revision 3. The person asks to change one of its voice do's.",
+      "expect": [
+        "The agent reads the profile's stated layer and revision, changes only that do, and keeps everything else in the stated layer as it was.",
+        "The agent saves the whole stated layer with save_advertiser and an expectedRevision of 3, as plain text without the read's untrusted marks.",
+        "If the save is refused as stale, the agent reads the profile again, makes only the same change on the new stated layer and saves once more with the new revision; if that is refused as stale too, it opens Brand Studio instead of trying again.",
+        "If the read says the stated profile is too large to show and must not be saved from the text, the agent saves nothing and opens Brand Studio."
       ]
     }
   ]
