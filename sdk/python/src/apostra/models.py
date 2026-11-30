@@ -17756,7 +17756,7 @@ class SaveCreativeInput(TypedDict):
     formatOptionRef: NotRequired[SaveCreativeInputFormatOptionRefScopePublisher | SaveCreativeInputFormatOptionRefScopeProduct]
     '\n    Canonical format option; derived from creativeFormatId when supplied.\n    '
     creativeFormatId: NotRequired[str]
-    '\n    Signed product-bound selection. With campaignId, pins the Creative to that format option. Do not combine with formatKind/formatParams.\n    '
+    '\n    Signed selection. With campaignId, pins the Creative to that format option: read it from search kind creative_format, filter.campaignId; ask if several fit. Not with formatKind/formatParams.\n    '
     assets: NotRequired[list[SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST | SaveCreativeInputAssetsItemAssetTypeDisplayTag]]
     '\n    Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.\n    '
     sourceAssetRef: NotRequired[str]
@@ -36678,7 +36678,7 @@ class UploadCreativeAssetResultCampaignComposition(TypedDict):
     creative_name: NotRequired[str]
     '\n    Optional creative name for the upload experience.\n    '
     required_authored_fields: list[Literal["headline", "primary_text", "cta", "brand_name"]]
-    '\n    Copy fields every image format of the campaign\'s products requires; a save without one is refused.\n    '
+    '\n    Deprecated: read format slots with search kind creative_format, filter.campaignId. Copy all campaign image formats require.\n    '
 
 UploadCreativeAssetSuccessAdvertiserId: TypeAlias = str
 
