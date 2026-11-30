@@ -8172,7 +8172,7 @@ class GetSellerReportingReceiptsResultCanonicalObligationsItemConsumerStatementV
     accountId: str
     state: Literal["posted", "rejected", "suppressed", "pending", "stuck"]
     status: Literal["received", "obligation_missing", "revision_missing", "unreadable", "content_mismatch"] | None
-    suppressionReason: Literal["unchanged", "leaf_undisclosed", "consumption_unavailable", "local_budget_exhausted", "deadline_unknown", "chain_indeterminate", "posting_unavailable", "period_identity_unknown"] | None
+    suppressionReason: Literal["unchanged", "leaf_undisclosed", "consumption_unavailable", "local_budget_exhausted", "deadline_unknown", "chain_indeterminate", "posting_unavailable", "period_identity_unknown", "outside_answered_scope"] | None
     failureCode: Literal["access_denied", "resource_not_found", "integrity_mismatch", "reader_incompatible", "transport_failed"] | None
     deadline: str | None
     overdue: bool

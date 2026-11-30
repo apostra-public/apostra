@@ -11697,7 +11697,7 @@ export type GetSellerReportingReceiptsResponses = {
                         accountId: string;
                         state: 'posted' | 'rejected' | 'suppressed' | 'pending' | 'stuck';
                         status: 'received' | 'obligation_missing' | 'revision_missing' | 'unreadable' | 'content_mismatch' | null;
-                        suppressionReason: 'unchanged' | 'leaf_undisclosed' | 'consumption_unavailable' | 'local_budget_exhausted' | 'deadline_unknown' | 'chain_indeterminate' | 'posting_unavailable' | 'period_identity_unknown' | null;
+                        suppressionReason: 'unchanged' | 'leaf_undisclosed' | 'consumption_unavailable' | 'local_budget_exhausted' | 'deadline_unknown' | 'chain_indeterminate' | 'posting_unavailable' | 'period_identity_unknown' | 'outside_answered_scope' | null;
                         failureCode: 'access_denied' | 'resource_not_found' | 'integrity_mismatch' | 'reader_incompatible' | 'transport_failed' | null;
                         deadline: string | null;
                         overdue: boolean;
