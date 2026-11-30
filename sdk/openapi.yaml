@@ -79629,9 +79629,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -79640,6 +79638,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -81733,9 +81732,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -81744,6 +81741,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -84703,9 +84701,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -84714,6 +84710,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -86799,9 +86796,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -86810,6 +86805,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -88891,9 +88887,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -88902,6 +88896,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -90984,9 +90979,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -90995,6 +90988,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -93083,9 +93077,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -93094,6 +93086,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -96959,9 +96952,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -96970,6 +96961,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -100795,9 +100787,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -100806,6 +100796,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -103777,9 +103768,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -103788,6 +103777,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -105880,9 +105870,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -105891,6 +105879,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -107980,9 +107969,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -107991,6 +107978,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -110080,9 +110068,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -110091,6 +110077,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -112181,9 +112168,7 @@ paths:
                           minLength: 1
                           maxLength: 32
                         documentPurpose:
-                          description: >-
-                            For kind material: one Library document category. uncategorized also matches documents with
-                            no category.
+                          description: 'For kind material: one document category. uncategorized also matches documents with none.'
                           type: string
                           enum:
                             - sales_deck
@@ -112192,6 +112177,7 @@ paths:
                             - specification_sheet
                             - media_kit
                             - script
+                            - skill
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -139254,6 +139240,7 @@ components:
             - specification_sheet
             - media_kit
             - script
+            - skill
         - type: 'null'
     save_material_request_MetadataVisibility:
       type: string

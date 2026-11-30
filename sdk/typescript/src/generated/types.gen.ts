@@ -35056,7 +35056,7 @@ export type SaveMaterialRequestMetadataDescription = string;
 
 export type SaveMaterialRequestMetadataDisplayName = string;
 
-export type SaveMaterialRequestMetadataDocumentPurpose = 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | null;
+export type SaveMaterialRequestMetadataDocumentPurpose = 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | null;
 
 export type SaveMaterialRequestMetadataEffectiveFrom = string;
 
@@ -47344,9 +47344,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -48012,9 +48012,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -48761,9 +48761,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -49425,9 +49425,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -50086,9 +50086,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -50750,9 +50750,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -51414,9 +51414,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -52234,9 +52234,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -53068,9 +53068,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -53821,9 +53821,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -54488,9 +54488,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -55156,9 +55156,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -55824,9 +55824,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -56492,9 +56492,9 @@ export type SearchData = {
              */
             sourceExtension?: string;
             /**
-             * For kind material: one Library document category. uncategorized also matches documents with no category.
+             * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */

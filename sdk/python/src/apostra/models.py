@@ -20552,7 +20552,7 @@ SaveMaterialRequestMetadataDescription: TypeAlias = str
 
 SaveMaterialRequestMetadataDisplayName: TypeAlias = str
 
-SaveMaterialRequestMetadataDocumentPurpose: TypeAlias = Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script"] | None
+SaveMaterialRequestMetadataDocumentPurpose: TypeAlias = Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill"] | None
 
 SaveMaterialRequestMetadataEffectiveFrom: TypeAlias = str
 
@@ -27790,8 +27790,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -28166,8 +28166,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -28472,8 +28472,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -28807,8 +28807,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -29189,8 +29189,8 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -29533,8 +29533,8 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -29889,8 +29889,8 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -30267,8 +30267,8 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -30607,8 +30607,8 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -30947,8 +30947,8 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -31251,8 +31251,8 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -31677,8 +31677,8 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -32121,8 +32121,8 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
@@ -32463,8 +32463,8 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
     sourceExtension: NotRequired[str]
     '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "uncategorized"]]
-    '\n    For kind material: one Library document category. uncategorized also matches documents with no category.\n    '
+    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "uncategorized"]]
+    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
     vertical: NotRequired[list[str]]
     '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
     effectiveOn: NotRequired[str]
