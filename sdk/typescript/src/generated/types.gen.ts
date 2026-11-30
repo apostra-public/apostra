@@ -46651,7 +46651,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -47319,7 +47319,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -48068,7 +48068,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId: string;
             /**
@@ -48732,7 +48732,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId: string;
             /**
@@ -50057,7 +50057,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId: string;
             /**
@@ -51206,7 +51206,7 @@ export type SearchData = {
          */
         filter: {
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId: string;
             /**
@@ -51541,7 +51541,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -52375,7 +52375,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -53128,7 +53128,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -53795,7 +53795,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -54463,7 +54463,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -55131,7 +55131,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**
@@ -55799,7 +55799,7 @@ export type SearchData = {
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
-             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+             * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
             campaignId?: string;
             /**

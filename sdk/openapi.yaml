@@ -78568,6 +78568,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -80671,6 +80672,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -83640,6 +83642,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -85735,6 +85738,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -89919,6 +89923,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -93700,6 +93705,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         status:
                           description: >-
@@ -95892,6 +95898,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -99727,6 +99734,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -102708,6 +102716,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -104810,6 +104819,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -106909,6 +106919,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -109008,6 +109019,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
@@ -111108,6 +111120,7 @@ paths:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
                             creative_session take this or advertiserId, not both. Buyer media_buy needs one.
+                            creative_format: with advertiserId, only that campaign's formats.
                           type: string
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
