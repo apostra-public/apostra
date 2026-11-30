@@ -16363,6 +16363,42 @@ class SaveCampaignResultActionCreatedReadbackRequired(TypedDict):
     partialWrite: NotRequired[Literal[True]]
     priorSteps: NotRequired[list[str]]
 
+class SaveCampaignResultActionPauseRequested(TypedDict):
+    serverTime: NotRequired[SaveCampaignSuccessServerTime]
+    campaign: SaveCampaignSuccessCampaign
+    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
+    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
+    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
+    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
+    membership: NotRequired[SaveCampaignSuccessMembership]
+    execution: NotRequired[SaveCampaignSuccessExecution]
+    warnings: NotRequired[SaveCampaignSuccessWarnings]
+    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
+    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
+    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
+    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
+    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
+    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
+    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
+    mediaBuys: list[SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePaused | SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePauseRequested]
+    action: Literal["pause_requested"]
+    pendingChange: SaveCampaignResultActionPauseRequestedPendingChange
+
+class SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePauseRequested(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["pause_requested"]
+    pauseRequestedAt: NotRequired[str]
+    byHand: NotRequired[Literal[True]]
+
+class SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePaused(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["paused"]
+
+class SaveCampaignResultActionPauseRequestedPendingChange(TypedDict):
+    status: Literal["PAUSED"]
+    pendingAt: Literal["salesagent"]
+    pauseRequestedAt: NotRequired[str]
+
 class SaveCampaignResultActionPendingApproval(TypedDict):
     serverTime: NotRequired[str]
     action: Literal["pending_approval"]
@@ -16448,6 +16484,40 @@ class SaveCampaignResultActionRestoredReadbackRequired(TypedDict):
     partialWrite: NotRequired[Literal[True]]
     priorSteps: NotRequired[list[str]]
 
+class SaveCampaignResultActionResumeRequested(TypedDict):
+    serverTime: NotRequired[SaveCampaignSuccessServerTime]
+    campaign: SaveCampaignSuccessCampaign
+    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
+    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
+    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
+    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
+    membership: NotRequired[SaveCampaignSuccessMembership]
+    execution: NotRequired[SaveCampaignSuccessExecution]
+    warnings: NotRequired[SaveCampaignSuccessWarnings]
+    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
+    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
+    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
+    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
+    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
+    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
+    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
+    mediaBuys: list[SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumed | SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumeRequested]
+    action: Literal["resume_requested"]
+    pendingChange: SaveCampaignResultActionResumeRequestedPendingChange
+
+class SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumeRequested(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["resume_requested"]
+    byHand: NotRequired[Literal[True]]
+
+class SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumed(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["resumed"]
+
+class SaveCampaignResultActionResumeRequestedPendingChange(TypedDict):
+    status: Literal["ACTIVE"]
+    pendingAt: Literal["salesagent"]
+
 class SaveCampaignResultActionUpdated(TypedDict):
     serverTime: NotRequired[SaveCampaignSuccessServerTime]
     campaign: SaveCampaignSuccessCampaign
@@ -16468,7 +16538,7 @@ class SaveCampaignResultActionUpdated(TypedDict):
     mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
     action: Literal["updated"]
 
-SaveCampaignResult: TypeAlias = "SaveCampaignResultActionArchived | SaveCampaignResultActionCreatedReadbackRequired | SaveCampaignResultActionRestoredReadbackRequired | SaveCampaignResultActionCreated | SaveCampaignResultActionUpdated | SaveCampaignResultActionActivated | SaveCampaignResultActionRestored | SaveCampaignResultActionCanceled | SaveCampaignResultActionCancellationRequested | SaveCampaignResultActionPendingApproval | SaveCampaignResultActionPendingConfirmation | SaveCampaignResultActionApprovalRequired"
+SaveCampaignResult: TypeAlias = "SaveCampaignResultActionArchived | SaveCampaignResultActionCreatedReadbackRequired | SaveCampaignResultActionRestoredReadbackRequired | SaveCampaignResultActionCreated | SaveCampaignResultActionUpdated | SaveCampaignResultActionActivated | SaveCampaignResultActionRestored | SaveCampaignResultActionCanceled | SaveCampaignResultActionCancellationRequested | SaveCampaignResultActionPendingApproval | SaveCampaignResultActionPendingConfirmation | SaveCampaignResultActionApprovalRequired | SaveCampaignResultActionPauseRequested | SaveCampaignResultActionResumeRequested"
 
 class SaveCampaignSuccessAgentApproval(TypedDict):
     id: str
