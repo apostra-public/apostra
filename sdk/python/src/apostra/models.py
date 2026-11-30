@@ -438,7 +438,7 @@ class GetDeliveryInput(TypedDict):
     '\n    Maximum rows in this page (1-100).\n    '
     cursor: NotRequired[str]
     '\n    Opaque nextCursor from the same query and limit.\n    '
-    rollup: NotRequired[Literal["creative", "creative_name"]]
+    rollup: NotRequired[Literal["creative", "creative_name", "tag"]]
     '\n    campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys (answer.rollup).\n    '
     sort: NotRequired[GetDeliveryInputSort]
     '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on a figure pulled toward the advertiser average by how much evidence each row has (a prior fitted from the advertiser’s own ads), and each row carries its likely range, its chance of beating the goal and a label (answer.rollup.ranking says what was fitted and which goal).\n    '
@@ -489,6 +489,8 @@ class GetDeliveryResultReportCampaignCreativeDelivery(TypedDict):
     media_buy_deliveries: list[GetDeliverySuccessCampaignCreativeMediaBuy]
     rollup: NotRequired[GetDeliverySuccessCampaignCreativeRollup]
     '\n    Set when the request set rollup; media_buy_deliveries is then empty.\n    '
+    tag_rollup: NotRequired[GetDeliverySuccessCreativeTagRollup]
+    '\n    Set when the request set rollup: tag; media_buy_deliveries is then empty.\n    '
     coverage: GetDeliveryResultReportCampaignCreativeDeliveryCoverage
     page: GetDeliveryResultReportCampaignCreativeDeliveryPage
     semantics: GetDeliveryResultReportCampaignCreativeDeliverySemantics
@@ -1320,6 +1322,135 @@ class GetDeliverySuccessCreativeHistoryCoverage(TypedDict):
 class GetDeliverySuccessCreativeHistoryCoverageFailure(TypedDict):
     reason: str
     message: str
+
+class GetDeliverySuccessCreativeTagRollup(TypedDict):
+    method: Literal["creative_resampling"]
+    seed: float
+    resamples: float
+    range_level: float
+    min_creatives: float
+    min_events: float
+    max_creatives: float
+    caption: str
+    scope: GetDeliverySuccessCreativeTagRollupScope
+    currencies: list[GetDeliverySuccessCreativeTagRollupCurrenciesItem]
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItem(TypedDict):
+    currency: str | None
+    creatives: float
+    creatives_tagged: float
+    account_average: GetDeliverySuccessCreativeTagRollupCurrenciesItemAccountAverage
+    '\n    All creatives in scope, for context only.\n    '
+    themes: list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItem]
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemAccountAverage(TypedDict):
+    roas: NotRequired[float]
+    cost_per_acquisition: NotRequired[float]
+    ctr: NotRequired[float]
+    cost_per_click: NotRequired[float]
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItem(TypedDict):
+    theme: Literal["format", "people", "text_on_picture", "style"]
+    creatives_in_theme: float
+    left_out_review_band: float
+    '\n    Creatives left out of this theme as not sure of.\n    '
+    values: list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem]
+    comparisons: list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem]
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem(TypedDict):
+    first: str
+    second: str
+    '\n    The opposite value, or rest when the theme has more than two.\n    '
+    metric: Literal["roas", "cost_per_acquisition", "ctr", "cost_per_click"]
+    ratio: float
+    '\n    first’s figure over second’s.\n    '
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItemRange
+    p_first_better: float
+    '\n    The share of resamples in which first’s figure was the better one.\n    '
+    better: Literal["higher", "lower"]
+    '\n    Which direction is better for this metric.\n    '
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItemRange(TypedDict):
+    low: float
+    high: float
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem(TypedDict):
+    value: str
+    creatives: float
+    clusters: float
+    '\n    Distinct pictures: creatives that share a picture count once.\n    '
+    spend: float
+    figures: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFigures
+    '\n    Empty for a thin value; a figure with too few events is absent.\n    '
+    thin: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemThin]
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFigures(TypedDict):
+    roas: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas]
+    cost_per_acquisition: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisition]
+    ctr: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtr]
+    cost_per_click: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClick]
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisition(TypedDict):
+    value: float
+    '\n    The metric over all creatives of this value together.\n    '
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisitionRange
+    '\n    The central 80% over resamples of distinct pictures.\n    '
+    events: float
+    '\n    Purchases or clicks behind it.\n    '
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerAcquisitionRange(TypedDict):
+    low: float
+    high: float
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClick(TypedDict):
+    value: float
+    '\n    The metric over all creatives of this value together.\n    '
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClickRange
+    '\n    The central 80% over resamples of distinct pictures.\n    '
+    events: float
+    '\n    Purchases or clicks behind it.\n    '
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCostPerClickRange(TypedDict):
+    low: float
+    high: float
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtr(TypedDict):
+    value: float
+    '\n    The metric over all creatives of this value together.\n    '
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtrRange
+    '\n    The central 80% over resamples of distinct pictures.\n    '
+    events: float
+    '\n    Purchases or clicks behind it.\n    '
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresCtrRange(TypedDict):
+    low: float
+    high: float
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas(TypedDict):
+    value: float
+    '\n    The metric over all creatives of this value together.\n    '
+    range: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoasRange
+    '\n    The central 80% over resamples of distinct pictures.\n    '
+    events: float
+    '\n    Purchases or clicks behind it.\n    '
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoasRange(TypedDict):
+    low: float
+    high: float
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemThin(TypedDict):
+    reason: Literal["too_few_creatives"]
+    min_creatives: float
+
+class GetDeliverySuccessCreativeTagRollupScope(TypedDict):
+    advertiser_ids: list[str]
+    campaign_count: float
+    campaigns: list[GetDeliverySuccessCreativeTagRollupScopeCampaignsItem]
+    campaigns_truncated: bool
+
+class GetDeliverySuccessCreativeTagRollupScopeCampaignsItem(TypedDict):
+    campaign_id: str
+    campaign_name: str
 
 GetDeliverySuccessCurrencyConversionsOmitted: TypeAlias = int
 
