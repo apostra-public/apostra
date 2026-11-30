@@ -7687,7 +7687,7 @@ export type GetDeliveryData = {
              */
             creativeId?: string;
             /**
-             * With rollup: leave out rows that spent less. A ranking by a rate gets a server-chosen floor, echoed in the answer.
+             * With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.
              */
             minSpend?: number;
         };
@@ -7712,7 +7712,7 @@ export type GetDeliveryData = {
          */
         rollup?: 'creative' | 'creative_name';
         /**
-         * With rollup: rank by an AdCP metric; default spend, desc.
+         * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on a figure pulled toward the advertiser average by how much evidence each row has (a prior fitted from the advertiser’s own ads), and each row carries its likely range, its chance of beating the goal and a label (answer.rollup.ranking says what was fitted and which goal).
          */
         sort?: {
             /**
@@ -8636,6 +8636,27 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
      * true when a seller cut a package creative list on a day in the range, so a creative it left out is in no row.
      */
     by_creative_truncated: boolean;
+    /**
+     * Set when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: how rows were ranked. Per currency, the prior is fitted from the advertiser’s own ads (strength_events is its strength in events; fit says whether it was fitted, bounded or fell back to a default for want of data), and goal is what each row is compared with. interval_level is the width of each row’s range, and verdict_cutoff the probability for likely_beats_goal (likely_below_goal is its mirror).
+     */
+    ranking?: {
+        method: 'empirical_bayes';
+        event: 'purchases' | 'clicks';
+        interval_level: number;
+        verdict_cutoff: number;
+        pools: Array<{
+            currency: string | null;
+            prior: {
+                strength_events: number;
+                mean: number;
+                fit: 'fitted' | 'bounded_min' | 'bounded_max' | 'default';
+            };
+            goal: {
+                source: 'campaign_goal' | 'account_average';
+                value: number;
+            };
+        }>;
+    };
     rows: Array<GetDeliverySuccessCampaignCreativeRollupRow>;
 };
 
@@ -8666,7 +8687,43 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
      * true only when every creative in the row is.
      */
     creative_in_library?: boolean;
-    [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | string | Array<string> | number | string | null | boolean | undefined;
+    /**
+     * The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much evidence it has. The row’s own figure stays beside it, in the metric’s own field.
+     */
+    ranked_value?: number;
+    /**
+     * The credible interval of the metric (rollup.ranking.interval_level, 80%): the true figure is likely between low and high. Set with ranked_value.
+     */
+    range?: {
+        low: number;
+        high: number;
+    };
+    /**
+     * The probability the ad’s true figure beats the goal (rollup.ranking.goal says which goal): higher for roas and ctr, lower for cost_per_acquisition and cost_per_click. Set with ranked_value.
+     */
+    p_beats_goal?: number;
+    /**
+     * The label from p_beats_goal: likely_beats_goal at 0.9 or more (the goal is below the whole range), likely_below_goal at 0.1 or less, otherwise too_close_to_call.
+     */
+    verdict?: 'likely_beats_goal' | 'too_close_to_call' | 'likely_below_goal';
+    /**
+     * What the goal is: the campaign’s own optimization goal, or the advertiser average of the metric.
+     */
+    goal_source?: 'campaign_goal' | 'account_average';
+    /**
+     * The events behind the figure: purchases for roas and cost_per_acquisition, clicks for ctr and cost_per_click.
+     */
+    evidence?: {
+        event: 'purchases' | 'clicks';
+        count: number;
+    };
+    [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | string | Array<string> | number | string | null | boolean | {
+        low: number;
+        high: number;
+    } | 'likely_beats_goal' | 'too_close_to_call' | 'likely_below_goal' | 'campaign_goal' | 'account_average' | {
+        event: 'purchases' | 'clicks';
+        count: number;
+    } | undefined;
 };
 
 export type GetDeliverySuccessCampaignCreativeRollupRowClicks = number;
@@ -10087,7 +10144,7 @@ export type GetDeliverySuccessQuery = {
          */
         creativeId?: string;
         /**
-         * With rollup: leave out rows that spent less. A ranking by a rate gets a server-chosen floor, echoed in the answer.
+         * With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.
          */
         minSpend?: number;
     };

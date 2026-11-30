@@ -441,7 +441,7 @@ class GetDeliveryInput(TypedDict):
     rollup: NotRequired[Literal["creative", "creative_name"]]
     '\n    campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys (answer.rollup).\n    '
     sort: NotRequired[GetDeliveryInputSort]
-    '\n    With rollup: rank by an AdCP metric; default spend, desc.\n    '
+    '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on a figure pulled toward the advertiser average by how much evidence each row has (a prior fitted from the advertiser’s own ads), and each row carries its likely range, its chance of beating the goal and a label (answer.rollup.ranking says what was fitted and which goal).\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -467,7 +467,7 @@ class GetDeliveryInputFilters(TypedDict):
     creativeId: NotRequired[str]
     '\n    campaign_creative_delivery: filter to one creative.\n    '
     minSpend: NotRequired[float]
-    '\n    With rollup: leave out rows that spent less. A ranking by a rate gets a server-chosen floor, echoed in the answer.\n    '
+    '\n    With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.\n    '
 
 class GetDeliveryInputRange(TypedDict):
     startDate: NotRequired[str]
@@ -1127,12 +1127,35 @@ class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     '\n    Rows the floor left out.\n    '
     by_creative_truncated: bool
     '\n    true when a seller cut a package creative list on a day in the range, so a creative it left out is in no row.\n    '
+    ranking: NotRequired[GetDeliverySuccessCampaignCreativeRollupRanking]
+    '\n    Set when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: how rows were ranked. Per currency, the prior is fitted from the advertiser’s own ads (strength_events is its strength in events; fit says whether it was fitted, bounded or fell back to a default for want of data), and goal is what each row is compared with. interval_level is the width of each row’s range, and verdict_cutoff the probability for likely_beats_goal (likely_below_goal is its mirror).\n    '
     rows: list[GetDeliverySuccessCampaignCreativeRollupRow]
 
 class GetDeliverySuccessCampaignCreativeRollupMinSpendItem(TypedDict):
     currency: str | None
     amount: float
     source: Literal["request", "default"]
+
+class GetDeliverySuccessCampaignCreativeRollupRanking(TypedDict):
+    method: Literal["empirical_bayes"]
+    event: Literal["purchases", "clicks"]
+    interval_level: float
+    verdict_cutoff: float
+    pools: list[GetDeliverySuccessCampaignCreativeRollupRankingPoolsItem]
+
+class GetDeliverySuccessCampaignCreativeRollupRankingPoolsItem(TypedDict):
+    currency: str | None
+    prior: GetDeliverySuccessCampaignCreativeRollupRankingPoolsItemPrior
+    goal: GetDeliverySuccessCampaignCreativeRollupRankingPoolsItemGoal
+
+class GetDeliverySuccessCampaignCreativeRollupRankingPoolsItemGoal(TypedDict):
+    source: Literal["campaign_goal", "account_average"]
+    value: float
+
+class GetDeliverySuccessCampaignCreativeRollupRankingPoolsItemPrior(TypedDict):
+    strength_events: float
+    mean: float
+    fit: Literal["fitted", "bounded_min", "bounded_max", "default"]
 
 class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     impressions: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowImpressions]
@@ -1157,6 +1180,18 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     package_count: float
     creative_in_library: NotRequired[bool]
     '\n    true only when every creative in the row is.\n    '
+    ranked_value: NotRequired[float]
+    '\n    The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much evidence it has. The row’s own figure stays beside it, in the metric’s own field.\n    '
+    range: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRange]
+    '\n    The credible interval of the metric (rollup.ranking.interval_level, 80%): the true figure is likely between low and high. Set with ranked_value.\n    '
+    p_beats_goal: NotRequired[float]
+    '\n    The probability the ad’s true figure beats the goal (rollup.ranking.goal says which goal): higher for roas and ctr, lower for cost_per_acquisition and cost_per_click. Set with ranked_value.\n    '
+    verdict: NotRequired[Literal["likely_beats_goal", "too_close_to_call", "likely_below_goal"]]
+    '\n    The label from p_beats_goal: likely_beats_goal at 0.9 or more (the goal is below the whole range), likely_below_goal at 0.1 or less, otherwise too_close_to_call.\n    '
+    goal_source: NotRequired[Literal["campaign_goal", "account_average"]]
+    '\n    What the goal is: the campaign’s own optimization goal, or the advertiser average of the metric.\n    '
+    evidence: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowEvidence]
+    '\n    The events behind the figure: purchases for roas and cost_per_acquisition, clicks for ctr and cost_per_click.\n    '
 
 GetDeliverySuccessCampaignCreativeRollupRowClicks: TypeAlias = float
 
@@ -1174,7 +1209,15 @@ GetDeliverySuccessCampaignCreativeRollupRowCpm: TypeAlias = float
 
 GetDeliverySuccessCampaignCreativeRollupRowCtr: TypeAlias = float
 
+class GetDeliverySuccessCampaignCreativeRollupRowEvidence(TypedDict):
+    event: Literal["purchases", "clicks"]
+    count: float
+
 GetDeliverySuccessCampaignCreativeRollupRowImpressions: TypeAlias = float
+
+class GetDeliverySuccessCampaignCreativeRollupRowRange(TypedDict):
+    low: float
+    high: float
 
 GetDeliverySuccessCampaignCreativeRollupRowRoas: TypeAlias = float
 
@@ -2352,7 +2395,7 @@ class GetDeliverySuccessQueryFilters(TypedDict):
     creativeId: NotRequired[str]
     '\n    campaign_creative_delivery: filter to one creative.\n    '
     minSpend: NotRequired[float]
-    '\n    With rollup: leave out rows that spent less. A ranking by a rate gets a server-chosen floor, echoed in the answer.\n    '
+    '\n    With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.\n    '
 
 class GetDeliverySuccessQueryRange(TypedDict):
     startDate: NotRequired[str]
