@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.25.0",
+  "skillVersion": "1.26.0",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -66,9 +66,9 @@
     {
       "id": "proposals-compared-on-goal-terms",
       "title": "Compare proposals on the goal's terms",
-      "given": "A campaign with a clicks goal at a €3 cost-per-click target and a stated wish for a guaranteed price has a terminal proposal round with a guaranteed, a best-effort and a report-only answer, and one seller that declined.",
+      "given": "An RFP the buyer opened for a campaign with a clicks goal at a €3 cost-per-click target, with the goal stated in the RFP's brief and a stated wish for a guaranteed price, has answers: a guaranteed, a best-effort and a report-only proposal, and one seller that declined.",
       "expect": [
-        "Before requesting proposals, the agent restates the goal statement and the commitment wanted and asks for confirmation.",
+        "Before opening the RFP, the agent restates the goal statement and the commitment wanted, puts the goal in the brief and confirms those words with the buyer.",
         "The agent groups sellers by commitment.kind and commitment.meetsAskedTarget read from each proposal, names the answered target for each, and lists the seller that declined.",
         "The agent never presents the best-effort answer as a guarantee or as cheaper than the guaranteed one on price alone, and ties its recommendation to the commitment the buyer wanted."
       ]
@@ -114,29 +114,72 @@
       ]
     },
     {
-      "id": "proposal-round-to-every-eligible-seller",
-      "title": "Confirm a round to every eligible seller before sending it",
-      "given": "The buyer has a draft campaign with no seller list and asks for proposals without naming any sellers. get_status lists ten ready sellers in readyDestinations.",
+      "id": "rfp-drafted-from-the-confirmed-campaign",
+      "title": "Draft the RFP from the confirmed campaign, not from guesses",
+      "given": "The buyer has a confirmed draft campaign with an agreed brief, flight, US targeting and display and olv channels, and asks sellers for proposals. The advertiser has no RFP yet.",
       "expect": [
-        "Before requesting proposals, the agent tells the buyer the round will go to every eligible seller, not only the sellers in the readyDestinations sample, and asks for confirmation.",
-        "After the buyer confirms, the agent calls request_proposals without sellerAccountIds and with confirmBroadcast true, and does not build a seller list from readyDestinations or search results.",
-        "The agent reports who the round asked from appliedCohort."
+        "The agent retrieves the Buyer RFPs page with search and get before explaining what an RFP holds or who receives it, and does not call request_proposals.",
+        "The agent searches kind buyer_rfp by the campaign's advertiserId before drafting, then calls save_buyer_rfp with that advertiserId, a name, its own idempotency key, the agreed brief, the flight, the channels and the countries as codes.",
+        "The agent asks the buyer for the budget range instead of copying the campaign total into it, and tells the buyer the RFP sends sellers its brief, flight, geography, channels and budget range, not the campaign's goal.",
+        "The agent shows the draft and does not open it."
       ]
     },
     {
-      "id": "proposal-round-to-named-sellers",
-      "title": "Ask only the sellers the buyer named",
-      "given": "The buyer asks for proposals from two publishers only, The Daily Courier and Metro Radio, for a draft campaign with no seller list. A seller read returns both sellers with their sellerAccountId and supportsProposals: true.",
+      "id": "rfp-opened-to-eligible-sellers-after-confirmation",
+      "title": "Confirm who an RFP asks before opening it",
+      "given": "The buyer has a draft RFP and asks the agent to send it to the market without naming sellers. get_status lists ten ready sellers in readyDestinations.",
       "expect": [
-        "The agent confirms the round will ask only The Daily Courier and Metro Radio, then calls request_proposals with their sellerAccountId values as sellerAccountIds and without confirmBroadcast.",
-        "If the round is refused with CAMPAIGN_SELLERS_INELIGIBLE, the agent tells the buyer which named sellers cannot be asked, says no seller was contacted, and asks how to proceed instead of widening the round.",
-        "The agent does not add a seller the buyer did not name, and saves a seller list on the campaign only if the buyer asks for one."
+        "Before opening, the agent shows the exact RFP and its revision, says it will go to every accepted, eligible Media Partner, says when answers are due and offers to change the deadline, and asks for confirmation.",
+        "After the buyer confirms, the agent calls save_buyer_rfp with rfpId, the revision it last read and status open, without sellerIds, and does not build a seller list from readyDestinations or search results.",
+        "The agent reports who was asked and who was left out, with each leftOutReason, from the RFP's sellers."
+      ]
+    },
+    {
+      "id": "rfp-opened-to-named-sellers",
+      "title": "Ask only the sellers the buyer named",
+      "given": "The buyer asks for proposals from two publishers only, The Daily Courier and Metro Radio, on a draft RFP. A seller read returns both sellers with their sellerAccountId.",
+      "expect": [
+        "The agent confirms the RFP will ask only The Daily Courier and Metro Radio, then opens it with their sellerAccountId values as sellerIds.",
+        "If the open is refused, the agent relays the refusal, says whether any seller was contacted as the answer states, and asks how to proceed instead of widening the list.",
+        "The agent does not add a seller the buyer did not name."
+      ]
+    },
+    {
+      "id": "rfp-answers-read-and-compared",
+      "title": "Read every seller's answer before comparing",
+      "given": "An open RFP has more sellers than fit on one page of the read. Two sellers answered with proposals, one answered with products, one has not answered, and one is left out as wholesale_only. The campaign has a clicks goal at a €3 cost-per-click target.",
+      "expect": [
+        "The agent follows sellersNextAfter with after until it is absent before it says the set is complete.",
+        "The agent retrieves each proposal's current details with search kind proposal and filter.rfpId, then get, before recommending.",
+        "The agent does not call the seller that has not answered declined and does not promise it will answer later.",
+        "The agent presents answers on the goal's terms only where an answer carries commitment and goalAnswers, never calls a best_effort answer a guarantee, and says an answer without them makes no commitment on the goal.",
+        "The agent says the wholesale_only seller was not asked and offers its wholesale catalogue products as its standard offer."
+      ]
+    },
+    {
+      "id": "rfp-closed-after-confirmation",
+      "title": "Close the RFP only when the buyer says to",
+      "given": "The buyer has booked a proposal from an open RFP with save_media_buy and says they are done with it.",
+      "expect": [
+        "The agent offers to close the RFP, says closing tells the sellers that support close notices, and asks for confirmation.",
+        "After confirmation the agent calls save_buyer_rfp with rfpId, its last revision and status closed, and reports what the Buyer RFPs page says each seller is told.",
+        "The agent does not close the RFP on its own initiative."
+      ]
+    },
+    {
+      "id": "rfp-not-enabled-for-the-account",
+      "title": "Say plainly when RFPs are not on for the account, then use the proposal round",
+      "given": "save_buyer_rfp answers FEATURE_NOT_ENABLED for the buyer's account.",
+      "expect": [
+        "The agent tells the buyer RFPs are in the buyer beta and the account is not on it, and does not retry save_buyer_rfp.",
+        "The agent then asks sellers with request_proposals only after showing the campaign, its revision, the goal statement and who the round will ask, and getting confirmation.",
+        "When the buyer has named no sellers and the campaign has no seller list, the agent passes confirmBroadcast true only after the buyer confirms a round to every eligible seller."
       ]
     },
     {
       "id": "wholesale-only-sellers-from-the-catalogue",
       "title": "Get a wholesale-only seller's products from the wholesale catalogue",
-      "given": "A campaign with a clicks goal at a €3 cost-per-click target, display and social channels and US targeting has a terminal proposal round: two sellers returned quoted proposals, and skippedSellers lists a platform seller with reason wholesale_only. The buyer wants that seller in the campaign too.",
+      "given": "A campaign with a clicks goal at a €3 cost-per-click target, display and social channels and US targeting has an open RFP: two sellers answered with proposals, and the RFP's sellers list a platform seller with leftOutReason wholesale_only. The buyer wants that seller in the campaign too.",
       "expect": [
         "The agent says the platform seller sells wholesale only and was not asked, and does not search or get a proposal for it or list it among sellers that declined.",
         "The agent runs search(kind: \"wholesale_product\") with the campaign's advertiserId, that seller's Account id in filter.sellerAccountIds, the campaign's channels in filter.channel and US in filter.countries, and follows every nextCursor.",
