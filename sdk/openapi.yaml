@@ -58250,6 +58250,14 @@ paths:
                 isArchived:
                   description: Set true to archive this catalog. Omit to create or replace its declaration.
                   type: boolean
+                isLive:
+                  description: Make a Draft Live. Identity only. Needs approval.
+                  type: boolean
+                  const: true
+                isDiscarded:
+                  description: Discard a Draft. Identity only. Needs approval.
+                  type: boolean
+                  const: true
                 idempotencyKey:
                   type: string
                   pattern: ^[A-Za-z0-9_.:-]{16,255}$
@@ -58441,110 +58449,119 @@ paths:
                 additionalProperties: false
                 properties:
                   data:
-                    type: object
-                    properties:
-                      action:
-                        type: string
-                        enum:
-                          - created
-                          - updated
-                          - unchanged
-                          - deleted
-                      object:
-                        type: object
+                    anyOf:
+                      - type: object
                         properties:
-                          sourceType:
-                            anyOf:
-                              - type: string
-                                enum:
-                                  - inline
-                                  - url
-                                  - file
-                              - type: 'null'
-                            description: 'Where the items come from: url when url is set, file when file is set.'
-                          file:
+                          action:
+                            type: string
+                            enum:
+                              - created
+                              - updated
+                              - unchanged
+                              - deleted
+                          object:
                             type: object
                             properties:
-                              sourceId:
-                                type: string
-                                minLength: 1
-                                maxLength: 255
-                                description: Connection ID from the Integrations page.
-                              itemId:
-                                type: string
-                                minLength: 1
-                                maxLength: 1024
-                                description: The provider's file ID in that connection.
+                              sourceType:
+                                anyOf:
+                                  - type: string
+                                    enum:
+                                      - inline
+                                      - url
+                                      - file
+                                  - type: 'null'
+                                description: 'Where the items come from: url when url is set, file when file is set.'
+                              file:
+                                type: object
+                                properties:
+                                  sourceId:
+                                    type: string
+                                    minLength: 1
+                                    maxLength: 255
+                                    description: Connection ID from the Integrations page.
+                                  itemId:
+                                    type: string
+                                    minLength: 1
+                                    maxLength: 1024
+                                    description: The provider's file ID in that connection.
+                                required:
+                                  - sourceId
+                                  - itemId
+                                additionalProperties: false
+                              fileName:
+                                anyOf:
+                                  - type: string
+                                  - type: 'null'
+                                description: The file's name at the last read; null for other sources.
+                              lastChangeSummary:
+                                anyOf:
+                                  - type: object
+                                    properties:
+                                      added:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                      updated:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                      unchanged:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                      removed:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                    required:
+                                      - added
+                                      - updated
+                                      - unchanged
+                                      - removed
+                                    additionalProperties: false
+                                  - type: 'null'
+                                description: Items in the latest version against the one before it.
+                              transform:
+                                anyOf:
+                                  - type: object
+                                    properties:
+                                      name:
+                                        type: string
+                                      updatedAt:
+                                        type: string
+                                    required:
+                                      - name
+                                      - updatedAt
+                                    additionalProperties: false
+                                  - type: 'null'
+                                description: The active transform, if any.
+                              refreshProblem:
+                                anyOf:
+                                  - $ref: '#/components/schemas/save_catalog_success_CatalogRefreshProblem'
+                                  - type: 'null'
+                                description: What stops the refresh; null if nothing does.
                             required:
-                              - sourceId
-                              - itemId
-                            additionalProperties: false
-                          fileName:
-                            anyOf:
-                              - type: string
-                              - type: 'null'
-                            description: The file's name at the last read; null for other sources.
-                          lastChangeSummary:
-                            anyOf:
-                              - type: object
-                                properties:
-                                  added:
-                                    type: integer
-                                    minimum: 0
-                                    maximum: 9007199254740991
-                                  updated:
-                                    type: integer
-                                    minimum: 0
-                                    maximum: 9007199254740991
-                                  unchanged:
-                                    type: integer
-                                    minimum: 0
-                                    maximum: 9007199254740991
-                                  removed:
-                                    type: integer
-                                    minimum: 0
-                                    maximum: 9007199254740991
-                                required:
-                                  - added
-                                  - updated
-                                  - unchanged
-                                  - removed
-                                additionalProperties: false
-                              - type: 'null'
-                            description: Items in the latest version against the one before it.
-                          transform:
-                            anyOf:
-                              - type: object
-                                properties:
-                                  name:
-                                    type: string
-                                  updatedAt:
-                                    type: string
-                                required:
-                                  - name
-                                  - updatedAt
-                                additionalProperties: false
-                              - type: 'null'
-                            description: The active transform, if any.
-                          refreshProblem:
-                            anyOf:
-                              - $ref: '#/components/schemas/save_catalog_success_CatalogRefreshProblem'
-                              - type: 'null'
-                            description: What stops the refresh; null if nothing does.
+                              - sourceType
+                              - fileName
+                              - lastChangeSummary
+                              - transform
+                              - refreshProblem
+                            additionalProperties: {}
+                          replayed:
+                            type: boolean
                         required:
-                          - sourceType
-                          - fileName
-                          - lastChangeSummary
-                          - transform
-                          - refreshProblem
+                          - action
+                          - object
+                          - replayed
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          action:
+                            type: string
+                            const: approval_required
+                        required:
+                          - action
                         additionalProperties: {}
-                      replayed:
-                        type: boolean
-                    required:
-                      - action
-                      - object
-                      - replayed
-                    additionalProperties: false
                   error:
                     type: 'null'
                 required:
@@ -59852,6 +59869,10 @@ paths:
                     intended campaign.
                   type: string
                   minLength: 1
+                assetDraft:
+                  $ref: '#/components/schemas/save_creative_request_SaveCreativeAssetDraft'
+                  type: object
+                  additionalProperties: false
                 previewBulkUpdate:
                   description: Read-only preview (max 200 Creatives) of a campaign or advertiserId Library; returns a token.
                   type: object
@@ -60846,6 +60867,17 @@ paths:
                       - $ref: '#/components/schemas/save_creative_success_DuplicateCreativeSuccess'
                       - $ref: '#/components/schemas/save_creative_success_ValidateOnlyCreativeSuccess'
                       - $ref: '#/components/schemas/save_creative_success_AgentApprovalRequired'
+                      - type: object
+                        properties:
+                          action:
+                            type: string
+                            const: asset_draft_unchanged
+                          assetId:
+                            type: string
+                        required:
+                          - action
+                          - assetId
+                        additionalProperties: false
                       - type: object
                         properties:
                           action:
@@ -65905,7 +65937,13 @@ paths:
                 isDiscarded:
                   description: >-
                     Permanently discard a Draft. Send with materialId and expectedRevision after confirming with the
-                    user.
+                    user. A Buyer Draft returns approval_required.
+                  type: boolean
+                  const: true
+                isLive:
+                  description: >-
+                    Make a Draft Live. With materialId and expectedRevision; metadata and labels may go with it. Needs
+                    approval.
                   type: boolean
                   const: true
                 candidateDecisions:
@@ -126704,10 +126742,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -126827,10 +126868,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -127251,10 +127295,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -128178,10 +128225,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -128518,10 +128568,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -129654,10 +129707,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -129849,10 +129905,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -132975,10 +133034,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -134246,6 +134308,39 @@ components:
         - count
         - truncated
       additionalProperties: {}
+    save_creative_request_SaveCreativeAssetDraft:
+      type: object
+      properties:
+        assetId:
+          type: string
+          description: The Draft asset id.
+        isLive:
+          description: true makes the Draft active.
+          type: boolean
+          const: true
+        isDiscarded:
+          description: true discards the Draft.
+          type: boolean
+          const: true
+        name:
+          description: New name, with isLive.
+          type: string
+          minLength: 1
+          maxLength: 255
+        collectionIds:
+          description: Collections to put it in, with isLive.
+          maxItems: 50
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 255
+      required:
+        - assetId
+      additionalProperties: false
+      description: >-
+        Make a Draft asset active (isLive; name and collectionIds go with it) or discard it. With advertiserId. Needs
+        approval.
     save_creative_request_DisplayTagUrl:
       type: string
       minLength: 1
@@ -134553,10 +134648,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -135038,10 +135136,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -143028,10 +143129,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string
@@ -143317,10 +143421,13 @@ components:
           anyOf:
             - type: string
               enum:
+                - WRITE
                 - ADMIN
                 - SUPER_ADMIN
             - type: 'null'
-          description: Role the approver must hold on the account.
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
         summary:
           anyOf:
             - type: string

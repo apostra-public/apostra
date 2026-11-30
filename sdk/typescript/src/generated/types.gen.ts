@@ -18912,9 +18912,9 @@ export type RequestBuyerChildAccountSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -19097,9 +19097,9 @@ export type RequestPaymentAuthoritySuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -20263,9 +20263,9 @@ export type SaveAccountSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -20592,9 +20592,9 @@ export type SaveAdvertiserAccessSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -21942,9 +21942,9 @@ export type SaveAdvertiserSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -23729,9 +23729,9 @@ export type SaveBillingSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -24238,9 +24238,9 @@ export type SaveBrandSourceSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -27405,9 +27405,9 @@ export type SaveCampaignSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -27960,6 +27960,14 @@ export type SaveCatalogData = {
          */
         isArchived?: boolean;
         /**
+         * Make a Draft Live. Identity only. Needs approval.
+         */
+        isLive?: true;
+        /**
+         * Discard a Draft. Identity only. Needs approval.
+         */
+        isDiscarded?: true;
+        /**
          * Unique key for this one catalog save; replays return the original result.
          */
         idempotencyKey: string;
@@ -28097,6 +28105,9 @@ export type SaveCatalogResponses = {
                 [key: string]: unknown;
             };
             replayed: boolean;
+        } | {
+            action: 'approval_required';
+            [key: string]: unknown;
         };
         error: null;
     };
@@ -29384,9 +29395,9 @@ export type SaveCreativeAssetSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -29699,6 +29710,7 @@ export type SaveCreativeData = {
          * Campaign scope for create or update; required unless advertiserId is set. A draft records its intended campaign.
          */
         campaignId?: string;
+        assetDraft?: SaveCreativeRequestSaveCreativeAssetDraft;
         /**
          * Read-only preview (max 200 Creatives) of a campaign or advertiserId Library; returns a token.
          */
@@ -30266,6 +30278,32 @@ export type SaveCreativeRequestPreviewBulkUpdateUpdateFormatParams = {
 };
 
 /**
+ * Make a Draft asset active (isLive; name and collectionIds go with it) or discard it. With advertiserId. Needs approval.
+ */
+export type SaveCreativeRequestSaveCreativeAssetDraft = {
+    /**
+     * The Draft asset id.
+     */
+    assetId: string;
+    /**
+     * true makes the Draft active.
+     */
+    isLive?: true;
+    /**
+     * true discards the Draft.
+     */
+    isDiscarded?: true;
+    /**
+     * New name, with isLive.
+     */
+    name?: string;
+    /**
+     * Collections to put it in, with isLive.
+     */
+    collectionIds?: Array<string>;
+};
+
+/**
  * URL to add as asset (must be http/https)
  */
 export type SaveCreativeRequestSocialComponentsItemUrl = string;
@@ -30284,6 +30322,9 @@ export type SaveCreativeResponses = {
      */
     200: {
         data: SaveCreativeSuccessDuplicateCreativeSuccess | SaveCreativeSuccessValidateOnlyCreativeSuccess | SaveCreativeSuccessAgentApprovalRequired | {
+            action: 'asset_draft_unchanged';
+            assetId: string;
+        } | {
             action: 'bulk_update_previewed';
             preview: {
                 previewToken: string;
@@ -31631,9 +31672,9 @@ export type SaveCreativeSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -34758,9 +34799,13 @@ export type SaveMaterialData = {
          */
         isArchived?: boolean;
         /**
-         * Permanently discard a Draft. Send with materialId and expectedRevision after confirming with the user.
+         * Permanently discard a Draft. Send with materialId and expectedRevision after confirming with the user. A Buyer Draft returns approval_required.
          */
         isDiscarded?: true;
+        /**
+         * Make a Draft Live. With materialId and expectedRevision; metadata and labels may go with it. Needs approval.
+         */
+        isLive?: true;
         /**
          * Decisions on Material-owned candidates, recorded in order and idempotent per candidate. Send it alone with materialId. Destination-owned candidates still need their destination save tool; accept one already saved there to record its receipt.
          */
@@ -40490,9 +40535,9 @@ export type SavePrimeFunctionSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */
@@ -40988,9 +41033,9 @@ export type SaveProjectSuccessAgentApproval = {
      */
     targetCustomerId: string;
     /**
-     * Role the approver must hold on the account.
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
      */
-    requiredRole: 'ADMIN' | 'SUPER_ADMIN' | null;
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
     /**
      * What will happen, in one line. Null once the approval is final.
      */

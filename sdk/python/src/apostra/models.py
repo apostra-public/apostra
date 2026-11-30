@@ -11576,8 +11576,8 @@ class RequestBuyerChildAccountSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -11627,8 +11627,8 @@ class RequestPaymentAuthoritySuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -12228,8 +12228,8 @@ class SaveAccountSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -12378,8 +12378,8 @@ class SaveAdvertiserAccessSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -13160,8 +13160,8 @@ class SaveAdvertiserSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -14106,8 +14106,8 @@ class SaveBillingSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -14324,8 +14324,8 @@ class SaveBrandSourceSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -16421,8 +16421,8 @@ class SaveCampaignSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -16780,6 +16780,10 @@ class SaveCatalogInput(TypedDict):
     '\n    Fields and Library assets to add to items; refreshes keep them. Send alone.\n    '
     isArchived: NotRequired[bool]
     '\n    Set true to archive this catalog. Omit to create or replace its declaration.\n    '
+    isLive: NotRequired[Literal[True]]
+    '\n    Make a Draft Live. Identity only. Needs approval.\n    '
+    isDiscarded: NotRequired[Literal[True]]
+    '\n    Discard a Draft. Identity only. Needs approval.\n    '
     idempotencyKey: NotRequired[str]
     '\n    Unique key for this one catalog save; replays return the original result.\n    '
     expectedAccountId: NotRequired[int | str]
@@ -16831,37 +16835,42 @@ class SaveCatalogInputItemAdditionsItemAssetsItem(TypedDict):
     role: NotRequired[Literal["main_image", "images_landscape", "images_vertical", "images_square", "video", "video_vertical", "video_horizontal", "finished_creative"]]
     '\n    AdCP asset group, or finished_creative.\n    '
 
-class SaveCatalogResult(TypedDict):
+class SaveCatalogResultActionApprovalRequired(TypedDict):
+    action: Literal["approval_required"]
+
+class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeleted(TypedDict):
     action: Literal["created", "updated", "unchanged", "deleted"]
-    object: SaveCatalogResultObject
+    object: SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObject
     replayed: bool
 
-class SaveCatalogResultObject(TypedDict):
+SaveCatalogResult: TypeAlias = "SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeleted | SaveCatalogResultActionApprovalRequired"
+
+class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObject(TypedDict):
     sourceType: Literal["inline", "url", "file"] | None
     '\n    Where the items come from: url when url is set, file when file is set.\n    '
-    file: NotRequired[SaveCatalogResultObjectFile]
+    file: NotRequired[SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectFile]
     fileName: str | None
     '\n    The file\'s name at the last read; null for other sources.\n    '
-    lastChangeSummary: SaveCatalogResultObjectLastChangeSummaryValue | None
+    lastChangeSummary: SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectLastChangeSummaryValue | None
     '\n    Items in the latest version against the one before it.\n    '
-    transform: SaveCatalogResultObjectTransformValue | None
+    transform: SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectTransformValue | None
     '\n    The active transform, if any.\n    '
     refreshProblem: SaveCatalogSuccessCatalogRefreshProblem | None
     '\n    What stops the refresh; null if nothing does.\n    '
 
-class SaveCatalogResultObjectFile(TypedDict):
+class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectFile(TypedDict):
     sourceId: str
     '\n    Connection ID from the Integrations page.\n    '
     itemId: str
     '\n    The provider\'s file ID in that connection.\n    '
 
-class SaveCatalogResultObjectLastChangeSummaryValue(TypedDict):
+class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectLastChangeSummaryValue(TypedDict):
     added: int
     updated: int
     unchanged: int
     removed: int
 
-class SaveCatalogResultObjectTransformValue(TypedDict):
+class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectTransformValue(TypedDict):
     name: str
     updatedAt: str
 
@@ -17498,8 +17507,8 @@ class SaveCreativeAssetSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -17678,6 +17687,7 @@ class SaveCreativeInput(TypedDict):
     '\n    Copy this visible campaign creative. Requires campaignId and idempotencyKey; the copy is named Copy of the source name.\n    '
     campaignId: NotRequired[str]
     '\n    Campaign scope for create or update; required unless advertiserId is set. A draft records its intended campaign.\n    '
+    assetDraft: NotRequired[SaveCreativeRequestSaveCreativeAssetDraft]
     previewBulkUpdate: NotRequired[SaveCreativeInputPreviewBulkUpdate]
     '\n    Read-only preview (max 200 Creatives) of a campaign or advertiserId Library; returns a token.\n    '
     applyBulkUpdate: NotRequired[SaveCreativeInputApplyBulkUpdate]
@@ -17951,6 +17961,18 @@ SaveCreativeRequestPreviewBulkUpdateUpdateFormatKind: TypeAlias = Literal["image
 
 SaveCreativeRequestPreviewBulkUpdateUpdateFormatParams: TypeAlias = dict[str, JsonValue]
 
+class SaveCreativeRequestSaveCreativeAssetDraft(TypedDict):
+    assetId: str
+    '\n    The Draft asset id.\n    '
+    isLive: NotRequired[Literal[True]]
+    '\n    true makes the Draft active.\n    '
+    isDiscarded: NotRequired[Literal[True]]
+    '\n    true discards the Draft.\n    '
+    name: NotRequired[str]
+    '\n    New name, with isLive.\n    '
+    collectionIds: NotRequired[list[str]]
+    '\n    Collections to put it in, with isLive.\n    '
+
 SaveCreativeRequestSocialComponentsItemUrl: TypeAlias = str
 
 SaveCreativeRequestSourceAssetsItemLabel: TypeAlias = str
@@ -17966,6 +17988,10 @@ class SaveCreativeResultActionArchived(TypedDict):
 
 class SaveCreativeResultActionArchivedCreative(TypedDict):
     creativeId: str
+
+class SaveCreativeResultActionAssetDraftUnchanged(TypedDict):
+    action: Literal["asset_draft_unchanged"]
+    assetId: str
 
 class SaveCreativeResultActionAssociated(TypedDict):
     action: Literal["associated"]
@@ -18774,8 +18800,8 @@ class SaveCreativeSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -18896,7 +18922,7 @@ class SaveCreativeSuccessValidateOnlyCreativeSuccess(TypedDict):
     advertiserId: NotRequired[str]
     assetCount: int
 
-SaveCreativeResult: TypeAlias = "SaveCreativeSuccessDuplicateCreativeSuccess | SaveCreativeSuccessValidateOnlyCreativeSuccess | SaveCreativeSuccessAgentApprovalRequired | SaveCreativeResultActionBulkUpdatePreviewed | SaveCreativeResultActionBulkUpdated | SaveCreativeResultActionCreated | SaveCreativeResultActionUpdated | SaveCreativeResultActionAssociated | SaveCreativeResultActionMembershipUpdated | SaveCreativeResultActionResynced | SaveCreativeResultActionCampaignResynced | SaveCreativeResultActionArchived | SaveCreativeResultActionRestored | SaveCreativeResultActionPromoted | SaveCreativeResultActionPromoting | SaveCreativeResultActionLinked | SaveCreativeSuccessSaveCreativeLibraryRoleSuccess"
+SaveCreativeResult: TypeAlias = "SaveCreativeSuccessDuplicateCreativeSuccess | SaveCreativeSuccessValidateOnlyCreativeSuccess | SaveCreativeSuccessAgentApprovalRequired | SaveCreativeResultActionAssetDraftUnchanged | SaveCreativeResultActionBulkUpdatePreviewed | SaveCreativeResultActionBulkUpdated | SaveCreativeResultActionCreated | SaveCreativeResultActionUpdated | SaveCreativeResultActionAssociated | SaveCreativeResultActionMembershipUpdated | SaveCreativeResultActionResynced | SaveCreativeResultActionCampaignResynced | SaveCreativeResultActionArchived | SaveCreativeResultActionRestored | SaveCreativeResultActionPromoted | SaveCreativeResultActionPromoting | SaveCreativeResultActionLinked | SaveCreativeSuccessSaveCreativeLibraryRoleSuccess"
 
 SaveCreativeSuccessWarnings: TypeAlias = list[str]
 
@@ -20075,7 +20101,9 @@ class SaveMaterialInput(TypedDict):
     isArchived: NotRequired[bool]
     '\n    true archives the Material; false restores it. Send it alone with materialId.\n    '
     isDiscarded: NotRequired[Literal[True]]
-    '\n    Permanently discard a Draft. Send with materialId and expectedRevision after confirming with the user.\n    '
+    '\n    Permanently discard a Draft. Send with materialId and expectedRevision after confirming with the user. A Buyer Draft returns approval_required.\n    '
+    isLive: NotRequired[Literal[True]]
+    '\n    Make a Draft Live. With materialId and expectedRevision; metadata and labels may go with it. Needs approval.\n    '
     candidateDecisions: NotRequired[list[SaveMaterialRequestSaveMaterialCandidateDecision]]
     '\n    Decisions on Material-owned candidates, recorded in order and idempotent per candidate. Send it alone with materialId. Destination-owned candidates still need their destination save tool; accept one already saved there to record its receipt.\n    '
     unitReusable: NotRequired[list[SaveMaterialRequestSaveMaterialUnitReusable]]
@@ -23750,8 +23778,8 @@ class SavePrimeFunctionSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
@@ -24012,8 +24040,8 @@ class SaveProjectSuccessAgentApproval(TypedDict):
     '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
     targetCustomerId: str
     '\n    Account the action applies to.\n    '
-    requiredRole: Literal["ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
     summary: str | None
     '\n    What will happen, in one line. Null once the approval is final.\n    '
     url: str
