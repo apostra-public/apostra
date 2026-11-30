@@ -60100,7 +60100,9 @@ paths:
                         - format_option_id
                       additionalProperties: false
                 creativeFormatId:
-                  description: Signed product-bound selection. Do not combine with formatKind/formatParams.
+                  description: >-
+                    Signed product-bound selection. With campaignId, pins the Creative to that format option. Do not
+                    combine with formatKind/formatParams.
                   type: string
                   minLength: 1
                 assets:
@@ -60546,6 +60548,8 @@ paths:
                       - anyOf:
                           - required:
                               - sourceAssets
+                          - required:
+                              - sourceAssetRef
                           - properties:
                               mode:
                                 const: draft
@@ -60561,15 +60565,6 @@ paths:
                           - not:
                               required:
                                 - formatOptionRef
-                      - anyOf:
-                          - not:
-                              required:
-                                - campaignId
-                          - properties:
-                              mode:
-                                const: draft
-                            required:
-                              - mode
                 - if:
                     required:
                       - expectedRevision

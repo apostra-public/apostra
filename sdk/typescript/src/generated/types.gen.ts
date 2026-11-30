@@ -29886,7 +29886,7 @@ export type SaveCreativeData = {
             publisher_domain?: never;
         };
         /**
-         * Signed product-bound selection. Do not combine with formatKind/formatParams.
+         * Signed product-bound selection. With campaignId, pins the Creative to that format option. Do not combine with formatKind/formatParams.
          */
         creativeFormatId?: string;
         /**

@@ -17713,7 +17713,7 @@ class SaveCreativeInput(TypedDict):
     formatOptionRef: NotRequired[SaveCreativeInputFormatOptionRefScopePublisher | SaveCreativeInputFormatOptionRefScopeProduct]
     '\n    Canonical format option; derived from creativeFormatId when supplied.\n    '
     creativeFormatId: NotRequired[str]
-    '\n    Signed product-bound selection. Do not combine with formatKind/formatParams.\n    '
+    '\n    Signed product-bound selection. With campaignId, pins the Creative to that format option. Do not combine with formatKind/formatParams.\n    '
     assets: NotRequired[list[SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST | SaveCreativeInputAssetsItemAssetTypeDisplayTag]]
     '\n    Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.\n    '
     sourceAssetRef: NotRequired[str]
