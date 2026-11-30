@@ -12350,6 +12350,22 @@ export type GetStatusResponses = {
                  */
                 recentReady: boolean;
             };
+            /**
+             * The name and logo of the account's organisation, read from its verified domain's brand.json. Present only when it has them; the Prime shows it.
+             */
+            brandIdentity?: {
+                brandRef: {
+                    domain: string;
+                    brand_id?: string;
+                    [key: string]: unknown;
+                };
+                name: string | null;
+                logoUrl: string | null;
+                manifestUrl: string | null;
+                source: 'saved_brand_link' | 'brand_json' | 'hosted' | null;
+                grantsAuthority: false;
+                editingSupported: false;
+            };
             presence?: Array<{
                 name: string;
                 lastSeenAt: string;

@@ -8502,6 +8502,8 @@ class GetStatusResult(TypedDict):
     agent: NotRequired[GetStatusResultAgentValue | None]
     creativeHistory: NotRequired[GetStatusResultCreativeHistory]
     '\n    Summary of the account\'s creative history; absent when the switch is off or there is none.\n    '
+    brandIdentity: NotRequired[GetStatusResultBrandIdentity]
+    '\n    The name and logo of the account\'s organisation, read from its verified domain\'s brand.json. Present only when it has them; the Prime shows it.\n    '
     presence: NotRequired[list[GetStatusResultPresenceItem]]
     phase: NotRequired[str]
     '\n    Use goLive and checks from the seller readiness include. Removed on or after 14 December 2026.\n    '
@@ -8637,6 +8639,19 @@ class GetStatusResultBlockersItem(TypedDict):
     why: NotRequired[str]
     effect: NotRequired[str]
     fix: NotRequired[str]
+
+class GetStatusResultBrandIdentity(TypedDict):
+    brandRef: GetStatusResultBrandIdentityBrandRef
+    name: str | None
+    logoUrl: str | None
+    manifestUrl: str | None
+    source: Literal["saved_brand_link", "brand_json", "hosted"] | None
+    grantsAuthority: Literal[False]
+    editingSupported: Literal[False]
+
+class GetStatusResultBrandIdentityBrandRef(TypedDict):
+    domain: str
+    brand_id: NotRequired[str]
 
 class GetStatusResultCaller(TypedDict):
     apps: list[GetStatusResultCallerAppsItem]

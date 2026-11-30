@@ -41062,6 +41062,59 @@ paths:
                           - recentReady
                         additionalProperties: false
                         description: Summary of the account's creative history; absent when the switch is off or there is none.
+                      brandIdentity:
+                        description: >-
+                          The name and logo of the account's organisation, read from its verified domain's brand.json.
+                          Present only when it has them; the Prime shows it.
+                        type: object
+                        properties:
+                          brandRef:
+                            type: object
+                            properties:
+                              domain:
+                                type: string
+                                pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
+                              brand_id:
+                                type: string
+                                pattern: ^[a-z0-9_]+$
+                            required:
+                              - domain
+                            additionalProperties: {}
+                          name:
+                            type:
+                              - string
+                              - 'null'
+                          logoUrl:
+                            type:
+                              - string
+                              - 'null'
+                          manifestUrl:
+                            type:
+                              - string
+                              - 'null'
+                          source:
+                            anyOf:
+                              - type: string
+                                enum:
+                                  - saved_brand_link
+                                  - brand_json
+                                  - hosted
+                              - type: 'null'
+                          grantsAuthority:
+                            type: boolean
+                            const: false
+                          editingSupported:
+                            type: boolean
+                            const: false
+                        required:
+                          - brandRef
+                          - name
+                          - logoUrl
+                          - manifestUrl
+                          - source
+                          - grantsAuthority
+                          - editingSupported
+                        additionalProperties: false
                       presence:
                         maxItems: 50
                         type: array
