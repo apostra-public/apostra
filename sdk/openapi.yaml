@@ -127836,10 +127836,8 @@ components:
             type: object
             properties:
               text:
-                type: string
-                minLength: 1
-                maxLength: 1000
                 description: Disclaimer text.
+                $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedDisclaimersItemText'
               context:
                 description: Disclaimer context.
                 type: string
@@ -127852,6 +127850,37 @@ components:
             required:
               - text
             additionalProperties: false
+        rejected:
+          description: >-
+            Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes
+            nothing.
+          type: object
+          properties:
+            attributes:
+              description: Rejected attributes.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedRejectedAttributesItem'
+            dos:
+              description: Rejected dos.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedRejectedDosItem'
+            donts:
+              description: Rejected donts.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedRejectedDontsItem'
+            disclaimers:
+              description: Rejected disclaimer texts.
+              maxItems: 20
+              type: array
+              items:
+                $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedRejectedDisclaimersItem'
+          additionalProperties: false
         pages:
           description: Official pages.
           maxItems: 20
@@ -128061,6 +128090,26 @@ components:
       type: string
       minLength: 1
       maxLength: 300
+    save_advertiser_request_AdvertiserBrandProfileStatedDisclaimersItemText:
+      type: string
+      minLength: 1
+      maxLength: 1000
+    save_advertiser_request_AdvertiserBrandProfileStatedRejectedAttributesItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_advertiser_request_AdvertiserBrandProfileStatedRejectedDosItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_advertiser_request_AdvertiserBrandProfileStatedRejectedDontsItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_advertiser_request_AdvertiserBrandProfileStatedRejectedDisclaimersItem:
+      type: string
+      minLength: 1
+      maxLength: 1000
     save_advertiser_success_AgentApprovalRequired:
       type: object
       properties:
