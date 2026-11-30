@@ -21587,7 +21587,7 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStated = {
         /**
          * Disclaimer text.
          */
-        text: string;
+        text: SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText;
         /**
          * Disclaimer context.
          */
@@ -21597,6 +21597,27 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStated = {
          */
         required?: boolean;
     }>;
+    /**
+     * Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.
+     */
+    rejected?: {
+        /**
+         * Rejected attributes.
+         */
+        attributes?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem>;
+        /**
+         * Rejected dos.
+         */
+        dos?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDosItem>;
+        /**
+         * Rejected donts.
+         */
+        donts?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDontsItem>;
+        /**
+         * Rejected disclaimer texts.
+         */
+        disclaimers?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem>;
+    };
     /**
      * Official pages.
      */
@@ -21644,6 +21665,16 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvena
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceExt = {
     [key: string]: unknown;
 };
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText = string;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem = string;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem = string;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDontsItem = string;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDosItem = string;
 
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceAttributesItem = string;
 

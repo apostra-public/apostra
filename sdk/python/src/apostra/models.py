@@ -12756,6 +12756,8 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStated(TypedDict):
     '\n    Banned copy terms.\n    '
     disclaimers: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem]]
     '\n    Copy disclaimers.\n    '
+    rejected: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejected]
+    '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
     pages: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
     statedAbsence: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedStatedAbsence]
@@ -12896,7 +12898,7 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWat
 SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem(TypedDict):
-    text: str
+    text: SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText
     '\n    Disclaimer text.\n    '
     context: NotRequired[str]
     '\n    Disclaimer context.\n    '
@@ -12904,6 +12906,8 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem(TypedDict
     '\n    Required disclaimer.\n    '
 
 SaveAdvertiserInputBrandProfileStatedDisclaimersItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText: TypeAlias = str
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem(TypedDict):
     platform: str
@@ -12916,6 +12920,24 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem(TypedDict):
     '\n    Page name.\n    '
 
 SaveAdvertiserInputBrandProfileStatedPagesItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedRejected(TypedDict):
+    attributes: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem]]
+    '\n    Rejected attributes.\n    '
+    dos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDosItem]]
+    '\n    Rejected dos.\n    '
+    donts: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDontsItem]]
+    '\n    Rejected donts.\n    '
+    disclaimers: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem]]
+    '\n    Rejected disclaimer texts.\n    '
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDontsItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDosItem: TypeAlias = str
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedStatedAbsence(TypedDict):
     kit: NotRequired[bool]
