@@ -57914,6 +57914,178 @@ paths:
                           - message
                           - approval
                         additionalProperties: false
+                      - type: object
+                        properties:
+                          serverTime:
+                            $ref: '#/components/schemas/save_campaign_success_ServerTime'
+                          campaign:
+                            $ref: '#/components/schemas/save_campaign_success_Campaign'
+                          partialWrite:
+                            $ref: '#/components/schemas/save_campaign_success_PartialWrite'
+                          priorSteps:
+                            $ref: '#/components/schemas/save_campaign_success_PriorSteps'
+                          takenOver:
+                            description: 'Set when this write took over a synced campaign: now managed through Apostra, same ids.'
+                            $ref: '#/components/schemas/save_campaign_success_TakenOver'
+                          membership:
+                            $ref: '#/components/schemas/save_campaign_success_Membership'
+                          execution:
+                            $ref: '#/components/schemas/save_campaign_success_Execution'
+                          warnings:
+                            $ref: '#/components/schemas/save_campaign_success_Warnings'
+                          skippedSellerAccountIds:
+                            description: The seller Account ids of the sellers in the list. Send them as sellerAccountIds.
+                            $ref: '#/components/schemas/save_campaign_success_SkippedSellerAccountIds'
+                          propertyListAttachment:
+                            $ref: '#/components/schemas/save_campaign_success_PropertyListAttachment'
+                          propertyListClear:
+                            $ref: '#/components/schemas/save_campaign_success_PropertyListClear'
+                          campaignPropertyLists:
+                            $ref: '#/components/schemas/save_campaign_success_CampaignPropertyLists'
+                          creativeResync:
+                            $ref: '#/components/schemas/save_campaign_success_CreativeResync'
+                          deprecationNotice:
+                            $ref: '#/components/schemas/save_campaign_success_DeprecationNotice'
+                          mediaBuys:
+                            type: array
+                            items:
+                              oneOf:
+                                - type: object
+                                  properties:
+                                    mediaBuyId:
+                                      type: string
+                                    outcome:
+                                      type: string
+                                      const: paused
+                                  required:
+                                    - mediaBuyId
+                                    - outcome
+                                  additionalProperties: false
+                                - type: object
+                                  properties:
+                                    mediaBuyId:
+                                      type: string
+                                    outcome:
+                                      type: string
+                                      const: pause_requested
+                                    pauseRequestedAt:
+                                      type: string
+                                    byHand:
+                                      type: boolean
+                                      const: true
+                                  required:
+                                    - mediaBuyId
+                                    - outcome
+                                  additionalProperties: false
+                          action:
+                            type: string
+                            const: pause_requested
+                          pendingChange:
+                            type: object
+                            properties:
+                              status:
+                                type: string
+                                const: PAUSED
+                              pendingAt:
+                                type: string
+                                const: salesagent
+                              pauseRequestedAt:
+                                type: string
+                            required:
+                              - status
+                              - pendingAt
+                            additionalProperties: false
+                        required:
+                          - campaign
+                          - mediaBuys
+                          - action
+                          - pendingChange
+                        additionalProperties:
+                          $ref: '#/components/schemas/save_campaign_success_Value'
+                      - type: object
+                        properties:
+                          serverTime:
+                            $ref: '#/components/schemas/save_campaign_success_ServerTime'
+                          campaign:
+                            $ref: '#/components/schemas/save_campaign_success_Campaign'
+                          partialWrite:
+                            $ref: '#/components/schemas/save_campaign_success_PartialWrite'
+                          priorSteps:
+                            $ref: '#/components/schemas/save_campaign_success_PriorSteps'
+                          takenOver:
+                            description: 'Set when this write took over a synced campaign: now managed through Apostra, same ids.'
+                            $ref: '#/components/schemas/save_campaign_success_TakenOver'
+                          membership:
+                            $ref: '#/components/schemas/save_campaign_success_Membership'
+                          execution:
+                            $ref: '#/components/schemas/save_campaign_success_Execution'
+                          warnings:
+                            $ref: '#/components/schemas/save_campaign_success_Warnings'
+                          skippedSellerAccountIds:
+                            description: The seller Account ids of the sellers in the list. Send them as sellerAccountIds.
+                            $ref: '#/components/schemas/save_campaign_success_SkippedSellerAccountIds'
+                          propertyListAttachment:
+                            $ref: '#/components/schemas/save_campaign_success_PropertyListAttachment'
+                          propertyListClear:
+                            $ref: '#/components/schemas/save_campaign_success_PropertyListClear'
+                          campaignPropertyLists:
+                            $ref: '#/components/schemas/save_campaign_success_CampaignPropertyLists'
+                          creativeResync:
+                            $ref: '#/components/schemas/save_campaign_success_CreativeResync'
+                          deprecationNotice:
+                            $ref: '#/components/schemas/save_campaign_success_DeprecationNotice'
+                          mediaBuys:
+                            type: array
+                            items:
+                              oneOf:
+                                - type: object
+                                  properties:
+                                    mediaBuyId:
+                                      type: string
+                                    outcome:
+                                      type: string
+                                      const: resumed
+                                  required:
+                                    - mediaBuyId
+                                    - outcome
+                                  additionalProperties: false
+                                - type: object
+                                  properties:
+                                    mediaBuyId:
+                                      type: string
+                                    outcome:
+                                      type: string
+                                      const: resume_requested
+                                    byHand:
+                                      type: boolean
+                                      const: true
+                                  required:
+                                    - mediaBuyId
+                                    - outcome
+                                  additionalProperties: false
+                          action:
+                            type: string
+                            const: resume_requested
+                          pendingChange:
+                            type: object
+                            properties:
+                              status:
+                                type: string
+                                const: ACTIVE
+                              pendingAt:
+                                type: string
+                                const: salesagent
+                            required:
+                              - status
+                              - pendingAt
+                            additionalProperties: false
+                        required:
+                          - campaign
+                          - mediaBuys
+                          - action
+                          - pendingChange
+                        additionalProperties:
+                          $ref: '#/components/schemas/save_campaign_success_Value'
                   error:
                     type: 'null'
                 required:

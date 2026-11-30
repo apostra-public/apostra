@@ -27439,6 +27439,106 @@ export type SaveCampaignResponses = {
                 email: string | null;
             }>;
             serverTime?: string;
+        } | {
+            serverTime?: SaveCampaignSuccessServerTime;
+            campaign: SaveCampaignSuccessCampaign;
+            partialWrite?: SaveCampaignSuccessPartialWrite;
+            priorSteps?: SaveCampaignSuccessPriorSteps;
+            /**
+             * Set when this write took over a synced campaign: now managed through Apostra, same ids.
+             */
+            takenOver?: SaveCampaignSuccessTakenOver;
+            membership?: SaveCampaignSuccessMembership;
+            execution?: SaveCampaignSuccessExecution;
+            warnings?: SaveCampaignSuccessWarnings;
+            /**
+             * The seller Account ids of the sellers in the list. Send them as sellerAccountIds.
+             */
+            skippedSellerAccountIds?: SaveCampaignSuccessSkippedSellerAccountIds;
+            propertyListAttachment?: SaveCampaignSuccessPropertyListAttachment;
+            propertyListClear?: SaveCampaignSuccessPropertyListClear;
+            campaignPropertyLists?: SaveCampaignSuccessCampaignPropertyLists;
+            creativeResync?: SaveCampaignSuccessCreativeResync;
+            deprecationNotice?: SaveCampaignSuccessDeprecationNotice;
+            mediaBuys: Array<{
+                mediaBuyId: string;
+                outcome: 'paused';
+                pauseRequestedAt?: never;
+                byHand?: never;
+            } | {
+                mediaBuyId: string;
+                outcome: 'pause_requested';
+                pauseRequestedAt?: string;
+                byHand?: true;
+            }>;
+            action: 'pause_requested';
+            pendingChange: {
+                status: 'PAUSED';
+                pendingAt: 'salesagent';
+                pauseRequestedAt?: string;
+            };
+            [key: string]: SaveCampaignSuccessValue | SaveCampaignSuccessServerTime | SaveCampaignSuccessCampaign | SaveCampaignSuccessPartialWrite | SaveCampaignSuccessPriorSteps | SaveCampaignSuccessTakenOver | SaveCampaignSuccessMembership | SaveCampaignSuccessExecution | SaveCampaignSuccessWarnings | SaveCampaignSuccessSkippedSellerAccountIds | SaveCampaignSuccessPropertyListAttachment | SaveCampaignSuccessPropertyListClear | SaveCampaignSuccessCampaignPropertyLists | SaveCampaignSuccessCreativeResync | SaveCampaignSuccessDeprecationNotice | Array<{
+                mediaBuyId: string;
+                outcome: 'paused';
+                pauseRequestedAt?: never;
+                byHand?: never;
+            } | {
+                mediaBuyId: string;
+                outcome: 'pause_requested';
+                pauseRequestedAt?: string;
+                byHand?: true;
+            }> | 'pause_requested' | {
+                status: 'PAUSED';
+                pendingAt: 'salesagent';
+                pauseRequestedAt?: string;
+            } | undefined;
+        } | {
+            serverTime?: SaveCampaignSuccessServerTime;
+            campaign: SaveCampaignSuccessCampaign;
+            partialWrite?: SaveCampaignSuccessPartialWrite;
+            priorSteps?: SaveCampaignSuccessPriorSteps;
+            /**
+             * Set when this write took over a synced campaign: now managed through Apostra, same ids.
+             */
+            takenOver?: SaveCampaignSuccessTakenOver;
+            membership?: SaveCampaignSuccessMembership;
+            execution?: SaveCampaignSuccessExecution;
+            warnings?: SaveCampaignSuccessWarnings;
+            /**
+             * The seller Account ids of the sellers in the list. Send them as sellerAccountIds.
+             */
+            skippedSellerAccountIds?: SaveCampaignSuccessSkippedSellerAccountIds;
+            propertyListAttachment?: SaveCampaignSuccessPropertyListAttachment;
+            propertyListClear?: SaveCampaignSuccessPropertyListClear;
+            campaignPropertyLists?: SaveCampaignSuccessCampaignPropertyLists;
+            creativeResync?: SaveCampaignSuccessCreativeResync;
+            deprecationNotice?: SaveCampaignSuccessDeprecationNotice;
+            mediaBuys: Array<{
+                mediaBuyId: string;
+                outcome: 'resumed';
+                byHand?: never;
+            } | {
+                mediaBuyId: string;
+                outcome: 'resume_requested';
+                byHand?: true;
+            }>;
+            action: 'resume_requested';
+            pendingChange: {
+                status: 'ACTIVE';
+                pendingAt: 'salesagent';
+            };
+            [key: string]: SaveCampaignSuccessValue | SaveCampaignSuccessServerTime | SaveCampaignSuccessCampaign | SaveCampaignSuccessPartialWrite | SaveCampaignSuccessPriorSteps | SaveCampaignSuccessTakenOver | SaveCampaignSuccessMembership | SaveCampaignSuccessExecution | SaveCampaignSuccessWarnings | SaveCampaignSuccessSkippedSellerAccountIds | SaveCampaignSuccessPropertyListAttachment | SaveCampaignSuccessPropertyListClear | SaveCampaignSuccessCampaignPropertyLists | SaveCampaignSuccessCreativeResync | SaveCampaignSuccessDeprecationNotice | Array<{
+                mediaBuyId: string;
+                outcome: 'resumed';
+                byHand?: never;
+            } | {
+                mediaBuyId: string;
+                outcome: 'resume_requested';
+                byHand?: true;
+            }> | 'resume_requested' | {
+                status: 'ACTIVE';
+                pendingAt: 'salesagent';
+            } | undefined;
         };
         error: null;
     };
