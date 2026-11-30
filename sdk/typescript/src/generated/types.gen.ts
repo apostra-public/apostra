@@ -1042,6 +1042,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -1334,6 +1342,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -1628,6 +1644,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -1916,6 +1940,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -2206,6 +2238,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -2501,6 +2541,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -2794,6 +2842,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -3080,6 +3136,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -3370,6 +3434,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -3661,6 +3733,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -3951,6 +4031,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -4240,6 +4328,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -4531,6 +4627,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -4820,6 +4924,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -5114,6 +5226,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -5406,6 +5526,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -5700,6 +5828,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -5992,6 +6128,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -6286,6 +6430,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -6576,6 +6728,14 @@ export type GetData = {
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
         /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -6865,6 +7025,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -7158,6 +7326,14 @@ export type GetData = {
          * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
          */
         eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */

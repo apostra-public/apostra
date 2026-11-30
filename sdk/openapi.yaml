@@ -2104,6 +2104,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -3639,6 +3651,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -5149,6 +5173,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -6644,6 +6680,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -8140,6 +8188,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -9643,6 +9703,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -11145,6 +11217,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -12531,6 +12615,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -14029,6 +14125,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -15525,6 +15633,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -16914,6 +17034,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -18303,6 +18435,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -19799,6 +19943,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -21295,6 +21451,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -22796,6 +22964,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -24297,6 +24477,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -25798,6 +25990,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -27299,6 +27503,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -28801,6 +29017,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -30190,6 +30418,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -31579,6 +31819,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -33080,6 +33332,18 @@ paths:
                           - amendment
                           - system
                           - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
