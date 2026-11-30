@@ -29943,7 +29943,7 @@ export type SaveCreativeData = {
             publisher_domain?: never;
         };
         /**
-         * Signed product-bound selection. With campaignId, pins the Creative to that format option. Do not combine with formatKind/formatParams.
+         * Signed selection. With campaignId, pins the Creative to that format option: read it from search kind creative_format, filter.campaignId; ask if several fit. Not with formatKind/formatParams.
          */
         creativeFormatId?: string;
         /**
@@ -61635,7 +61635,7 @@ export type UploadCreativeAssetResponses = {
                  */
                 creative_name?: string;
                 /**
-                 * Copy fields every image format of the campaign's products requires; a save without one is refused.
+                 * Deprecated: read format slots with search kind creative_format, filter.campaignId. Copy all campaign image formats require.
                  */
                 required_authored_fields: Array<'headline' | 'primary_text' | 'cta' | 'brand_name'>;
             };
