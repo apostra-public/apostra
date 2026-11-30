@@ -27630,7 +27630,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -27708,7 +27708,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -28006,7 +28006,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -28084,7 +28084,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -28312,7 +28312,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -28390,7 +28390,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -28647,7 +28647,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -28725,7 +28725,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -29029,7 +29029,7 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -29107,7 +29107,7 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -29373,7 +29373,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -29451,7 +29451,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -29729,7 +29729,7 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -29807,7 +29807,7 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -30107,7 +30107,7 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -30185,7 +30185,7 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -30447,7 +30447,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -30525,7 +30525,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -30787,7 +30787,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -30865,7 +30865,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -31091,7 +31091,7 @@ class SearchInputKindCreativeFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -31169,7 +31169,7 @@ class SearchInputKindCreativeFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -31517,7 +31517,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -31595,7 +31595,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -31961,7 +31961,7 @@ class SearchInputKindProposalFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -32039,7 +32039,7 @@ class SearchInputKindProposalFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]
@@ -32303,7 +32303,7 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
+    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
     tags: NotRequired[list[str]]
     '\n    creative_asset: assets carrying every tag.\n    '
     collectionIds: NotRequired[list[str]]
@@ -32381,7 +32381,7 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     market: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
     channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.\n    '
+    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
     countries: NotRequired[list[str]]
     '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
     selectedPosture: NotRequired[list[str]]

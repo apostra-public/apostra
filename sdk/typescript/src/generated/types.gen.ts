@@ -47008,7 +47008,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -47164,7 +47164,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -47676,7 +47676,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -47832,7 +47832,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -48425,7 +48425,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -48581,7 +48581,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -49089,7 +49089,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -49245,7 +49245,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -49750,7 +49750,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -49906,7 +49906,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -50414,7 +50414,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -50570,7 +50570,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -51078,7 +51078,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -51234,7 +51234,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -51898,7 +51898,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -52054,7 +52054,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -52732,7 +52732,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -52888,7 +52888,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -53485,7 +53485,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -53641,7 +53641,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -54152,7 +54152,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -54308,7 +54308,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -54820,7 +54820,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -54976,7 +54976,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -55488,7 +55488,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -55644,7 +55644,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -56156,7 +56156,7 @@ export type SearchData = {
              */
             assetId?: string;
             /**
-             * Creative: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
+             * Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.
              */
             assetType?: 'IMAGE' | 'VIDEO' | 'AUDIO' | 'HTML' | 'JAVASCRIPT' | 'CSS' | 'TEXT' | 'URL' | 'VAST' | 'DAAST' | 'ZIP' | 'FONT' | 'LOGO' | 'DOCUMENT';
             /**
@@ -56312,7 +56312,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
