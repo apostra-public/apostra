@@ -66281,6 +66281,7 @@ paths:
                       - $ref: '#/components/schemas/save_material_success_SaveMaterialSuccessReused'
                       - $ref: '#/components/schemas/save_material_success_SaveMaterialSuccessDiscarded'
                       - $ref: '#/components/schemas/save_material_success_SaveMaterialSuccessArchived'
+                      - $ref: '#/components/schemas/save_material_success_SaveMaterialSuccessRestored'
                       - $ref: '#/components/schemas/save_material_success_SaveMaterialSuccessRateCardCommitted'
                       - $ref: '#/components/schemas/save_material_success_SaveMaterialSuccessRateCardPreviewed'
                       - $ref: '#/components/schemas/save_material_success_SaveMaterialSuccessAvailsPreviewed'
@@ -140117,9 +140118,30 @@ components:
         processingState:
           type: string
         archivedAt:
-          type:
-            - string
-            - 'null'
+          type: string
+      required:
+        - outcome
+        - materialId
+        - sourceRevision
+        - processingState
+        - archivedAt
+      additionalProperties: {}
+    save_material_success_SaveMaterialSuccessRestored:
+      type: object
+      properties:
+        outcome:
+          type: string
+          const: restored
+        materialId:
+          type: string
+        sourceRevision:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        processingState:
+          type: string
+        archivedAt:
+          type: 'null'
       required:
         - outcome
         - materialId

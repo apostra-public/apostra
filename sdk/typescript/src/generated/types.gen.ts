@@ -36088,7 +36088,7 @@ export type SaveMaterialResponses = {
      * Typed operation result
      */
     200: {
-        data: SaveMaterialSuccessSaveMaterialSuccessSaved | SaveMaterialSuccessSaveMaterialSuccessReused | SaveMaterialSuccessSaveMaterialSuccessDiscarded | SaveMaterialSuccessSaveMaterialSuccessArchived | SaveMaterialSuccessSaveMaterialSuccessRateCardCommitted | SaveMaterialSuccessSaveMaterialSuccessRateCardPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsCommitted | SaveMaterialSuccessSaveMaterialSuccessProductSheetCommitted | SaveMaterialSuccessSaveMaterialSuccessSellerAccountFeedCommitted | SaveMaterialSuccessSaveMaterialSuccessWholesalePricingAlreadyLive | SaveMaterialSuccessSaveMaterialSuccessSavedWithRateCard | SaveMaterialSuccessSaveMaterialSuccessReconciled | SaveMaterialSuccessSaveMaterialSuccessCandidatesDecided | SaveMaterialSuccessSaveMaterialSuccessUnitsMarked | SaveMaterialSuccessSaveMaterialSuccessApprovalRequired;
+        data: SaveMaterialSuccessSaveMaterialSuccessSaved | SaveMaterialSuccessSaveMaterialSuccessReused | SaveMaterialSuccessSaveMaterialSuccessDiscarded | SaveMaterialSuccessSaveMaterialSuccessArchived | SaveMaterialSuccessSaveMaterialSuccessRestored | SaveMaterialSuccessSaveMaterialSuccessRateCardCommitted | SaveMaterialSuccessSaveMaterialSuccessRateCardPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsCommitted | SaveMaterialSuccessSaveMaterialSuccessProductSheetCommitted | SaveMaterialSuccessSaveMaterialSuccessSellerAccountFeedCommitted | SaveMaterialSuccessSaveMaterialSuccessWholesalePricingAlreadyLive | SaveMaterialSuccessSaveMaterialSuccessSavedWithRateCard | SaveMaterialSuccessSaveMaterialSuccessReconciled | SaveMaterialSuccessSaveMaterialSuccessCandidatesDecided | SaveMaterialSuccessSaveMaterialSuccessUnitsMarked | SaveMaterialSuccessSaveMaterialSuccessApprovalRequired;
         error: null;
     };
     /**
@@ -36127,7 +36127,7 @@ export type SaveMaterialSuccessSaveMaterialSuccessArchived = {
     materialId: string;
     sourceRevision: number;
     processingState: string;
-    archivedAt: string | null;
+    archivedAt: string;
     [key: string]: unknown;
 };
 
@@ -36332,6 +36332,15 @@ export type SaveMaterialSuccessSaveMaterialSuccessReconciled = {
 };
 
 export type SaveMaterialSuccessSaveMaterialSuccessReconciledMaterialReceipt = {
+    [key: string]: unknown;
+};
+
+export type SaveMaterialSuccessSaveMaterialSuccessRestored = {
+    outcome: 'restored';
+    materialId: string;
+    sourceRevision: number;
+    processingState: string;
+    archivedAt: null;
     [key: string]: unknown;
 };
 
