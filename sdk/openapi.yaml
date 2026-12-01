@@ -125082,6 +125082,14 @@ components:
             - verdict_cutoff
             - pools
           additionalProperties: false
+        totals:
+          type: array
+          items:
+            $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotal'
+          description: >-
+            The figures of every creative in scope, summed per currency, before the spend floor and the page cut them:
+            the rows are the ranked part of this whole. Rates are derived from the sums, as a row’s are. One entry per
+            currency; an amount in one currency is never added to another.
         rows:
           type: array
           items:
@@ -125093,8 +125101,47 @@ components:
         - min_spend
         - below_min_spend
         - by_creative_truncated
+        - totals
         - rows
       additionalProperties: false
+    get_delivery_success_CampaignCreativeRollupTotal:
+      type: object
+      properties:
+        impressions:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalImpressions'
+        spend:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalSpend'
+        clicks:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalClicks'
+        ctr:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalCtr'
+        conversions:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalConversions'
+        conversion_value:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalConversionValue'
+        views:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalViews'
+        completed_views:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalCompletedViews'
+        cpm:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalCpm'
+        cost_per_click:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalCostPerClick'
+        cost_per_acquisition:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalCostPerAcquisition'
+        roas:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalRoas'
+        currency:
+          type:
+            - string
+            - 'null'
+        creative_count:
+          type: number
+      required:
+        - currency
+        - creative_count
+      additionalProperties:
+        $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupTotalValue'
     get_delivery_success_CampaignCreativeRollupRow:
       type: object
       properties:
@@ -125144,6 +125191,24 @@ components:
         creative_in_library:
           description: true only when every creative in the row is.
           type: boolean
+        placements:
+          description: >-
+            The placements the row's packages bought, as AdCP placement references (the union of each package's
+            committed placement_selection, at most 20, read from the first 200 packages in id order when the creative
+            ran in more). Absent when no package states a selection: the platform chose, or the buy was never read back.
+            The creative itself carries no placement.
+          type: array
+          items:
+            type: object
+            properties:
+              publisher_domain:
+                type: string
+                pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
+              placement_id:
+                type: string
+            required:
+              - placement_id
+            additionalProperties: {}
         ranked_value:
           description: >-
             The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the
@@ -127489,6 +127554,44 @@ components:
       type: number
       minimum: 0
     get_delivery_success_CampaignCreativeDeliveryValue: {}
+    get_delivery_success_CampaignCreativeRollupTotalImpressions:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalSpend:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalClicks:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalCtr:
+      type: number
+      minimum: 0
+      maximum: 1
+    get_delivery_success_CampaignCreativeRollupTotalConversions:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalConversionValue:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalViews:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalCompletedViews:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalCpm:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalCostPerClick:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalCostPerAcquisition:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalRoas:
+      type: number
+      minimum: 0
+    get_delivery_success_CampaignCreativeRollupTotalValue: {}
     get_delivery_success_CampaignCreativeRollupRowImpressions:
       type: number
       minimum: 0
