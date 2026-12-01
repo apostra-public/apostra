@@ -17473,6 +17473,8 @@ class SaveConnectionInputAdvertiserMappingCampaignSync(TypedDict):
     '\n    true: this advertiser owns the account synced campaigns; they move from the current owner. false is refused.\n    '
     claimPattern: NotRequired[str | None]
     '\n    Claim campaign names ignoring case. Without *, matches anywhere; with *, a whole-name glob. Send null to remove.\n    '
+    namePrefix: NotRequired[str | None]
+    '\n    Text put once at the start of the name of campaigns Apostra creates for this advertiser on this ad account. Send null to remove.\n    '
     assignments: NotRequired[list[SaveConnectionInputAdvertiserMappingCampaignSyncAssignmentsItem]]
     '\n    Explicit campaign assignments override name patterns.\n    '
     dryRun: NotRequired[bool]
