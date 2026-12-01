@@ -47677,7 +47677,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -48345,7 +48345,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -48426,7 +48426,7 @@ export type SearchData = {
             advertiserId?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -49094,7 +49094,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -49758,7 +49758,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -50419,7 +50419,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -51083,7 +51083,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -51747,7 +51747,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -51820,7 +51820,7 @@ export type SearchData = {
             status?: 'PENDING' | 'ACTIVE' | 'DISABLED' | 'pending' | 'approved' | 'rejected' | 'revoked' | 'OPEN' | 'IN_PROGRESS' | 'BLOCKED' | 'COMPLETED' | 'CANCELLED' | 'ARCHIVED' | 'ALL' | 'open' | 'closed' | 'drafting' | 'refining' | 'evaluating' | 'finalized' | 'sent' | 'applied' | 'waiting_approval' | 'blocked';
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -51896,7 +51896,7 @@ export type SearchData = {
             status?: 'PENDING' | 'ACTIVE' | 'DISABLED' | 'pending' | 'approved' | 'rejected' | 'revoked' | 'OPEN' | 'IN_PROGRESS' | 'BLOCKED' | 'COMPLETED' | 'CANCELLED' | 'ARCHIVED' | 'ALL' | 'open' | 'closed' | 'drafting' | 'refining' | 'evaluating' | 'finalized' | 'sent' | 'applied' | 'waiting_approval' | 'blocked';
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -52567,7 +52567,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -52660,7 +52660,7 @@ export type SearchData = {
             environmentType?: 'BROWSER' | 'VIDEO_PLAYER';
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -52732,7 +52732,7 @@ export type SearchData = {
             countries?: Array<string>;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -53401,7 +53401,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -53486,7 +53486,7 @@ export type SearchData = {
             names?: Array<string>;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -54154,7 +54154,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -54821,7 +54821,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -55489,7 +55489,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -56157,7 +56157,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**
@@ -56825,7 +56825,7 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds account and member.
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
          */
         cursor?: string;
         /**

@@ -79935,8 +79935,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -82040,8 +82040,8 @@ paths:
                         - advertiserId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -82906,8 +82906,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -85009,8 +85009,8 @@ paths:
                         - campaignId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -87104,8 +87104,8 @@ paths:
                         - campaignId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -89193,8 +89193,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -91287,8 +91287,8 @@ paths:
                         - campaignId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -93385,8 +93385,8 @@ paths:
                         - advertiserId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -94269,8 +94269,8 @@ paths:
                         - campaignId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -95156,8 +95156,8 @@ paths:
                         - advertiserId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -97258,8 +97258,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -98138,8 +98138,8 @@ paths:
                         - selectorType
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -98991,8 +98991,8 @@ paths:
                       not: {}
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -101093,8 +101093,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -101972,8 +101972,8 @@ paths:
                         - system
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -104076,8 +104076,8 @@ paths:
                         - advertiserId
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -106176,8 +106176,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -108275,8 +108275,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -110374,8 +110374,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
@@ -112474,8 +112474,8 @@ paths:
                       additionalProperties: false
                     cursor:
                       description: >-
-                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kinds
-                        account and member.
+                        A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind
+                        account.
                       type: string
                     limit:
                       description: Results per page, default 50. A value above a kind page maximum is capped to it.
