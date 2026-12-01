@@ -19558,7 +19558,7 @@ export type RequestProposalsResponses = {
                  */
                 sellerAccountId?: RequestProposalsSuccessPerSellerItemSellerAccountId;
                 sellerName?: string;
-                status: 'quoted' | 'products' | 'failed';
+                status: 'quoted' | 'products' | 'failed' | 'skipped';
                 proposalIds?: Array<string>;
                 productQueryId?: string;
                 products?: Array<{
@@ -19793,7 +19793,7 @@ export type RequestProposalsResponses = {
                     sellerName?: string;
                     reason: 'channel_mismatch' | 'not_transactable' | 'wholesale_only';
                     sellerChannels: Array<string>;
-                    skipCode?: 'account_requests_blocked' | 'go_live_blocked' | 'advertiser_not_accessible' | 'seller_unavailable_to_buyers';
+                    skipCode?: 'advertiser_not_accessible' | 'seller_unavailable_to_buyers' | 'account_requests_blocked' | 'go_live_blocked' | 'account_resolution_failed' | 'no_connected_agent' | 'no_source_attempted' | 'coverage_mismatch' | 'account_not_connected' | 'reauthorization_required' | 'credential_unavailable' | 'account_pending' | 'account_needs_attention' | 'round_predates_account_rule';
                     readinessStatus?: 'seller_unavailable' | 'needs_connection' | 'needs_account_selection' | 'needs_advertiser_mapping' | 'needs_commercial_setup' | 'platform_blocked';
                     accountState?: 'account_pending' | 'account_needs_attention';
                 }>;
@@ -25732,7 +25732,7 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
              */
             sellerAccountId?: SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeSellerAccountId;
             sellerName?: string;
-            status: 'quoted' | 'products' | 'failed';
+            status: 'quoted' | 'products' | 'failed' | 'skipped';
             proposalIds?: Array<string>;
             productQueryId?: string;
             products?: Array<{

@@ -47770,6 +47770,7 @@ paths:
                                 - quoted
                                 - products
                                 - failed
+                                - skipped
                             proposalIds:
                               type: array
                               items:
@@ -48362,10 +48363,20 @@ paths:
                                 skipCode:
                                   type: string
                                   enum:
-                                    - account_requests_blocked
-                                    - go_live_blocked
                                     - advertiser_not_accessible
                                     - seller_unavailable_to_buyers
+                                    - account_requests_blocked
+                                    - go_live_blocked
+                                    - account_resolution_failed
+                                    - no_connected_agent
+                                    - no_source_attempted
+                                    - coverage_mismatch
+                                    - account_not_connected
+                                    - reauthorization_required
+                                    - credential_unavailable
+                                    - account_pending
+                                    - account_needs_attention
+                                    - round_predates_account_rule
                                 readinessStatus:
                                   type: string
                                   enum:
@@ -131939,6 +131950,7 @@ components:
                           - quoted
                           - products
                           - failed
+                          - skipped
                       proposalIds:
                         type: array
                         items:

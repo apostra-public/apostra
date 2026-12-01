@@ -12008,7 +12008,7 @@ class RequestProposalsResultPerSellerItem(TypedDict):
     sellerAccountId: NotRequired[RequestProposalsSuccessPerSellerItemSellerAccountId]
     '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
     sellerName: NotRequired[str]
-    status: Literal["quoted", "products", "failed"]
+    status: Literal["quoted", "products", "failed", "skipped"]
     proposalIds: NotRequired[list[str]]
     productQueryId: NotRequired[str]
     products: NotRequired[list[RequestProposalsResultPerSellerItemProductsItem]]
@@ -12122,7 +12122,7 @@ class RequestProposalsResultSkippedSellersSellersItem(TypedDict):
     sellerName: NotRequired[str]
     reason: Literal["channel_mismatch", "not_transactable", "wholesale_only"]
     sellerChannels: list[str]
-    skipCode: NotRequired[Literal["account_requests_blocked", "go_live_blocked", "advertiser_not_accessible", "seller_unavailable_to_buyers"]]
+    skipCode: NotRequired[Literal["advertiser_not_accessible", "seller_unavailable_to_buyers", "account_requests_blocked", "go_live_blocked", "account_resolution_failed", "no_connected_agent", "no_source_attempted", "coverage_mismatch", "account_not_connected", "reauthorization_required", "credential_unavailable", "account_pending", "account_needs_attention", "round_predates_account_rule"]]
     readinessStatus: NotRequired[Literal["seller_unavailable", "needs_connection", "needs_account_selection", "needs_advertiser_mapping", "needs_commercial_setup", "platform_blocked"]]
     accountState: NotRequired[Literal["account_pending", "account_needs_attention"]]
 
@@ -15338,40 +15338,40 @@ SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeProductsItemSellerAccountId: TypeAl
 
 SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeSellerAccountId: TypeAlias = int
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedInclusionPropertyList(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedInclusionPropertyList(TypedDict):
     filterSupported: bool
     receiptMatchedCount: NotRequired[int]
     receiptUnmatchedCount: NotRequired[int]
     sellerReportedNoMatch: NotRequired[bool]
     incomplete: NotRequired[bool]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindFailed(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindFailed(TypedDict):
     kind: Literal["failed"]
     reasonCode: Literal["timeout", "transport", "protocol"]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindLocalRefusal(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindLocalRefusal(TypedDict):
     kind: Literal["local_refusal"]
     code: str
     message: str
     suggestion: NotRequired[str]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindNoInventoryForRequest(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindNoInventoryForRequest(TypedDict):
     kind: Literal["no_inventory_for_request"]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindNoMatchingProducts(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindNoMatchingProducts(TypedDict):
     kind: Literal["no_matching_products"]
     reason: NotRequired[str]
     suggestions: NotRequired[list[str]]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindReturnedProducts(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindReturnedProducts(TypedDict):
     kind: Literal["returned_products"]
     productCount: int
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindSkipped(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindSkipped(TypedDict):
     kind: Literal["skipped"]
     reasonCode: Literal["coverage", "auth", "eligibility", "advertiser_activation", "account_pending", "account_needs_attention", "round_predates_account_rule"]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItem(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItem(TypedDict):
     productId: str
     name: str
     description: NotRequired[str]
@@ -15391,56 +15391,80 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFai
     overlaySupportCursor: NotRequired[str]
     capabilityDescriptorCursor: NotRequired[str]
     capabilityDescriptorCount: NotRequired[float]
-    overlaySupportCursors: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemOverlaySupportCursorsItem]]
+    overlaySupportCursors: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemOverlaySupportCursorsItem]]
     demographicTargetingUnavailable: NotRequired[bool]
     demographicTargetingUnavailableReason: NotRequired[str]
     demographicTargetingCursorDescriptorsOmitted: NotRequired[float]
     demographicTargetingCursor: NotRequired[str]
-    demographicTargetingCursors: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemDemographicTargetingCursorsItem]]
+    demographicTargetingCursors: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemDemographicTargetingCursorsItem]]
     demographicTargetingExecutable: NotRequired[Literal[False]]
     demographicTargetingExecutionBlocker: NotRequired[str]
     overlaySupport: NotRequired[JsonValue]
     demographicTargeting: NotRequired[JsonValue]
-    resolvedAgeTargeting: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemResolvedAgeTargeting]
+    resolvedAgeTargeting: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemResolvedAgeTargeting]
     goalCoverage: NotRequired[SaveBuyerRfpSuccessProposalGoalCoverage]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemDemographicTargetingCursorsItem(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemDemographicTargetingCursorsItem(TypedDict):
     pagePath: list[str]
     cursor: str
     itemsTotal: NotRequired[float]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemOverlaySupportCursorsItem(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemOverlaySupportCursorsItem(TypedDict):
     pagePath: list[str]
     cursor: str
     itemsTotal: NotRequired[float]
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemResolvedAgeTargeting(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemResolvedAgeTargeting(TypedDict):
     min: NotRequired[int]
     max: NotRequired[int]
     include_unknown: bool
 
-class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedPropertyCoverageItem(TypedDict):
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedPropertyCoverageItem(TypedDict):
     domain: str
     productCount: int
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedInclusionPropertyList: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedInclusionPropertyList
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindFailed: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindFailed
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindLocalRefusal: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindLocalRefusal
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindNoInventoryForRequest: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindNoInventoryForRequest
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindNoMatchingProducts: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindNoMatchingProducts
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindReturnedProducts: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindReturnedProducts
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindSkipped: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindSkipped
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItem: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItem
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemDemographicTargetingCursorsItem: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemDemographicTargetingCursorsItem
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemOverlaySupportCursorsItem: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemOverlaySupportCursorsItem
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItemResolvedAgeTargeting: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemResolvedAgeTargeting
+
+SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedPropertyCoverageItem: TypeAlias = SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedPropertyCoverageItem
 
 class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue(TypedDict):
     sellerAccountId: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeSellerAccountId]
     '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
     sellerName: NotRequired[str]
-    status: Literal["quoted", "products", "failed"]
+    status: Literal["quoted", "products", "failed", "skipped"]
     proposalIds: NotRequired[list[str]]
     productQueryId: NotRequired[str]
-    products: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedProductsItem]]
+    products: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItem]]
     productError: NotRequired[SaveBuyerRfpSuccessProposalRequestSellerError]
     error: NotRequired[SaveBuyerRfpSuccessProposalRequestSellerError]
     proposalIdsTruncated: NotRequired[bool]
-    outcome: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindReturnedProducts | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindNoMatchingProducts | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindNoInventoryForRequest | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindSkipped | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindFailed | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedOutcomeKindLocalRefusal]
-    propertyCoverage: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedPropertyCoverageItem]]
+    outcome: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindReturnedProducts | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindNoMatchingProducts | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindNoInventoryForRequest | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindSkipped | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindFailed | SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedOutcomeKindLocalRefusal]
+    propertyCoverage: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedPropertyCoverageItem]]
     propertyCoverageTotal: NotRequired[int]
     propertyCoverageTruncated: NotRequired[bool]
     filterResult: NotRequired[Literal["no_matching_products", "filtered_out", "partial"]]
     channelExcludedProductCount: NotRequired[int]
-    inclusionPropertyList: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedInclusionPropertyList]
+    inclusionPropertyList: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedInclusionPropertyList]
 
 SaveBuyerRfpSuccessBuyerRfpSellersItemSellerAccountId: TypeAlias = int
 
