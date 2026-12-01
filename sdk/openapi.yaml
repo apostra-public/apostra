@@ -59557,16 +59557,48 @@ paths:
                       description: Mapping link ID.
                       $ref: '#/components/schemas/save_connection_request_AdvertiserMappingLinkId'
                     campaignSync:
-                      description: 'With state mapped: hand the account synced campaigns to this mapped advertiser. Admins only.'
+                      description: >-
+                        With state mapped: change the owner, claims or assignments for this account. Admins only; use
+                        dryRun to preview.
                       type: object
                       properties:
                         owner:
-                          type: boolean
                           description: >-
                             true: this advertiser owns the account synced campaigns; they move from the current owner.
                             false is refused.
-                      required:
-                        - owner
+                          type: boolean
+                        claimPattern:
+                          description: >-
+                            Claim campaign names ignoring case. Without *, matches anywhere; with *, a whole-name glob.
+                            Send null to remove.
+                          type:
+                            - string
+                            - 'null'
+                        assignments:
+                          description: Explicit campaign assignments override name patterns.
+                          maxItems: 500
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              campaignId:
+                                type: string
+                                minLength: 1
+                                maxLength: 200
+                                description: Apostra campaign ID of a live mirrored campaign.
+                              advertiserId:
+                                anyOf:
+                                  - $ref: >-
+                                      #/components/schemas/save_connection_request_AdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId
+                                  - type: 'null'
+                                description: Advertiser with a live link to the account, or null to remove the assignment.
+                            required:
+                              - campaignId
+                              - advertiserId
+                            additionalProperties: false
+                        dryRun:
+                          description: Preview routing without writing; returns at most 500 campaigns and marks truncation.
+                          type: boolean
                       additionalProperties: false
                   required:
                     - advertiserId
@@ -60066,6 +60098,79 @@ paths:
                           - action
                           - object
                           - previousOwner
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          action:
+                            type: string
+                            const: campaign_sync_routing_updated
+                          object:
+                            $ref: '#/components/schemas/save_connection_success_Object'
+                          mutationReceipt:
+                            $ref: '#/components/schemas/save_connection_success_MutationReceipt'
+                        required:
+                          - action
+                          - object
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          action:
+                            type: string
+                            const: campaign_sync_routing_preview
+                          object:
+                            $ref: '#/components/schemas/save_connection_success_Object'
+                          mutationReceipt:
+                            $ref: '#/components/schemas/save_connection_success_MutationReceipt'
+                          campaigns:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                campaignId:
+                                  type: string
+                                name:
+                                  type: string
+                                currentAdvertiserId:
+                                  type: string
+                                advertiserId:
+                                  type: string
+                                reason:
+                                  type: string
+                                  enum:
+                                    - assignment
+                                    - claim_pattern
+                                    - owner
+                                conflict:
+                                  type: array
+                                  items:
+                                    type: string
+                                wouldMove:
+                                  type: boolean
+                              required:
+                                - campaignId
+                                - name
+                                - currentAdvertiserId
+                                - advertiserId
+                                - reason
+                                - wouldMove
+                              additionalProperties: false
+                          total:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
+                          wouldMoveCount:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
+                          truncated:
+                            type: boolean
+                        required:
+                          - action
+                          - object
+                          - campaigns
+                          - total
+                          - wouldMoveCount
+                          - truncated
                         additionalProperties: false
                       - type: object
                         properties:
@@ -136536,6 +136641,9 @@ components:
       type: string
       pattern: ^[1-9]\d*$
     save_connection_request_AdvertiserMappingLinkId:
+      type: string
+      pattern: ^[1-9]\d*$
+    save_connection_request_AdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId:
       type: string
       pattern: ^[1-9]\d*$
     save_connection_request_OwnedLinkAdvertiserId:

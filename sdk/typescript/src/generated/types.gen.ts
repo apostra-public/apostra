@@ -28967,13 +28967,34 @@ export type SaveConnectionData = {
              */
             linkId?: SaveConnectionRequestAdvertiserMappingLinkId;
             /**
-             * With state mapped: hand the account synced campaigns to this mapped advertiser. Admins only.
+             * With state mapped: change the owner, claims or assignments for this account. Admins only; use dryRun to preview.
              */
             campaignSync?: {
                 /**
                  * true: this advertiser owns the account synced campaigns; they move from the current owner. false is refused.
                  */
-                owner: boolean;
+                owner?: boolean;
+                /**
+                 * Claim campaign names ignoring case. Without *, matches anywhere; with *, a whole-name glob. Send null to remove.
+                 */
+                claimPattern?: string | null;
+                /**
+                 * Explicit campaign assignments override name patterns.
+                 */
+                assignments?: Array<{
+                    /**
+                     * Apostra campaign ID of a live mirrored campaign.
+                     */
+                    campaignId: string;
+                    /**
+                     * Advertiser with a live link to the account, or null to remove the assignment.
+                     */
+                    advertiserId: SaveConnectionRequestAdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId | null;
+                }>;
+                /**
+                 * Preview routing without writing; returns at most 500 campaigns and marks truncation.
+                 */
+                dryRun?: boolean;
             };
         };
         /**
@@ -29160,6 +29181,8 @@ export type SaveConnectionRequestAdvertiserMappingAccountId = string;
 
 export type SaveConnectionRequestAdvertiserMappingAdvertiserId = string;
 
+export type SaveConnectionRequestAdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId = string;
+
 export type SaveConnectionRequestAdvertiserMappingLinkId = string;
 
 /**
@@ -29208,6 +29231,10 @@ export type SaveConnectionResponses = {
                 connectionId: string | null;
             };
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29218,6 +29245,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29228,6 +29259,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29238,6 +29273,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29248,6 +29287,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29258,6 +29301,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29268,6 +29315,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29278,6 +29329,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29288,6 +29343,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29298,6 +29357,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29308,6 +29371,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29318,6 +29385,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29328,6 +29399,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             previousOwner: SaveConnectionSuccessPreviousOwner;
             authorization?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29338,6 +29413,46 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             previousOwner: SaveConnectionSuccessPreviousOwner;
             authorization?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
+            change?: never;
+            replayed?: never;
+            sellers?: never;
+            accountRequestsQueued?: never;
+        } | {
+            action: 'campaign_sync_routing_updated';
+            object: SaveConnectionSuccessObject;
+            mutationReceipt?: SaveConnectionSuccessMutationReceipt;
+            authorization?: never;
+            previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
+            change?: never;
+            replayed?: never;
+            sellers?: never;
+            accountRequestsQueued?: never;
+        } | {
+            action: 'campaign_sync_routing_preview';
+            object: SaveConnectionSuccessObject;
+            mutationReceipt?: SaveConnectionSuccessMutationReceipt;
+            campaigns: Array<{
+                campaignId: string;
+                name: string;
+                currentAdvertiserId: string;
+                advertiserId: string;
+                reason: 'assignment' | 'claim_pattern' | 'owner';
+                conflict?: Array<string>;
+                wouldMove: boolean;
+            }>;
+            total: number;
+            wouldMoveCount: number;
+            truncated: boolean;
+            authorization?: never;
+            previousOwner?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29348,6 +29463,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29358,6 +29477,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -29378,6 +29501,10 @@ export type SaveConnectionResponses = {
             mutationReceipt?: never;
             authorization?: never;
             previousOwner?: never;
+            campaigns?: never;
+            total?: never;
+            wouldMoveCount?: never;
+            truncated?: never;
         };
         error: null;
     };

@@ -17416,11 +17416,23 @@ class SaveConnectionInputAdvertiserMapping(TypedDict):
     linkId: NotRequired[SaveConnectionRequestAdvertiserMappingLinkId]
     '\n    Mapping link ID.\n    '
     campaignSync: NotRequired[SaveConnectionInputAdvertiserMappingCampaignSync]
-    '\n    With state mapped: hand the account synced campaigns to this mapped advertiser. Admins only.\n    '
+    '\n    With state mapped: change the owner, claims or assignments for this account. Admins only; use dryRun to preview.\n    '
 
 class SaveConnectionInputAdvertiserMappingCampaignSync(TypedDict):
-    owner: bool
+    owner: NotRequired[bool]
     '\n    true: this advertiser owns the account synced campaigns; they move from the current owner. false is refused.\n    '
+    claimPattern: NotRequired[str | None]
+    '\n    Claim campaign names ignoring case. Without *, matches anywhere; with *, a whole-name glob. Send null to remove.\n    '
+    assignments: NotRequired[list[SaveConnectionInputAdvertiserMappingCampaignSyncAssignmentsItem]]
+    '\n    Explicit campaign assignments override name patterns.\n    '
+    dryRun: NotRequired[bool]
+    '\n    Preview routing without writing; returns at most 500 campaigns and marks truncation.\n    '
+
+class SaveConnectionInputAdvertiserMappingCampaignSyncAssignmentsItem(TypedDict):
+    campaignId: str
+    '\n    Apostra campaign ID of a live mirrored campaign.\n    '
+    advertiserId: SaveConnectionRequestAdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId | None
+    '\n    Advertiser with a live link to the account, or null to remove the assignment.\n    '
 
 class SaveConnectionInputAuthorization(TypedDict):
     mode: NotRequired[Literal["oauth", "bearer"]]
@@ -17529,6 +17541,8 @@ SaveConnectionRequestAdvertiserMappingAccountId: TypeAlias = str
 
 SaveConnectionRequestAdvertiserMappingAdvertiserId: TypeAlias = str
 
+SaveConnectionRequestAdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId: TypeAlias = str
+
 SaveConnectionRequestAdvertiserMappingLinkId: TypeAlias = str
 
 SaveConnectionRequestBuyerAdvertiserStorefrontActivationPreferenceDecision: TypeAlias = Literal["DEFAULT", "ENABLED", "DISABLED"]
@@ -17613,6 +17627,29 @@ class SaveConnectionResultActionCampaignSyncOwnerUpdated(TypedDict):
     mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
     previousOwner: SaveConnectionSuccessPreviousOwner
 
+class SaveConnectionResultActionCampaignSyncRoutingPreview(TypedDict):
+    action: Literal["campaign_sync_routing_preview"]
+    object: SaveConnectionSuccessObject
+    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
+    campaigns: list[SaveConnectionResultActionCampaignSyncRoutingPreviewCampaignsItem]
+    total: int
+    wouldMoveCount: int
+    truncated: bool
+
+class SaveConnectionResultActionCampaignSyncRoutingPreviewCampaignsItem(TypedDict):
+    campaignId: str
+    name: str
+    currentAdvertiserId: str
+    advertiserId: str
+    reason: Literal["assignment", "claim_pattern", "owner"]
+    conflict: NotRequired[list[str]]
+    wouldMove: bool
+
+class SaveConnectionResultActionCampaignSyncRoutingUpdated(TypedDict):
+    action: Literal["campaign_sync_routing_updated"]
+    object: SaveConnectionSuccessObject
+    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
+
 class SaveConnectionResultActionDirectBillingAccepted(TypedDict):
     action: Literal["direct_billing_accepted"]
     object: SaveConnectionSuccessObject
@@ -17648,7 +17685,7 @@ class SaveConnectionResultActionSelectionUpdated(TypedDict):
     object: SaveConnectionSuccessObject
     mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
 
-SaveConnectionResult: TypeAlias = "SaveConnectionResultActionAuthorizationRequired | SaveConnectionResultActionSelectionUpdated | SaveConnectionResultActionAdvertiserActivationUpdated | SaveConnectionResultActionBillingUpdated | SaveConnectionResultActionDirectBillingAccepted | SaveConnectionResultActionFeaturePolicyUpdated | SaveConnectionResultActionEnhancedReportingUpdated | SaveConnectionResultActionIdentitySelectionUpdated | SaveConnectionResultActionAccountsRefreshed | SaveConnectionResultActionAccountSelected | SaveConnectionResultActionAdvertiserMapped | SaveConnectionResultActionAdvertiserUnmapped | SaveConnectionResultActionCampaignSyncOwnerUpdated | SaveConnectionResultActionCampaignSyncOwnerUnchanged | SaveConnectionResultActionOwnedLinkUpdated | SaveConnectionResultActionRemoved | SaveConnectionResultActionBulkUpdated"
+SaveConnectionResult: TypeAlias = "SaveConnectionResultActionAuthorizationRequired | SaveConnectionResultActionSelectionUpdated | SaveConnectionResultActionAdvertiserActivationUpdated | SaveConnectionResultActionBillingUpdated | SaveConnectionResultActionDirectBillingAccepted | SaveConnectionResultActionFeaturePolicyUpdated | SaveConnectionResultActionEnhancedReportingUpdated | SaveConnectionResultActionIdentitySelectionUpdated | SaveConnectionResultActionAccountsRefreshed | SaveConnectionResultActionAccountSelected | SaveConnectionResultActionAdvertiserMapped | SaveConnectionResultActionAdvertiserUnmapped | SaveConnectionResultActionCampaignSyncOwnerUpdated | SaveConnectionResultActionCampaignSyncOwnerUnchanged | SaveConnectionResultActionCampaignSyncRoutingUpdated | SaveConnectionResultActionCampaignSyncRoutingPreview | SaveConnectionResultActionOwnedLinkUpdated | SaveConnectionResultActionRemoved | SaveConnectionResultActionBulkUpdated"
 
 class SaveConnectionSuccessMutationReceiptStateCommitted(TypedDict):
     state: Literal["committed"]
