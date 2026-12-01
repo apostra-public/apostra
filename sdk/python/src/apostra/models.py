@@ -441,7 +441,7 @@ class GetDeliveryInput(TypedDict):
     rollup: NotRequired[Literal["creative", "creative_name", "tag"]]
     '\n    campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys (answer.rollup).\n    '
     sort: NotRequired[GetDeliveryInputSort]
-    '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on a figure pulled toward the advertiser average by how much evidence each row has (a prior fitted from the advertiser’s own ads), and each row carries its likely range, its chance of beating the goal and a label (answer.rollup.ranking says what was fitted and which goal).\n    '
+    '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -467,7 +467,7 @@ class GetDeliveryInputFilters(TypedDict):
     creativeId: NotRequired[str]
     '\n    campaign_creative_delivery: filter to one creative.\n    '
     minSpend: NotRequired[float]
-    '\n    With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.\n    '
+    '\n    With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.\n    '
 
 class GetDeliveryInputRange(TypedDict):
     startDate: NotRequired[str]
@@ -2526,7 +2526,7 @@ class GetDeliverySuccessQueryFilters(TypedDict):
     creativeId: NotRequired[str]
     '\n    campaign_creative_delivery: filter to one creative.\n    '
     minSpend: NotRequired[float]
-    '\n    With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.\n    '
+    '\n    With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.\n    '
 
 class GetDeliverySuccessQueryRange(TypedDict):
     startDate: NotRequired[str]

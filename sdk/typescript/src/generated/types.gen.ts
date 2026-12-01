@@ -7687,7 +7687,7 @@ export type GetDeliveryData = {
              */
             creativeId?: string;
             /**
-             * With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.
+             * With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.
              */
             minSpend?: number;
         };
@@ -7712,7 +7712,7 @@ export type GetDeliveryData = {
          */
         rollup?: 'creative' | 'creative_name' | 'tag';
         /**
-         * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on a figure pulled toward the advertiser average by how much evidence each row has (a prior fitted from the advertiser’s own ads), and each row carries its likely range, its chance of beating the goal and a label (answer.rollup.ranking says what was fitted and which goal).
+         * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).
          */
         sort?: {
             /**
@@ -10324,7 +10324,7 @@ export type GetDeliverySuccessQuery = {
          */
         creativeId?: string;
         /**
-         * With rollup: leave out rows that spent less. No floor by default, except a ranking by cpm, which gets a server-chosen one, echoed in the answer.
+         * With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.
          */
         minSpend?: number;
     };
