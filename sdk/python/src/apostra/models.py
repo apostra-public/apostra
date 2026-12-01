@@ -442,6 +442,8 @@ class GetDeliveryInput(TypedDict):
     '\n    campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys (answer.rollup).\n    '
     sort: NotRequired[GetDeliveryInputSort]
     '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).\n    '
+    reporting_dimensions: NotRequired[GetDeliveryInputReportingDimensions]
+    '\n    live_campaign_delivery: AdCP\'s reporting_dimensions, forwarded to the platform unchanged; each package returns its breakdowns. An unsupported dimension or value is refused, never widened.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -477,11 +479,190 @@ class GetDeliveryInputRange(TypedDict):
     lifetime: NotRequired[Literal[True]]
     '\n    Campaign delivery only: provider-supported or stored history, no dates.\n    '
 
+class GetDeliveryInputReportingDimensions(TypedDict):
+    catalog_item: NotRequired[GetDeliveryInputReportingDimensionsCatalogItem]
+    creative: NotRequired[GetDeliveryInputReportingDimensionsCreative]
+    keyword: NotRequired[GetDeliveryInputReportingDimensionsKeyword]
+    geo: NotRequired[GetDeliveryInputReportingDimensionsGeo]
+    device_type: NotRequired[GetDeliveryInputReportingDimensionsDeviceType]
+    device_platform: NotRequired[GetDeliveryInputReportingDimensionsDevicePlatform]
+    format: NotRequired[GetDeliveryInputReportingDimensionsFormat]
+    audience: NotRequired[GetDeliveryInputReportingDimensionsAudience]
+    demographic: NotRequired[GetDeliveryInputReportingDimensionsDemographic]
+    spot: NotRequired[GetDeliveryInputReportingDimensionsSpot]
+    placement: NotRequired[GetDeliveryInputReportingDimensionsPlacement]
+    property: NotRequired[GetDeliveryRequestReportingDimensionsProperty]
+    collection: NotRequired[GetDeliveryRequestReportingDimensionsCollection]
+    installment: NotRequired[GetDeliveryRequestReportingDimensionsInstallment]
+    collection_property: NotRequired[GetDeliveryRequestReportingDimensionsCollectionProperty]
+    installment_property: NotRequired[GetDeliveryRequestReportingDimensionsInstallmentProperty]
+    placement_property: NotRequired[GetDeliveryRequestReportingDimensionsPlacementProperty]
+
+class GetDeliveryInputReportingDimensionsAudience(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsAudienceSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsAudienceSortDirection]
+    cursor: NotRequired[str]
+
+class GetDeliveryInputReportingDimensionsCatalogItem(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsCatalogItemSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsCatalogItemSortDirection]
+
+class GetDeliveryInputReportingDimensionsCreative(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsCreativeSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsCreativeSortDirection]
+
+class GetDeliveryInputReportingDimensionsDemographic(TypedDict):
+    age_ranges: NotRequired[list[GetDeliveryInputReportingDimensionsDemographicAgeRangesItem]]
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsDemographicSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsDemographicSortDirection]
+
+class GetDeliveryInputReportingDimensionsDemographicAgeRangesItem(TypedDict):
+    min: NotRequired[int]
+    max: NotRequired[int]
+    include_unknown: bool
+
+class GetDeliveryInputReportingDimensionsDevicePlatform(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsDevicePlatformSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsDevicePlatformSortDirection]
+    cursor: NotRequired[str]
+
+class GetDeliveryInputReportingDimensionsDeviceType(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsDeviceTypeSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsDeviceTypeSortDirection]
+    cursor: NotRequired[str]
+
+class GetDeliveryInputReportingDimensionsFormat(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsFormatSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsFormatSortDirection]
+
+class GetDeliveryInputReportingDimensionsGeo(TypedDict):
+    geo_level: Literal["country", "region", "metro", "postal_area"]
+    system: NotRequired[Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"] | Literal["postal_code", "zip", "zip_plus_four", "outward", "full", "fsa", "plz", "code_postal", "postcode", "cep", "pin", "custom", "us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"] | Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]]
+    country: NotRequired[str]
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsGeoSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsGeoSortDirection]
+
+class GetDeliveryInputReportingDimensionsKeyword(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsKeywordSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsKeywordSortDirection]
+
+class GetDeliveryInputReportingDimensionsPlacement(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsPlacementSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsPlacementSortDirection]
+    cursor: NotRequired[str]
+
+class GetDeliveryInputReportingDimensionsSpot(TypedDict):
+    limit: NotRequired[int]
+
 class GetDeliveryInputSort(TypedDict):
     sort_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
     '\n    AdCP metric to rank rows by.\n    '
     sort_direction: NotRequired[Literal["asc", "desc"]]
     '\n    desc (default) is largest first.\n    '
+
+GetDeliveryRequestReportingDimensionsAudienceSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsAudienceSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsCatalogItemSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsCatalogItemSortDirection: TypeAlias = Literal["asc", "desc"]
+
+class GetDeliveryRequestReportingDimensionsCollection(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsCollectionSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsCollectionSortDirection]
+
+class GetDeliveryRequestReportingDimensionsCollectionProperty(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsCollectionPropertySortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsCollectionPropertySortDirection]
+
+GetDeliveryRequestReportingDimensionsCollectionPropertySortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsCollectionPropertySortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsCollectionSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsCollectionSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsCreativeSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsCreativeSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsDemographicSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsDemographicSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsDevicePlatformSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsDevicePlatformSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsDeviceTypeSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsDeviceTypeSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsFormatSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsFormatSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsGeoSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsGeoSortDirection: TypeAlias = Literal["asc", "desc"]
+
+class GetDeliveryRequestReportingDimensionsInstallment(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsInstallmentSortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsInstallmentSortDirection]
+
+class GetDeliveryRequestReportingDimensionsInstallmentProperty(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsInstallmentPropertySortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsInstallmentPropertySortDirection]
+
+GetDeliveryRequestReportingDimensionsInstallmentPropertySortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsInstallmentPropertySortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsInstallmentSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsInstallmentSortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsKeywordSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsKeywordSortDirection: TypeAlias = Literal["asc", "desc"]
+
+class GetDeliveryRequestReportingDimensionsPlacementProperty(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsPlacementPropertySortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsPlacementPropertySortDirection]
+
+GetDeliveryRequestReportingDimensionsPlacementPropertySortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsPlacementPropertySortDirection: TypeAlias = Literal["asc", "desc"]
+
+GetDeliveryRequestReportingDimensionsPlacementSortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsPlacementSortDirection: TypeAlias = Literal["asc", "desc"]
+
+class GetDeliveryRequestReportingDimensionsProperty(TypedDict):
+    limit: NotRequired[int]
+    sort_by: NotRequired[GetDeliveryRequestReportingDimensionsPropertySortBy]
+    sort_direction: NotRequired[GetDeliveryRequestReportingDimensionsPropertySortDirection]
+
+GetDeliveryRequestReportingDimensionsPropertySortBy: TypeAlias = Literal["impressions", "spend", "clicks", "ctr", "views", "completed_views", "completion_rate", "conversions", "conversion_value", "roas", "cost_per_acquisition", "new_to_brand_rate", "leads", "grps", "reach", "frequency", "engagements", "follows", "saves", "profile_visits", "engagement_rate", "cost_per_click", "commissionable_value", "plays", "cost_per_completed_view", "cpm", "downloads", "units_sold", "new_to_brand_units", "viewable_rate", "viewable_impressions", "measurable_impressions", "viewed_seconds", "quartile_25", "quartile_50", "quartile_75", "quartile_100"]
+
+GetDeliveryRequestReportingDimensionsPropertySortDirection: TypeAlias = Literal["asc", "desc"]
 
 class GetDeliveryResultReportCampaignCreativeDelivery(TypedDict):
     report: Literal["campaign_creative_delivery"]
@@ -897,6 +1078,7 @@ class GetDeliveryResultReportLiveCampaignDeliveryDeliverySummaryReportingRevisio
 class GetDeliveryResultReportLiveCampaignDeliveryQuery(TypedDict):
     range: GetDeliveryResultReportLiveCampaignDeliveryQueryRange
     filters: GetDeliveryResultReportLiveCampaignDeliveryQueryFilters
+    reporting_dimensions: NotRequired[dict[str, JsonValue]]
 
 class GetDeliveryResultReportLiveCampaignDeliveryQueryFilters(TypedDict):
     campaignId: str

@@ -7725,6 +7725,95 @@ export type GetDeliveryData = {
             sort_direction?: 'asc' | 'desc';
         };
         /**
+         * live_campaign_delivery: AdCP's reporting_dimensions, forwarded to the platform unchanged; each package returns its breakdowns. An unsupported dimension or value is refused, never widened.
+         */
+        reporting_dimensions?: {
+            catalog_item?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsCatalogItemSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsCatalogItemSortDirection;
+                [key: string]: unknown;
+            };
+            creative?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsCreativeSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsCreativeSortDirection;
+                [key: string]: unknown;
+            };
+            keyword?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsKeywordSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsKeywordSortDirection;
+                [key: string]: unknown;
+            };
+            geo?: {
+                geo_level: 'country' | 'region' | 'metro' | 'postal_area';
+                system?: 'nielsen_dma' | 'uk_itl1' | 'uk_itl2' | 'eurostat_nuts2' | 'custom' | 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+                country?: string;
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsGeoSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsGeoSortDirection;
+                [key: string]: unknown;
+            };
+            device_type?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsDeviceTypeSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsDeviceTypeSortDirection;
+                cursor?: string;
+                [key: string]: unknown;
+            };
+            device_platform?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsDevicePlatformSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsDevicePlatformSortDirection;
+                cursor?: string;
+                [key: string]: unknown;
+            };
+            format?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsFormatSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsFormatSortDirection;
+                [key: string]: unknown;
+            };
+            audience?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsAudienceSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsAudienceSortDirection;
+                cursor?: string;
+                [key: string]: unknown;
+            };
+            demographic?: {
+                age_ranges?: Array<{
+                    min?: number;
+                    max?: number;
+                    include_unknown: boolean;
+                    [key: string]: unknown;
+                }>;
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsDemographicSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsDemographicSortDirection;
+                [key: string]: unknown;
+            };
+            spot?: {
+                limit?: number;
+                [key: string]: unknown;
+            };
+            placement?: {
+                limit?: number;
+                sort_by?: GetDeliveryRequestReportingDimensionsPlacementSortBy;
+                sort_direction?: GetDeliveryRequestReportingDimensionsPlacementSortDirection;
+                cursor?: string;
+                [key: string]: unknown;
+            };
+            property?: GetDeliveryRequestReportingDimensionsProperty;
+            collection?: GetDeliveryRequestReportingDimensionsCollection;
+            installment?: GetDeliveryRequestReportingDimensionsInstallment;
+            collection_property?: GetDeliveryRequestReportingDimensionsCollectionProperty;
+            installment_property?: GetDeliveryRequestReportingDimensionsInstallmentProperty;
+            placement_property?: GetDeliveryRequestReportingDimensionsPlacementProperty;
+            [key: string]: unknown;
+        };
+        /**
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
@@ -7798,6 +7887,112 @@ export type GetDeliveryErrors = {
      */
     503: V3ToolErrorResponse;
 };
+
+export type GetDeliveryRequestReportingDimensionsAudienceSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsAudienceSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsCatalogItemSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsCatalogItemSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsCollection = {
+    limit?: number;
+    sort_by?: GetDeliveryRequestReportingDimensionsCollectionSortBy;
+    sort_direction?: GetDeliveryRequestReportingDimensionsCollectionSortDirection;
+    [key: string]: unknown;
+};
+
+export type GetDeliveryRequestReportingDimensionsCollectionProperty = {
+    limit?: number;
+    sort_by?: GetDeliveryRequestReportingDimensionsCollectionPropertySortBy;
+    sort_direction?: GetDeliveryRequestReportingDimensionsCollectionPropertySortDirection;
+    [key: string]: unknown;
+};
+
+export type GetDeliveryRequestReportingDimensionsCollectionPropertySortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsCollectionPropertySortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsCollectionSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsCollectionSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsCreativeSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsCreativeSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsDemographicSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsDemographicSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsDevicePlatformSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsDevicePlatformSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsDeviceTypeSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsDeviceTypeSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsFormatSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsFormatSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsGeoSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsGeoSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsInstallment = {
+    limit?: number;
+    sort_by?: GetDeliveryRequestReportingDimensionsInstallmentSortBy;
+    sort_direction?: GetDeliveryRequestReportingDimensionsInstallmentSortDirection;
+    [key: string]: unknown;
+};
+
+export type GetDeliveryRequestReportingDimensionsInstallmentProperty = {
+    limit?: number;
+    sort_by?: GetDeliveryRequestReportingDimensionsInstallmentPropertySortBy;
+    sort_direction?: GetDeliveryRequestReportingDimensionsInstallmentPropertySortDirection;
+    [key: string]: unknown;
+};
+
+export type GetDeliveryRequestReportingDimensionsInstallmentPropertySortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsInstallmentPropertySortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsInstallmentSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsInstallmentSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsKeywordSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsKeywordSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsPlacementProperty = {
+    limit?: number;
+    sort_by?: GetDeliveryRequestReportingDimensionsPlacementPropertySortBy;
+    sort_direction?: GetDeliveryRequestReportingDimensionsPlacementPropertySortDirection;
+    [key: string]: unknown;
+};
+
+export type GetDeliveryRequestReportingDimensionsPlacementPropertySortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsPlacementPropertySortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsPlacementSortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsPlacementSortDirection = 'asc' | 'desc';
+
+export type GetDeliveryRequestReportingDimensionsProperty = {
+    limit?: number;
+    sort_by?: GetDeliveryRequestReportingDimensionsPropertySortBy;
+    sort_direction?: GetDeliveryRequestReportingDimensionsPropertySortDirection;
+    [key: string]: unknown;
+};
+
+export type GetDeliveryRequestReportingDimensionsPropertySortBy = 'impressions' | 'spend' | 'clicks' | 'ctr' | 'views' | 'completed_views' | 'completion_rate' | 'conversions' | 'conversion_value' | 'roas' | 'cost_per_acquisition' | 'new_to_brand_rate' | 'leads' | 'grps' | 'reach' | 'frequency' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'engagement_rate' | 'cost_per_click' | 'commissionable_value' | 'plays' | 'cost_per_completed_view' | 'cpm' | 'downloads' | 'units_sold' | 'new_to_brand_units' | 'viewable_rate' | 'viewable_impressions' | 'measurable_impressions' | 'viewed_seconds' | 'quartile_25' | 'quartile_50' | 'quartile_75' | 'quartile_100';
+
+export type GetDeliveryRequestReportingDimensionsPropertySortDirection = 'asc' | 'desc';
 
 export type GetDeliveryResponse = GetDeliveryResponses[keyof GetDeliveryResponses];
 
@@ -7975,6 +8170,9 @@ export type GetDeliveryResponses = {
                 };
                 filters: {
                     campaignId: string;
+                };
+                reporting_dimensions?: {
+                    [key: string]: unknown;
                 };
             };
             campaignId: string;
