@@ -8865,6 +8865,10 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
             };
         }>;
     };
+    /**
+     * The figures of every creative in scope, summed per currency, before the spend floor and the page cut them: the rows are the ranked part of this whole. Rates are derived from the sums, as a row’s are. One entry per currency; an amount in one currency is never added to another.
+     */
+    totals: Array<GetDeliverySuccessCampaignCreativeRollupTotal>;
     rows: Array<GetDeliverySuccessCampaignCreativeRollupRow>;
 };
 
@@ -8896,6 +8900,14 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
      */
     creative_in_library?: boolean;
     /**
+     * The placements the row's packages bought, as AdCP placement references (the union of each package's committed placement_selection, at most 20, read from the first 200 packages in id order when the creative ran in more). Absent when no package states a selection: the platform chose, or the buy was never read back. The creative itself carries no placement.
+     */
+    placements?: Array<{
+        publisher_domain?: string;
+        placement_id: string;
+        [key: string]: unknown;
+    }>;
+    /**
      * The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much evidence it has. The row’s own figure stays beside it, in the metric’s own field.
      */
     ranked_value?: number;
@@ -8925,7 +8937,11 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         event: 'purchases' | 'clicks';
         count: number;
     };
-    [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | string | Array<string> | number | string | null | boolean | {
+    [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | string | Array<string> | number | string | null | boolean | Array<{
+        publisher_domain?: string;
+        placement_id: string;
+        [key: string]: unknown;
+    }> | {
         low: number;
         high: number;
     } | 'likely_beats_goal' | 'too_close_to_call' | 'likely_below_goal' | 'campaign_goal' | 'account_average' | {
@@ -8959,6 +8975,50 @@ export type GetDeliverySuccessCampaignCreativeRollupRowSpend = number;
 export type GetDeliverySuccessCampaignCreativeRollupRowValue = unknown;
 
 export type GetDeliverySuccessCampaignCreativeRollupRowViews = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotal = {
+    impressions?: GetDeliverySuccessCampaignCreativeRollupTotalImpressions;
+    spend?: GetDeliverySuccessCampaignCreativeRollupTotalSpend;
+    clicks?: GetDeliverySuccessCampaignCreativeRollupTotalClicks;
+    ctr?: GetDeliverySuccessCampaignCreativeRollupTotalCtr;
+    conversions?: GetDeliverySuccessCampaignCreativeRollupTotalConversions;
+    conversion_value?: GetDeliverySuccessCampaignCreativeRollupTotalConversionValue;
+    views?: GetDeliverySuccessCampaignCreativeRollupTotalViews;
+    completed_views?: GetDeliverySuccessCampaignCreativeRollupTotalCompletedViews;
+    cpm?: GetDeliverySuccessCampaignCreativeRollupTotalCpm;
+    cost_per_click?: GetDeliverySuccessCampaignCreativeRollupTotalCostPerClick;
+    cost_per_acquisition?: GetDeliverySuccessCampaignCreativeRollupTotalCostPerAcquisition;
+    roas?: GetDeliverySuccessCampaignCreativeRollupTotalRoas;
+    currency: string | null;
+    creative_count: number;
+    [key: string]: GetDeliverySuccessCampaignCreativeRollupTotalValue | GetDeliverySuccessCampaignCreativeRollupTotalImpressions | GetDeliverySuccessCampaignCreativeRollupTotalSpend | GetDeliverySuccessCampaignCreativeRollupTotalClicks | GetDeliverySuccessCampaignCreativeRollupTotalCtr | GetDeliverySuccessCampaignCreativeRollupTotalConversions | GetDeliverySuccessCampaignCreativeRollupTotalConversionValue | GetDeliverySuccessCampaignCreativeRollupTotalViews | GetDeliverySuccessCampaignCreativeRollupTotalCompletedViews | GetDeliverySuccessCampaignCreativeRollupTotalCpm | GetDeliverySuccessCampaignCreativeRollupTotalCostPerClick | GetDeliverySuccessCampaignCreativeRollupTotalCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupTotalRoas | string | null | number | undefined;
+};
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalClicks = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalCompletedViews = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalConversionValue = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalConversions = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalCostPerAcquisition = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalCostPerClick = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalCpm = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalCtr = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalImpressions = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalRoas = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalSpend = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalValue = unknown;
+
+export type GetDeliverySuccessCampaignCreativeRollupTotalViews = number;
 
 export type GetDeliverySuccessCampaignDeliveryCoverage = {
     /**

@@ -1313,6 +1313,8 @@ class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     '\n    true when a seller cut a package creative list on a day in the range, so a creative it left out is in no row.\n    '
     ranking: NotRequired[GetDeliverySuccessCampaignCreativeRollupRanking]
     '\n    Set when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: how rows were ranked. Per currency, the prior is fitted from the advertiser’s own ads (strength_events is its strength in events; fit says whether it was fitted, bounded or fell back to a default for want of data), and goal is what each row is compared with. interval_level is the width of each row’s range, and verdict_cutoff the probability for likely_beats_goal (likely_below_goal is its mirror).\n    '
+    totals: list[GetDeliverySuccessCampaignCreativeRollupTotal]
+    '\n    The figures of every creative in scope, summed per currency, before the spend floor and the page cut them: the rows are the ranked part of this whole. Rates are derived from the sums, as a row’s are. One entry per currency; an amount in one currency is never added to another.\n    '
     rows: list[GetDeliverySuccessCampaignCreativeRollupRow]
 
 class GetDeliverySuccessCampaignCreativeRollupMinSpendItem(TypedDict):
@@ -1364,6 +1366,8 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     package_count: float
     creative_in_library: NotRequired[bool]
     '\n    true only when every creative in the row is.\n    '
+    placements: NotRequired[list[GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem]]
+    '\n    The placements the row\'s packages bought, as AdCP placement references (the union of each package\'s committed placement_selection, at most 20, read from the first 200 packages in id order when the creative ran in more). Absent when no package states a selection: the platform chose, or the buy was never read back. The creative itself carries no placement.\n    '
     ranked_value: NotRequired[float]
     '\n    The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much evidence it has. The row’s own figure stays beside it, in the metric’s own field.\n    '
     range: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRange]
@@ -1399,6 +1403,10 @@ class GetDeliverySuccessCampaignCreativeRollupRowEvidence(TypedDict):
 
 GetDeliverySuccessCampaignCreativeRollupRowImpressions: TypeAlias = float
 
+class GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem(TypedDict):
+    publisher_domain: NotRequired[str]
+    placement_id: str
+
 class GetDeliverySuccessCampaignCreativeRollupRowRange(TypedDict):
     low: float
     high: float
@@ -1408,6 +1416,46 @@ GetDeliverySuccessCampaignCreativeRollupRowRoas: TypeAlias = float
 GetDeliverySuccessCampaignCreativeRollupRowSpend: TypeAlias = float
 
 GetDeliverySuccessCampaignCreativeRollupRowViews: TypeAlias = float
+
+class GetDeliverySuccessCampaignCreativeRollupTotal(TypedDict):
+    impressions: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalImpressions]
+    spend: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalSpend]
+    clicks: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalClicks]
+    ctr: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalCtr]
+    conversions: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalConversions]
+    conversion_value: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalConversionValue]
+    views: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalViews]
+    completed_views: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalCompletedViews]
+    cpm: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalCpm]
+    cost_per_click: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalCostPerClick]
+    cost_per_acquisition: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalCostPerAcquisition]
+    roas: NotRequired[GetDeliverySuccessCampaignCreativeRollupTotalRoas]
+    currency: str | None
+    creative_count: float
+
+GetDeliverySuccessCampaignCreativeRollupTotalClicks: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalCompletedViews: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalConversionValue: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalConversions: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalCostPerAcquisition: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalCostPerClick: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalCpm: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalCtr: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalImpressions: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalRoas: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalSpend: TypeAlias = float
+
+GetDeliverySuccessCampaignCreativeRollupTotalViews: TypeAlias = float
 
 class GetDeliverySuccessCampaignDeliveryCoverage(TypedDict):
     inFlightCampaigns: int
@@ -10818,6 +10866,8 @@ GetDeliverySuccessAdPackageDeliveryValue: TypeAlias = JsonValue
 GetDeliverySuccessCampaignCreativeDeliveryValue: TypeAlias = JsonValue
 
 GetDeliverySuccessCampaignCreativeRollupRowValue: TypeAlias = JsonValue
+
+GetDeliverySuccessCampaignCreativeRollupTotalValue: TypeAlias = JsonValue
 
 GetDeliverySuccessGetDeliveryGoalDeliveryProjection: TypeAlias = JsonValue
 
