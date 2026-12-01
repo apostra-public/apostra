@@ -372,6 +372,25 @@
     ],
     "summary": "Open one agent’s Inventory sources Page: the inventory sources it powers and the health of each. Read-only."
   },
+  "open_agent_test_and_certify_page": {
+    "path": "/tools/open_agent_test_and_certify_page",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": false,
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:read"
+        ]
+      }
+    ],
+    "summary": "Open one agent’s Test & certify Page: its certification runs, newest first, with who started each, when it started and ended, how long it took, and what each use case found. Read-only."
+  },
   "open_agent_webhooks_page": {
     "path": "/tools/open_agent_webhooks_page",
     "method": "POST",

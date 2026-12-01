@@ -132,6 +132,14 @@ class Apostra(SyncTransport):
         "Open one agent’s Inventory sources Page: the inventory sources it powers and the health of each. Read-only. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenAgentSourcesPageResult], self._request_with_response("open_agent_sources_page", input, account_id=account_id, timeout=timeout))
 
+    def open_agent_test_and_certify_page(self, input: models.OpenAgentTestAndCertifyPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenAgentTestAndCertifyPageResult:
+        "Open one agent’s Test & certify Page: its certification runs, newest first, with who started each, when it started and ended, how long it took, and what each use case found. Read-only."
+        return cast("models.OpenAgentTestAndCertifyPageResult", self._request("open_agent_test_and_certify_page", input, account_id=account_id, timeout=timeout))
+
+    def open_agent_test_and_certify_page_with_response(self, input: models.OpenAgentTestAndCertifyPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenAgentTestAndCertifyPageResult]:
+        "Open one agent’s Test & certify Page: its certification runs, newest first, with who started each, when it started and ended, how long it took, and what each use case found. Read-only. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.OpenAgentTestAndCertifyPageResult], self._request_with_response("open_agent_test_and_certify_page", input, account_id=account_id, timeout=timeout))
+
     def open_agent_webhooks_page(self, input: models.OpenAgentWebhooksPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenAgentWebhooksPageResult:
         "Open one agent’s Webhooks Page: its recent inbound webhook outcomes, each refusal with its reason. Read-only."
         return cast("models.OpenAgentWebhooksPageResult", self._request("open_agent_webhooks_page", input, account_id=account_id, timeout=timeout))
@@ -892,6 +900,14 @@ class AsyncApostra(AsyncTransport):
     async def open_agent_sources_page_with_response(self, input: models.OpenAgentSourcesPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenAgentSourcesPageResult]:
         "Open one agent’s Inventory sources Page: the inventory sources it powers and the health of each. Read-only. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenAgentSourcesPageResult], await self._request_with_response("open_agent_sources_page", input, account_id=account_id, timeout=timeout))
+
+    async def open_agent_test_and_certify_page(self, input: models.OpenAgentTestAndCertifyPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenAgentTestAndCertifyPageResult:
+        "Open one agent’s Test & certify Page: its certification runs, newest first, with who started each, when it started and ended, how long it took, and what each use case found. Read-only."
+        return cast("models.OpenAgentTestAndCertifyPageResult", await self._request("open_agent_test_and_certify_page", input, account_id=account_id, timeout=timeout))
+
+    async def open_agent_test_and_certify_page_with_response(self, input: models.OpenAgentTestAndCertifyPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenAgentTestAndCertifyPageResult]:
+        "Open one agent’s Test & certify Page: its certification runs, newest first, with who started each, when it started and ended, how long it took, and what each use case found. Read-only. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.OpenAgentTestAndCertifyPageResult], await self._request_with_response("open_agent_test_and_certify_page", input, account_id=account_id, timeout=timeout))
 
     async def open_agent_webhooks_page(self, input: models.OpenAgentWebhooksPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenAgentWebhooksPageResult:
         "Open one agent’s Webhooks Page: its recent inbound webhook outcomes, each refusal with its reason. Read-only."
