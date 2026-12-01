@@ -29039,6 +29039,10 @@ export type SaveConnectionData = {
                  */
                 claimPattern?: string | null;
                 /**
+                 * Text put once at the start of the name of campaigns Apostra creates for this advertiser on this ad account. Send null to remove.
+                 */
+                namePrefix?: string | null;
+                /**
                  * Explicit campaign assignments override name patterns.
                  */
                 assignments?: Array<{

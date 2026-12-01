@@ -59574,6 +59574,13 @@ paths:
                           type:
                             - string
                             - 'null'
+                        namePrefix:
+                          description: >-
+                            Text put once at the start of the name of campaigns Apostra creates for this advertiser on
+                            this ad account. Send null to remove.
+                          type:
+                            - string
+                            - 'null'
                         assignments:
                           description: Explicit campaign assignments override name patterns.
                           maxItems: 500
