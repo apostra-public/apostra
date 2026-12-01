@@ -79440,6 +79440,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -81543,6 +81549,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -84512,6 +84524,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -86607,6 +86625,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -88698,6 +88722,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -90790,6 +90820,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -92888,6 +92924,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -96763,6 +96805,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -100598,6 +100646,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -103579,6 +103633,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -105681,6 +105741,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -107780,6 +107846,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -109879,6 +109951,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.
@@ -111979,6 +112057,12 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                        agentId:
+                          description: 'For kind session in an Agents account: only this agent’s certification runs.'
+                          type: string
+                          format: uuid
+                          pattern: >-
+                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                         buyer:
                           description: >-
                             For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP.

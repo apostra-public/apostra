@@ -27907,6 +27907,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -28283,6 +28285,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -28589,6 +28593,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -28924,6 +28930,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -29306,6 +29314,8 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -29650,6 +29660,8 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -30006,6 +30018,8 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -30384,6 +30398,8 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -30724,6 +30740,8 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -31064,6 +31082,8 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -31368,6 +31388,8 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -31794,6 +31816,8 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -32238,6 +32262,8 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
@@ -32580,6 +32606,8 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
     sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
+    agentId: NotRequired[str]
+    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
     buyer: NotRequired[list[str]]
     '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
     advertiser: NotRequired[list[str]]
