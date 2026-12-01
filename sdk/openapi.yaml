@@ -2337,6 +2337,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -3886,6 +3887,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -5406,6 +5408,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -6913,6 +6916,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -8421,6 +8425,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -9936,6 +9941,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -12842,6 +12848,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -14352,6 +14359,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -18662,6 +18670,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -20170,6 +20179,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -21684,6 +21694,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -23197,6 +23208,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -24710,6 +24722,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -26223,6 +26236,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -27736,6 +27750,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
@@ -32052,6 +32067,7 @@ paths:
                           - operations
                           - accounts
                           - brandProfile
+                          - publicDraft
                           - presence
                           - surfaceResults
                           - library
