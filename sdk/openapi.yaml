@@ -37448,6 +37448,277 @@ paths:
                   required:
                     - sort_by
                   additionalProperties: false
+                reporting_dimensions:
+                  description: >-
+                    live_campaign_delivery: AdCP's reporting_dimensions, forwarded to the platform unchanged; each
+                    package returns its breakdowns. An unsupported dimension or value is refused, never widened.
+                  type: object
+                  properties:
+                    catalog_item:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCatalogItemSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCatalogItemSortDirection'
+                      additionalProperties: {}
+                    creative:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCreativeSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCreativeSortDirection'
+                      additionalProperties: {}
+                    keyword:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsKeywordSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsKeywordSortDirection'
+                      additionalProperties: {}
+                    geo:
+                      type: object
+                      properties:
+                        geo_level:
+                          anyOf:
+                            - type: string
+                              const: country
+                            - type: string
+                              const: region
+                            - type: string
+                              const: metro
+                            - type: string
+                              const: postal_area
+                        system:
+                          anyOf:
+                            - anyOf:
+                                - type: string
+                                  const: nielsen_dma
+                                - type: string
+                                  const: uk_itl1
+                                - type: string
+                                  const: uk_itl2
+                                - type: string
+                                  const: eurostat_nuts2
+                                - type: string
+                                  const: custom
+                            - anyOf:
+                                - type: string
+                                  const: postal_code
+                                - type: string
+                                  const: zip
+                                - type: string
+                                  const: zip_plus_four
+                                - type: string
+                                  const: outward
+                                - type: string
+                                  const: full
+                                - type: string
+                                  const: fsa
+                                - type: string
+                                  const: plz
+                                - type: string
+                                  const: code_postal
+                                - type: string
+                                  const: postcode
+                                - type: string
+                                  const: cep
+                                - type: string
+                                  const: pin
+                                - type: string
+                                  const: custom
+                                - type: string
+                                  const: us_zip
+                                - type: string
+                                  const: us_zip_plus_four
+                                - type: string
+                                  const: gb_outward
+                                - type: string
+                                  const: gb_full
+                                - type: string
+                                  const: ca_fsa
+                                - type: string
+                                  const: ca_full
+                                - type: string
+                                  const: de_plz
+                                - type: string
+                                  const: fr_code_postal
+                                - type: string
+                                  const: au_postcode
+                                - type: string
+                                  const: ch_plz
+                                - type: string
+                                  const: at_plz
+                            - anyOf:
+                                - type: string
+                                  const: us_zip
+                                - type: string
+                                  const: us_zip_plus_four
+                                - type: string
+                                  const: gb_outward
+                                - type: string
+                                  const: gb_full
+                                - type: string
+                                  const: ca_fsa
+                                - type: string
+                                  const: ca_full
+                                - type: string
+                                  const: de_plz
+                                - type: string
+                                  const: fr_code_postal
+                                - type: string
+                                  const: au_postcode
+                                - type: string
+                                  const: ch_plz
+                                - type: string
+                                  const: at_plz
+                        country:
+                          type: string
+                          pattern: ^[A-Z]{2}$
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsGeoSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsGeoSortDirection'
+                      required:
+                        - geo_level
+                      additionalProperties: {}
+                    device_type:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsDeviceTypeSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsDeviceTypeSortDirection'
+                        cursor:
+                          type: string
+                      additionalProperties: {}
+                    device_platform:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsDevicePlatformSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsDevicePlatformSortDirection'
+                        cursor:
+                          type: string
+                      additionalProperties: {}
+                    format:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsFormatSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsFormatSortDirection'
+                      additionalProperties: {}
+                    audience:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsAudienceSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsAudienceSortDirection'
+                        cursor:
+                          type: string
+                      additionalProperties: {}
+                    demographic:
+                      type: object
+                      properties:
+                        age_ranges:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              min:
+                                type: integer
+                                minimum: 0
+                                maximum: 150
+                              max:
+                                type: integer
+                                minimum: 0
+                                maximum: 150
+                              include_unknown:
+                                type: boolean
+                            required:
+                              - include_unknown
+                            additionalProperties: {}
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsDemographicSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsDemographicSortDirection'
+                      additionalProperties: {}
+                    spot:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                      additionalProperties: {}
+                    placement:
+                      type: object
+                      properties:
+                        limit:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                        sort_by:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsPlacementSortBy'
+                        sort_direction:
+                          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsPlacementSortDirection'
+                        cursor:
+                          type: string
+                      additionalProperties: {}
+                    property:
+                      $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsProperty'
+                    collection:
+                      $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCollection'
+                    installment:
+                      $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsInstallment'
+                    collection_property:
+                      $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCollectionProperty'
+                    installment_property:
+                      $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsInstallmentProperty'
+                    placement_property:
+                      $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsPlacementProperty'
+                  additionalProperties: {}
                 accountId:
                   description: Apostra accountId this call runs in, from get_status.
                   anyOf:
@@ -37769,6 +38040,11 @@ paths:
                                 required:
                                   - campaignId
                                 additionalProperties: false
+                              reporting_dimensions:
+                                type: object
+                                propertyNames:
+                                  type: string
+                                additionalProperties: {}
                             required:
                               - range
                               - filters
@@ -120286,6 +120562,1390 @@ components:
       type: string
       minLength: 3
       maxLength: 3
+    get_delivery_request_ReportingDimensionsCatalogItemSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsCatalogItemSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsCreativeSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsCreativeSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsKeywordSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsKeywordSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsGeoSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsGeoSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsDeviceTypeSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsDeviceTypeSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsDevicePlatformSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsDevicePlatformSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsFormatSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsFormatSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsAudienceSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsAudienceSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsDemographicSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsDemographicSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsPlacementSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsPlacementSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsProperty:
+      type: object
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        sort_by:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsPropertySortBy'
+        sort_direction:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsPropertySortDirection'
+      additionalProperties: {}
+    get_delivery_request_ReportingDimensionsCollection:
+      type: object
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        sort_by:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCollectionSortBy'
+        sort_direction:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCollectionSortDirection'
+      additionalProperties: {}
+    get_delivery_request_ReportingDimensionsInstallment:
+      type: object
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        sort_by:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsInstallmentSortBy'
+        sort_direction:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsInstallmentSortDirection'
+      additionalProperties: {}
+    get_delivery_request_ReportingDimensionsCollectionProperty:
+      type: object
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        sort_by:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCollectionPropertySortBy'
+        sort_direction:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsCollectionPropertySortDirection'
+      additionalProperties: {}
+    get_delivery_request_ReportingDimensionsInstallmentProperty:
+      type: object
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        sort_by:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsInstallmentPropertySortBy'
+        sort_direction:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsInstallmentPropertySortDirection'
+      additionalProperties: {}
+    get_delivery_request_ReportingDimensionsPlacementProperty:
+      type: object
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        sort_by:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsPlacementPropertySortBy'
+        sort_direction:
+          $ref: '#/components/schemas/get_delivery_request_ReportingDimensionsPlacementPropertySortDirection'
+      additionalProperties: {}
+    get_delivery_request_ReportingDimensionsPropertySortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsPropertySortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsCollectionSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsCollectionSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsInstallmentSortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsInstallmentSortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsCollectionPropertySortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsCollectionPropertySortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsInstallmentPropertySortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsInstallmentPropertySortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
+    get_delivery_request_ReportingDimensionsPlacementPropertySortBy:
+      anyOf:
+        - type: string
+          const: impressions
+        - type: string
+          const: spend
+        - type: string
+          const: clicks
+        - type: string
+          const: ctr
+        - type: string
+          const: views
+        - type: string
+          const: completed_views
+        - type: string
+          const: completion_rate
+        - type: string
+          const: conversions
+        - type: string
+          const: conversion_value
+        - type: string
+          const: roas
+        - type: string
+          const: cost_per_acquisition
+        - type: string
+          const: new_to_brand_rate
+        - type: string
+          const: leads
+        - type: string
+          const: grps
+        - type: string
+          const: reach
+        - type: string
+          const: frequency
+        - type: string
+          const: engagements
+        - type: string
+          const: follows
+        - type: string
+          const: saves
+        - type: string
+          const: profile_visits
+        - type: string
+          const: engagement_rate
+        - type: string
+          const: cost_per_click
+        - type: string
+          const: commissionable_value
+        - type: string
+          const: plays
+        - type: string
+          const: cost_per_completed_view
+        - type: string
+          const: cpm
+        - type: string
+          const: downloads
+        - type: string
+          const: units_sold
+        - type: string
+          const: new_to_brand_units
+        - type: string
+          const: viewable_rate
+        - type: string
+          const: viewable_impressions
+        - type: string
+          const: measurable_impressions
+        - type: string
+          const: viewed_seconds
+        - type: string
+          const: quartile_25
+        - type: string
+          const: quartile_50
+        - type: string
+          const: quartile_75
+        - type: string
+          const: quartile_100
+    get_delivery_request_ReportingDimensionsPlacementPropertySortDirection:
+      anyOf:
+        - type: string
+          const: asc
+        - type: string
+          const: desc
     get_delivery_success_DeliveryAudienceDimension:
       type: object
       properties:
