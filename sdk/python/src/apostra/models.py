@@ -21214,7 +21214,7 @@ class SaveMaterialSuccessSaveMaterialSuccessArchived(TypedDict):
     materialId: str
     sourceRevision: int
     processingState: str
-    archivedAt: str | None
+    archivedAt: str
 
 class SaveMaterialSuccessSaveMaterialSuccessAvailsCommitted(TypedDict):
     outcome: Literal["avails_committed"]
@@ -21378,6 +21378,13 @@ class SaveMaterialSuccessSaveMaterialSuccessReconciled(TypedDict):
 
 SaveMaterialSuccessSaveMaterialSuccessReconciledMaterialReceipt: TypeAlias = dict[str, JsonValue]
 
+class SaveMaterialSuccessSaveMaterialSuccessRestored(TypedDict):
+    outcome: Literal["restored"]
+    materialId: str
+    sourceRevision: int
+    processingState: str
+    archivedAt: None
+
 class SaveMaterialSuccessSaveMaterialSuccessReused(TypedDict):
     outcome: Literal["reused"]
     materialId: str
@@ -21507,7 +21514,7 @@ class SaveMaterialSuccessSaveMaterialSuccessWholesalePricingAlreadyLive(TypedDic
     inventorySourceId: str
     importId: str
 
-SaveMaterialResult: TypeAlias = "SaveMaterialSuccessSaveMaterialSuccessSaved | SaveMaterialSuccessSaveMaterialSuccessReused | SaveMaterialSuccessSaveMaterialSuccessDiscarded | SaveMaterialSuccessSaveMaterialSuccessArchived | SaveMaterialSuccessSaveMaterialSuccessRateCardCommitted | SaveMaterialSuccessSaveMaterialSuccessRateCardPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsCommitted | SaveMaterialSuccessSaveMaterialSuccessProductSheetCommitted | SaveMaterialSuccessSaveMaterialSuccessSellerAccountFeedCommitted | SaveMaterialSuccessSaveMaterialSuccessWholesalePricingAlreadyLive | SaveMaterialSuccessSaveMaterialSuccessSavedWithRateCard | SaveMaterialSuccessSaveMaterialSuccessReconciled | SaveMaterialSuccessSaveMaterialSuccessCandidatesDecided | SaveMaterialSuccessSaveMaterialSuccessUnitsMarked | SaveMaterialSuccessSaveMaterialSuccessApprovalRequired"
+SaveMaterialResult: TypeAlias = "SaveMaterialSuccessSaveMaterialSuccessSaved | SaveMaterialSuccessSaveMaterialSuccessReused | SaveMaterialSuccessSaveMaterialSuccessDiscarded | SaveMaterialSuccessSaveMaterialSuccessArchived | SaveMaterialSuccessSaveMaterialSuccessRestored | SaveMaterialSuccessSaveMaterialSuccessRateCardCommitted | SaveMaterialSuccessSaveMaterialSuccessRateCardPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsPreviewed | SaveMaterialSuccessSaveMaterialSuccessAvailsCommitted | SaveMaterialSuccessSaveMaterialSuccessProductSheetCommitted | SaveMaterialSuccessSaveMaterialSuccessSellerAccountFeedCommitted | SaveMaterialSuccessSaveMaterialSuccessWholesalePricingAlreadyLive | SaveMaterialSuccessSaveMaterialSuccessSavedWithRateCard | SaveMaterialSuccessSaveMaterialSuccessReconciled | SaveMaterialSuccessSaveMaterialSuccessCandidatesDecided | SaveMaterialSuccessSaveMaterialSuccessUnitsMarked | SaveMaterialSuccessSaveMaterialSuccessApprovalRequired"
 
 class SaveMediaBuyInputKindCreate(TypedDict):
     expectedAccountId: NotRequired[int | str]
