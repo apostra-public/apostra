@@ -2254,8 +2254,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -2263,6 +2263,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -3803,8 +3804,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -3812,6 +3813,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -5327,8 +5329,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -5336,6 +5338,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -6836,8 +6839,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -6845,6 +6848,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -8346,8 +8350,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -8355,6 +8359,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -9863,8 +9868,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -9872,6 +9877,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -11373,8 +11379,8 @@ paths:
                       not: {}
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -11382,6 +11388,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       not: {}
                     items:
@@ -12771,8 +12778,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -12780,6 +12787,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -14283,8 +14291,8 @@ paths:
                       not: {}
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -14292,6 +14300,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -15799,8 +15808,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -15808,6 +15817,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       not: {}
                     items:
@@ -17200,8 +17210,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -17209,6 +17219,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       not: {}
                     items:
@@ -18595,8 +18606,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -18604,6 +18615,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -20105,8 +20117,8 @@ paths:
                       not: {}
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -20114,6 +20126,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -21621,8 +21634,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -21630,6 +21643,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -23136,8 +23150,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -23145,6 +23159,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -24651,8 +24666,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -24660,6 +24675,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -26166,8 +26182,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -26175,6 +26191,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -27681,8 +27698,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -27690,6 +27707,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -29197,8 +29215,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -29206,6 +29224,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       not: {}
                     items:
@@ -30598,8 +30617,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -30607,6 +30626,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       not: {}
                     items:
@@ -31999,8 +32019,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -32008,6 +32028,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       description: >-
                         inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
@@ -33514,8 +33535,8 @@ paths:
                       minLength: 1
                     workItemKind:
                       description: >-
-                        Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other
-                        queues take no sourceId.
+                        Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step.
+                        modular_source also needs sourceId; the other queues take no sourceId.
                       type: string
                       enum:
                         - creative_review
@@ -33523,6 +33544,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - plan_step
                     include:
                       not: {}
                     items:
@@ -80161,6 +80183,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -82273,6 +82303,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -85251,6 +85289,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -87364,6 +87410,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -89461,6 +89515,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -91565,6 +91627,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -93669,6 +93739,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -97547,6 +97625,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -101391,6 +101477,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -104381,6 +104475,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -106492,6 +106594,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -108600,6 +108710,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -110708,6 +110826,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
@@ -112817,6 +112943,14 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - plan_step
+                        group:
+                          description: 'For plan steps: needs_you, working or done.'
+                          type: string
+                          enum:
+                            - needs_you
+                            - working
+                            - done
                         queue:
                           description: >-
                             For kind work_item: only pending approvals in this queue: overdue (past their deadline) or
