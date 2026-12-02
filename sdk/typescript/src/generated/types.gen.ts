@@ -11566,7 +11566,7 @@ export type GetResponses = {
             [key: string]: unknown;
         } | {
             outcome: 'object';
-            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'project' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'workspace_file' | 'prime_function' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
+            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'project' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
             object: {
                 advertiserId?: string;
                 options?: Array<{
@@ -33770,6 +33770,335 @@ export type SaveEventSourceSuccessUpdatedEventSourceEntryUpdatedAt = string;
 
 export type SaveEventSourceSuccessUpdatedEventSourceEntryValueCurrencies = Array<string> | null;
 
+export type SaveIntegrationData = {
+    body: {
+        /**
+         * The integration to change. Omit, with type and name, to get the link to the page where an administrator adds a tool server.
+         */
+        integrationId?: string;
+        /**
+         * Adding only: tool_server.
+         */
+        type?: 'tool_server';
+        /**
+         * Adding only: the name the server is shown under.
+         */
+        name?: string;
+        /**
+         * With integrationId: a new UUID per change. Repeat the call with it to check an approval.
+         */
+        idempotencyKey?: string;
+        /**
+         * The full list of advertisers it may act for, as buyer_agent takes it. One left out loses its grant.
+         */
+        advertisers?: Array<{
+            /**
+             * Advertiser ID.
+             */
+            advertiserId: string;
+            /**
+             * What its tools may do for it.
+             */
+            role: 'READ' | 'READ_WRITE';
+        }>;
+        /**
+         * Tools to set. A tool turned on runs automatically for read and asks first for read_write unless runs says otherwise.
+         */
+        tools?: Array<{
+            /**
+             * Tool name, as read.
+             */
+            name: SaveIntegrationRequestToolsItemName;
+            /**
+             * What the tool may do.
+             */
+            access?: 'off' | 'read' | 'read_write';
+            /**
+             * Whether it runs on its own or asks first.
+             */
+            runs?: 'automatic' | 'ask_first';
+        }>;
+        /**
+         * Tools whose definition changed since approval: approves the new definition. The tool stays off unless tools turns it on.
+         */
+        approveChangedTools?: Array<SaveIntegrationRequestApproveChangedToolsItem>;
+        /**
+         * Removes the server and deletes its key. Send it alone.
+         */
+        remove?: true;
+        /**
+         * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
+         */
+        expectedAccountId?: number | string;
+        /**
+         * Apostra accountId this call runs in, from get_status.
+         */
+        accountId?: number | string;
+    };
+    headers: {
+        /**
+         * Deprecated: send accountId in the request body instead. Retires on the announced removal date. If both are sent they must name the same account.
+         *
+         * @deprecated
+         */
+        'X-SCOPE3-CUSTOMER-ID'?: string;
+        /**
+         * Required for every write. Reuse the same key and validated body to replay the durable result for seven days. If this operation also accepts idempotencyKey in its JSON body, the values must match.
+         */
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/tools/save_integration';
+};
+
+export type SaveIntegrationError = SaveIntegrationErrors[keyof SaveIntegrationErrors];
+
+export type SaveIntegrationErrors = {
+    /**
+     * Invalid operation input
+     */
+    400: V3ToolErrorResponse;
+    /**
+     * Missing or invalid API credential
+     */
+    401: V3ToolErrorResponse;
+    /**
+     * Account credit limit exceeded
+     */
+    402: V3ToolErrorResponse;
+    /**
+     * The credential or account cannot perform this operation
+     */
+    403: V3ToolErrorResponse;
+    /**
+     * Requested resource not found
+     */
+    404: V3ToolErrorResponse;
+    /**
+     * Operation conflicts with current resource state
+     */
+    409: V3ToolErrorResponse;
+    /**
+     * Request body exceeds the accepted size
+     */
+    413: V3ToolErrorResponse;
+    /**
+     * Request body encoding or character set is unsupported
+     */
+    415: V3ToolErrorResponse;
+    /**
+     * Operation cannot process the supplied input
+     */
+    422: V3ToolErrorResponse;
+    /**
+     * Request rate limit exceeded
+     */
+    429: V3ToolErrorResponse;
+    /**
+     * Unexpected operation failure
+     */
+    500: V3ToolErrorResponse;
+    /**
+     * Recognised operation behaviour is not implemented
+     */
+    501: V3ToolErrorResponse;
+    /**
+     * The write could not be durably claimed before dispatch, so it is safe to retry with the same key
+     */
+    503: V3ToolErrorResponse;
+};
+
+export type SaveIntegrationRequestApproveChangedToolsItem = string;
+
+export type SaveIntegrationRequestToolsItemName = string;
+
+export type SaveIntegrationResponse = SaveIntegrationResponses[keyof SaveIntegrationResponses];
+
+export type SaveIntegrationResponses = {
+    /**
+     * Typed operation result
+     */
+    200: {
+        data: {
+            kind: 'integration';
+            object: SaveIntegrationSuccessObject;
+            integrationId?: never;
+            removed?: never;
+            action?: never;
+            message?: never;
+            approval?: never;
+            approvers?: never;
+            integration?: never;
+            authorization?: never;
+        } | {
+            kind: 'integration';
+            integrationId: string;
+            removed: true;
+            object?: never;
+            action?: never;
+            message?: never;
+            approval?: never;
+            approvers?: never;
+            integration?: never;
+            authorization?: never;
+        } | {
+            action: 'approval_required';
+            message: string;
+            approval: SaveIntegrationSuccessAgentApproval;
+            /**
+             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             */
+            approvers?: Array<{
+                name: string | null;
+                email: string | null;
+            }>;
+            integration: SaveIntegrationSuccessIntegration;
+            kind?: never;
+            object?: never;
+            integrationId?: never;
+            removed?: never;
+            authorization?: never;
+        } | {
+            action: 'authorization_required';
+            message: string;
+            authorization: {
+                url: string;
+                integrationId: null;
+            };
+            kind?: never;
+            object?: never;
+            integrationId?: never;
+            removed?: never;
+            approval?: never;
+            approvers?: never;
+            integration?: never;
+        };
+        error: null;
+    };
+    /**
+     * The write is still running or needs recovery. Retry this operation with the same Idempotency-Key and body; do not mint a new key.
+     */
+    202: {
+        data: {
+            receipt: {
+                id: string;
+                operation: string;
+                state: 'claimed' | 'running' | 'uncertain';
+                stateVersion: number;
+                stateChangedAt: string;
+                pendingReason: string;
+            };
+        };
+        error: null;
+    };
+};
+
+export type SaveIntegrationSuccessAgentApproval = {
+    /**
+     * Approval id.
+     */
+    id: string;
+    /**
+     * Kind of sensitive action, for example `buyer_child_account.create`.
+     */
+    kind: string;
+    /**
+     * `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.
+     */
+    state: 'pending' | 'executing' | 'succeeded' | 'failed' | 'rejected' | 'expired';
+    /**
+     * Account the action applies to.
+     */
+    targetCustomerId: string;
+    /**
+     * Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.
+     */
+    requiredRole: 'WRITE' | 'ADMIN' | 'SUPER_ADMIN' | null;
+    /**
+     * What will happen, in one line. Null once the approval is final.
+     */
+    summary: string | null;
+    /**
+     * Page on our site where a signed-in person approves or rejects the request.
+     */
+    url: string;
+    createdAt: string;
+    expiresAt: string;
+    decidedAt: string | null;
+    completedAt: string | null;
+    /**
+     * Reference to the result once succeeded.
+     */
+    resultReference: {
+        [key: string]: string | number | boolean;
+    } | null;
+    /**
+     * Reason code when the action failed.
+     */
+    failureCode: string | null;
+};
+
+export type SaveIntegrationSuccessIntegration = {
+    integrationId: string;
+    type: 'tool_server';
+    name: string;
+    ownedBy: 'account';
+    status: 'pending' | 'active' | 'needs_reconnect' | 'off';
+    advertisers: Array<{
+        advertiserId: string;
+        role: 'READ' | 'READ_WRITE';
+    }>;
+    tools: Array<{
+        name: string;
+        /**
+         * The description an administrator approved, or null when no copy has been approved yet.
+         */
+        description: string | null;
+        access: 'off' | 'read' | 'read_write';
+        /**
+         * How it runs when on; null when off.
+         */
+        runs: 'automatic' | 'ask_first' | null;
+        changedSinceApproval: boolean;
+        offerable: boolean;
+        /**
+         * Fixed codes for why it cannot be offered.
+         */
+        problems: Array<string>;
+    }>;
+};
+
+export type SaveIntegrationSuccessObject = {
+    integrationId: string;
+    type: 'tool_server';
+    name: string;
+    ownedBy: 'account';
+    status: 'pending' | 'active' | 'needs_reconnect' | 'off';
+    advertisers: Array<{
+        advertiserId: string;
+        role: 'READ' | 'READ_WRITE';
+    }>;
+    tools: Array<{
+        name: string;
+        /**
+         * The description an administrator approved, or null when no copy has been approved yet.
+         */
+        description: string | null;
+        access: 'off' | 'read' | 'read_write';
+        /**
+         * How it runs when on; null when off.
+         */
+        runs: 'automatic' | 'ask_first' | null;
+        changedSinceApproval: boolean;
+        offerable: boolean;
+        /**
+         * Fixed codes for why it cannot be offered.
+         */
+        problems: Array<string>;
+    }>;
+};
+
 export type SaveInventorySourceData = {
     body: {
         /**
@@ -47721,9 +48050,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -48393,9 +48722,9 @@ export type SearchData = {
              */
             advertiserId: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -49146,9 +49475,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -49814,9 +50143,9 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -50483,9 +50812,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -51147,9 +51476,9 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -51819,9 +52148,9 @@ export type SearchData = {
              */
             advertiserId: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -52639,9 +52968,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -53477,9 +53806,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -54234,9 +54563,9 @@ export type SearchData = {
              */
             advertiserId: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -54905,9 +55234,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -55577,9 +55906,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -56249,9 +56578,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -56921,9 +57250,9 @@ export type SearchData = {
              */
             advertiserId?: string;
             /**
-             * For kind catalog: catalogs of exactly this AdCP catalog type.
+             * For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.
              */
-            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app';
+            type?: 'offering' | 'product' | 'inventory' | 'store' | 'promotion' | 'hotel' | 'flight' | 'job' | 'vehicle' | 'real_estate' | 'education' | 'destination' | 'app' | 'tool_server';
             /**
              * For kind buyer_rfp: RFPs in any of these statuses.
              */
@@ -57527,7 +57856,7 @@ export type SearchResponses = {
     200: {
         data: {
             sources: Array<'objects' | 'docs' | 'specs'>;
-            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | {
+            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | {
                 kind: string;
                 groupBy: string;
                 total: number;
@@ -57563,7 +57892,7 @@ export type SearchResponses = {
             } | {
                 outcome: 'mixed';
                 kind: 'mixed';
-                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
+                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
                 [key: string]: unknown;
             };
             objectsUnavailable?: string;
@@ -59848,6 +60177,79 @@ export type SearchSuccessSearchHouseDiscountPageOutputValue = unknown;
 export type SearchSuccessSearchHouseDiscountUnavailableOutput = {
     outcome: 'unavailable_house_discount';
     kind: 'house_discount';
+    unavailable: string;
+    message: string;
+    [key: string]: unknown;
+};
+
+export type SearchSuccessSearchIntegrationPageOutput = {
+    total?: SearchSuccessSearchIntegrationPageOutputTotal;
+    totalLowerBound?: SearchSuccessSearchIntegrationPageOutputTotalLowerBound;
+    returned?: SearchSuccessSearchIntegrationPageOutputReturned;
+    hasMore?: SearchSuccessSearchIntegrationPageOutputHasMore;
+    truncated?: SearchSuccessSearchIntegrationPageOutputTruncated;
+    nextCursor?: SearchSuccessSearchIntegrationPageOutputNextCursor;
+    results: SearchSuccessSearchIntegrationPageOutputResults;
+    outcome: 'page_integration';
+    kind: 'integration';
+    [key: string]: SearchSuccessSearchIntegrationPageOutputValue | SearchSuccessSearchIntegrationPageOutputTotal | SearchSuccessSearchIntegrationPageOutputTotalLowerBound | SearchSuccessSearchIntegrationPageOutputReturned | SearchSuccessSearchIntegrationPageOutputHasMore | SearchSuccessSearchIntegrationPageOutputTruncated | SearchSuccessSearchIntegrationPageOutputNextCursor | SearchSuccessSearchIntegrationPageOutputResults | 'page_integration' | 'integration' | undefined;
+};
+
+export type SearchSuccessSearchIntegrationPageOutputHasMore = boolean;
+
+export type SearchSuccessSearchIntegrationPageOutputNextCursor = string;
+
+export type SearchSuccessSearchIntegrationPageOutputResults = Array<{
+    advertiserId?: string;
+    name?: string | null;
+    sandbox?: boolean;
+    /**
+     * Where the items come from: url when url is set, file when file is set.
+     */
+    sourceType?: 'inline' | 'url' | 'file' | null;
+    /**
+     * Items in the latest version against the one before it.
+     */
+    lastChangeSummary?: {
+        added: number;
+        updated: number;
+        unchanged: number;
+        removed: number;
+    } | null;
+    /**
+     * The active transform, if any.
+     */
+    transform?: {
+        name: string;
+        updatedAt: string;
+    } | null;
+    /**
+     * What stops the refresh; null if nothing does.
+     */
+    refreshProblem?: SearchSuccessCatalogRefreshProblem | null;
+    progressSummary?: SearchSuccessCampaignGoalProgressSummary;
+    creativeFit?: {
+        fits: boolean;
+        reasons: Array<string>;
+        requirements: Array<string>;
+        formatName?: string;
+    };
+    [key: string]: unknown;
+}>;
+
+export type SearchSuccessSearchIntegrationPageOutputReturned = number;
+
+export type SearchSuccessSearchIntegrationPageOutputTotal = number;
+
+export type SearchSuccessSearchIntegrationPageOutputTotalLowerBound = number;
+
+export type SearchSuccessSearchIntegrationPageOutputTruncated = boolean;
+
+export type SearchSuccessSearchIntegrationPageOutputValue = unknown;
+
+export type SearchSuccessSearchIntegrationUnavailableOutput = {
+    outcome: 'unavailable_integration';
+    kind: 'integration';
     unavailable: string;
     message: string;
     [key: string]: unknown;

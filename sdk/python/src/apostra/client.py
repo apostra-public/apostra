@@ -588,6 +588,14 @@ class Apostra(SyncTransport):
         "Create, change, archive, or restore up to 50 advertiser conversion event sources (pixels, server feeds). Each entry is keyed by eventSourceId and succeeds or fails alone. Setup is not proof events flow: check health with get, then use eventSourceId in an optimization goal. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveEventSourceResult], self._request_with_response("save_event_source", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
+    def save_integration(self, input: models.SaveIntegrationInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveIntegrationResult:
+        "Set which advertisers an account tool server acts for and what each of its tools may do, or remove it. Narrowing applies at once; widening waits for an administrator to approve it on our site. Adding a server, or changing its address or key, is only on our page."
+        return cast("models.SaveIntegrationResult", self._request("save_integration", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    def save_integration_with_response(self, input: models.SaveIntegrationInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveIntegrationResult]:
+        "Set which advertisers an account tool server acts for and what each of its tools may do, or remove it. Narrowing applies at once; widening waits for an administrator to approve it on our site. Adding a server, or changing its address or key, is only on our page. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveIntegrationResult], self._request_with_response("save_integration", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
     def save_inventory_source(self, input: models.SaveInventorySourceInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveInventorySourceResult:
         "Create or update a seller's inventory source (`id` changes, none adds). Add a sales agent with only `agentId`, never its address, or an ad server with only `adServer`; each opens a form. `id` with `agentId` binds an owned agent; `name` with `feedSource` creates a modular source. No credentials."
         return cast("models.SaveInventorySourceResult", self._request("save_inventory_source", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
@@ -1356,6 +1364,14 @@ class AsyncApostra(AsyncTransport):
     async def save_event_source_with_response(self, input: models.SaveEventSourceInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveEventSourceResult]:
         "Create, change, archive, or restore up to 50 advertiser conversion event sources (pixels, server feeds). Each entry is keyed by eventSourceId and succeeds or fails alone. Setup is not proof events flow: check health with get, then use eventSourceId in an optimization goal. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveEventSourceResult], await self._request_with_response("save_event_source", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def save_integration(self, input: models.SaveIntegrationInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveIntegrationResult:
+        "Set which advertisers an account tool server acts for and what each of its tools may do, or remove it. Narrowing applies at once; widening waits for an administrator to approve it on our site. Adding a server, or changing its address or key, is only on our page."
+        return cast("models.SaveIntegrationResult", await self._request("save_integration", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def save_integration_with_response(self, input: models.SaveIntegrationInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveIntegrationResult]:
+        "Set which advertisers an account tool server acts for and what each of its tools may do, or remove it. Narrowing applies at once; widening waits for an administrator to approve it on our site. Adding a server, or changing its address or key, is only on our page. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveIntegrationResult], await self._request_with_response("save_integration", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_inventory_source(self, input: models.SaveInventorySourceInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveInventorySourceResult:
         "Create or update a seller's inventory source (`id` changes, none adds). Add a sales agent with only `agentId`, never its address, or an ad server with only `adServer`; each opens a form. `id` with `agentId` binds an owned agent; `name` with `feedSource` creates a modular source. No credentials."
