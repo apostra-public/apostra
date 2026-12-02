@@ -24871,9 +24871,36 @@ class SaveProjectSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     kind: Literal["media_buy"]
     phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
     isPaused: bool | None
+    campaign: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveProjectSuccessObjectAttachmentsItemPartners
     flight: SaveProjectSuccessObjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict
+    installments: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue | None
+    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
+    packageId: str
+    installment: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
+    installment_id: str
+    collection_ref: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
+    name: NotRequired[str]
+    scheduled_at: NotRequired[str]
+    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
+    publisher_domain: str
+    collection_id: str
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
+    items: list[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
+    '\n    Earliest first, at most 50.\n    '
+    total: int
 
 class SaveProjectSuccessObjectAttachmentsItemKindRfp(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
@@ -25213,9 +25240,36 @@ class SaveProjectSuccessProjectAttachmentsItemKindMediaBuy(TypedDict):
     kind: Literal["media_buy"]
     phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
     isPaused: bool | None
+    campaign: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveProjectSuccessProjectAttachmentsItemPartners
     flight: SaveProjectSuccessProjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict
+    installments: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue | None
+    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
+    packageId: str
+    installment: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
+    installment_id: str
+    collection_ref: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
+    name: NotRequired[str]
+    scheduled_at: NotRequired[str]
+    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
+    publisher_domain: str
+    collection_id: str
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
+    items: list[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
+    '\n    Earliest first, at most 50.\n    '
+    total: int
 
 class SaveProjectSuccessProjectAttachmentsItemKindRfp(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId

@@ -147270,12 +147270,97 @@ components:
                     type:
                       - boolean
                       - 'null'
+                  campaign:
+                    anyOf:
+                      - type: object
+                        properties:
+                          id:
+                            type: string
+                          name:
+                            type:
+                              - string
+                              - 'null'
+                        required:
+                          - id
+                          - name
+                        additionalProperties: false
+                      - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemPartners'
                   flight:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemFlight'
                   paceVerdict:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemPaceVerdict'
+                  installments:
+                    anyOf:
+                      - type: object
+                        properties:
+                          items:
+                            maxItems: 50
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                packageId:
+                                  type: string
+                                installment:
+                                  type: object
+                                  properties:
+                                    installment_id:
+                                      type: string
+                                    collection_ref:
+                                      type: object
+                                      properties:
+                                        publisher_domain:
+                                          type: string
+                                          pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
+                                        collection_id:
+                                          type: string
+                                          minLength: 1
+                                      required:
+                                        - publisher_domain
+                                        - collection_id
+                                      additionalProperties: {}
+                                    name:
+                                      type: string
+                                    scheduled_at:
+                                      type: string
+                                    status:
+                                      anyOf:
+                                        - type: string
+                                          const: scheduled
+                                        - type: string
+                                          const: tentative
+                                        - type: string
+                                          const: live
+                                        - type: string
+                                          const: postponed
+                                        - type: string
+                                          const: cancelled
+                                        - type: string
+                                          const: aired
+                                        - type: string
+                                          const: published
+                                  required:
+                                    - installment_id
+                                  additionalProperties: {}
+                              required:
+                                - packageId
+                                - installment
+                              additionalProperties: false
+                            description: Earliest first, at most 50.
+                          total:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
+                        required:
+                          - items
+                          - total
+                        additionalProperties: false
+                      - type: 'null'
+                    description: >-
+                      Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last
+                      product answer. Null if unreadable.
                 required:
                   - id
                   - name
@@ -147283,9 +147368,11 @@ components:
                   - kind
                   - phase
                   - isPaused
+                  - campaign
                   - partners
                   - flight
                   - paceVerdict
+                  - installments
                 additionalProperties: false
               - type: object
                 properties:
@@ -147843,12 +147930,97 @@ components:
                     type:
                       - boolean
                       - 'null'
+                  campaign:
+                    anyOf:
+                      - type: object
+                        properties:
+                          id:
+                            type: string
+                          name:
+                            type:
+                              - string
+                              - 'null'
+                        required:
+                          - id
+                          - name
+                        additionalProperties: false
+                      - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemPartners'
                   flight:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemFlight'
                   paceVerdict:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemPaceVerdict'
+                  installments:
+                    anyOf:
+                      - type: object
+                        properties:
+                          items:
+                            maxItems: 50
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                packageId:
+                                  type: string
+                                installment:
+                                  type: object
+                                  properties:
+                                    installment_id:
+                                      type: string
+                                    collection_ref:
+                                      type: object
+                                      properties:
+                                        publisher_domain:
+                                          type: string
+                                          pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
+                                        collection_id:
+                                          type: string
+                                          minLength: 1
+                                      required:
+                                        - publisher_domain
+                                        - collection_id
+                                      additionalProperties: {}
+                                    name:
+                                      type: string
+                                    scheduled_at:
+                                      type: string
+                                    status:
+                                      anyOf:
+                                        - type: string
+                                          const: scheduled
+                                        - type: string
+                                          const: tentative
+                                        - type: string
+                                          const: live
+                                        - type: string
+                                          const: postponed
+                                        - type: string
+                                          const: cancelled
+                                        - type: string
+                                          const: aired
+                                        - type: string
+                                          const: published
+                                  required:
+                                    - installment_id
+                                  additionalProperties: {}
+                              required:
+                                - packageId
+                                - installment
+                              additionalProperties: false
+                            description: Earliest first, at most 50.
+                          total:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
+                        required:
+                          - items
+                          - total
+                        additionalProperties: false
+                      - type: 'null'
+                    description: >-
+                      Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last
+                      product answer. Null if unreadable.
                 required:
                   - id
                   - name
@@ -147856,9 +148028,11 @@ components:
                   - kind
                   - phase
                   - isPaused
+                  - campaign
                   - partners
                   - flight
                   - paceVerdict
+                  - installments
                 additionalProperties: false
               - type: object
                 properties:

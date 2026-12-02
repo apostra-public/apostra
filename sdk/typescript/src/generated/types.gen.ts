@@ -42324,6 +42324,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42334,9 +42336,37 @@ export type SaveProjectSuccessObject = {
         kind: 'media_buy';
         phase: 'draft' | 'pendingApproval' | 'inputRequired' | 'active' | 'completed' | 'canceled' | 'failed' | 'rejected' | null;
         isPaused: boolean | null;
+        campaign: {
+            id: string;
+            name: string | null;
+        } | null;
         partners: SaveProjectSuccessObjectAttachmentsItemPartners;
         flight: SaveProjectSuccessObjectAttachmentsItemFlight;
         paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict;
+        /**
+         * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
+         */
+        installments: {
+            /**
+             * Earliest first, at most 50.
+             */
+            items: Array<{
+                packageId: string;
+                installment: {
+                    installment_id: string;
+                    collection_ref?: {
+                        publisher_domain: string;
+                        collection_id: string;
+                        [key: string]: unknown;
+                    };
+                    name?: string;
+                    scheduled_at?: string;
+                    status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
+                    [key: string]: unknown;
+                };
+            }>;
+            total: number;
+        } | null;
         status?: never;
     } | {
         /**
@@ -42352,6 +42382,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42366,6 +42398,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42380,6 +42414,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42394,6 +42430,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     }>;
     bounds: SaveProjectSuccessObjectBounds | null;
     pendingBounds: SaveProjectSuccessObjectPendingBounds | null;
@@ -42801,6 +42839,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42811,9 +42851,37 @@ export type SaveProjectSuccessProject = {
         kind: 'media_buy';
         phase: 'draft' | 'pendingApproval' | 'inputRequired' | 'active' | 'completed' | 'canceled' | 'failed' | 'rejected' | null;
         isPaused: boolean | null;
+        campaign: {
+            id: string;
+            name: string | null;
+        } | null;
         partners: SaveProjectSuccessProjectAttachmentsItemPartners;
         flight: SaveProjectSuccessProjectAttachmentsItemFlight;
         paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict;
+        /**
+         * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
+         */
+        installments: {
+            /**
+             * Earliest first, at most 50.
+             */
+            items: Array<{
+                packageId: string;
+                installment: {
+                    installment_id: string;
+                    collection_ref?: {
+                        publisher_domain: string;
+                        collection_id: string;
+                        [key: string]: unknown;
+                    };
+                    name?: string;
+                    scheduled_at?: string;
+                    status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
+                    [key: string]: unknown;
+                };
+            }>;
+            total: number;
+        } | null;
         status?: never;
     } | {
         /**
@@ -42829,6 +42897,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42843,6 +42913,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42857,6 +42929,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42871,6 +42945,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     }>;
     bounds: SaveProjectSuccessProjectBounds | null;
     pendingBounds: SaveProjectSuccessProjectPendingBounds | null;
