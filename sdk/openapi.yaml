@@ -2360,6 +2360,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -3910,6 +3911,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -5431,6 +5433,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -6939,6 +6942,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -8448,6 +8452,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -9964,6 +9969,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -12871,6 +12877,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -14382,6 +14389,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -18693,6 +18701,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -20202,6 +20211,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -21717,6 +21727,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -23231,6 +23242,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -24745,6 +24757,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -26259,6 +26272,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -27773,6 +27787,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
@@ -32090,6 +32105,7 @@ paths:
                           - payouts
                           - reads
                           - reasoning
+                          - answer
                           - revisions
                           - canvas
                           - canvas_source
