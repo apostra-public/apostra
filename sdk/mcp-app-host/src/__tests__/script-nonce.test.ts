@@ -67,6 +67,25 @@ describe('stampScriptNonce', () => {
     expect(document.querySelector('#x')?.textContent).toBe('hi')
   })
 
+  it('names the nonce in a meta tag the app can read, once', () => {
+    const metas = (html: string) => [
+      ...new DOMParser()
+        .parseFromString(html, 'text/html')
+        .querySelectorAll('meta[name="csp-nonce"]'),
+    ]
+    const stamped = stampScriptNonce(
+      `<!doctype html><html><head><meta name="csp-nonce" content="stale"><script>go()</script></head><body></body></html>`,
+      NONCE,
+    )
+
+    expect(metas(stamped).map((m) => m.getAttribute('content'))).toEqual([
+      NONCE,
+    ])
+    expect(
+      metas(stampScriptNonce('<script>go()</script><p>hi</p>', NONCE)),
+    ).toHaveLength(1)
+  })
+
   it('stamps a fragment-shaped document too', () => {
     const [only] = scripts(
       stampScriptNonce('<script>go()</script><p>hi</p>', NONCE),

@@ -9,9 +9,21 @@
  * would corrupt it, while the parser finds only real script elements and
  * serializes each script's text back unchanged. Nothing runs: a parsed
  * document's scripts do not execute.
+ *
+ * The document also gets `<meta name="csp-nonce" content="…">`, the same tag the
+ * host page carries. An app frame is sandboxed to an opaque origin and cannot
+ * read its host's document, so this is how code inside the app learns the
+ * nonce, for example to stamp a frame it builds itself.
  */
 export function stampScriptNonce(html: string, nonce: string): string {
   const document = new DOMParser().parseFromString(html, 'text/html')
+  for (const existing of document.querySelectorAll('meta[name="csp-nonce"]')) {
+    existing.remove()
+  }
+  const meta = document.createElement('meta')
+  meta.setAttribute('name', 'csp-nonce')
+  meta.setAttribute('content', nonce)
+  document.head.prepend(meta)
   for (const script of document.querySelectorAll('script')) {
     script.setAttribute('nonce', nonce)
   }
