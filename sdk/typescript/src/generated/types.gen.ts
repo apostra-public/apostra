@@ -8829,6 +8829,14 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
     sorted_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
     sort_direction: 'asc' | 'desc';
     /**
+     * What the campaigns in scope are bought for: the ranked metric their stored optimization goal maps to (roas, cost_per_acquisition, cost_per_click, ctr, conversions, clicks and so on), the goal’s target in that metric’s own unit (null when the goal states none there), and whose goal it is. null when the scope has no single objective, such as an advertiser whose campaigns are bought for different things. When no sort is sent the report ranks on this metric, best first, and falls back to spend when it is null.
+     */
+    objective: {
+        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+        target: number | null;
+        source: 'campaign' | 'project';
+    } | null;
+    /**
      * Spend floor applied per currency; source says who set it.
      */
     min_spend: Array<{
