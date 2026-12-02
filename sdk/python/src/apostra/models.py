@@ -18876,6 +18876,8 @@ class SaveCreativeSessionInputUpdateDraftSlotsItem(TypedDict):
     '\n    Library asset id for an asset slot. null clears it.\n    '
 
 class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
+    draft: NotRequired[SaveCreativeSessionInputDraft]
+    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count.\n    '
     campaignId: NotRequired[str]
     '\n    Campaign that owns the session. Or send advertiserId.\n    '
     advertiserId: str
@@ -18888,8 +18890,6 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
     '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
-    draft: NotRequired[SaveCreativeSessionInputDraft]
-    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
     '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
@@ -18908,6 +18908,8 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
 class SaveCreativeSessionInputWithCampaignId(TypedDict):
+    draft: NotRequired[SaveCreativeSessionInputDraft]
+    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count.\n    '
     campaignId: str
     '\n    Campaign that owns the session. Or send advertiserId.\n    '
     advertiserId: NotRequired[str]
@@ -18920,8 +18922,6 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
     '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
-    draft: NotRequired[SaveCreativeSessionInputDraft]
-    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
     '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
@@ -18946,8 +18946,8 @@ class SaveCreativeSessionRequestDraftAssetsItem(TypedDict):
     '\n    Stable asset identifier, when known.\n    '
     label: str
     '\n    Human-readable asset label.\n    '
-    url: str
-    '\n    Asset URL.\n    '
+    url: NotRequired[str]
+    '\n    Asset URL. Omit for a Library image: send asset_id.\n    '
     source: NotRequired[SaveCreativeSessionRequestDraftAssetsItemSource]
     '\n    Where the asset originated.\n    '
     role: NotRequired[SaveCreativeSessionRequestDraftAssetsItemRole]
@@ -19028,8 +19028,8 @@ class SaveCreativeSessionRequestDraftSourceAsset(TypedDict):
     '\n    Stable asset identifier, when known.\n    '
     label: str
     '\n    Human-readable asset label.\n    '
-    url: str
-    '\n    Asset URL.\n    '
+    url: NotRequired[str]
+    '\n    Asset URL. Omit for a Library image: send asset_id.\n    '
     source: NotRequired[SaveCreativeSessionRequestDraftSourceAssetSource]
     '\n    Where the asset originated.\n    '
     role: NotRequired[SaveCreativeSessionRequestDraftSourceAssetRole]
