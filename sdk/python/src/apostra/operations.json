@@ -1462,6 +1462,25 @@
     ],
     "summary": "Create, change, archive, or restore up to 50 advertiser conversion event sources (pixels, server feeds). Each entry is keyed by eventSourceId and succeeds or fails alone. Setup is not proof events flow: check health with get, then use eventSourceId in an optimization goal."
   },
+  "save_integration": {
+    "path": "/tools/save_integration",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": true,
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:admin"
+        ]
+      }
+    ],
+    "summary": "Set which advertisers an account tool server acts for and what each of its tools may do, or remove it. Narrowing applies at once; widening waits for an administrator to approve it on our site. Adding a server, or changing its address or key, is only on our page."
+  },
   "save_inventory_source": {
     "path": "/tools/save_inventory_source",
     "method": "POST",

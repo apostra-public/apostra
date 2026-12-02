@@ -36139,6 +36139,7 @@ paths:
                               - agent_record
                               - workspace_file
                               - prime_function
+                              - integration
                               - property_list
                               - creative
                               - creative_format
@@ -64695,6 +64696,314 @@ paths:
           content:
             application/json:
               schema: *ref_78
+  /tools/save_integration:
+    post:
+      operationId: save_integration
+      summary: >-
+        Set which advertisers an account tool server acts for and what each of its tools may do, or remove it. Narrowing
+        applies at once; widening waits for an administrator to approve it on our site. Adding a server, or changing its
+        address or key, is only on our page.
+      description: >-
+        Set which advertisers an account tool server acts for and what each of its tools may do, or remove it. Narrowing
+        applies at once; widening waits for an administrator to approve it on our site. Adding a server, or changing its
+        address or key, is only on our page.
+      security:
+        - apiKeyAuth: []
+        - m2mOAuth:
+            - interchange:admin
+      parameters:
+        - name: X-SCOPE3-CUSTOMER-ID
+          in: header
+          required: false
+          deprecated: true
+          description: >-
+            Deprecated: send accountId in the request body instead. Retires on the announced removal date. If both are
+            sent they must name the same account.
+          schema:
+            type: string
+            pattern: ^[1-9][0-9]*$
+        - *ref_8
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                integrationId:
+                  description: >-
+                    The integration to change. Omit, with type and name, to get the link to the page where an
+                    administrator adds a tool server.
+                  type: string
+                  format: uuid
+                  pattern: >-
+                    ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                type:
+                  description: 'Adding only: tool_server.'
+                  type: string
+                  enum:
+                    - tool_server
+                name:
+                  description: 'Adding only: the name the server is shown under.'
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                idempotencyKey:
+                  description: 'With integrationId: a new UUID per change. Repeat the call with it to check an approval.'
+                  type: string
+                  format: uuid
+                  pattern: >-
+                    ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                advertisers:
+                  description: The full list of advertisers it may act for, as buyer_agent takes it. One left out loses its grant.
+                  maxItems: 1000
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      advertiserId:
+                        description: Advertiser ID.
+                        type: string
+                        pattern: ^[1-9][0-9]{0,18}$
+                      role:
+                        type: string
+                        enum:
+                          - READ
+                          - READ_WRITE
+                        description: What its tools may do for it.
+                    required:
+                      - advertiserId
+                      - role
+                    additionalProperties: false
+                tools:
+                  description: >-
+                    Tools to set. A tool turned on runs automatically for read and asks first for read_write unless runs
+                    says otherwise.
+                  minItems: 1
+                  maxItems: 500
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        description: Tool name, as read.
+                        $ref: '#/components/schemas/save_integration_request_ToolsItemName'
+                      access:
+                        description: What the tool may do.
+                        type: string
+                        enum:
+                          - off
+                          - read
+                          - read_write
+                      runs:
+                        description: Whether it runs on its own or asks first.
+                        type: string
+                        enum:
+                          - automatic
+                          - ask_first
+                    required:
+                      - name
+                    additionalProperties: false
+                approveChangedTools:
+                  description: >-
+                    Tools whose definition changed since approval: approves the new definition. The tool stays off
+                    unless tools turns it on.
+                  minItems: 1
+                  maxItems: 500
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/save_integration_request_ApproveChangedToolsItem'
+                remove:
+                  description: Removes the server and deletes its key. Send it alone.
+                  type: boolean
+                  const: true
+                expectedAccountId:
+                  description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
+                  anyOf:
+                    - type: integer
+                      minimum: 1
+                    - type: string
+                      pattern: ^[1-9][0-9]*$
+                accountId:
+                  description: Apostra accountId this call runs in, from get_status.
+                  anyOf:
+                    - type: integer
+                      minimum: 1
+                    - type: string
+                      pattern: ^[1-9][0-9]*$
+              additionalProperties: false
+      responses:
+        '200':
+          description: Typed operation result
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  data:
+                    anyOf:
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: integration
+                          object:
+                            $ref: '#/components/schemas/save_integration_success_Object'
+                        required:
+                          - kind
+                          - object
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: integration
+                          integrationId:
+                            type: string
+                          removed:
+                            type: boolean
+                            const: true
+                        required:
+                          - kind
+                          - integrationId
+                          - removed
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          action:
+                            type: string
+                            const: approval_required
+                          message:
+                            type: string
+                          approval:
+                            $ref: '#/components/schemas/save_integration_success_AgentApproval'
+                          approvers:
+                            description: >-
+                              The account's direct administrators who can approve, when the caller cannot (Scope3 staff,
+                              or an agent or service token acting with no person present). email is null when no person
+                              is behind the call. Absent when the caller can approve; never empty.
+                            minItems: 1
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type:
+                                    - string
+                                    - 'null'
+                                email:
+                                  type:
+                                    - string
+                                    - 'null'
+                              required:
+                                - name
+                                - email
+                              additionalProperties: false
+                          integration:
+                            $ref: '#/components/schemas/save_integration_success_Integration'
+                        required:
+                          - action
+                          - message
+                          - approval
+                          - integration
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          action:
+                            type: string
+                            const: authorization_required
+                          message:
+                            type: string
+                          authorization:
+                            type: object
+                            properties:
+                              url:
+                                type: string
+                                format: uri
+                              integrationId:
+                                type: 'null'
+                            required:
+                              - url
+                              - integrationId
+                            additionalProperties: false
+                        required:
+                          - action
+                          - message
+                          - authorization
+                        additionalProperties: false
+                  error:
+                    type: 'null'
+                required:
+                  - data
+                  - error
+        '202': *ref_9
+        '400':
+          description: Invalid operation input
+          content:
+            application/json:
+              schema: &ref_79
+                $ref: '#/components/schemas/V3ToolErrorResponse'
+        '401':
+          description: Missing or invalid API credential
+          content:
+            application/json:
+              schema: *ref_79
+        '402':
+          description: Account credit limit exceeded
+          content:
+            application/json:
+              schema: *ref_79
+        '403':
+          description: The credential or account cannot perform this operation
+          content:
+            application/json:
+              schema: *ref_79
+        '404':
+          description: Requested resource not found
+          content:
+            application/json:
+              schema: *ref_79
+        '409':
+          description: Operation conflicts with current resource state
+          content:
+            application/json:
+              schema: *ref_79
+        '413':
+          description: Request body exceeds the accepted size
+          content:
+            application/json:
+              schema: *ref_79
+        '415':
+          description: Request body encoding or character set is unsupported
+          content:
+            application/json:
+              schema: *ref_79
+        '422':
+          description: Operation cannot process the supplied input
+          content:
+            application/json:
+              schema: *ref_79
+        '429':
+          description: Request rate limit exceeded
+          content:
+            application/json:
+              schema: *ref_79
+        '500':
+          description: Unexpected operation failure
+          content:
+            application/json:
+              schema: *ref_79
+        '501':
+          description: Recognised operation behaviour is not implemented
+          content:
+            application/json:
+              schema: *ref_79
+        '503':
+          description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
+          content:
+            application/json:
+              schema: *ref_79
   /tools/save_inventory_source:
     post:
       operationId: save_inventory_source
@@ -65079,68 +65388,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_79
+              schema: &ref_80
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_79
+              schema: *ref_80
   /tools/save_lesson:
     post:
       operationId: save_lesson
@@ -65810,68 +66119,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_80
+              schema: &ref_81
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_80
+              schema: *ref_81
   /tools/save_library_request:
     post:
       operationId: save_library_request
@@ -66093,68 +66402,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_81
+              schema: &ref_82
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_81
+              schema: *ref_82
   /tools/save_material:
     post:
       operationId: save_material
@@ -66938,68 +67247,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_82
+              schema: &ref_83
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_82
+              schema: *ref_83
   /tools/save_media_buy:
     post:
       operationId: save_media_buy
@@ -71860,68 +72169,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_83
+              schema: &ref_84
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_83
+              schema: *ref_84
   /tools/save_media_kit:
     post:
       operationId: save_media_kit
@@ -72095,68 +72404,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_84
+              schema: &ref_85
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_84
+              schema: *ref_85
   /tools/save_notification_config:
     post:
       operationId: save_notification_config
@@ -72786,68 +73095,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_85
+              schema: &ref_86
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_85
+              schema: *ref_86
   /tools/save_playbook:
     post:
       operationId: save_playbook
@@ -73412,68 +73721,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_86
+              schema: &ref_87
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_86
+              schema: *ref_87
   /tools/save_prime_function:
     post:
       operationId: save_prime_function
@@ -73772,68 +74081,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_87
+              schema: &ref_88
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_87
+              schema: *ref_88
   /tools/save_project:
     post:
       operationId: save_project
@@ -74307,68 +74616,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_88
+              schema: &ref_89
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_88
+              schema: *ref_89
   /tools/save_property_list:
     post:
       operationId: save_property_list
@@ -74713,68 +75022,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_89
+              schema: &ref_90
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_89
+              schema: *ref_90
   /tools/save_rfp:
     post:
       operationId: save_rfp
@@ -75568,68 +75877,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_90
+              schema: &ref_91
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_90
+              schema: *ref_91
   /tools/save_rfp_turn:
     post:
       operationId: save_rfp_turn
@@ -75872,68 +76181,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_91
+              schema: &ref_92
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_91
+              schema: *ref_92
   /tools/save_seller:
     post:
       operationId: save_seller
@@ -77172,68 +77481,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_92
+              schema: &ref_93
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_92
+              schema: *ref_93
   /tools/save_session:
     post:
       operationId: save_session
@@ -77451,68 +77760,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_93
+              schema: &ref_94
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_93
+              schema: *ref_94
   /tools/save_signal:
     post:
       operationId: save_signal
@@ -77711,68 +78020,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_94
+              schema: &ref_95
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_94
+              schema: *ref_95
   /tools/save_wholesale_product:
     post:
       operationId: save_wholesale_product
@@ -78501,68 +78810,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_95
+              schema: &ref_96
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_95
+              schema: *ref_96
   /tools/save_work_item:
     post:
       operationId: save_work_item
@@ -78879,68 +79188,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_96
+              schema: &ref_97
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_96
+              schema: *ref_97
   /tools/save_workspace_file:
     post:
       operationId: save_workspace_file
@@ -79042,68 +79351,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_97
+              schema: &ref_98
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_97
+              schema: *ref_98
   /tools/search:
     post:
       operationId: search
@@ -79608,7 +79917,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -79624,6 +79935,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -81717,7 +82029,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -81733,6 +82047,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -84692,7 +85007,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -84708,6 +85025,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -86793,7 +87111,9 @@ paths:
                           minLength: 1
                           maxLength: 200
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -86809,6 +87129,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -88896,7 +89217,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -88912,6 +89235,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -90988,7 +91312,9 @@ paths:
                           minLength: 1
                           maxLength: 200
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -91004,6 +91330,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -93098,7 +93425,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -93114,6 +93443,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -96973,7 +97303,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -96989,6 +97321,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -100814,7 +101147,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -100830,6 +101165,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -103801,7 +104137,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -103817,6 +104155,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -105909,7 +106248,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -105925,6 +106266,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -108014,7 +108356,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -108030,6 +108374,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -110119,7 +110464,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -110135,6 +110482,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -112225,7 +112573,9 @@ paths:
                             this advertiser, not the account.
                           type: string
                         type:
-                          description: 'For kind catalog: catalogs of exactly this AdCP catalog type.'
+                          description: >-
+                            For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration:
+                            tool_server.
                           type: string
                           enum:
                             - offering
@@ -112241,6 +112591,7 @@ paths:
                             - education
                             - destination
                             - app
+                            - tool_server
                         rfpStatus:
                           description: 'For kind buyer_rfp: RFPs in any of these statuses.'
                           type: array
@@ -113974,6 +114325,7 @@ paths:
                               - $ref: '#/components/schemas/search_success_SearchAgentRecordPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchWorkspaceFilePageOutput'
                               - $ref: '#/components/schemas/search_success_SearchPrimeFunctionPageOutput'
+                              - $ref: '#/components/schemas/search_success_SearchIntegrationPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchTargetingValuePageOutput'
                               - $ref: '#/components/schemas/search_success_SearchProjectPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchSessionPageOutput'
@@ -114112,6 +114464,7 @@ paths:
                                     - $ref: '#/components/schemas/search_success_SearchAgentRecordPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchWorkspaceFilePageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchPrimeFunctionPageOutput'
+                                    - $ref: '#/components/schemas/search_success_SearchIntegrationPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchTargetingValuePageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchProjectPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchSessionPageOutput'
@@ -114167,6 +114520,7 @@ paths:
                                     - $ref: '#/components/schemas/search_success_SearchAgentRecordUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchWorkspaceFileUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchPrimeFunctionUnavailableOutput'
+                                    - $ref: '#/components/schemas/search_success_SearchIntegrationUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchTargetingValueUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchProjectUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchSessionUnavailableOutput'
@@ -114202,68 +114556,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_98
+              schema: &ref_99
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
         '503':
           description: A required service is unavailable
           content:
             application/json:
-              schema: *ref_98
+              schema: *ref_99
   /tools/start_certification_run:
     post:
       operationId: start_certification_run
@@ -114373,68 +114727,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_99
+              schema: &ref_100
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_99
+              schema: *ref_100
   /tools/test_creative_macros:
     post:
       operationId: test_creative_macros
@@ -115002,68 +115356,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_100
+              schema: &ref_101
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
         '503':
           description: A required service is unavailable
           content:
             application/json:
-              schema: *ref_100
+              schema: *ref_101
   /tools/upload_creative_asset:
     post:
       operationId: upload_creative_asset
@@ -115253,68 +115607,68 @@ paths:
           description: Invalid operation input
           content:
             application/json:
-              schema: &ref_101
+              schema: &ref_102
                 $ref: '#/components/schemas/V3ToolErrorResponse'
         '401':
           description: Missing or invalid API credential
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '402':
           description: Account credit limit exceeded
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '403':
           description: The credential or account cannot perform this operation
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '404':
           description: Requested resource not found
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '409':
           description: Operation conflicts with current resource state
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '413':
           description: Request body exceeds the accepted size
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '415':
           description: Request body encoding or character set is unsupported
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '422':
           description: Operation cannot process the supplied input
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '429':
           description: Request rate limit exceeded
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '500':
           description: Unexpected operation failure
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '501':
           description: Recognised operation behaviour is not implemented
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
         '503':
           description: The write could not be durably claimed before dispatch, so it is safe to retry with the same key
           content:
             application/json:
-              schema: *ref_101
+              schema: *ref_102
 components:
   securitySchemes:
     apiKeyAuth:
@@ -140363,6 +140717,295 @@ components:
       required:
         - status
       additionalProperties: {}
+    save_integration_request_ToolsItemName:
+      type: string
+      pattern: ^[A-Za-z0-9_.-]{1,128}$
+    save_integration_request_ApproveChangedToolsItem:
+      type: string
+      pattern: ^[A-Za-z0-9_.-]{1,128}$
+    save_integration_success_AgentApproval:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          description: Approval id.
+        kind:
+          type: string
+          description: Kind of sensitive action, for example `buyer_child_account.create`.
+        state:
+          type: string
+          enum:
+            - pending
+            - executing
+            - succeeded
+            - failed
+            - rejected
+            - expired
+          description: >-
+            `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and
+            `expired` are final.
+        targetCustomerId:
+          type: string
+          description: Account the action applies to.
+        requiredRole:
+          anyOf:
+            - type: string
+              enum:
+                - WRITE
+                - ADMIN
+                - SUPER_ADMIN
+            - type: 'null'
+          description: >-
+            Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN`
+            is an administrator of the account.
+        summary:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: What will happen, in one line. Null once the approval is final.
+        url:
+          type: string
+          format: uri
+          description: Page on our site where a signed-in person approves or rejects the request.
+        createdAt:
+          type: string
+          format: date-time
+          pattern: >-
+            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+        expiresAt:
+          type: string
+          format: date-time
+          pattern: >-
+            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+        decidedAt:
+          anyOf:
+            - type: string
+              format: date-time
+              pattern: >-
+                ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+            - type: 'null'
+        completedAt:
+          anyOf:
+            - type: string
+              format: date-time
+              pattern: >-
+                ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+            - type: 'null'
+        resultReference:
+          anyOf:
+            - type: object
+              propertyNames:
+                type: string
+              additionalProperties:
+                type:
+                  - string
+                  - number
+                  - boolean
+            - type: 'null'
+          description: Reference to the result once succeeded.
+        failureCode:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: Reason code when the action failed.
+      required:
+        - id
+        - kind
+        - state
+        - targetCustomerId
+        - requiredRole
+        - summary
+        - url
+        - createdAt
+        - expiresAt
+        - decidedAt
+        - completedAt
+        - resultReference
+        - failureCode
+      additionalProperties: false
+    save_integration_success_Object:
+      type: object
+      properties:
+        integrationId:
+          type: string
+        type:
+          type: string
+          enum:
+            - tool_server
+        name:
+          type: string
+        ownedBy:
+          type: string
+          const: account
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+            - needs_reconnect
+            - off
+        advertisers:
+          type: array
+          items:
+            type: object
+            properties:
+              advertiserId:
+                type: string
+              role:
+                type: string
+                enum:
+                  - READ
+                  - READ_WRITE
+            required:
+              - advertiserId
+              - role
+            additionalProperties: false
+        tools:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              description:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: The description an administrator approved, or null when no copy has been approved yet.
+              access:
+                type: string
+                enum:
+                  - off
+                  - read
+                  - read_write
+              runs:
+                anyOf:
+                  - type: string
+                    enum:
+                      - automatic
+                      - ask_first
+                  - type: 'null'
+                description: How it runs when on; null when off.
+              changedSinceApproval:
+                type: boolean
+              offerable:
+                type: boolean
+              problems:
+                type: array
+                items:
+                  type: string
+                description: Fixed codes for why it cannot be offered.
+            required:
+              - name
+              - description
+              - access
+              - runs
+              - changedSinceApproval
+              - offerable
+              - problems
+            additionalProperties: false
+      required:
+        - integrationId
+        - type
+        - name
+        - ownedBy
+        - status
+        - advertisers
+        - tools
+      additionalProperties: false
+    save_integration_success_Integration:
+      type: object
+      properties:
+        integrationId:
+          type: string
+        type:
+          type: string
+          enum:
+            - tool_server
+        name:
+          type: string
+        ownedBy:
+          type: string
+          const: account
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+            - needs_reconnect
+            - off
+        advertisers:
+          type: array
+          items:
+            type: object
+            properties:
+              advertiserId:
+                type: string
+              role:
+                type: string
+                enum:
+                  - READ
+                  - READ_WRITE
+            required:
+              - advertiserId
+              - role
+            additionalProperties: false
+        tools:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              description:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: The description an administrator approved, or null when no copy has been approved yet.
+              access:
+                type: string
+                enum:
+                  - off
+                  - read
+                  - read_write
+              runs:
+                anyOf:
+                  - type: string
+                    enum:
+                      - automatic
+                      - ask_first
+                  - type: 'null'
+                description: How it runs when on; null when off.
+              changedSinceApproval:
+                type: boolean
+              offerable:
+                type: boolean
+              problems:
+                type: array
+                items:
+                  type: string
+                description: Fixed codes for why it cannot be offered.
+            required:
+              - name
+              - description
+              - access
+              - runs
+              - changedSinceApproval
+              - offerable
+              - problems
+            additionalProperties: false
+      required:
+        - integrationId
+        - type
+        - name
+        - ownedBy
+        - status
+        - advertisers
+        - tools
+      additionalProperties: false
     save_inventory_source_request_ModuleConfigEntry:
       type: object
       properties:
@@ -155964,6 +156607,35 @@ components:
         - kind
       additionalProperties:
         $ref: '#/components/schemas/search_success_SearchPrimeFunctionPageOutputValue'
+    search_success_SearchIntegrationPageOutput:
+      type: object
+      properties:
+        total:
+          $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputTotal'
+        totalLowerBound:
+          $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputTotalLowerBound'
+        returned:
+          $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputReturned'
+        hasMore:
+          $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputHasMore'
+        truncated:
+          $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputTruncated'
+        nextCursor:
+          $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputNextCursor'
+        results:
+          $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputResults'
+        outcome:
+          type: string
+          const: page_integration
+        kind:
+          type: string
+          const: integration
+      required:
+        - results
+        - outcome
+        - kind
+      additionalProperties:
+        $ref: '#/components/schemas/search_success_SearchIntegrationPageOutputValue'
     search_success_SearchTargetingValuePageOutput:
       type: object
       properties:
@@ -157029,6 +157701,25 @@ components:
         kind:
           type: string
           const: prime_function
+        unavailable:
+          type: string
+        message:
+          type: string
+      required:
+        - outcome
+        - kind
+        - unavailable
+        - message
+      additionalProperties: {}
+    search_success_SearchIntegrationUnavailableOutput:
+      type: object
+      properties:
+        outcome:
+          type: string
+          const: unavailable_integration
+        kind:
+          type: string
+          const: integration
         unavailable:
           type: string
         message:
@@ -162686,6 +163377,113 @@ components:
             additionalProperties: false
         additionalProperties: {}
     search_success_SearchPrimeFunctionPageOutputValue: {}
+    search_success_SearchIntegrationPageOutputTotal:
+      type: number
+    search_success_SearchIntegrationPageOutputTotalLowerBound:
+      type: number
+    search_success_SearchIntegrationPageOutputReturned:
+      type: number
+    search_success_SearchIntegrationPageOutputHasMore:
+      type: boolean
+    search_success_SearchIntegrationPageOutputTruncated:
+      type: boolean
+    search_success_SearchIntegrationPageOutputNextCursor:
+      type: string
+    search_success_SearchIntegrationPageOutputResults:
+      type: array
+      items:
+        type: object
+        properties:
+          advertiserId:
+            type: string
+          name:
+            type:
+              - string
+              - 'null'
+          sandbox:
+            type: boolean
+          sourceType:
+            anyOf:
+              - type: string
+                enum:
+                  - inline
+                  - url
+                  - file
+              - type: 'null'
+            description: 'Where the items come from: url when url is set, file when file is set.'
+          lastChangeSummary:
+            anyOf:
+              - type: object
+                properties:
+                  added:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  updated:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  unchanged:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  removed:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                required:
+                  - added
+                  - updated
+                  - unchanged
+                  - removed
+                additionalProperties: false
+              - type: 'null'
+            description: Items in the latest version against the one before it.
+          transform:
+            anyOf:
+              - type: object
+                properties:
+                  name:
+                    type: string
+                  updatedAt:
+                    type: string
+                required:
+                  - name
+                  - updatedAt
+                additionalProperties: false
+              - type: 'null'
+            description: The active transform, if any.
+          refreshProblem:
+            anyOf:
+              - $ref: '#/components/schemas/search_success_CatalogRefreshProblem'
+              - type: 'null'
+            description: What stops the refresh; null if nothing does.
+          progressSummary:
+            $ref: '#/components/schemas/search_success_CampaignGoalProgressSummary'
+          creativeFit:
+            type: object
+            properties:
+              fits:
+                type: boolean
+              reasons:
+                maxItems: 24
+                type: array
+                items:
+                  type: string
+              requirements:
+                maxItems: 32
+                type: array
+                items:
+                  type: string
+              formatName:
+                type: string
+            required:
+              - fits
+              - reasons
+              - requirements
+            additionalProperties: false
+        additionalProperties: {}
+    search_success_SearchIntegrationPageOutputValue: {}
     search_success_SearchTargetingValuePageOutputTotal:
       type: number
     search_success_SearchTargetingValuePageOutputTotalLowerBound:
