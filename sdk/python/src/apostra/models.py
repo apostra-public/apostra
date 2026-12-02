@@ -18279,6 +18279,8 @@ class SaveCreativeInput(TypedDict):
     '\n    Canonical format option; derived from creativeFormatId when supplied.\n    '
     creativeFormatId: NotRequired[str]
     '\n    Signed selection. With campaignId, pins the Creative to that format option: read it from search kind creative_format, filter.campaignId; ask if several fit. Not with formatKind/formatParams.\n    '
+    formats: NotRequired[list[SaveCreativeInputFormatsItemWithCreativeFormatId | SaveCreativeInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom]]
+    '\n    One Creative for several formats, by preference: each route gets the first that fits. Needs campaignId and sourceAssets; not with a single-format selector.\n    '
     assets: NotRequired[list[SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST | SaveCreativeInputAssetsItemAssetTypeDisplayTag]]
     '\n    Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.\n    '
     sourceAssetRef: NotRequired[str]
@@ -18373,6 +18375,14 @@ class SaveCreativeInputFormatOptionRefScopePublisher(TypedDict):
     '\n    Publisher domain that owns the catalog option.\n    '
     format_option_id: str
     '\n    Exact format option ID from the publisher catalog.\n    '
+
+class SaveCreativeInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom(TypedDict):
+    formatKind: SaveCreativeRequestFormatsItemFormatKind
+    '\n    Every option of this kind the campaign declares.\n    '
+
+class SaveCreativeInputFormatsItemWithCreativeFormatId(TypedDict):
+    creativeFormatId: str
+    '\n    From search creative_format, filter.campaignId.\n    '
 
 class SaveCreativeInputFromCreativeSessionOutput(TypedDict):
     sessionId: str
@@ -18485,6 +18495,8 @@ class SaveCreativeInputSourceAssetsItemKindAssetId(TypedDict):
     '\n    Human-readable label on this use of the asset.\n    '
     makePrimary: NotRequired[SaveCreativeRequestSourceAssetsItemMakePrimary]
     '\n    Whether this is the primary renderable asset.\n    '
+    creativeFormatIds: NotRequired[SaveCreativeRequestSourceAssetsItemCreativeFormatIds]
+    '\n    With formats: the creativeFormatIds this file is for. Omitted: every chosen format with a slot for it.\n    '
 
 class SaveCreativeInputSourceAssetsItemKindAssetRef(TypedDict):
     kind: Literal["asset_ref"]
@@ -18497,6 +18509,8 @@ class SaveCreativeInputSourceAssetsItemKindAssetRef(TypedDict):
     '\n    Human-readable label on this use of the asset.\n    '
     makePrimary: NotRequired[SaveCreativeRequestSourceAssetsItemMakePrimary]
     '\n    Whether this is the primary renderable asset.\n    '
+    creativeFormatIds: NotRequired[SaveCreativeRequestSourceAssetsItemCreativeFormatIds]
+    '\n    With formats: the creativeFormatIds this file is for. Omitted: every chosen format with a slot for it.\n    '
 
 SaveCreativeInputSourceAssetsItemWithAssetId: TypeAlias = SaveCreativeInputSourceAssetsItemKindAssetId
 
@@ -18509,6 +18523,8 @@ SaveCreativeRequestDisplayTagUrl: TypeAlias = str
 SaveCreativeRequestFormatKind: TypeAlias = Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]
 
 SaveCreativeRequestFormatParams: TypeAlias = dict[str, JsonValue]
+
+SaveCreativeRequestFormatsItemFormatKind: TypeAlias = Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]
 
 class SaveCreativeRequestLabelWriteEntry(TypedDict):
     dimension: str
@@ -18539,6 +18555,8 @@ class SaveCreativeRequestSaveCreativeAssetDraft(TypedDict):
     '\n    Collections to put it in, with isLive.\n    '
 
 SaveCreativeRequestSocialComponentsItemUrl: TypeAlias = str
+
+SaveCreativeRequestSourceAssetsItemCreativeFormatIds: TypeAlias = list[str]
 
 SaveCreativeRequestSourceAssetsItemLabel: TypeAlias = str
 

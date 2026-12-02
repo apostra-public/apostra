@@ -30731,6 +30731,22 @@ export type SaveCreativeData = {
          */
         creativeFormatId?: string;
         /**
+         * One Creative for several formats, by preference: each route gets the first that fits. Needs campaignId and sourceAssets; not with a single-format selector.
+         */
+        formats?: Array<{
+            /**
+             * From search creative_format, filter.campaignId.
+             */
+            creativeFormatId: string;
+            formatKind?: never;
+        } | {
+            /**
+             * Every option of this kind the campaign declares.
+             */
+            formatKind: SaveCreativeRequestFormatsItemFormatKind;
+            creativeFormatId?: never;
+        }>;
+        /**
          * Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.
          */
         assets?: Array<{
@@ -30844,6 +30860,10 @@ export type SaveCreativeData = {
              * Whether this is the primary renderable asset.
              */
             makePrimary?: SaveCreativeRequestSourceAssetsItemMakePrimary;
+            /**
+             * With formats: the creativeFormatIds this file is for. Omitted: every chosen format with a slot for it.
+             */
+            creativeFormatIds?: SaveCreativeRequestSourceAssetsItemCreativeFormatIds;
             assetId?: never;
         } | {
             /**
@@ -30866,6 +30886,10 @@ export type SaveCreativeData = {
              * Whether this is the primary renderable asset.
              */
             makePrimary?: SaveCreativeRequestSourceAssetsItemMakePrimary;
+            /**
+             * With formats: the creativeFormatIds this file is for. Omitted: every chosen format with a slot for it.
+             */
+            creativeFormatIds?: SaveCreativeRequestSourceAssetsItemCreativeFormatIds;
             assetRef?: never;
         }>;
         /**
@@ -31089,6 +31113,8 @@ export type SaveCreativeRequestFormatParams = {
     [key: string]: unknown;
 };
 
+export type SaveCreativeRequestFormatsItemFormatKind = 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom';
+
 export type SaveCreativeRequestLabelWriteEntry = {
     /**
      * Key of a dimension, such as audience or vertical.
@@ -31148,6 +31174,8 @@ export type SaveCreativeRequestSaveCreativeAssetDraft = {
  * URL to add as asset (must be http/https)
  */
 export type SaveCreativeRequestSocialComponentsItemUrl = string;
+
+export type SaveCreativeRequestSourceAssetsItemCreativeFormatIds = Array<string>;
 
 export type SaveCreativeRequestSourceAssetsItemLabel = string;
 
