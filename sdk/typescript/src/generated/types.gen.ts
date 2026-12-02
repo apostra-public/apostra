@@ -19099,6 +19099,152 @@ export type OpenVariantGallerySuccessGalleryVariants = Array<{
     };
 }>;
 
+export type RefineProposalsData = {
+    body: unknown & {
+        /**
+         * refine (default): record that you want to refine; never contacts the seller. finalize: ask the seller to commit a draft proposal and hold its inventory. extend_hold: ask the seller for a later end to a hold it placed. finalize and extend_hold take exactly one proposalId.
+         */
+        action?: 'refine' | 'finalize' | 'extend_hold';
+        /**
+         * Public proposal IDs. At most 25 for refine; exactly one for finalize or extend_hold.
+         */
+        proposalIds: Array<string>;
+        /**
+         * Buyer reason for refining, e.g. "need tighter targeting". Only with refine.
+         */
+        reason?: string;
+        /**
+         * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
+         */
+        expectedAccountId?: number | string;
+        /**
+         * Apostra accountId this call runs in, from get_status.
+         */
+        accountId?: number | string;
+    };
+    headers: {
+        /**
+         * Deprecated: send accountId in the request body instead. Retires on the announced removal date. If both are sent they must name the same account.
+         *
+         * @deprecated
+         */
+        'X-SCOPE3-CUSTOMER-ID'?: string;
+        /**
+         * Required for every write. Reuse the same key and validated body to replay the durable result for seven days. If this operation also accepts idempotencyKey in its JSON body, the values must match.
+         */
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/tools/refine_proposals';
+};
+
+export type RefineProposalsError = RefineProposalsErrors[keyof RefineProposalsErrors];
+
+export type RefineProposalsErrors = {
+    /**
+     * Invalid operation input
+     */
+    400: V3ToolErrorResponse;
+    /**
+     * Missing or invalid API credential
+     */
+    401: V3ToolErrorResponse;
+    /**
+     * Account credit limit exceeded
+     */
+    402: V3ToolErrorResponse;
+    /**
+     * The credential or account cannot perform this operation
+     */
+    403: V3ToolErrorResponse;
+    /**
+     * Requested resource not found
+     */
+    404: V3ToolErrorResponse;
+    /**
+     * Operation conflicts with current resource state
+     */
+    409: V3ToolErrorResponse;
+    /**
+     * Request body exceeds the accepted size
+     */
+    413: V3ToolErrorResponse;
+    /**
+     * Request body encoding or character set is unsupported
+     */
+    415: V3ToolErrorResponse;
+    /**
+     * Operation cannot process the supplied input
+     */
+    422: V3ToolErrorResponse;
+    /**
+     * Request rate limit exceeded
+     */
+    429: V3ToolErrorResponse;
+    /**
+     * Unexpected operation failure
+     */
+    500: V3ToolErrorResponse;
+    /**
+     * Recognised operation behaviour is not implemented
+     */
+    501: V3ToolErrorResponse;
+    /**
+     * The write could not be durably claimed before dispatch, so it is safe to retry with the same key
+     */
+    503: V3ToolErrorResponse;
+};
+
+export type RefineProposalsResponse = RefineProposalsResponses[keyof RefineProposalsResponses];
+
+export type RefineProposalsResponses = {
+    /**
+     * Typed operation result
+     */
+    200: {
+        data: {
+            action: 'refine' | 'finalize' | 'extend_hold';
+            outcomes: Array<{
+                proposalId: string;
+                result: 'updated' | 'skipped' | 'not-found';
+            }>;
+            updated: number;
+            disposition?: 'refined';
+            proposal?: {
+                proposalId: string;
+                version: number;
+                state: 'quoted' | 'bound' | 'expired' | 'withdrawn';
+                holdPolicy?: {
+                    [key: string]: unknown;
+                };
+                holdPlacedAt?: string;
+                expiresAt?: string;
+                holdState: 'held' | 'released' | 'expired' | null;
+                productsWithoutHold?: Array<string>;
+            };
+            replayed?: boolean;
+        };
+        error: null;
+    };
+    /**
+     * The write is still running or needs recovery. Retry this operation with the same Idempotency-Key and body; do not mint a new key.
+     */
+    202: {
+        data: {
+            receipt: {
+                id: string;
+                operation: string;
+                state: 'claimed' | 'running' | 'uncertain';
+                stateVersion: number;
+                stateChangedAt: string;
+                pendingReason: string;
+            };
+        };
+        error: null;
+    };
+};
+
 export type RefreshInventorySourceHealthData = {
     body: {
         sourceId: unknown;
@@ -38239,7 +38385,7 @@ export type SaveMediaBuyData = {
          */
         isPaused?: boolean;
         /**
-         * Update only: true irreversibly requests cancellation of one buy; send as the only change. Seller confirmation may be pending; already canceled returns unchanged. false is unsupported.
+         * Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.
          */
         isCanceled?: boolean;
         /**
@@ -38293,9 +38439,13 @@ export type SaveMediaBuyData = {
             }>;
         };
         /**
-         * Creation: returned productQueryId. Update: deduplication key. Unused with fromProposalId.
+         * Your retry key, new per request. Create without productQueryId: the productQueryId.
          */
         idempotencyKey: string;
+        /**
+         * Create: the search's productQueryId.
+         */
+        productQueryId?: string;
         expectedAccountId?: number | string;
         accountId?: number | string;
         mediaBuyId?: never;
@@ -39178,7 +39328,7 @@ export type SaveMediaBuyData = {
          */
         isPaused?: boolean;
         /**
-         * Update only: true irreversibly requests cancellation of one buy; send as the only change. Seller confirmation may be pending; already canceled returns unchanged. false is unsupported.
+         * Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.
          */
         isCanceled?: boolean;
         /**
@@ -39232,9 +39382,13 @@ export type SaveMediaBuyData = {
             }>;
         };
         /**
-         * Creation: returned productQueryId. Update: deduplication key. Unused with fromProposalId.
+         * Your retry key, new per request. Create without productQueryId: the productQueryId.
          */
         idempotencyKey: string;
+        /**
+         * Create: the search's productQueryId.
+         */
+        productQueryId?: string;
         expectedAccountId?: number | string;
         accountId?: number | string;
         sellerAccountId?: never;
@@ -39309,7 +39463,7 @@ export type SaveMediaBuyData = {
          */
         isPaused?: boolean;
         /**
-         * Update only: true irreversibly requests cancellation of one buy; send as the only change. Seller confirmation may be pending; already canceled returns unchanged. false is unsupported.
+         * Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.
          */
         isCanceled?: boolean;
         /**
@@ -39363,9 +39517,13 @@ export type SaveMediaBuyData = {
             }>;
         };
         /**
-         * Creation: returned productQueryId. Update: deduplication key. Unused with fromProposalId.
+         * Your retry key, new per request. Create without productQueryId: the productQueryId.
          */
         idempotencyKey: string;
+        /**
+         * Create: the search's productQueryId.
+         */
+        productQueryId?: string;
         expectedAccountId?: number | string;
         accountId?: number | string;
         sellerAccountId?: never;
@@ -42324,6 +42482,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42334,9 +42494,37 @@ export type SaveProjectSuccessObject = {
         kind: 'media_buy';
         phase: 'draft' | 'pendingApproval' | 'inputRequired' | 'active' | 'completed' | 'canceled' | 'failed' | 'rejected' | null;
         isPaused: boolean | null;
+        campaign: {
+            id: string;
+            name: string | null;
+        } | null;
         partners: SaveProjectSuccessObjectAttachmentsItemPartners;
         flight: SaveProjectSuccessObjectAttachmentsItemFlight;
         paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict;
+        /**
+         * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
+         */
+        installments: {
+            /**
+             * Earliest first, at most 50.
+             */
+            items: Array<{
+                packageId: string;
+                installment: {
+                    installment_id: string;
+                    collection_ref?: {
+                        publisher_domain: string;
+                        collection_id: string;
+                        [key: string]: unknown;
+                    };
+                    name?: string;
+                    scheduled_at?: string;
+                    status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
+                    [key: string]: unknown;
+                };
+            }>;
+            total: number;
+        } | null;
         status?: never;
     } | {
         /**
@@ -42352,6 +42540,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42366,6 +42556,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42380,6 +42572,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42394,6 +42588,8 @@ export type SaveProjectSuccessObject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     }>;
     bounds: SaveProjectSuccessObjectBounds | null;
     pendingBounds: SaveProjectSuccessObjectPendingBounds | null;
@@ -42801,6 +42997,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42811,9 +43009,37 @@ export type SaveProjectSuccessProject = {
         kind: 'media_buy';
         phase: 'draft' | 'pendingApproval' | 'inputRequired' | 'active' | 'completed' | 'canceled' | 'failed' | 'rejected' | null;
         isPaused: boolean | null;
+        campaign: {
+            id: string;
+            name: string | null;
+        } | null;
         partners: SaveProjectSuccessProjectAttachmentsItemPartners;
         flight: SaveProjectSuccessProjectAttachmentsItemFlight;
         paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict;
+        /**
+         * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
+         */
+        installments: {
+            /**
+             * Earliest first, at most 50.
+             */
+            items: Array<{
+                packageId: string;
+                installment: {
+                    installment_id: string;
+                    collection_ref?: {
+                        publisher_domain: string;
+                        collection_id: string;
+                        [key: string]: unknown;
+                    };
+                    name?: string;
+                    scheduled_at?: string;
+                    status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
+                    [key: string]: unknown;
+                };
+            }>;
+            total: number;
+        } | null;
         status?: never;
     } | {
         /**
@@ -42829,6 +43055,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42843,6 +43071,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42857,6 +43087,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     } | {
         /**
          * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
@@ -42871,6 +43103,8 @@ export type SaveProjectSuccessProject = {
         paceVerdict?: never;
         phase?: never;
         isPaused?: never;
+        campaign?: never;
+        installments?: never;
     }>;
     bounds: SaveProjectSuccessProjectBounds | null;
     pendingBounds: SaveProjectSuccessProjectPendingBounds | null;

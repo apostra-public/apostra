@@ -324,6 +324,14 @@ class Apostra(SyncTransport):
         "Show a saved Creative Session’s variants (find via search/get kind creative_session). Not for generating new variants. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenVariantGalleryResult], self._request_with_response("open_variant_gallery", input, account_id=account_id, timeout=timeout))
 
+    def refine_proposals(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefineProposalsResult:
+        "action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available yet. Book with save_media_buy fromProposalId; read holdState with get."
+        return cast("models.RefineProposalsResult", self._request("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    def refine_proposals_with_response(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.RefineProposalsResult]:
+        "action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available yet. Book with save_media_buy fromProposalId; read holdState with get. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.RefineProposalsResult], self._request_with_response("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
     def refresh_inventory_source_health(self, input: models.RefreshInventorySourceHealthInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefreshInventorySourceHealthResult:
         "Rechecks a managed ad-server connection or an external agent with no-spend get_products and catalog refresh. Returns checks, open findings, evidence and readiness; changes no source configuration, creates no media buy. scope picks another probe."
         return cast("models.RefreshInventorySourceHealthResult", self._request("refresh_inventory_source_health", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
@@ -1100,6 +1108,14 @@ class AsyncApostra(AsyncTransport):
     async def open_variant_gallery_with_response(self, input: models.OpenVariantGalleryInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenVariantGalleryResult]:
         "Show a saved Creative Session’s variants (find via search/get kind creative_session). Not for generating new variants. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenVariantGalleryResult], await self._request_with_response("open_variant_gallery", input, account_id=account_id, timeout=timeout))
+
+    async def refine_proposals(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefineProposalsResult:
+        "action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available yet. Book with save_media_buy fromProposalId; read holdState with get."
+        return cast("models.RefineProposalsResult", await self._request("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def refine_proposals_with_response(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.RefineProposalsResult]:
+        "action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available yet. Book with save_media_buy fromProposalId; read holdState with get. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.RefineProposalsResult], await self._request_with_response("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def refresh_inventory_source_health(self, input: models.RefreshInventorySourceHealthInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefreshInventorySourceHealthResult:
         "Rechecks a managed ad-server connection or an external agent with no-spend get_products and catalog refresh. Returns checks, open findings, evidence and readiness; changes no source configuration, creates no media buy. scope picks another probe."
