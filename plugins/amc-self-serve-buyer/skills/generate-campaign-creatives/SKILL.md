@@ -16,7 +16,7 @@ When something is missing, say what it is and how to supply it, and go on with t
 - **No advertiser in scope.** Name the account's advertisers (`search` with `kind: "advertiser"`) and use the only one, or ask which. A Creative Session needs an advertiser or a campaign.
 - **No brand voice.** Follow step 3 of the short path: say the copy would come out with no brand voice and offer to draft the profile first.
 
-When the buyer points at an ad they already have, such as one of their best performers, do not promise variants of that saved ad. Say plainly that you can make new options in the look and message of that ad from a brief, with the look and message of that ad described in the brief the buyer confirms.
+When the buyer points at an ad they already have, such as one of their best performers, make new options in its look. Read the creative (`get`, `kind: "creative"`): an image asset built from a Library image carries `sourceAssetId`; otherwise find the advertiser's Library image with `search` (`kind: "creative_asset"`, `filter.advertiserId`, image only) and use its `assetId`. In the draft, send that id as `draft.assets[]` with `role: "reference"` and no `url`: the server reads the image from the advertiser's Library, and refuses by name an id that is not in that advertiser's Library. Say the new options match the ad's look and are new, not copies of it. When the ad is a video, say plainly that an image session cannot use the video, and offer an image ad, or a brief that describes the video's look and message.
 
 ## Meta (Facebook and Instagram) ads: make complete concepts
 

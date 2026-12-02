@@ -63751,6 +63751,22 @@ paths:
                   then:
                     required:
                       - draft
+                - properties:
+                    draft:
+                      properties:
+                        source_asset:
+                          anyOf:
+                            - required:
+                                - url
+                            - required:
+                                - asset_id
+                        assets:
+                          items:
+                            anyOf:
+                              - required:
+                                  - url
+                              - required:
+                                  - asset_id
                 - if:
                     required:
                       - finalization
@@ -138572,9 +138588,9 @@ components:
           maxLength: 255
           description: Human-readable asset label.
         url:
+          description: 'Asset URL. Omit for a Library image: send asset_id.'
           type: string
           minLength: 1
-          description: Asset URL.
         source:
           description: Where the asset originated.
           $ref: '#/components/schemas/save_creative_session_request_DraftSourceAssetSource'
@@ -138691,7 +138707,6 @@ components:
           minLength: 1
       required:
         - label
-        - url
       additionalProperties: false
     save_creative_session_request_DraftAssetsItem:
       type: object
@@ -138706,9 +138721,9 @@ components:
           maxLength: 255
           description: Human-readable asset label.
         url:
+          description: 'Asset URL. Omit for a Library image: send asset_id.'
           type: string
           minLength: 1
-          description: Asset URL.
         source:
           description: Where the asset originated.
           $ref: '#/components/schemas/save_creative_session_request_DraftAssetsItemSource'
@@ -138825,7 +138840,6 @@ components:
           minLength: 1
       required:
         - label
-        - url
       additionalProperties: false
     save_creative_session_request_DraftRenditionsItemSource:
       type: string

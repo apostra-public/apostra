@@ -31380,6 +31380,11 @@ export type SaveCreativeResponses = {
 
 export type SaveCreativeSessionData = {
     body: (unknown | unknown) & unknown & {
+        draft?: {
+            source_asset?: unknown;
+            assets?: unknown;
+        };
+    } & {
         /**
          * Campaign that owns the session. Or send advertiserId.
          */
@@ -31749,9 +31754,9 @@ export type SaveCreativeSessionRequestDraftAssetsItem = {
      */
     label: string;
     /**
-     * Asset URL.
+     * Asset URL. Omit for a Library image: send asset_id.
      */
-    url: string;
+    url?: string;
     /**
      * Where the asset originated.
      */
@@ -31883,9 +31888,9 @@ export type SaveCreativeSessionRequestDraftSourceAsset = {
      */
     label: string;
     /**
-     * Asset URL.
+     * Asset URL. Omit for a Library image: send asset_id.
      */
-    url: string;
+    url?: string;
     /**
      * Where the asset originated.
      */
