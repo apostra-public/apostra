@@ -1,11 +1,22 @@
 ---
 name: generate-campaign-creatives
-description: Generate a campaign or advertiser Library image, video, or voice creative and return its usable URL through an enrolled buyer's Creative Engines workflow.
+description: Make real ad creatives, not written concepts, including Meta (Facebook and Instagram) ads, images, video and voice. Use it when a buyer asks for creative options, ad ideas, concepts or ads for an advertiser or campaign, then return each usable URL.
 ---
 
 # Generate Campaign Creatives
 
 Use the returned output first. Save it into the Creative Library only when the buyer asks to keep that exact output. Before advising on setup, funding, or limits, retrieve the [Creative Engines guide](https://docs.apostra.com/v2/setup/v3/creative-engines) through the documentation search and get tools; it owns those facts.
+
+## When to use this: an ask for creative options means real creatives
+
+Use this workflow whenever the buyer asks for creative options, ideas, concepts, "some ads", or ads for a platform such as Meta, for an advertiser. Make the creatives with `generate_variants` and show them. Do not answer with written concepts, a creative brief or copy alone: a buyer who says "give me actual creative options" wants produced ads. Write concepts or a brief only when the buyer asks for a brief or for copy and nothing produced.
+
+When something is missing, say what it is and how to supply it, and go on with the rest:
+
+- **No advertiser in scope.** Name the account's advertisers (`search` with `kind: "advertiser"`) and use the only one, or ask which. A Creative Session needs an advertiser or a campaign.
+- **No brand voice.** Follow step 3 of the short path: say the copy would come out with no brand voice and offer to draft the profile first.
+
+When the buyer points at an ad they already have, such as one of their best performers, do not promise variants of that saved ad. Say plainly that you can make new options in the look and message of that ad from a brief, with the look and message of that ad described in the brief the buyer confirms.
 
 ## Meta (Facebook and Instagram) ads: make complete concepts
 
