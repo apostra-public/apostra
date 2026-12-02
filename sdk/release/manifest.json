@@ -250,6 +250,7 @@
       "GetDeliverySuccessCampaignCreativePackage": "object",
       "GetDeliverySuccessCampaignCreativeRollup": "object",
       "GetDeliverySuccessCampaignCreativeRollupMinSpendItem": "object",
+      "GetDeliverySuccessCampaignCreativeRollupObjectiveValue": "object",
       "GetDeliverySuccessCampaignCreativeRollupRanking": "object",
       "GetDeliverySuccessCampaignCreativeRollupRankingPoolsItem": "object",
       "GetDeliverySuccessCampaignCreativeRollupRankingPoolsItemGoal": "object",
