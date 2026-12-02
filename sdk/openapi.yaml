@@ -60898,6 +60898,32 @@ paths:
                     creative_format, filter.campaignId; ask if several fit. Not with formatKind/formatParams.
                   type: string
                   minLength: 1
+                formats:
+                  description: >-
+                    One Creative for several formats, by preference: each route gets the first that fits. Needs
+                    campaignId and sourceAssets; not with a single-format selector.
+                  minItems: 1
+                  maxItems: 10
+                  type: array
+                  items:
+                    anyOf:
+                      - type: object
+                        properties:
+                          creativeFormatId:
+                            type: string
+                            minLength: 1
+                            description: From search creative_format, filter.campaignId.
+                        required:
+                          - creativeFormatId
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          formatKind:
+                            description: Every option of this kind the campaign declares.
+                            $ref: '#/components/schemas/save_creative_request_FormatsItemFormatKind'
+                        required:
+                          - formatKind
+                        additionalProperties: false
                 assets:
                   description: Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.
                   maxItems: 50
@@ -61037,6 +61063,11 @@ paths:
                           makePrimary:
                             description: Whether this is the primary renderable asset.
                             $ref: '#/components/schemas/save_creative_request_SourceAssetsItemMakePrimary'
+                          creativeFormatIds:
+                            description: >-
+                              With formats: the creativeFormatIds this file is for. Omitted: every chosen format with a
+                              slot for it.
+                            $ref: '#/components/schemas/save_creative_request_SourceAssetsItemCreativeFormatIds'
                         required:
                           - kind
                           - assetRef
@@ -61062,6 +61093,11 @@ paths:
                           makePrimary:
                             description: Whether this is the primary renderable asset.
                             $ref: '#/components/schemas/save_creative_request_SourceAssetsItemMakePrimary'
+                          creativeFormatIds:
+                            description: >-
+                              With formats: the creativeFormatIds this file is for. Omitted: every chosen format with a
+                              slot for it.
+                            $ref: '#/components/schemas/save_creative_request_SourceAssetsItemCreativeFormatIds'
                         required:
                           - kind
                           - assetId
@@ -61575,6 +61611,8 @@ paths:
                       - required:
                           - creativeFormatId
                       - required:
+                          - formats
+                      - required:
                           - formatOptionRef
                       - allOf:
                           - anyOf:
@@ -61597,6 +61635,43 @@ paths:
                                           - campaignId
                           - required:
                               - formatKind
+                - if:
+                    required:
+                      - formats
+                  then:
+                    allOf:
+                      - required:
+                          - campaignId
+                      - required:
+                          - sourceAssets
+                      - allOf:
+                          - not:
+                              required:
+                                - creativeId
+                          - not:
+                              required:
+                                - creativeFormatId
+                          - not:
+                              required:
+                                - formatKind
+                          - not:
+                              required:
+                                - formatParams
+                          - not:
+                              required:
+                                - formatOptionRef
+                          - not:
+                              required:
+                                - sourceAssetRef
+                          - not:
+                              required:
+                                - assets
+                      - not:
+                          properties:
+                            mode:
+                              const: draft
+                          required:
+                            - mode
                 - if:
                     required:
                       - formatParams
@@ -137299,6 +137374,40 @@ components:
       propertyNames:
         type: string
       additionalProperties: {}
+    save_creative_request_FormatsItemFormatKind:
+      anyOf:
+        - type: string
+          const: image
+        - type: string
+          const: html5
+        - type: string
+          const: display_tag
+        - type: string
+          const: image_carousel
+        - type: string
+          const: video_hosted
+        - type: string
+          const: video_vast
+        - type: string
+          const: audio_hosted
+        - type: string
+          const: audio_vast
+        - type: string
+          const: audio_daast
+        - type: string
+          const: sponsored_placement
+        - type: string
+          const: native_in_feed
+        - type: string
+          const: responsive_creative
+        - type: string
+          const: agent_placement
+        - type: string
+          const: seller_rendered_stateful_display
+        - type: string
+          const: coordinated_placements
+        - type: string
+          const: custom
     save_creative_request_AssetsItemUrl:
       type: string
       format: uri
@@ -137313,6 +137422,13 @@ components:
       maxLength: 255
     save_creative_request_SourceAssetsItemMakePrimary:
       type: boolean
+    save_creative_request_SourceAssetsItemCreativeFormatIds:
+      minItems: 1
+      maxItems: 10
+      type: array
+      items:
+        type: string
+        minLength: 1
     save_creative_request_LandingPageUrl:
       type: string
       format: uri
