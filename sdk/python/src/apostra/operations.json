@@ -828,6 +828,25 @@
     ],
     "summary": "Show a saved Creative Session’s variants (find via search/get kind creative_session). Not for generating new variants."
   },
+  "refine_proposals": {
+    "path": "/tools/refine_proposals",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": true,
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:write"
+        ]
+      }
+    ],
+    "summary": "action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available yet. Book with save_media_buy fromProposalId; read holdState with get."
+  },
   "refresh_inventory_source_health": {
     "path": "/tools/refresh_inventory_source_health",
     "method": "POST",

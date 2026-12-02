@@ -11824,6 +11824,40 @@ class OpenVariantGallerySuccessGalleryVariantsItemPreview(TypedDict):
     width: NotRequired[float]
     height: NotRequired[float]
 
+class RefineProposalsInput(TypedDict):
+    action: NotRequired[Literal["refine", "finalize", "extend_hold"]]
+    '\n    refine (default): record that you want to refine; never contacts the seller. finalize: ask the seller to commit a draft proposal and hold its inventory. extend_hold: ask the seller for a later end to a hold it placed. finalize and extend_hold take exactly one proposalId.\n    '
+    proposalIds: list[str]
+    '\n    Public proposal IDs. At most 25 for refine; exactly one for finalize or extend_hold.\n    '
+    reason: NotRequired[str]
+    '\n    Buyer reason for refining, e.g. "need tighter targeting". Only with refine.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class RefineProposalsResult(TypedDict):
+    action: Literal["refine", "finalize", "extend_hold"]
+    outcomes: list[RefineProposalsResultOutcomesItem]
+    updated: int
+    disposition: NotRequired[Literal["refined"]]
+    proposal: NotRequired[RefineProposalsResultProposal]
+    replayed: NotRequired[bool]
+
+class RefineProposalsResultOutcomesItem(TypedDict):
+    proposalId: str
+    result: Literal["updated", "skipped", "not-found"]
+
+class RefineProposalsResultProposal(TypedDict):
+    proposalId: str
+    version: int
+    state: Literal["quoted", "bound", "expired", "withdrawn"]
+    holdPolicy: NotRequired[dict[str, JsonValue]]
+    holdPlacedAt: NotRequired[str]
+    expiresAt: NotRequired[str]
+    holdState: Literal["held", "released", "expired"] | None
+    productsWithoutHold: NotRequired[list[str]]
+
 class RefreshInventorySourceHealthInput(TypedDict):
     sourceId: str
     '\n    Exact source ID. Managed ad-server sources use a connection test; external sales agents use discovery checks.\n    '
@@ -22012,11 +22046,13 @@ class SaveMediaBuyInputKindCreate(TypedDict):
     isPaused: NotRequired[bool]
     '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
     isCanceled: NotRequired[bool]
-    '\n    Update only: true irreversibly requests cancellation of one buy; send as the only change. Seller confirmation may be pending; already canceled returns unchanged. false is unsupported.\n    '
+    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
     tracking: NotRequired[SaveMediaBuyInputKindCreateTracking]
     '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
     idempotencyKey: str
-    '\n    Creation: returned productQueryId. Update: deduplication key. Unused with fromProposalId.\n    '
+    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
+    productQueryId: NotRequired[str]
+    '\n    Create: the search\'s productQueryId.\n    '
 
 class SaveMediaBuyInputKindCreateBudget(TypedDict):
     total: float
@@ -22615,11 +22651,13 @@ class SaveMediaBuyInputKindProposal(TypedDict):
     isPaused: NotRequired[bool]
     '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
     isCanceled: NotRequired[bool]
-    '\n    Update only: true irreversibly requests cancellation of one buy; send as the only change. Seller confirmation may be pending; already canceled returns unchanged. false is unsupported.\n    '
+    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
     tracking: NotRequired[SaveMediaBuyInputKindProposalTracking]
     '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
     idempotencyKey: str
-    '\n    Creation: returned productQueryId. Update: deduplication key. Unused with fromProposalId.\n    '
+    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
+    productQueryId: NotRequired[str]
+    '\n    Create: the search\'s productQueryId.\n    '
 
 class SaveMediaBuyInputKindProposalBudget(TypedDict):
     total: float
@@ -22693,11 +22731,13 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     isPaused: NotRequired[bool]
     '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
     isCanceled: NotRequired[bool]
-    '\n    Update only: true irreversibly requests cancellation of one buy; send as the only change. Seller confirmation may be pending; already canceled returns unchanged. false is unsupported.\n    '
+    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
     tracking: NotRequired[SaveMediaBuyInputKindUpdateTracking]
     '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
     idempotencyKey: str
-    '\n    Creation: returned productQueryId. Update: deduplication key. Unused with fromProposalId.\n    '
+    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
+    productQueryId: NotRequired[str]
+    '\n    Create: the search\'s productQueryId.\n    '
 
 SaveMediaBuyInput: TypeAlias = "SaveMediaBuyInputKindCreate | SaveMediaBuyInputKindUpdate | SaveMediaBuyInputKindProposal"
 
@@ -24871,9 +24911,36 @@ class SaveProjectSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     kind: Literal["media_buy"]
     phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
     isPaused: bool | None
+    campaign: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveProjectSuccessObjectAttachmentsItemPartners
     flight: SaveProjectSuccessObjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict
+    installments: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue | None
+    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
+    packageId: str
+    installment: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
+    installment_id: str
+    collection_ref: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
+    name: NotRequired[str]
+    scheduled_at: NotRequired[str]
+    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
+    publisher_domain: str
+    collection_id: str
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
+    items: list[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
+    '\n    Earliest first, at most 50.\n    '
+    total: int
 
 class SaveProjectSuccessObjectAttachmentsItemKindRfp(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
@@ -25213,9 +25280,36 @@ class SaveProjectSuccessProjectAttachmentsItemKindMediaBuy(TypedDict):
     kind: Literal["media_buy"]
     phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
     isPaused: bool | None
+    campaign: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveProjectSuccessProjectAttachmentsItemPartners
     flight: SaveProjectSuccessProjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict
+    installments: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue | None
+    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
+    packageId: str
+    installment: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
+    installment_id: str
+    collection_ref: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
+    name: NotRequired[str]
+    scheduled_at: NotRequired[str]
+    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
+    publisher_domain: str
+    collection_id: str
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
+    items: list[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
+    '\n    Earliest first, at most 50.\n    '
+    total: int
 
 class SaveProjectSuccessProjectAttachmentsItemKindRfp(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
@@ -37552,6 +37646,8 @@ OpenProposalPassError: TypeAlias = "V3ToolErrorResponse"
 OpenSellerDashboardError: TypeAlias = "V3ToolErrorResponse"
 
 OpenVariantGalleryError: TypeAlias = "V3ToolErrorResponse"
+
+RefineProposalsError: TypeAlias = "V3ToolErrorResponse"
 
 RefreshInventorySourceHealthError: TypeAlias = "V3ToolErrorResponse"
 
