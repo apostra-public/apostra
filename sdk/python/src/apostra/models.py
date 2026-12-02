@@ -3074,8 +3074,8 @@ class GetInputKindAdvertiserAccess(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindAdvertiserAccessItems]
@@ -3235,8 +3235,8 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems]
@@ -3410,8 +3410,8 @@ class GetInputKindAgentRecord(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     items: NotRequired[GetInputKindAgentRecordItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
     options: NotRequired[GetInputKindAgentRecordOptions]
@@ -3567,8 +3567,8 @@ class GetInputKindAudience(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindAudienceItems]
@@ -3728,8 +3728,8 @@ class GetInputKindBuyerRfp(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     items: NotRequired[GetInputKindBuyerRfpItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
     options: NotRequired[GetInputKindBuyerRfpOptions]
@@ -3887,8 +3887,8 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindCatalogAndEventSourceItems]
@@ -4048,8 +4048,8 @@ class GetInputKindConnection(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindConnectionItems]
@@ -4209,8 +4209,8 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdItems]
@@ -4368,8 +4368,8 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdItems]
@@ -4529,8 +4529,8 @@ class GetInputKindCreativeEngine(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     items: NotRequired[GetInputKindCreativeEngineItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
     options: NotRequired[GetInputKindCreativeEngineOptions]
@@ -4688,8 +4688,8 @@ class GetInputKindCreativeFormat(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     items: NotRequired[GetInputKindCreativeFormatItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
     options: NotRequired[GetInputKindCreativeFormatOptions]
@@ -4847,8 +4847,8 @@ class GetInputKindCreativeSession(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     items: NotRequired[GetInputKindCreativeSessionItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
     options: NotRequired[GetInputKindCreativeSessionOptions]
@@ -5006,8 +5006,8 @@ class GetInputKindMaterial(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindMaterialItems]
@@ -5167,8 +5167,8 @@ class GetInputKindPrimeFunction(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     items: NotRequired[GetInputKindPrimeFunctionItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
     options: NotRequired[GetInputKindPrimeFunctionOptions]
@@ -5326,8 +5326,8 @@ class GetInputKindProposal(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindProposalItems]
@@ -5487,8 +5487,8 @@ class GetInputKindSeller(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "propertyClaims", "collections", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindSellerItems]
@@ -5648,8 +5648,8 @@ class GetInputKindSession(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindSessionItems]
@@ -5809,8 +5809,8 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigItems]
@@ -5984,8 +5984,8 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdItems]
@@ -6143,8 +6143,8 @@ class GetInputKindWholesaleProductWithSourceId(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWholesaleProductWithSourceIdItems]
@@ -6318,8 +6318,8 @@ class GetInputKindWorkItem(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWorkItemItems]
@@ -6479,8 +6479,8 @@ class GetInputKindWorkspaceFile(TypedDict):
     '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
-    '\n    Required for kind work_item: which queue holds it. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "paidResults", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWorkspaceFileItems]
@@ -28348,8 +28348,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -28726,8 +28728,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -29034,8 +29038,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -29371,8 +29377,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -29755,8 +29763,10 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -30101,8 +30111,10 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -30459,8 +30471,10 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -30839,8 +30853,10 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -31183,8 +31199,10 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -31525,8 +31543,10 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -31831,8 +31851,10 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -32259,8 +32281,10 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -32703,8 +32727,10 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
@@ -33047,8 +33073,10 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]]
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
+    group: NotRequired[Literal["needs_you", "working", "done"]]
+    '\n    For plan steps: needs_you, working or done.\n    '
     queue: NotRequired[Literal["overdue", "unowned"]]
     '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
     buyerDomain: NotRequired[str]
