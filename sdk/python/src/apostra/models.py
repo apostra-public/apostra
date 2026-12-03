@@ -1587,11 +1587,13 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemAccountAverage(TypedDict)
     cost_per_click: NotRequired[float]
 
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItem(TypedDict):
-    theme: Literal["format", "people", "text_on_picture", "style"]
+    theme: Literal["format", "people", "text_on_picture", "style", "labels"]
     creatives_in_theme: float
     left_out_review_band: float
     '\n    Creatives left out of this theme as not sure of.\n    '
     values: list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem]
+    values_not_shown: NotRequired[float]
+    '\n    The labels theme only: confirmed labels left out because more than 12 are in use. The 12 on the most creatives are shown.\n    '
     comparisons: list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem]
 
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem(TypedDict):
@@ -18344,6 +18346,8 @@ class SaveCreativeInput(TypedDict):
     '\n    AdCP industry IDs broadcast sellers require. Replaces the list.\n    '
     labels: NotRequired[list[SaveCreativeRequestLabelWriteEntry]]
     '\n    Replace labels per dimension; empty values clears.\n    '
+    labelSuggestions: NotRequired[SaveCreativeRequestLabelSuggestionChanges]
+    '\n    Suggest theme tags; with creativeId and advertiserId, send alone.\n    '
     isArchived: NotRequired[bool]
     '\n    true archives globally (frees the name); false restores it with creativeId and advertiserId, optionally a new name, without re-attaching campaigns.\n    '
     resync: NotRequired[Literal[True]]
@@ -18567,11 +18571,27 @@ SaveCreativeRequestFormatParams: TypeAlias = dict[str, JsonValue]
 
 SaveCreativeRequestFormatsItemFormatKind: TypeAlias = Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]
 
+class SaveCreativeRequestLabelSuggestionChanges(TypedDict):
+    suggest: NotRequired[list[SaveCreativeRequestLabelSuggestionChangesSuggestItem]]
+    '\n    Propose tags for a person to confirm.\n    '
+    confirm: NotRequired[list[SaveCreativeRequestLabelSuggestionChangesConfirmItem]]
+    '\n    Add to labels (tags). A person only.\n    '
+    decline: NotRequired[list[SaveCreativeRequestLabelSuggestionChangesDeclineItem]]
+    '\n    Drop. A person only.\n    '
+
+SaveCreativeRequestLabelSuggestionChangesConfirmItem: TypeAlias = str
+
+SaveCreativeRequestLabelSuggestionChangesDeclineItem: TypeAlias = str
+
+SaveCreativeRequestLabelSuggestionChangesSuggestItem: TypeAlias = str
+
 class SaveCreativeRequestLabelWriteEntry(TypedDict):
     dimension: str
     '\n    Key of a dimension, such as audience or vertical.\n    '
-    values: list[str]
+    values: list[SaveCreativeRequestLabelWriteEntryValuesItem]
     '\n    Value slugs; [] clears.\n    '
+
+SaveCreativeRequestLabelWriteEntryValuesItem: TypeAlias = str
 
 SaveCreativeRequestLandingPageUrl: TypeAlias = str
 
@@ -18704,6 +18724,7 @@ class SaveCreativeResultActionCreated(TypedDict):
     macroPreview: NotRequired[SaveCreativeSuccessCreativeMacroPreview]
     '\n    Per tracker: compiled URL, macros the seller fills, macros left literal. Present when the creative has trackers.\n    '
     warnings: NotRequired[SaveCreativeSuccessWarnings]
+    label_suggestions: NotRequired[SaveCreativeSuccessLabelSuggestions]
     action: Literal["created"]
 
 class SaveCreativeResultActionLinked(TypedDict):
@@ -18788,6 +18809,7 @@ class SaveCreativeResultActionUpdated(TypedDict):
     macroPreview: NotRequired[SaveCreativeSuccessCreativeMacroPreview]
     '\n    Per tracker: compiled URL, macros the seller fills, macros left literal. Present when the creative has trackers.\n    '
     warnings: NotRequired[SaveCreativeSuccessWarnings]
+    label_suggestions: NotRequired[SaveCreativeSuccessLabelSuggestions]
     action: Literal["updated"]
 
 class SaveCreativeSessionInputDraft(TypedDict):
@@ -19508,6 +19530,12 @@ class SaveCreativeSuccessDuplicateCreativeSuccess(TypedDict):
     warnings: NotRequired[list[str]]
     creative: SaveCreativeSuccessCreativeDuplicate
     replayed: bool
+
+class SaveCreativeSuccessLabelSuggestion(TypedDict):
+    label: str
+    suggested_at: str
+
+SaveCreativeSuccessLabelSuggestions: TypeAlias = "list[SaveCreativeSuccessLabelSuggestion]"
 
 class SaveCreativeSuccessLiveMediaBuysAttachedItem(TypedDict):
     mediaBuyId: str

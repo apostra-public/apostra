@@ -61557,6 +61557,11 @@ paths:
                   type: array
                   items:
                     $ref: '#/components/schemas/save_creative_request_LabelWriteEntry'
+                labelSuggestions:
+                  description: Suggest theme tags; with creativeId and advertiserId, send alone.
+                  $ref: '#/components/schemas/save_creative_request_LabelSuggestionChanges'
+                  type: object
+                  additionalProperties: false
                 isArchived:
                   description: >-
                     true archives globally (frees the name); false restores it with creativeId and advertiserId,
@@ -62192,6 +62197,8 @@ paths:
                             $ref: '#/components/schemas/save_creative_success_CreativeMacroPreview'
                           warnings:
                             $ref: '#/components/schemas/save_creative_success_Warnings'
+                          label_suggestions:
+                            $ref: '#/components/schemas/save_creative_success_LabelSuggestions'
                           action:
                             type: string
                             const: created
@@ -62224,6 +62231,8 @@ paths:
                             $ref: '#/components/schemas/save_creative_success_CreativeMacroPreview'
                           warnings:
                             $ref: '#/components/schemas/save_creative_success_Warnings'
+                          label_suggestions:
+                            $ref: '#/components/schemas/save_creative_success_LabelSuggestions'
                           action:
                             type: string
                             const: updated
@@ -126272,6 +126281,7 @@ components:
                         - people
                         - text_on_picture
                         - style
+                        - labels
                     creatives_in_theme:
                       type: number
                     left_out_review_band:
@@ -126327,6 +126337,11 @@ components:
                           - spend
                           - figures
                         additionalProperties: false
+                    values_not_shown:
+                      description: >-
+                        The labels theme only: confirmed labels left out because more than 12 are in use. The 12 on the
+                        most creatives are shown.
+                      type: number
                     comparisons:
                       type: array
                       items:
@@ -138078,12 +138093,33 @@ components:
           maxItems: 50
           type: array
           items:
-            type: string
-            pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+            $ref: '#/components/schemas/save_creative_request_LabelWriteEntryValuesItem'
           description: Value slugs; [] clears.
       required:
         - dimension
         - values
+      additionalProperties: false
+    save_creative_request_LabelSuggestionChanges:
+      type: object
+      properties:
+        suggest:
+          description: Propose tags for a person to confirm.
+          maxItems: 20
+          type: array
+          items:
+            $ref: '#/components/schemas/save_creative_request_LabelSuggestionChangesSuggestItem'
+        confirm:
+          description: Add to labels (tags). A person only.
+          maxItems: 20
+          type: array
+          items:
+            $ref: '#/components/schemas/save_creative_request_LabelSuggestionChangesConfirmItem'
+        decline:
+          description: Drop. A person only.
+          maxItems: 20
+          type: array
+          items:
+            $ref: '#/components/schemas/save_creative_request_LabelSuggestionChangesDeclineItem'
       additionalProperties: false
     save_creative_request_PreviewBulkUpdateSelectionFormatKind:
       anyOf:
@@ -138264,6 +138300,18 @@ components:
       type: string
       format: uri
       description: URL to add as asset (must be http/https)
+    save_creative_request_LabelWriteEntryValuesItem:
+      type: string
+      pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+    save_creative_request_LabelSuggestionChangesSuggestItem:
+      type: string
+      pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+    save_creative_request_LabelSuggestionChangesConfirmItem:
+      type: string
+      pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
+    save_creative_request_LabelSuggestionChangesDeclineItem:
+      type: string
+      pattern: ^[a-z0-9][a-z0-9_-]{0,63}$
     save_creative_success_DuplicateCreativeSuccess:
       type: object
       properties:
@@ -138573,6 +138621,17 @@ components:
       required:
         - trackers
       additionalProperties: false
+    save_creative_success_LabelSuggestion:
+      type: object
+      properties:
+        label:
+          type: string
+        suggested_at:
+          type: string
+      required:
+        - label
+        - suggested_at
+      additionalProperties: false
     save_creative_success_SaveCreativeLibraryRoleSuccess:
       type: object
       properties:
@@ -138659,6 +138718,11 @@ components:
       type: array
       items:
         type: string
+    save_creative_success_LabelSuggestions:
+      type: array
+      items:
+        $ref: '#/components/schemas/save_creative_success_LabelSuggestion'
+      description: Suggested theme tags a person has not confirmed.
     save_creative_success_LiveMediaBuysAttachedItem:
       type: object
       properties:
