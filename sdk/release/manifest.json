@@ -2464,6 +2464,8 @@
       "SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTestStart": "object",
       "SaveAgentResultKindAgentWithObjectDisplayName": "object",
       "SaveAgentResultKindAgentWithObjectDisplayNameObject": "object",
+      "SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim": "object",
+      "SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem": "object",
       "SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance": "object",
       "SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem": "object",
       "SaveAgentResultKindAgentWithObjectProductModeAndObjectScope": "object",

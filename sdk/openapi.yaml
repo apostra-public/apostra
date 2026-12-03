@@ -52401,11 +52401,11 @@ paths:
     post:
       operationId: save_agent
       summary: >-
-        Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys, or
+        Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys,
         archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun. A
         connected agent is unverified as theirs.
       description: >-
-        Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys, or
+        Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys,
         archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun. A
         connected agent is unverified as theirs.
       security:
@@ -52476,6 +52476,10 @@ paths:
                   type: boolean
                 runCreativeConformance:
                   description: Run creative conformance.
+                  type: boolean
+                  const: true
+                claim:
+                  description: Claim a mapped Agent.
                   type: boolean
                   const: true
                 operator:
@@ -52904,6 +52908,39 @@ paths:
                                   - outcome
                                   - stepsRun
                                   - failedSteps
+                                additionalProperties: false
+                              claim:
+                                type: object
+                                properties:
+                                  operatorName:
+                                    type: string
+                                  alreadyClaimed:
+                                    type: boolean
+                                  agentCount:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 9007199254740991
+                                  agents:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        agentId:
+                                          type: string
+                                          format: uuid
+                                          pattern: >-
+                                            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                                        displayName:
+                                          type: string
+                                      required:
+                                        - agentId
+                                        - displayName
+                                      additionalProperties: false
+                                required:
+                                  - operatorName
+                                  - alreadyClaimed
+                                  - agentCount
+                                  - agents
                                 additionalProperties: false
                             required:
                               - agentId

@@ -22866,6 +22866,10 @@ export type SaveAgentData = {
          */
         runCreativeConformance?: true;
         /**
+         * Claim a mapped Agent.
+         */
+        claim?: true;
+        /**
          * New Agent operator.
          */
         operator?: {
@@ -23295,6 +23299,15 @@ export type SaveAgentResponses = {
                         id: string;
                         title: string;
                         error: string | null;
+                    }>;
+                };
+                claim?: {
+                    operatorName: string;
+                    alreadyClaimed: boolean;
+                    agentCount: number;
+                    agents: Array<{
+                        agentId: string;
+                        displayName: string;
                     }>;
                 };
             };
