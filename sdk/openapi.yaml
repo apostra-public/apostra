@@ -37392,8 +37392,8 @@ paths:
                       maxLength: 200
                     projectId:
                       description: >-
-                        Campaign delivery: filter to the campaigns and media buys attached to one Project (get kind
-                        'project').
+                        Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one
+                        Project (get kind 'project').
                       type: string
                       minLength: 1
                       maxLength: 200
@@ -37451,13 +37451,15 @@ paths:
                   maxLength: 200
                 rollup:
                   description: >-
-                    campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys
-                    (answer.rollup).
+                    campaign_creative_delivery: one ranked row per creative, exact ad name, Project or creative format,
+                    across all buys (answer.rollup).
                   type: string
                   enum:
                     - creative
                     - creative_name
                     - tag
+                    - project
+                    - format
                 sort:
                   description: >-
                     With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and
@@ -39096,6 +39098,8 @@ paths:
                                   packageId:
                                     type: string
                                   creativeId:
+                                    type: string
+                                  projectId:
                                     type: string
                                   minSpend:
                                     type: number
@@ -126145,6 +126149,8 @@ components:
           enum:
             - creative
             - creative_name
+            - project
+            - format
         sorted_by:
           type: string
           enum:
@@ -126442,6 +126448,11 @@ components:
           type: string
         creative_name:
           type: string
+        label:
+          description: >-
+            A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with
+            none of these form a group of their own.
+          type: string
         creative_ids:
           type: array
           items:
@@ -126707,8 +126718,6 @@ components:
         - creative_ids
         - creative_count
         - currency
-        - media_buy_count
-        - package_count
       additionalProperties:
         $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupRowValue'
     get_delivery_success_CampaignCreativeNextStep:
@@ -127107,7 +127116,9 @@ components:
               minLength: 1
               maxLength: 200
             projectId:
-              description: 'Campaign delivery: filter to the campaigns and media buys attached to one Project (get kind ''project'').'
+              description: >-
+                Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project
+                (get kind 'project').
               type: string
               minLength: 1
               maxLength: 200

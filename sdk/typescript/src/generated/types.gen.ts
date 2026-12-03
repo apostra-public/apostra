@@ -7701,7 +7701,7 @@ export type GetDeliveryData = {
              */
             channelGroupId?: string;
             /**
-             * Campaign delivery: filter to the campaigns and media buys attached to one Project (get kind 'project').
+             * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind 'project').
              */
             projectId?: string;
             /**
@@ -7746,9 +7746,9 @@ export type GetDeliveryData = {
          */
         cursor?: string;
         /**
-         * campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys (answer.rollup).
+         * campaign_creative_delivery: one ranked row per creative, exact ad name, Project or creative format, across all buys (answer.rollup).
          */
-        rollup?: 'creative' | 'creative_name' | 'tag';
+        rollup?: 'creative' | 'creative_name' | 'tag' | 'project' | 'format';
         /**
          * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).
          */
@@ -8567,6 +8567,7 @@ export type GetDeliveryResponses = {
                     mediaBuyId?: string;
                     packageId?: string;
                     creativeId?: string;
+                    projectId?: string;
                     minSpend?: number;
                 };
             };
@@ -8875,7 +8876,7 @@ export type GetDeliverySuccessCampaignCreativePackage = {
 };
 
 export type GetDeliverySuccessCampaignCreativeRollup = {
-    by: 'creative' | 'creative_name';
+    by: 'creative' | 'creative_name' | 'project' | 'format';
     sorted_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
     sort_direction: 'asc' | 'desc';
     /**
@@ -8962,13 +8963,17 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
     key: string;
     creative_name?: string;
     /**
+     * A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own.
+     */
+    label?: string;
+    /**
      * Distinct ids, at most 20; creative_count is exact, so two storefronts that use one id count twice.
      */
     creative_ids: Array<string>;
     creative_count: number;
     currency: string | null;
-    media_buy_count: number;
-    package_count: number;
+    media_buy_count?: number;
+    package_count?: number;
     /**
      * true only when every creative in the row is.
      */
@@ -10702,7 +10707,7 @@ export type GetDeliverySuccessQuery = {
          */
         channelGroupId?: string;
         /**
-         * Campaign delivery: filter to the campaigns and media buys attached to one Project (get kind 'project').
+         * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind 'project').
          */
         projectId?: string;
         /**

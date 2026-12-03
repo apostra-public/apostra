@@ -459,8 +459,8 @@ class GetDeliveryInput(TypedDict):
     '\n    Maximum rows in this page (1-100).\n    '
     cursor: NotRequired[str]
     '\n    Opaque nextCursor from the same query and limit.\n    '
-    rollup: NotRequired[Literal["creative", "creative_name", "tag"]]
-    '\n    campaign_creative_delivery: one ranked row per creative, or per exact ad name, across all buys (answer.rollup).\n    '
+    rollup: NotRequired[Literal["creative", "creative_name", "tag", "project", "format"]]
+    '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, Project or creative format, across all buys (answer.rollup).\n    '
     sort: NotRequired[GetDeliveryInputSort]
     '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).\n    '
     reporting_dimensions: NotRequired[GetDeliveryInputReportingDimensions]
@@ -478,7 +478,7 @@ class GetDeliveryInputFilters(TypedDict):
     channelGroupId: NotRequired[str]
     '\n    Campaign delivery: filter to one channel group.\n    '
     projectId: NotRequired[str]
-    '\n    Campaign delivery: filter to the campaigns and media buys attached to one Project (get kind \'project\').\n    '
+    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind \'project\').\n    '
     buyerAccountId: NotRequired[int]
     '\n    Margin: filter to one buyer Account id.\n    '
     mediaBuyId: NotRequired[str]
@@ -742,6 +742,7 @@ class GetDeliveryResultReportCampaignCreativeDeliveryQueryFilters(TypedDict):
     mediaBuyId: NotRequired[str]
     packageId: NotRequired[str]
     creativeId: NotRequired[str]
+    projectId: NotRequired[str]
     minSpend: NotRequired[float]
 
 class GetDeliveryResultReportCampaignCreativeDeliveryQueryRange(TypedDict):
@@ -1332,7 +1333,7 @@ class GetDeliverySuccessCampaignCreativePackage(TypedDict):
     '\n    true when the seller cut this package creative list on a day in the range.\n    '
 
 class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
-    by: Literal["creative", "creative_name"]
+    by: Literal["creative", "creative_name", "project", "format"]
     sorted_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
     sort_direction: Literal["asc", "desc"]
     objective: GetDeliverySuccessCampaignCreativeRollupObjectiveValue | None
@@ -1410,12 +1411,14 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     roas: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRoas]
     key: str
     creative_name: NotRequired[str]
+    label: NotRequired[str]
+    '\n    A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own.\n    '
     creative_ids: list[str]
     '\n    Distinct ids, at most 20; creative_count is exact, so two storefronts that use one id count twice.\n    '
     creative_count: float
     currency: str | None
-    media_buy_count: float
-    package_count: float
+    media_buy_count: NotRequired[float]
+    package_count: NotRequired[float]
     creative_in_library: NotRequired[bool]
     '\n    true only when every creative in the row is.\n    '
     placements: NotRequired[list[GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem]]
@@ -2833,7 +2836,7 @@ class GetDeliverySuccessQueryFilters(TypedDict):
     channelGroupId: NotRequired[str]
     '\n    Campaign delivery: filter to one channel group.\n    '
     projectId: NotRequired[str]
-    '\n    Campaign delivery: filter to the campaigns and media buys attached to one Project (get kind \'project\').\n    '
+    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind \'project\').\n    '
     buyerAccountId: NotRequired[int]
     '\n    Margin: filter to one buyer Account id.\n    '
     mediaBuyId: NotRequired[str]
