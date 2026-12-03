@@ -126330,6 +126330,26 @@ components:
             - verdict_cutoff
             - pools
           additionalProperties: false
+        next_steps:
+          description: >-
+            On a rollup by creative: at most two of the rows’ actions the server puts first, the biggest spenders ahead,
+            each naming a row on this page by key and one of its actions by id. A screen shows them and decides nothing.
+          type: array
+          items:
+            type: object
+            properties:
+              row_key:
+                type: string
+              action_id:
+                type: string
+                enum:
+                  - make_variants
+                  - pause
+                  - scale
+            required:
+              - row_key
+              - action_id
+            additionalProperties: false
         totals:
           type: array
           items:
@@ -126672,6 +126692,16 @@ components:
                 - verdict
               additionalProperties: false
             - type: 'null'
+        actions:
+          description: >-
+            On a rollup by creative: the next steps the server suggests for this Library creative, from its goal
+            verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause
+            (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal,
+            scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool,
+            with its normal checks.
+          type: array
+          items:
+            $ref: '#/components/schemas/get_delivery_success_CampaignCreativeNextStep'
       required:
         - key
         - creative_ids
@@ -126681,6 +126711,48 @@ components:
         - package_count
       additionalProperties:
         $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupRowValue'
+    get_delivery_success_CampaignCreativeNextStep:
+      type: object
+      properties:
+        id:
+          type: string
+          enum:
+            - make_variants
+            - pause
+            - scale
+        kind:
+          type: string
+          enum:
+            - make_variants
+            - pause
+            - scale
+        what:
+          type: string
+        tool:
+          type: string
+          enum:
+            - generate_variants
+            - save_creative
+        arguments:
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties: {}
+        needs:
+          type: array
+          items:
+            type: string
+        reason:
+          type: string
+      required:
+        - id
+        - kind
+        - what
+        - tool
+        - arguments
+        - needs
+        - reason
+      additionalProperties: false
     get_delivery_success_CreativeTagRollup:
       type: object
       properties:
