@@ -1847,7 +1847,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Decide a creative or media-buy approval, overrule a spend conflict, complete a modular-source follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Repeats preserve evidence; retry and evaluation stay on the approvals Page."
+    "summary": "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence."
   },
   "save_workspace_file": {
     "path": "/tools/save_workspace_file",
