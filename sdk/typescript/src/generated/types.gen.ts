@@ -8852,6 +8852,18 @@ export type GetDeliverySuccessCampaignCreativeMediaBuy = {
     by_package: Array<GetDeliverySuccessCampaignCreativePackage>;
 };
 
+export type GetDeliverySuccessCampaignCreativeNextStep = {
+    id: 'make_variants' | 'pause' | 'scale';
+    kind: 'make_variants' | 'pause' | 'scale';
+    what: string;
+    tool: 'generate_variants' | 'save_creative';
+    arguments: {
+        [key: string]: unknown;
+    };
+    needs: Array<string>;
+    reason: string;
+};
+
 export type GetDeliverySuccessCampaignCreativePackage = {
     package_id: string;
     currency: string | null;
@@ -8920,6 +8932,13 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
             };
         }>;
     };
+    /**
+     * On a rollup by creative: at most two of the rows’ actions the server puts first, the biggest spenders ahead, each naming a row on this page by key and one of its actions by id. A screen shows them and decides nothing.
+     */
+    next_steps?: Array<{
+        row_key: string;
+        action_id: 'make_variants' | 'pause' | 'scale';
+    }>;
     /**
      * The figures of every creative in scope, summed per currency, before the spend floor and the page cut them: the rows are the ranked part of this whole. Rates are derived from the sums, as a row’s are. One entry per currency; an amount in one currency is never added to another.
      */
@@ -9037,6 +9056,10 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
         verdict: 'improving' | 'slipping' | 'steady';
     } | null;
+    /**
+     * On a rollup by creative: the next steps the server suggests for this Library creative, from its goal verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal, scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool, with its normal checks.
+     */
+    actions?: Array<GetDeliverySuccessCampaignCreativeNextStep>;
     [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | string | Array<string> | number | string | null | boolean | Array<{
         publisher_domain?: string;
         placement_id: string;
@@ -9064,7 +9087,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
     } | {
         metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
         verdict: 'improving' | 'slipping' | 'steady';
-    } | null | undefined;
+    } | null | Array<GetDeliverySuccessCampaignCreativeNextStep> | undefined;
 };
 
 export type GetDeliverySuccessCampaignCreativeRollupRowClicks = number;

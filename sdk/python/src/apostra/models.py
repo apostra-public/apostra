@@ -1315,6 +1315,15 @@ class GetDeliverySuccessCampaignCreativeMediaBuy(TypedDict):
     management: Literal["managed", "tracked"]
     by_package: list[GetDeliverySuccessCampaignCreativePackage]
 
+class GetDeliverySuccessCampaignCreativeNextStep(TypedDict):
+    id: Literal["make_variants", "pause", "scale"]
+    kind: Literal["make_variants", "pause", "scale"]
+    what: str
+    tool: Literal["generate_variants", "save_creative"]
+    arguments: dict[str, JsonValue]
+    needs: list[str]
+    reason: str
+
 class GetDeliverySuccessCampaignCreativePackage(TypedDict):
     package_id: str
     currency: str | None
@@ -1338,6 +1347,8 @@ class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     '\n    true when a seller cut a package creative list on a day in the range, so a creative it left out is in no row.\n    '
     ranking: NotRequired[GetDeliverySuccessCampaignCreativeRollupRanking]
     '\n    Set when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: how rows were ranked. Per currency, the prior is fitted from the advertiser’s own ads (strength_events is its strength in events; fit says whether it was fitted, bounded or fell back to a default for want of data), and goal is what each row is compared with. interval_level is the width of each row’s range, and verdict_cutoff the probability for likely_beats_goal (likely_below_goal is its mirror).\n    '
+    next_steps: NotRequired[list[GetDeliverySuccessCampaignCreativeRollupNextStepsItem]]
+    '\n    On a rollup by creative: at most two of the rows’ actions the server puts first, the biggest spenders ahead, each naming a row on this page by key and one of its actions by id. A screen shows them and decides nothing.\n    '
     totals: list[GetDeliverySuccessCampaignCreativeRollupTotal]
     '\n    The figures of every creative in scope, summed per currency, before the spend floor and the page cut them: the rows are the ranked part of this whole. Rates are derived from the sums, as a row’s are. One entry per currency; an amount in one currency is never added to another.\n    '
     rows: list[GetDeliverySuccessCampaignCreativeRollupRow]
@@ -1353,6 +1364,10 @@ class GetDeliverySuccessCampaignCreativeRollupMinSpendItem(TypedDict):
     currency: str | None
     amount: float
     source: Literal["request", "default"]
+
+class GetDeliverySuccessCampaignCreativeRollupNextStepsItem(TypedDict):
+    row_key: str
+    action_id: Literal["make_variants", "pause", "scale"]
 
 class GetDeliverySuccessCampaignCreativeRollupObjectiveValue(TypedDict):
     metric: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
@@ -1431,6 +1446,8 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     '\n    Present when compare is previous_period: for each figure the row carries, its value in the previous period of the same length, its value now, the change and the percent change (null, never zero, when the previous value is zero). A period the ad did not deliver in counts as zero for a count or an amount.\n    '
     trend: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowTrendValue | None]
     '\n    Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods; null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, or either period has fewer than 10 events.\n    '
+    actions: NotRequired[list[GetDeliverySuccessCampaignCreativeNextStep]]
+    '\n    On a rollup by creative: the next steps the server suggests for this Library creative, from its goal verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal, scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool, with its normal checks.\n    '
 
 GetDeliverySuccessCampaignCreativeRollupRowClicks: TypeAlias = float
 
