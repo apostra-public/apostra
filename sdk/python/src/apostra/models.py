@@ -459,8 +459,8 @@ class GetDeliveryInput(TypedDict):
     '\n    Maximum rows in this page (1-100).\n    '
     cursor: NotRequired[str]
     '\n    Opaque nextCursor from the same query and limit.\n    '
-    rollup: NotRequired[Literal["creative", "creative_name", "tag", "project", "format"]]
-    '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, Project or creative format, across all buys (answer.rollup).\n    '
+    rollup: NotRequired[Literal["creative", "creative_name", "tag", "project", "seller", "format"]]
+    '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, Project, seller or creative format, across all buys (answer.rollup).\n    '
     sort: NotRequired[GetDeliveryInputSort]
     '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).\n    '
     reporting_dimensions: NotRequired[GetDeliveryInputReportingDimensions]
@@ -1333,7 +1333,7 @@ class GetDeliverySuccessCampaignCreativePackage(TypedDict):
     '\n    true when the seller cut this package creative list on a day in the range.\n    '
 
 class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
-    by: Literal["creative", "creative_name", "project", "format"]
+    by: Literal["creative", "creative_name", "project", "seller", "format"]
     sorted_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
     sort_direction: Literal["asc", "desc"]
     objective: GetDeliverySuccessCampaignCreativeRollupObjectiveValue | None

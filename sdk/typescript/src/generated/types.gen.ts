@@ -7746,9 +7746,9 @@ export type GetDeliveryData = {
          */
         cursor?: string;
         /**
-         * campaign_creative_delivery: one ranked row per creative, exact ad name, Project or creative format, across all buys (answer.rollup).
+         * campaign_creative_delivery: one ranked row per creative, exact ad name, Project, seller or creative format, across all buys (answer.rollup).
          */
-        rollup?: 'creative' | 'creative_name' | 'tag' | 'project' | 'format';
+        rollup?: 'creative' | 'creative_name' | 'tag' | 'project' | 'seller' | 'format';
         /**
          * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).
          */
@@ -8876,7 +8876,7 @@ export type GetDeliverySuccessCampaignCreativePackage = {
 };
 
 export type GetDeliverySuccessCampaignCreativeRollup = {
-    by: 'creative' | 'creative_name' | 'project' | 'format';
+    by: 'creative' | 'creative_name' | 'project' | 'seller' | 'format';
     sorted_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
     sort_direction: 'asc' | 'desc';
     /**
