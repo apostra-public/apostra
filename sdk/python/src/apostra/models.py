@@ -28159,10 +28159,16 @@ SaveWholesaleProductResult: TypeAlias = "SaveWholesaleProductSuccessSaveWholesal
 SaveWholesaleProductSuccessSellerSaveReplayedMaterialReceipt: TypeAlias = dict[str, JsonValue]
 
 class SaveWorkItemInput(TypedDict):
-    kind: Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup"]
+    kind: Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]
     '\n    Workstream owning this item.\n    '
-    id: str
-    '\n    Work-item identifier from search or get.\n    '
+    id: NotRequired[str]
+    '\n    Work-item identifier from search or get. Required for every kind but plan_step.\n    '
+    projectId: NotRequired[str]
+    '\n    For plan_step: the Project whose plan this changes.\n    '
+    clientRequestId: NotRequired[str]
+    '\n    For plan_step: a key of yours. A repeated create makes no second step and answers unchanged.\n    '
+    steps: NotRequired[list[SaveWorkItemInputStepsItem]]
+    '\n    For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a Project.\n    '
     sourceId: NotRequired[str]
     '\n    Required for `modular_source`; copy it from search.\n    '
     status: NotRequired[Literal["approved", "rejected", "completed"]]
@@ -28193,6 +28199,24 @@ class SaveWorkItemInputGamCleanup(TypedDict):
 class SaveWorkItemInputReassign(TypedDict):
     userId: str
     '\n    The user to hold the review. Ids are in the routing read.\n    '
+
+class SaveWorkItemInputStepsItem(TypedDict):
+    id: NotRequired[str]
+    '\n    An existing step, from search. Omit it to create a step; the server mints the id.\n    '
+    title: NotRequired[str]
+    '\n    A new step: one line. It never changes afterwards.\n    '
+    waitingOn: NotRequired[SaveWorkItemInputStepsItemWaitingOn]
+    '\n    Who the step waits on. Required on a new step.\n    '
+    dueAt: NotRequired[str | None]
+    '\n    The planned date, YYYY-MM-DD in UTC. null clears it on an existing step.\n    '
+    stepType: NotRequired[Literal["account-ready", "align-objective", "gather-materials", "research-past-campaigns", "write-brief", "send-brief", "collect-answers", "another-round", "decide-plan-split", "place-buys", "creatives", "measurement", "launch", "first-report", "outcome-data", "optimise", "wrap-up"]]
+    '\n    A new step: its type, when it has one.\n    '
+    status: NotRequired[Literal["completed", "cancelled"]]
+    '\n    End an existing step: completed, or cancelled to drop it. An ended step is not reopened.\n    '
+
+class SaveWorkItemInputStepsItemWaitingOn(TypedDict):
+    party: Literal["person", "partner", "agent"]
+    '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
 
 class SaveWorkItemRequestModularDailyDelivery(TypedDict):
     date: str

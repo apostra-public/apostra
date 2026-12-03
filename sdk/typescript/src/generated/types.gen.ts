@@ -47760,11 +47760,53 @@ export type SaveWorkItemData = {
         /**
          * Workstream owning this item.
          */
-        kind: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup';
+        kind: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
         /**
-         * Work-item identifier from search or get.
+         * Work-item identifier from search or get. Required for every kind but plan_step.
          */
-        id: string;
+        id?: string;
+        /**
+         * For plan_step: the Project whose plan this changes.
+         */
+        projectId?: string;
+        /**
+         * For plan_step: a key of yours. A repeated create makes no second step and answers unchanged.
+         */
+        clientRequestId?: string;
+        /**
+         * For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a Project.
+         */
+        steps?: Array<{
+            /**
+             * An existing step, from search. Omit it to create a step; the server mints the id.
+             */
+            id?: string;
+            /**
+             * A new step: one line. It never changes afterwards.
+             */
+            title?: string;
+            /**
+             * Who the step waits on. Required on a new step.
+             */
+            waitingOn?: {
+                /**
+                 * person: a person on the Project. partner: the sellers. agent: the Prime.
+                 */
+                party: 'person' | 'partner' | 'agent';
+            };
+            /**
+             * The planned date, YYYY-MM-DD in UTC. null clears it on an existing step.
+             */
+            dueAt?: string | null;
+            /**
+             * A new step: its type, when it has one.
+             */
+            stepType?: 'account-ready' | 'align-objective' | 'gather-materials' | 'research-past-campaigns' | 'write-brief' | 'send-brief' | 'collect-answers' | 'another-round' | 'decide-plan-split' | 'place-buys' | 'creatives' | 'measurement' | 'launch' | 'first-report' | 'outcome-data' | 'optimise' | 'wrap-up';
+            /**
+             * End an existing step: completed, or cancelled to drop it. An ended step is not reopened.
+             */
+            status?: 'completed' | 'cancelled';
+        }>;
         /**
          * Required for `modular_source`; copy it from search.
          */

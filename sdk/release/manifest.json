@@ -4734,6 +4734,8 @@
       "SaveWorkItemInput": "object",
       "SaveWorkItemInputGamCleanup": "object",
       "SaveWorkItemInputReassign": "object",
+      "SaveWorkItemInputStepsItem": "object",
+      "SaveWorkItemInputStepsItemWaitingOn": "object",
       "SaveWorkItemRequestModularDailyDelivery": "object",
       "SaveWorkItemRequestWorkItemResultEntry": "object",
       "SaveWorkItemResult": "other",

@@ -79205,13 +79205,13 @@ paths:
     post:
       operationId: save_work_item
       summary: >-
-        Decide a creative or media-buy approval, overrule a spend conflict, complete a modular-source follow-up, resolve
-        a failed GAM order, or ask to reassign a review (an administrator approves on our site). Repeats preserve
-        evidence; retry and evaluation stay on the approvals Page.
+        Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM
+        order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a
+        Project plan. Repeats preserve evidence.
       description: >-
-        Decide a creative or media-buy approval, overrule a spend conflict, complete a modular-source follow-up, resolve
-        a failed GAM order, or ask to reassign a review (an administrator approves on our site). Repeats preserve
-        evidence; retry and evaluation stay on the approvals Page.
+        Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM
+        order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a
+        Project plan. Repeats preserve evidence.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -79243,11 +79243,89 @@ paths:
                     - modular_source
                     - contract_conflict
                     - gam_cleanup
+                    - plan_step
                   description: Workstream owning this item.
                 id:
+                  description: Work-item identifier from search or get. Required for every kind but plan_step.
                   type: string
                   minLength: 1
-                  description: Work-item identifier from search or get.
+                projectId:
+                  description: 'For plan_step: the Project whose plan this changes.'
+                  type: string
+                  minLength: 1
+                  maxLength: 64
+                clientRequestId:
+                  description: 'For plan_step: a key of yours. A repeated create makes no second step and answers unchanged.'
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                steps:
+                  description: >-
+                    For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a
+                    Project.
+                  minItems: 1
+                  maxItems: 12
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        description: An existing step, from search. Omit it to create a step; the server mints the id.
+                        type: string
+                        minLength: 1
+                      title:
+                        description: 'A new step: one line. It never changes afterwards.'
+                        type: string
+                        minLength: 1
+                        maxLength: 120
+                      waitingOn:
+                        description: Who the step waits on. Required on a new step.
+                        type: object
+                        properties:
+                          party:
+                            type: string
+                            enum:
+                              - person
+                              - partner
+                              - agent
+                            description: 'person: a person on the Project. partner: the sellers. agent: the Prime.'
+                        required:
+                          - party
+                        additionalProperties: false
+                      dueAt:
+                        description: The planned date, YYYY-MM-DD in UTC. null clears it on an existing step.
+                        anyOf:
+                          - type: string
+                            pattern: ^\d{4}-\d{2}-\d{2}$
+                          - type: 'null'
+                      stepType:
+                        description: 'A new step: its type, when it has one.'
+                        type: string
+                        enum:
+                          - account-ready
+                          - align-objective
+                          - gather-materials
+                          - research-past-campaigns
+                          - write-brief
+                          - send-brief
+                          - collect-answers
+                          - another-round
+                          - decide-plan-split
+                          - place-buys
+                          - creatives
+                          - measurement
+                          - launch
+                          - first-report
+                          - outcome-data
+                          - optimise
+                          - wrap-up
+                      status:
+                        description: 'End an existing step: completed, or cancelled to drop it. An ended step is not reopened.'
+                        type: string
+                        enum:
+                          - completed
+                          - cancelled
+                    additionalProperties: false
                 sourceId:
                   description: Required for `modular_source`; copy it from search.
                   type: string
@@ -79325,7 +79403,6 @@ paths:
                       pattern: ^[1-9][0-9]*$
               required:
                 - kind
-                - id
               additionalProperties: false
               allOf:
                 - if:
@@ -79493,6 +79570,64 @@ paths:
                     not:
                       required:
                         - result
+                - if:
+                    properties:
+                      kind:
+                        const: plan_step
+                    required:
+                      - kind
+                  then:
+                    allOf:
+                      - required:
+                          - projectId
+                      - required:
+                          - steps
+                      - allOf:
+                          - not:
+                              required:
+                                - id
+                          - not:
+                              required:
+                                - status
+                          - not:
+                              required:
+                                - reviewerNotes
+                          - not:
+                              required:
+                                - expectedContentDigest
+                          - not:
+                              required:
+                                - reassign
+                          - not:
+                              required:
+                                - gamCleanup
+                          - not:
+                              required:
+                                - sourceId
+                          - not:
+                              required:
+                                - result
+                - if:
+                    not:
+                      properties:
+                        kind:
+                          const: plan_step
+                      required:
+                        - kind
+                  then:
+                    allOf:
+                      - required:
+                          - id
+                      - allOf:
+                          - not:
+                              required:
+                                - projectId
+                          - not:
+                              required:
+                                - steps
+                          - not:
+                              required:
+                                - clientRequestId
       responses:
         '200':
           description: Typed operation result
