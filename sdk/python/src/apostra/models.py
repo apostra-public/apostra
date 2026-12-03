@@ -1417,6 +1417,14 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     '\n    What the goal is: the campaign’s own optimization goal, or the advertiser average of the metric.\n    '
     evidence: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowEvidence]
     '\n    The events behind the figure: purchases for roas and cost_per_acquisition, clicks for ctr and cost_per_click.\n    '
+    format_kind: NotRequired[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]
+    '\n    The creative’s canonical format kind (no agent URL). Only on a row that is one Library creative.\n    '
+    media_kind: NotRequired[Literal["image", "video", "carousel", "text"]]
+    '\n    The creative’s medium: image, video, carousel (more than one card) or text (copy with no media). Absent for any other kind of creative. Only on a row that is one Library creative.\n    '
+    duration_ms: NotRequired[float]
+    '\n    A video’s length in milliseconds.\n    '
+    copy: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowCopy]
+    '\n    The creative’s copy, with the field names get of kind creative returns; each null when the creative has no such text. Only on a row that is one Library creative.\n    '
     share: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowShare]
     '\n    On every rollup row: the row’s fraction (0 to 1) of rollup.totals in its currency, for spend and for impressions; null where that total is zero or the row does not report it.\n    '
     comparison: NotRequired[dict[str, GetDeliverySuccessCampaignCreativeRollupRowComparisonValue]]
@@ -1437,6 +1445,11 @@ GetDeliverySuccessCampaignCreativeRollupRowCompletedViews: TypeAlias = float
 GetDeliverySuccessCampaignCreativeRollupRowConversionValue: TypeAlias = float
 
 GetDeliverySuccessCampaignCreativeRollupRowConversions: TypeAlias = float
+
+class GetDeliverySuccessCampaignCreativeRollupRowCopy(TypedDict):
+    headline: str | None
+    primary_text: str | None
+    cta: str | None
 
 GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition: TypeAlias = float
 

@@ -8993,6 +8993,26 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         count: number;
     };
     /**
+     * The creative’s canonical format kind (no agent URL). Only on a row that is one Library creative.
+     */
+    format_kind?: 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom';
+    /**
+     * The creative’s medium: image, video, carousel (more than one card) or text (copy with no media). Absent for any other kind of creative. Only on a row that is one Library creative.
+     */
+    media_kind?: 'image' | 'video' | 'carousel' | 'text';
+    /**
+     * A video’s length in milliseconds.
+     */
+    duration_ms?: number;
+    /**
+     * The creative’s copy, with the field names get of kind creative returns; each null when the creative has no such text. Only on a row that is one Library creative.
+     */
+    copy?: {
+        headline: string | null;
+        primary_text: string | null;
+        cta: string | null;
+    };
+    /**
      * On every rollup row: the row’s fraction (0 to 1) of rollup.totals in its currency, for spend and for impressions; null where that total is zero or the row does not report it.
      */
     share?: {
@@ -9027,6 +9047,10 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
     } | 'likely_beats_goal' | 'too_close_to_call' | 'likely_below_goal' | 'campaign_goal' | 'account_average' | {
         event: 'purchases' | 'clicks';
         count: number;
+    } | 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom' | 'image' | 'video' | 'carousel' | 'text' | {
+        headline: string | null;
+        primary_text: string | null;
+        cta: string | null;
     } | {
         spend: number | null;
         impressions: number | null;
