@@ -7730,7 +7730,7 @@ export type GetDeliveryData = {
             minSpend?: number;
         };
         /**
-         * campaign_delivery only, bounded range: also return the change against the previous period of the same length, as comparison.
+         * Bounded range; campaign_delivery or a creative rollup: also return the change on the previous equal period, as comparison.
          */
         compare?: 'previous_period';
         /**
@@ -8875,6 +8875,15 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
         source: 'campaign' | 'project';
     } | null;
     /**
+     * Present when compare is previous_period: the previous period each row’s comparison and trend are against, the same number of days ending the day before the range starts.
+     */
+    comparison?: {
+        range: {
+            startDate: string;
+            endDate: string;
+        };
+    };
+    /**
      * Spend floor applied per currency; source says who set it.
      */
     min_spend: Array<{
@@ -8983,6 +8992,31 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         event: 'purchases' | 'clicks';
         count: number;
     };
+    /**
+     * On every rollup row: the row’s fraction (0 to 1) of rollup.totals in its currency, for spend and for impressions; null where that total is zero or the row does not report it.
+     */
+    share?: {
+        spend: number | null;
+        impressions: number | null;
+    };
+    /**
+     * Present when compare is previous_period: for each figure the row carries, its value in the previous period of the same length, its value now, the change and the percent change (null, never zero, when the previous value is zero). A period the ad did not deliver in counts as zero for a count or an amount.
+     */
+    comparison?: {
+        [key: string]: {
+            previous: number | null;
+            current: number | null;
+            change: number | null;
+            changePercent: number | null;
+        };
+    };
+    /**
+     * Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods; null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, or either period has fewer than 10 events.
+     */
+    trend?: {
+        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+        verdict: 'improving' | 'slipping' | 'steady';
+    } | null;
     [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | string | Array<string> | number | string | null | boolean | Array<{
         publisher_domain?: string;
         placement_id: string;
@@ -8993,7 +9027,20 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
     } | 'likely_beats_goal' | 'too_close_to_call' | 'likely_below_goal' | 'campaign_goal' | 'account_average' | {
         event: 'purchases' | 'clicks';
         count: number;
-    } | undefined;
+    } | {
+        spend: number | null;
+        impressions: number | null;
+    } | {
+        [key: string]: {
+            previous: number | null;
+            current: number | null;
+            change: number | null;
+            changePercent: number | null;
+        };
+    } | {
+        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+        verdict: 'improving' | 'slipping' | 'steady';
+    } | null | undefined;
 };
 
 export type GetDeliverySuccessCampaignCreativeRollupRowClicks = number;

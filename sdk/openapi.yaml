@@ -37431,8 +37431,8 @@ paths:
                   additionalProperties: false
                 compare:
                   description: >-
-                    campaign_delivery only, bounded range: also return the change against the previous period of the
-                    same length, as comparison.
+                    Bounded range; campaign_delivery or a creative rollup: also return the change on the previous equal
+                    period, as comparison.
                   type: string
                   const: previous_period
                 currency:
@@ -126146,6 +126146,26 @@ components:
             metric’s own unit (null when the goal states none there), and whose goal it is. null when the scope has no
             single objective, such as an advertiser whose campaigns are bought for different things. When no sort is
             sent the report ranks on this metric, best first, and falls back to spend when it is null.
+        comparison:
+          description: >-
+            Present when compare is previous_period: the previous period each row’s comparison and trend are against,
+            the same number of days ending the day before the range starts.
+          type: object
+          properties:
+            range:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                endDate:
+                  type: string
+              required:
+                - startDate
+                - endDate
+              additionalProperties: false
+          required:
+            - range
+          additionalProperties: false
         min_spend:
           type: array
           items:
@@ -126436,6 +126456,92 @@ components:
             - event
             - count
           additionalProperties: false
+        share:
+          description: >-
+            On every rollup row: the row’s fraction (0 to 1) of rollup.totals in its currency, for spend and for
+            impressions; null where that total is zero or the row does not report it.
+          type: object
+          properties:
+            spend:
+              type:
+                - number
+                - 'null'
+            impressions:
+              type:
+                - number
+                - 'null'
+          required:
+            - spend
+            - impressions
+          additionalProperties: false
+        comparison:
+          description: >-
+            Present when compare is previous_period: for each figure the row carries, its value in the previous period
+            of the same length, its value now, the change and the percent change (null, never zero, when the previous
+            value is zero). A period the ad did not deliver in counts as zero for a count or an amount.
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            type: object
+            properties:
+              previous:
+                type:
+                  - number
+                  - 'null'
+              current:
+                type:
+                  - number
+                  - 'null'
+              change:
+                type:
+                  - number
+                  - 'null'
+              changePercent:
+                type:
+                  - number
+                  - 'null'
+            required:
+              - previous
+              - current
+              - change
+              - changePercent
+            additionalProperties: false
+        trend:
+          description: >-
+            Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the
+            report ranks on, judged by the server from the events of both periods; null when the metric has no event
+            evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, or either
+            period has fewer than 10 events.
+          anyOf:
+            - type: object
+              properties:
+                metric:
+                  type: string
+                  enum:
+                    - spend
+                    - impressions
+                    - clicks
+                    - ctr
+                    - conversions
+                    - conversion_value
+                    - views
+                    - completed_views
+                    - cpm
+                    - cost_per_click
+                    - cost_per_acquisition
+                    - roas
+                verdict:
+                  type: string
+                  enum:
+                    - improving
+                    - slipping
+                    - steady
+              required:
+                - metric
+                - verdict
+              additionalProperties: false
+            - type: 'null'
       required:
         - key
         - creative_ids
