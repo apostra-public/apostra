@@ -20391,6 +20391,7 @@ class SaveInventorySourceSuccessSaveInventorySourceSuccessAdServerForm(TypedDict
     action: Literal["ad_server_form"]
     adServerType: str
     serviceAccountEmail: NotRequired[str | None]
+    openInBrowserUrl: NotRequired[str]
 
 class SaveInventorySourceSuccessSaveInventorySourceSuccessAdServerSettingsSaved(TypedDict):
     outcome: Literal["ad_server_settings_saved"]

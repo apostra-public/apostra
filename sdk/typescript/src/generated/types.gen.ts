@@ -34620,6 +34620,7 @@ export type SaveInventorySourceSuccessSaveInventorySourceSuccessAdServerForm = {
     action: 'ad_server_form';
     adServerType: string;
     serviceAccountEmail?: string | null;
+    openInBrowserUrl?: string;
     [key: string]: unknown;
 };
 
