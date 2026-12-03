@@ -452,7 +452,7 @@ class GetDeliveryInput(TypedDict):
     filters: NotRequired[GetDeliveryInputFilters]
     '\n    Optional report filters; invalid combinations are rejected.\n    '
     compare: NotRequired[Literal["previous_period"]]
-    '\n    campaign_delivery only, bounded range: also return the change against the previous period of the same length, as comparison.\n    '
+    '\n    Bounded range; campaign_delivery or a creative rollup: also return the change on the previous equal period, as comparison.\n    '
     currency: NotRequired[str]
     '\n    campaign_delivery only: ISO-4217 currency to convert money into at each day\'s rate.\n    '
     limit: NotRequired[int]
@@ -1328,6 +1328,8 @@ class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     sort_direction: Literal["asc", "desc"]
     objective: GetDeliverySuccessCampaignCreativeRollupObjectiveValue | None
     '\n    What the campaigns in scope are bought for: the ranked metric their stored optimization goal maps to (roas, cost_per_acquisition, cost_per_click, ctr, conversions, clicks and so on), the goal’s target in that metric’s own unit (null when the goal states none there), and whose goal it is. null when the scope has no single objective, such as an advertiser whose campaigns are bought for different things. When no sort is sent the report ranks on this metric, best first, and falls back to spend when it is null.\n    '
+    comparison: NotRequired[GetDeliverySuccessCampaignCreativeRollupComparison]
+    '\n    Present when compare is previous_period: the previous period each row’s comparison and trend are against, the same number of days ending the day before the range starts.\n    '
     min_spend: list[GetDeliverySuccessCampaignCreativeRollupMinSpendItem]
     '\n    Spend floor applied per currency; source says who set it.\n    '
     below_min_spend: float
@@ -1339,6 +1341,13 @@ class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     totals: list[GetDeliverySuccessCampaignCreativeRollupTotal]
     '\n    The figures of every creative in scope, summed per currency, before the spend floor and the page cut them: the rows are the ranked part of this whole. Rates are derived from the sums, as a row’s are. One entry per currency; an amount in one currency is never added to another.\n    '
     rows: list[GetDeliverySuccessCampaignCreativeRollupRow]
+
+class GetDeliverySuccessCampaignCreativeRollupComparison(TypedDict):
+    range: GetDeliverySuccessCampaignCreativeRollupComparisonRange
+
+class GetDeliverySuccessCampaignCreativeRollupComparisonRange(TypedDict):
+    startDate: str
+    endDate: str
 
 class GetDeliverySuccessCampaignCreativeRollupMinSpendItem(TypedDict):
     currency: str | None
@@ -1408,8 +1417,20 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     '\n    What the goal is: the campaign’s own optimization goal, or the advertiser average of the metric.\n    '
     evidence: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowEvidence]
     '\n    The events behind the figure: purchases for roas and cost_per_acquisition, clicks for ctr and cost_per_click.\n    '
+    share: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowShare]
+    '\n    On every rollup row: the row’s fraction (0 to 1) of rollup.totals in its currency, for spend and for impressions; null where that total is zero or the row does not report it.\n    '
+    comparison: NotRequired[dict[str, GetDeliverySuccessCampaignCreativeRollupRowComparisonValue]]
+    '\n    Present when compare is previous_period: for each figure the row carries, its value in the previous period of the same length, its value now, the change and the percent change (null, never zero, when the previous value is zero). A period the ad did not deliver in counts as zero for a count or an amount.\n    '
+    trend: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowTrendValue | None]
+    '\n    Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods; null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, or either period has fewer than 10 events.\n    '
 
 GetDeliverySuccessCampaignCreativeRollupRowClicks: TypeAlias = float
+
+class GetDeliverySuccessCampaignCreativeRollupRowComparisonValue(TypedDict):
+    previous: float | None
+    current: float | None
+    change: float | None
+    changePercent: float | None
 
 GetDeliverySuccessCampaignCreativeRollupRowCompletedViews: TypeAlias = float
 
@@ -1441,7 +1462,15 @@ class GetDeliverySuccessCampaignCreativeRollupRowRange(TypedDict):
 
 GetDeliverySuccessCampaignCreativeRollupRowRoas: TypeAlias = float
 
+class GetDeliverySuccessCampaignCreativeRollupRowShare(TypedDict):
+    spend: float | None
+    impressions: float | None
+
 GetDeliverySuccessCampaignCreativeRollupRowSpend: TypeAlias = float
+
+class GetDeliverySuccessCampaignCreativeRollupRowTrendValue(TypedDict):
+    metric: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
+    verdict: Literal["improving", "slipping", "steady"]
 
 GetDeliverySuccessCampaignCreativeRollupRowViews: TypeAlias = float
 
