@@ -18400,8 +18400,8 @@ class SaveCreativeInput(TypedDict):
     '\n    Signed selection. With campaignId, pins the Creative to that format option: read it from search kind creative_format, filter.campaignId; ask if several fit. Not with formatKind/formatParams.\n    '
     formats: NotRequired[list[SaveCreativeInputFormatsItemWithCreativeFormatId | SaveCreativeInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom]]
     '\n    One Creative for several formats, by preference: each route gets the first that fits. Needs campaignId and sourceAssets; not with a single-format selector.\n    '
-    assets: NotRequired[list[SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST | SaveCreativeInputAssetsItemAssetTypeDisplayTag]]
-    '\n    Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.\n    '
+    assets: NotRequired[list[SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST | SaveCreativeInputAssetsItemAssetTypeDisplayTag | SaveCreativeInputAssetsItemAssetTypeBrief]]
+    '\n    Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets.\n    '
     sourceAssetRef: NotRequired[str]
     '\n    Write-only private JPEG/PNG; create-only with advertiserId/campaignId, not with assets/sourceAssets.\n    '
     sourceAssets: NotRequired[list[SaveCreativeInputSourceAssetsItemKindAssetRef | SaveCreativeInputSourceAssetsItemKindAssetId]]
@@ -18442,6 +18442,26 @@ class SaveCreativeInputApplyBulkUpdate(TypedDict):
     '\n    Server-issued bulk preview token, valid for 15 minutes.\n    '
     selectionDigest: str
     '\n    Digest returned by the exact preview being applied.\n    '
+
+class SaveCreativeInputAssetsItemAssetTypeBrief(TypedDict):
+    asset_type: Literal["brief"]
+    '\n    AdCP brief for a format\'s brief slot, such as a creator sponsorship. Needs formatOptionRef.\n    '
+    name: str
+    '\n    Brief name.\n    '
+    objective: NotRequired[Literal["awareness", "consideration", "conversion", "retention", "engagement"]]
+    '\n    Campaign objective.\n    '
+    tone: NotRequired[str]
+    '\n    Tone.\n    '
+    audience: NotRequired[str]
+    '\n    Audience.\n    '
+    territory: NotRequired[str]
+    '\n    Territory.\n    '
+    messaging: NotRequired[dict[str, JsonValue]]
+    '\n    headline, tagline, cta, key_messages.\n    '
+    reference_assets: NotRequired[list[dict[str, JsonValue]]]
+    '\n    AdCP reference assets.\n    '
+    compliance: NotRequired[dict[str, JsonValue]]
+    '\n    required_disclosures, prohibited_claims.\n    '
 
 class SaveCreativeInputAssetsItemAssetTypeDisplayTag(TypedDict):
     asset_type: Literal["display_tag"]

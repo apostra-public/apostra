@@ -61261,7 +61261,7 @@ paths:
                           - formatKind
                         additionalProperties: false
                 assets:
-                  description: Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.
+                  description: Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets.
                   maxItems: 50
                   type: array
                   items:
@@ -61368,6 +61368,65 @@ paths:
                         required:
                           - asset_type
                           - delivery_type
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          asset_type:
+                            type: string
+                            const: brief
+                            description: >-
+                              AdCP brief for a format's brief slot, such as a creator sponsorship. Needs
+                              formatOptionRef.
+                          name:
+                            type: string
+                            minLength: 1
+                            maxLength: 255
+                            description: Brief name.
+                          objective:
+                            description: Campaign objective.
+                            anyOf:
+                              - type: string
+                                const: awareness
+                              - type: string
+                                const: consideration
+                              - type: string
+                                const: conversion
+                              - type: string
+                                const: retention
+                              - type: string
+                                const: engagement
+                          tone:
+                            description: Tone.
+                            type: string
+                          audience:
+                            description: Audience.
+                            type: string
+                          territory:
+                            description: Territory.
+                            type: string
+                          messaging:
+                            description: headline, tagline, cta, key_messages.
+                            type: object
+                            propertyNames:
+                              type: string
+                            additionalProperties: {}
+                          reference_assets:
+                            description: AdCP reference assets.
+                            type: array
+                            items:
+                              type: object
+                              propertyNames:
+                                type: string
+                              additionalProperties: {}
+                          compliance:
+                            description: required_disclosures, prohibited_claims.
+                            type: object
+                            propertyNames:
+                              type: string
+                            additionalProperties: {}
+                        required:
+                          - asset_type
+                          - name
                         additionalProperties: false
                 sourceAssetRef:
                   description: Write-only private JPEG/PNG; create-only with advertiserId/campaignId, not with assets/sourceAssets.

@@ -3146,6 +3146,7 @@
       "SaveCreativeInput": "object",
       "SaveCreativeInputApplyBulkUpdate": "object",
       "SaveCreativeInputAssetsItem": "other",
+      "SaveCreativeInputAssetsItemAssetTypeBrief": "object",
       "SaveCreativeInputAssetsItemAssetTypeDisplayTag": "object",
       "SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVAST": "other",
       "SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST": "object",
