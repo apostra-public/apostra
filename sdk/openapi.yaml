@@ -141724,6 +141724,8 @@ components:
           type:
             - string
             - 'null'
+        openInBrowserUrl:
+          type: string
       required:
         - outcome
         - action
