@@ -126456,6 +126456,77 @@ components:
             - event
             - count
           additionalProperties: false
+        format_kind:
+          description: The creative’s canonical format kind (no agent URL). Only on a row that is one Library creative.
+          anyOf:
+            - type: string
+              const: image
+            - type: string
+              const: html5
+            - type: string
+              const: display_tag
+            - type: string
+              const: image_carousel
+            - type: string
+              const: video_hosted
+            - type: string
+              const: video_vast
+            - type: string
+              const: audio_hosted
+            - type: string
+              const: audio_vast
+            - type: string
+              const: audio_daast
+            - type: string
+              const: sponsored_placement
+            - type: string
+              const: native_in_feed
+            - type: string
+              const: responsive_creative
+            - type: string
+              const: agent_placement
+            - type: string
+              const: seller_rendered_stateful_display
+            - type: string
+              const: coordinated_placements
+            - type: string
+              const: custom
+        media_kind:
+          description: >-
+            The creative’s medium: image, video, carousel (more than one card) or text (copy with no media). Absent for
+            any other kind of creative. Only on a row that is one Library creative.
+          type: string
+          enum:
+            - image
+            - video
+            - carousel
+            - text
+        duration_ms:
+          description: A video’s length in milliseconds.
+          type: number
+        copy:
+          description: >-
+            The creative’s copy, with the field names get of kind creative returns; each null when the creative has no
+            such text. Only on a row that is one Library creative.
+          type: object
+          properties:
+            headline:
+              type:
+                - string
+                - 'null'
+            primary_text:
+              type:
+                - string
+                - 'null'
+            cta:
+              type:
+                - string
+                - 'null'
+          required:
+            - headline
+            - primary_text
+            - cta
+          additionalProperties: false
         share:
           description: >-
             On every rollup row: the row’s fraction (0 to 1) of rollup.totals in its currency, for spend and for
