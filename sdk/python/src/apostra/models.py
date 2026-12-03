@@ -13738,6 +13738,8 @@ class SaveAgentInput(TypedDict):
     '\n    Archive or restore.\n    '
     runCreativeConformance: NotRequired[Literal[True]]
     '\n    Run creative conformance.\n    '
+    claim: NotRequired[Literal[True]]
+    '\n    Claim a mapped Agent.\n    '
     operator: NotRequired[SaveAgentInputOperatorKindEXISTING | SaveAgentInputOperatorKindNEW]
     '\n    New Agent operator.\n    '
     idempotencyKey: NotRequired[str]
@@ -13906,6 +13908,17 @@ class SaveAgentResultKindAgentWithObjectDisplayNameObject(TypedDict):
     certificationRequested: NotRequired[bool]
     isArchived: NotRequired[bool]
     creativeConformance: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance]
+    claim: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim(TypedDict):
+    operatorName: str
+    alreadyClaimed: bool
+    agentCount: int
+    agents: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem(TypedDict):
+    agentId: str
+    displayName: str
 
 class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance(TypedDict):
     runId: str
