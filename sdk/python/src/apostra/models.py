@@ -118,6 +118,27 @@ GenerateVariantsRequestGenerateVariantsAdvertiserCopyInputSlotIds: TypeAlias = l
 
 GenerateVariantsRequestGenerateVariantsAdvertiserCopyInputVariantAction: TypeAlias = Literal["copy"]
 
+class GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInput(TypedDict):
+    kind: Literal["advertiser_creative_variant"]
+    scope: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputScope
+    variantAction: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputVariantAction
+    advertiserId: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputAdvertiserId
+    actionKey: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputActionKey
+    creativeId: str
+    '\n    Library creative to make a variant of.\n    '
+    instruction: str
+    '\n    What to change, such as "a holiday theme, same layout".\n    '
+    expectedAccountId: NotRequired[int | str]
+    accountId: NotRequired[int | str]
+
+GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputActionKey: TypeAlias = str
+
+GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputAdvertiserId: TypeAlias = str
+
+GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputScope: TypeAlias = Literal["advertiser"]
+
+GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputVariantAction: TypeAlias = Literal["generate"]
+
 class GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInput(TypedDict):
     kind: Literal["advertiser_feedback"]
     scope: GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInputScope
@@ -250,7 +271,7 @@ class GenerateVariantsRequestGenerateVariantsCampaignGenerateInput(TypedDict):
     expectedAccountId: NotRequired[int | str]
     accountId: NotRequired[int | str]
 
-GenerateVariantsInput: TypeAlias = "GenerateVariantsRequestGenerateVariantsCampaignGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserGenerateInput | GenerateVariantsRequestGenerateVariantsCampaignFeedbackInput | GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInput | GenerateVariantsRequestGenerateVariantsCampaignCopyInput | GenerateVariantsRequestGenerateVariantsAdvertiserCopyInput"
+GenerateVariantsInput: TypeAlias = "GenerateVariantsRequestGenerateVariantsCampaignGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInput | GenerateVariantsRequestGenerateVariantsCampaignFeedbackInput | GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInput | GenerateVariantsRequestGenerateVariantsCampaignCopyInput | GenerateVariantsRequestGenerateVariantsAdvertiserCopyInput"
 
 GenerateVariantsRequestGenerateVariantsCampaignGenerateInputActionKey: TypeAlias = str
 

@@ -29,11 +29,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[bytes], self._request_with_response("downloadV3PublicDocumentRevision", input, account_id=account_id, timeout=timeout))
 
     def generate_variants(self, input: models.GenerateVariantsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.GenerateVariantsResult:
-        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries."
+        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries. creativeId with instruction starts from a Library creative."
         return cast("models.GenerateVariantsResult", self._request("generate_variants", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def generate_variants_with_response(self, input: models.GenerateVariantsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.GenerateVariantsResult]:
-        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries. Returns the data together with response headers and request ID."
+        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries. creativeId with instruction starts from a Library creative. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.GenerateVariantsResult], self._request_with_response("generate_variants", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def get(self, input: models.GetInput, *, account_id: str | None = None, timeout: float | None = None) -> models.GetResult:
@@ -814,11 +814,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[bytes], await self._request_with_response("downloadV3PublicDocumentRevision", input, account_id=account_id, timeout=timeout))
 
     async def generate_variants(self, input: models.GenerateVariantsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.GenerateVariantsResult:
-        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries."
+        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries. creativeId with instruction starts from a Library creative."
         return cast("models.GenerateVariantsResult", await self._request("generate_variants", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def generate_variants_with_response(self, input: models.GenerateVariantsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.GenerateVariantsResult]:
-        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries. Returns the data together with response headers and request ID."
+        "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries. creativeId with instruction starts from a Library creative. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.GenerateVariantsResult], await self._request_with_response("generate_variants", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def get(self, input: models.GetInput, *, account_id: str | None = None, timeout: float | None = None) -> models.GetResult:
