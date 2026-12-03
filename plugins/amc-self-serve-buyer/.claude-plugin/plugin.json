@@ -2,7 +2,7 @@
   "name": "amc-self-serve-buyer",
   "displayName": "AMC Self-Serve Buyer",
   "description": "Bundle buyer workflows for an Agentic Media Company's own self-serve plugin.",
-  "version": "1.0.0+2eb0a5a2e623",
+  "version": "1.0.0+ad503c17b071",
   "author": {
     "name": "Scope3 PBC",
     "url": "https://interchange.io"
