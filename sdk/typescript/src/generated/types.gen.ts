@@ -38495,7 +38495,7 @@ export type SaveMediaBuyData = {
          */
         idempotencyKey: string;
         /**
-         * Create: the search's productQueryId.
+         * Create or draft add: the search id.
          */
         productQueryId?: string;
         expectedAccountId?: number | string;
@@ -39438,7 +39438,7 @@ export type SaveMediaBuyData = {
          */
         idempotencyKey: string;
         /**
-         * Create: the search's productQueryId.
+         * Create or draft add: the search id.
          */
         productQueryId?: string;
         expectedAccountId?: number | string;
@@ -39573,7 +39573,7 @@ export type SaveMediaBuyData = {
          */
         idempotencyKey: string;
         /**
-         * Create: the search's productQueryId.
+         * Create or draft add: the search id.
          */
         productQueryId?: string;
         expectedAccountId?: number | string;
