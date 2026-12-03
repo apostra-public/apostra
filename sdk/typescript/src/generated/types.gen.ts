@@ -9164,7 +9164,7 @@ export type GetDeliverySuccessCreativeTagRollup = {
             cost_per_click?: number;
         };
         themes: Array<{
-            theme: 'format' | 'people' | 'text_on_picture' | 'style';
+            theme: 'format' | 'people' | 'text_on_picture' | 'style' | 'labels';
             creatives_in_theme: number;
             /**
              * Creatives left out of this theme as not sure of.
@@ -9192,6 +9192,10 @@ export type GetDeliverySuccessCreativeTagRollup = {
                     min_creatives: number;
                 };
             }>;
+            /**
+             * The labels theme only: confirmed labels left out because more than 12 are in use. The 12 on the most creatives are shown.
+             */
+            values_not_shown?: number;
             comparisons: Array<{
                 first: string;
                 /**
@@ -31154,6 +31158,10 @@ export type SaveCreativeData = {
          */
         labels?: Array<SaveCreativeRequestLabelWriteEntry>;
         /**
+         * Suggest theme tags; with creativeId and advertiserId, send alone.
+         */
+        labelSuggestions?: SaveCreativeRequestLabelSuggestionChanges;
+        /**
          * true archives globally (frees the name); false restores it with creativeId and advertiserId, optionally a new name, without re-attaching campaigns.
          */
         isArchived?: boolean;
@@ -31269,6 +31277,27 @@ export type SaveCreativeRequestFormatParams = {
 
 export type SaveCreativeRequestFormatsItemFormatKind = 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom';
 
+export type SaveCreativeRequestLabelSuggestionChanges = {
+    /**
+     * Propose tags for a person to confirm.
+     */
+    suggest?: Array<SaveCreativeRequestLabelSuggestionChangesSuggestItem>;
+    /**
+     * Add to labels (tags). A person only.
+     */
+    confirm?: Array<SaveCreativeRequestLabelSuggestionChangesConfirmItem>;
+    /**
+     * Drop. A person only.
+     */
+    decline?: Array<SaveCreativeRequestLabelSuggestionChangesDeclineItem>;
+};
+
+export type SaveCreativeRequestLabelSuggestionChangesConfirmItem = string;
+
+export type SaveCreativeRequestLabelSuggestionChangesDeclineItem = string;
+
+export type SaveCreativeRequestLabelSuggestionChangesSuggestItem = string;
+
 export type SaveCreativeRequestLabelWriteEntry = {
     /**
      * Key of a dimension, such as audience or vertical.
@@ -31277,8 +31306,10 @@ export type SaveCreativeRequestLabelWriteEntry = {
     /**
      * Value slugs; [] clears.
      */
-    values: Array<string>;
+    values: Array<SaveCreativeRequestLabelWriteEntryValuesItem>;
 };
+
+export type SaveCreativeRequestLabelWriteEntryValuesItem = string;
 
 /**
  * URL to add as asset (must be http/https)
@@ -31394,6 +31425,7 @@ export type SaveCreativeResponses = {
              */
             macroPreview?: SaveCreativeSuccessCreativeMacroPreview;
             warnings?: SaveCreativeSuccessWarnings;
+            label_suggestions?: SaveCreativeSuccessLabelSuggestions;
             action: 'created';
         } | {
             creative: SaveCreativeSuccessCreative;
@@ -31409,6 +31441,7 @@ export type SaveCreativeResponses = {
              */
             macroPreview?: SaveCreativeSuccessCreativeMacroPreview;
             warnings?: SaveCreativeSuccessWarnings;
+            label_suggestions?: SaveCreativeSuccessLabelSuggestions;
             action: 'updated';
         } | {
             action: 'associated';
@@ -32819,6 +32852,16 @@ export type SaveCreativeSuccessDuplicateCreativeSuccess = {
     creative: SaveCreativeSuccessCreativeDuplicate;
     replayed: boolean;
 };
+
+export type SaveCreativeSuccessLabelSuggestion = {
+    label: string;
+    suggested_at: string;
+};
+
+/**
+ * Suggested theme tags a person has not confirmed.
+ */
+export type SaveCreativeSuccessLabelSuggestions = Array<SaveCreativeSuccessLabelSuggestion>;
 
 export type SaveCreativeSuccessLiveMediaBuysAttachedItem = {
     mediaBuyId: string;
