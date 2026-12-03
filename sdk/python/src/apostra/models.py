@@ -28507,7 +28507,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -28887,7 +28887,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -29197,7 +29197,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -29536,7 +29536,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -29922,7 +29922,7 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -30270,7 +30270,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -30630,7 +30630,7 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -31012,7 +31012,7 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -31356,7 +31356,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -31700,7 +31700,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -32008,7 +32008,7 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -32438,7 +32438,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -32886,7 +32886,7 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
@@ -33232,7 +33232,7 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
     updatedAfter: NotRequired[str]
     '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1"]]
+    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
     '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
     agentId: NotRequired[str]
     '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
