@@ -1555,10 +1555,12 @@ paths:
       operationId: generate_variants
       summary: >-
         Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send
-        kind, scope, and variantAction; reuse actionKey only on retries.
+        kind, scope, and variantAction; reuse actionKey only on retries. creativeId with instruction starts from a
+        Library creative.
       description: >-
         Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send
-        kind, scope, and variantAction; reuse actionKey only on retries.
+        kind, scope, and variantAction; reuse actionKey only on retries. creativeId with instruction starts from a
+        Library creative.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -1583,6 +1585,7 @@ paths:
               anyOf:
                 - $ref: '#/components/schemas/generate_variants_request_GenerateVariantsCampaignGenerateInput'
                 - $ref: '#/components/schemas/generate_variants_request_GenerateVariantsAdvertiserGenerateInput'
+                - $ref: '#/components/schemas/generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInput'
                 - $ref: '#/components/schemas/generate_variants_request_GenerateVariantsCampaignFeedbackInput'
                 - $ref: '#/components/schemas/generate_variants_request_GenerateVariantsAdvertiserFeedbackInput'
                 - $ref: '#/components/schemas/generate_variants_request_GenerateVariantsCampaignCopyInput'
@@ -116443,6 +116446,51 @@ components:
         - expectedRevision
         - sessionGeneration
       additionalProperties: false
+    generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInput:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: advertiser_creative_variant
+        scope:
+          $ref: '#/components/schemas/generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputScope'
+        variantAction:
+          $ref: '#/components/schemas/generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputVariantAction'
+        advertiserId:
+          $ref: '#/components/schemas/generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputAdvertiserId'
+        actionKey:
+          $ref: '#/components/schemas/generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputActionKey'
+        creativeId:
+          type: string
+          minLength: 1
+          maxLength: 512
+          description: Library creative to make a variant of.
+        instruction:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: What to change, such as "a holiday theme, same layout".
+        expectedAccountId:
+          anyOf:
+            - type: integer
+              minimum: 1
+            - type: string
+              pattern: ^[1-9][0-9]*$
+        accountId:
+          anyOf:
+            - type: integer
+              minimum: 1
+            - type: string
+              pattern: ^[1-9][0-9]*$
+      required:
+        - kind
+        - scope
+        - variantAction
+        - advertiserId
+        - actionKey
+        - creativeId
+        - instruction
+      additionalProperties: false
     generate_variants_request_GenerateVariantsCampaignFeedbackInput:
       type: object
       properties:
@@ -116694,6 +116742,24 @@ components:
       pattern: >-
         ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
       description: Current session lifecycle ID.
+    generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputScope:
+      type: string
+      const: advertiser
+      description: Advertiser-library session.
+    generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputVariantAction:
+      type: string
+      const: generate
+      description: Start a generation.
+    generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputAdvertiserId:
+      type: string
+      maxLength: 19
+      pattern: ^[1-9][0-9]*$
+      description: Advertiser library scope.
+    generate_variants_request_GenerateVariantsAdvertiserCreativeVariantInputActionKey:
+      type: string
+      minLength: 1
+      maxLength: 200
+      description: Action key; reuse only for an identical retry.
     generate_variants_request_GenerateVariantsCampaignFeedbackInputScope:
       type: string
       const: campaign

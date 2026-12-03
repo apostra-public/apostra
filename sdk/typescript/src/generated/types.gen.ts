@@ -425,7 +425,7 @@ export type DownloadV3PublicDocumentRevisionResponses = {
 };
 
 export type GenerateVariantsData = {
-    body: (GenerateVariantsRequestGenerateVariantsCampaignGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserGenerateInput | GenerateVariantsRequestGenerateVariantsCampaignFeedbackInput | GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInput | GenerateVariantsRequestGenerateVariantsCampaignCopyInput | GenerateVariantsRequestGenerateVariantsAdvertiserCopyInput) & {
+    body: (GenerateVariantsRequestGenerateVariantsCampaignGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInput | GenerateVariantsRequestGenerateVariantsCampaignFeedbackInput | GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInput | GenerateVariantsRequestGenerateVariantsCampaignCopyInput | GenerateVariantsRequestGenerateVariantsAdvertiserCopyInput) & {
         /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
@@ -562,6 +562,44 @@ export type GenerateVariantsRequestGenerateVariantsAdvertiserCopyInputSlotIds = 
  * Generate copy for every empty composer slot, or explicitly regenerate the named copy slots.
  */
 export type GenerateVariantsRequestGenerateVariantsAdvertiserCopyInputVariantAction = 'copy';
+
+export type GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInput = {
+    kind: 'advertiser_creative_variant';
+    scope: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputScope;
+    variantAction: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputVariantAction;
+    advertiserId: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputAdvertiserId;
+    actionKey: GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputActionKey;
+    /**
+     * Library creative to make a variant of.
+     */
+    creativeId: string;
+    /**
+     * What to change, such as "a holiday theme, same layout".
+     */
+    instruction: string;
+    expectedAccountId?: number | string;
+    accountId?: number | string;
+};
+
+/**
+ * Action key; reuse only for an identical retry.
+ */
+export type GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputActionKey = string;
+
+/**
+ * Advertiser library scope.
+ */
+export type GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputAdvertiserId = string;
+
+/**
+ * Advertiser-library session.
+ */
+export type GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputScope = 'advertiser';
+
+/**
+ * Start a generation.
+ */
+export type GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInputVariantAction = 'generate';
 
 export type GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInput = {
     kind: 'advertiser_feedback';

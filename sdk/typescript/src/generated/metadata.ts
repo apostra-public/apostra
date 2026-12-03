@@ -93,7 +93,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries."
+    "summary": "Generate variants from a saved brief; use Creative Sessions for voice/audio, radio spots, and voiceovers. Send kind, scope, and variantAction; reuse actionKey only on retries. creativeId with instruction starts from a Library creative."
   },
   "get": {
     "path": "/tools/get",
