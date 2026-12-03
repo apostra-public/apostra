@@ -31027,7 +31027,7 @@ export type SaveCreativeData = {
             creativeFormatId?: never;
         }>;
         /**
-         * Unbound hosted or inline assets; one primary. display_tag is an AdCP asset, not HTML.
+         * Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets.
          */
         assets?: Array<{
             /**
@@ -31069,6 +31069,14 @@ export type SaveCreativeData = {
             ad_request_url?: never;
             clickthrough_url?: never;
             macro_declarations?: never;
+            name?: never;
+            objective?: never;
+            tone?: never;
+            audience?: never;
+            territory?: never;
+            messaging?: never;
+            reference_assets?: never;
+            compliance?: never;
         } | {
             /**
              * An AdCP 3.2.4 display_tag asset, validated against the pinned SDK schema on save.
@@ -31111,6 +31119,71 @@ export type SaveCreativeData = {
             makePrimary?: never;
             vastVersion?: never;
             daastVersion?: never;
+            name?: never;
+            objective?: never;
+            tone?: never;
+            audience?: never;
+            territory?: never;
+            messaging?: never;
+            reference_assets?: never;
+            compliance?: never;
+        } | {
+            /**
+             * AdCP brief for a format's brief slot, such as a creator sponsorship. Needs formatOptionRef.
+             */
+            asset_type: 'brief';
+            /**
+             * Brief name.
+             */
+            name: string;
+            /**
+             * Campaign objective.
+             */
+            objective?: 'awareness' | 'consideration' | 'conversion' | 'retention' | 'engagement';
+            /**
+             * Tone.
+             */
+            tone?: string;
+            /**
+             * Audience.
+             */
+            audience?: string;
+            /**
+             * Territory.
+             */
+            territory?: string;
+            /**
+             * headline, tagline, cta, key_messages.
+             */
+            messaging?: {
+                [key: string]: unknown;
+            };
+            /**
+             * AdCP reference assets.
+             */
+            reference_assets?: Array<{
+                [key: string]: unknown;
+            }>;
+            /**
+             * required_disclosures, prohibited_claims.
+             */
+            compliance?: {
+                [key: string]: unknown;
+            };
+            url?: never;
+            dataUrl?: never;
+            assetType?: never;
+            contentType?: never;
+            label?: never;
+            makePrimary?: never;
+            vastVersion?: never;
+            daastVersion?: never;
+            delivery_type?: never;
+            markup?: never;
+            markup_type?: never;
+            ad_request_url?: never;
+            clickthrough_url?: never;
+            macro_declarations?: never;
         }>;
         /**
          * Write-only private JPEG/PNG; create-only with advertiserId/campaignId, not with assets/sourceAssets.
