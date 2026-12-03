@@ -37451,14 +37451,15 @@ paths:
                   maxLength: 200
                 rollup:
                   description: >-
-                    campaign_creative_delivery: one ranked row per creative, exact ad name, Project or creative format,
-                    across all buys (answer.rollup).
+                    campaign_creative_delivery: one ranked row per creative, exact ad name, Project, seller or creative
+                    format, across all buys (answer.rollup).
                   type: string
                   enum:
                     - creative
                     - creative_name
                     - tag
                     - project
+                    - seller
                     - format
                 sort:
                   description: >-
@@ -126151,6 +126152,7 @@ components:
             - creative
             - creative_name
             - project
+            - seller
             - format
         sorted_by:
           type: string
