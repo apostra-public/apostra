@@ -46359,6 +46359,7 @@ paths:
                     - connect_ad_server
                     - ad_server_source
                     - ad_server_diagnostics
+                    - wholesale_products
                     - source_diagnostics
                     - seller_setup
                     - demo_seller
