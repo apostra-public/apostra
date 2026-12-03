@@ -69643,7 +69643,7 @@ paths:
                       type: string
                       description: 'Your retry key, new per request. Create without productQueryId: the productQueryId.'
                     productQueryId:
-                      description: 'Create: the search''s productQueryId.'
+                      description: 'Create or draft add: the search id.'
                       type: string
                     expectedAccountId:
                       anyOf:
@@ -71745,7 +71745,7 @@ paths:
                       type: string
                       description: 'Your retry key, new per request. Create without productQueryId: the productQueryId.'
                     productQueryId:
-                      description: 'Create: the search''s productQueryId.'
+                      description: 'Create or draft add: the search id.'
                       type: string
                     expectedAccountId:
                       anyOf:
@@ -71941,7 +71941,7 @@ paths:
                       type: string
                       description: 'Your retry key, new per request. Create without productQueryId: the productQueryId.'
                     productQueryId:
-                      description: 'Create: the search''s productQueryId.'
+                      description: 'Create or draft add: the search id.'
                       type: string
                     expectedAccountId:
                       anyOf:

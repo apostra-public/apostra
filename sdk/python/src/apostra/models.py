@@ -22088,7 +22088,7 @@ class SaveMediaBuyInputKindCreate(TypedDict):
     idempotencyKey: str
     '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
     productQueryId: NotRequired[str]
-    '\n    Create: the search\'s productQueryId.\n    '
+    '\n    Create or draft add: the search id.\n    '
 
 class SaveMediaBuyInputKindCreateBudget(TypedDict):
     total: float
@@ -22693,7 +22693,7 @@ class SaveMediaBuyInputKindProposal(TypedDict):
     idempotencyKey: str
     '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
     productQueryId: NotRequired[str]
-    '\n    Create: the search\'s productQueryId.\n    '
+    '\n    Create or draft add: the search id.\n    '
 
 class SaveMediaBuyInputKindProposalBudget(TypedDict):
     total: float
@@ -22773,7 +22773,7 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     idempotencyKey: str
     '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
     productQueryId: NotRequired[str]
-    '\n    Create: the search\'s productQueryId.\n    '
+    '\n    Create or draft add: the search id.\n    '
 
 SaveMediaBuyInput: TypeAlias = "SaveMediaBuyInputKindCreate | SaveMediaBuyInputKindUpdate | SaveMediaBuyInputKindProposal"
 
