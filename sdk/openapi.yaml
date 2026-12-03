@@ -80724,6 +80724,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -82844,6 +82845,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -85830,6 +85832,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -87942,6 +87945,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -90050,6 +90054,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -92159,6 +92164,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -94274,6 +94280,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -98166,6 +98173,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -102018,6 +102026,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -105016,6 +105025,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -107135,6 +107145,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -109251,6 +109262,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -111367,6 +111379,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
@@ -113484,6 +113497,7 @@ paths:
                             - storefront_compose_run_v1
                             - live_certification_run_v1
                             - agent_activity_v1
+                            - storefront_proposal_round_v1
                         agentId:
                           description: 'For kind session in an Agents account: only this agent’s certification runs.'
                           type: string
