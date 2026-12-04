@@ -148901,6 +148901,26 @@ components:
                 - mediaBuysOmitted
               additionalProperties: false
             - type: 'null'
+        iuUse:
+          default: null
+          anyOf:
+            - type: object
+              properties:
+                usedIus:
+                  type: number
+                  minimum: 0
+                  description: IUs the Prime has caused to be charged for this Project over its life.
+                capIus:
+                  anyOf:
+                    - type: number
+                      exclusiveMinimum: 0
+                    - type: 'null'
+                  description: The Project's cap in IUs, or null when it has none.
+              required:
+                - usedIus
+                - capIus
+              additionalProperties: false
+            - type: 'null'
         autonomy:
           type: object
           properties:
@@ -148931,6 +148951,7 @@ components:
                   - reapproval_needed
                   - resume_needed
                   - account_stop_on
+                  - iu_cap_reached
                   - write_unsettled
                   - canvas_draft_waiting
               blocking:
@@ -148999,6 +149020,7 @@ components:
         - archivedByUserId
         - progress
         - spend
+        - iuUse
         - autonomy
         - attention
         - stateMark
@@ -149561,6 +149583,26 @@ components:
                 - mediaBuysOmitted
               additionalProperties: false
             - type: 'null'
+        iuUse:
+          default: null
+          anyOf:
+            - type: object
+              properties:
+                usedIus:
+                  type: number
+                  minimum: 0
+                  description: IUs the Prime has caused to be charged for this Project over its life.
+                capIus:
+                  anyOf:
+                    - type: number
+                      exclusiveMinimum: 0
+                    - type: 'null'
+                  description: The Project's cap in IUs, or null when it has none.
+              required:
+                - usedIus
+                - capIus
+              additionalProperties: false
+            - type: 'null'
         autonomy:
           type: object
           properties:
@@ -149591,6 +149633,7 @@ components:
                   - reapproval_needed
                   - resume_needed
                   - account_stop_on
+                  - iu_cap_reached
                   - write_unsettled
                   - canvas_draft_waiting
               blocking:
@@ -149659,6 +149702,7 @@ components:
         - archivedByUserId
         - progress
         - spend
+        - iuUse
         - autonomy
         - attention
         - stateMark

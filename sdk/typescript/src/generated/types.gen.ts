@@ -42990,6 +42990,16 @@ export type SaveProjectSuccessObject = {
          */
         mediaBuysOmitted: number;
     } | null;
+    iuUse: {
+        /**
+         * IUs the Prime has caused to be charged for this Project over its life.
+         */
+        usedIus: number;
+        /**
+         * The Project's cap in IUs, or null when it has none.
+         */
+        capIus: number | null;
+    } | null;
     autonomy: {
         /**
          * Whether the account's agent may act on its own inside the bounds. When false, a person approves each action.
@@ -43001,7 +43011,7 @@ export type SaveProjectSuccessObject = {
         reason: string | null;
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'write_unsettled' | 'canvas_draft_waiting';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;
@@ -43505,6 +43515,16 @@ export type SaveProjectSuccessProject = {
          */
         mediaBuysOmitted: number;
     } | null;
+    iuUse: {
+        /**
+         * IUs the Prime has caused to be charged for this Project over its life.
+         */
+        usedIus: number;
+        /**
+         * The Project's cap in IUs, or null when it has none.
+         */
+        capIus: number | null;
+    } | null;
     autonomy: {
         /**
          * Whether the account's agent may act on its own inside the bounds. When false, a person approves each action.
@@ -43516,7 +43536,7 @@ export type SaveProjectSuccessProject = {
         reason: string | null;
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'write_unsettled' | 'canvas_draft_waiting';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;
