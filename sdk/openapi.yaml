@@ -36695,6 +36695,7 @@ paths:
                                       - person
                                       - agent
                                       - source
+                                      - platform
                                   - type: 'null'
                               createdByBuyerAgentId:
                                 type:
@@ -61162,6 +61163,26 @@ paths:
                     type: string
                     minLength: 1
                     maxLength: 128
+                addCampaignIds:
+                  description: >-
+                    Add these campaigns to the creative and keep the rest, so a teammate’s change survives. Not with
+                    campaignIds.
+                  maxItems: 200
+                  type: array
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 128
+                removeCampaignIds:
+                  description: >-
+                    Remove these campaigns from the creative and keep the rest. Not with campaignIds or the same id as
+                    addCampaignIds.
+                  maxItems: 200
+                  type: array
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 128
                 sellerIds:
                   description: Seller ids to send this creative to before any buy; replaces the set, [] clears.
                   maxItems: 200
@@ -61877,8 +61898,13 @@ paths:
                           required:
                             - social
                 - if:
-                    required:
-                      - campaignIds
+                    anyOf:
+                      - required:
+                          - campaignIds
+                      - required:
+                          - addCampaignIds
+                      - required:
+                          - removeCampaignIds
                   then:
                     allOf:
                       - required:
@@ -61934,6 +61960,39 @@ paths:
                           - not:
                               required:
                                 - isArchived
+                - not:
+                    allOf:
+                      - required:
+                          - campaignIds
+                      - anyOf:
+                          - required:
+                              - addCampaignIds
+                          - required:
+                              - removeCampaignIds
+                - if:
+                    anyOf:
+                      - required:
+                          - addCampaignIds
+                      - required:
+                          - removeCampaignIds
+                  then:
+                    anyOf:
+                      - allOf:
+                          - required:
+                              - addCampaignIds
+                          - properties:
+                              addCampaignIds:
+                                minItems: 1
+                            required:
+                              - addCampaignIds
+                      - allOf:
+                          - required:
+                              - removeCampaignIds
+                          - properties:
+                              removeCampaignIds:
+                                minItems: 1
+                            required:
+                              - removeCampaignIds
                 - if:
                     required:
                       - fromCreativeSessionOutput
@@ -61950,6 +62009,12 @@ paths:
                           - not:
                               required:
                                 - campaignIds
+                          - not:
+                              required:
+                                - addCampaignIds
+                          - not:
+                              required:
+                                - removeCampaignIds
                           - not:
                               required:
                                 - mode
@@ -77006,13 +77071,15 @@ paths:
                           const: admit
                           description: Record admission for this pending buyer-account intake.
                         billing:
-                          description: Who is invoiced. Omit to accept what the buyer asked for.
+                          description: >-
+                            Who is invoiced. Omit to accept what the buyer asked for. operator only if the buyer asked
+                            for it.
                           type: string
                           enum:
                             - agent
                             - operator
                         billing_entity:
-                          description: Needs billing operator. Required unless the buyer asked for operator billing and named it.
+                          description: Needs billing operator. Omit to use the entity the buyer named.
                           type: object
                           properties:
                             legal_name:
@@ -156088,6 +156155,7 @@ components:
                   - agent
                   - person
                   - source
+                  - platform
               - type: 'null'
           createdByBuyerAgentId:
             type:

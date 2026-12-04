@@ -6859,7 +6859,7 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
     advertiserIds: NotRequired[list[str]]
     campaignId: NotRequired[str | None]
     assignment: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectAssignmentValue | None]
-    origin: NotRequired[Literal["person", "agent", "source"] | None]
+    origin: NotRequired[Literal["person", "agent", "source", "platform"] | None]
     createdByBuyerAgentId: NotRequired[str | None]
     included: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectIncluded]
 
@@ -18398,6 +18398,10 @@ class SaveCreativeInput(TypedDict):
     '\n    Apply the exact preview atomically; idempotencyKey is required alongside this field.\n    '
     campaignIds: NotRequired[list[str]]
     '\n    Replace campaign membership; omit to keep it.\n    '
+    addCampaignIds: NotRequired[list[str]]
+    '\n    Add these campaigns to the creative and keep the rest, so a teammate’s change survives. Not with campaignIds.\n    '
+    removeCampaignIds: NotRequired[list[str]]
+    '\n    Remove these campaigns from the creative and keep the rest. Not with campaignIds or the same id as addCampaignIds.\n    '
     sellerIds: NotRequired[list[str]]
     '\n    Seller ids to send this creative to before any buy; replaces the set, [] clears.\n    '
     advertiserId: NotRequired[str]
@@ -26985,9 +26989,9 @@ class SaveSellerInputAdmissionDecisionAdmit(TypedDict):
     decision: Literal["admit"]
     '\n    Record admission for this pending buyer-account intake.\n    '
     billing: NotRequired[Literal["agent", "operator"]]
-    '\n    Who is invoiced. Omit to accept what the buyer asked for.\n    '
+    '\n    Who is invoiced. Omit to accept what the buyer asked for. operator only if the buyer asked for it.\n    '
     billing_entity: NotRequired[SaveSellerInputAdmissionDecisionAdmitBillingEntity]
-    '\n    Needs billing operator. Required unless the buyer asked for operator billing and named it.\n    '
+    '\n    Needs billing operator. Omit to use the entity the buyer named.\n    '
     message: NotRequired[str]
     '\n    Optional note recorded with this admission decision.\n    '
 
@@ -36007,7 +36011,7 @@ class SearchSuccessSearchMaterialPageOutputResultsItem(TypedDict):
     advertiserIds: NotRequired[list[str]]
     campaignId: NotRequired[str | None]
     assignment: NotRequired[SearchSuccessSearchMaterialPageOutputResultsItemAssignmentValue | None]
-    origin: NotRequired[Literal["agent", "person", "source"] | None]
+    origin: NotRequired[Literal["agent", "person", "source", "platform"] | None]
     createdByBuyerAgentId: NotRequired[str | None]
     advertiserId: NotRequired[str]
     name: NotRequired[str | None]

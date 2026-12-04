@@ -11907,7 +11907,7 @@ export type GetResponses = {
                     at: string;
                     needsSorting: boolean;
                 } | null;
-                origin?: 'person' | 'agent' | 'source' | null;
+                origin?: 'person' | 'agent' | 'source' | 'platform' | null;
                 createdByBuyerAgentId?: string | null;
                 included?: {
                     visualAssets?: {
@@ -30976,6 +30976,14 @@ export type SaveCreativeData = {
          */
         campaignIds?: Array<string>;
         /**
+         * Add these campaigns to the creative and keep the rest, so a teammate’s change survives. Not with campaignIds.
+         */
+        addCampaignIds?: Array<string>;
+        /**
+         * Remove these campaigns from the creative and keep the rest. Not with campaignIds or the same id as addCampaignIds.
+         */
+        removeCampaignIds?: Array<string>;
+        /**
          * Seller ids to send this creative to before any buy; replaces the set, [] clears.
          */
         sellerIds?: Array<string>;
@@ -45626,11 +45634,11 @@ export type SaveSellerData = {
              */
             decision: 'admit';
             /**
-             * Who is invoiced. Omit to accept what the buyer asked for.
+             * Who is invoiced. Omit to accept what the buyer asked for. operator only if the buyer asked for it.
              */
             billing?: 'agent' | 'operator';
             /**
-             * Needs billing operator. Required unless the buyer asked for operator billing and named it.
+             * Needs billing operator. Omit to use the entity the buyer named.
              */
             billing_entity?: {
                 /**
@@ -61273,7 +61281,7 @@ export type SearchSuccessSearchMaterialPageOutputResults = Array<{
         at: string;
         needsSorting: boolean;
     } | null;
-    origin?: 'agent' | 'person' | 'source' | null;
+    origin?: 'agent' | 'person' | 'source' | 'platform' | null;
     createdByBuyerAgentId?: string | null;
     advertiserId?: string;
     name?: string | null;
