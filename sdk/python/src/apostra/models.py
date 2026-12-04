@@ -28370,6 +28370,8 @@ class SaveWorkItemInputStepsItem(TypedDict):
     '\n    The planned date, YYYY-MM-DD in UTC. null clears it on an existing step.\n    '
     stepType: NotRequired[Literal["account-ready", "align-objective", "gather-materials", "research-past-campaigns", "write-brief", "send-brief", "collect-answers", "another-round", "decide-plan-split", "place-buys", "creatives", "measurement", "launch", "first-report", "outcome-data", "optimise", "wrap-up"]]
     '\n    A new step: its type, when it has one.\n    '
+    doneWhen: NotRequired[str | None]
+    '\n    What ends the step, one line of up to 200 characters. null clears it on an existing step.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]
     '\n    End an existing step: completed, or cancelled to drop it. An ended step is not reopened.\n    '
 
