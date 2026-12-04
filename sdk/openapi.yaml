@@ -79556,6 +79556,14 @@ paths:
                           - outcome-data
                           - optimise
                           - wrap-up
+                      doneWhen:
+                        description: What ends the step, one line of up to 200 characters. null clears it on an existing step.
+                        anyOf:
+                          - type: string
+                            minLength: 1
+                            maxLength: 200
+                            pattern: ^[^\r\n]+$
+                          - type: 'null'
                       status:
                         description: 'End an existing step: completed, or cancelled to drop it. An ended step is not reopened.'
                         type: string
