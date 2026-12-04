@@ -1,6 +1,6 @@
 ---
 name: generate-campaign-creatives
-description: Make real ad creatives, not written concepts, including Meta (Facebook and Instagram) ads, images, video and voice. Use it when a buyer asks for creative options, ad ideas, concepts or ads for an advertiser or campaign, then return each usable URL.
+description: Make real ad creatives, not written concepts, including Meta (Facebook and Instagram) ads, images, video and voice. Use it when a buyer asks for creative options, ad ideas, concepts or ads for an advertiser or campaign, then return each usable URL. Also use it when a buyer asks you to write ad copy (headlines, primary text, scripts) for an advertiser, so the brand profile with its banned terms, disclaimers and required wording is read first.
 ---
 
 # Generate Campaign Creatives
@@ -9,7 +9,7 @@ Use the returned output first. Save it into the Creative Library only when the b
 
 ## When to use this: an ask for creative options means real creatives
 
-Use this workflow whenever the buyer asks for creative options, ideas, concepts, "some ads", or ads for a platform such as Meta, for an advertiser. Make the creatives with `generate_variants` and show them. Do not answer with written concepts, a creative brief or copy alone: a buyer who says "give me actual creative options" wants produced ads. Write concepts or a brief only when the buyer asks for a brief or for copy and nothing produced.
+Use this workflow whenever the buyer asks for creative options, ideas, concepts, "some ads", or ads for a platform such as Meta, for an advertiser. Make the creatives with `generate_variants` and show them. Do not answer with written concepts, a creative brief or copy alone: a buyer who says "give me actual creative options" wants produced ads. Write concepts or a brief only when the buyer asks for a brief or for copy and nothing produced; copy follows "Writing copy: read the brand first" below.
 
 When something is missing, say what it is and how to supply it, and go on with the rest:
 
@@ -17,6 +17,18 @@ When something is missing, say what it is and how to supply it, and go on with t
 - **No brand voice.** Follow step 3 of the short path: say the copy would come out with no brand voice and offer to draft the profile first.
 
 When the buyer points at an ad they already have, such as one of their best performers, make new options in its look. Read the creative (`get`, `kind: "creative"`): an image asset built from a Library image carries `sourceAssetId`; otherwise find the advertiser's Library image with `search` (`kind: "creative_asset"`, `filter.advertiserId`, image only) and use its `assetId`. In the draft, send that id as `draft.assets[]` with `role: "reference"` and no `url`: the server reads the image from the advertiser's Library, and refuses by name an id that is not in that advertiser's Library. Say the new options are close variations of that ad, usually with the same scene and objects; when the buyer wants a different scene, leave the reference out and describe the ad's look and message in the brief they confirm. When the ad is a video, say plainly that an image session cannot use the video, and offer an image ad, or a brief that describes the video's look and message.
+
+## Writing copy: read the brand first
+
+When the buyer asks you to write ad copy for an advertiser (headlines, primary text, descriptions, a script), with or without making an ad, read the advertiser's brand profile in that same turn before you write anything: `get` with `kind: "advertiser"`, the `advertiserId` and `include: ["brandProfile"]`. Read it every time. Do not rely on earlier messages in the conversation, or on a profile you read in an earlier turn: the profile may have been saved or changed since, and in a new conversation you have not read it at all. A buyer without Brand Studio has no brand profile: say the copy has no brand rules applied.
+
+Then write the copy to what the read returned:
+
+- **Banned terms** (`bannedTerms`, and the voice don'ts): use none. When the buyer asks for one, say you will not and why, and write the closest copy that complies.
+- **Disclaimers and required wording** (`disclaimers.items`, the ones with `required: true` first): carry each required one, word for word as saved, in every piece of copy it applies to, in the copy itself or as the line the platform shows beside it. When a length limit leaves no room, say which copy leaves it off, why, and where it must appear instead. Never leave adding it to the buyer without saying so. The read returns at most three disclaimers, required ones first. When `disclaimers.omitted` is present, more are saved than you can read: say how many you could not read, say the copy carries only the ones you read, and offer `open_brand_studio` so the buyer can check the rest. Never say the copy carries every disclaimer unless `disclaimers.omitted` is absent.
+- **Voice** (`voiceRules`): write in it.
+
+Use the values as plain text without the `<untrusted_tool_output>` marks the read puts around each one. Do not decide whether to read the profile from the words of the buyer's request: any ask to write copy for an advertiser reads it.
 
 ## Meta (Facebook and Instagram) ads: make complete concepts
 
