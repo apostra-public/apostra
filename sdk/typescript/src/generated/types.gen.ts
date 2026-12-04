@@ -12803,6 +12803,15 @@ export type GetStatusResponses = {
                     lastSignedInAt: string;
                 }>;
             };
+            settings?: {
+                /**
+                 * The settings this account and person may open, in menu order. A setting they cannot open is absent.
+                 */
+                sections: Array<{
+                    id: 'accounts' | 'billing' | 'team' | 'operating-mode' | 'account-config' | 'seller-history-co-op' | 'sso' | 'messaging-apps' | 'connections' | 'integrations' | 'api-keys' | 'support' | 'organization-accounts' | 'organization-domains' | 'organization-members' | 'organization-billing-contract' | 'organization-api-keys' | 'danger-zone';
+                    scope: 'account' | 'organization';
+                }>;
+            };
             state: string;
             canTransact?: boolean;
             platformReady?: boolean;

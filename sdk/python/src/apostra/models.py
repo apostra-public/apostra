@@ -8945,6 +8945,7 @@ class GetStatusResult(TypedDict):
     account: GetStatusResultAccount
     listedToolAccountKinds: list[Literal["buyer", "seller", "org", "developer"]]
     caller: NotRequired[GetStatusResultCaller]
+    settings: NotRequired[GetStatusResultSettings]
     state: str
     canTransact: NotRequired[bool]
     platformReady: NotRequired[bool]
@@ -9248,6 +9249,14 @@ class GetStatusResultResourcesItem(TypedDict):
     url: str
     description: str
     audience: Literal["all", "sales", "creative", "buyer"]
+
+class GetStatusResultSettings(TypedDict):
+    sections: list[GetStatusResultSettingsSectionsItem]
+    '\n    The settings this account and person may open, in menu order. A setting they cannot open is absent.\n    '
+
+class GetStatusResultSettingsSectionsItem(TypedDict):
+    id: Literal["accounts", "billing", "team", "operating-mode", "account-config", "seller-history-co-op", "sso", "messaging-apps", "connections", "integrations", "api-keys", "support", "organization-accounts", "organization-domains", "organization-members", "organization-billing-contract", "organization-api-keys", "danger-zone"]
+    scope: Literal["account", "organization"]
 
 class GetStatusResultSetup(TypedDict):
     checks: list[GetStatusResultSetupChecksItem]
