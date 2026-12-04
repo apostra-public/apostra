@@ -46391,6 +46391,7 @@ paths:
                     - customer_requests
                     - notifications
                     - webhooks
+                    - distribution
                     - buyer_proposal_version
                     - sessions
                   description: Page to open. Owners repair a missing Agent relationship in source_diagnostics.
@@ -130287,6 +130288,7 @@ components:
                 - ui://agentic-api/catalog-file-picker/mcp-app.html
                 - ui://agentic-api/buyer-catalogs/mcp-app.html
                 - ui://agentic-api/pending-approvals/mcp-app.html
+                - ui://agentic-api/agency-distribution/mcp-app.html
                 - ui://agentic-api/buyer-agents/mcp-app.html
                 - ui://agentic-api/brand-studio/mcp-app.html
                 - ui://agentic-api/variant-gallery/mcp-app.html
