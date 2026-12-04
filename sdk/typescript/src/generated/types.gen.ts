@@ -31105,7 +31105,7 @@ export type SaveCreativeData = {
             creativeFormatId?: never;
         }>;
         /**
-         * Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets.
+         * Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets. published_post is an existing social post, the whole creative.
          */
         assets?: Array<{
             /**
@@ -31155,6 +31155,11 @@ export type SaveCreativeData = {
             messaging?: never;
             reference_assets?: never;
             compliance?: never;
+            post_url?: never;
+            platform?: never;
+            platform_post_id?: never;
+            identity_ref?: never;
+            published_at?: never;
         } | {
             /**
              * An AdCP 3.2.4 display_tag asset, validated against the pinned SDK schema on save.
@@ -31205,6 +31210,11 @@ export type SaveCreativeData = {
             messaging?: never;
             reference_assets?: never;
             compliance?: never;
+            post_url?: never;
+            platform?: never;
+            platform_post_id?: never;
+            identity_ref?: never;
+            published_at?: never;
         } | {
             /**
              * AdCP brief for a format's brief slot, such as a creator sponsorship. Needs formatOptionRef.
@@ -31262,6 +31272,71 @@ export type SaveCreativeData = {
             ad_request_url?: never;
             clickthrough_url?: never;
             macro_declarations?: never;
+            post_url?: never;
+            platform?: never;
+            platform_post_id?: never;
+            identity_ref?: never;
+            published_at?: never;
+        } | {
+            /**
+             * An AdCP published_post: an existing social post. Needs post_url or platform_post_id.
+             */
+            asset_type: 'published_post';
+            /**
+             * URL of the post.
+             */
+            post_url?: string;
+            /**
+             * Such as meta.
+             */
+            platform?: string;
+            /**
+             * Meta: <pageId>_<postId>.
+             */
+            platform_post_id?: string;
+            /**
+             * Who owns the post.
+             */
+            identity_ref?: {
+                /**
+                 * Handle.
+                 */
+                handle?: string;
+                /**
+                 * Profile URL.
+                 */
+                profile_url?: string;
+                /**
+                 * Owner id. Meta: the Page id.
+                 */
+                platform_identity_id?: string;
+            };
+            /**
+             * RFC 3339.
+             */
+            published_at?: string;
+            url?: never;
+            dataUrl?: never;
+            assetType?: never;
+            contentType?: never;
+            label?: never;
+            makePrimary?: never;
+            vastVersion?: never;
+            daastVersion?: never;
+            delivery_type?: never;
+            markup?: never;
+            markup_type?: never;
+            ad_request_url?: never;
+            clickthrough_url?: never;
+            macro_declarations?: never;
+            name?: never;
+            objective?: never;
+            tone?: never;
+            audience?: never;
+            territory?: never;
+            messaging?: never;
+            reference_assets?: never;
+            compliance?: never;
         }>;
         /**
          * Write-only private JPEG/PNG; create-only with advertiserId/campaignId, not with assets/sourceAssets.
@@ -48834,9 +48909,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -49510,9 +49585,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -50267,9 +50342,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -50939,9 +51014,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -51608,9 +51683,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -52280,9 +52355,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -52952,9 +53027,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -53780,9 +53855,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -54622,9 +54697,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -55383,9 +55458,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -56058,9 +56133,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -56734,9 +56809,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -57410,9 +57485,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */
@@ -58086,9 +58161,9 @@ export type SearchData = {
              */
             productId?: string;
             /**
-             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.
+             * Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.
              */
-            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'welcome_message';
+            resourceKind?: 'application' | 'catalog' | 'conversion_event' | 'destination' | 'event_source' | 'lead_form' | 'native_asset' | 'platform_identity' | 'product_set' | 'published_post' | 'welcome_message';
             /**
              * Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.
              */

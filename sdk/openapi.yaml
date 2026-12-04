@@ -61350,7 +61350,9 @@ paths:
                           - formatKind
                         additionalProperties: false
                 assets:
-                  description: Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets.
+                  description: >-
+                    Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets. published_post
+                    is an existing social post, the whole creative.
                   maxItems: 50
                   type: array
                   items:
@@ -61516,6 +61518,41 @@ paths:
                         required:
                           - asset_type
                           - name
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          asset_type:
+                            type: string
+                            const: published_post
+                            description: 'An AdCP published_post: an existing social post. Needs post_url or platform_post_id.'
+                          post_url:
+                            description: URL of the post.
+                            type: string
+                          platform:
+                            description: Such as meta.
+                            type: string
+                          platform_post_id:
+                            description: 'Meta: <pageId>_<postId>.'
+                            type: string
+                          identity_ref:
+                            type: object
+                            properties:
+                              handle:
+                                description: Handle.
+                                type: string
+                              profile_url:
+                                description: Profile URL.
+                                type: string
+                              platform_identity_id:
+                                description: 'Owner id. Meta: the Page id.'
+                                type: string
+                            additionalProperties: false
+                            description: Who owns the post.
+                          published_at:
+                            description: RFC 3339.
+                            type: string
+                        required:
+                          - asset_type
                         additionalProperties: false
                 sourceAssetRef:
                   description: Write-only private JPEG/PNG; create-only with advertiserId/campaignId, not with assets/sourceAssets.
@@ -80811,7 +80848,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -80823,6 +80861,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -82932,7 +82971,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -82944,6 +82984,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -85919,7 +85960,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -85931,6 +85973,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -88032,7 +88075,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -88044,6 +88088,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -90141,7 +90186,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -90153,6 +90199,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -92251,7 +92298,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -92263,6 +92311,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -94367,7 +94416,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -94379,6 +94429,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -98260,7 +98311,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -98272,6 +98324,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -102113,7 +102166,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -102125,6 +102179,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -105112,7 +105167,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -105124,6 +105180,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -107232,7 +107289,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -107244,6 +107302,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -109349,7 +109408,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -109361,6 +109421,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -111466,7 +111527,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -111478,6 +111540,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
@@ -113584,7 +113647,8 @@ paths:
                         resourceKind:
                           description: >-
                             Required with include executionResources, and only there: which kind of resource the product
-                            needs, such as lead_form or application.
+                            needs, such as lead_form or application, or published_post for existing posts a buyer can
+                            run.
                           type: string
                           enum:
                             - application
@@ -113596,6 +113660,7 @@ paths:
                             - native_asset
                             - platform_identity
                             - product_set
+                            - published_post
                             - welcome_message
                         assetId:
                           description: >-
