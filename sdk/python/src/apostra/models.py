@@ -26984,8 +26984,22 @@ class SaveSellerInputAdmissionDecisionAdmit(TypedDict):
     '\n    Current intake version from get(account_relationship).\n    '
     decision: Literal["admit"]
     '\n    Record admission for this pending buyer-account intake.\n    '
+    billing: NotRequired[Literal["agent", "operator"]]
+    '\n    Who is invoiced. Omit to accept what the buyer asked for.\n    '
+    billing_entity: NotRequired[SaveSellerInputAdmissionDecisionAdmitBillingEntity]
+    '\n    Needs billing operator. Required unless the buyer asked for operator billing and named it.\n    '
     message: NotRequired[str]
     '\n    Optional note recorded with this admission decision.\n    '
+
+class SaveSellerInputAdmissionDecisionAdmitBillingEntity(TypedDict):
+    legal_name: SaveSellerRequestAdmissionBillingEntityLegalName
+    '\n    Legal name of the invoiced entity.\n    '
+    vat_id: NotRequired[SaveSellerRequestAdmissionBillingEntityVatId]
+    '\n    VAT id of the invoiced entity.\n    '
+    tax_id: NotRequired[SaveSellerRequestAdmissionBillingEntityTaxId]
+    '\n    Tax id of the invoiced entity.\n    '
+    registration_number: NotRequired[SaveSellerRequestAdmissionBillingEntityRegistrationNumber]
+    '\n    Company registration number of the invoiced entity.\n    '
 
 class SaveSellerInputAdmissionDecisionDecline(TypedDict):
     intakeId: str
@@ -27156,13 +27170,13 @@ class SaveSellerInputReadyToInvoiceActionAssert(TypedDict):
     '\n    When the assertion stops counting; in the future.\n    '
 
 class SaveSellerInputReadyToInvoiceActionAssertBillingEntity(TypedDict):
-    legal_name: str
+    legal_name: SaveSellerRequestReadyToInvoiceBillingEntityLegalName
     '\n    Legal name of the invoiced entity.\n    '
-    vat_id: NotRequired[str]
+    vat_id: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityVatId]
     '\n    VAT id, if the gate shows one.\n    '
-    tax_id: NotRequired[str]
+    tax_id: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityTaxId]
     '\n    Tax id, if the gate shows one.\n    '
-    registration_number: NotRequired[str]
+    registration_number: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber]
     '\n    Company registration number, if the gate shows one.\n    '
 
 class SaveSellerInputReadyToInvoiceActionAssertEvidence(TypedDict):
@@ -27213,6 +27227,14 @@ class SaveSellerInputUseCasesItem(TypedDict):
     '\n    Use case ID from seller readiness.\n    '
     stance: Literal["pursuing", "not_for_us"] | None
     '\n    Seller choice, or null to clear.\n    '
+
+SaveSellerRequestAdmissionBillingEntityLegalName: TypeAlias = str
+
+SaveSellerRequestAdmissionBillingEntityRegistrationNumber: TypeAlias = str
+
+SaveSellerRequestAdmissionBillingEntityTaxId: TypeAlias = str
+
+SaveSellerRequestAdmissionBillingEntityVatId: TypeAlias = str
 
 SaveSellerRequestChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -27287,6 +27309,14 @@ SaveSellerRequestMediaKitWebsite: TypeAlias = str
 SaveSellerRequestOperatorDomain: TypeAlias = str
 
 SaveSellerRequestPaymentCurrenciesItem: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR"]
+
+SaveSellerRequestReadyToInvoiceBillingEntityLegalName: TypeAlias = str
+
+SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber: TypeAlias = str
+
+SaveSellerRequestReadyToInvoiceBillingEntityTaxId: TypeAlias = str
+
+SaveSellerRequestReadyToInvoiceBillingEntityVatId: TypeAlias = str
 
 SaveSellerRequestResolveBrand: TypeAlias = str
 

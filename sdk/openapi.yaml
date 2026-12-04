@@ -77005,6 +77005,31 @@ paths:
                           type: string
                           const: admit
                           description: Record admission for this pending buyer-account intake.
+                        billing:
+                          description: Who is invoiced. Omit to accept what the buyer asked for.
+                          type: string
+                          enum:
+                            - agent
+                            - operator
+                        billing_entity:
+                          description: Needs billing operator. Required unless the buyer asked for operator billing and named it.
+                          type: object
+                          properties:
+                            legal_name:
+                              description: Legal name of the invoiced entity.
+                              $ref: '#/components/schemas/save_seller_request_AdmissionBillingEntityLegalName'
+                            vat_id:
+                              description: VAT id of the invoiced entity.
+                              $ref: '#/components/schemas/save_seller_request_AdmissionBillingEntityVatId'
+                            tax_id:
+                              description: Tax id of the invoiced entity.
+                              $ref: '#/components/schemas/save_seller_request_AdmissionBillingEntityTaxId'
+                            registration_number:
+                              description: Company registration number of the invoiced entity.
+                              $ref: '#/components/schemas/save_seller_request_AdmissionBillingEntityRegistrationNumber'
+                          required:
+                            - legal_name
+                          additionalProperties: false
                         message:
                           description: Optional note recorded with this admission decision.
                           type: string
@@ -77334,22 +77359,17 @@ paths:
                           type: object
                           properties:
                             legal_name:
-                              type: string
-                              minLength: 1
-                              maxLength: 200
                               description: Legal name of the invoiced entity.
+                              $ref: '#/components/schemas/save_seller_request_ReadyToInvoiceBillingEntityLegalName'
                             vat_id:
                               description: VAT id, if the gate shows one.
-                              type: string
-                              pattern: ^[A-Z]{2}[A-Z0-9]{2,13}$
+                              $ref: '#/components/schemas/save_seller_request_ReadyToInvoiceBillingEntityVatId'
                             tax_id:
                               description: Tax id, if the gate shows one.
-                              type: string
-                              maxLength: 30
+                              $ref: '#/components/schemas/save_seller_request_ReadyToInvoiceBillingEntityTaxId'
                             registration_number:
                               description: Company registration number, if the gate shows one.
-                              type: string
-                              maxLength: 50
+                              $ref: '#/components/schemas/save_seller_request_ReadyToInvoiceBillingEntityRegistrationNumber'
                           required:
                             - legal_name
                           additionalProperties: false
@@ -152684,6 +152704,19 @@ components:
         - MXN
         - BRL
         - ZAR
+    save_seller_request_AdmissionBillingEntityLegalName:
+      type: string
+      minLength: 1
+      maxLength: 200
+    save_seller_request_AdmissionBillingEntityVatId:
+      type: string
+      pattern: ^[A-Z]{2}[A-Z0-9]{2,13}$
+    save_seller_request_AdmissionBillingEntityTaxId:
+      type: string
+      maxLength: 30
+    save_seller_request_AdmissionBillingEntityRegistrationNumber:
+      type: string
+      maxLength: 50
     save_seller_request_SourceDecisionRelationshipId:
       type: string
       maxLength: 19
@@ -152699,6 +152732,19 @@ components:
       minimum: 0
       maximum: 2147483647
       description: The source's expectedVersion.
+    save_seller_request_ReadyToInvoiceBillingEntityLegalName:
+      type: string
+      minLength: 1
+      maxLength: 200
+    save_seller_request_ReadyToInvoiceBillingEntityVatId:
+      type: string
+      pattern: ^[A-Z]{2}[A-Z0-9]{2,13}$
+    save_seller_request_ReadyToInvoiceBillingEntityTaxId:
+      type: string
+      maxLength: 30
+    save_seller_request_ReadyToInvoiceBillingEntityRegistrationNumber:
+      type: string
+      maxLength: 50
     save_seller_request_SellerProposalAgentInputAnswering:
       type: string
       enum:

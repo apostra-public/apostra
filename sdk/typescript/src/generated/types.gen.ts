@@ -45626,6 +45626,31 @@ export type SaveSellerData = {
              */
             decision: 'admit';
             /**
+             * Who is invoiced. Omit to accept what the buyer asked for.
+             */
+            billing?: 'agent' | 'operator';
+            /**
+             * Needs billing operator. Required unless the buyer asked for operator billing and named it.
+             */
+            billing_entity?: {
+                /**
+                 * Legal name of the invoiced entity.
+                 */
+                legal_name: SaveSellerRequestAdmissionBillingEntityLegalName;
+                /**
+                 * VAT id of the invoiced entity.
+                 */
+                vat_id?: SaveSellerRequestAdmissionBillingEntityVatId;
+                /**
+                 * Tax id of the invoiced entity.
+                 */
+                tax_id?: SaveSellerRequestAdmissionBillingEntityTaxId;
+                /**
+                 * Company registration number of the invoiced entity.
+                 */
+                registration_number?: SaveSellerRequestAdmissionBillingEntityRegistrationNumber;
+            };
+            /**
              * Optional note recorded with this admission decision.
              */
             message?: string;
@@ -45646,6 +45671,8 @@ export type SaveSellerData = {
              * Reason recorded with the decision to decline this intake.
              */
             message: string;
+            billing?: never;
+            billing_entity?: never;
         } | {
             /**
              * Declined buyer-account intake ID from get(account_relationship).
@@ -45663,6 +45690,8 @@ export type SaveSellerData = {
              * Optional note recorded with this decision.
              */
             message?: string;
+            billing?: never;
+            billing_entity?: never;
         };
         /**
          * Which account serves an admitted buyer on one source, or send a refused source's account request again (see get(account_relationship) sources). Send alone.
@@ -45838,19 +45867,19 @@ export type SaveSellerData = {
                 /**
                  * Legal name of the invoiced entity.
                  */
-                legal_name: string;
+                legal_name: SaveSellerRequestReadyToInvoiceBillingEntityLegalName;
                 /**
                  * VAT id, if the gate shows one.
                  */
-                vat_id?: string;
+                vat_id?: SaveSellerRequestReadyToInvoiceBillingEntityVatId;
                 /**
                  * Tax id, if the gate shows one.
                  */
-                tax_id?: string;
+                tax_id?: SaveSellerRequestReadyToInvoiceBillingEntityTaxId;
                 /**
                  * Company registration number, if the gate shows one.
                  */
-                registration_number?: string;
+                registration_number?: SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber;
             };
             /**
              * Where the confirmation comes from.
@@ -46009,6 +46038,14 @@ export type SaveSellerErrors = {
     503: V3ToolErrorResponse;
 };
 
+export type SaveSellerRequestAdmissionBillingEntityLegalName = string;
+
+export type SaveSellerRequestAdmissionBillingEntityRegistrationNumber = string;
+
+export type SaveSellerRequestAdmissionBillingEntityTaxId = string;
+
+export type SaveSellerRequestAdmissionBillingEntityVatId = string;
+
 /**
  * Channel.
  */
@@ -46129,6 +46166,14 @@ export type SaveSellerRequestMediaKitWebsite = string;
 export type SaveSellerRequestOperatorDomain = string;
 
 export type SaveSellerRequestPaymentCurrenciesItem = 'USD' | 'EUR' | 'GBP' | 'JPY' | 'CHF' | 'CAD' | 'AUD' | 'NZD' | 'CNY' | 'HKD' | 'SGD' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'KRW' | 'INR' | 'MXN' | 'BRL' | 'ZAR';
+
+export type SaveSellerRequestReadyToInvoiceBillingEntityLegalName = string;
+
+export type SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber = string;
+
+export type SaveSellerRequestReadyToInvoiceBillingEntityTaxId = string;
+
+export type SaveSellerRequestReadyToInvoiceBillingEntityVatId = string;
 
 export type SaveSellerRequestResolveBrand = string;
 
