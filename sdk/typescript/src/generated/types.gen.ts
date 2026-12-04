@@ -48192,7 +48192,7 @@ export type SaveWorkItemResponses = {
      * Typed operation result
      */
     200: {
-        data: SaveWorkItemSuccessSaveWorkItemSuccessCreated | SaveWorkItemSuccessSaveWorkItemSuccessUnchanged | SaveWorkItemSuccessSaveWorkItemSuccessApprovalRequired;
+        data: SaveWorkItemSuccessSaveWorkItemSuccessCreated | SaveWorkItemSuccessSaveWorkItemSuccessUpdated | SaveWorkItemSuccessSaveWorkItemSuccessUnchanged | SaveWorkItemSuccessSaveWorkItemSuccessApprovalRequired;
         error: null;
     };
     /**
@@ -48270,6 +48270,27 @@ export type SaveWorkItemSuccessSaveWorkItemSuccessUnchangedObject = {
 };
 
 export type SaveWorkItemSuccessSaveWorkItemSuccessUnchangedResumeDue = boolean;
+
+export type SaveWorkItemSuccessSaveWorkItemSuccessUpdated = {
+    outcome: 'updated';
+    action: 'updated';
+    object: SaveWorkItemSuccessSaveWorkItemSuccessUpdatedObject;
+    actionEvidence?: SaveWorkItemSuccessSaveWorkItemSuccessUpdatedActionEvidence;
+    resumeDue?: SaveWorkItemSuccessSaveWorkItemSuccessUpdatedResumeDue;
+    [key: string]: unknown;
+};
+
+export type SaveWorkItemSuccessSaveWorkItemSuccessUpdatedActionEvidence = {
+    basis: 'unproven';
+    reason: string;
+    [key: string]: unknown;
+};
+
+export type SaveWorkItemSuccessSaveWorkItemSuccessUpdatedObject = {
+    [key: string]: unknown;
+};
+
+export type SaveWorkItemSuccessSaveWorkItemSuccessUpdatedResumeDue = boolean;
 
 export type SaveWorkspaceFileData = {
     body: {

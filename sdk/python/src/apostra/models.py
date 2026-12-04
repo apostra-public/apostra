@@ -28384,8 +28384,6 @@ class SaveWorkItemSuccessSaveWorkItemSuccessUnchanged(TypedDict):
     actionEvidence: NotRequired[SaveWorkItemSuccessSaveWorkItemSuccessUnchangedActionEvidence]
     resumeDue: NotRequired[SaveWorkItemSuccessSaveWorkItemSuccessUnchangedResumeDue]
 
-SaveWorkItemResult: TypeAlias = "SaveWorkItemSuccessSaveWorkItemSuccessCreated | SaveWorkItemSuccessSaveWorkItemSuccessUnchanged | SaveWorkItemSuccessSaveWorkItemSuccessApprovalRequired"
-
 class SaveWorkItemSuccessSaveWorkItemSuccessUnchangedActionEvidence(TypedDict):
     basis: Literal["unproven"]
     reason: str
@@ -28393,6 +28391,23 @@ class SaveWorkItemSuccessSaveWorkItemSuccessUnchangedActionEvidence(TypedDict):
 SaveWorkItemSuccessSaveWorkItemSuccessUnchangedObject: TypeAlias = dict[str, JsonValue]
 
 SaveWorkItemSuccessSaveWorkItemSuccessUnchangedResumeDue: TypeAlias = bool
+
+class SaveWorkItemSuccessSaveWorkItemSuccessUpdated(TypedDict):
+    outcome: Literal["updated"]
+    action: Literal["updated"]
+    object: SaveWorkItemSuccessSaveWorkItemSuccessUpdatedObject
+    actionEvidence: NotRequired[SaveWorkItemSuccessSaveWorkItemSuccessUpdatedActionEvidence]
+    resumeDue: NotRequired[SaveWorkItemSuccessSaveWorkItemSuccessUpdatedResumeDue]
+
+SaveWorkItemResult: TypeAlias = "SaveWorkItemSuccessSaveWorkItemSuccessCreated | SaveWorkItemSuccessSaveWorkItemSuccessUpdated | SaveWorkItemSuccessSaveWorkItemSuccessUnchanged | SaveWorkItemSuccessSaveWorkItemSuccessApprovalRequired"
+
+class SaveWorkItemSuccessSaveWorkItemSuccessUpdatedActionEvidence(TypedDict):
+    basis: Literal["unproven"]
+    reason: str
+
+SaveWorkItemSuccessSaveWorkItemSuccessUpdatedObject: TypeAlias = dict[str, JsonValue]
+
+SaveWorkItemSuccessSaveWorkItemSuccessUpdatedResumeDue: TypeAlias = bool
 
 class SaveWorkspaceFileInput(TypedDict):
     id: str
