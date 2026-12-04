@@ -1621,6 +1621,8 @@
       "GetStatusResultReachableAccountsItem": "object",
       "GetStatusResultRegistrationValue": "object",
       "GetStatusResultResourcesItem": "object",
+      "GetStatusResultSettings": "object",
+      "GetStatusResultSettingsSectionsItem": "object",
       "GetStatusResultSetup": "object",
       "GetStatusResultSetupChecksItem": "object",
       "GetStatusResultSetupCommercial": "object",
