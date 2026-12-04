@@ -77455,8 +77455,7 @@ paths:
                         relationshipId:
                           description: From get(account_relationship). Send this or operator, not both.
                           type: string
-                          maxLength: 19
-                          pattern: ^[1-9]\d*$
+                          maxLength: 50
                         operator:
                           description: >-
                             Operator domain. Covers that operator's verified brands billed to it at this billing_entity.
@@ -152949,8 +152948,7 @@ components:
       maxLength: 50
     save_seller_request_SourceDecisionRelationshipId:
       type: string
-      maxLength: 19
-      pattern: ^[1-9]\d*$
+      maxLength: 50
       description: From get(account_relationship).
     save_seller_request_SourceDecisionInventorySourceKey:
       type: string
