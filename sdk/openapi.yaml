@@ -56903,6 +56903,23 @@ paths:
                   anyOf:
                     - $ref: '#/components/schemas/save_buyer_rfp_request_BuyerRfpGeo'
                     - type: 'null'
+                answer:
+                  description: Answer one seller's open question on this RFP. Send with rfpId only.
+                  type: object
+                  properties:
+                    questionId:
+                      type: string
+                      pattern: ^rfpq_[A-Za-z0-9]{21}$
+                      description: The question to answer, from sellers[].question.questionId.
+                    text:
+                      type: string
+                      minLength: 1
+                      maxLength: 2000
+                      description: Your answer, sent to that seller only. Up to 2,000 characters.
+                  required:
+                    - questionId
+                    - text
+                  additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -135518,6 +135535,7 @@ components:
         - updated
         - opened
         - closed
+        - answered
     save_buyer_rfp_success_BuyerRfp:
       type: object
       properties:
@@ -135907,6 +135925,11 @@ components:
                     additionalProperties: false
                   - type: 'null'
                 description: The round result; its status describes the seller’s answer, not the opportunity.
+              question:
+                anyOf:
+                  - $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpSellerQuestion'
+                  - type: 'null'
+                description: Latest seller question; answer with save_buyer_rfp answer.
             required:
               - name
               - status
@@ -135914,6 +135937,7 @@ components:
               - responseDeadline
               - leftOutReason
               - outcome
+              - question
             additionalProperties: false
         sellersNextAfter:
           type: string
@@ -136120,6 +136144,50 @@ components:
         - code
         - message
       additionalProperties: {}
+    save_buyer_rfp_success_BuyerRfpSellerQuestion:
+      type: object
+      properties:
+        questionId:
+          type: string
+        text:
+          type: string
+          description: Seller text.
+        askedAt:
+          type: string
+        open:
+          type: boolean
+        answer:
+          anyOf:
+            - type: object
+              properties:
+                text:
+                  type: string
+                answeredAt:
+                  type: string
+                delivery:
+                  type: string
+                  enum:
+                    - sending
+                    - sent
+                    - not_told
+                deliveryReason:
+                  type:
+                    - string
+                    - 'null'
+              required:
+                - text
+                - answeredAt
+                - delivery
+                - deliveryReason
+              additionalProperties: false
+            - type: 'null'
+      required:
+        - questionId
+        - text
+        - askedAt
+        - open
+        - answer
+      additionalProperties: false
     save_buyer_rfp_success_BuyerRfpSellersItemSellerAccountId:
       type: integer
       exclusiveMinimum: 0

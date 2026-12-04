@@ -26213,6 +26213,19 @@ export type SaveBuyerRfpData = {
          */
         geo?: SaveBuyerRfpRequestBuyerRfpGeo | null;
         /**
+         * Answer one seller's open question on this RFP. Send with rfpId only.
+         */
+        answer?: {
+            /**
+             * The question to answer, from sellers[].question.questionId.
+             */
+            questionId: string;
+            /**
+             * Your answer, sent to that seller only. Up to 2,000 characters.
+             */
+            text: string;
+        };
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -26531,6 +26544,10 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
                 incomplete?: boolean;
             };
         } | null;
+        /**
+         * Latest seller question; answer with save_buyer_rfp answer.
+         */
+        question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | null;
     }>;
     sellersNextAfter?: string;
 };
@@ -26574,6 +26591,22 @@ export type SaveBuyerRfpSuccessBuyerRfpGeo = {
      * ISO 3166-2 subdivision codes, such as US-CA.
      */
     regions?: Array<string>;
+};
+
+export type SaveBuyerRfpSuccessBuyerRfpSellerQuestion = {
+    questionId: string;
+    /**
+     * Seller text.
+     */
+    text: string;
+    askedAt: string;
+    open: boolean;
+    answer: {
+        text: string;
+        answeredAt: string;
+        delivery: 'sending' | 'sent' | 'not_told';
+        deliveryReason: string | null;
+    } | null;
 };
 
 export type SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeProductsItemSellerAccountId = number;
@@ -26628,7 +26661,7 @@ export type SaveBuyerRfpSuccessProposalRequestSellerError = {
     [key: string]: unknown;
 };
 
-export type SaveBuyerRfpSuccessSaveBuyerRfpAction = 'created' | 'duplicated' | 'updated' | 'opened' | 'closed';
+export type SaveBuyerRfpSuccessSaveBuyerRfpAction = 'created' | 'duplicated' | 'updated' | 'opened' | 'closed' | 'answered';
 
 export type SaveCampaignData = {
     body: unknown & {

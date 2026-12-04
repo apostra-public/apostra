@@ -15632,10 +15632,18 @@ class SaveBuyerRfpInput(TypedDict):
     '\n    AdCP media channels. null clears.\n    '
     geo: NotRequired[SaveBuyerRfpRequestBuyerRfpGeo | None]
     '\n    ISO country and region codes, never names. null clears.\n    '
+    answer: NotRequired[SaveBuyerRfpInputAnswer]
+    '\n    Answer one seller\'s open question on this RFP. Send with rfpId only.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveBuyerRfpInputAnswer(TypedDict):
+    questionId: str
+    '\n    The question to answer, from sellers[].question.questionId.\n    '
+    text: str
+    '\n    Your answer, sent to that seller only. Up to 2,000 characters.\n    '
 
 class SaveBuyerRfpInputWindow(TypedDict):
     responseDeadline: NotRequired[str]
@@ -15713,6 +15721,20 @@ class SaveBuyerRfpSuccessBuyerRfpGeo(TypedDict):
     regions: NotRequired[list[str]]
     '\n    ISO 3166-2 subdivision codes, such as US-CA.\n    '
 
+class SaveBuyerRfpSuccessBuyerRfpSellerQuestion(TypedDict):
+    questionId: str
+    text: str
+    '\n    Seller text.\n    '
+    askedAt: str
+    open: bool
+    answer: SaveBuyerRfpSuccessBuyerRfpSellerQuestionAnswerValue | None
+
+class SaveBuyerRfpSuccessBuyerRfpSellerQuestionAnswerValue(TypedDict):
+    text: str
+    answeredAt: str
+    delivery: Literal["sending", "sent", "not_told"]
+    deliveryReason: str | None
+
 class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     sellerAccountId: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemSellerAccountId]
     '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
@@ -15724,6 +15746,8 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     leftOutReason: Literal["wholesale_only"] | None
     outcome: SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue | None
     '\n    The round result; its status describes the seller’s answer, not the opportunity.\n    '
+    question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | None
+    '\n    Latest seller question; answer with save_buyer_rfp answer.\n    '
 
 SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeProductsItemSellerAccountId: TypeAlias = int
 
@@ -15895,7 +15919,7 @@ class SaveBuyerRfpSuccessProposalRequestSellerErrorBuyerReason(TypedDict):
     code: str
     message: str
 
-SaveBuyerRfpSuccessSaveBuyerRfpAction: TypeAlias = Literal["created", "duplicated", "updated", "opened", "closed"]
+SaveBuyerRfpSuccessSaveBuyerRfpAction: TypeAlias = Literal["created", "duplicated", "updated", "opened", "closed", "answered"]
 
 class SaveCampaignInput(TypedDict):
     sponsoredBuyerCustomerId: NotRequired[str]
