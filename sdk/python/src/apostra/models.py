@@ -25016,6 +25016,7 @@ class SaveProjectSuccessObject(TypedDict):
     archivedByUserId: str | None
     progress: SaveProjectSuccessObjectProgress
     spend: SaveProjectSuccessObjectSpendValue | None
+    iuUse: SaveProjectSuccessObjectIuUseValue | None
     autonomy: SaveProjectSuccessObjectAutonomy
     attention: list[SaveProjectSuccessObjectAttentionItem]
     stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
@@ -25131,7 +25132,7 @@ SaveProjectSuccessObjectAttachmentsItemPartners: TypeAlias = "list[SaveProjectSu
 SaveProjectSuccessObjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveProjectSuccessObjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "write_unsettled", "canvas_draft_waiting"]
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "canvas_draft_waiting"]
     blocking: bool
     reason: str
     url: str | None
@@ -25220,6 +25221,12 @@ class SaveProjectSuccessObjectCreatedByValue(TypedDict):
     '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
     name: str | None
     '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
+
+class SaveProjectSuccessObjectIuUseValue(TypedDict):
+    usedIus: float
+    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
+    capIus: float | None
+    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
 
 class SaveProjectSuccessObjectLead(TypedDict):
     kind: Literal["agent"]
@@ -25385,6 +25392,7 @@ class SaveProjectSuccessProject(TypedDict):
     archivedByUserId: str | None
     progress: SaveProjectSuccessProjectProgress
     spend: SaveProjectSuccessProjectSpendValue | None
+    iuUse: SaveProjectSuccessProjectIuUseValue | None
     autonomy: SaveProjectSuccessProjectAutonomy
     attention: list[SaveProjectSuccessProjectAttentionItem]
     stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
@@ -25500,7 +25508,7 @@ SaveProjectSuccessProjectAttachmentsItemPartners: TypeAlias = "list[SaveProjectS
 SaveProjectSuccessProjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveProjectSuccessProjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "write_unsettled", "canvas_draft_waiting"]
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "canvas_draft_waiting"]
     blocking: bool
     reason: str
     url: str | None
@@ -25589,6 +25597,12 @@ class SaveProjectSuccessProjectCreatedByValue(TypedDict):
     '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
     name: str | None
     '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
+
+class SaveProjectSuccessProjectIuUseValue(TypedDict):
+    usedIus: float
+    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
+    capIus: float | None
+    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
 
 class SaveProjectSuccessProjectLead(TypedDict):
     kind: Literal["agent"]
