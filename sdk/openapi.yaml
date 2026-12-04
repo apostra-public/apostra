@@ -79746,6 +79746,7 @@ paths:
                   data:
                     anyOf:
                       - $ref: '#/components/schemas/save_work_item_success_SaveWorkItemSuccessCreated'
+                      - $ref: '#/components/schemas/save_work_item_success_SaveWorkItemSuccessUpdated'
                       - $ref: '#/components/schemas/save_work_item_success_SaveWorkItemSuccessUnchanged'
                       - $ref: '#/components/schemas/save_work_item_success_SaveWorkItemSuccessApprovalRequired'
                   error:
@@ -154781,6 +154782,26 @@ components:
         - action
         - object
       additionalProperties: {}
+    save_work_item_success_SaveWorkItemSuccessUpdated:
+      type: object
+      properties:
+        outcome:
+          type: string
+          const: updated
+        action:
+          type: string
+          const: updated
+        object:
+          $ref: '#/components/schemas/save_work_item_success_SaveWorkItemSuccessUpdatedObject'
+        actionEvidence:
+          $ref: '#/components/schemas/save_work_item_success_SaveWorkItemSuccessUpdatedActionEvidence'
+        resumeDue:
+          $ref: '#/components/schemas/save_work_item_success_SaveWorkItemSuccessUpdatedResumeDue'
+      required:
+        - outcome
+        - action
+        - object
+      additionalProperties: {}
     save_work_item_success_SaveWorkItemSuccessUnchanged:
       type: object
       properties:
@@ -154858,6 +154879,25 @@ components:
         - reason
       additionalProperties: {}
     save_work_item_success_SaveWorkItemSuccessCreatedResumeDue:
+      type: boolean
+    save_work_item_success_SaveWorkItemSuccessUpdatedObject:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_work_item_success_SaveWorkItemSuccessUpdatedActionEvidence:
+      type: object
+      properties:
+        basis:
+          type: string
+          const: unproven
+        reason:
+          type: string
+      required:
+        - basis
+        - reason
+      additionalProperties: {}
+    save_work_item_success_SaveWorkItemSuccessUpdatedResumeDue:
       type: boolean
     save_work_item_success_SaveWorkItemSuccessUnchangedObject:
       type: object
