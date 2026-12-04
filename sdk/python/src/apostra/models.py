@@ -18457,8 +18457,8 @@ class SaveCreativeInput(TypedDict):
     '\n    Signed selection. With campaignId, pins the Creative to that format option: read it from search kind creative_format, filter.campaignId; ask if several fit. Not with formatKind/formatParams.\n    '
     formats: NotRequired[list[SaveCreativeInputFormatsItemWithCreativeFormatId | SaveCreativeInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom]]
     '\n    One Creative for several formats, by preference: each route gets the first that fits. Needs campaignId and sourceAssets; not with a single-format selector.\n    '
-    assets: NotRequired[list[SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST | SaveCreativeInputAssetsItemAssetTypeDisplayTag | SaveCreativeInputAssetsItemAssetTypeBrief]]
-    '\n    Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets.\n    '
+    assets: NotRequired[list[SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST | SaveCreativeInputAssetsItemAssetTypeDisplayTag | SaveCreativeInputAssetsItemAssetTypeBrief | SaveCreativeInputAssetsItemAssetTypePublishedPost]]
+    '\n    Unbound hosted or inline assets; one primary. display_tag and brief are AdCP assets. published_post is an existing social post, the whole creative.\n    '
     sourceAssetRef: NotRequired[str]
     '\n    Write-only private JPEG/PNG; create-only with advertiserId/campaignId, not with assets/sourceAssets.\n    '
     sourceAssets: NotRequired[list[SaveCreativeInputSourceAssetsItemKindAssetRef | SaveCreativeInputSourceAssetsItemKindAssetId]]
@@ -18559,6 +18559,28 @@ class SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAnd
 SaveCreativeInputAssetsItem: TypeAlias = SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST
 
 SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVAST: TypeAlias = SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST
+
+class SaveCreativeInputAssetsItemAssetTypePublishedPost(TypedDict):
+    asset_type: Literal["published_post"]
+    '\n    An AdCP published_post: an existing social post. Needs post_url or platform_post_id.\n    '
+    post_url: NotRequired[str]
+    '\n    URL of the post.\n    '
+    platform: NotRequired[str]
+    '\n    Such as meta.\n    '
+    platform_post_id: NotRequired[str]
+    '\n    Meta: <pageId>_<postId>.\n    '
+    identity_ref: NotRequired[SaveCreativeInputAssetsItemAssetTypePublishedPostIdentityRef]
+    '\n    Who owns the post.\n    '
+    published_at: NotRequired[str]
+    '\n    RFC 3339.\n    '
+
+class SaveCreativeInputAssetsItemAssetTypePublishedPostIdentityRef(TypedDict):
+    handle: NotRequired[str]
+    '\n    Handle.\n    '
+    profile_url: NotRequired[str]
+    '\n    Profile URL.\n    '
+    platform_identity_id: NotRequired[str]
+    '\n    Owner id. Meta: the Page id.\n    '
 
 class SaveCreativeInputFormatOptionRefScopeProduct(TypedDict):
     scope: Literal["product"]
@@ -28673,8 +28695,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -29053,8 +29075,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -29363,8 +29385,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -29702,8 +29724,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -30088,8 +30110,8 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -30436,8 +30458,8 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -30796,8 +30818,8 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -31178,8 +31200,8 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -31522,8 +31544,8 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -31866,8 +31888,8 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -32174,8 +32196,8 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -32604,8 +32626,8 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -33052,8 +33074,8 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
@@ -33398,8 +33420,8 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    Lifecycle statuses used to select creative results.\n    '
     productId: NotRequired[str]
     '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application.\n    '
+    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
+    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
     assetId: NotRequired[str]
     '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
     assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]

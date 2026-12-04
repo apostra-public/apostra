@@ -3157,6 +3157,8 @@
       "SaveCreativeInputAssetsItemAssetTypeDisplayTag": "object",
       "SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVAST": "other",
       "SaveCreativeInputAssetsItemAssetTypeIMAGEAndVIDEOAndAUDIOAndHTMLAndTEXTAndVASTAndDAAST": "object",
+      "SaveCreativeInputAssetsItemAssetTypePublishedPost": "object",
+      "SaveCreativeInputAssetsItemAssetTypePublishedPostIdentityRef": "object",
       "SaveCreativeInputFormatOptionRefScopeProduct": "object",
       "SaveCreativeInputFormatOptionRefScopePublisher": "object",
       "SaveCreativeInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom": "object",
