@@ -28793,6 +28793,8 @@ class SaveWorkItemInputStepsItem(TypedDict):
     '\n    A new step: its type, when it has one.\n    '
     doneWhen: NotRequired[str | None]
     '\n    What ends the step, one line of up to 200 characters. null clears it on an existing step.\n    '
+    assignedTo: NotRequired[str | None]
+    '\n    A Project person\'s user id; null clears the assignment.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]
     '\n    End an existing step: completed, or cancelled to drop it. An ended step is not reopened.\n    '
     repeat: NotRequired[SaveWorkItemInputStepsItemRepeatValue | None]

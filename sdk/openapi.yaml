@@ -79951,6 +79951,12 @@ paths:
                             maxLength: 200
                             pattern: ^[^\r\n]+$
                           - type: 'null'
+                      assignedTo:
+                        description: A Project person's user id; null clears the assignment.
+                        anyOf:
+                          - type: string
+                            pattern: ^\d+$
+                          - type: 'null'
                       status:
                         description: 'End an existing step: completed, or cancelled to drop it. An ended step is not reopened.'
                         type: string

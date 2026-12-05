@@ -48929,6 +48929,10 @@ export type SaveWorkItemData = {
              */
             doneWhen?: string | null;
             /**
+             * A Project person's user id; null clears the assignment.
+             */
+            assignedTo?: string | null;
+            /**
              * End an existing step: completed, or cancelled to drop it. An ended step is not reopened.
              */
             status?: 'completed' | 'cancelled';
