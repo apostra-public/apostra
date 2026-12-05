@@ -28434,6 +28434,18 @@ class SaveWorkItemInputStepsItem(TypedDict):
     '\n    What ends the step, one line of up to 200 characters. null clears it on an existing step.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]
     '\n    End an existing step: completed, or cancelled to drop it. An ended step is not reopened.\n    '
+    repeat: NotRequired[SaveWorkItemInputStepsItemRepeatValue | None]
+    '\n    A weekly routine, saved alone. On an existing step it changes the routine; null ends it.\n    '
+
+class SaveWorkItemInputStepsItemRepeatValue(TypedDict):
+    on: NotRequired[list[Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]]]
+    '\n    The weekdays it repeats on; a new step needs a dueAt on one.\n    '
+    until: NotRequired[str | None]
+    '\n    The last date, or null for none.\n    '
+    state: NotRequired[Literal["active", "paused", "ended"]]
+    '\n    ended ends it; only the server pauses.\n    '
+    reason: NotRequired[str | None]
+    '\n    Ignored.\n    '
 
 class SaveWorkItemInputStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]

@@ -79623,6 +79623,46 @@ paths:
                         enum:
                           - completed
                           - cancelled
+                      repeat:
+                        description: A weekly routine, saved alone. On an existing step it changes the routine; null ends it.
+                        anyOf:
+                          - type: object
+                            properties:
+                              on:
+                                description: The weekdays it repeats on; a new step needs a dueAt on one.
+                                minItems: 1
+                                maxItems: 7
+                                type: array
+                                items:
+                                  type: string
+                                  enum:
+                                    - mon
+                                    - tue
+                                    - wed
+                                    - thu
+                                    - fri
+                                    - sat
+                                    - sun
+                              until:
+                                description: The last date, or null for none.
+                                anyOf:
+                                  - type: string
+                                    pattern: ^\d{4}-\d{2}-\d{2}$
+                                  - type: 'null'
+                              state:
+                                description: ended ends it; only the server pauses.
+                                type: string
+                                enum:
+                                  - active
+                                  - paused
+                                  - ended
+                              reason:
+                                description: Ignored.
+                                type:
+                                  - string
+                                  - 'null'
+                            additionalProperties: false
+                          - type: 'null'
                     additionalProperties: false
                 sourceId:
                   description: Required for `modular_source`; copy it from search.
