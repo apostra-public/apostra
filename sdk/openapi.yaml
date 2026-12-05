@@ -58127,6 +58127,19 @@ paths:
                       description: When true, replace each list. Otherwise, supplied IDs are added.
                       type: boolean
                   additionalProperties: false
+                testDesign:
+                  description: Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.
+                  anyOf:
+                    - $ref: '#/components/schemas/save_campaign_request_CampaignTestDesign'
+                    - type: 'null'
+                preview:
+                  description: 'With testDesign: show the exact change; saves nothing. Returns confirmationToken.'
+                  type: boolean
+                confirmationToken:
+                  description: 'With testDesign: token from preview, sent after the human confirms.'
+                  type: string
+                  minLength: 64
+                  maxLength: 64
                 labels:
                   description: Replace labels per dimension; empty values clears.
                   type: array
@@ -58988,6 +59001,91 @@ paths:
                           - pendingChange
                         additionalProperties:
                           $ref: '#/components/schemas/save_campaign_success_Value'
+                      - type: object
+                        properties:
+                          serverTime:
+                            type: string
+                            format: date-time
+                            pattern: >-
+                              ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                          action:
+                            type: string
+                            const: test_design_preview
+                          campaignId:
+                            type: string
+                          revision:
+                            type: integer
+                            minimum: -9007199254740991
+                            maximum: 9007199254740991
+                          testDesign:
+                            anyOf:
+                              - {}
+                              - type: 'null'
+                          replaces:
+                            anyOf:
+                              - {}
+                              - type: 'null'
+                          changes:
+                            type: object
+                            properties:
+                              targetingOverlay:
+                                type: object
+                                properties:
+                                  before:
+                                    type: object
+                                    propertyNames:
+                                      type: string
+                                    additionalProperties: {}
+                                  after:
+                                    type: object
+                                    propertyNames:
+                                      type: string
+                                    additionalProperties: {}
+                                required:
+                                  - before
+                                  - after
+                                additionalProperties: false
+                              suppressAudienceIds:
+                                type: object
+                                properties:
+                                  before:
+                                    type: array
+                                    items:
+                                      type: string
+                                  after:
+                                    type: array
+                                    items:
+                                      type: string
+                                required:
+                                  - before
+                                  - after
+                                additionalProperties: false
+                            required:
+                              - targetingOverlay
+                            additionalProperties: false
+                          proposalsPredateDesign:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
+                          confirmationToken:
+                            type: string
+                          requiresConfirmation:
+                            type: boolean
+                            const: true
+                          docs:
+                            type: string
+                        required:
+                          - action
+                          - campaignId
+                          - revision
+                          - testDesign
+                          - replaces
+                          - changes
+                          - proposalsPredateDesign
+                          - confirmationToken
+                          - requiresConfirmation
+                          - docs
+                        additionalProperties: false
                   error:
                     type: 'null'
                 required:
@@ -136834,6 +136932,131 @@ components:
       required:
         - domain
       additionalProperties: false
+    save_campaign_request_CampaignTestDesign:
+      oneOf:
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: pre_post
+              description: Flight vs an equal baseline before it. Writes nothing.
+            outcome:
+              $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignOutcome'
+          required:
+            - kind
+            - outcome
+          additionalProperties: false
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: audience_holdout
+              description: Hold an audience out; added to suppressed audiences.
+            outcome:
+              $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignOutcome'
+            holdoutAudienceId:
+              type: string
+              minLength: 1
+              description: Audience id of the holdout.
+          required:
+            - kind
+            - outcome
+            - holdoutAudienceId
+          additionalProperties: false
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: geo_split
+              description: Treatment becomes the geo targeting; control is excluded.
+            outcome:
+              $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignOutcome'
+            treatment:
+              description: 'Areas that get the campaign: one geo field.'
+              $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignGeoArm'
+            control:
+              description: 'Areas held out: same geo field, disjoint.'
+              $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignGeoArm'
+          required:
+            - kind
+            - outcome
+            - treatment
+            - control
+          additionalProperties: false
+    save_campaign_request_CampaignTestDesignOutcome:
+      type: object
+      properties:
+        event_source_id:
+          type: string
+          minLength: 1
+          description: Configured event source.
+        event_type:
+          type: string
+          enum:
+            - page_view
+            - view_content
+            - select_content
+            - select_item
+            - search
+            - share
+            - add_to_cart
+            - remove_from_cart
+            - viewed_cart
+            - add_to_wishlist
+            - initiate_checkout
+            - add_payment_info
+            - purchase
+            - refund
+            - lead
+            - qualify_lead
+            - close_convert_lead
+            - disqualify_lead
+            - complete_registration
+            - subscribe
+            - follow
+            - content_view
+            - watch_milestone
+            - start_trial
+            - app_install
+            - app_launch
+            - contact
+            - schedule
+            - donate
+            - submit_application
+            - custom
+          description: Event to count.
+        custom_event_name:
+          type: string
+          description: Required when event_type is custom.
+      required:
+        - event_source_id
+        - event_type
+      additionalProperties: false
+      description: 'Sales feed to read: an AdCP event entry.'
+    save_campaign_request_CampaignTestDesignGeoArm:
+      type: object
+      properties:
+        geo_countries:
+          minItems: 1
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2}$
+          description: Country codes.
+        geo_regions:
+          minItems: 1
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2}-[A-Z0-9]{1,3}$
+          description: Subdivision codes.
+        geo_metros:
+          $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignGeoArmGeoMetros'
+        geo_postal_areas:
+          $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignGeoArmGeoPostalAreas'
+        geo_places:
+          $ref: '#/components/schemas/save_campaign_request_CampaignTestDesignGeoArmGeoPlaces'
+      additionalProperties: false
     save_campaign_request_LabelWriteEntry:
       type: object
       properties:
@@ -137727,6 +137950,942 @@ components:
       type: string
       minLength: 1
       maxLength: 120
+    save_campaign_request_CampaignTestDesignGeoArmGeoMetros:
+      minItems: 1
+      type: array
+      items:
+        type: object
+        properties:
+          system:
+            type: string
+            enum:
+              - nielsen_dma
+              - uk_itl1
+              - uk_itl2
+              - eurostat_nuts2
+              - custom
+            description: Code system.
+          values:
+            minItems: 1
+            type: array
+            items:
+              type: string
+            description: Values in this system.
+          value_labels:
+            type: object
+            propertyNames:
+              type: string
+            additionalProperties:
+              type: string
+              minLength: 1
+            description: Labels by value ID.
+        required:
+          - system
+          - values
+        additionalProperties: {}
+      description: Metro groups.
+    save_campaign_request_CampaignTestDesignGeoArmGeoPostalAreas:
+      minItems: 1
+      type: array
+      items:
+        anyOf:
+          - allOf:
+              - type: object
+                properties:
+                  country:
+                    type: string
+                    pattern: ^[A-Z]{2}$
+                    description: Country code.
+                  system:
+                    type: string
+                    enum:
+                      - postal_code
+                      - zip
+                      - zip_plus_four
+                      - outward
+                      - full
+                      - fsa
+                      - plz
+                      - code_postal
+                      - postcode
+                      - cep
+                      - pin
+                      - custom
+                      - us_zip
+                      - us_zip_plus_four
+                      - gb_outward
+                      - gb_full
+                      - ca_fsa
+                      - ca_full
+                      - de_plz
+                      - fr_code_postal
+                      - au_postcode
+                      - ch_plz
+                      - at_plz
+                    description: Code system.
+                  values:
+                    minItems: 1
+                    type: array
+                    items:
+                      type: string
+                    description: Values in this system.
+                required:
+                  - country
+                  - system
+                  - values
+                additionalProperties: {}
+              - allOf:
+                  - type: object
+                    properties:
+                      country:
+                        type: string
+                        pattern: ^[A-Z]{2}$
+                        description: Country code.
+                      system:
+                        type: string
+                        enum:
+                          - postal_code
+                          - zip
+                          - zip_plus_four
+                          - outward
+                          - full
+                          - fsa
+                          - plz
+                          - code_postal
+                          - postcode
+                          - cep
+                          - pin
+                          - custom
+                          - us_zip
+                          - us_zip_plus_four
+                          - gb_outward
+                          - gb_full
+                          - ca_fsa
+                          - ca_full
+                          - de_plz
+                          - fr_code_postal
+                          - au_postcode
+                          - ch_plz
+                          - at_plz
+                        description: Code system.
+                    required:
+                      - country
+                      - system
+                    additionalProperties: false
+                  - anyOf:
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: US
+                            description: Country code.
+                          system:
+                            type: string
+                            enum:
+                              - zip
+                              - zip_plus_four
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: GB
+                            description: Country code.
+                          system:
+                            type: string
+                            enum:
+                              - outward
+                              - full
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: CA
+                            description: Country code.
+                          system:
+                            type: string
+                            enum:
+                              - fsa
+                              - full
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            enum:
+                              - DE
+                              - CH
+                              - AT
+                            description: Country code.
+                          system:
+                            type: string
+                            const: plz
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: FR
+                            description: Country code.
+                          system:
+                            type: string
+                            const: code_postal
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: AU
+                            description: Country code.
+                          system:
+                            type: string
+                            const: postcode
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: BR
+                            description: Country code.
+                          system:
+                            type: string
+                            const: cep
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: IN
+                            description: Country code.
+                          system:
+                            type: string
+                            const: pin
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            const: ZA
+                            description: Country code.
+                          system:
+                            type: string
+                            const: postal_code
+                            description: Code system.
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          country:
+                            description: Country code.
+                            additionalProperties: true
+                          system:
+                            type: string
+                            enum:
+                              - postal_code
+                              - custom
+                            description: Code system.
+                        additionalProperties: false
+          - type: object
+            properties:
+              system:
+                type: string
+                enum:
+                  - us_zip
+                  - us_zip_plus_four
+                  - gb_outward
+                  - gb_full
+                  - ca_fsa
+                  - ca_full
+                  - de_plz
+                  - fr_code_postal
+                  - au_postcode
+                  - ch_plz
+                  - at_plz
+                description: Code system.
+              values:
+                minItems: 1
+                type: array
+                items:
+                  type: string
+                description: Values in this system.
+            required:
+              - system
+              - values
+            additionalProperties: {}
+      description: Postal-area groups.
+    save_campaign_request_CampaignTestDesignGeoArmGeoPlaces:
+      minItems: 1
+      type: array
+      items:
+        allOf:
+          - type: object
+            properties:
+              country:
+                type: string
+                pattern: ^[A-Z]{2}$
+                description: Country code.
+              system:
+                anyOf:
+                  - type: string
+                    enum:
+                      - geonames
+                      - google_ads
+                      - microsoft_ads
+                  - type: string
+                    pattern: ^https:\/\/
+                description: Code system.
+              system_version:
+                type: string
+                minLength: 1
+                description: Identifier-system version.
+              place_type:
+                anyOf:
+                  - type: string
+                    enum:
+                      - airport
+                      - borough
+                      - city
+                      - city_region
+                      - commune
+                      - county
+                      - district
+                      - municipality
+                      - neighborhood
+                      - post_town
+                      - prefecture
+                      - province
+                      - quarter
+                      - state
+                      - territory
+                      - ward
+                  - type: string
+                    pattern: ^https:\/\/
+                description: Place category.
+              values:
+                minItems: 1
+                type: array
+                items:
+                  type: string
+                  minLength: 1
+                description: Values in this system.
+              value_labels:
+                type: object
+                propertyNames:
+                  type: string
+                additionalProperties:
+                  type: string
+                  minLength: 1
+                description: Labels by value ID.
+              ext:
+                type: object
+                propertyNames:
+                  type: string
+                additionalProperties: {}
+                description: AdCP extension values.
+            required:
+              - country
+              - system
+              - place_type
+              - values
+            additionalProperties: {}
+          - anyOf:
+              - {}
+              - type: object
+                properties:
+                  system:
+                    type: string
+                    enum:
+                      - geonames
+                      - google_ads
+                      - microsoft_ads
+                    description: Code system.
+                  values:
+                    description: Values in this system.
+                    additionalProperties: true
+                required:
+                  - system
+                additionalProperties: false
+      description: Named place groups.
+    save_campaign_success_CampaignTestDesignRead:
+      oneOf:
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: pre_post
+              description: Flight vs an equal baseline before it. Writes nothing.
+            outcome:
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignOutcome'
+            applied:
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignApplied'
+          required:
+            - kind
+            - outcome
+            - applied
+          additionalProperties: false
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: audience_holdout
+              description: Hold an audience out; added to suppressed audiences.
+            outcome:
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignOutcome'
+            holdoutAudienceId:
+              type: string
+              minLength: 1
+              description: Audience id of the holdout.
+            applied:
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignApplied'
+          required:
+            - kind
+            - outcome
+            - holdoutAudienceId
+            - applied
+          additionalProperties: false
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: geo_split
+              description: Treatment becomes the geo targeting; control is excluded.
+            outcome:
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignOutcome'
+            treatment:
+              description: 'Areas that get the campaign: one geo field.'
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignGeoArm'
+            control:
+              description: 'Areas held out: same geo field, disjoint.'
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignGeoArm'
+            applied:
+              $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignApplied'
+          required:
+            - kind
+            - outcome
+            - treatment
+            - control
+            - applied
+          additionalProperties: false
+    save_campaign_success_CampaignTestDesignOutcome:
+      type: object
+      properties:
+        event_source_id:
+          type: string
+          minLength: 1
+          description: Configured event source.
+        event_type:
+          type: string
+          enum:
+            - page_view
+            - view_content
+            - select_content
+            - select_item
+            - search
+            - share
+            - add_to_cart
+            - remove_from_cart
+            - viewed_cart
+            - add_to_wishlist
+            - initiate_checkout
+            - add_payment_info
+            - purchase
+            - refund
+            - lead
+            - qualify_lead
+            - close_convert_lead
+            - disqualify_lead
+            - complete_registration
+            - subscribe
+            - follow
+            - content_view
+            - watch_milestone
+            - start_trial
+            - app_install
+            - app_launch
+            - contact
+            - schedule
+            - donate
+            - submit_application
+            - custom
+          description: Event to count.
+        custom_event_name:
+          type: string
+          description: Required when event_type is custom.
+      required:
+        - event_source_id
+        - event_type
+      additionalProperties: false
+      description: 'Sales feed to read: an AdCP event entry.'
+    save_campaign_success_CampaignTestDesignApplied:
+      type: object
+      properties:
+        geoExclude:
+          type: object
+          properties:
+            field:
+              type: string
+              enum:
+                - geo_countries_exclude
+                - geo_regions_exclude
+                - geo_metros_exclude
+                - geo_postal_areas_exclude
+                - geo_places_exclude
+            added:
+              type: array
+              items: {}
+            present:
+              type: array
+              items: {}
+          required:
+            - field
+            - added
+            - present
+          additionalProperties: false
+        replacedGeo:
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            type: array
+            items: {}
+        otherGeoExclude:
+          type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            type: array
+            items: {}
+        holdout:
+          type: object
+          properties:
+            audienceId:
+              type: string
+            addedByDesign:
+              type: boolean
+          required:
+            - audienceId
+            - addedByDesign
+          additionalProperties: false
+      additionalProperties: false
+      description: Values the design wrote; clearing it removes only these.
+    save_campaign_success_CampaignTestDesignGeoArm:
+      type: object
+      properties:
+        geo_countries:
+          minItems: 1
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2}$
+          description: Restrict delivery to specific countries. ISO 3166-1 alpha-2 codes (e.g., 'US', 'GB', 'DE').
+        geo_regions:
+          minItems: 1
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2}-[A-Z0-9]{1,3}$
+          description: >-
+            Restrict delivery to exact canonical ISO 3166-2 subdivisions (states, provinces, regions, departments, or
+            other subdivision categories). Unknown identifiers are invalid. At create or update, sellers MUST reject
+            unsupported identifiers and MUST NOT silently widen, drop, or partially apply the list. During get_products,
+            a seller may instead return a sparse, buyer-reviewable targeting_resolution modification for a valid but
+            unsupported requested outcome. Exact internal translation preserves accepted identifiers in package
+            readback.
+        geo_metros:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              system:
+                type: string
+                enum:
+                  - nielsen_dma
+                  - uk_itl1
+                  - uk_itl2
+                  - eurostat_nuts2
+                  - custom
+                description: Metro area classification system (e.g., 'nielsen_dma', 'uk_itl2')
+              values:
+                minItems: 1
+                type: array
+                items:
+                  type: string
+                description: Metro codes within the system (e.g., ['501', '602'] for Nielsen DMAs)
+              value_labels:
+                propertyNames:
+                  type: string
+                description: >-
+                  Optional human-readable diagnostic labels keyed by codes present in values (e.g., { "501": "New York"
+                  }). Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve
+                  or apply targeting.
+                type: object
+                properties: {}
+                additionalProperties:
+                  type: string
+                  minLength: 1
+            required:
+              - system
+              - values
+            additionalProperties: {}
+            description: A targeted metro area. value_labels are diagnostic only and MUST NOT be used to resolve targeting.
+          description: >-
+            Restrict delivery to specific metro areas. Each entry specifies the classification system and target values.
+            Seller must declare supported systems in get_adcp_capabilities.
+        geo_postal_areas:
+          minItems: 1
+          type: array
+          items:
+            anyOf:
+              - allOf:
+                  - type: object
+                    properties:
+                      country:
+                        type: string
+                        pattern: ^[A-Z]{2}$
+                        description: ISO 3166-1 alpha-2 country code for the postal values.
+                      system:
+                        type: string
+                        enum:
+                          - postal_code
+                          - zip
+                          - zip_plus_four
+                          - outward
+                          - full
+                          - fsa
+                          - plz
+                          - code_postal
+                          - postcode
+                          - cep
+                          - pin
+                          - custom
+                          - us_zip
+                          - us_zip_plus_four
+                          - gb_outward
+                          - gb_full
+                          - ca_fsa
+                          - ca_full
+                          - de_plz
+                          - fr_code_postal
+                          - au_postcode
+                          - ch_plz
+                          - at_plz
+                        description: Country-local postal code system (e.g., 'zip', 'outward', 'plz', 'postal_code').
+                      values:
+                        minItems: 1
+                        type: array
+                        items:
+                          type: string
+                        description: Postal codes within the country and system.
+                    required:
+                      - country
+                      - system
+                      - values
+                    additionalProperties: {}
+                  - allOf:
+                      - type: object
+                        properties:
+                          country:
+                            type: string
+                            pattern: ^[A-Z]{2}$
+                            description: ISO 3166-1 alpha-2 country code.
+                          system:
+                            type: string
+                            enum:
+                              - postal_code
+                              - zip
+                              - zip_plus_four
+                              - outward
+                              - full
+                              - fsa
+                              - plz
+                              - code_postal
+                              - postcode
+                              - cep
+                              - pin
+                              - custom
+                              - us_zip
+                              - us_zip_plus_four
+                              - gb_outward
+                              - gb_full
+                              - ca_fsa
+                              - ca_full
+                              - de_plz
+                              - fr_code_postal
+                              - au_postcode
+                              - ch_plz
+                              - at_plz
+                            description: Country-local postal code system.
+                        required:
+                          - country
+                          - system
+                        additionalProperties: {}
+                      - anyOf:
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: US
+                              system:
+                                type: string
+                                enum:
+                                  - zip
+                                  - zip_plus_four
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: GB
+                              system:
+                                type: string
+                                enum:
+                                  - outward
+                                  - full
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: CA
+                              system:
+                                type: string
+                                enum:
+                                  - fsa
+                                  - full
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                enum:
+                                  - DE
+                                  - CH
+                                  - AT
+                              system:
+                                type: string
+                                const: plz
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: FR
+                              system:
+                                type: string
+                                const: code_postal
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: AU
+                              system:
+                                type: string
+                                const: postcode
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: BR
+                              system:
+                                type: string
+                                const: cep
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: IN
+                              system:
+                                type: string
+                                const: pin
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country:
+                                type: string
+                                const: ZA
+                              system:
+                                type: string
+                                const: postal_code
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              country: {}
+                              system:
+                                type: string
+                                enum:
+                                  - postal_code
+                                  - custom
+                            additionalProperties: {}
+                        description: Must also satisfy at least one of these alternatives.
+                    description: >-
+                      Valid country-local postal system pairing. Registered countries only accept their registered local
+                      systems; countries without a registered local system use postal_code or custom.
+              - type: object
+                properties:
+                  system:
+                    type: string
+                    enum:
+                      - us_zip
+                      - us_zip_plus_four
+                      - gb_outward
+                      - gb_full
+                      - ca_fsa
+                      - ca_full
+                      - de_plz
+                      - fr_code_postal
+                      - au_postcode
+                      - ch_plz
+                      - at_plz
+                    description: >-
+                      Deprecated country-fused postal code system (e.g., 'us_zip', 'gb_outward'). Prefer country +
+                      postal-system.
+                  values:
+                    minItems: 1
+                    type: array
+                    items:
+                      type: string
+                    description: Postal codes within the legacy system.
+                required:
+                  - system
+                  - values
+                additionalProperties: {}
+                description: 'Rejects `country`: the fused legacy system already names the country.'
+            description: >-
+              Postal area values. Prefer the native country + postal system form. Deprecated legacy country-fused
+              postal-system tokens remain accepted for compatibility.
+          description: >-
+            Restrict delivery to specific postal areas. Prefer the native country + postal system form. The deprecated
+            legacy country-fused postal-system tokens remain accepted for compatibility. Seller must declare supported
+            systems in get_adcp_capabilities.
+        geo_places:
+          minItems: 1
+          type: array
+          items:
+            allOf:
+              - type: object
+                properties:
+                  country:
+                    type: string
+                    pattern: ^[A-Z]{2}$
+                    description: ISO 3166-1 alpha-2 country code containing the place.
+                  system:
+                    anyOf:
+                      - type: string
+                        enum:
+                          - geonames
+                          - google_ads
+                          - microsoft_ads
+                      - type: string
+                        pattern: ^https:\/\/
+                    description: >-
+                      Collision-safe identifier namespace for geographic places. Registered tokens have protocol-defined
+                      semantics. Unregistered systems MUST use an absolute HTTPS URI controlled by the catalog owner;
+                      consumers compare URI systems as exact opaque strings.
+                  system_version:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      Optional exact catalog version from the seller's declared supported_versions. When omitted, the
+                      seller applies catalog.current_version and MUST echo that version on persisted package state.
+                  place_type:
+                    anyOf:
+                      - type: string
+                        enum:
+                          - airport
+                          - borough
+                          - city
+                          - city_region
+                          - commune
+                          - county
+                          - district
+                          - municipality
+                          - neighborhood
+                          - post_town
+                          - prefecture
+                          - province
+                          - quarter
+                          - state
+                          - territory
+                          - ward
+                      - type: string
+                        pattern: ^https:\/\/
+                    description: >-
+                      Canonical place classification. Registered tokens have protocol-defined meanings. Catalog-specific
+                      classifications without a registered mapping MUST use an absolute HTTPS URI controlled by the
+                      vocabulary owner; consumers compare URI types as exact opaque strings.
+                  values:
+                    minItems: 1
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                    description: Stable place identifiers in the declared system. Display names are not valid targeting values.
+                  value_labels:
+                    propertyNames:
+                      type: string
+                    description: >-
+                      Optional human-readable diagnostic labels keyed by identifiers present in values. Extra keys are a
+                      conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply
+                      targeting.
+                    type: object
+                    properties: {}
+                    additionalProperties:
+                      type: string
+                      minLength: 1
+                  ext:
+                    propertyNames:
+                      type: string
+                    description: >-
+                      Extension object for optional parameters under an owner-controlled namespace (e.g., ext.gam,
+                      ext.roku). The reserved ext.adcp namespace is maintained by the AdCP Working Group and is limited
+                      to its documented bindings. Used for custom capabilities, partner-specific configuration, and
+                      features being proposed for standardization. Namespace support does not imply support for
+                      undocumented future bindings.
+                    type: object
+                    properties: {}
+                    additionalProperties: {}
+                required:
+                  - country
+                  - system
+                  - place_type
+                  - values
+                additionalProperties: {}
+              - anyOf:
+                  - {}
+                  - type: object
+                    properties:
+                      system:
+                        type: string
+                        enum:
+                          - geonames
+                          - google_ads
+                          - microsoft_ads
+                      values: {}
+                    required:
+                      - system
+                    additionalProperties: {}
+                description: Must also satisfy at least one of these alternatives.
+            description: >-
+              A catalog-backed named place target. Values are stable identifiers in the declared system. Entries within
+              geo_places form a union; different geographic inclusion dimensions intersect. value_labels are diagnostic
+              only and MUST NOT be used to resolve targeting.
+          description: >-
+            Restrict delivery to catalog-backed named places. Values MUST be stable identifiers in the declared system,
+            not display names. Sellers must declare supported systems, countries, and place types in
+            get_adcp_capabilities and reject unsupported entries rather than silently dropping them.
+      additionalProperties: false
     save_campaign_success_DroppedOptimizationGoalCode:
       type: string
       enum:
@@ -138004,6 +139163,8 @@ components:
             type: string
           additionalProperties: {}
           description: AdCP TargetingOverlay (campaign subset); same shape as the save_campaign targetingOverlay input.
+        testDesign:
+          $ref: '#/components/schemas/save_campaign_success_CampaignTestDesignRead'
       required:
         - campaignId
         - advertiserId

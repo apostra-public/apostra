@@ -27352,6 +27352,18 @@ export type SaveCampaignData = {
             deleteMissing?: boolean;
         };
         /**
+         * Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.
+         */
+        testDesign?: SaveCampaignRequestCampaignTestDesign | null;
+        /**
+         * With testDesign: show the exact change; saves nothing. Returns confirmationToken.
+         */
+        preview?: boolean;
+        /**
+         * With testDesign: token from preview, sent after the human confirms.
+         */
+        confirmationToken?: string;
+        /**
          * Replace labels per dimension; empty values clears.
          */
         labels?: Array<SaveCampaignRequestLabelWriteEntry>;
@@ -27626,6 +27638,273 @@ export type SaveCampaignRequestCampaignTargetingOverlayShared5 = SaveCampaignReq
 
 /** @deprecated use SaveCampaignRequestTargetingOverlayDeviceType */
 export type SaveCampaignRequestCampaignTargetingOverlayShared6 = SaveCampaignRequestTargetingOverlayDeviceType;
+
+export type SaveCampaignRequestCampaignTestDesign = {
+    /**
+     * Flight vs an equal baseline before it. Writes nothing.
+     */
+    kind: 'pre_post';
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome;
+    holdoutAudienceId?: never;
+    treatment?: never;
+    control?: never;
+} | {
+    /**
+     * Hold an audience out; added to suppressed audiences.
+     */
+    kind: 'audience_holdout';
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome;
+    /**
+     * Audience id of the holdout.
+     */
+    holdoutAudienceId: string;
+    treatment?: never;
+    control?: never;
+} | {
+    /**
+     * Treatment becomes the geo targeting; control is excluded.
+     */
+    kind: 'geo_split';
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome;
+    /**
+     * Areas that get the campaign: one geo field.
+     */
+    treatment: SaveCampaignRequestCampaignTestDesignGeoArm;
+    /**
+     * Areas held out: same geo field, disjoint.
+     */
+    control: SaveCampaignRequestCampaignTestDesignGeoArm;
+    holdoutAudienceId?: never;
+};
+
+export type SaveCampaignRequestCampaignTestDesignGeoArm = {
+    /**
+     * Country codes.
+     */
+    geo_countries?: Array<string>;
+    /**
+     * Subdivision codes.
+     */
+    geo_regions?: Array<string>;
+    geo_metros?: SaveCampaignRequestCampaignTestDesignGeoArmGeoMetros;
+    geo_postal_areas?: SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreas;
+    geo_places?: SaveCampaignRequestCampaignTestDesignGeoArmGeoPlaces;
+};
+
+/**
+ * Metro groups.
+ */
+export type SaveCampaignRequestCampaignTestDesignGeoArmGeoMetros = Array<{
+    /**
+     * Code system.
+     */
+    system: 'nielsen_dma' | 'uk_itl1' | 'uk_itl2' | 'eurostat_nuts2' | 'custom';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    /**
+     * Labels by value ID.
+     */
+    value_labels?: {
+        [key: string]: string;
+    };
+    [key: string]: unknown;
+}>;
+
+/**
+ * Named place groups.
+ */
+export type SaveCampaignRequestCampaignTestDesignGeoArmGeoPlaces = Array<{
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'geonames' | 'google_ads' | 'microsoft_ads' | string;
+    /**
+     * Identifier-system version.
+     */
+    system_version?: string;
+    /**
+     * Place category.
+     */
+    place_type: 'airport' | 'borough' | 'city' | 'city_region' | 'commune' | 'county' | 'district' | 'municipality' | 'neighborhood' | 'post_town' | 'prefecture' | 'province' | 'quarter' | 'state' | 'territory' | 'ward' | string;
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    /**
+     * Labels by value ID.
+     */
+    value_labels?: {
+        [key: string]: string;
+    };
+    /**
+     * AdCP extension values.
+     */
+    ext?: {
+        [key: string]: unknown;
+    };
+    [key: string]: unknown;
+} & (unknown | {
+    /**
+     * Code system.
+     */
+    system: 'geonames' | 'google_ads' | 'microsoft_ads';
+    /**
+     * Values in this system.
+     */
+    values?: unknown;
+})>;
+
+/**
+ * Postal-area groups.
+ */
+export type SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreas = Array<({
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    [key: string]: unknown;
+} & {
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+} & ({
+    /**
+     * Country code.
+     */
+    country?: 'US';
+    /**
+     * Code system.
+     */
+    system?: 'zip' | 'zip_plus_four';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'GB';
+    /**
+     * Code system.
+     */
+    system?: 'outward' | 'full';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'CA';
+    /**
+     * Code system.
+     */
+    system?: 'fsa' | 'full';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'DE' | 'CH' | 'AT';
+    /**
+     * Code system.
+     */
+    system?: 'plz';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'FR';
+    /**
+     * Code system.
+     */
+    system?: 'code_postal';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'AU';
+    /**
+     * Code system.
+     */
+    system?: 'postcode';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'BR';
+    /**
+     * Code system.
+     */
+    system?: 'cep';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'IN';
+    /**
+     * Code system.
+     */
+    system?: 'pin';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'ZA';
+    /**
+     * Code system.
+     */
+    system?: 'postal_code';
+} | {
+    /**
+     * Country code.
+     */
+    country?: unknown;
+    /**
+     * Code system.
+     */
+    system?: 'postal_code' | 'custom';
+})) | {
+    /**
+     * Code system.
+     */
+    system: 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    [key: string]: unknown;
+}>;
+
+/**
+ * Sales feed to read: an AdCP event entry.
+ */
+export type SaveCampaignRequestCampaignTestDesignOutcome = {
+    /**
+     * Configured event source.
+     */
+    event_source_id: string;
+    /**
+     * Event to count.
+     */
+    event_type: 'page_view' | 'view_content' | 'select_content' | 'select_item' | 'search' | 'share' | 'add_to_cart' | 'remove_from_cart' | 'viewed_cart' | 'add_to_wishlist' | 'initiate_checkout' | 'add_payment_info' | 'purchase' | 'refund' | 'lead' | 'qualify_lead' | 'close_convert_lead' | 'disqualify_lead' | 'complete_registration' | 'subscribe' | 'follow' | 'content_view' | 'watch_milestone' | 'start_trial' | 'app_install' | 'app_launch' | 'contact' | 'schedule' | 'donate' | 'submit_application' | 'custom';
+    /**
+     * Required when event_type is custom.
+     */
+    custom_event_name?: string;
+};
 
 export type SaveCampaignRequestCampaignVendorMetricGoal = {
     /**
@@ -28493,6 +28772,31 @@ export type SaveCampaignResponses = {
                 status: 'ACTIVE';
                 pendingAt: 'salesagent';
             } | undefined;
+        } | {
+            serverTime?: string;
+            action: 'test_design_preview';
+            campaignId: string;
+            revision: number;
+            testDesign: unknown | null;
+            replaces: unknown | null;
+            changes: {
+                targetingOverlay: {
+                    before: {
+                        [key: string]: unknown;
+                    };
+                    after: {
+                        [key: string]: unknown;
+                    };
+                };
+                suppressAudienceIds?: {
+                    before: Array<string>;
+                    after: Array<string>;
+                };
+            };
+            proposalsPredateDesign: number;
+            confirmationToken: string;
+            requiresConfirmation: true;
+            docs: string;
         };
         error: null;
     };
@@ -28572,6 +28876,7 @@ export type SaveCampaignSuccessCampaign = {
     targetingOverlay?: {
         [key: string]: unknown;
     };
+    testDesign?: SaveCampaignSuccessCampaignTestDesignRead;
     [key: string]: unknown;
 };
 
@@ -28615,6 +28920,237 @@ export type SaveCampaignSuccessCampaignPropertyListsCascade = {
     pendingCount?: number;
     pendingSellerApproval?: Array<SaveCampaignSuccessPropertyListPushPending>;
     failedCampaignCount?: number;
+};
+
+/**
+ * Values the design wrote; clearing it removes only these.
+ */
+export type SaveCampaignSuccessCampaignTestDesignApplied = {
+    geoExclude?: {
+        field: 'geo_countries_exclude' | 'geo_regions_exclude' | 'geo_metros_exclude' | 'geo_postal_areas_exclude' | 'geo_places_exclude';
+        added: Array<unknown>;
+        present: Array<unknown>;
+    };
+    replacedGeo?: {
+        [key: string]: Array<unknown>;
+    };
+    otherGeoExclude?: {
+        [key: string]: Array<unknown>;
+    };
+    holdout?: {
+        audienceId: string;
+        addedByDesign: boolean;
+    };
+};
+
+export type SaveCampaignSuccessCampaignTestDesignGeoArm = {
+    /**
+     * Restrict delivery to specific countries. ISO 3166-1 alpha-2 codes (e.g., 'US', 'GB', 'DE').
+     */
+    geo_countries?: Array<string>;
+    /**
+     * Restrict delivery to exact canonical ISO 3166-2 subdivisions (states, provinces, regions, departments, or other subdivision categories). Unknown identifiers are invalid. At create or update, sellers MUST reject unsupported identifiers and MUST NOT silently widen, drop, or partially apply the list. During get_products, a seller may instead return a sparse, buyer-reviewable targeting_resolution modification for a valid but unsupported requested outcome. Exact internal translation preserves accepted identifiers in package readback.
+     */
+    geo_regions?: Array<string>;
+    /**
+     * Restrict delivery to specific metro areas. Each entry specifies the classification system and target values. Seller must declare supported systems in get_adcp_capabilities.
+     */
+    geo_metros?: Array<{
+        /**
+         * Metro area classification system (e.g., 'nielsen_dma', 'uk_itl2')
+         */
+        system: 'nielsen_dma' | 'uk_itl1' | 'uk_itl2' | 'eurostat_nuts2' | 'custom';
+        /**
+         * Metro codes within the system (e.g., ['501', '602'] for Nielsen DMAs)
+         */
+        values: Array<string>;
+        /**
+         * Optional human-readable diagnostic labels keyed by codes present in values (e.g., { "501": "New York" }). Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.
+         */
+        value_labels?: {
+            [key: string]: string;
+        };
+        [key: string]: unknown;
+    }>;
+    /**
+     * Postal area values. Prefer the native country + postal system form. Deprecated legacy country-fused postal-system tokens remain accepted for compatibility.
+     */
+    geo_postal_areas?: Array<({
+        /**
+         * ISO 3166-1 alpha-2 country code for the postal values.
+         */
+        country: string;
+        /**
+         * Country-local postal code system (e.g., 'zip', 'outward', 'plz', 'postal_code').
+         */
+        system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+        /**
+         * Postal codes within the country and system.
+         */
+        values: Array<string>;
+        [key: string]: unknown;
+    } & {
+        /**
+         * ISO 3166-1 alpha-2 country code.
+         */
+        country: string;
+        /**
+         * Country-local postal code system.
+         */
+        system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+        [key: string]: unknown;
+    } & ({
+        country?: 'US';
+        system?: 'zip' | 'zip_plus_four';
+        [key: string]: unknown;
+    } | {
+        country?: 'GB';
+        system?: 'outward' | 'full';
+        [key: string]: unknown;
+    } | {
+        country?: 'CA';
+        system?: 'fsa' | 'full';
+        [key: string]: unknown;
+    } | {
+        country?: 'DE' | 'CH' | 'AT';
+        system?: 'plz';
+        [key: string]: unknown;
+    } | {
+        country?: 'FR';
+        system?: 'code_postal';
+        [key: string]: unknown;
+    } | {
+        country?: 'AU';
+        system?: 'postcode';
+        [key: string]: unknown;
+    } | {
+        country?: 'BR';
+        system?: 'cep';
+        [key: string]: unknown;
+    } | {
+        country?: 'IN';
+        system?: 'pin';
+        [key: string]: unknown;
+    } | {
+        country?: 'ZA';
+        system?: 'postal_code';
+        [key: string]: unknown;
+    } | {
+        country?: unknown;
+        system?: 'postal_code' | 'custom';
+        [key: string]: unknown;
+    })) | {
+        /**
+         * Deprecated country-fused postal code system (e.g., 'us_zip', 'gb_outward'). Prefer country + postal-system.
+         */
+        system: 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+        /**
+         * Postal codes within the legacy system.
+         */
+        values: Array<string>;
+        [key: string]: unknown;
+    }>;
+    /**
+     * A catalog-backed named place target. Values are stable identifiers in the declared system. Entries within geo_places form a union; different geographic inclusion dimensions intersect. value_labels are diagnostic only and MUST NOT be used to resolve targeting.
+     */
+    geo_places?: Array<{
+        /**
+         * ISO 3166-1 alpha-2 country code containing the place.
+         */
+        country: string;
+        /**
+         * Collision-safe identifier namespace for geographic places. Registered tokens have protocol-defined semantics. Unregistered systems MUST use an absolute HTTPS URI controlled by the catalog owner; consumers compare URI systems as exact opaque strings.
+         */
+        system: 'geonames' | 'google_ads' | 'microsoft_ads' | string;
+        /**
+         * Optional exact catalog version from the seller's declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.
+         */
+        system_version?: string;
+        /**
+         * Canonical place classification. Registered tokens have protocol-defined meanings. Catalog-specific classifications without a registered mapping MUST use an absolute HTTPS URI controlled by the vocabulary owner; consumers compare URI types as exact opaque strings.
+         */
+        place_type: 'airport' | 'borough' | 'city' | 'city_region' | 'commune' | 'county' | 'district' | 'municipality' | 'neighborhood' | 'post_town' | 'prefecture' | 'province' | 'quarter' | 'state' | 'territory' | 'ward' | string;
+        /**
+         * Stable place identifiers in the declared system. Display names are not valid targeting values.
+         */
+        values: Array<string>;
+        /**
+         * Optional human-readable diagnostic labels keyed by identifiers present in values. Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.
+         */
+        value_labels?: {
+            [key: string]: string;
+        };
+        /**
+         * Extension object for optional parameters under an owner-controlled namespace (e.g., ext.gam, ext.roku). The reserved ext.adcp namespace is maintained by the AdCP Working Group and is limited to its documented bindings. Used for custom capabilities, partner-specific configuration, and features being proposed for standardization. Namespace support does not imply support for undocumented future bindings.
+         */
+        ext?: {
+            [key: string]: unknown;
+        };
+        [key: string]: unknown;
+    } & (unknown | {
+        system: 'geonames' | 'google_ads' | 'microsoft_ads';
+        values?: unknown;
+        [key: string]: unknown;
+    })>;
+};
+
+/**
+ * Sales feed to read: an AdCP event entry.
+ */
+export type SaveCampaignSuccessCampaignTestDesignOutcome = {
+    /**
+     * Configured event source.
+     */
+    event_source_id: string;
+    /**
+     * Event to count.
+     */
+    event_type: 'page_view' | 'view_content' | 'select_content' | 'select_item' | 'search' | 'share' | 'add_to_cart' | 'remove_from_cart' | 'viewed_cart' | 'add_to_wishlist' | 'initiate_checkout' | 'add_payment_info' | 'purchase' | 'refund' | 'lead' | 'qualify_lead' | 'close_convert_lead' | 'disqualify_lead' | 'complete_registration' | 'subscribe' | 'follow' | 'content_view' | 'watch_milestone' | 'start_trial' | 'app_install' | 'app_launch' | 'contact' | 'schedule' | 'donate' | 'submit_application' | 'custom';
+    /**
+     * Required when event_type is custom.
+     */
+    custom_event_name?: string;
+};
+
+export type SaveCampaignSuccessCampaignTestDesignRead = {
+    /**
+     * Flight vs an equal baseline before it. Writes nothing.
+     */
+    kind: 'pre_post';
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome;
+    applied: SaveCampaignSuccessCampaignTestDesignApplied;
+    holdoutAudienceId?: never;
+    treatment?: never;
+    control?: never;
+} | {
+    /**
+     * Hold an audience out; added to suppressed audiences.
+     */
+    kind: 'audience_holdout';
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome;
+    /**
+     * Audience id of the holdout.
+     */
+    holdoutAudienceId: string;
+    applied: SaveCampaignSuccessCampaignTestDesignApplied;
+    treatment?: never;
+    control?: never;
+} | {
+    /**
+     * Treatment becomes the geo targeting; control is excluded.
+     */
+    kind: 'geo_split';
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome;
+    /**
+     * Areas that get the campaign: one geo field.
+     */
+    treatment: SaveCampaignSuccessCampaignTestDesignGeoArm;
+    /**
+     * Areas held out: same geo field, disjoint.
+     */
+    control: SaveCampaignSuccessCampaignTestDesignGeoArm;
+    applied: SaveCampaignSuccessCampaignTestDesignApplied;
+    holdoutAudienceId?: never;
 };
 
 export type SaveCampaignSuccessCreativeResync = {
