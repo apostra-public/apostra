@@ -627,14 +627,14 @@ export class Apostra extends Transport {
   /** Open Review & go live for one draft campaign: budget, flight, staged media buys and their budget split, why each buy is not live yet, and the readiness blockers. Use when a buyer asks if a draft is ready to launch. Refuses non-draft campaigns; launching stays a separate confirmed save_campaign. Returns the data together with response headers and request ID. */
   openCampaignReceiptWithResponse(input: OpenCampaignReceiptInput, options?: RequestOptions): Promise<ResponseDetails<OpenCampaignReceiptResult>> { return this.requestDetailed("open_campaign_receipt", input, options) }
   /**
-   * Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches, so do not list campaigns in prose. advertiserId scopes to one advertiser; campaignId focuses one campaign. A draft's go-live review is open_campaign_receipt.
+   * Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches; do not list campaigns in prose. To set up an advertiser, use open_advertisers_page intent: "add" instead. A draft's go-live review is open_campaign_receipt.
    *
    * @example
    * await client.openCampaignsPage(input)
    */
   openCampaignsPage(input: OpenCampaignsPageInput, options?: RequestOptions): Promise<OpenCampaignsPageResult> { return this.request("open_campaigns_page", input, options) }
 
-  /** Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches, so do not list campaigns in prose. advertiserId scopes to one advertiser; campaignId focuses one campaign. A draft's go-live review is open_campaign_receipt. Returns the data together with response headers and request ID. */
+  /** Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches; do not list campaigns in prose. To set up an advertiser, use open_advertisers_page intent: "add" instead. A draft's go-live review is open_campaign_receipt. Returns the data together with response headers and request ID. */
   openCampaignsPageWithResponse(input: OpenCampaignsPageInput, options?: RequestOptions): Promise<ResponseDetails<OpenCampaignsPageResult>> { return this.requestDetailed("open_campaigns_page", input, options) }
   /**
    * Open a Project's canvas. The page loads itself, so do not repeat what it shows.

@@ -15861,7 +15861,7 @@ export type LogEventSuccessLogEventIngestion = {
 export type OpenAdvertisersPageData = {
     body: {
         /**
-         * Use "add" to open the Add advertiser form.
+         * Opens the Add form. Listing sellers cannot add.
          */
         intent?: 'add';
         /**

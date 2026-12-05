@@ -11174,7 +11174,7 @@ class LogEventSuccessLogEventIngestionPartialFailuresItem(TypedDict):
 
 class OpenAdvertisersPageInput(TypedDict):
     intent: NotRequired[Literal["add"]]
-    '\n    Use "add" to open the Add advertiser form.\n    '
+    '\n    Opens the Add form. Listing sellers cannot add.\n    '
     advertiserId: NotRequired[str]
     '\n    One advertiser\'s page. Not with intent.\n    '
     name: NotRequired[str]
