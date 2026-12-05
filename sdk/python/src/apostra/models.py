@@ -16008,6 +16008,12 @@ class SaveCampaignInput(TypedDict):
     '\n    Inventory execution groups. Use a preset or custom AdCP dimensions; null removes all groups.\n    '
     audienceConfig: NotRequired[SaveCampaignInputAudienceConfig]
     '\n    Audiences. deleteMissing: true replaces each list. A seller must take mapped audiences to launch.\n    '
+    testDesign: NotRequired[SaveCampaignRequestCampaignTestDesign | None]
+    '\n    Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.\n    '
+    preview: NotRequired[bool]
+    '\n    With testDesign: show the exact change; saves nothing. Returns confirmationToken.\n    '
+    confirmationToken: NotRequired[str]
+    '\n    With testDesign: token from preview, sent after the human confirms.\n    '
     labels: NotRequired[list[SaveCampaignRequestLabelWriteEntry]]
     '\n    Replace labels per dimension; empty values clears.\n    '
     campaignPropertyListId: NotRequired[str | None]
@@ -16406,6 +16412,106 @@ class SaveCampaignRequestCampaignMetricGoalThresholdRateTarget(TypedDict):
     '\n    Target kind.\n    '
     value: float
     '\n    Target value.\n    '
+
+class SaveCampaignRequestCampaignTestDesignGeoArm(TypedDict):
+    geo_countries: NotRequired[list[str]]
+    '\n    Country codes.\n    '
+    geo_regions: NotRequired[list[str]]
+    '\n    Subdivision codes.\n    '
+    geo_metros: NotRequired[SaveCampaignRequestCampaignTestDesignGeoArmGeoMetros]
+    geo_postal_areas: NotRequired[SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreas]
+    geo_places: NotRequired[SaveCampaignRequestCampaignTestDesignGeoArmGeoPlaces]
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+
+SaveCampaignRequestCampaignTestDesignGeoArmGeoMetros: TypeAlias = "list[SaveCampaignRequestCampaignTestDesignGeoArmGeoMetrosItem]"
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+SaveCampaignRequestCampaignTestDesignGeoArmGeoPlaces: TypeAlias = "list[SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem | SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithSystem]"
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "zip", "zip_plus_four", "outward", "full", "fsa", "plz", "code_postal", "postcode", "cep", "pin", "custom", "us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreas: TypeAlias = "list[SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz | SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues]"
+
+class SaveCampaignRequestCampaignTestDesignKindAudienceHoldout(TypedDict):
+    kind: Literal["audience_holdout"]
+    '\n    Hold an audience out; added to suppressed audiences.\n    '
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome
+    holdoutAudienceId: str
+    '\n    Audience id of the holdout.\n    '
+
+class SaveCampaignRequestCampaignTestDesignKindGeoSplit(TypedDict):
+    kind: Literal["geo_split"]
+    '\n    Treatment becomes the geo targeting; control is excluded.\n    '
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome
+    treatment: SaveCampaignRequestCampaignTestDesignGeoArm
+    '\n    Areas that get the campaign: one geo field.\n    '
+    control: SaveCampaignRequestCampaignTestDesignGeoArm
+    '\n    Areas held out: same geo field, disjoint.\n    '
+
+class SaveCampaignRequestCampaignTestDesignKindPrePost(TypedDict):
+    kind: Literal["pre_post"]
+    '\n    Flight vs an equal baseline before it. Writes nothing.\n    '
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome
+
+SaveCampaignRequestCampaignTestDesign: TypeAlias = "SaveCampaignRequestCampaignTestDesignKindPrePost | SaveCampaignRequestCampaignTestDesignKindAudienceHoldout | SaveCampaignRequestCampaignTestDesignKindGeoSplit"
+
+class SaveCampaignRequestCampaignTestDesignOutcome(TypedDict):
+    event_source_id: str
+    '\n    Configured event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Event to count.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Required when event_type is custom.\n    '
 
 class SaveCampaignRequestCampaignVendorMetricGoal(TypedDict):
     kind: Literal["vendor_metric"]
@@ -17122,6 +17228,31 @@ class SaveCampaignResultActionResumeRequestedPendingChange(TypedDict):
     status: Literal["ACTIVE"]
     pendingAt: Literal["salesagent"]
 
+class SaveCampaignResultActionTestDesignPreview(TypedDict):
+    serverTime: NotRequired[str]
+    action: Literal["test_design_preview"]
+    campaignId: str
+    revision: int
+    testDesign: JsonValue | None
+    replaces: JsonValue | None
+    changes: SaveCampaignResultActionTestDesignPreviewChanges
+    proposalsPredateDesign: int
+    confirmationToken: str
+    requiresConfirmation: Literal[True]
+    docs: str
+
+class SaveCampaignResultActionTestDesignPreviewChanges(TypedDict):
+    targetingOverlay: SaveCampaignResultActionTestDesignPreviewChangesTargetingOverlay
+    suppressAudienceIds: NotRequired[SaveCampaignResultActionTestDesignPreviewChangesSuppressAudienceIds]
+
+class SaveCampaignResultActionTestDesignPreviewChangesSuppressAudienceIds(TypedDict):
+    before: list[str]
+    after: list[str]
+
+class SaveCampaignResultActionTestDesignPreviewChangesTargetingOverlay(TypedDict):
+    before: dict[str, JsonValue]
+    after: dict[str, JsonValue]
+
 class SaveCampaignResultActionUpdated(TypedDict):
     serverTime: NotRequired[SaveCampaignSuccessServerTime]
     campaign: SaveCampaignSuccessCampaign
@@ -17142,7 +17273,7 @@ class SaveCampaignResultActionUpdated(TypedDict):
     mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
     action: Literal["updated"]
 
-SaveCampaignResult: TypeAlias = "SaveCampaignResultActionArchived | SaveCampaignResultActionCreatedReadbackRequired | SaveCampaignResultActionRestoredReadbackRequired | SaveCampaignResultActionCreated | SaveCampaignResultActionUpdated | SaveCampaignResultActionActivated | SaveCampaignResultActionRestored | SaveCampaignResultActionCanceled | SaveCampaignResultActionCancellationRequested | SaveCampaignResultActionPendingApproval | SaveCampaignResultActionPendingConfirmation | SaveCampaignResultActionApprovalRequired | SaveCampaignResultActionPauseRequested | SaveCampaignResultActionResumeRequested"
+SaveCampaignResult: TypeAlias = "SaveCampaignResultActionArchived | SaveCampaignResultActionCreatedReadbackRequired | SaveCampaignResultActionRestoredReadbackRequired | SaveCampaignResultActionCreated | SaveCampaignResultActionUpdated | SaveCampaignResultActionActivated | SaveCampaignResultActionRestored | SaveCampaignResultActionCanceled | SaveCampaignResultActionCancellationRequested | SaveCampaignResultActionPendingApproval | SaveCampaignResultActionPendingConfirmation | SaveCampaignResultActionApprovalRequired | SaveCampaignResultActionPauseRequested | SaveCampaignResultActionResumeRequested | SaveCampaignResultActionTestDesignPreview"
 
 class SaveCampaignSuccessAgentApproval(TypedDict):
     id: str
@@ -17177,6 +17308,7 @@ class SaveCampaignSuccessCampaign(TypedDict):
     updatedAt: str
     targetingOverlay: NotRequired[dict[str, JsonValue]]
     '\n    AdCP TargetingOverlay (campaign subset); same shape as the save_campaign targetingOverlay input.\n    '
+    testDesign: NotRequired[SaveCampaignSuccessCampaignTestDesignRead]
 
 class SaveCampaignSuccessCampaignLaunchClickMacroLoss(TypedDict):
     creativeId: str
@@ -17208,6 +17340,129 @@ class SaveCampaignSuccessCampaignPropertyListsCascade(TypedDict):
     pendingCount: NotRequired[int]
     pendingSellerApproval: NotRequired[list[SaveCampaignSuccessPropertyListPushPending]]
     failedCampaignCount: NotRequired[int]
+
+class SaveCampaignSuccessCampaignTestDesignApplied(TypedDict):
+    geoExclude: NotRequired[SaveCampaignSuccessCampaignTestDesignAppliedGeoExclude]
+    replacedGeo: NotRequired[dict[str, list[JsonValue]]]
+    otherGeoExclude: NotRequired[dict[str, list[JsonValue]]]
+    holdout: NotRequired[SaveCampaignSuccessCampaignTestDesignAppliedHoldout]
+
+class SaveCampaignSuccessCampaignTestDesignAppliedGeoExclude(TypedDict):
+    field: Literal["geo_countries_exclude", "geo_regions_exclude", "geo_metros_exclude", "geo_postal_areas_exclude", "geo_places_exclude"]
+    added: list[JsonValue]
+    present: list[JsonValue]
+
+class SaveCampaignSuccessCampaignTestDesignAppliedHoldout(TypedDict):
+    audienceId: str
+    addedByDesign: bool
+
+class SaveCampaignSuccessCampaignTestDesignGeoArm(TypedDict):
+    geo_countries: NotRequired[list[str]]
+    '\n    Restrict delivery to specific countries. ISO 3166-1 alpha-2 codes (e.g., \'US\', \'GB\', \'DE\').\n    '
+    geo_regions: NotRequired[list[str]]
+    '\n    Restrict delivery to exact canonical ISO 3166-2 subdivisions (states, provinces, regions, departments, or other subdivision categories). Unknown identifiers are invalid. At create or update, sellers MUST reject unsupported identifiers and MUST NOT silently widen, drop, or partially apply the list. During get_products, a seller may instead return a sparse, buyer-reviewable targeting_resolution modification for a valid but unsupported requested outcome. Exact internal translation preserves accepted identifiers in package readback.\n    '
+    geo_metros: NotRequired[list[SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItem]]
+    '\n    Restrict delivery to specific metro areas. Each entry specifies the classification system and target values. Seller must declare supported systems in get_adcp_capabilities.\n    '
+    geo_postal_areas: NotRequired[list[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz | SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues]]
+    '\n    Restrict delivery to specific postal areas. Prefer the native country + postal system form. The deprecated legacy country-fused postal-system tokens remain accepted for compatibility. Seller must declare supported systems in get_adcp_capabilities.\n    '
+    geo_places: NotRequired[list[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem | SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithSystem]]
+    '\n    Restrict delivery to catalog-backed named places. Values MUST be stable identifiers in the declared system, not display names. Sellers must declare supported systems, countries, and place types in get_adcp_capabilities and reject unsupported entries rather than silently dropping them.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Metro area classification system (e.g., \'nielsen_dma\', \'uk_itl2\')\n    '
+    values: list[str]
+    '\n    Metro codes within the system (e.g., [\'501\', \'602\'] for Nielsen DMAs)\n    '
+    value_labels: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItemValueLabels]
+    '\n    Optional human-readable diagnostic labels keyed by codes present in values (e.g., { "501": "New York" }). Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItemValueLabels(TypedDict):
+    pass
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemExt(TypedDict):
+    pass
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemValueLabels(TypedDict):
+    pass
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Canonical place classification. Registered tokens have protocol-defined meanings. Catalog-specific classifications without a registered mapping MUST use an absolute HTTPS URI controlled by the vocabulary owner; consumers compare URI types as exact opaque strings.\n    '
+    values: list[str]
+    '\n    Stable place identifiers in the declared system. Display names are not valid targeting values.\n    '
+    value_labels: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemValueLabels]
+    '\n    Optional human-readable diagnostic labels keyed by identifiers present in values. Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.\n    '
+    ext: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemExt]
+    '\n    Extension object for optional parameters under an owner-controlled namespace (e.g., ext.gam, ext.roku). The reserved ext.adcp namespace is maintained by the AdCP Working Group and is limited to its documented bindings. Used for custom capabilities, partner-specific configuration, and features being proposed for standardization. Namespace support does not imply support for undocumented future bindings.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Collision-safe identifier namespace for geographic places. Registered tokens have protocol-defined semantics. Unregistered systems MUST use an absolute HTTPS URI controlled by the catalog owner; consumers compare URI systems as exact opaque strings.\n    '
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Canonical place classification. Registered tokens have protocol-defined meanings. Catalog-specific classifications without a registered mapping MUST use an absolute HTTPS URI controlled by the vocabulary owner; consumers compare URI types as exact opaque strings.\n    '
+    values: list[str]
+    '\n    Stable place identifiers in the declared system. Display names are not valid targeting values.\n    '
+    value_labels: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemValueLabels]
+    '\n    Optional human-readable diagnostic labels keyed by identifiers present in values. Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.\n    '
+    ext: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemExt]
+    '\n    Extension object for optional parameters under an owner-controlled namespace (e.g., ext.gam, ext.roku). The reserved ext.adcp namespace is maintained by the AdCP Working Group and is limited to its documented bindings. Used for custom capabilities, partner-specific configuration, and features being proposed for standardization. Namespace support does not imply support for undocumented future bindings.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postal_code", "zip", "zip_plus_four", "outward", "full", "fsa", "plz", "code_postal", "postcode", "cep", "pin", "custom", "us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Country-local postal code system.\n    '
+    values: list[str]
+    '\n    Postal codes within the country and system.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Deprecated country-fused postal code system (e.g., \'us_zip\', \'gb_outward\'). Prefer country + postal-system.\n    '
+    values: list[str]
+    '\n    Postal codes within the legacy system.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignOutcome(TypedDict):
+    event_source_id: str
+    '\n    Configured event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Event to count.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Required when event_type is custom.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignReadKindAudienceHoldout(TypedDict):
+    kind: Literal["audience_holdout"]
+    '\n    Hold an audience out; added to suppressed audiences.\n    '
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome
+    holdoutAudienceId: str
+    '\n    Audience id of the holdout.\n    '
+    applied: SaveCampaignSuccessCampaignTestDesignApplied
+
+class SaveCampaignSuccessCampaignTestDesignReadKindGeoSplit(TypedDict):
+    kind: Literal["geo_split"]
+    '\n    Treatment becomes the geo targeting; control is excluded.\n    '
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome
+    treatment: SaveCampaignSuccessCampaignTestDesignGeoArm
+    '\n    Areas that get the campaign: one geo field.\n    '
+    control: SaveCampaignSuccessCampaignTestDesignGeoArm
+    '\n    Areas held out: same geo field, disjoint.\n    '
+    applied: SaveCampaignSuccessCampaignTestDesignApplied
+
+class SaveCampaignSuccessCampaignTestDesignReadKindPrePost(TypedDict):
+    kind: Literal["pre_post"]
+    '\n    Flight vs an equal baseline before it. Writes nothing.\n    '
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome
+    applied: SaveCampaignSuccessCampaignTestDesignApplied
+
+SaveCampaignSuccessCampaignTestDesignRead: TypeAlias = "SaveCampaignSuccessCampaignTestDesignReadKindPrePost | SaveCampaignSuccessCampaignTestDesignReadKindAudienceHoldout | SaveCampaignSuccessCampaignTestDesignReadKindGeoSplit"
 
 class SaveCampaignSuccessCreativeResync(TypedDict):
     creativeCount: int
