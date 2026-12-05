@@ -1651,7 +1651,7 @@
         ]
       }
     ],
-    "summary": "Write selling guidance. `active` turns Playbook prose and its optional seller note into proposed Lessons; the active Playbook is unchanged. `pricing` replaces facts. `discounts` sets or removes brand/operator rules. `limits` sets what your brain may offer. Halves never roll back each other."
+    "summary": "Write selling guidance. `active` turns Playbook prose and its optional seller note into proposed Lessons; the active Playbook is unchanged. `pricing` replaces facts. `discounts` sets or removes brand/operator rules. `limits` sets what your proposal agent may offer. Halves never roll back each other."
   },
   "save_prime_function": {
     "path": "/tools/save_prime_function",
