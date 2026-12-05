@@ -49246,11 +49246,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -49922,11 +49922,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -50679,11 +50679,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -51351,11 +51351,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -52020,11 +52020,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -52692,11 +52692,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -53364,11 +53364,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -54192,11 +54192,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -55034,11 +55034,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -55795,11 +55795,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -56470,11 +56470,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -57146,11 +57146,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -57822,11 +57822,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
@@ -58498,11 +58498,11 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.
+             * For kind seller in a buyer account: sellers of this type.
              */
-            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'apostra_seller';
+            sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
-             * Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.
+             * Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
