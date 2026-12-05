@@ -136374,6 +136374,47 @@ components:
                   - $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpSellerQuestion'
                   - type: 'null'
                 description: Latest seller question; answer with save_buyer_rfp answer.
+              stage:
+                anyOf:
+                  - type: string
+                    enum:
+                      - waiting
+                      - replied
+                      - accepted
+                      - closed
+                      - not_sent
+                  - type: 'null'
+                description: >-
+                  waiting, replied, accepted (bought from), closed, or not_sent (never sent the brief). Null if left
+                  out.
+              updatedAt:
+                type: string
+                description: When this seller last moved.
+              closeNotice:
+                anyOf:
+                  - type: object
+                    properties:
+                      status:
+                        type: string
+                        enum:
+                          - sent
+                          - not_told
+                          - unconfirmed
+                      reason:
+                        type:
+                          - string
+                          - 'null'
+                    required:
+                      - status
+                      - reason
+                    additionalProperties: false
+                  - type: 'null'
+                description: Whether the seller was told the RFP closed. Null until then.
+              sessionId:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: Your exchange Session with this seller. Null if none you can read.
             required:
               - name
               - status
@@ -136382,9 +136423,18 @@ components:
               - leftOutReason
               - outcome
               - question
+              - stage
+              - updatedAt
+              - closeNotice
+              - sessionId
             additionalProperties: false
         sellersNextAfter:
           type: string
+        sellerCounts:
+          description: All sellers counted by stage. Null before opening.
+          anyOf:
+            - $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpSellerCounts'
+            - type: 'null'
       required:
         - rfpId
         - planId
@@ -136631,6 +136681,46 @@ components:
         - askedAt
         - open
         - answer
+      additionalProperties: false
+    save_buyer_rfp_success_BuyerRfpSellerCounts:
+      type: object
+      properties:
+        asked:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        waiting:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        replied:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        accepted:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        closed:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        notSent:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        notAsked:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+      required:
+        - asked
+        - waiting
+        - replied
+        - accepted
+        - closed
+        - notSent
+        - notAsked
       additionalProperties: false
     save_buyer_rfp_success_BuyerRfpSellersItemSellerAccountId:
       type: integer

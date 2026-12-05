@@ -15730,6 +15730,8 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     updatedAt: str
     sellers: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItem]]
     sellersNextAfter: NotRequired[str]
+    sellerCounts: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellerCounts | None]
+    '\n    All sellers counted by stage. Null before opening.\n    '
 
 class SaveBuyerRfpSuccessBuyerRfpBudgetRange(TypedDict):
     min: NotRequired[SaveBuyerRfpSuccessBuyerRfpBudgetRangeMin]
@@ -15754,6 +15756,15 @@ class SaveBuyerRfpSuccessBuyerRfpGeo(TypedDict):
     '\n    ISO 3166-1 alpha-2 country codes, upper case.\n    '
     regions: NotRequired[list[str]]
     '\n    ISO 3166-2 subdivision codes, such as US-CA.\n    '
+
+class SaveBuyerRfpSuccessBuyerRfpSellerCounts(TypedDict):
+    asked: int
+    waiting: int
+    replied: int
+    accepted: int
+    closed: int
+    notSent: int
+    notAsked: int
 
 class SaveBuyerRfpSuccessBuyerRfpSellerQuestion(TypedDict):
     questionId: str
@@ -15782,6 +15793,18 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     '\n    The round result; its status describes the seller’s answer, not the opportunity.\n    '
     question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | None
     '\n    Latest seller question; answer with save_buyer_rfp answer.\n    '
+    stage: Literal["waiting", "replied", "accepted", "closed", "not_sent"] | None
+    '\n    waiting, replied, accepted (bought from), closed, or not_sent (never sent the brief). Null if left out.\n    '
+    updatedAt: str
+    '\n    When this seller last moved.\n    '
+    closeNotice: SaveBuyerRfpSuccessBuyerRfpSellersItemCloseNoticeValue | None
+    '\n    Whether the seller was told the RFP closed. Null until then.\n    '
+    sessionId: str | None
+    '\n    Your exchange Session with this seller. Null if none you can read.\n    '
+
+class SaveBuyerRfpSuccessBuyerRfpSellersItemCloseNoticeValue(TypedDict):
+    status: Literal["sent", "not_told", "unconfirmed"]
+    reason: str | None
 
 SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeProductsItemSellerAccountId: TypeAlias = int
 
