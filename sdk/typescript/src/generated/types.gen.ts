@@ -48881,7 +48881,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -49557,7 +49557,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -50314,7 +50314,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -50986,7 +50986,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -51659,7 +51659,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -52327,7 +52327,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -53003,7 +53003,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -53827,7 +53827,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -54669,7 +54669,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -55430,7 +55430,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -56105,7 +56105,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -56781,7 +56781,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -57457,7 +57457,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -58133,7 +58133,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first, then latest activity). Other kinds: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
