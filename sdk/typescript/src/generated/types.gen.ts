@@ -11400,6 +11400,10 @@ export type GetResponses = {
                                 scopeExclusions: Array<string>;
                                 initialTermMonths: number;
                                 /**
+                                 * The exact UTC date the initial term ends, when the proposal fixes one; null when the term is `initialTermMonths` long.
+                                 */
+                                initialTermEndDate: string | null;
+                                /**
                                  * What happens when the initial term ends: it renews on its own for the renewal term, or it does not renew.
                                  */
                                 renewal: {
@@ -11436,6 +11440,10 @@ export type GetResponses = {
                             date: string;
                         };
                         initialTermMonths: number;
+                        /**
+                         * The exact UTC date the initial term ends, when the offer fixes one; null when the term is `initialTermMonths` long.
+                         */
+                        initialTermEndDate: string | null;
                         /**
                          * How the organization last answered this exact version of the offer, or null when it has not. `DEFERRED` means decide later: the sign-in prompt stays quiet for this version. A new version of the offer starts again with null.
                          */
@@ -14333,6 +14341,10 @@ export type GetSuccessObjectPlanCurrent = {
             scopeExclusions: Array<string>;
             initialTermMonths: number;
             /**
+             * The exact UTC date the initial term ends, when the proposal fixes one; null when the term is `initialTermMonths` long.
+             */
+            initialTermEndDate: string | null;
+            /**
              * What happens when the initial term ends: it renews on its own for the renewal term, or it does not renew.
              */
             renewal: {
@@ -14656,6 +14668,10 @@ export type GetSuccessObjectPlanUpcoming = {
             scopeIncluded: Array<string>;
             scopeExclusions: Array<string>;
             initialTermMonths: number;
+            /**
+             * The exact UTC date the initial term ends, when the proposal fixes one; null when the term is `initialTermMonths` long.
+             */
+            initialTermEndDate: string | null;
             /**
              * What happens when the initial term ends: it renews on its own for the renewal term, or it does not renew.
              */
@@ -43119,7 +43135,7 @@ export type SaveProjectSuccessObject = {
         reason: string | null;
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting' | 'routine_paused';
         blocking: boolean;
         reason: string;
         url: string | null;
@@ -43644,7 +43660,7 @@ export type SaveProjectSuccessProject = {
         reason: string | null;
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting' | 'routine_paused';
         blocking: boolean;
         reason: string;
         url: string | null;
@@ -48236,7 +48252,7 @@ export type SaveWorkItemData = {
                  */
                 until?: string | null;
                 /**
-                 * ended ends it; only the server pauses.
+                 * active resumes, ended ends; only the server pauses.
                  */
                 state?: 'active' | 'paused' | 'ended';
                 /**
