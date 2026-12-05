@@ -26615,8 +26615,31 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
          * Latest seller question; answer with save_buyer_rfp answer.
          */
         question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | null;
+        /**
+         * waiting, replied, accepted (bought from), closed, or not_sent (never sent the brief). Null if left out.
+         */
+        stage: 'waiting' | 'replied' | 'accepted' | 'closed' | 'not_sent' | null;
+        /**
+         * When this seller last moved.
+         */
+        updatedAt: string;
+        /**
+         * Whether the seller was told the RFP closed. Null until then.
+         */
+        closeNotice: {
+            status: 'sent' | 'not_told' | 'unconfirmed';
+            reason: string | null;
+        } | null;
+        /**
+         * Your exchange Session with this seller. Null if none you can read.
+         */
+        sessionId: string | null;
     }>;
     sellersNextAfter?: string;
+    /**
+     * All sellers counted by stage. Null before opening.
+     */
+    sellerCounts?: SaveBuyerRfpSuccessBuyerRfpSellerCounts | null;
 };
 
 export type SaveBuyerRfpSuccessBuyerRfpBudgetRange = {
@@ -26658,6 +26681,16 @@ export type SaveBuyerRfpSuccessBuyerRfpGeo = {
      * ISO 3166-2 subdivision codes, such as US-CA.
      */
     regions?: Array<string>;
+};
+
+export type SaveBuyerRfpSuccessBuyerRfpSellerCounts = {
+    asked: number;
+    waiting: number;
+    replied: number;
+    accepted: number;
+    closed: number;
+    notSent: number;
+    notAsked: number;
 };
 
 export type SaveBuyerRfpSuccessBuyerRfpSellerQuestion = {
