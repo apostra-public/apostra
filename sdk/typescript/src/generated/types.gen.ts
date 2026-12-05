@@ -48223,6 +48223,27 @@ export type SaveWorkItemData = {
              * End an existing step: completed, or cancelled to drop it. An ended step is not reopened.
              */
             status?: 'completed' | 'cancelled';
+            /**
+             * A weekly routine, saved alone. On an existing step it changes the routine; null ends it.
+             */
+            repeat?: {
+                /**
+                 * The weekdays it repeats on; a new step needs a dueAt on one.
+                 */
+                on?: Array<'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'>;
+                /**
+                 * The last date, or null for none.
+                 */
+                until?: string | null;
+                /**
+                 * ended ends it; only the server pauses.
+                 */
+                state?: 'active' | 'paused' | 'ended';
+                /**
+                 * Ignored.
+                 */
+                reason?: string | null;
+            } | null;
         }>;
         /**
          * Required for `modular_source`; copy it from search.
