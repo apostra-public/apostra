@@ -24881,12 +24881,18 @@ class SaveProjectInput(TypedDict):
     '\n    true stops this Project\'s lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.\n    '
     isArchived: NotRequired[bool]
     '\n    Edit only: true archives the Project, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.\n    '
+    canvas: NotRequired[SaveProjectInputCanvas]
+    '\n    Edit only: the Prime\'s canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.\n    '
+    canvasDraft: NotRequired[SaveProjectInputCanvasDraft]
+    '\n    Edit only: accept or decline the draft you previewed. Send it with the id, expectedVersion (the current version, which must be the draft\'s basedOnVersion) and optionally idempotencyKey.\n    '
+    expectedVersion: NotRequired[int]
+    '\n    Edit only, with canvas or canvasDraft: the current canvas version you read, 0 when none. A stale one is refused with CONFLICT.\n    '
     reason: NotRequired[str]
-    '\n    Edit only, with autonomyPaused: why, kept with the stop.\n    '
+    '\n    Edit only: with autonomyPaused, why, kept with the stop; with canvas in a scheduled or event turn, your one-line suggestion, such as "I\'d like to add a fatigue panel".\n    '
     idempotencyKey: NotRequired[str]
-    '\n    Edit only, with autonomyPaused: false: a UUID for this resume. Repeat the same call to see the approval outcome. Required unless dryRun.\n    '
+    '\n    Edit only: with autonomyPaused false, a UUID for this resume (repeat the same call to see the approval outcome; required unless dryRun); with canvas or canvasDraft, a UUID so a retry returns the same result.\n    '
     dryRun: NotRequired[bool]
-    '\n    Edit only, with autonomyPaused: true checks the change and records nothing.\n    '
+    '\n    Edit only: with autonomyPaused true or canvas, checks the change and records nothing.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -24953,6 +24959,36 @@ class SaveProjectInputBoundsLimits(TypedDict):
 class SaveProjectInputBoundsTargets(TypedDict):
     mediaBuyIds: list[SaveProjectRequestBoundsTargetsMediaBuyIdsItem]
     '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
+
+class SaveProjectInputCanvas(TypedDict):
+    bundle: NotRequired[str]
+    '\n    One HTML document, UTF-8, at most 1 MB. Not with patch.\n    '
+    patch: NotRequired[list[SaveProjectInputCanvasPatchItem]]
+    '\n    Up to 50 edits to the current bundle, in order. Not with bundle.\n    '
+    kitVersion: str
+    '\n    The component kit version the bundle was built on.\n    '
+    summary: NotRequired[SaveProjectInputCanvasSummary]
+    '\n    Headline and values every host can draw. Omit to keep the current one.\n    '
+
+class SaveProjectInputCanvasDraft(TypedDict):
+    version: int
+    '\n    The draft\'s version.\n    '
+    sha256: str
+    '\n    The hash of the bundle the preview loaded.\n    '
+    decision: Literal["accept", "decline"]
+    '\n    accept or decline.\n    '
+
+class SaveProjectInputCanvasPatchItem(TypedDict):
+    find: str
+    '\n    Text that matches exactly once.\n    '
+    replace: str
+    '\n    What replaces it.\n    '
+
+class SaveProjectInputCanvasSummary(TypedDict):
+    headline: list[JsonValue]
+    '\n    Headline parts: {text}, {value}, {date}, {period} or {name}.\n    '
+    values: list[JsonValue]
+    '\n    2 or 3 values: {id, label, read: {tool: get_delivery, params}, field, advertiserId?}.\n    '
 
 class SaveProjectInputDetach(TypedDict):
     kind: SaveProjectRequestDetachKind
@@ -25023,8 +25059,21 @@ class SaveProjectResultActionPreview(TypedDict):
 class SaveProjectResultKindProject(TypedDict):
     kind: Literal["project"]
     object: SaveProjectSuccessObject
+    canvas: NotRequired[SaveProjectResultKindProjectCanvas]
 
 SaveProjectResult: TypeAlias = "SaveProjectResultKindProject | SaveProjectResultActionApprovalRequired | SaveProjectResultActionPreview"
+
+class SaveProjectResultKindProjectCanvas(TypedDict):
+    action: Literal["saved", "draft_saved", "accepted", "declined", "unchanged", "would_save"]
+    version: SaveProjectResultKindProjectCanvasVersion
+
+class SaveProjectResultKindProjectCanvasVersion(TypedDict):
+    version: int
+    state: Literal["draft", "accepted", "declined", "superseded"]
+    basedOnVersion: int | None
+    sha256: str
+    sizeBytes: int
+    updatedAt: str
 
 class SaveProjectSuccessAgentApproval(TypedDict):
     id: str
@@ -25186,7 +25235,7 @@ SaveProjectSuccessObjectAttachmentsItemPartners: TypeAlias = "list[SaveProjectSu
 SaveProjectSuccessObjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveProjectSuccessObjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "canvas_draft_waiting", "routine_paused"]
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
     blocking: bool
     reason: str
     url: str | None
@@ -25562,7 +25611,7 @@ SaveProjectSuccessProjectAttachmentsItemPartners: TypeAlias = "list[SaveProjectS
 SaveProjectSuccessProjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveProjectSuccessProjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "canvas_draft_waiting", "routine_paused"]
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
     blocking: bool
     reason: str
     url: str | None

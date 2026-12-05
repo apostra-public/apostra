@@ -42587,15 +42587,75 @@ export type SaveProjectData = {
          */
         isArchived?: boolean;
         /**
-         * Edit only, with autonomyPaused: why, kept with the stop.
+         * Edit only: the Prime's canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
+         */
+        canvas?: {
+            /**
+             * One HTML document, UTF-8, at most 1 MB. Not with patch.
+             */
+            bundle?: string;
+            /**
+             * Up to 50 edits to the current bundle, in order. Not with bundle.
+             */
+            patch?: Array<{
+                /**
+                 * Text that matches exactly once.
+                 */
+                find: string;
+                /**
+                 * What replaces it.
+                 */
+                replace: string;
+            }>;
+            /**
+             * The component kit version the bundle was built on.
+             */
+            kitVersion: string;
+            /**
+             * Headline and values every host can draw. Omit to keep the current one.
+             */
+            summary?: {
+                /**
+                 * Headline parts: {text}, {value}, {date}, {period} or {name}.
+                 */
+                headline: Array<unknown>;
+                /**
+                 * 2 or 3 values: {id, label, read: {tool: get_delivery, params}, field, advertiserId?}.
+                 */
+                values: Array<unknown>;
+            };
+        };
+        /**
+         * Edit only: accept or decline the draft you previewed. Send it with the id, expectedVersion (the current version, which must be the draft's basedOnVersion) and optionally idempotencyKey.
+         */
+        canvasDraft?: {
+            /**
+             * The draft's version.
+             */
+            version: number;
+            /**
+             * The hash of the bundle the preview loaded.
+             */
+            sha256: string;
+            /**
+             * accept or decline.
+             */
+            decision: 'accept' | 'decline';
+        };
+        /**
+         * Edit only, with canvas or canvasDraft: the current canvas version you read, 0 when none. A stale one is refused with CONFLICT.
+         */
+        expectedVersion?: number;
+        /**
+         * Edit only: with autonomyPaused, why, kept with the stop; with canvas in a scheduled or event turn, your one-line suggestion, such as "I'd like to add a fatigue panel".
          */
         reason?: string;
         /**
-         * Edit only, with autonomyPaused: false: a UUID for this resume. Repeat the same call to see the approval outcome. Required unless dryRun.
+         * Edit only: with autonomyPaused false, a UUID for this resume (repeat the same call to see the approval outcome; required unless dryRun); with canvas or canvasDraft, a UUID so a retry returns the same result.
          */
         idempotencyKey?: string;
         /**
-         * Edit only, with autonomyPaused: true checks the change and records nothing.
+         * Edit only: with autonomyPaused true or canvas, checks the change and records nothing.
          */
         dryRun?: boolean;
         /**
@@ -42747,6 +42807,17 @@ export type SaveProjectResponses = {
         data: {
             kind: 'project';
             object: SaveProjectSuccessObject;
+            canvas?: {
+                action: 'saved' | 'draft_saved' | 'accepted' | 'declined' | 'unchanged' | 'would_save';
+                version: {
+                    version: number;
+                    state: 'draft' | 'accepted' | 'declined' | 'superseded';
+                    basedOnVersion: number | null;
+                    sha256: string;
+                    sizeBytes: number;
+                    updatedAt: string;
+                };
+            };
             action?: never;
             message?: never;
             approval?: never;
@@ -42768,6 +42839,7 @@ export type SaveProjectResponses = {
             project: SaveProjectSuccessProject;
             kind?: never;
             object?: never;
+            canvas?: never;
             change?: never;
             outcome?: never;
         } | {
@@ -42777,6 +42849,7 @@ export type SaveProjectResponses = {
             project: SaveProjectSuccessProject;
             kind?: never;
             object?: never;
+            canvas?: never;
             message?: never;
             approval?: never;
             approvers?: never;
@@ -43135,7 +43208,7 @@ export type SaveProjectSuccessObject = {
         reason: string | null;
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting' | 'routine_paused';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;
@@ -43660,7 +43733,7 @@ export type SaveProjectSuccessProject = {
         reason: string | null;
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'canvas_draft_waiting' | 'routine_paused';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;
