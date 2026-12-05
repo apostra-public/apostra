@@ -775,6 +775,10 @@ class GetDeliveryResultReportCampaignDelivery(TypedDict):
     '\n    Account-wide campaign_delivery reads only: in-flight campaigns with no stored rows, and the live read to call for each.\n    '
     deliveryFreshness: NotRequired[GetDeliverySuccessDeliveryFreshness]
     '\n    campaign_delivery only: how current each media buy\'s stored seller delivery is, and which buys are stale.\n    '
+    partialDays: NotRequired[GetDeliverySuccessPartialDays]
+    '\n    Campaign delivery only: reporting days whose totals include the available packages only. Each item lists the packages missing from that buy-day.\n    '
+    partialDaysOmitted: NotRequired[GetDeliverySuccessPartialDaysOmitted]
+    '\n    Partial reporting days behind the matched rows left out by the response cap.\n    '
     currencyConversions: NotRequired[GetDeliverySuccessCurrencyConversions]
     '\n    campaign_delivery only: each media buy behind this page\'s rows whose spend was converted into the advertiser\'s currency, by mediaBuyId, at most 100. Absent when none was.\n    '
     currencyConversionsOmitted: NotRequired[GetDeliverySuccessCurrencyConversionsOmitted]
@@ -824,6 +828,10 @@ class GetDeliveryResultReportDelivery(TypedDict):
     '\n    Account-wide campaign_delivery reads only: in-flight campaigns with no stored rows, and the live read to call for each.\n    '
     deliveryFreshness: NotRequired[GetDeliverySuccessDeliveryFreshness]
     '\n    campaign_delivery only: how current each media buy\'s stored seller delivery is, and which buys are stale.\n    '
+    partialDays: NotRequired[GetDeliverySuccessPartialDays]
+    '\n    Campaign delivery only: reporting days whose totals include the available packages only. Each item lists the packages missing from that buy-day.\n    '
+    partialDaysOmitted: NotRequired[GetDeliverySuccessPartialDaysOmitted]
+    '\n    Partial reporting days behind the matched rows left out by the response cap.\n    '
     currencyConversions: NotRequired[GetDeliverySuccessCurrencyConversions]
     '\n    campaign_delivery only: each media buy behind this page\'s rows whose spend was converted into the advertiser\'s currency, by mediaBuyId, at most 100. Absent when none was.\n    '
     currencyConversionsOmitted: NotRequired[GetDeliverySuccessCurrencyConversionsOmitted]
@@ -1135,6 +1143,10 @@ class GetDeliveryResultReportMargin(TypedDict):
     '\n    Account-wide campaign_delivery reads only: in-flight campaigns with no stored rows, and the live read to call for each.\n    '
     deliveryFreshness: NotRequired[GetDeliverySuccessDeliveryFreshness]
     '\n    campaign_delivery only: how current each media buy\'s stored seller delivery is, and which buys are stale.\n    '
+    partialDays: NotRequired[GetDeliverySuccessPartialDays]
+    '\n    Campaign delivery only: reporting days whose totals include the available packages only. Each item lists the packages missing from that buy-day.\n    '
+    partialDaysOmitted: NotRequired[GetDeliverySuccessPartialDaysOmitted]
+    '\n    Partial reporting days behind the matched rows left out by the response cap.\n    '
     currencyConversions: NotRequired[GetDeliverySuccessCurrencyConversions]
     '\n    campaign_delivery only: each media buy behind this page\'s rows whose spend was converted into the advertiser\'s currency, by mediaBuyId, at most 100. Absent when none was.\n    '
     currencyConversionsOmitted: NotRequired[GetDeliverySuccessCurrencyConversionsOmitted]
@@ -2780,6 +2792,10 @@ class GetDeliverySuccessMediaBuyDeliveryFreshness(TypedDict):
     '\n    Due days inside the flight after lastDayHeld, up to dueThrough, with no delivery row.\n    '
     stale: bool
     '\n    True when overdueDays is 1 or more: the seller delivery Apostra holds is behind. Missing data, not zero delivery. Never true for a buy with notAttributed.\n    '
+    partial: bool
+    '\n    True when lastDayHeld has delivery for only some packages booked for the buy. This is independent of stale.\n    '
+    missingPackageIds: list[str]
+    '\n    Packages booked for the buy that are absent from lastDayHeld. Empty when partial is false.\n    '
     notAttributed: NotRequired[GetDeliverySuccessMediaBuyDeliveryFreshnessNotAttributed]
     '\n    Present only when the buy is left out of the delivery rows because another of the account\'s media buys has the same seller media buy id, so Apostra cannot say which of them the seller\'s delivery belongs to. Its delivery is unknown, not zero and not late: lastDayHeld is null, overdueDays is 0 and stale is false. Tell Apostra support, who fix the duplicate.\n    '
 
@@ -2815,6 +2831,16 @@ class GetDeliverySuccessPage(TypedDict):
     truncated: bool
     consistency: Literal["live_per_call"]
     nextCursor: NotRequired[str]
+
+GetDeliverySuccessPartialDaysOmitted: TypeAlias = int
+
+class GetDeliverySuccessPartialDeliveryDay(TypedDict):
+    mediaBuyId: str
+    date: str
+    missingPackageIds: list[str]
+    missingPackageIdsOmitted: NotRequired[int]
+
+GetDeliverySuccessPartialDays: TypeAlias = "list[GetDeliverySuccessPartialDeliveryDay]"
 
 class GetDeliverySuccessPeriod(TypedDict):
     startDate: str

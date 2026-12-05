@@ -8064,6 +8064,14 @@ export type GetDeliveryResponses = {
              */
             deliveryFreshness?: GetDeliverySuccessDeliveryFreshness;
             /**
+             * Campaign delivery only: reporting days whose totals include the available packages only. Each item lists the packages missing from that buy-day.
+             */
+            partialDays?: GetDeliverySuccessPartialDays;
+            /**
+             * Partial reporting days behind the matched rows left out by the response cap.
+             */
+            partialDaysOmitted?: GetDeliverySuccessPartialDaysOmitted;
+            /**
              * campaign_delivery only: each media buy behind this page's rows whose spend was converted into the advertiser's currency, by mediaBuyId, at most 100. Absent when none was.
              */
             currencyConversions?: GetDeliverySuccessCurrencyConversions;
@@ -8117,6 +8125,14 @@ export type GetDeliveryResponses = {
              */
             deliveryFreshness?: GetDeliverySuccessDeliveryFreshness;
             /**
+             * Campaign delivery only: reporting days whose totals include the available packages only. Each item lists the packages missing from that buy-day.
+             */
+            partialDays?: GetDeliverySuccessPartialDays;
+            /**
+             * Partial reporting days behind the matched rows left out by the response cap.
+             */
+            partialDaysOmitted?: GetDeliverySuccessPartialDaysOmitted;
+            /**
              * campaign_delivery only: each media buy behind this page's rows whose spend was converted into the advertiser's currency, by mediaBuyId, at most 100. Absent when none was.
              */
             currencyConversions?: GetDeliverySuccessCurrencyConversions;
@@ -8169,6 +8185,14 @@ export type GetDeliveryResponses = {
              * campaign_delivery only: how current each media buy's stored seller delivery is, and which buys are stale.
              */
             deliveryFreshness?: GetDeliverySuccessDeliveryFreshness;
+            /**
+             * Campaign delivery only: reporting days whose totals include the available packages only. Each item lists the packages missing from that buy-day.
+             */
+            partialDays?: GetDeliverySuccessPartialDays;
+            /**
+             * Partial reporting days behind the matched rows left out by the response cap.
+             */
+            partialDaysOmitted?: GetDeliverySuccessPartialDaysOmitted;
             /**
              * campaign_delivery only: each media buy behind this page's rows whose spend was converted into the advertiser's currency, by mediaBuyId, at most 100. Absent when none was.
              */
@@ -8445,6 +8469,8 @@ export type GetDeliveryResponses = {
             goalProgress?: never;
             coverage?: never;
             deliveryFreshness?: never;
+            partialDays?: never;
+            partialDaysOmitted?: never;
             currencyConversions?: never;
             currencyConversionsOmitted?: never;
             conversion?: never;
@@ -8482,6 +8508,8 @@ export type GetDeliveryResponses = {
             goalProgress?: never;
             coverage?: never;
             deliveryFreshness?: never;
+            partialDays?: never;
+            partialDaysOmitted?: never;
             currencyConversions?: never;
             currencyConversionsOmitted?: never;
             conversion?: never;
@@ -8542,6 +8570,8 @@ export type GetDeliveryResponses = {
             goalProgress?: never;
             coverage?: never;
             deliveryFreshness?: never;
+            partialDays?: never;
+            partialDaysOmitted?: never;
             currencyConversions?: never;
             currencyConversionsOmitted?: never;
             conversion?: never;
@@ -8631,6 +8661,8 @@ export type GetDeliveryResponses = {
             totalsByFinality?: never;
             goalProgress?: never;
             deliveryFreshness?: never;
+            partialDays?: never;
+            partialDaysOmitted?: never;
             currencyConversions?: never;
             currencyConversionsOmitted?: never;
             conversion?: never;
@@ -10628,6 +10660,14 @@ export type GetDeliverySuccessMediaBuyDeliveryFreshness = {
      */
     stale: boolean;
     /**
+     * True when lastDayHeld has delivery for only some packages booked for the buy. This is independent of stale.
+     */
+    partial: boolean;
+    /**
+     * Packages booked for the buy that are absent from lastDayHeld. Empty when partial is false.
+     */
+    missingPackageIds: Array<string>;
+    /**
      * Present only when the buy is left out of the delivery rows because another of the account's media buys has the same seller media buy id, so Apostra cannot say which of them the seller's delivery belongs to. Its delivery is unknown, not zero and not late: lastDayHeld is null, overdueDays is 0 and stale is false. Tell Apostra support, who fix the duplicate.
      */
     notAttributed?: {
@@ -10674,6 +10714,17 @@ export type GetDeliverySuccessPage = {
     truncated: boolean;
     consistency: 'live_per_call';
     nextCursor?: string;
+};
+
+export type GetDeliverySuccessPartialDays = Array<GetDeliverySuccessPartialDeliveryDay>;
+
+export type GetDeliverySuccessPartialDaysOmitted = number;
+
+export type GetDeliverySuccessPartialDeliveryDay = {
+    mediaBuyId: string;
+    date: string;
+    missingPackageIds: Array<string>;
+    missingPackageIdsOmitted?: number;
 };
 
 export type GetDeliverySuccessPeriod = {
