@@ -41837,11 +41837,11 @@ export type SavePlaybookData = {
             remove?: Array<string>;
         };
         /**
-         * A person's limits on brain catalog changes. Send alone.
+         * A person's limits on proposal agent catalog changes. Send alone.
          */
         changeLimits?: {
             /**
-             * 0-50: brain price changes within this % of list apply at once.
+             * 0-50: proposal agent price changes within this % of list apply at once.
              */
             priceBandPercent: number;
         };
@@ -46173,7 +46173,7 @@ export type SaveSellerData = {
          */
         sellingMode?: 'listing' | 'storefront';
         /**
-         * Choose the brain that answers buyer requests. Direct administrator only. Send alone.
+         * Choose the proposal agent that answers buyer requests. Direct administrator only. Send alone.
          */
         proposalAgent?: SaveSellerRequestSellerProposalAgentInput;
         /**
@@ -46413,15 +46413,15 @@ export type SaveSellerRequestResolveBrand = string;
 
 export type SaveSellerRequestSellerProposalAgentInput = {
     /**
-     * Brain that answers your buyers: chef, prime or own.
+     * Who answers your buyers: prime (default) or own.
      */
     answering: SaveSellerRequestSellerProposalAgentInputAnswering;
     /**
-     * Brain that also gets each request; its proposals are recorded, never shown. null for none.
+     * Also gets each request; proposals are recorded, never shown. null for none.
      */
     shadow: SaveSellerRequestSellerProposalAgentInputShadow | null;
     /**
-     * Your proposal agent when a brain is own, else null.
+     * Your proposal agent when own is used, else null.
      */
     ownAgentId: string | null;
     /**
@@ -46430,9 +46430,9 @@ export type SaveSellerRequestSellerProposalAgentInput = {
     expectedUpdatedAt: string | null;
 };
 
-export type SaveSellerRequestSellerProposalAgentInputAnswering = 'chef' | 'prime' | 'own';
+export type SaveSellerRequestSellerProposalAgentInputAnswering = string;
 
-export type SaveSellerRequestSellerProposalAgentInputShadow = 'chef' | 'prime' | 'own';
+export type SaveSellerRequestSellerProposalAgentInputShadow = string;
 
 /**
  * The source's expectedVersion.
@@ -46583,8 +46583,8 @@ export type SaveSellerSuccessSaveSellerSuccessProposalAgent = {
     outcome: SaveSellerSuccessSaveSellerSuccessProposalAgentOutcome;
     action: SaveSellerSuccessSaveSellerSuccessProposalAgentAction;
     proposalAgent: {
-        answering: 'chef' | 'prime' | 'own';
-        shadow: 'chef' | 'prime' | 'own' | null;
+        answering: 'prime' | 'own';
+        shadow: 'prime' | 'own' | null;
         ownAgent: {
             id: string;
             name: string;
@@ -49259,11 +49259,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -49935,11 +49935,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -50692,11 +50692,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -51364,11 +51364,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -52033,11 +52033,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -52705,11 +52705,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -53377,11 +53377,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -54205,11 +54205,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -55047,11 +55047,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -55808,11 +55808,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -56483,11 +56483,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -57159,11 +57159,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -57835,11 +57835,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**
@@ -58511,11 +58511,11 @@ export type SearchData = {
              */
             action?: 'propose' | 'decline_brief' | 'refine_terms' | 'accept_terms' | 'change_price' | 'change_product';
             /**
-             * For kind decision; own is your own model.
+             * For kind decision: prime or own (your own agent).
              */
-            brain?: 'chef' | 'prime' | 'own';
+            brain?: string;
             /**
-             * For kind decision: true for the shadow brain.
+             * For kind decision: true for the shadow agent.
              */
             shadow?: boolean;
             /**

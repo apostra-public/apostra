@@ -24445,7 +24445,7 @@ class SavePlaybookInput(TypedDict):
     limits: NotRequired[SavePlaybookInputLimits]
     '\n    What your agent may offer a buyer; the strictest matching rule wins. A person sets these.\n    '
     changeLimits: NotRequired[SavePlaybookInputChangeLimits]
-    '\n    A person\'s limits on brain catalog changes. Send alone.\n    '
+    '\n    A person\'s limits on proposal agent catalog changes. Send alone.\n    '
     sourceMaterialId: NotRequired[str]
     '\n    Library file (mat_ id) this change was read from.\n    '
     idempotencyKey: NotRequired[str]
@@ -24463,7 +24463,7 @@ class SavePlaybookInputActive(TypedDict):
 
 class SavePlaybookInputChangeLimits(TypedDict):
     priceBandPercent: float
-    '\n    0-50: brain price changes within this % of list apply at once.\n    '
+    '\n    0-50: proposal agent price changes within this % of list apply at once.\n    '
 
 class SavePlaybookInputDiscounts(TypedDict):
     rules: NotRequired[list[SavePlaybookInputDiscountsRulesItem]]
@@ -27099,7 +27099,7 @@ class SaveSellerInput(TypedDict):
     sellingMode: NotRequired[Literal["listing", "storefront"]]
     '\n    Change the account type in place. Direct administrator only. `listing` is refused while Storefront work runs and closes Enhanced Reporting. Send alone.\n    '
     proposalAgent: NotRequired[SaveSellerRequestSellerProposalAgentInput]
-    '\n    Choose the brain that answers buyer requests. Direct administrator only. Send alone.\n    '
+    '\n    Choose the proposal agent that answers buyer requests. Direct administrator only. Send alone.\n    '
     useCases: NotRequired[list[SaveSellerInputUseCasesItem]]
     '\n    Send useCases in its own call; offered is derived and cannot be set; null clears.\n    '
     expectedAccountId: NotRequired[int | str]
@@ -27452,17 +27452,17 @@ SaveSellerRequestResolveBrand: TypeAlias = str
 
 class SaveSellerRequestSellerProposalAgentInput(TypedDict):
     answering: SaveSellerRequestSellerProposalAgentInputAnswering
-    '\n    Brain that answers your buyers: chef, prime or own.\n    '
+    '\n    Who answers your buyers: prime (default) or own.\n    '
     shadow: SaveSellerRequestSellerProposalAgentInputShadow | None
-    '\n    Brain that also gets each request; its proposals are recorded, never shown. null for none.\n    '
+    '\n    Also gets each request; proposals are recorded, never shown. null for none.\n    '
     ownAgentId: str | None
-    '\n    Your proposal agent when a brain is own, else null.\n    '
+    '\n    Your proposal agent when own is used, else null.\n    '
     expectedUpdatedAt: str | None
     '\n    proposalAgent.updatedAt as read; null if never saved.\n    '
 
-SaveSellerRequestSellerProposalAgentInputAnswering: TypeAlias = Literal["chef", "prime", "own"]
+SaveSellerRequestSellerProposalAgentInputAnswering: TypeAlias = str
 
-SaveSellerRequestSellerProposalAgentInputShadow: TypeAlias = Literal["chef", "prime", "own"]
+SaveSellerRequestSellerProposalAgentInputShadow: TypeAlias = str
 
 SaveSellerRequestSourceDecisionExpectedVersion: TypeAlias = int
 
@@ -27559,8 +27559,8 @@ SaveSellerSuccessSaveSellerSuccessProposalAgentAction: TypeAlias = Literal["prop
 SaveSellerSuccessSaveSellerSuccessProposalAgentOutcome: TypeAlias = Literal["proposal_agent_saved", "proposal_agent_unchanged"]
 
 class SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgent(TypedDict):
-    answering: Literal["chef", "prime", "own"]
-    shadow: Literal["chef", "prime", "own"] | None
+    answering: Literal["prime", "own"]
+    shadow: Literal["prime", "own"] | None
     ownAgent: SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgentOwnAgentValue | None
     updatedAt: str | None
     updatedBy: str | None
@@ -28884,10 +28884,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -29264,10 +29264,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -29574,10 +29574,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -29913,10 +29913,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -30299,10 +30299,10 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -30647,10 +30647,10 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -31007,10 +31007,10 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -31389,10 +31389,10 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -31733,10 +31733,10 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -32077,10 +32077,10 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -32385,10 +32385,10 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -32815,10 +32815,10 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -33263,10 +33263,10 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]
@@ -33609,10 +33609,10 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
     action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
     '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[Literal["chef", "prime", "own"]]
-    '\n    For kind decision; own is your own model.\n    '
+    brain: NotRequired[str]
+    '\n    For kind decision: prime or own (your own agent).\n    '
     shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow brain.\n    '
+    '\n    For kind decision: true for the shadow agent.\n    '
     after: NotRequired[str]
     '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
     through: NotRequired[str]

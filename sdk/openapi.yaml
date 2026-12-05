@@ -73783,11 +73783,11 @@ paths:
       summary: >-
         Write selling guidance. `active` turns Playbook prose and its optional seller note into proposed Lessons; the
         active Playbook is unchanged. `pricing` replaces facts. `discounts` sets or removes brand/operator rules.
-        `limits` sets what your brain may offer. Halves never roll back each other.
+        `limits` sets what your proposal agent may offer. Halves never roll back each other.
       description: >-
         Write selling guidance. `active` turns Playbook prose and its optional seller note into proposed Lessons; the
         active Playbook is unchanged. `pricing` replaces facts. `discounts` sets or removes brand/operator rules.
-        `limits` sets what your brain may offer. Halves never roll back each other.
+        `limits` sets what your proposal agent may offer. Halves never roll back each other.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -74228,14 +74228,14 @@ paths:
                     - rules
                   additionalProperties: false
                 changeLimits:
-                  description: A person's limits on brain catalog changes. Send alone.
+                  description: A person's limits on proposal agent catalog changes. Send alone.
                   type: object
                   properties:
                     priceBandPercent:
                       type: number
                       minimum: 0
                       maximum: 50
-                      description: '0-50: brain price changes within this % of list apply at once.'
+                      description: '0-50: proposal agent price changes within this % of list apply at once.'
                   required:
                     - priceBandPercent
                   additionalProperties: false
@@ -77827,7 +77827,7 @@ paths:
                     - listing
                     - storefront
                 proposalAgent:
-                  description: Choose the brain that answers buyer requests. Direct administrator only. Send alone.
+                  description: Choose the proposal agent that answers buyer requests. Direct administrator only. Send alone.
                   $ref: '#/components/schemas/save_seller_request_SellerProposalAgentInput'
                   type: object
                   additionalProperties: false
@@ -81596,14 +81596,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -83719,14 +83715,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -86708,14 +86700,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -88823,14 +88811,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -90934,14 +90918,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -93046,14 +93026,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -95164,14 +95140,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -99059,14 +99031,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -102914,14 +102882,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -105915,14 +105879,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -108037,14 +107997,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -110156,14 +110112,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -112275,14 +112227,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -114395,14 +114343,10 @@ paths:
                             - change_price
                             - change_product
                         brain:
-                          description: For kind decision; own is your own model.
+                          description: 'For kind decision: prime or own (your own agent).'
                           type: string
-                          enum:
-                            - chef
-                            - prime
-                            - own
                         shadow:
-                          description: 'For kind decision: true for the shadow brain.'
+                          description: 'For kind decision: true for the shadow agent.'
                           type: boolean
                         after:
                           description: 'For kinds decision and intelligence_run: at or after this date-time.'
@@ -153060,19 +153004,19 @@ components:
       type: object
       properties:
         answering:
-          description: 'Brain that answers your buyers: chef, prime or own.'
+          description: 'Who answers your buyers: prime (default) or own.'
           $ref: '#/components/schemas/save_seller_request_SellerProposalAgentInputAnswering'
         shadow:
           anyOf:
             - $ref: '#/components/schemas/save_seller_request_SellerProposalAgentInputShadow'
             - type: 'null'
-          description: Brain that also gets each request; its proposals are recorded, never shown. null for none.
+          description: Also gets each request; proposals are recorded, never shown. null for none.
         ownAgentId:
           anyOf:
             - type: string
               maxLength: 36
             - type: 'null'
-          description: Your proposal agent when a brain is own, else null.
+          description: Your proposal agent when own is used, else null.
         expectedUpdatedAt:
           anyOf:
             - type: string
@@ -153316,16 +153260,8 @@ components:
       maxLength: 50
     save_seller_request_SellerProposalAgentInputAnswering:
       type: string
-      enum:
-        - chef
-        - prime
-        - own
     save_seller_request_SellerProposalAgentInputShadow:
       type: string
-      enum:
-        - chef
-        - prime
-        - own
     save_seller_request_ListingChannelsItem:
       type: string
       enum:
@@ -153846,14 +153782,12 @@ components:
             answering:
               type: string
               enum:
-                - chef
                 - prime
                 - own
             shadow:
               anyOf:
                 - type: string
                   enum:
-                    - chef
                     - prime
                     - own
                 - type: 'null'
