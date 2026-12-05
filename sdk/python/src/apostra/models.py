@@ -28865,10 +28865,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -29245,10 +29245,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -29555,10 +29555,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -29894,10 +29894,10 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -30280,10 +30280,10 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -30628,10 +30628,10 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -30988,10 +30988,10 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -31370,10 +31370,10 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -31714,10 +31714,10 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -32058,10 +32058,10 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -32366,10 +32366,10 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -32796,10 +32796,10 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -33244,10 +33244,10 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]
@@ -33590,10 +33590,10 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
     flightStartTo: NotRequired[str]
     '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type, a global or regional market maker or an Apostra seller.\n    '
+    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
+    '\n    For kind seller in a buyer account: sellers of this type.\n    '
     classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType, which takes the same values. Here marketplace_seller means apostra_seller.\n    '
+    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
     transactable: NotRequired[bool]
     '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
     marketplaceReady: NotRequired[bool]

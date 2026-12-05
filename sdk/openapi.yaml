@@ -81509,18 +81509,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -83633,18 +83632,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -86623,18 +86621,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -88739,18 +88736,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -90851,18 +90847,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -92964,18 +92959,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -95083,18 +95077,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -98979,18 +98972,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -102835,18 +102827,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -105837,18 +105828,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -107960,18 +107950,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -110080,18 +110069,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -112200,18 +112188,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
@@ -114321,18 +114308,17 @@ paths:
                           type: string
                           format: date-time
                         sellerType:
-                          description: >-
-                            For kind seller in a buyer account: sellers of this type, a global or regional market maker
-                            or an Apostra seller.
+                          description: 'For kind seller in a buyer account: sellers of this type.'
                           type: string
                           enum:
                             - global_market_maker
                             - regional_market_maker
+                            - critical_supply
                             - apostra_seller
                         classification:
                           description: >-
-                            Deprecated: use sellerType, which takes the same values. Here marketplace_seller means
-                            apostra_seller.
+                            Deprecated: use sellerType. This reads critical supply as a market maker, and
+                            marketplace_seller means apostra_seller.
                           type: string
                           enum:
                             - global_market_maker
