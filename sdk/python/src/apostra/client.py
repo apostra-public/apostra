@@ -189,11 +189,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.OpenCampaignReceiptResult], self._request_with_response("open_campaign_receipt", input, account_id=account_id, timeout=timeout))
 
     def open_campaigns_page(self, input: models.OpenCampaignsPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCampaignsPageResult:
-        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches, so do not list campaigns in prose. advertiserId scopes to one advertiser; campaignId focuses one campaign. A draft's go-live review is open_campaign_receipt."
+        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches; do not list campaigns in prose. To set up an advertiser, use open_advertisers_page intent: \"add\" instead. A draft's go-live review is open_campaign_receipt."
         return cast("models.OpenCampaignsPageResult", self._request("open_campaigns_page", input, account_id=account_id, timeout=timeout))
 
     def open_campaigns_page_with_response(self, input: models.OpenCampaignsPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenCampaignsPageResult]:
-        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches, so do not list campaigns in prose. advertiserId scopes to one advertiser; campaignId focuses one campaign. A draft's go-live review is open_campaign_receipt. Returns the data together with response headers and request ID."
+        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches; do not list campaigns in prose. To set up an advertiser, use open_advertisers_page intent: \"add\" instead. A draft's go-live review is open_campaign_receipt. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenCampaignsPageResult], self._request_with_response("open_campaigns_page", input, account_id=account_id, timeout=timeout))
 
     def open_canvas_page(self, input: models.OpenCanvasPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCanvasPageResult:
@@ -974,11 +974,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.OpenCampaignReceiptResult], await self._request_with_response("open_campaign_receipt", input, account_id=account_id, timeout=timeout))
 
     async def open_campaigns_page(self, input: models.OpenCampaignsPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCampaignsPageResult:
-        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches, so do not list campaigns in prose. advertiserId scopes to one advertiser; campaignId focuses one campaign. A draft's go-live review is open_campaign_receipt."
+        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches; do not list campaigns in prose. To set up an advertiser, use open_advertisers_page intent: \"add\" instead. A draft's go-live review is open_campaign_receipt."
         return cast("models.OpenCampaignsPageResult", await self._request("open_campaigns_page", input, account_id=account_id, timeout=timeout))
 
     async def open_campaigns_page_with_response(self, input: models.OpenCampaignsPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenCampaignsPageResult]:
-        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches, so do not list campaigns in prose. advertiserId scopes to one advertiser; campaignId focuses one campaign. A draft's go-live review is open_campaign_receipt. Returns the data together with response headers and request ID."
+        "Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches; do not list campaigns in prose. To set up an advertiser, use open_advertisers_page intent: \"add\" instead. A draft's go-live review is open_campaign_receipt. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenCampaignsPageResult], await self._request_with_response("open_campaigns_page", input, account_id=account_id, timeout=timeout))
 
     async def open_canvas_page(self, input: models.OpenCanvasPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCanvasPageResult:
