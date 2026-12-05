@@ -17064,25 +17064,33 @@ class SaveCampaignResultActionCreated(TypedDict):
     deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
     mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
     action: Literal["created"]
-    nextStep: NotRequired[SaveCampaignResultActionCreatedNextStepStatusReady | SaveCampaignResultActionCreatedNextStepStatusNeedsInput | SaveCampaignResultActionCreatedNextStepStatusWholesaleCatalogue]
+    nextStep: NotRequired[SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevision | SaveCampaignResultActionCreatedNextStepStatusReadyToolSaveBuyerRfp | SaveCampaignResultActionCreatedNextStepStatusNeedsInput | SaveCampaignResultActionCreatedNextStepStatusWholesaleCatalogue]
 
 class SaveCampaignResultActionCreatedNextStepStatusNeedsInput(TypedDict):
     status: Literal["needs_input"]
     needs: list[SaveCampaignResultActionCreatedNextStepStatusNeedsInputNeedsItem]
-    leadsTo: Literal["request_proposals"]
+    leadsTo: Literal["request_proposals", "save_buyer_rfp"]
 
 class SaveCampaignResultActionCreatedNextStepStatusNeedsInputNeedsItem(TypedDict):
     what: Literal["market", "seller_choice"]
     tool: Literal["save_campaign", "request_proposals"]
 
-class SaveCampaignResultActionCreatedNextStepStatusReady(TypedDict):
+class SaveCampaignResultActionCreatedNextStepStatusReadyToolSaveBuyerRfp(TypedDict):
+    status: Literal["ready"]
+    tool: Literal["save_buyer_rfp"]
+
+class SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevision(TypedDict):
     status: Literal["ready"]
     tool: Literal["request_proposals"]
-    arguments: SaveCampaignResultActionCreatedNextStepStatusReadyArguments
+    arguments: SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevisionArguments
 
-class SaveCampaignResultActionCreatedNextStepStatusReadyArguments(TypedDict):
+SaveCampaignResultActionCreatedNextStepStatusReady: TypeAlias = SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevision
+
+class SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevisionArguments(TypedDict):
     campaignId: str
     expectedCampaignRevision: float
+
+SaveCampaignResultActionCreatedNextStepStatusReadyArguments: TypeAlias = SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevisionArguments
 
 class SaveCampaignResultActionCreatedNextStepStatusWholesaleCatalogue(TypedDict):
     status: Literal["wholesale_catalogue"]

@@ -28474,23 +28474,21 @@ export type SaveCampaignResponses = {
                     campaignId: string;
                     expectedCampaignRevision: number;
                 };
-                needs?: never;
-                leadsTo?: never;
+            } | {
+                status: 'ready';
+                tool: 'save_buyer_rfp';
+                arguments?: never;
             } | {
                 status: 'needs_input';
                 needs: Array<{
                     what: 'market' | 'seller_choice';
                     tool: 'save_campaign' | 'request_proposals';
                 }>;
-                leadsTo: 'request_proposals';
-                tool?: never;
-                arguments?: never;
+                leadsTo: 'request_proposals' | 'save_buyer_rfp';
             } | {
                 status: 'wholesale_catalogue';
                 tool: 'search';
                 leadsTo: 'save_media_buy';
-                arguments?: never;
-                needs?: never;
             };
             [key: string]: SaveCampaignSuccessValue | SaveCampaignSuccessServerTime | SaveCampaignSuccessCampaign | SaveCampaignSuccessPartialWrite | SaveCampaignSuccessPriorSteps | SaveCampaignSuccessTakenOver | SaveCampaignSuccessMembership | SaveCampaignSuccessExecution | SaveCampaignSuccessWarnings | SaveCampaignSuccessSkippedSellerAccountIds | SaveCampaignSuccessPropertyListAttachment | SaveCampaignSuccessPropertyListClear | SaveCampaignSuccessCampaignPropertyLists | SaveCampaignSuccessCreativeResync | SaveCampaignSuccessDeprecationNotice | SaveCampaignSuccessMediaBuys | 'created' | {
                 status: 'ready';
@@ -28499,23 +28497,21 @@ export type SaveCampaignResponses = {
                     campaignId: string;
                     expectedCampaignRevision: number;
                 };
-                needs?: never;
-                leadsTo?: never;
+            } | {
+                status: 'ready';
+                tool: 'save_buyer_rfp';
+                arguments?: never;
             } | {
                 status: 'needs_input';
                 needs: Array<{
                     what: 'market' | 'seller_choice';
                     tool: 'save_campaign' | 'request_proposals';
                 }>;
-                leadsTo: 'request_proposals';
-                tool?: never;
-                arguments?: never;
+                leadsTo: 'request_proposals' | 'save_buyer_rfp';
             } | {
                 status: 'wholesale_catalogue';
                 tool: 'search';
                 leadsTo: 'save_media_buy';
-                arguments?: never;
-                needs?: never;
             } | undefined;
         } | {
             serverTime?: SaveCampaignSuccessServerTime;

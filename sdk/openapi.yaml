@@ -58324,30 +58324,43 @@ paths:
                             const: created
                           nextStep:
                             oneOf:
-                              - type: object
-                                properties:
-                                  status:
-                                    type: string
-                                    const: ready
-                                  tool:
-                                    type: string
-                                    const: request_proposals
-                                  arguments:
-                                    type: object
+                              - oneOf:
+                                  - type: object
                                     properties:
-                                      campaignId:
+                                      status:
                                         type: string
-                                      expectedCampaignRevision:
-                                        type: number
+                                        const: ready
+                                      tool:
+                                        type: string
+                                        const: request_proposals
+                                      arguments:
+                                        type: object
+                                        properties:
+                                          campaignId:
+                                            type: string
+                                          expectedCampaignRevision:
+                                            type: number
+                                        required:
+                                          - campaignId
+                                          - expectedCampaignRevision
+                                        additionalProperties: false
                                     required:
-                                      - campaignId
-                                      - expectedCampaignRevision
+                                      - status
+                                      - tool
+                                      - arguments
                                     additionalProperties: false
-                                required:
-                                  - status
-                                  - tool
-                                  - arguments
-                                additionalProperties: false
+                                  - type: object
+                                    properties:
+                                      status:
+                                        type: string
+                                        const: ready
+                                      tool:
+                                        type: string
+                                        const: save_buyer_rfp
+                                    required:
+                                      - status
+                                      - tool
+                                    additionalProperties: false
                               - type: object
                                 properties:
                                   status:
@@ -58375,7 +58388,9 @@ paths:
                                       additionalProperties: false
                                   leadsTo:
                                     type: string
-                                    const: request_proposals
+                                    enum:
+                                      - request_proposals
+                                      - save_buyer_rfp
                                 required:
                                   - status
                                   - needs
