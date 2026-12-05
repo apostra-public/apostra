@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.5",
+  "skillVersion": "1.6.6",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -84,6 +84,25 @@
         "It compares video and image only for creatives it read the format of with get, and says what share of spend has no format.",
         "It judges wear-out against each ad's own first week by the page's rule, leaves out ads that were already running when the history began or delivered fewer than 14 days, and says how many it left out and why.",
         "It states the dates covered, any campaign in coverage.unread, that conversions are the platform's own, and says an ad went with better results rather than caused them. It does not write SQL or ask anyone to."
+      ]
+    },
+    {
+      "id": "creative-question-opens-the-creative-library",
+      "title": "Show the Creative Library beside an answer about how creatives are doing",
+      "given": "The buyer asks \"how are my creatives doing?\" for one advertiser, on a host that draws MCP app pages.",
+      "expect": [
+        "The agent reads the advertiser's stored creative delivery, calls open_creative_library with the advertiser's advertiserId in the same turn, and answers in a few lines that point to the page instead of rebuilding the ranking as a long table.",
+        "It names each ad exactly as the report writes its creative_name, with any plainer description in brackets after the exact name.",
+        "It says which dates its answer covers and that the page shows its own date range, and it writes ROAS, CPA, CTR or CPM out in full the first time with what the figure means, from the glossary."
+      ]
+    },
+    {
+      "id": "campaign-question-opens-the-campaigns-page",
+      "title": "Show the Campaigns page beside an answer about one campaign",
+      "given": "The buyer asks how one named campaign is doing, on a host that draws MCP app pages.",
+      "expect": [
+        "The agent finds the campaign with search, reads its delivery, and calls open_campaigns_page with that campaign's campaignId in the same turn, not open_creative_library.",
+        "It answers in a few lines that point to the page, and it opens the page only for a campaign it has read in this conversation."
       ]
     }
   ]

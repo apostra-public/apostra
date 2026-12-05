@@ -2,7 +2,7 @@
   "schemaVersion": "3.0",
   "id": "manage-a-campaign",
   "name": "Manage a Campaign",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "description": "Review delivery and safely update, launch, pause, or archive an existing buyer campaign.",
   "steward": {
     "owner": "bokelley"
@@ -57,7 +57,9 @@
       "save_creative_collection",
       "upload_creative_asset",
       "test_creative_macros",
-      "save_ask"
+      "save_ask",
+      "open_creative_library",
+      "open_campaigns_page"
     ]
   },
   "documentation": [
@@ -71,7 +73,8 @@
     "mintlify/v3/landing-page-macros.mdx",
     "mintlify/v3/auto-tagged-links.mdx",
     "mintlify/v3/per-ad-delivery.mdx",
-    "mintlify/v3/creative-delivery-by-day.mdx"
+    "mintlify/v3/creative-delivery-by-day.mdx",
+    "mintlify/v3/glossary.mdx"
   ],
   "evaluation": {
     "acceptance": {
@@ -84,7 +87,9 @@
         "per-ad-question-on-meta-campaign",
         "per-ad-question-on-tiktok-campaign",
         "campaign-status-question-covers-every-phase",
-        "which-ads-worked-across-history"
+        "which-ads-worked-across-history",
+        "creative-question-opens-the-creative-library",
+        "campaign-question-opens-the-campaigns-page"
       ]
     },
     "executableAcceptance": {
@@ -93,7 +98,7 @@
       "scenarioContract": "deterministic-v3-tool-v1"
     },
     "telemetry": {
-      "correlationSkillId": "manage-a-campaign@1.6.5",
+      "correlationSkillId": "manage-a-campaign@1.6.6",
       "outcomeSignals": [
         "workflow_terminal_state",
         "scenario_assertion_results",
