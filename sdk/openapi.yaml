@@ -40879,8 +40879,9 @@ paths:
                   type: string
                 include:
                   description: >-
-                    setup (buyer accounts only) adds the setup checklist and a page of sellers, each with its next step
-                    as a tool call. pendingOperations (seller accounts only) adds what is waiting on someone.
+                    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a
+                    page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is
+                    waiting on someone.
                   maxItems: 2
                   type: array
                   items:
@@ -41275,153 +41276,22 @@ paths:
                           - usableForBuying
                         additionalProperties: {}
                       setup:
-                        type: object
-                        properties:
-                          checks:
-                            type: array
-                            items:
-                              type: object
-                              properties:
-                                id:
-                                  type: string
-                                name:
-                                  type: string
-                                description:
-                                  type: string
-                                status:
-                                  type: string
-                                  enum:
-                                    - complete
-                                    - missing
-                                    - blocked
-                                isBlocker:
-                                  type: boolean
-                                action:
-                                  $ref: '#/components/schemas/get_status_success_SetupChecksItemAction'
-                                actionLabel:
-                                  type:
-                                    - string
-                                    - 'null'
-                              required:
-                                - id
-                                - name
-                                - description
-                                - status
-                                - isBlocker
-                                - action
-                                - actionLabel
-                              additionalProperties: {}
-                          sellers:
-                            type: object
-                            properties:
-                              total:
-                                type: integer
-                                minimum: 0
-                                maximum: 9007199254740991
-                              returned:
-                                type: integer
-                                minimum: 0
-                                maximum: 9007199254740991
-                              truncated:
-                                type: boolean
-                              nextCursor:
-                                type: string
-                              results:
-                                type: array
-                                items:
-                                  type: object
-                                  properties:
-                                    sellerAccountId:
-                                      description: >-
-                                        The seller Account id: the Account that owns this seller. Send it as
-                                        sellerAccountId.
-                                      $ref: '#/components/schemas/get_status_success_SetupSellersResultsItemSellerAccountId'
-                                    name:
-                                      type: string
-                                    providerType:
-                                      type:
-                                        - string
-                                        - 'null'
-                                    billingRoute:
-                                      type: string
-                                      enum:
-                                        - direct
-                                        - interchange
-                                    status:
-                                      type: string
-                                      enum:
-                                        - ready
-                                        - seller_unavailable
-                                        - needs_connection
-                                        - needs_account_selection
-                                        - needs_advertiser_mapping
-                                        - needs_commercial_setup
-                                        - platform_blocked
-                                    canBuy:
-                                      type: boolean
-                                    reason:
-                                      type: string
-                                    action:
-                                      $ref: '#/components/schemas/get_status_success_SetupSellersResultsItemAction'
-                                    actionLabel:
-                                      type:
-                                        - string
-                                        - 'null'
-                                  required:
-                                    - name
-                                    - providerType
-                                    - billingRoute
-                                    - status
-                                    - canBuy
-                                    - reason
-                                    - action
-                                    - actionLabel
-                                  additionalProperties: {}
-                            required:
-                              - total
-                              - returned
-                              - truncated
-                              - results
-                            additionalProperties: {}
-                          commercial:
-                            type: object
-                            properties:
-                              billingDetailsComplete:
-                                type: boolean
-                              missing:
-                                type: array
-                                items:
-                                  type: string
-                                  enum:
-                                    - TOS
-                                    - STANDARD_RATE_CARD
-                                    - BILLING_DETAILS
-                            required:
-                              - billingDetailsComplete
-                              - missing
-                            additionalProperties: {}
-                          firstCampaign:
-                            anyOf:
-                              - type: object
-                                properties:
-                                  launched:
-                                    type: boolean
-                                  action:
-                                    $ref: '#/components/schemas/get_status_success_SetupFirstCampaignAction'
-                                required:
-                                  - launched
-                                  - action
-                                additionalProperties: {}
-                              - type: 'null'
-                          billingCompany:
-                            type: string
-                        required:
-                          - checks
-                          - sellers
-                          - commercial
-                          - firstCampaign
-                          - billingCompany
-                        additionalProperties: {}
+                        anyOf:
+                          - $ref: '#/components/schemas/get_status_success_BuyerSetup'
+                          - $ref: '#/components/schemas/get_status_success_ListingSetup'
+                      unavailableIncludes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            include:
+                              type: string
+                            reason:
+                              type: string
+                          required:
+                            - include
+                            - reason
+                          additionalProperties: false
                       agent:
                         anyOf:
                           - type: object
@@ -130698,6 +130568,206 @@ components:
         - dataThrough
         - observedAt
       additionalProperties: false
+    get_status_success_BuyerSetup:
+      type: object
+      properties:
+        checks:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              description:
+                type: string
+              status:
+                type: string
+                enum:
+                  - complete
+                  - missing
+                  - blocked
+              isBlocker:
+                type: boolean
+              action:
+                $ref: '#/components/schemas/get_status_success_BuyerSetupChecksItemAction'
+              actionLabel:
+                type:
+                  - string
+                  - 'null'
+            required:
+              - id
+              - name
+              - description
+              - status
+              - isBlocker
+              - action
+              - actionLabel
+            additionalProperties: {}
+        sellers:
+          type: object
+          properties:
+            total:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            returned:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            truncated:
+              type: boolean
+            nextCursor:
+              type: string
+            results:
+              type: array
+              items:
+                type: object
+                properties:
+                  sellerAccountId:
+                    description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
+                    $ref: '#/components/schemas/get_status_success_BuyerSetupSellersResultsItemSellerAccountId'
+                  name:
+                    type: string
+                  providerType:
+                    type:
+                      - string
+                      - 'null'
+                  billingRoute:
+                    type: string
+                    enum:
+                      - direct
+                      - interchange
+                  status:
+                    type: string
+                    enum:
+                      - ready
+                      - seller_unavailable
+                      - needs_connection
+                      - needs_account_selection
+                      - needs_advertiser_mapping
+                      - needs_commercial_setup
+                      - platform_blocked
+                  canBuy:
+                    type: boolean
+                  reason:
+                    type: string
+                  action:
+                    $ref: '#/components/schemas/get_status_success_BuyerSetupSellersResultsItemAction'
+                  actionLabel:
+                    type:
+                      - string
+                      - 'null'
+                required:
+                  - name
+                  - providerType
+                  - billingRoute
+                  - status
+                  - canBuy
+                  - reason
+                  - action
+                  - actionLabel
+                additionalProperties: {}
+          required:
+            - total
+            - returned
+            - truncated
+            - results
+          additionalProperties: {}
+        commercial:
+          type: object
+          properties:
+            billingDetailsComplete:
+              type: boolean
+            missing:
+              type: array
+              items:
+                type: string
+                enum:
+                  - TOS
+                  - STANDARD_RATE_CARD
+                  - BILLING_DETAILS
+          required:
+            - billingDetailsComplete
+            - missing
+          additionalProperties: {}
+        firstCampaign:
+          anyOf:
+            - type: object
+              properties:
+                launched:
+                  type: boolean
+                action:
+                  $ref: '#/components/schemas/get_status_success_BuyerSetupFirstCampaignAction'
+              required:
+                - launched
+                - action
+              additionalProperties: {}
+            - type: 'null'
+        billingCompany:
+          type: string
+      required:
+        - checks
+        - sellers
+        - commercial
+        - firstCampaign
+        - billingCompany
+      additionalProperties: {}
+    get_status_success_ListingSetup:
+      type: object
+      properties:
+        steps:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              description:
+                type: string
+              status:
+                type: string
+                enum:
+                  - complete
+                  - missing
+                  - blocked
+              isBlocker:
+                type: boolean
+              action:
+                anyOf:
+                  - type: object
+                    properties:
+                      tool:
+                        type: string
+                      arguments:
+                        type: object
+                        propertyNames:
+                          type: string
+                        additionalProperties: {}
+                    required:
+                      - tool
+                      - arguments
+                    additionalProperties: false
+                  - type: 'null'
+              actionLabel:
+                type:
+                  - string
+                  - 'null'
+            required:
+              - id
+              - name
+              - description
+              - status
+              - isBlocker
+              - action
+              - actionLabel
+            additionalProperties: {}
+      required:
+        - steps
+      additionalProperties: {}
     get_status_success_DestinationsReadyDestinationsItemSellerAccountId:
       type: integer
       exclusiveMinimum: 0
@@ -130732,58 +130802,6 @@ components:
       required:
         - id
       additionalProperties: {}
-    get_status_success_SetupChecksItemAction:
-      anyOf:
-        - type: object
-          properties:
-            tool:
-              type: string
-            arguments:
-              type: object
-              propertyNames:
-                type: string
-              additionalProperties: {}
-          required:
-            - tool
-            - arguments
-          additionalProperties: false
-        - type: 'null'
-    get_status_success_SetupSellersResultsItemSellerAccountId:
-      type: integer
-      exclusiveMinimum: 0
-      maximum: 9007199254740991
-    get_status_success_SetupSellersResultsItemAction:
-      anyOf:
-        - type: object
-          properties:
-            tool:
-              type: string
-            arguments:
-              type: object
-              propertyNames:
-                type: string
-              additionalProperties: {}
-          required:
-            - tool
-            - arguments
-          additionalProperties: false
-        - type: 'null'
-    get_status_success_SetupFirstCampaignAction:
-      anyOf:
-        - type: object
-          properties:
-            tool:
-              type: string
-            arguments:
-              type: object
-              propertyNames:
-                type: string
-              additionalProperties: {}
-          required:
-            - tool
-            - arguments
-          additionalProperties: false
-        - type: 'null'
     get_status_success_NextActionsItemArguments:
       type: object
       propertyNames:
@@ -130830,6 +130848,58 @@ components:
           - type: array
             items:
               type: string
+    get_status_success_BuyerSetupChecksItemAction:
+      anyOf:
+        - type: object
+          properties:
+            tool:
+              type: string
+            arguments:
+              type: object
+              propertyNames:
+                type: string
+              additionalProperties: {}
+          required:
+            - tool
+            - arguments
+          additionalProperties: false
+        - type: 'null'
+    get_status_success_BuyerSetupSellersResultsItemSellerAccountId:
+      type: integer
+      exclusiveMinimum: 0
+      maximum: 9007199254740991
+    get_status_success_BuyerSetupSellersResultsItemAction:
+      anyOf:
+        - type: object
+          properties:
+            tool:
+              type: string
+            arguments:
+              type: object
+              propertyNames:
+                type: string
+              additionalProperties: {}
+          required:
+            - tool
+            - arguments
+          additionalProperties: false
+        - type: 'null'
+    get_status_success_BuyerSetupFirstCampaignAction:
+      anyOf:
+        - type: object
+          properties:
+            tool:
+              type: string
+            arguments:
+              type: object
+              propertyNames:
+                type: string
+              additionalProperties: {}
+          required:
+            - tool
+            - arguments
+          additionalProperties: false
+        - type: 'null'
     log_event_request_EventsItemUserMatchExt:
       type: object
       propertyNames:

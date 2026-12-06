@@ -12704,7 +12704,7 @@ export type GetStatusData = {
          */
         cursor?: string;
         /**
-         * setup (buyer accounts only) adds the setup checklist and a page of sellers, each with its next step as a tool call. pendingOperations (seller accounts only) adds what is waiting on someone.
+         * setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone.
          */
         include?: Array<'setup' | 'pendingOperations'>;
         /**
@@ -12924,52 +12924,11 @@ export type GetStatusResponses = {
                 usableForBuying: boolean;
                 [key: string]: unknown;
             };
-            setup?: {
-                checks: Array<{
-                    id: string;
-                    name: string;
-                    description: string;
-                    status: 'complete' | 'missing' | 'blocked';
-                    isBlocker: boolean;
-                    action: GetStatusSuccessSetupChecksItemAction;
-                    actionLabel: string | null;
-                    [key: string]: unknown;
-                }>;
-                sellers: {
-                    total: number;
-                    returned: number;
-                    truncated: boolean;
-                    nextCursor?: string;
-                    results: Array<{
-                        /**
-                         * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
-                         */
-                        sellerAccountId?: GetStatusSuccessSetupSellersResultsItemSellerAccountId;
-                        name: string;
-                        providerType: string | null;
-                        billingRoute: 'direct' | 'interchange';
-                        status: 'ready' | 'seller_unavailable' | 'needs_connection' | 'needs_account_selection' | 'needs_advertiser_mapping' | 'needs_commercial_setup' | 'platform_blocked';
-                        canBuy: boolean;
-                        reason: string;
-                        action: GetStatusSuccessSetupSellersResultsItemAction;
-                        actionLabel: string | null;
-                        [key: string]: unknown;
-                    }>;
-                    [key: string]: unknown;
-                };
-                commercial: {
-                    billingDetailsComplete: boolean;
-                    missing: Array<'TOS' | 'STANDARD_RATE_CARD' | 'BILLING_DETAILS'>;
-                    [key: string]: unknown;
-                };
-                firstCampaign: {
-                    launched: boolean;
-                    action: GetStatusSuccessSetupFirstCampaignAction;
-                    [key: string]: unknown;
-                } | null;
-                billingCompany: string;
-                [key: string]: unknown;
-            };
+            setup?: GetStatusSuccessBuyerSetup | GetStatusSuccessListingSetup;
+            unavailableIncludes?: Array<{
+                include: string;
+                reason: string;
+            }>;
             agent?: {
                 principalId: string;
                 displayName: string;
@@ -13235,7 +13194,96 @@ export type GetStatusSuccessAgentsResultsItemStuckOnNextActionArguments = {
     [key: string]: string | boolean | Array<string>;
 };
 
+export type GetStatusSuccessBuyerSetup = {
+    checks: Array<{
+        id: string;
+        name: string;
+        description: string;
+        status: 'complete' | 'missing' | 'blocked';
+        isBlocker: boolean;
+        action: GetStatusSuccessBuyerSetupChecksItemAction;
+        actionLabel: string | null;
+        [key: string]: unknown;
+    }>;
+    sellers: {
+        total: number;
+        returned: number;
+        truncated: boolean;
+        nextCursor?: string;
+        results: Array<{
+            /**
+             * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
+             */
+            sellerAccountId?: GetStatusSuccessBuyerSetupSellersResultsItemSellerAccountId;
+            name: string;
+            providerType: string | null;
+            billingRoute: 'direct' | 'interchange';
+            status: 'ready' | 'seller_unavailable' | 'needs_connection' | 'needs_account_selection' | 'needs_advertiser_mapping' | 'needs_commercial_setup' | 'platform_blocked';
+            canBuy: boolean;
+            reason: string;
+            action: GetStatusSuccessBuyerSetupSellersResultsItemAction;
+            actionLabel: string | null;
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    commercial: {
+        billingDetailsComplete: boolean;
+        missing: Array<'TOS' | 'STANDARD_RATE_CARD' | 'BILLING_DETAILS'>;
+        [key: string]: unknown;
+    };
+    firstCampaign: {
+        launched: boolean;
+        action: GetStatusSuccessBuyerSetupFirstCampaignAction;
+        [key: string]: unknown;
+    } | null;
+    billingCompany: string;
+    [key: string]: unknown;
+};
+
+export type GetStatusSuccessBuyerSetupChecksItemAction = {
+    tool: string;
+    arguments: {
+        [key: string]: unknown;
+    };
+} | null;
+
+export type GetStatusSuccessBuyerSetupFirstCampaignAction = {
+    tool: string;
+    arguments: {
+        [key: string]: unknown;
+    };
+} | null;
+
+export type GetStatusSuccessBuyerSetupSellersResultsItemAction = {
+    tool: string;
+    arguments: {
+        [key: string]: unknown;
+    };
+} | null;
+
+export type GetStatusSuccessBuyerSetupSellersResultsItemSellerAccountId = number;
+
 export type GetStatusSuccessDestinationsReadyDestinationsItemSellerAccountId = number;
+
+export type GetStatusSuccessListingSetup = {
+    steps: Array<{
+        id: string;
+        name: string;
+        description: string;
+        status: 'complete' | 'missing' | 'blocked';
+        isBlocker: boolean;
+        action: {
+            tool: string;
+            arguments: {
+                [key: string]: unknown;
+            };
+        } | null;
+        actionLabel: string | null;
+        [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+};
 
 export type GetStatusSuccessNextActionsItemArguments = {
     [key: string]: string | boolean | Array<string>;
@@ -13253,28 +13301,13 @@ export type GetStatusSuccessOperatorIdentitySuggestedOperatorUnit = {
     [key: string]: unknown;
 };
 
-export type GetStatusSuccessSetupChecksItemAction = {
-    tool: string;
-    arguments: {
-        [key: string]: unknown;
-    };
-} | null;
+export type GetStatusSuccessSetupChecksItemAction = GetStatusSuccessBuyerSetupChecksItemAction;
 
-export type GetStatusSuccessSetupFirstCampaignAction = {
-    tool: string;
-    arguments: {
-        [key: string]: unknown;
-    };
-} | null;
+export type GetStatusSuccessSetupFirstCampaignAction = GetStatusSuccessBuyerSetupFirstCampaignAction;
 
-export type GetStatusSuccessSetupSellersResultsItemAction = {
-    tool: string;
-    arguments: {
-        [key: string]: unknown;
-    };
-} | null;
+export type GetStatusSuccessSetupSellersResultsItemAction = GetStatusSuccessBuyerSetupSellersResultsItemAction;
 
-export type GetStatusSuccessSetupSellersResultsItemSellerAccountId = number;
+export type GetStatusSuccessSetupSellersResultsItemSellerAccountId = GetStatusSuccessBuyerSetupSellersResultsItemSellerAccountId;
 
 export type GetSuccessAccounts = Array<{
     id: number;

@@ -8944,7 +8944,7 @@ class GetStatusInput(TypedDict):
     cursor: NotRequired[str]
     '\n    accounts.nextCursor\n    '
     include: NotRequired[list[Literal["setup", "pendingOperations"]]]
-    '\n    setup (buyer accounts only) adds the setup checklist and a page of sellers, each with its next step as a tool call. pendingOperations (seller accounts only) adds what is waiting on someone.\n    '
+    '\n    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone.\n    '
     manualWorkTake: NotRequired[int]
     '\n    With include pendingOperations: manual source work items to return, 1 to 200. Default 200.\n    '
     manualWorkSkip: NotRequired[int]
@@ -8982,7 +8982,8 @@ class GetStatusResult(TypedDict):
     canBuyAnywhere: NotRequired[bool]
     destinations: NotRequired[GetStatusResultDestinations]
     operatorIdentity: NotRequired[GetStatusResultOperatorIdentity]
-    setup: NotRequired[GetStatusResultSetup]
+    setup: NotRequired[GetStatusSuccessBuyerSetup | GetStatusSuccessListingSetup]
+    unavailableIncludes: NotRequired[list[GetStatusResultUnavailableIncludesItem]]
     agent: NotRequired[GetStatusResultAgentValue | None]
     creativeHistory: NotRequired[GetStatusResultCreativeHistory]
     '\n    Summary of the account\'s creative history; absent when the switch is off or there is none.\n    '
@@ -9288,48 +9289,9 @@ class GetStatusResultSettingsSectionsItem(TypedDict):
     id: Literal["accounts", "billing", "team", "operating-mode", "account-config", "seller-history-co-op", "sso", "messaging-apps", "connections", "integrations", "api-keys", "support", "organization-accounts", "organization-domains", "organization-members", "organization-billing-contract", "organization-api-keys", "danger-zone"]
     scope: Literal["account", "organization"]
 
-class GetStatusResultSetup(TypedDict):
-    checks: list[GetStatusResultSetupChecksItem]
-    sellers: GetStatusResultSetupSellers
-    commercial: GetStatusResultSetupCommercial
-    firstCampaign: GetStatusResultSetupFirstCampaignValue | None
-    billingCompany: str
-
-class GetStatusResultSetupChecksItem(TypedDict):
-    id: str
-    name: str
-    description: str
-    status: Literal["complete", "missing", "blocked"]
-    isBlocker: bool
-    action: GetStatusSuccessSetupChecksItemAction
-    actionLabel: str | None
-
-class GetStatusResultSetupCommercial(TypedDict):
-    billingDetailsComplete: bool
-    missing: list[Literal["TOS", "STANDARD_RATE_CARD", "BILLING_DETAILS"]]
-
-class GetStatusResultSetupFirstCampaignValue(TypedDict):
-    launched: bool
-    action: GetStatusSuccessSetupFirstCampaignAction
-
-class GetStatusResultSetupSellers(TypedDict):
-    total: int
-    returned: int
-    truncated: bool
-    nextCursor: NotRequired[str]
-    results: list[GetStatusResultSetupSellersResultsItem]
-
-class GetStatusResultSetupSellersResultsItem(TypedDict):
-    sellerAccountId: NotRequired[GetStatusSuccessSetupSellersResultsItemSellerAccountId]
-    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
-    name: str
-    providerType: str | None
-    billingRoute: Literal["direct", "interchange"]
-    status: Literal["ready", "seller_unavailable", "needs_connection", "needs_account_selection", "needs_advertiser_mapping", "needs_commercial_setup", "platform_blocked"]
-    canBuy: bool
+class GetStatusResultUnavailableIncludesItem(TypedDict):
+    include: str
     reason: str
-    action: GetStatusSuccessSetupSellersResultsItemAction
-    actionLabel: str | None
 
 GetStatusSuccessAgentsResultsItemFinalStage: TypeAlias = Literal["built", "connected", "tested", "certified", "listed"]
 
@@ -9339,7 +9301,98 @@ GetStatusSuccessAgentsResultsItemStage: TypeAlias = Literal["built", "connected"
 
 GetStatusSuccessAgentsResultsItemStuckOnNextActionArguments: TypeAlias = dict[str, str | bool | list[str]]
 
+class GetStatusSuccessBuyerSetup(TypedDict):
+    checks: list[GetStatusSuccessBuyerSetupChecksItem]
+    sellers: GetStatusSuccessBuyerSetupSellers
+    commercial: GetStatusSuccessBuyerSetupCommercial
+    firstCampaign: GetStatusSuccessBuyerSetupFirstCampaignValue | None
+    billingCompany: str
+
+GetStatusResultSetup: TypeAlias = GetStatusSuccessBuyerSetup
+
+class GetStatusSuccessBuyerSetupChecksItem(TypedDict):
+    id: str
+    name: str
+    description: str
+    status: Literal["complete", "missing", "blocked"]
+    isBlocker: bool
+    action: GetStatusSuccessBuyerSetupChecksItemAction
+    actionLabel: str | None
+
+GetStatusResultSetupChecksItem: TypeAlias = GetStatusSuccessBuyerSetupChecksItem
+
+class GetStatusSuccessBuyerSetupChecksItemActionValue(TypedDict):
+    tool: str
+    arguments: dict[str, JsonValue]
+
+GetStatusSuccessBuyerSetupChecksItemAction: TypeAlias = "GetStatusSuccessBuyerSetupChecksItemActionValue | None"
+
+class GetStatusSuccessBuyerSetupCommercial(TypedDict):
+    billingDetailsComplete: bool
+    missing: list[Literal["TOS", "STANDARD_RATE_CARD", "BILLING_DETAILS"]]
+
+GetStatusResultSetupCommercial: TypeAlias = GetStatusSuccessBuyerSetupCommercial
+
+class GetStatusSuccessBuyerSetupFirstCampaignActionValue(TypedDict):
+    tool: str
+    arguments: dict[str, JsonValue]
+
+GetStatusSuccessBuyerSetupFirstCampaignAction: TypeAlias = "GetStatusSuccessBuyerSetupFirstCampaignActionValue | None"
+
+class GetStatusSuccessBuyerSetupFirstCampaignValue(TypedDict):
+    launched: bool
+    action: GetStatusSuccessBuyerSetupFirstCampaignAction
+
+GetStatusResultSetupFirstCampaignValue: TypeAlias = GetStatusSuccessBuyerSetupFirstCampaignValue
+
+class GetStatusSuccessBuyerSetupSellers(TypedDict):
+    total: int
+    returned: int
+    truncated: bool
+    nextCursor: NotRequired[str]
+    results: list[GetStatusSuccessBuyerSetupSellersResultsItem]
+
+GetStatusResultSetupSellers: TypeAlias = GetStatusSuccessBuyerSetupSellers
+
+class GetStatusSuccessBuyerSetupSellersResultsItem(TypedDict):
+    sellerAccountId: NotRequired[GetStatusSuccessBuyerSetupSellersResultsItemSellerAccountId]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+    name: str
+    providerType: str | None
+    billingRoute: Literal["direct", "interchange"]
+    status: Literal["ready", "seller_unavailable", "needs_connection", "needs_account_selection", "needs_advertiser_mapping", "needs_commercial_setup", "platform_blocked"]
+    canBuy: bool
+    reason: str
+    action: GetStatusSuccessBuyerSetupSellersResultsItemAction
+    actionLabel: str | None
+
+GetStatusResultSetupSellersResultsItem: TypeAlias = GetStatusSuccessBuyerSetupSellersResultsItem
+
+class GetStatusSuccessBuyerSetupSellersResultsItemActionValue(TypedDict):
+    tool: str
+    arguments: dict[str, JsonValue]
+
+GetStatusSuccessBuyerSetupSellersResultsItemAction: TypeAlias = "GetStatusSuccessBuyerSetupSellersResultsItemActionValue | None"
+
+GetStatusSuccessBuyerSetupSellersResultsItemSellerAccountId: TypeAlias = int
+
 GetStatusSuccessDestinationsReadyDestinationsItemSellerAccountId: TypeAlias = int
+
+class GetStatusSuccessListingSetup(TypedDict):
+    steps: list[GetStatusSuccessListingSetupStepsItem]
+
+class GetStatusSuccessListingSetupStepsItem(TypedDict):
+    id: str
+    name: str
+    description: str
+    status: Literal["complete", "missing", "blocked"]
+    isBlocker: bool
+    action: GetStatusSuccessListingSetupStepsItemActionValue | None
+    actionLabel: str | None
+
+class GetStatusSuccessListingSetupStepsItemActionValue(TypedDict):
+    tool: str
+    arguments: dict[str, JsonValue]
 
 GetStatusSuccessNextActionsItemArguments: TypeAlias = dict[str, str | bool | list[str]]
 
@@ -9353,25 +9406,11 @@ class GetStatusSuccessOperatorIdentitySuggestedOperatorUnit(TypedDict):
     id: str
     name: NotRequired[str]
 
-class GetStatusSuccessSetupChecksItemActionValue(TypedDict):
-    tool: str
-    arguments: dict[str, JsonValue]
+GetStatusSuccessSetupChecksItemActionValue: TypeAlias = GetStatusSuccessBuyerSetupChecksItemActionValue
 
-GetStatusSuccessSetupChecksItemAction: TypeAlias = "GetStatusSuccessSetupChecksItemActionValue | None"
+GetStatusSuccessSetupFirstCampaignActionValue: TypeAlias = GetStatusSuccessBuyerSetupFirstCampaignActionValue
 
-class GetStatusSuccessSetupFirstCampaignActionValue(TypedDict):
-    tool: str
-    arguments: dict[str, JsonValue]
-
-GetStatusSuccessSetupFirstCampaignAction: TypeAlias = "GetStatusSuccessSetupFirstCampaignActionValue | None"
-
-class GetStatusSuccessSetupSellersResultsItemActionValue(TypedDict):
-    tool: str
-    arguments: dict[str, JsonValue]
-
-GetStatusSuccessSetupSellersResultsItemAction: TypeAlias = "GetStatusSuccessSetupSellersResultsItemActionValue | None"
-
-GetStatusSuccessSetupSellersResultsItemSellerAccountId: TypeAlias = int
+GetStatusSuccessSetupSellersResultsItemActionValue: TypeAlias = GetStatusSuccessBuyerSetupSellersResultsItemActionValue
 
 class GetSuccessAccountsItem(TypedDict):
     id: int
