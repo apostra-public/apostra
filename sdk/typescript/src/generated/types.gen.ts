@@ -47741,7 +47741,7 @@ export type SaveSessionData = {
          */
         sessionId: SaveSessionRequestSessionId;
         /**
-         * Idempotency key for a private note.
+         * Idempotency key for a private note or a run call.
          */
         clientRequestId?: SaveSessionRequestClientRequestId;
         /**
@@ -47777,6 +47777,27 @@ export type SaveSessionData = {
              */
             inSession: boolean;
         }>;
+        /**
+         * Steer a run as the signed-in person. Needs clientRequestId and no other change.
+         */
+        run?: {
+            /**
+             * A run id from a runs read.
+             */
+            runId: SaveSessionRequestRunRunId;
+            /**
+             * Told to the run as its next turn.
+             */
+            message?: string;
+            /**
+             * Answers the run's open question; needs message.
+             */
+            questionId?: SaveSessionRequestRunQuestionId;
+            /**
+             * Stops the run and the runs it started; sent alone.
+             */
+            stop?: true;
+        };
         /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
@@ -47864,6 +47885,10 @@ export type SaveSessionRequestClientRequestId = string;
 
 export type SaveSessionRequestParticipantsItemPrincipalId = string;
 
+export type SaveSessionRequestRunQuestionId = string;
+
+export type SaveSessionRequestRunRunId = string;
+
 export type SaveSessionRequestSessionId = string;
 
 export type SaveSessionRequestThroughEventId = string;
@@ -47891,6 +47916,32 @@ export type SaveSessionResponses = {
                 role: 'lead' | 'expert' | 'participant' | null;
                 addedAt: string;
             }>;
+            run?: {
+                call: 'message' | 'answer';
+                runId: string;
+                messageId: string;
+                to: {
+                    kind: 'run';
+                    runId: string;
+                };
+                delivery: 'queued';
+                runStatus: 'running' | 'waiting';
+                queuedAhead: number;
+                questionId: string | null;
+                status?: never;
+                stoppedRunIds?: never;
+            } | {
+                call: 'stop';
+                runId: string;
+                status: 'running' | 'waiting' | 'done' | 'stopped' | 'failed';
+                stoppedRunIds: Array<string>;
+                messageId?: never;
+                to?: never;
+                delivery?: never;
+                runStatus?: never;
+                queuedAhead?: never;
+                questionId?: never;
+            };
             [key: string]: unknown;
         };
         error: null;
