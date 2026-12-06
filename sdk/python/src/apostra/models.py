@@ -6869,6 +6869,8 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
     '\n    For a brand-folder Material, the item link, kind, publish date, duration, listen links and transcript state.\n    '
     salesMode: NotRequired[Literal["WHOLESALE", "COMPOSING", "BOTH"] | None]
     sandbox: NotRequired[bool]
+    creativeId: NotRequired[str]
+    '\n    On a creative_review work item, the creative under review (AdCP creative_id). The work item id is the immutable reviewRef, so match on this to find the review for a creative.\n    '
     renderEvidence: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectRenderEvidenceValue | None]
     '\n    Render evidence for a creative review, or null when rendering does not apply.\n    '
     targetingOverlay: NotRequired[dict[str, JsonValue]]

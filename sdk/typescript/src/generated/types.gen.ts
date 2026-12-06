@@ -11823,6 +11823,10 @@ export type GetResponses = {
                 salesMode?: 'WHOLESALE' | 'COMPOSING' | 'BOTH' | null;
                 sandbox?: boolean;
                 /**
+                 * On a creative_review work item, the creative under review (AdCP creative_id). The work item id is the immutable reviewRef, so match on this to find the review for a creative.
+                 */
+                creativeId?: string;
+                /**
                  * Render evidence for a creative review, or null when rendering does not apply.
                  */
                 renderEvidence?: {
