@@ -11687,7 +11687,9 @@ class OpenCreativeLibraryInput(TypedDict):
     campaignId: NotRequired[str]
     '\n    Campaign to focus within this advertiser Library.\n    '
     creativeId: NotRequired[str]
-    '\n    Exact Creative to focus within the campaign.\n    '
+    '\n    Exact Creative to focus. With no campaign, the ranking opens with it.\n    '
+    projectId: NotRequired[str]
+    '\n    Project to scope the ranking to, as the report\'s filters.projectId.\n    '
     assetId: NotRequired[str]
     '\n    Exact advertiser-owned asset to open in the Creative Library review.\n    '
     sessionId: NotRequired[str]
@@ -11727,6 +11729,8 @@ class OpenCreativeLibraryResultKindLibraryParams(TypedDict):
     campaignId: NotRequired[str]
     campaignName: NotRequired[str]
     creativeId: NotRequired[str]
+    projectId: NotRequired[str]
+    projectName: NotRequired[str]
     initialAction: NotRequired[Literal["upload", "compose"]]
     sessionId: NotRequired[str]
     creativeEnginesEligible: NotRequired[bool]
