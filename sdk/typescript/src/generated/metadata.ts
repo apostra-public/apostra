@@ -1809,7 +1809,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Change who is in a Buyer account Session: pass participants to add or remove people and agents or to change the lead (one per Session; the Apostra Assistant can lead). On a Seller account, record a private note: action record_note, sessionId, note, clientRequestId. Never messages a customer."
+    "summary": "Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
   },
   "save_signal": {
     "path": "/tools/save_signal",

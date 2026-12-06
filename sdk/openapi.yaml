@@ -78834,13 +78834,13 @@ paths:
     post:
       operationId: save_session
       summary: >-
-        Change who is in a Buyer account Session: pass participants to add or remove people and agents or to change the
-        lead (one per Session; the Apostra Assistant can lead). On a Seller account, record a private note: action
-        record_note, sessionId, note, clientRequestId. Never messages a customer.
+        Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with
+        runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action
+        record_note, note, clientRequestId). Never messages a customer.
       description: >-
-        Change who is in a Buyer account Session: pass participants to add or remove people and agents or to change the
-        lead (one per Session; the Apostra Assistant can lead). On a Seller account, record a private note: action
-        record_note, sessionId, note, clientRequestId. Never messages a customer.
+        Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with
+        runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action
+        record_note, note, clientRequestId). Never messages a customer.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -78873,7 +78873,7 @@ paths:
                   $ref: '#/components/schemas/save_session_request_SessionId'
                   type: string
                 clientRequestId:
-                  description: Idempotency key for a private note.
+                  description: Idempotency key for a private note or a run call.
                   $ref: '#/components/schemas/save_session_request_ClientRequestId'
                   type: string
                 note:
@@ -78931,6 +78931,28 @@ paths:
                       - kind
                       - inSession
                     additionalProperties: false
+                run:
+                  description: Steer a run as the signed-in person. Needs clientRequestId and no other change.
+                  type: object
+                  properties:
+                    runId:
+                      description: A run id from a runs read.
+                      $ref: '#/components/schemas/save_session_request_RunRunId'
+                    message:
+                      description: Told to the run as its next turn.
+                      type: string
+                      minLength: 1
+                      maxLength: 4000
+                    questionId:
+                      description: Answers the run's open question; needs message.
+                      $ref: '#/components/schemas/save_session_request_RunQuestionId'
+                    stop:
+                      description: Stops the run and the runs it started; sent alone.
+                      type: boolean
+                      const: true
+                  required:
+                    - runId
+                  additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -79032,6 +79054,82 @@ paths:
                             - role
                             - addedAt
                           additionalProperties: false
+                      run:
+                        anyOf:
+                          - type: object
+                            properties:
+                              call:
+                                type: string
+                                enum:
+                                  - message
+                                  - answer
+                              runId:
+                                type: string
+                              messageId:
+                                type: string
+                              to:
+                                type: object
+                                properties:
+                                  kind:
+                                    type: string
+                                    const: run
+                                  runId:
+                                    type: string
+                                required:
+                                  - kind
+                                  - runId
+                                additionalProperties: false
+                              delivery:
+                                type: string
+                                const: queued
+                              runStatus:
+                                type: string
+                                enum:
+                                  - running
+                                  - waiting
+                              queuedAhead:
+                                type: integer
+                                minimum: 0
+                                maximum: 9007199254740991
+                              questionId:
+                                type:
+                                  - string
+                                  - 'null'
+                            required:
+                              - call
+                              - runId
+                              - messageId
+                              - to
+                              - delivery
+                              - runStatus
+                              - queuedAhead
+                              - questionId
+                            additionalProperties: false
+                          - type: object
+                            properties:
+                              call:
+                                type: string
+                                const: stop
+                              runId:
+                                type: string
+                              status:
+                                type: string
+                                enum:
+                                  - running
+                                  - waiting
+                                  - done
+                                  - stopped
+                                  - failed
+                              stoppedRunIds:
+                                type: array
+                                items:
+                                  type: string
+                            required:
+                              - call
+                              - runId
+                              - status
+                              - stoppedRunIds
+                            additionalProperties: false
                     required:
                       - sessionId
                       - receipt
@@ -156283,6 +156381,14 @@ components:
       minLength: 1
       maxLength: 512
     save_session_request_ParticipantsItemPrincipalId:
+      type: string
+      minLength: 1
+      maxLength: 512
+    save_session_request_RunRunId:
+      type: string
+      minLength: 1
+      maxLength: 512
+    save_session_request_RunQuestionId:
       type: string
       minLength: 1
       maxLength: 512

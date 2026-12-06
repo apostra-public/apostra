@@ -1301,14 +1301,14 @@ export class Apostra extends Transport {
   /** Save Seller identity, capabilities, buyer-visible listing (mediaKit is a deprecated alias), one Distribution change, an admission, the intake hold, demo, or use-case stances. Send useCases in its own save_seller call. Apostra eligibility and Market Maker entitlements are read-only here. Returns the data together with response headers and request ID. */
   saveSellerWithResponse(input: SaveSellerInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveSellerResult>> { return this.requestDetailed("save_seller", input, options) }
   /**
-   * Change who is in a Buyer account Session: pass participants to add or remove people and agents or to change the lead (one per Session; the Apostra Assistant can lead). On a Seller account, record a private note: action record_note, sessionId, note, clientRequestId. Never messages a customer.
+   * Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer.
    *
    * @example
    * await client.saveSession(input, { idempotencyKey: 'stable-key' })
    */
   saveSession(input: SaveSessionInput, options: WriteRequestOptions): Promise<SaveSessionResult> { return this.request("save_session", input, options) }
 
-  /** Change who is in a Buyer account Session: pass participants to add or remove people and agents or to change the lead (one per Session; the Apostra Assistant can lead). On a Seller account, record a private note: action record_note, sessionId, note, clientRequestId. Never messages a customer. Returns the data together with response headers and request ID. */
+  /** Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID. */
   saveSessionWithResponse(input: SaveSessionInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveSessionResult>> { return this.requestDetailed("save_session", input, options) }
   /**
    * Create, replace, or archive a signal. draft.kind is managed (with sourceId) or catalog (without); managed writes need a complete draft; read before updates. dryRun checks a new managed draft and saves nothing.

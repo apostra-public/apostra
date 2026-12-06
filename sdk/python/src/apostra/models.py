@@ -28207,13 +28207,15 @@ class SaveSessionInput(TypedDict):
     sessionId: SaveSessionRequestSessionId
     '\n    Exact accessible Session ID the change applies to.\n    '
     clientRequestId: NotRequired[SaveSessionRequestClientRequestId]
-    '\n    Idempotency key for a private note.\n    '
+    '\n    Idempotency key for a private note or a run call.\n    '
     note: NotRequired[str]
     '\n    Private authored coaching note; never delivered to a buyer.\n    '
     throughEventId: NotRequired[SaveSessionRequestThroughEventId]
     '\n    Optional exact retained event that the note concerns.\n    '
     participants: NotRequired[list[SaveSessionInputParticipantsItem]]
     '\n    People and agents to add, remove or give a role. A Session always keeps exactly one lead.\n    '
+    run: NotRequired[SaveSessionInputRun]
+    '\n    Steer a run as the signed-in person. Needs clientRequestId and no other change.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -28231,9 +28233,23 @@ class SaveSessionInputParticipantsItem(TypedDict):
     inSession: bool
     '\n    true adds or changes the role; false removes.\n    '
 
+class SaveSessionInputRun(TypedDict):
+    runId: SaveSessionRequestRunRunId
+    '\n    A run id from a runs read.\n    '
+    message: NotRequired[str]
+    '\n    Told to the run as its next turn.\n    '
+    questionId: NotRequired[SaveSessionRequestRunQuestionId]
+    '\n    Answers the run\'s open question; needs message.\n    '
+    stop: NotRequired[Literal[True]]
+    '\n    Stops the run and the runs it started; sent alone.\n    '
+
 SaveSessionRequestClientRequestId: TypeAlias = str
 
 SaveSessionRequestParticipantsItemPrincipalId: TypeAlias = str
+
+SaveSessionRequestRunQuestionId: TypeAlias = str
+
+SaveSessionRequestRunRunId: TypeAlias = str
 
 SaveSessionRequestSessionId: TypeAlias = str
 
@@ -28245,6 +28261,7 @@ class SaveSessionResult(TypedDict):
     receipt: SaveSessionResultReceiptValue | None
     privateNoteId: str | None
     participants: NotRequired[list[SaveSessionResultParticipantsItem]]
+    run: NotRequired[SaveSessionResultRunCallMessageAndAnswer | SaveSessionResultRunCallStop]
 
 class SaveSessionResultParticipantsItem(TypedDict):
     kind: Literal["human", "agent", "assistant"]
@@ -28257,6 +28274,26 @@ class SaveSessionResultReceiptValue(TypedDict):
     state: Literal["recorded", "queued", "sent", "failed"]
     messageEventId: SaveSessionSuccessReceiptMessageEventId
     deliveryRef: SaveSessionSuccessReceiptDeliveryRef | None
+
+class SaveSessionResultRunCallMessageAndAnswer(TypedDict):
+    call: Literal["message", "answer"]
+    runId: str
+    messageId: str
+    to: SaveSessionResultRunCallMessageAndAnswerTo
+    delivery: Literal["queued"]
+    runStatus: Literal["running", "waiting"]
+    queuedAhead: int
+    questionId: str | None
+
+class SaveSessionResultRunCallMessageAndAnswerTo(TypedDict):
+    kind: Literal["run"]
+    runId: str
+
+class SaveSessionResultRunCallStop(TypedDict):
+    call: Literal["stop"]
+    runId: str
+    status: Literal["running", "waiting", "done", "stopped", "failed"]
+    stoppedRunIds: list[str]
 
 SaveSessionSuccessParticipantsItemPrincipalId: TypeAlias = str
 
