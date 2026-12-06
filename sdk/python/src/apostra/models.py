@@ -10005,7 +10005,7 @@ class GetSuccessCampaignTestability(TypedDict):
     sellersLeftOut: list[GetSuccessCampaignTestabilitySellersLeftOutItem]
     sellersOmitted: int
 
-GetSuccessCampaignTestabilityBlocker: TypeAlias = Literal["design_not_saved", "audience_narrowing_unavailable", "no_seller_can_run_it", "level_not_in_proposals", "proposals_not_scoped", "proposals_predate_design", "flight_not_set", "outcome_not_named", "baseline_history_short", "baseline_feed_gap", "baseline_past_retention"]
+GetSuccessCampaignTestabilityBlocker: TypeAlias = Literal["design_not_saved", "audience_narrowing_unavailable", "no_seller_can_run_it", "proposals_not_scoped", "proposals_predate_design", "flight_not_set", "outcome_not_named", "baseline_history_short", "baseline_feed_gap", "baseline_past_retention"]
 
 class GetSuccessCampaignTestabilityOffersItem(TypedDict):
     kind: Literal["audience_holdout", "geo_split", "pre_post"]
@@ -10013,7 +10013,7 @@ class GetSuccessCampaignTestabilityOffersItem(TypedDict):
     blocker: GetSuccessCampaignTestabilityOffersItemBlocker | None
     why: str
 
-GetSuccessCampaignTestabilityOffersItemBlocker: TypeAlias = Literal["design_not_saved", "audience_narrowing_unavailable", "no_seller_can_run_it", "level_not_in_proposals", "proposals_not_scoped", "proposals_predate_design", "flight_not_set", "outcome_not_named", "baseline_history_short", "baseline_feed_gap", "baseline_past_retention"]
+GetSuccessCampaignTestabilityOffersItemBlocker: TypeAlias = Literal["design_not_saved", "audience_narrowing_unavailable", "no_seller_can_run_it", "proposals_not_scoped", "proposals_predate_design", "flight_not_set", "outcome_not_named", "baseline_history_short", "baseline_feed_gap", "baseline_past_retention"]
 
 class GetSuccessCampaignTestabilitySellersLeftOutItem(TypedDict):
     sellerAccountId: int
