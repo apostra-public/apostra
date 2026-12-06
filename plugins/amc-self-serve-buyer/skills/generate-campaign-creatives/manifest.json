@@ -2,7 +2,7 @@
   "schemaVersion": "3.0",
   "id": "generate-campaign-creatives",
   "name": "Generate Campaign Creatives",
-  "version": "1.20.3",
+  "version": "1.20.4",
   "description": "Make real ad creatives, not written concepts, including Meta (Facebook and Instagram) ads, images, video and voice. Use it when a buyer asks for creative options, ad ideas, concepts or ads for an advertiser or campaign, then return each usable URL. Also use it when a buyer asks you to write ad copy (headlines, primary text, scripts) for an advertiser, so the brand profile with its banned terms, disclaimers and required wording is read first.",
   "steward": { "owner": "bokelley" },
   "entrypoint": "SKILL.md",
@@ -58,6 +58,7 @@
     "mintlify/v3/creative-engines.mdx",
     "mintlify/v3/creative-image-sizes.mdx",
     "mintlify/v3/asset-rights.mdx",
+    "mintlify/v3/brand-studio.mdx",
     "mintlify/v2/skill.mdx"
   ],
   "evaluation": {
@@ -66,7 +67,7 @@
       "scenarioIds": ["creative-engine-discovery-no-spend"]
     },
     "telemetry": {
-      "correlationSkillId": "generate-campaign-creatives@1.20.3",
+      "correlationSkillId": "generate-campaign-creatives@1.20.4",
       "outcomeSignals": [
         "workflow_terminal_state",
         "creative_session_action_receipt"
