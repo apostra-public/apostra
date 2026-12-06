@@ -121864,7 +121864,6 @@ components:
         - design_not_saved
         - audience_narrowing_unavailable
         - no_seller_can_run_it
-        - level_not_in_proposals
         - proposals_not_scoped
         - proposals_predate_design
         - flight_not_set
@@ -121878,7 +121877,6 @@ components:
         - design_not_saved
         - audience_narrowing_unavailable
         - no_seller_can_run_it
-        - level_not_in_proposals
         - proposals_not_scoped
         - proposals_predate_design
         - flight_not_set
