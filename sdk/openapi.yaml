@@ -2120,6 +2120,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -3672,6 +3679,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -5199,6 +5213,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -6711,6 +6732,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -8224,6 +8252,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -9744,6 +9779,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -11263,6 +11305,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -12662,6 +12711,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -14177,6 +14233,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -15690,6 +15753,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -17092,6 +17162,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -18494,6 +18571,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -20007,6 +20091,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -21520,6 +21611,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -23038,6 +23136,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -24556,6 +24661,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -26074,6 +26186,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -27592,6 +27711,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -29111,6 +29237,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -30513,6 +30646,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -31915,6 +32055,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone
@@ -33433,6 +33580,13 @@ paths:
                         For kind session: true returns every run across the Session's threads, 50 a page, instead of
                         events; page with after. Not with runsOf.
                       type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
                     buyerAccountId:
                       description: >-
                         For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone

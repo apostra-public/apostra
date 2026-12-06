@@ -1088,6 +1088,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -1388,6 +1392,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -1690,6 +1698,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -1986,6 +1998,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -2284,6 +2300,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -2587,6 +2607,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -2888,6 +2912,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -3182,6 +3210,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -3480,6 +3512,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -3779,6 +3815,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -4077,6 +4117,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -4374,6 +4418,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -4673,6 +4721,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -4970,6 +5022,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -5272,6 +5328,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -5572,6 +5632,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -5874,6 +5938,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -6174,6 +6242,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -6476,6 +6548,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -6774,6 +6850,10 @@ export type GetData = {
          */
         allRuns?: boolean;
         /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
@@ -7071,6 +7151,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
@@ -7372,6 +7456,10 @@ export type GetData = {
          * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
          */
         allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
         /**
          * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
          */
