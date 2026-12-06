@@ -3157,6 +3157,8 @@ class GetInputKindAdvertiserAccess(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -3318,6 +3320,8 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -3493,6 +3497,8 @@ class GetInputKindAgentRecord(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -3650,6 +3656,8 @@ class GetInputKindAudience(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -3811,6 +3819,8 @@ class GetInputKindBuyerRfp(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -3970,6 +3980,8 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -4131,6 +4143,8 @@ class GetInputKindConnection(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -4292,6 +4306,8 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -4453,6 +4469,8 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -4612,6 +4630,8 @@ class GetInputKindCreativeEngine(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -4771,6 +4791,8 @@ class GetInputKindCreativeFormat(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -4930,6 +4952,8 @@ class GetInputKindCreativeSession(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -5089,6 +5113,8 @@ class GetInputKindMaterial(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -5250,6 +5276,8 @@ class GetInputKindPrimeFunction(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -5409,6 +5437,8 @@ class GetInputKindProposal(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -5570,6 +5600,8 @@ class GetInputKindSeller(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -5731,6 +5763,8 @@ class GetInputKindSession(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -5892,6 +5926,8 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -6067,6 +6103,8 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -6228,6 +6266,8 @@ class GetInputKindWholesaleProductWithSourceId(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -6401,6 +6441,8 @@ class GetInputKindWorkItem(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
@@ -6562,6 +6604,8 @@ class GetInputKindWorkspaceFile(TypedDict):
     '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
     allRuns: NotRequired[bool]
     '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
     '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
