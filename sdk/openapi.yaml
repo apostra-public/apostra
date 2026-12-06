@@ -118165,7 +118165,7 @@ components:
           description: The service month the work ran, `YYYY-MM`, in UTC.
         currency:
           type: string
-          description: 'ISO 4217: the buy’s currency. A seller paid in another currency is paid the converted amount.'
+          description: 'ISO 4217: the buy’s currency. A seller paid in another currency is paid in `settlementCurrency`.'
         earnedMinor:
           type: integer
           minimum: -9007199254740991
@@ -118173,6 +118173,22 @@ components:
           description: >-
             What the buyer’s spend in the month earned after Apostra’s fee, in minor units of `currency`. A reversal
             counts in the month of the spend it reverses.
+        settlementCurrency:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: >-
+            ISO 4217: the currency the seller is paid in, when it is not `currency`. Null when the seller is paid in
+            `currency`, or the month’s ledger lines name no single other currency.
+        earnedSettlementMinor:
+          anyOf:
+            - type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+            - type: 'null'
+          description: >-
+            `earnedMinor` in minor units of `settlementCurrency`, each ledger line converted at the exchange rate locked
+            when it was booked. Null when `settlementCurrency` is.
         buyerPaymentTerms:
           anyOf:
             - type: string
@@ -118202,6 +118218,8 @@ components:
         - month
         - currency
         - earnedMinor
+        - settlementCurrency
+        - earnedSettlementMinor
         - buyerPaymentTerms
         - buyerDueDate
       additionalProperties: false

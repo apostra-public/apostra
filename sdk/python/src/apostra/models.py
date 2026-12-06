@@ -9479,9 +9479,13 @@ class GetSuccessBillingPayableMonth(TypedDict):
     month: str
     '\n    The service month the work ran, `YYYY-MM`, in UTC.\n    '
     currency: str
-    '\n    ISO 4217: the buy’s currency. A seller paid in another currency is paid the converted amount.\n    '
+    '\n    ISO 4217: the buy’s currency. A seller paid in another currency is paid in `settlementCurrency`.\n    '
     earnedMinor: int
     '\n    What the buyer’s spend in the month earned after Apostra’s fee, in minor units of `currency`. A reversal counts in the month of the spend it reverses.\n    '
+    settlementCurrency: str | None
+    '\n    ISO 4217: the currency the seller is paid in, when it is not `currency`. Null when the seller is paid in `currency`, or the month’s ledger lines name no single other currency.\n    '
+    earnedSettlementMinor: int | None
+    '\n    `earnedMinor` in minor units of `settlementCurrency`, each ledger line converted at the exchange rate locked when it was booked. Null when `settlementCurrency` is.\n    '
     buyerPaymentTerms: Literal["net_15", "net_30", "net_45", "net_60", "net_90", "prepay"] | None
     '\n    The buyer’s AdCP payment terms. `prepay` when the buyer paid in advance; null when the ledger does not say how the buyer paid.\n    '
     buyerDueDate: str | None

@@ -13407,13 +13407,21 @@ export type GetSuccessBillingPayableMonth = {
      */
     month: string;
     /**
-     * ISO 4217: the buy’s currency. A seller paid in another currency is paid the converted amount.
+     * ISO 4217: the buy’s currency. A seller paid in another currency is paid in `settlementCurrency`.
      */
     currency: string;
     /**
      * What the buyer’s spend in the month earned after Apostra’s fee, in minor units of `currency`. A reversal counts in the month of the spend it reverses.
      */
     earnedMinor: number;
+    /**
+     * ISO 4217: the currency the seller is paid in, when it is not `currency`. Null when the seller is paid in `currency`, or the month’s ledger lines name no single other currency.
+     */
+    settlementCurrency: string | null;
+    /**
+     * `earnedMinor` in minor units of `settlementCurrency`, each ledger line converted at the exchange rate locked when it was booked. Null when `settlementCurrency` is.
+     */
+    earnedSettlementMinor: number | null;
     /**
      * The buyer’s AdCP payment terms. `prepay` when the buyer paid in advance; null when the ledger does not say how the buyer paid.
      */
