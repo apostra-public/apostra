@@ -12853,7 +12853,7 @@ export type GetStatusResponses = {
                      */
                     enabled: boolean;
                     /**
-                     * Whether the account stop is on. It paused every active Project; clearing it resumes none. Set it with save_account autonomyPaused.
+                     * Whether the account stop is on. It paused every active or draft Project; clearing it resumes none. Set it with save_account autonomyPaused.
                      */
                     paused: boolean;
                 };
@@ -21417,7 +21417,7 @@ export type SaveAccountResponses = {
              */
             autonomyPaused?: SaveAccountSuccessAutonomyPaused;
             /**
-             * With autonomyPaused: true, how many active Projects this call paused.
+             * With autonomyPaused: true, how many active or draft Projects this call paused.
              */
             projectsPaused?: SaveAccountSuccessProjectsPaused;
         } | {
@@ -21430,7 +21430,7 @@ export type SaveAccountResponses = {
              */
             autonomyPaused?: SaveAccountSuccessAutonomyPaused;
             /**
-             * With autonomyPaused: true, how many active Projects this call paused.
+             * With autonomyPaused: true, how many active or draft Projects this call paused.
              */
             projectsPaused?: SaveAccountSuccessProjectsPaused;
         } | {
@@ -21451,7 +21451,7 @@ export type SaveAccountResponses = {
             operatingMode?: 'LISTING_ONLY' | 'AGENTIC_MEDIA_COMPANY' | null;
             consumesPaidWorkspace?: boolean;
             /**
-             * A stop preview: how many active Projects it would pause.
+             * A stop preview: how many active or draft Projects it would pause.
              */
             projectsPaused?: number;
             blockerReason?: string | null;
