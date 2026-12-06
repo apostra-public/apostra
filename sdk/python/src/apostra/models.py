@@ -9030,7 +9030,7 @@ class GetStatusResultAccountAgentAutonomy(TypedDict):
     enabled: bool
     '\n    Whether the account\'s agent may act on its own in Projects. When false, a person approves each action.\n    '
     paused: bool
-    '\n    Whether the account stop is on. It paused every active Project; clearing it resumes none. Set it with save_account autonomyPaused.\n    '
+    '\n    Whether the account stop is on. It paused every active or draft Project; clearing it resumes none. Set it with save_account autonomyPaused.\n    '
 
 class GetStatusResultAccounts(TypedDict):
     total: float
@@ -12928,7 +12928,7 @@ class SaveAccountResultActionPreview(TypedDict):
     operatingMode: NotRequired[Literal["LISTING_ONLY", "AGENTIC_MEDIA_COMPANY"] | None]
     consumesPaidWorkspace: NotRequired[bool]
     projectsPaused: NotRequired[int]
-    '\n    A stop preview: how many active Projects it would pause.\n    '
+    '\n    A stop preview: how many active or draft Projects it would pause.\n    '
     blockerReason: NotRequired[str | None]
     campaignBlockers: NotRequired[int]
     mediaBuyBlockers: NotRequired[int]
@@ -12958,7 +12958,7 @@ class SaveAccountResultActionSaved(TypedDict):
     autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
     '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
     projectsPaused: NotRequired[SaveAccountSuccessProjectsPaused]
-    '\n    With autonomyPaused: true, how many active Projects this call paused.\n    '
+    '\n    With autonomyPaused: true, how many active or draft Projects this call paused.\n    '
 
 class SaveAccountResultActionUnchanged(TypedDict):
     action: Literal["unchanged"]
@@ -12968,7 +12968,7 @@ class SaveAccountResultActionUnchanged(TypedDict):
     autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
     '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
     projectsPaused: NotRequired[SaveAccountSuccessProjectsPaused]
-    '\n    With autonomyPaused: true, how many active Projects this call paused.\n    '
+    '\n    With autonomyPaused: true, how many active or draft Projects this call paused.\n    '
 
 class SaveAccountSuccessAgentApproval(TypedDict):
     id: str
