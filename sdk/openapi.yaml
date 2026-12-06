@@ -2362,6 +2362,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -3914,6 +3915,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -5437,6 +5439,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -6947,6 +6950,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -8458,6 +8462,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -9976,6 +9981,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -12886,6 +12892,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -14399,6 +14406,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -18714,6 +18722,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -20225,6 +20234,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -21742,6 +21752,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -23258,6 +23269,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -24774,6 +24786,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -26290,6 +26303,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -27806,6 +27820,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -32127,6 +32142,7 @@ paths:
                           - paymentMethods
                           - invoiceHistory
                           - payouts
+                          - payable
                           - reads
                           - reasoning
                           - answer
@@ -36048,6 +36064,8 @@ paths:
                             $ref: '#/components/schemas/get_success_InvoiceHistory'
                           payouts:
                             $ref: '#/components/schemas/get_success_Payouts'
+                          payable:
+                            $ref: '#/components/schemas/get_success_BillingPayable'
                           unavailableIncludes:
                             $ref: '#/components/schemas/get_success_UnavailableIncludes'
                         required:
@@ -36129,6 +36147,8 @@ paths:
                             $ref: '#/components/schemas/get_success_InvoiceHistory'
                           payouts:
                             $ref: '#/components/schemas/get_success_Payouts'
+                          payable:
+                            $ref: '#/components/schemas/get_success_BillingPayable'
                           unavailableIncludes:
                             $ref: '#/components/schemas/get_success_UnavailableIncludes'
                         required:
@@ -118050,6 +118070,148 @@ components:
             - idempotencyKey
             - expiresAt
           additionalProperties: false
+    get_success_BillingPayable:
+      type: object
+      properties:
+        months:
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_BillingPayableMonth'
+          description: >-
+            What buyers’ spend earned, one row per Seller account, buyer, brand, month, currency and payment terms,
+            newest first, for the current month and the 12 before it. A payout never reduces a month.
+        balances:
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_BillingPayableBalance'
+          description: What is still owed, per Seller account and currency. A payout reduces the balance.
+        payoutWithinDaysOfBuyerPayment:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: A seller is paid within this many days of the buyer paying. Apostra promises no payout date.
+      required:
+        - months
+        - balances
+        - payoutWithinDaysOfBuyerPayment
+      additionalProperties: false
+    get_success_BillingPayableMonth:
+      type: object
+      properties:
+        accountId:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: The Seller account the amount is owed to.
+        buyer:
+          $ref: '#/components/schemas/get_success_BillingPayableBuyer'
+        brand:
+          anyOf:
+            - $ref: '#/components/schemas/get_success_BillingPayableBrand'
+            - type: 'null'
+          description: Null when the work names no brand.
+        month:
+          type: string
+          pattern: ^\d{4}-(0[1-9]|1[0-2])$
+          description: The service month the work ran, `YYYY-MM`, in UTC.
+        currency:
+          type: string
+          description: 'ISO 4217: the buy’s currency. A seller paid in another currency is paid the converted amount.'
+        earnedMinor:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: >-
+            What the buyer’s spend in the month earned after Apostra’s fee, in minor units of `currency`. A reversal
+            counts in the month of the spend it reverses.
+        buyerPaymentTerms:
+          anyOf:
+            - type: string
+              enum:
+                - net_15
+                - net_30
+                - net_45
+                - net_60
+                - net_90
+                - prepay
+            - type: 'null'
+          description: >-
+            The buyer’s AdCP payment terms. `prepay` when the buyer paid in advance; null when the ledger does not say
+            how the buyer paid.
+        buyerDueDate:
+          anyOf:
+            - type: string
+              pattern: ^\d{4}-\d{2}-\d{2}$
+            - type: 'null'
+          description: >-
+            The date the buyer must pay, `YYYY-MM-DD`: the last day of `month` plus the term’s days. It is the buyer’s
+            date, not a payout date. Null for `prepay` or unknown terms.
+      required:
+        - accountId
+        - buyer
+        - brand
+        - month
+        - currency
+        - earnedMinor
+        - buyerPaymentTerms
+        - buyerDueDate
+      additionalProperties: false
+    get_success_BillingPayableBuyer:
+      type: object
+      properties:
+        accountId:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        name:
+          type: string
+        operator:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: The buyer’s operator domain, AdCP’s `operator`, or null when the buyer has none.
+      required:
+        - accountId
+        - name
+        - operator
+      additionalProperties: false
+    get_success_BillingPayableBrand:
+      type: object
+      properties:
+        domain:
+          $ref: '#/components/schemas/get_success_BillingPayableBrandDomain'
+        brand_id:
+          $ref: '#/components/schemas/get_success_BillingPayableBrandBrandId'
+        name:
+          type: string
+          description: The buyer’s name for the brand, for display.
+      required:
+        - domain
+        - name
+      additionalProperties: false
+      description: >-
+        The brand the work was for, as an AdCP brand reference: `domain`, and `brand_id` for a house of brands, identify
+        it.
+    get_success_BillingPayableBalance:
+      type: object
+      properties:
+        accountId:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        currency:
+          type: string
+          description: ISO 4217.
+        owedMinor:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: 'What is still owed, in minor units: everything earned and adjusted, less everything paid out.'
+      required:
+        - accountId
+        - currency
+        - owedMinor
+      additionalProperties: false
     get_success_RfpTurnRequest:
       type: object
       properties:
@@ -121342,6 +121504,12 @@ components:
       pattern: >-
         ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
       description: When the request expires if nobody decides it.
+    get_success_BillingPayableBrandDomain:
+      type: string
+      pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
+    get_success_BillingPayableBrandBrandId:
+      type: string
+      pattern: ^[a-z0-9_]+$
     get_success_BrandLibraryMaterialBrandKeyDomain:
       type: string
       pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
