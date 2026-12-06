@@ -37758,7 +37758,7 @@ export type SaveMaterialRequestMetadataDescription = string;
 
 export type SaveMaterialRequestMetadataDisplayName = string;
 
-export type SaveMaterialRequestMetadataDocumentPurpose = 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | null;
+export type SaveMaterialRequestMetadataDocumentPurpose = 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | null;
 
 export type SaveMaterialRequestMetadataEffectiveFrom = string;
 
@@ -50434,7 +50434,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -51110,7 +51110,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -51867,7 +51867,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -52539,7 +52539,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -53208,7 +53208,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -53880,7 +53880,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -54552,7 +54552,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -55380,7 +55380,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -56222,7 +56222,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -56983,7 +56983,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -57658,7 +57658,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -58334,7 +58334,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -59010,7 +59010,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
@@ -59686,7 +59686,7 @@ export type SearchData = {
             /**
              * For kind material: one document category. uncategorized also matches documents with none.
              */
-            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'uncategorized';
+            documentPurpose?: 'sales_deck' | 'one_sheet' | 'case_study' | 'specification_sheet' | 'media_kit' | 'script' | 'skill' | 'scenarios' | 'uncategorized';
             /**
              * For kind material: documents tagged with any of these industry verticals, case-insensitive.
              */
