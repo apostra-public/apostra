@@ -13975,6 +13975,7 @@ export type GetSuccessCampaignPulseMediaBuy = {
     verdict: 'delivering' | 'not_delivering' | 'stale' | 'unsupported' | 'source_error' | 'not_expected_yet' | 'unverified';
     reasonCodes: Array<'flight_not_started' | 'first_snapshot_not_due' | 'capability_not_declared' | 'reporting_unsupported' | 'source_error_after_snapshot' | 'snapshot_missing' | 'coverage_partial' | 'coverage_none' | 'snapshot_stale' | 'supported_metric_unavailable' | 'positive_delivery_observed' | 'complete_zero_delivery_observed'>;
     dataThrough: string | null;
+    dataThroughPrecision: 'exact' | 'lower_bound' | 'unknown' | null;
     observedAt: string | null;
     freshness: {
         status: 'fresh' | 'stale' | 'missing';

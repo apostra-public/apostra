@@ -118455,6 +118455,14 @@ components:
           type:
             - string
             - 'null'
+        dataThroughPrecision:
+          anyOf:
+            - type: string
+              enum:
+                - exact
+                - lower_bound
+                - unknown
+            - type: 'null'
         observedAt:
           type:
             - string
@@ -118497,6 +118505,7 @@ components:
         - verdict
         - reasonCodes
         - dataThrough
+        - dataThroughPrecision
         - observedAt
         - freshness
         - metrics
