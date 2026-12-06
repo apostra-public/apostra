@@ -57600,15 +57600,17 @@ paths:
                   additionalProperties: false
                 desiredPhase:
                   description: >-
-                    active: launch. canceled: irreversible; cancels campaign and every live media buy. Guaranteed
-                    committed buys need operator approval and keep delivering until approved. To stop one buy, use
-                    save_media_buy with isCanceled: true; pause it with isPaused: true.
+                    active: launch (with isPaused: true, paused). canceled: irreversible; cancels campaign and every
+                    live media buy. Guaranteed committed buys need operator approval and keep delivering until approved.
+                    To stop one buy, use save_media_buy with isCanceled: true; pause it with isPaused: true.
                   type: string
                   enum:
                     - active
                     - canceled
                 isPaused:
-                  description: true to pause; false to reactivate. Only valid on active campaigns.
+                  description: >-
+                    true to pause; false to reactivate (active campaigns). With desiredPhase: active, true launches
+                    paused.
                   type: boolean
                 isArchived:
                   description: true archives; false restores an archived campaign with its preserved phase (send alone).
@@ -59054,6 +59056,9 @@ paths:
                                   desiredPhase:
                                     type: string
                                     const: active
+                                  isPaused:
+                                    type: boolean
+                                    const: true
                                   confirmLaunch:
                                     type: boolean
                                     const: true
