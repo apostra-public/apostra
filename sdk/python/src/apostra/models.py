@@ -9857,6 +9857,7 @@ class GetSuccessCampaignPulseMediaBuy(TypedDict):
     verdict: Literal["delivering", "not_delivering", "stale", "unsupported", "source_error", "not_expected_yet", "unverified"]
     reasonCodes: list[Literal["flight_not_started", "first_snapshot_not_due", "capability_not_declared", "reporting_unsupported", "source_error_after_snapshot", "snapshot_missing", "coverage_partial", "coverage_none", "snapshot_stale", "supported_metric_unavailable", "positive_delivery_observed", "complete_zero_delivery_observed"]]
     dataThrough: str | None
+    dataThroughPrecision: Literal["exact", "lower_bound", "unknown"] | None
     observedAt: str | None
     freshness: GetSuccessCampaignPulseMediaBuyFreshness
     metrics: GetSuccessCampaignPulseMediaBuyMetricsValue | None
