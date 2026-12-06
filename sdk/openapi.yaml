@@ -127714,6 +127714,13 @@ components:
             - verdict_cutoff
             - pools
           additionalProperties: false
+        suggested_by:
+          description: >-
+            The name of the account’s own agent, which a screen shows as who suggests the next steps ("Suggested by
+            <name>"). The display name set on that agent, “Prime” by default, and “Prime” when the account has no agent
+            yet. Absent only when the agent’s name could not be read just now; a screen then shows no attribution rather
+            than a name that may be wrong.
+          type: string
         next_steps:
           description: >-
             On a rollup by creative: at most two of the rows’ actions the server puts first, the biggest spenders ahead,
@@ -127867,6 +127874,16 @@ components:
             required:
               - placement_id
             additionalProperties: {}
+        daily_breakdown:
+          description: >-
+            On a rollup by creative or by exact ad name: the row for each day of the range that has stored delivery,
+            oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a
+            creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm,
+            cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the
+            series as sent and works out nothing. Not set on a Project, seller or format row.
+          type: array
+          items:
+            $ref: '#/components/schemas/get_delivery_success_CreativeDailyDelivery'
         ranked_value:
           description: >-
             The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the

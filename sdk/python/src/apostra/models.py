@@ -1360,6 +1360,8 @@ class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     '\n    true when a seller cut a package creative list on a day in the range, so a creative it left out is in no row.\n    '
     ranking: NotRequired[GetDeliverySuccessCampaignCreativeRollupRanking]
     '\n    Set when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: how rows were ranked. Per currency, the prior is fitted from the advertiser’s own ads (strength_events is its strength in events; fit says whether it was fitted, bounded or fell back to a default for want of data), and goal is what each row is compared with. interval_level is the width of each row’s range, and verdict_cutoff the probability for likely_beats_goal (likely_below_goal is its mirror).\n    '
+    suggested_by: NotRequired[str]
+    '\n    The name of the account’s own agent, which a screen shows as who suggests the next steps ("Suggested by <name>"). The display name set on that agent, “Prime” by default, and “Prime” when the account has no agent yet. Absent only when the agent’s name could not be read just now; a screen then shows no attribution rather than a name that may be wrong.\n    '
     next_steps: NotRequired[list[GetDeliverySuccessCampaignCreativeRollupNextStepsItem]]
     '\n    On a rollup by creative: at most two of the rows’ actions the server puts first, the biggest spenders ahead, each naming a row on this page by key and one of its actions by id. A screen shows them and decides nothing.\n    '
     totals: list[GetDeliverySuccessCampaignCreativeRollupTotal]
@@ -1435,6 +1437,8 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     '\n    true only when every creative in the row is.\n    '
     placements: NotRequired[list[GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem]]
     '\n    The placements the row\'s packages bought, as AdCP placement references (the union of each package\'s committed placement_selection, at most 20, read from the first 200 packages in id order when the creative ran in more). Absent when no package states a selection: the platform chose, or the buy was never read back. The creative itself carries no placement.\n    '
+    daily_breakdown: NotRequired[list[GetDeliverySuccessCreativeDailyDelivery]]
+    '\n    On a rollup by creative or by exact ad name: the row for each day of the range that has stored delivery, oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm, cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the series as sent and works out nothing. Not set on a Project, seller or format row.\n    '
     ranked_value: NotRequired[float]
     '\n    The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much evidence it has. The row’s own figure stays beside it, in the metric’s own field.\n    '
     range: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRange]

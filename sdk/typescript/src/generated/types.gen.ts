@@ -9054,6 +9054,10 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
         }>;
     };
     /**
+     * The name of the account’s own agent, which a screen shows as who suggests the next steps ("Suggested by <name>"). The display name set on that agent, “Prime” by default, and “Prime” when the account has no agent yet. Absent only when the agent’s name could not be read just now; a screen then shows no attribution rather than a name that may be wrong.
+     */
+    suggested_by?: string;
+    /**
      * On a rollup by creative: at most two of the rows’ actions the server puts first, the biggest spenders ahead, each naming a row on this page by key and one of its actions by id. A screen shows them and decides nothing.
      */
     next_steps?: Array<{
@@ -9106,6 +9110,10 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         placement_id: string;
         [key: string]: unknown;
     }>;
+    /**
+     * On a rollup by creative or by exact ad name: the row for each day of the range that has stored delivery, oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm, cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the series as sent and works out nothing. Not set on a Project, seller or format row.
+     */
+    daily_breakdown?: Array<GetDeliverySuccessCreativeDailyDelivery>;
     /**
      * The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much evidence it has. The row’s own figure stays beside it, in the metric’s own field.
      */
@@ -9189,7 +9197,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         publisher_domain?: string;
         placement_id: string;
         [key: string]: unknown;
-    }> | {
+    }> | Array<GetDeliverySuccessCreativeDailyDelivery> | {
         low: number;
         high: number;
     } | 'likely_beats_goal' | 'too_close_to_call' | 'likely_below_goal' | 'campaign_goal' | 'account_average' | {
