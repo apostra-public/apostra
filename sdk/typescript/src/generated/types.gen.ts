@@ -18026,9 +18026,13 @@ export type OpenCreativeLibraryData = {
          */
         campaignId?: string;
         /**
-         * Exact Creative to focus within the campaign.
+         * Exact Creative to focus. With no campaign, the ranking opens with it.
          */
         creativeId?: string;
+        /**
+         * Project to scope the ranking to, as the report's filters.projectId.
+         */
+        projectId?: string;
         /**
          * Exact advertiser-owned asset to open in the Creative Library review.
          */
@@ -18137,6 +18141,8 @@ export type OpenCreativeLibraryResponses = {
                 campaignId?: string;
                 campaignName?: string;
                 creativeId?: string;
+                projectId?: string;
+                projectName?: string;
                 initialAction?: 'upload' | 'compose';
                 sessionId?: string;
                 creativeEnginesEligible?: boolean;

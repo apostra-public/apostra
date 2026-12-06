@@ -45508,10 +45508,15 @@ paths:
                   minLength: 1
                   maxLength: 128
                 creativeId:
-                  description: Exact Creative to focus within the campaign.
+                  description: Exact Creative to focus. With no campaign, the ranking opens with it.
                   type: string
                   minLength: 1
                   maxLength: 128
+                projectId:
+                  description: Project to scope the ranking to, as the report's filters.projectId.
+                  type: string
+                  minLength: 1
+                  maxLength: 200
                 assetId:
                   description: Exact advertiser-owned asset to open in the Creative Library review.
                   type: string
@@ -45574,8 +45579,44 @@ paths:
                     required:
                       - creativeId
                   then:
+                    anyOf:
+                      - required:
+                          - campaignId
+                      - allOf:
+                          - properties:
+                              lens:
+                                const: creatives
+                            required:
+                              - lens
+                          - properties:
+                              view:
+                                const: all
+                            required:
+                              - view
+                - if:
                     required:
-                      - campaignId
+                      - projectId
+                  then:
+                    allOf:
+                      - properties:
+                          lens:
+                            const: creatives
+                        required:
+                          - lens
+                      - properties:
+                          view:
+                            const: all
+                        required:
+                          - view
+                      - not:
+                          required:
+                            - campaignId
+                      - not:
+                          required:
+                            - assetId
+                      - not:
+                          required:
+                            - sessionId
                 - if:
                     required:
                       - sessionId
@@ -45637,6 +45678,14 @@ paths:
                                 type: string
                                 minLength: 1
                                 maxLength: 128
+                              projectId:
+                                type: string
+                                minLength: 1
+                                maxLength: 200
+                              projectName:
+                                type: string
+                                minLength: 1
+                                maxLength: 255
                               initialAction:
                                 type: string
                                 enum:
