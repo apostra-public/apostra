@@ -58072,6 +58072,7 @@ paths:
                               properties:
                                 values:
                                   minItems: 1
+                                  maxItems: 32
                                   type: array
                                   items:
                                     anyOf:
@@ -63510,10 +63511,12 @@ paths:
                                 $ref: >-
                                   #/components/schemas/save_creative_asset_request_ItemsItemRightsItemExcludedCountriesItem
                             channels:
+                              maxItems: 32
                               type: array
                               items:
                                 $ref: '#/components/schemas/save_creative_asset_request_ItemsItemRightsItemChannelsItem'
                             excluded_channels:
+                              maxItems: 32
                               type: array
                               items:
                                 $ref: >-
@@ -69118,6 +69121,7 @@ paths:
                                     properties:
                                       values:
                                         minItems: 1
+                                        maxItems: 32
                                         type: array
                                         items:
                                           anyOf:
@@ -71144,6 +71148,7 @@ paths:
                                         properties:
                                           values:
                                             minItems: 1
+                                            maxItems: 32
                                             type: array
                                             items:
                                               anyOf:
@@ -75326,10 +75331,12 @@ paths:
                       type: object
                       properties:
                         required:
+                          maxItems: 32
                           type: array
                           items:
                             $ref: '#/components/schemas/save_project_request_BoundsChannelsRequiredItem'
                         allowed:
+                          maxItems: 32
                           type: array
                           items:
                             $ref: '#/components/schemas/save_project_request_BoundsChannelsAllowedItem'
@@ -75347,18 +75354,22 @@ paths:
                             additionalProperties: {}
                       additionalProperties: {}
                     countries:
+                      maxItems: 256
                       type: array
                       items:
                         type: string
                     regions:
+                      maxItems: 1000
                       type: array
                       items:
                         type: string
                     policy_ids:
+                      maxItems: 100
                       type: array
                       items:
                         type: string
                     policy_categories:
+                      maxItems: 32
                       type: array
                       items:
                         type: string
@@ -75377,6 +75388,7 @@ paths:
                           type: number
                         currency:
                           type: string
+                          maxLength: 64
                         accounting_mode:
                           anyOf:
                             - type: string
@@ -124716,7 +124728,9 @@ components:
         account_id:
           type: string
           minLength: 1
+          maxLength: 255
         media_buy_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionMediaBuyIdsItem'
@@ -124763,6 +124777,7 @@ components:
           minimum: 0
           maximum: 9007199254740991
         control_totals:
+          maxItems: 100
           type: array
           items:
             anyOf:
@@ -124775,6 +124790,7 @@ components:
                     pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
                   value:
                     type: string
+                    maxLength: 255
                     pattern: ^-?(?:0|[1-9][0-9]*)$
                   value_type:
                     type: string
@@ -124797,6 +124813,7 @@ components:
                     pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
                   value:
                     type: string
+                    maxLength: 255
                     pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
                   value_type:
                     type: string
@@ -124881,42 +124898,52 @@ components:
         evaluated_at:
           type: string
         media_buy_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageMediaBuyIdsItem'
         fully_covered_media_buy_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageFullyCoveredMediaBuyIdsItem'
         partially_covered_media_buy_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoveragePartiallyCoveredMediaBuyIdsItem'
         unsupported_media_buy_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageUnsupportedMediaBuyIdsItem'
         unknown_media_buy_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageUnknownMediaBuyIdsItem'
         package_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoveragePackageIdsItem'
         covered_package_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageCoveredPackageIdsItem'
         unsupported_package_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageUnsupportedPackageIdsItem'
         unknown_package_ids:
+          maxItems: 1000
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageUnknownPackageIdsItem'
         limitations:
+          maxItems: 100
           type: array
           items:
             type: object
@@ -124937,6 +124964,7 @@ components:
                 $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageLimitationsItemMediaBuyId'
               package_ids:
                 minItems: 1
+                maxItems: 1000
                 type: array
                 items:
                   $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionCoverageLimitationsItemPackageIdsItem'
@@ -124968,6 +124996,7 @@ components:
         source_timezone:
           type: string
           minLength: 1
+          maxLength: 64
       required:
         - start
         - end
@@ -129198,6 +129227,7 @@ components:
     get_delivery_success_DeliveryRevisionMediaBuyIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionFinality:
       anyOf:
         - type: string
@@ -129215,36 +129245,47 @@ components:
     get_delivery_success_DeliveryRevisionCoverageMediaBuyIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageFullyCoveredMediaBuyIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoveragePartiallyCoveredMediaBuyIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageUnsupportedMediaBuyIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageUnknownMediaBuyIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoveragePackageIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageCoveredPackageIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageUnsupportedPackageIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageUnknownPackageIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageLimitationsItemMediaBuyId:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_DeliveryRevisionCoverageLimitationsItemPackageIdsItem:
       type: string
       minLength: 1
+      maxLength: 500
     get_delivery_success_GetDeliveryGoalProgressOptimizationGoalMetricVendorCountries:
       minItems: 1
       type: array
@@ -136474,6 +136515,7 @@ components:
                   type: string
                 accepted_formats:
                   minItems: 1
+                  maxItems: 32
                   type: array
                   items:
                     anyOf:
@@ -152311,10 +152353,12 @@ components:
           type: object
           properties:
             required:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ObjectBoundsChannelsRequiredItem'
             allowed:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ObjectBoundsChannelsAllowedItem'
@@ -152332,18 +152376,22 @@ components:
                 additionalProperties: {}
           additionalProperties: {}
         countries:
+          maxItems: 256
           type: array
           items:
             type: string
         regions:
+          maxItems: 1000
           type: array
           items:
             type: string
         policy_ids:
+          maxItems: 100
           type: array
           items:
             type: string
         policy_categories:
+          maxItems: 32
           type: array
           items:
             type: string
@@ -152362,6 +152410,7 @@ components:
               type: number
             currency:
               type: string
+              maxLength: 64
             accounting_mode:
               anyOf:
                 - type: string
@@ -152519,10 +152568,12 @@ components:
           type: object
           properties:
             required:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ObjectPendingBoundsChannelsRequiredItem'
             allowed:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ObjectPendingBoundsChannelsAllowedItem'
@@ -152540,18 +152591,22 @@ components:
                 additionalProperties: {}
           additionalProperties: {}
         countries:
+          maxItems: 256
           type: array
           items:
             type: string
         regions:
+          maxItems: 1000
           type: array
           items:
             type: string
         policy_ids:
+          maxItems: 100
           type: array
           items:
             type: string
         policy_categories:
+          maxItems: 32
           type: array
           items:
             type: string
@@ -152570,6 +152625,7 @@ components:
               type: number
             currency:
               type: string
+              maxLength: 64
             accounting_mode:
               anyOf:
                 - type: string
@@ -152793,10 +152849,12 @@ components:
           type: object
           properties:
             required:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ProjectBoundsChannelsRequiredItem'
             allowed:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ProjectBoundsChannelsAllowedItem'
@@ -152814,18 +152872,22 @@ components:
                 additionalProperties: {}
           additionalProperties: {}
         countries:
+          maxItems: 256
           type: array
           items:
             type: string
         regions:
+          maxItems: 1000
           type: array
           items:
             type: string
         policy_ids:
+          maxItems: 100
           type: array
           items:
             type: string
         policy_categories:
+          maxItems: 32
           type: array
           items:
             type: string
@@ -152844,6 +152906,7 @@ components:
               type: number
             currency:
               type: string
+              maxLength: 64
             accounting_mode:
               anyOf:
                 - type: string
@@ -153001,10 +153064,12 @@ components:
           type: object
           properties:
             required:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ProjectPendingBoundsChannelsRequiredItem'
             allowed:
+              maxItems: 32
               type: array
               items:
                 $ref: '#/components/schemas/save_project_success_ProjectPendingBoundsChannelsAllowedItem'
@@ -153022,18 +153087,22 @@ components:
                 additionalProperties: {}
           additionalProperties: {}
         countries:
+          maxItems: 256
           type: array
           items:
             type: string
         regions:
+          maxItems: 1000
           type: array
           items:
             type: string
         policy_ids:
+          maxItems: 100
           type: array
           items:
             type: string
         policy_categories:
+          maxItems: 32
           type: array
           items:
             type: string
@@ -153052,6 +153121,7 @@ components:
               type: number
             currency:
               type: string
+              maxLength: 64
             accounting_mode:
               anyOf:
                 - type: string
