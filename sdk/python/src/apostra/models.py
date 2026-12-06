@@ -16208,9 +16208,9 @@ class SaveCampaignInput(TypedDict):
     autonomy: NotRequired[SaveCampaignInputAutonomy]
     '\n    Autonomy settings, persisted per campaign. Set one or both dimensions; omitted are unchanged.\n    '
     desiredPhase: NotRequired[Literal["active", "canceled"]]
-    '\n    active: launch. canceled: irreversible; cancels campaign and every live media buy. Guaranteed committed buys need operator approval and keep delivering until approved. To stop one buy, use save_media_buy with isCanceled: true; pause it with isPaused: true.\n    '
+    '\n    active: launch (with isPaused: true, paused). canceled: irreversible; cancels campaign and every live media buy. Guaranteed committed buys need operator approval and keep delivering until approved. To stop one buy, use save_media_buy with isCanceled: true; pause it with isPaused: true.\n    '
     isPaused: NotRequired[bool]
-    '\n    true to pause; false to reactivate. Only valid on active campaigns.\n    '
+    '\n    true to pause; false to reactivate (active campaigns). With desiredPhase: active, true launches paused.\n    '
     isArchived: NotRequired[bool]
     '\n    true archives; false restores an archived campaign with its preserved phase (send alone).\n    '
     optimizationGoals: NotRequired[list[SaveCampaignRequestCampaignEventGoal | SaveCampaignRequestCampaignMetricGoal | SaveCampaignRequestCampaignVendorMetricGoal] | None]
@@ -17392,6 +17392,7 @@ class SaveCampaignResultActionPendingConfirmationNextStep(TypedDict):
 class SaveCampaignResultActionPendingConfirmationNextStepArguments(TypedDict):
     campaignId: str
     desiredPhase: Literal["active"]
+    isPaused: NotRequired[Literal[True]]
     confirmLaunch: Literal[True]
     expectedRevision: float
     idempotencyKey: str

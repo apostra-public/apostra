@@ -27271,11 +27271,11 @@ export type SaveCampaignData = {
             rebriefing?: 'manual' | 'propose' | 'automatic';
         };
         /**
-         * active: launch. canceled: irreversible; cancels campaign and every live media buy. Guaranteed committed buys need operator approval and keep delivering until approved. To stop one buy, use save_media_buy with isCanceled: true; pause it with isPaused: true.
+         * active: launch (with isPaused: true, paused). canceled: irreversible; cancels campaign and every live media buy. Guaranteed committed buys need operator approval and keep delivering until approved. To stop one buy, use save_media_buy with isCanceled: true; pause it with isPaused: true.
          */
         desiredPhase?: 'active' | 'canceled';
         /**
-         * true to pause; false to reactivate. Only valid on active campaigns.
+         * true to pause; false to reactivate (active campaigns). With desiredPhase: active, true launches paused.
          */
         isPaused?: boolean;
         /**
@@ -29045,6 +29045,7 @@ export type SaveCampaignResponses = {
                 arguments: {
                     campaignId: string;
                     desiredPhase: 'active';
+                    isPaused?: true;
                     confirmLaunch: true;
                     expectedRevision: number;
                     idempotencyKey: string;
