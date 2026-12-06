@@ -2306,6 +2306,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -3857,6 +3858,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -5383,6 +5385,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -6894,6 +6897,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -8406,6 +8410,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -9925,6 +9930,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -12836,6 +12842,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -14350,6 +14357,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -18666,6 +18674,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -20178,6 +20187,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -21696,6 +21706,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -23213,6 +23224,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -24730,6 +24742,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -26247,6 +26260,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -27764,6 +27778,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -32086,6 +32101,7 @@ paths:
                           - sellerScorecard
                           - pulse
                           - progress
+                          - testability
                           - versions
                           - discounts
                           - rate_card
@@ -37074,6 +37090,8 @@ paths:
                             additionalProperties: false
                           pulse:
                             $ref: '#/components/schemas/get_success_CampaignPulse'
+                          testability:
+                            $ref: '#/components/schemas/get_success_CampaignTestability'
                           goalProgress:
                             type: array
                             items:
@@ -59186,6 +59204,35 @@ paths:
                             type: integer
                             minimum: 0
                             maximum: 9007199254740991
+                          sellersLeftOut:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                sellerAccountId:
+                                  type: integer
+                                  exclusiveMinimum: 0
+                                  maximum: 9007199254740991
+                                sellerName:
+                                  type:
+                                    - string
+                                    - 'null'
+                                needs:
+                                  type: array
+                                  items:
+                                    type: string
+                                reason:
+                                  type: string
+                              required:
+                                - sellerAccountId
+                                - sellerName
+                                - needs
+                                - reason
+                              additionalProperties: false
+                          sellersOmitted:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
                           confirmationToken:
                             type: string
                           requiresConfirmation:
@@ -59201,6 +59248,8 @@ paths:
                           - replaces
                           - changes
                           - proposalsPredateDesign
+                          - sellersLeftOut
+                          - sellersOmitted
                           - confirmationToken
                           - requiresConfirmation
                           - docs
@@ -118695,6 +118744,127 @@ components:
         - availability
         - value
       additionalProperties: false
+    get_success_CampaignTestability:
+      type: object
+      properties:
+        testable:
+          type: boolean
+        blocker:
+          anyOf:
+            - $ref: '#/components/schemas/get_success_CampaignTestabilityBlocker'
+            - type: 'null'
+        reason:
+          type: string
+        offers:
+          type: array
+          items:
+            type: object
+            properties:
+              kind:
+                type: string
+                enum:
+                  - audience_holdout
+                  - geo_split
+                  - pre_post
+              ready:
+                type: boolean
+              blocker:
+                anyOf:
+                  - $ref: '#/components/schemas/get_success_CampaignTestabilityOffersItemBlocker'
+                  - type: 'null'
+              why:
+                type: string
+            required:
+              - kind
+              - ready
+              - blocker
+              - why
+            additionalProperties: false
+        window:
+          anyOf:
+            - type: object
+              properties:
+                baselineStart:
+                  type: string
+                baselineEnd:
+                  type: string
+                readableAt:
+                  type: string
+                purchaseCycleDays:
+                  type: integer
+                  minimum: -9007199254740991
+                  maximum: 9007199254740991
+                reportingLagDays:
+                  anyOf:
+                    - type: integer
+                      minimum: -9007199254740991
+                      maximum: 9007199254740991
+                    - type: 'null'
+                seasonality:
+                  anyOf:
+                    - type: object
+                      properties:
+                        period:
+                          type: string
+                        overlaps:
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - baseline
+                              - flight
+                      required:
+                        - period
+                        - overlaps
+                      additionalProperties: false
+                    - type: 'null'
+              required:
+                - baselineStart
+                - baselineEnd
+                - readableAt
+                - purchaseCycleDays
+                - reportingLagDays
+                - seasonality
+              additionalProperties: false
+            - type: 'null'
+        sellersLeftOut:
+          type: array
+          items:
+            type: object
+            properties:
+              sellerAccountId:
+                type: integer
+                exclusiveMinimum: 0
+                maximum: 9007199254740991
+              sellerName:
+                type:
+                  - string
+                  - 'null'
+              needs:
+                type: array
+                items:
+                  type: string
+              reason:
+                type: string
+            required:
+              - sellerAccountId
+              - sellerName
+              - needs
+              - reason
+            additionalProperties: false
+        sellersOmitted:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+      required:
+        - testable
+        - blocker
+        - reason
+        - offers
+        - window
+        - sellersLeftOut
+        - sellersOmitted
+      additionalProperties: false
     get_success_CampaignGoalProgress:
       type: object
       properties:
@@ -121516,6 +121686,34 @@ components:
     get_success_BrandLibraryMaterialBrandKeyBrandId:
       type: string
       pattern: ^[a-z0-9_]+$
+    get_success_CampaignTestabilityBlocker:
+      type: string
+      enum:
+        - design_not_saved
+        - audience_narrowing_unavailable
+        - no_seller_can_run_it
+        - level_not_in_proposals
+        - proposals_not_scoped
+        - proposals_predate_design
+        - flight_not_set
+        - outcome_not_named
+        - baseline_history_short
+        - baseline_feed_gap
+        - baseline_past_retention
+    get_success_CampaignTestabilityOffersItemBlocker:
+      type: string
+      enum:
+        - design_not_saved
+        - audience_narrowing_unavailable
+        - no_seller_can_run_it
+        - level_not_in_proposals
+        - proposals_not_scoped
+        - proposals_predate_design
+        - flight_not_set
+        - outcome_not_named
+        - baseline_history_short
+        - baseline_feed_gap
+        - baseline_past_retention
     get_success_CampaignGoalProgressOptimizationGoalVendor:
       type: object
       properties:
