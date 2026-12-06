@@ -82409,6 +82409,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -84528,6 +84529,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -87513,6 +87515,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -89624,6 +89627,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -91731,6 +91735,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -93839,6 +93844,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -95953,6 +95959,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -99844,6 +99851,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -103695,6 +103703,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -106692,6 +106701,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -108810,6 +108820,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -110925,6 +110936,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -113040,6 +113052,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -115156,6 +115169,7 @@ paths:
                             - media_kit
                             - script
                             - skill
+                            - scenarios
                             - uncategorized
                         vertical:
                           description: 'For kind material: documents tagged with any of these industry verticals, case-insensitive.'
@@ -146632,6 +146646,7 @@ components:
             - media_kit
             - script
             - skill
+            - scenarios
         - type: 'null'
     save_material_request_MetadataVisibility:
       type: string
