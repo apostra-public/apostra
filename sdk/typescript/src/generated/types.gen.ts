@@ -43538,9 +43538,9 @@ export type SaveProjectData = {
                 [key: string]: unknown;
             };
             /**
-             * The actions the lead may take without asking.
+             * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.
              */
-            autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative'>;
+            autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
             /**
              * Daily action count and IU cap.
              */
@@ -44308,9 +44308,9 @@ export type SaveProjectSuccessObjectBounds = {
         [key: string]: unknown;
     };
     /**
-     * The actions the lead may take without asking.
+     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.
      */
-    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative'>;
+    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
      * Daily action count and IU cap.
      */
@@ -44399,9 +44399,9 @@ export type SaveProjectSuccessObjectPendingBounds = {
         [key: string]: unknown;
     };
     /**
-     * The actions the lead may take without asking.
+     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.
      */
-    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative'>;
+    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
      * Daily action count and IU cap.
      */
@@ -44833,9 +44833,9 @@ export type SaveProjectSuccessProjectBounds = {
         [key: string]: unknown;
     };
     /**
-     * The actions the lead may take without asking.
+     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.
      */
-    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative'>;
+    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
      * Daily action count and IU cap.
      */
@@ -44924,9 +44924,9 @@ export type SaveProjectSuccessProjectPendingBounds = {
         [key: string]: unknown;
     };
     /**
-     * The actions the lead may take without asking.
+     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.
      */
-    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative'>;
+    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
      * Daily action count and IU cap.
      */
