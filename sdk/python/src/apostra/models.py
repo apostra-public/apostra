@@ -9339,7 +9339,7 @@ class GetStatusResultSettings(TypedDict):
     '\n    The settings this account and person may open, in menu order. A setting they cannot open is absent.\n    '
 
 class GetStatusResultSettingsSectionsItem(TypedDict):
-    id: Literal["accounts", "billing", "team", "operating-mode", "account-config", "seller-history-co-op", "sso", "messaging-apps", "connections", "integrations", "api-keys", "support", "organization-accounts", "organization-domains", "organization-members", "organization-billing-contract", "organization-api-keys", "danger-zone"]
+    id: Literal["people", "billing", "integrations", "communications", "api-keys", "distribution", "accounts"]
     scope: Literal["account", "organization"]
 
 class GetStatusResultUnavailableIncludesItem(TypedDict):

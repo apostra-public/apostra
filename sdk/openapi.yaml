@@ -41265,24 +41265,13 @@ paths:
                                 id:
                                   type: string
                                   enum:
-                                    - accounts
+                                    - people
                                     - billing
-                                    - team
-                                    - operating-mode
-                                    - account-config
-                                    - seller-history-co-op
-                                    - sso
-                                    - messaging-apps
-                                    - connections
                                     - integrations
+                                    - communications
                                     - api-keys
-                                    - support
-                                    - organization-accounts
-                                    - organization-domains
-                                    - organization-members
-                                    - organization-billing-contract
-                                    - organization-api-keys
-                                    - danger-zone
+                                    - distribution
+                                    - accounts
                                 scope:
                                   type: string
                                   enum:

@@ -12970,7 +12970,7 @@ export type GetStatusResponses = {
                  * The settings this account and person may open, in menu order. A setting they cannot open is absent.
                  */
                 sections: Array<{
-                    id: 'accounts' | 'billing' | 'team' | 'operating-mode' | 'account-config' | 'seller-history-co-op' | 'sso' | 'messaging-apps' | 'connections' | 'integrations' | 'api-keys' | 'support' | 'organization-accounts' | 'organization-domains' | 'organization-members' | 'organization-billing-contract' | 'organization-api-keys' | 'danger-zone';
+                    id: 'people' | 'billing' | 'integrations' | 'communications' | 'api-keys' | 'distribution' | 'accounts';
                     scope: 'account' | 'organization';
                 }>;
             };
