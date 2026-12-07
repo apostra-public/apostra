@@ -61543,6 +61543,29 @@ paths:
                   $ref: '#/components/schemas/save_creative_request_SaveCreativeAssetDraft'
                   type: object
                   additionalProperties: false
+                disclaimerPresentation:
+                  type: object
+                  properties:
+                    destinations:
+                      minItems: 1
+                      maxItems: 3
+                      type: array
+                      items:
+                        type: string
+                        enum:
+                          - meta
+                          - pinterest
+                          - reddit
+                      description: >-
+                        Destinations whose presentation to approve. Read how each appears with get kind creative:
+                        disclaimer.
+                  required:
+                    - destinations
+                  additionalProperties: false
+                  description: >-
+                    Ask a person to approve how the required disclaimer appears at these destinations. Needs creativeId,
+                    advertiserId and idempotencyKey, alone. Returns approval_required. Until approved, the destination
+                    refuses the creative.
                 previewBulkUpdate:
                   description: Read-only preview (max 200 Creatives) of a campaign or advertiserId Library; returns a token.
                   type: object

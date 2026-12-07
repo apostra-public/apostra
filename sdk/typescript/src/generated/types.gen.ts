@@ -31913,6 +31913,15 @@ export type SaveCreativeData = {
         campaignId?: string;
         assetDraft?: SaveCreativeRequestSaveCreativeAssetDraft;
         /**
+         * Ask a person to approve how the required disclaimer appears at these destinations. Needs creativeId, advertiserId and idempotencyKey, alone. Returns approval_required. Until approved, the destination refuses the creative.
+         */
+        disclaimerPresentation?: {
+            /**
+             * Destinations whose presentation to approve. Read how each appears with get kind creative: disclaimer.
+             */
+            destinations: Array<'meta' | 'pinterest' | 'reddit'>;
+        };
+        /**
          * Read-only preview (max 200 Creatives) of a campaign or advertiserId Library; returns a token.
          */
         previewBulkUpdate?: {
