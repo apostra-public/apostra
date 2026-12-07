@@ -43993,6 +43993,9 @@ export type SaveProjectSuccessObject = {
              */
             items: Array<{
                 packageId: string;
+                /**
+                 * AdCP's installment. Its status and scheduled_at are the seller's latest report when statusSource is seller_report, else the product's.
+                 */
                 installment: {
                     installment_id: string;
                     collection_ref?: {
@@ -44005,6 +44008,96 @@ export type SaveProjectSuccessObject = {
                     status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
                     [key: string]: unknown;
                 };
+                /**
+                 * Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.
+                 */
+                publication: {
+                    published_at: string;
+                    posts: Array<{
+                        asset_type: 'published_post';
+                        post_url?: string;
+                        platform?: string;
+                        platform_post_id?: string;
+                        identity_ref?: {
+                            handle?: string;
+                            profile_url?: string;
+                            platform_identity_id?: string;
+                            [key: string]: unknown;
+                        };
+                        published_at?: string;
+                        reference_authorization?: {
+                            status: 'authorized' | 'pending' | 'expired' | 'revoked' | 'not_required' | 'unknown';
+                            checked_at?: string;
+                            expires_at?: string;
+                            authorization_url?: string;
+                            authorization_instructions?: string;
+                            [key: string]: unknown;
+                        };
+                        provenance?: SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance;
+                        [key: string]: unknown;
+                    }>;
+                    evidence?: {
+                        url: string;
+                        captured_at?: string;
+                        latitude?: number;
+                        longitude?: number;
+                        notes?: string;
+                        [key: string]: unknown;
+                    };
+                    verified_by?: {
+                        domain: string;
+                        brand_id?: string;
+                        countries?: Array<string>;
+                        industries?: Array<string>;
+                        data_subject_contestation?: {
+                            [key: string]: unknown;
+                        };
+                        brand_kit_override?: {
+                            logo?: {
+                                asset_type: 'image';
+                                url: string;
+                                width: number;
+                                height: number;
+                                file_size_bytes?: number;
+                                pixel_ratio?: number;
+                                state_id?: string;
+                                breakpoint_id?: string;
+                                focal_point?: [
+                                    number,
+                                    number,
+                                    never
+                                ];
+                                format?: string;
+                                alt_text?: string;
+                                provenance?: SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance;
+                                [key: string]: unknown;
+                            };
+                            colors?: {
+                                primary?: string;
+                                secondary?: string;
+                                accent?: string;
+                                [key: string]: unknown;
+                            };
+                            voice?: string;
+                            tagline?: string;
+                            [key: string]: unknown;
+                        };
+                        [key: string]: unknown;
+                    };
+                    [key: string]: unknown;
+                } | null;
+                /**
+                 * Where installment.status and scheduled_at came from: the seller's latest delivery report, or the product's plan.
+                 */
+                statusSource: 'seller_report' | 'product_plan';
+                /**
+                 * End of the period the seller's report covers. Set only when statusSource is seller_report.
+                 */
+                reportedAt: string | null;
+                /**
+                 * The product's planned date, set only when the drop moved (installment.scheduled_at differs).
+                 */
+                plannedScheduledAt: string | null;
             }>;
             total: number;
         } | null;
@@ -44228,6 +44321,172 @@ export type SaveProjectSuccessObjectAttachmentsItemFlight = {
 } | null;
 
 export type SaveProjectSuccessObjectAttachmentsItemId = string;
+
+export type SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt = {
+    [key: string]: unknown;
+};
 
 /**
  * The attached record's own name, read-only. Null when you cannot read the record or it is gone; never the id.
@@ -44518,6 +44777,9 @@ export type SaveProjectSuccessProject = {
              */
             items: Array<{
                 packageId: string;
+                /**
+                 * AdCP's installment. Its status and scheduled_at are the seller's latest report when statusSource is seller_report, else the product's.
+                 */
                 installment: {
                     installment_id: string;
                     collection_ref?: {
@@ -44530,6 +44792,96 @@ export type SaveProjectSuccessProject = {
                     status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
                     [key: string]: unknown;
                 };
+                /**
+                 * Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.
+                 */
+                publication: {
+                    published_at: string;
+                    posts: Array<{
+                        asset_type: 'published_post';
+                        post_url?: string;
+                        platform?: string;
+                        platform_post_id?: string;
+                        identity_ref?: {
+                            handle?: string;
+                            profile_url?: string;
+                            platform_identity_id?: string;
+                            [key: string]: unknown;
+                        };
+                        published_at?: string;
+                        reference_authorization?: {
+                            status: 'authorized' | 'pending' | 'expired' | 'revoked' | 'not_required' | 'unknown';
+                            checked_at?: string;
+                            expires_at?: string;
+                            authorization_url?: string;
+                            authorization_instructions?: string;
+                            [key: string]: unknown;
+                        };
+                        provenance?: SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance;
+                        [key: string]: unknown;
+                    }>;
+                    evidence?: {
+                        url: string;
+                        captured_at?: string;
+                        latitude?: number;
+                        longitude?: number;
+                        notes?: string;
+                        [key: string]: unknown;
+                    };
+                    verified_by?: {
+                        domain: string;
+                        brand_id?: string;
+                        countries?: Array<string>;
+                        industries?: Array<string>;
+                        data_subject_contestation?: {
+                            [key: string]: unknown;
+                        };
+                        brand_kit_override?: {
+                            logo?: {
+                                asset_type: 'image';
+                                url: string;
+                                width: number;
+                                height: number;
+                                file_size_bytes?: number;
+                                pixel_ratio?: number;
+                                state_id?: string;
+                                breakpoint_id?: string;
+                                focal_point?: [
+                                    number,
+                                    number,
+                                    never
+                                ];
+                                format?: string;
+                                alt_text?: string;
+                                provenance?: SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance;
+                                [key: string]: unknown;
+                            };
+                            colors?: {
+                                primary?: string;
+                                secondary?: string;
+                                accent?: string;
+                                [key: string]: unknown;
+                            };
+                            voice?: string;
+                            tagline?: string;
+                            [key: string]: unknown;
+                        };
+                        [key: string]: unknown;
+                    };
+                    [key: string]: unknown;
+                } | null;
+                /**
+                 * Where installment.status and scheduled_at came from: the seller's latest delivery report, or the product's plan.
+                 */
+                statusSource: 'seller_report' | 'product_plan';
+                /**
+                 * End of the period the seller's report covers. Set only when statusSource is seller_report.
+                 */
+                reportedAt: string | null;
+                /**
+                 * The product's planned date, set only when the drop moved (installment.scheduled_at differs).
+                 */
+                plannedScheduledAt: string | null;
             }>;
             total: number;
         } | null;
@@ -44753,6 +45105,172 @@ export type SaveProjectSuccessProjectAttachmentsItemFlight = {
 } | null;
 
 export type SaveProjectSuccessProjectAttachmentsItemId = string;
+
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt = {
+    [key: string]: unknown;
+};
 
 /**
  * The attached record's own name, read-only. Null when you cannot read the record or it is gone; never the id.

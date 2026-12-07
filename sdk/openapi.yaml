@@ -151269,9 +151269,230 @@ components:
                                   required:
                                     - installment_id
                                   additionalProperties: {}
+                                  description: >-
+                                    AdCP's installment. Its status and scheduled_at are the seller's latest report when
+                                    statusSource is seller_report, else the product's.
+                                publication:
+                                  anyOf:
+                                    - type: object
+                                      properties:
+                                        published_at:
+                                          type: string
+                                        posts:
+                                          minItems: 1
+                                          maxItems: 100
+                                          type: array
+                                          items:
+                                            type: object
+                                            properties:
+                                              asset_type:
+                                                type: string
+                                                const: published_post
+                                              post_url:
+                                                type: string
+                                              platform:
+                                                type: string
+                                              platform_post_id:
+                                                type: string
+                                              identity_ref:
+                                                type: object
+                                                properties:
+                                                  handle:
+                                                    type: string
+                                                  profile_url:
+                                                    type: string
+                                                  platform_identity_id:
+                                                    type: string
+                                                additionalProperties: {}
+                                              published_at:
+                                                type: string
+                                              reference_authorization:
+                                                type: object
+                                                properties:
+                                                  status:
+                                                    anyOf:
+                                                      - type: string
+                                                        const: authorized
+                                                      - type: string
+                                                        const: pending
+                                                      - type: string
+                                                        const: expired
+                                                      - type: string
+                                                        const: revoked
+                                                      - type: string
+                                                        const: not_required
+                                                      - type: string
+                                                        const: unknown
+                                                  checked_at:
+                                                    type: string
+                                                  expires_at:
+                                                    type: string
+                                                  authorization_url:
+                                                    type: string
+                                                  authorization_instructions:
+                                                    type: string
+                                                required:
+                                                  - status
+                                                additionalProperties: {}
+                                              provenance:
+                                                $ref: >-
+                                                  #/components/schemas/save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance
+                                            required:
+                                              - asset_type
+                                            additionalProperties: {}
+                                        evidence:
+                                          type: object
+                                          properties:
+                                            url:
+                                              type: string
+                                            captured_at:
+                                              type: string
+                                            latitude:
+                                              type: number
+                                              minimum: -90
+                                              maximum: 90
+                                            longitude:
+                                              type: number
+                                              minimum: -180
+                                              maximum: 180
+                                            notes:
+                                              type: string
+                                              maxLength: 2000
+                                          required:
+                                            - url
+                                          additionalProperties: {}
+                                        verified_by:
+                                          type: object
+                                          properties:
+                                            domain:
+                                              type: string
+                                              pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
+                                            brand_id:
+                                              type: string
+                                              pattern: ^[a-z0-9_]+$
+                                            countries:
+                                              minItems: 1
+                                              type: array
+                                              items:
+                                                type: string
+                                            industries:
+                                              type: array
+                                              items:
+                                                type: string
+                                            data_subject_contestation:
+                                              type: object
+                                              properties: {}
+                                              additionalProperties: {}
+                                            brand_kit_override:
+                                              type: object
+                                              properties:
+                                                logo:
+                                                  type: object
+                                                  properties:
+                                                    asset_type:
+                                                      type: string
+                                                      const: image
+                                                    url:
+                                                      type: string
+                                                    width:
+                                                      type: integer
+                                                      minimum: 1
+                                                      maximum: 9007199254740991
+                                                    height:
+                                                      type: integer
+                                                      minimum: 1
+                                                      maximum: 9007199254740991
+                                                    file_size_bytes:
+                                                      type: integer
+                                                      minimum: 1
+                                                      maximum: 9007199254740991
+                                                    pixel_ratio:
+                                                      type: number
+                                                      exclusiveMinimum: 0
+                                                    state_id:
+                                                      type: string
+                                                    breakpoint_id:
+                                                      type: string
+                                                    focal_point:
+                                                      type: array
+                                                      prefixItems:
+                                                        - type: number
+                                                        - type: number
+                                                      items:
+                                                        not: {}
+                                                      minItems: 2
+                                                      maxItems: 2
+                                                    format:
+                                                      type: string
+                                                    alt_text:
+                                                      type: string
+                                                    provenance:
+                                                      $ref: >-
+                                                        #/components/schemas/save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance
+                                                  required:
+                                                    - asset_type
+                                                    - url
+                                                    - width
+                                                    - height
+                                                  additionalProperties: {}
+                                                colors:
+                                                  type: object
+                                                  properties:
+                                                    primary:
+                                                      type: string
+                                                      pattern: ^#[0-9a-fA-F]{6}$
+                                                    secondary:
+                                                      type: string
+                                                      pattern: ^#[0-9a-fA-F]{6}$
+                                                    accent:
+                                                      type: string
+                                                      pattern: ^#[0-9a-fA-F]{6}$
+                                                  additionalProperties: {}
+                                                voice:
+                                                  type: string
+                                                tagline:
+                                                  type: string
+                                              additionalProperties: {}
+                                          required:
+                                            - domain
+                                          additionalProperties: {}
+                                      required:
+                                        - published_at
+                                        - posts
+                                      additionalProperties: {}
+                                    - type: 'null'
+                                  description: >-
+                                    Proof the drop went out (published_at, post links, evidence), as the seller reported
+                                    it. Null when none reported.
+                                statusSource:
+                                  type: string
+                                  enum:
+                                    - seller_report
+                                    - product_plan
+                                  description: >-
+                                    Where installment.status and scheduled_at came from: the seller's latest delivery
+                                    report, or the product's plan.
+                                reportedAt:
+                                  anyOf:
+                                    - type: string
+                                    - type: 'null'
+                                  description: >-
+                                    End of the period the seller's report covers. Set only when statusSource is
+                                    seller_report.
+                                plannedScheduledAt:
+                                  anyOf:
+                                    - type: string
+                                    - type: 'null'
+                                  description: >-
+                                    The product's planned date, set only when the drop moved (installment.scheduled_at
+                                    differs).
                               required:
                                 - packageId
                                 - installment
+                                - publication
+                                - statusSource
+                                - reportedAt
+                                - plannedScheduledAt
                               additionalProperties: false
                             description: Earliest first, at most 50.
                           total:
@@ -151952,9 +152173,230 @@ components:
                                   required:
                                     - installment_id
                                   additionalProperties: {}
+                                  description: >-
+                                    AdCP's installment. Its status and scheduled_at are the seller's latest report when
+                                    statusSource is seller_report, else the product's.
+                                publication:
+                                  anyOf:
+                                    - type: object
+                                      properties:
+                                        published_at:
+                                          type: string
+                                        posts:
+                                          minItems: 1
+                                          maxItems: 100
+                                          type: array
+                                          items:
+                                            type: object
+                                            properties:
+                                              asset_type:
+                                                type: string
+                                                const: published_post
+                                              post_url:
+                                                type: string
+                                              platform:
+                                                type: string
+                                              platform_post_id:
+                                                type: string
+                                              identity_ref:
+                                                type: object
+                                                properties:
+                                                  handle:
+                                                    type: string
+                                                  profile_url:
+                                                    type: string
+                                                  platform_identity_id:
+                                                    type: string
+                                                additionalProperties: {}
+                                              published_at:
+                                                type: string
+                                              reference_authorization:
+                                                type: object
+                                                properties:
+                                                  status:
+                                                    anyOf:
+                                                      - type: string
+                                                        const: authorized
+                                                      - type: string
+                                                        const: pending
+                                                      - type: string
+                                                        const: expired
+                                                      - type: string
+                                                        const: revoked
+                                                      - type: string
+                                                        const: not_required
+                                                      - type: string
+                                                        const: unknown
+                                                  checked_at:
+                                                    type: string
+                                                  expires_at:
+                                                    type: string
+                                                  authorization_url:
+                                                    type: string
+                                                  authorization_instructions:
+                                                    type: string
+                                                required:
+                                                  - status
+                                                additionalProperties: {}
+                                              provenance:
+                                                $ref: >-
+                                                  #/components/schemas/save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance
+                                            required:
+                                              - asset_type
+                                            additionalProperties: {}
+                                        evidence:
+                                          type: object
+                                          properties:
+                                            url:
+                                              type: string
+                                            captured_at:
+                                              type: string
+                                            latitude:
+                                              type: number
+                                              minimum: -90
+                                              maximum: 90
+                                            longitude:
+                                              type: number
+                                              minimum: -180
+                                              maximum: 180
+                                            notes:
+                                              type: string
+                                              maxLength: 2000
+                                          required:
+                                            - url
+                                          additionalProperties: {}
+                                        verified_by:
+                                          type: object
+                                          properties:
+                                            domain:
+                                              type: string
+                                              pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
+                                            brand_id:
+                                              type: string
+                                              pattern: ^[a-z0-9_]+$
+                                            countries:
+                                              minItems: 1
+                                              type: array
+                                              items:
+                                                type: string
+                                            industries:
+                                              type: array
+                                              items:
+                                                type: string
+                                            data_subject_contestation:
+                                              type: object
+                                              properties: {}
+                                              additionalProperties: {}
+                                            brand_kit_override:
+                                              type: object
+                                              properties:
+                                                logo:
+                                                  type: object
+                                                  properties:
+                                                    asset_type:
+                                                      type: string
+                                                      const: image
+                                                    url:
+                                                      type: string
+                                                    width:
+                                                      type: integer
+                                                      minimum: 1
+                                                      maximum: 9007199254740991
+                                                    height:
+                                                      type: integer
+                                                      minimum: 1
+                                                      maximum: 9007199254740991
+                                                    file_size_bytes:
+                                                      type: integer
+                                                      minimum: 1
+                                                      maximum: 9007199254740991
+                                                    pixel_ratio:
+                                                      type: number
+                                                      exclusiveMinimum: 0
+                                                    state_id:
+                                                      type: string
+                                                    breakpoint_id:
+                                                      type: string
+                                                    focal_point:
+                                                      type: array
+                                                      prefixItems:
+                                                        - type: number
+                                                        - type: number
+                                                      items:
+                                                        not: {}
+                                                      minItems: 2
+                                                      maxItems: 2
+                                                    format:
+                                                      type: string
+                                                    alt_text:
+                                                      type: string
+                                                    provenance:
+                                                      $ref: >-
+                                                        #/components/schemas/save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance
+                                                  required:
+                                                    - asset_type
+                                                    - url
+                                                    - width
+                                                    - height
+                                                  additionalProperties: {}
+                                                colors:
+                                                  type: object
+                                                  properties:
+                                                    primary:
+                                                      type: string
+                                                      pattern: ^#[0-9a-fA-F]{6}$
+                                                    secondary:
+                                                      type: string
+                                                      pattern: ^#[0-9a-fA-F]{6}$
+                                                    accent:
+                                                      type: string
+                                                      pattern: ^#[0-9a-fA-F]{6}$
+                                                  additionalProperties: {}
+                                                voice:
+                                                  type: string
+                                                tagline:
+                                                  type: string
+                                              additionalProperties: {}
+                                          required:
+                                            - domain
+                                          additionalProperties: {}
+                                      required:
+                                        - published_at
+                                        - posts
+                                      additionalProperties: {}
+                                    - type: 'null'
+                                  description: >-
+                                    Proof the drop went out (published_at, post links, evidence), as the seller reported
+                                    it. Null when none reported.
+                                statusSource:
+                                  type: string
+                                  enum:
+                                    - seller_report
+                                    - product_plan
+                                  description: >-
+                                    Where installment.status and scheduled_at came from: the seller's latest delivery
+                                    report, or the product's plan.
+                                reportedAt:
+                                  anyOf:
+                                    - type: string
+                                    - type: 'null'
+                                  description: >-
+                                    End of the period the seller's report covers. Set only when statusSource is
+                                    seller_report.
+                                plannedScheduledAt:
+                                  anyOf:
+                                    - type: string
+                                    - type: 'null'
+                                  description: >-
+                                    The product's planned date, set only when the drop moved (installment.scheduled_at
+                                    differs).
                               required:
                                 - packageId
                                 - installment
+                                - publication
+                                - statusSource
+                                - reportedAt
+                                - plannedScheduledAt
                               additionalProperties: false
                             description: Earliest first, at most 50.
                           total:
@@ -152480,6 +152922,512 @@ components:
       description: >-
         How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be
         judged, for a paused media buy and for a campaign whose media buys are all paused.
+    save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: >-
+            #/components/schemas/save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt
+      additionalProperties: {}
+    save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: >-
+            #/components/schemas/save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt
+      additionalProperties: {}
     save_project_success_ObjectBounds:
       type: object
       properties:
@@ -152996,6 +153944,512 @@ components:
       description: >-
         How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be
         judged, for a paused media buy and for a campaign whose media buys are all paused.
+    save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: >-
+            #/components/schemas/save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt
+      additionalProperties: {}
+    save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: >-
+            #/components/schemas/save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt
+      additionalProperties: {}
     save_project_success_ProjectBounds:
       type: object
       properties:
@@ -153446,6 +154900,26 @@ components:
         - revision
         - approval
       additionalProperties: false
+    save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
     save_project_success_ObjectBoundsChannelsRequiredItem:
       anyOf:
         - type: string
@@ -153622,6 +155096,26 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
     save_project_success_ProjectBoundsChannelsRequiredItem:
       anyOf:
         - type: string

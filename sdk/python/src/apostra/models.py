@@ -25663,6 +25663,160 @@ SaveProjectSuccessObjectAttachmentsItemFlight: TypeAlias = "SaveProjectSuccessOb
 
 SaveProjectSuccessObjectAttachmentsItemId: TypeAlias = str
 
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure]
+    verification: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem]]
+    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem]]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure]
+    verification: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem]]
+    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem]]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
 class SaveProjectSuccessObjectAttachmentsItemKindCampaign(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
@@ -25717,6 +25871,15 @@ class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict
 class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
     packageId: str
     installment: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+    '\n    AdCP\'s installment. Its status and scheduled_at are the seller\'s latest report when statusSource is seller_report, else the product\'s.\n    '
+    publication: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue | None
+    '\n    Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.\n    '
+    statusSource: Literal["seller_report", "product_plan"]
+    '\n    Where installment.status and scheduled_at came from: the seller\'s latest delivery report, or the product\'s plan.\n    '
+    reportedAt: str | None
+    '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
+    plannedScheduledAt: str | None
+    '\n    The product\'s planned date, set only when the drop moved (installment.scheduled_at differs).\n    '
 
 class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
     installment_id: str
@@ -25728,6 +25891,77 @@ class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemIn
 class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
     publisher_domain: str
     collection_id: str
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence(TypedDict):
+    url: str
+    captured_at: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    notes: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem(TypedDict):
+    asset_type: Literal["published_post"]
+    post_url: NotRequired[str]
+    platform: NotRequired[str]
+    platform_post_id: NotRequired[str]
+    identity_ref: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef]
+    published_at: NotRequired[str]
+    reference_authorization: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization]
+    provenance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef(TypedDict):
+    handle: NotRequired[str]
+    profile_url: NotRequired[str]
+    platform_identity_id: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization(TypedDict):
+    status: Literal["authorized", "pending", "expired", "revoked", "not_required", "unknown"]
+    checked_at: NotRequired[str]
+    expires_at: NotRequired[str]
+    authorization_url: NotRequired[str]
+    authorization_instructions: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue(TypedDict):
+    published_at: str
+    posts: list[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem]
+    evidence: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence]
+    verified_by: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy(TypedDict):
+    domain: str
+    brand_id: NotRequired[str]
+    countries: NotRequired[list[str]]
+    industries: NotRequired[list[str]]
+    data_subject_contestation: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation]
+    brand_kit_override: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride(TypedDict):
+    logo: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo]
+    colors: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors]
+    voice: NotRequired[str]
+    tagline: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors(TypedDict):
+    primary: NotRequired[str]
+    secondary: NotRequired[str]
+    accent: NotRequired[str]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo(TypedDict):
+    asset_type: Literal["image"]
+    url: str
+    width: int
+    height: int
+    file_size_bytes: NotRequired[int]
+    pixel_ratio: NotRequired[float]
+    state_id: NotRequired[str]
+    breakpoint_id: NotRequired[str]
+    focal_point: NotRequired[list[JsonValue]]
+    format: NotRequired[str]
+    alt_text: NotRequired[str]
+    provenance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance]
+
+class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation(TypedDict):
+    pass
 
 class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
     items: list[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
@@ -26039,6 +26273,160 @@ SaveProjectSuccessProjectAttachmentsItemFlight: TypeAlias = "SaveProjectSuccessP
 
 SaveProjectSuccessProjectAttachmentsItemId: TypeAlias = str
 
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure]
+    verification: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem]]
+    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem]]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure]
+    verification: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem]]
+    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem]]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
 class SaveProjectSuccessProjectAttachmentsItemKindCampaign(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
@@ -26093,6 +26481,15 @@ class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue(TypedDic
 class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
     packageId: str
     installment: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+    '\n    AdCP\'s installment. Its status and scheduled_at are the seller\'s latest report when statusSource is seller_report, else the product\'s.\n    '
+    publication: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue | None
+    '\n    Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.\n    '
+    statusSource: Literal["seller_report", "product_plan"]
+    '\n    Where installment.status and scheduled_at came from: the seller\'s latest delivery report, or the product\'s plan.\n    '
+    reportedAt: str | None
+    '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
+    plannedScheduledAt: str | None
+    '\n    The product\'s planned date, set only when the drop moved (installment.scheduled_at differs).\n    '
 
 class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
     installment_id: str
@@ -26104,6 +26501,77 @@ class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemI
 class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
     publisher_domain: str
     collection_id: str
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence(TypedDict):
+    url: str
+    captured_at: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    notes: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem(TypedDict):
+    asset_type: Literal["published_post"]
+    post_url: NotRequired[str]
+    platform: NotRequired[str]
+    platform_post_id: NotRequired[str]
+    identity_ref: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef]
+    published_at: NotRequired[str]
+    reference_authorization: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization]
+    provenance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef(TypedDict):
+    handle: NotRequired[str]
+    profile_url: NotRequired[str]
+    platform_identity_id: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization(TypedDict):
+    status: Literal["authorized", "pending", "expired", "revoked", "not_required", "unknown"]
+    checked_at: NotRequired[str]
+    expires_at: NotRequired[str]
+    authorization_url: NotRequired[str]
+    authorization_instructions: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue(TypedDict):
+    published_at: str
+    posts: list[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem]
+    evidence: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence]
+    verified_by: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy(TypedDict):
+    domain: str
+    brand_id: NotRequired[str]
+    countries: NotRequired[list[str]]
+    industries: NotRequired[list[str]]
+    data_subject_contestation: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation]
+    brand_kit_override: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride(TypedDict):
+    logo: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo]
+    colors: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors]
+    voice: NotRequired[str]
+    tagline: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors(TypedDict):
+    primary: NotRequired[str]
+    secondary: NotRequired[str]
+    accent: NotRequired[str]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo(TypedDict):
+    asset_type: Literal["image"]
+    url: str
+    width: int
+    height: int
+    file_size_bytes: NotRequired[int]
+    pixel_ratio: NotRequired[float]
+    state_id: NotRequired[str]
+    breakpoint_id: NotRequired[str]
+    focal_point: NotRequired[list[JsonValue]]
+    format: NotRequired[str]
+    alt_text: NotRequired[str]
+    provenance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance]
+
+class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation(TypedDict):
+    pass
 
 class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
     items: list[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
