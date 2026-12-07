@@ -43971,10 +43971,14 @@ export type SaveProjectSuccessObject = {
         status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
         partners: SaveProjectSuccessObjectAttachmentsItemPartners;
         flight: SaveProjectSuccessObjectAttachmentsItemFlight;
+        /**
+         * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
+         */
         paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict;
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -43992,7 +43996,14 @@ export type SaveProjectSuccessObject = {
         } | null;
         partners: SaveProjectSuccessObjectAttachmentsItemPartners;
         flight: SaveProjectSuccessObjectAttachmentsItemFlight;
+        /**
+         * How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.
+         */
         paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict;
+        /**
+         * Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.
+         */
+        state: 'on_plan' | 'at_risk' | 'problem' | null;
         /**
          * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
          */
@@ -44126,6 +44137,7 @@ export type SaveProjectSuccessObject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -44142,6 +44154,7 @@ export type SaveProjectSuccessObject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -44158,6 +44171,7 @@ export type SaveProjectSuccessObject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -44174,6 +44188,7 @@ export type SaveProjectSuccessObject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     }>;
     bounds: SaveProjectSuccessObjectBounds | null;
@@ -44502,9 +44517,6 @@ export type SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicat
  */
 export type SaveProjectSuccessObjectAttachmentsItemName = string | null;
 
-/**
- * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
- */
 export type SaveProjectSuccessObjectAttachmentsItemPaceVerdict = 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
 
 /**
@@ -44755,10 +44767,14 @@ export type SaveProjectSuccessProject = {
         status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
         partners: SaveProjectSuccessProjectAttachmentsItemPartners;
         flight: SaveProjectSuccessProjectAttachmentsItemFlight;
+        /**
+         * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
+         */
         paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict;
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -44776,7 +44792,14 @@ export type SaveProjectSuccessProject = {
         } | null;
         partners: SaveProjectSuccessProjectAttachmentsItemPartners;
         flight: SaveProjectSuccessProjectAttachmentsItemFlight;
+        /**
+         * How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.
+         */
         paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict;
+        /**
+         * Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.
+         */
+        state: 'on_plan' | 'at_risk' | 'problem' | null;
         /**
          * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
          */
@@ -44910,6 +44933,7 @@ export type SaveProjectSuccessProject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -44926,6 +44950,7 @@ export type SaveProjectSuccessProject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -44942,6 +44967,7 @@ export type SaveProjectSuccessProject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     } | {
         /**
@@ -44958,6 +44984,7 @@ export type SaveProjectSuccessProject = {
         phase?: never;
         isPaused?: never;
         campaign?: never;
+        state?: never;
         installments?: never;
     }>;
     bounds: SaveProjectSuccessProjectBounds | null;
@@ -45286,9 +45313,6 @@ export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublica
  */
 export type SaveProjectSuccessProjectAttachmentsItemName = string | null;
 
-/**
- * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
- */
 export type SaveProjectSuccessProjectAttachmentsItemPaceVerdict = 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
 
 /**

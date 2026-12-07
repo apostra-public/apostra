@@ -151178,6 +151178,9 @@ components:
                   flight:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemFlight'
                   paceVerdict:
+                    description: >-
+                      How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it
+                      cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemPaceVerdict'
                 required:
                   - id
@@ -151238,7 +151241,24 @@ components:
                   flight:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemFlight'
                   paceVerdict:
+                    description: >-
+                      How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the
+                      goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the
+                      drop, where `state` replaces it.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemPaceVerdict'
+                  state:
+                    anyOf:
+                      - type: string
+                        enum:
+                          - on_plan
+                          - at_risk
+                          - problem
+                      - type: 'null'
+                    description: >-
+                      Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops
+                      from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its
+                      impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it
+                      cannot be judged.
                   installments:
                     anyOf:
                       - type: object
@@ -151541,6 +151561,7 @@ components:
                   - partners
                   - flight
                   - paceVerdict
+                  - state
                   - installments
                 additionalProperties: false
               - type: object
@@ -152082,6 +152103,9 @@ components:
                   flight:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemFlight'
                   paceVerdict:
+                    description: >-
+                      How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it
+                      cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemPaceVerdict'
                 required:
                   - id
@@ -152142,7 +152166,24 @@ components:
                   flight:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemFlight'
                   paceVerdict:
+                    description: >-
+                      How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the
+                      goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the
+                      drop, where `state` replaces it.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemPaceVerdict'
+                  state:
+                    anyOf:
+                      - type: string
+                        enum:
+                          - on_plan
+                          - at_risk
+                          - problem
+                      - type: 'null'
+                    description: >-
+                      Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops
+                      from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its
+                      impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it
+                      cannot be judged.
                   installments:
                     anyOf:
                       - type: object
@@ -152445,6 +152486,7 @@ components:
                   - partners
                   - flight
                   - paceVerdict
+                  - state
                   - installments
                 additionalProperties: false
               - type: object
@@ -152942,9 +152984,6 @@ components:
             - on_pace
             - ahead
         - type: 'null'
-      description: >-
-        How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be
-        judged, for a paused media buy and for a campaign whose media buys are all paused.
     save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance:
       type: object
       properties:
@@ -153964,9 +154003,6 @@ components:
             - on_pace
             - ahead
         - type: 'null'
-      description: >-
-        How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be
-        judged, for a paused media buy and for a campaign whose media buys are all paused.
     save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance:
       type: object
       properties:

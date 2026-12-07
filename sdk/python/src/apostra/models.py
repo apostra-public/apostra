@@ -25833,6 +25833,7 @@ class SaveProjectSuccessObjectAttachmentsItemKindCampaign(TypedDict):
     partners: SaveProjectSuccessObjectAttachmentsItemPartners
     flight: SaveProjectSuccessObjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict
+    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
 
 class SaveProjectSuccessObjectAttachmentsItemKindConnection(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
@@ -25867,6 +25868,9 @@ class SaveProjectSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     partners: SaveProjectSuccessObjectAttachmentsItemPartners
     flight: SaveProjectSuccessObjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict
+    '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
+    state: Literal["on_plan", "at_risk", "problem"] | None
+    '\n    Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.\n    '
     installments: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue | None
     '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
 
@@ -26443,6 +26447,7 @@ class SaveProjectSuccessProjectAttachmentsItemKindCampaign(TypedDict):
     partners: SaveProjectSuccessProjectAttachmentsItemPartners
     flight: SaveProjectSuccessProjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict
+    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
 
 class SaveProjectSuccessProjectAttachmentsItemKindConnection(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
@@ -26477,6 +26482,9 @@ class SaveProjectSuccessProjectAttachmentsItemKindMediaBuy(TypedDict):
     partners: SaveProjectSuccessProjectAttachmentsItemPartners
     flight: SaveProjectSuccessProjectAttachmentsItemFlight
     paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict
+    '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
+    state: Literal["on_plan", "at_risk", "problem"] | None
+    '\n    Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.\n    '
     installments: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue | None
     '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
 
