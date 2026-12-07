@@ -151527,8 +151527,8 @@ components:
                                     - type: string
                                     - type: 'null'
                                   description: >-
-                                    The product's planned date, set only when the drop moved (installment.scheduled_at
-                                    differs).
+                                    The product's planned date, set only when installment.scheduled_at differs or is
+                                    absent (postponed, no new date).
                               required:
                                 - packageId
                                 - installment
@@ -152452,8 +152452,8 @@ components:
                                     - type: string
                                     - type: 'null'
                                   description: >-
-                                    The product's planned date, set only when the drop moved (installment.scheduled_at
-                                    differs).
+                                    The product's planned date, set only when installment.scheduled_at differs or is
+                                    absent (postponed, no new date).
                               required:
                                 - packageId
                                 - installment
