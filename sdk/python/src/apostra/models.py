@@ -18956,6 +18956,8 @@ class SaveCreativeInput(TypedDict):
     campaignId: NotRequired[str]
     '\n    Campaign scope for create or update; required unless advertiserId is set. A draft records its intended campaign.\n    '
     assetDraft: NotRequired[SaveCreativeRequestSaveCreativeAssetDraft]
+    disclaimerPresentation: NotRequired[SaveCreativeInputDisclaimerPresentation]
+    '\n    Ask a person to approve how the required disclaimer appears at these destinations. Needs creativeId, advertiserId and idempotencyKey, alone. Returns approval_required. Until approved, the destination refuses the creative.\n    '
     previewBulkUpdate: NotRequired[SaveCreativeInputPreviewBulkUpdate]
     '\n    Read-only preview (max 200 Creatives) of a campaign or advertiserId Library; returns a token.\n    '
     applyBulkUpdate: NotRequired[SaveCreativeInputApplyBulkUpdate]
@@ -19112,6 +19114,10 @@ class SaveCreativeInputAssetsItemAssetTypePublishedPostIdentityRef(TypedDict):
     '\n    Profile URL.\n    '
     platform_identity_id: NotRequired[str]
     '\n    Owner id. Meta: the Page id.\n    '
+
+class SaveCreativeInputDisclaimerPresentation(TypedDict):
+    destinations: list[Literal["meta", "pinterest", "reddit"]]
+    '\n    Destinations whose presentation to approve. Read how each appears with get kind creative: disclaimer.\n    '
 
 class SaveCreativeInputFormatOptionRefScopeProduct(TypedDict):
     scope: Literal["product"]
