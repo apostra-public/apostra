@@ -75453,7 +75453,7 @@ paths:
                         - reallocation_threshold
                       additionalProperties: {}
                     autonomousActions:
-                      maxItems: 4
+                      maxItems: 10
                       type: array
                       items:
                         type: string
@@ -75462,7 +75462,17 @@ paths:
                           - change_pacing
                           - pause_or_resume_media_buy
                           - assign_approved_creative
-                      description: The actions the lead may take without asking.
+                          - post_message
+                          - save_memory
+                          - save_library_draft
+                          - open_draft_pull_request
+                          - comment_on_issue
+                          - post_in_team_channel
+                      description: >-
+                        The actions the lead may take without asking. The first four change a media buy. The six
+                        no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request,
+                        comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a
+                        revision that holds one holds no media-buy action, a budget of 0 and no target buys.
                     limits:
                       type: object
                       properties:
@@ -152605,7 +152615,7 @@ components:
             - reallocation_threshold
           additionalProperties: {}
         autonomousActions:
-          maxItems: 4
+          maxItems: 10
           type: array
           items:
             type: string
@@ -152614,7 +152624,17 @@ components:
               - change_pacing
               - pause_or_resume_media_buy
               - assign_approved_creative
-          description: The actions the lead may take without asking.
+              - post_message
+              - save_memory
+              - save_library_draft
+              - open_draft_pull_request
+              - comment_on_issue
+              - post_in_team_channel
+          description: >-
+            The actions the lead may take without asking. The first four change a media buy. The six no-spend actions
+            (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue,
+            post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds
+            no media-buy action, a budget of 0 and no target buys.
         limits:
           type: object
           properties:
@@ -152820,7 +152840,7 @@ components:
             - reallocation_threshold
           additionalProperties: {}
         autonomousActions:
-          maxItems: 4
+          maxItems: 10
           type: array
           items:
             type: string
@@ -152829,7 +152849,17 @@ components:
               - change_pacing
               - pause_or_resume_media_buy
               - assign_approved_creative
-          description: The actions the lead may take without asking.
+              - post_message
+              - save_memory
+              - save_library_draft
+              - open_draft_pull_request
+              - comment_on_issue
+              - post_in_team_channel
+          description: >-
+            The actions the lead may take without asking. The first four change a media buy. The six no-spend actions
+            (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue,
+            post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds
+            no media-buy action, a budget of 0 and no target buys.
         limits:
           type: object
           properties:
@@ -153101,7 +153131,7 @@ components:
             - reallocation_threshold
           additionalProperties: {}
         autonomousActions:
-          maxItems: 4
+          maxItems: 10
           type: array
           items:
             type: string
@@ -153110,7 +153140,17 @@ components:
               - change_pacing
               - pause_or_resume_media_buy
               - assign_approved_creative
-          description: The actions the lead may take without asking.
+              - post_message
+              - save_memory
+              - save_library_draft
+              - open_draft_pull_request
+              - comment_on_issue
+              - post_in_team_channel
+          description: >-
+            The actions the lead may take without asking. The first four change a media buy. The six no-spend actions
+            (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue,
+            post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds
+            no media-buy action, a budget of 0 and no target buys.
         limits:
           type: object
           properties:
@@ -153316,7 +153356,7 @@ components:
             - reallocation_threshold
           additionalProperties: {}
         autonomousActions:
-          maxItems: 4
+          maxItems: 10
           type: array
           items:
             type: string
@@ -153325,7 +153365,17 @@ components:
               - change_pacing
               - pause_or_resume_media_buy
               - assign_approved_creative
-          description: The actions the lead may take without asking.
+              - post_message
+              - save_memory
+              - save_library_draft
+              - open_draft_pull_request
+              - comment_on_issue
+              - post_in_team_channel
+          description: >-
+            The actions the lead may take without asking. The first four change a media buy. The six no-spend actions
+            (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue,
+            post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds
+            no media-buy action, a budget of 0 and no target buys.
         limits:
           type: object
           properties:
