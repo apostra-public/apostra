@@ -25889,7 +25889,7 @@ class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(T
     reportedAt: str | None
     '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
     plannedScheduledAt: str | None
-    '\n    The product\'s planned date, set only when the drop moved (installment.scheduled_at differs).\n    '
+    '\n    The product\'s planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).\n    '
 
 class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
     installment_id: str
@@ -26503,7 +26503,7 @@ class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(
     reportedAt: str | None
     '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
     plannedScheduledAt: str | None
-    '\n    The product\'s planned date, set only when the drop moved (installment.scheduled_at differs).\n    '
+    '\n    The product\'s planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).\n    '
 
 class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
     installment_id: str

@@ -44115,7 +44115,7 @@ export type SaveProjectSuccessObject = {
                  */
                 reportedAt: string | null;
                 /**
-                 * The product's planned date, set only when the drop moved (installment.scheduled_at differs).
+                 * The product's planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).
                  */
                 plannedScheduledAt: string | null;
             }>;
@@ -44911,7 +44911,7 @@ export type SaveProjectSuccessProject = {
                  */
                 reportedAt: string | null;
                 /**
-                 * The product's planned date, set only when the drop moved (installment.scheduled_at differs).
+                 * The product's planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).
                  */
                 plannedScheduledAt: string | null;
             }>;
