@@ -128739,6 +128739,9 @@ components:
                         - format
                         - people
                         - labels
+                        - video_length
+                        - shape
+                        - call_to_action
                     creatives_in_theme:
                       type: number
                     left_out_review_band:
@@ -128796,8 +128799,8 @@ components:
                         additionalProperties: false
                     values_not_shown:
                       description: >-
-                        The labels theme only: confirmed labels left out because more than 12 are in use. The 12 on the
-                        most creatives are shown.
+                        labels and call_to_action only: values left out because over 12 are in use. The 12 on the most
+                        creatives are shown.
                       type: number
                     comparisons:
                       type: array
@@ -128808,7 +128811,9 @@ components:
                             type: string
                           second:
                             type: string
-                            description: The opposite value, or rest for a confirmed label.
+                            description: >-
+                              The opposite value, or rest: the theme’s other values, or every other creative for a
+                              label.
                           metric:
                             type: string
                             enum:
