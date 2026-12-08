@@ -81510,6 +81510,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -83630,6 +83657,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -86616,6 +86670,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -88737,6 +88818,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -90842,6 +90950,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -92954,6 +93089,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -95066,6 +95228,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -98952,6 +99141,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -102804,6 +103020,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -105802,6 +106045,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -107921,6 +108191,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -110037,6 +110334,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -112153,6 +112477,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -114270,6 +114621,33 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 200
+                        startTime:
+                          description: 'For kind audit_event: events at or after this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        endTime:
+                          description: 'For kind audit_event: events at or before this time.'
+                          type: string
+                          format: date-time
+                          pattern: >-
+                            ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        resourceTypes:
+                          description: 'For kind audit_event: only these resource types.'
+                          minItems: 1
+                          maxItems: 7
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - ADVERTISER
+                              - CAMPAIGN
+                              - CREATIVE
+                              - MEDIA_BUY
+                              - PRODUCT
+                              - PACKAGE
+                              - REPORTING_PIPELINE
                         workItemKind:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
@@ -116100,6 +116478,7 @@ paths:
                               - $ref: '#/components/schemas/search_success_SearchIntegrationPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchTargetingValuePageOutput'
                               - $ref: '#/components/schemas/search_success_SearchProjectPageOutput'
+                              - $ref: '#/components/schemas/search_success_SearchAuditEventPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchSessionPageOutput'
                           - type: object
                             properties:
@@ -116239,6 +116618,7 @@ paths:
                                     - $ref: '#/components/schemas/search_success_SearchIntegrationPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchTargetingValuePageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchProjectPageOutput'
+                                    - $ref: '#/components/schemas/search_success_SearchAuditEventPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchSessionPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchAccountUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchMemberUnavailableOutput'
@@ -116295,6 +116675,7 @@ paths:
                                     - $ref: '#/components/schemas/search_success_SearchIntegrationUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchTargetingValueUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchProjectUnavailableOutput'
+                                    - $ref: '#/components/schemas/search_success_SearchAuditEventUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchSessionUnavailableOutput'
                             required:
                               - outcome
@@ -163095,6 +163476,35 @@ components:
         - kind
       additionalProperties:
         $ref: '#/components/schemas/search_success_SearchProjectPageOutputValue'
+    search_success_SearchAuditEventPageOutput:
+      type: object
+      properties:
+        total:
+          $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputTotal'
+        totalLowerBound:
+          $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputTotalLowerBound'
+        returned:
+          $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputReturned'
+        hasMore:
+          $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputHasMore'
+        truncated:
+          $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputTruncated'
+        nextCursor:
+          $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputNextCursor'
+        results:
+          $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputResults'
+        outcome:
+          type: string
+          const: page_audit_event
+        kind:
+          type: string
+          const: audit_event
+      required:
+        - results
+        - outcome
+        - kind
+      additionalProperties:
+        $ref: '#/components/schemas/search_success_SearchAuditEventPageOutputValue'
     search_success_SearchSessionPageOutput:
       type: object
       properties:
@@ -164159,6 +164569,25 @@ components:
         kind:
           type: string
           const: project
+        unavailable:
+          type: string
+        message:
+          type: string
+      required:
+        - outcome
+        - kind
+        - unavailable
+        - message
+      additionalProperties: {}
+    search_success_SearchAuditEventUnavailableOutput:
+      type: object
+      properties:
+        outcome:
+          type: string
+          const: unavailable_audit_event
+        kind:
+          type: string
+          const: audit_event
         unavailable:
           type: string
         message:
@@ -170099,6 +170528,113 @@ components:
             additionalProperties: false
         additionalProperties: {}
     search_success_SearchProjectPageOutputValue: {}
+    search_success_SearchAuditEventPageOutputTotal:
+      type: number
+    search_success_SearchAuditEventPageOutputTotalLowerBound:
+      type: number
+    search_success_SearchAuditEventPageOutputReturned:
+      type: number
+    search_success_SearchAuditEventPageOutputHasMore:
+      type: boolean
+    search_success_SearchAuditEventPageOutputTruncated:
+      type: boolean
+    search_success_SearchAuditEventPageOutputNextCursor:
+      type: string
+    search_success_SearchAuditEventPageOutputResults:
+      type: array
+      items:
+        type: object
+        properties:
+          advertiserId:
+            type: string
+          name:
+            type:
+              - string
+              - 'null'
+          sandbox:
+            type: boolean
+          sourceType:
+            anyOf:
+              - type: string
+                enum:
+                  - inline
+                  - url
+                  - file
+              - type: 'null'
+            description: 'Where the items come from: url when url is set, file when file is set.'
+          lastChangeSummary:
+            anyOf:
+              - type: object
+                properties:
+                  added:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  updated:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  unchanged:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  removed:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                required:
+                  - added
+                  - updated
+                  - unchanged
+                  - removed
+                additionalProperties: false
+              - type: 'null'
+            description: Items in the latest version against the one before it.
+          transform:
+            anyOf:
+              - type: object
+                properties:
+                  name:
+                    type: string
+                  updatedAt:
+                    type: string
+                required:
+                  - name
+                  - updatedAt
+                additionalProperties: false
+              - type: 'null'
+            description: The active transform, if any.
+          refreshProblem:
+            anyOf:
+              - $ref: '#/components/schemas/search_success_CatalogRefreshProblem'
+              - type: 'null'
+            description: What stops the refresh; null if nothing does.
+          progressSummary:
+            $ref: '#/components/schemas/search_success_CampaignGoalProgressSummary'
+          creativeFit:
+            type: object
+            properties:
+              fits:
+                type: boolean
+              reasons:
+                maxItems: 24
+                type: array
+                items:
+                  type: string
+              requirements:
+                maxItems: 32
+                type: array
+                items:
+                  type: string
+              formatName:
+                type: string
+            required:
+              - fits
+              - reasons
+              - requirements
+            additionalProperties: false
+        additionalProperties: {}
+    search_success_SearchAuditEventPageOutputValue: {}
     search_success_SearchSessionPageOutputTotal:
       type: number
     search_success_SearchSessionPageOutputTotalLowerBound:
