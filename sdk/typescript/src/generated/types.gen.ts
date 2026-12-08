@@ -27279,6 +27279,10 @@ export type SaveCampaignData = {
          */
         operatorFees?: Array<{
             /**
+             * AdCP adjustment kind. Optional; a read entry can be sent back.
+             */
+            kind?: 'operator_fee';
+            /**
              * The kind of fee. Always `operator_fee`.
              */
             name: string;

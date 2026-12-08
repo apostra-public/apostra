@@ -57539,6 +57539,10 @@ paths:
                   items:
                     type: object
                     properties:
+                      kind:
+                        description: AdCP adjustment kind. Optional; a read entry can be sent back.
+                        type: string
+                        const: operator_fee
                       name:
                         type: string
                         description: The kind of fee. Always `operator_fee`.
