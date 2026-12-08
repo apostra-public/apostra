@@ -2378,6 +2378,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -3939,6 +3940,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -5471,6 +5473,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -6990,6 +6993,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -8510,6 +8514,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -10037,6 +10042,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -12963,6 +12969,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -14485,6 +14492,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -18823,6 +18831,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -20343,6 +20352,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -21869,6 +21879,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -23394,6 +23405,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -24919,6 +24931,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -26444,6 +26457,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -27969,6 +27983,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -32313,6 +32328,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - desk
                           - lifecycle
                           - capacity
                           - source_access
