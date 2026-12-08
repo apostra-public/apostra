@@ -16407,6 +16407,8 @@ class SaveCampaignInputFrequencyCapValue(TypedDict):
     '\n    Seller-enforced AdCP 3.2 cap configuration.\n    '
 
 class SaveCampaignInputOperatorFeesItem(TypedDict):
+    kind: NotRequired[Literal["operator_fee"]]
+    '\n    AdCP adjustment kind. Optional; a read entry can be sent back.\n    '
     name: str
     '\n    The kind of fee. Always `operator_fee`.\n    '
     rate: float
