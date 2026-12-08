@@ -23022,6 +23022,14 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStated = {
         name?: string;
     }>;
     /**
+     * The brand's logos, as Library images named by id. The first is the kit's logo.
+     */
+    logos?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo>;
+    /**
+     * The brand's key images and products, as Library images named by asset_id.
+     */
+    assets?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset>;
+    /**
      * Confirmed absences.
      */
     statedAbsence?: {
@@ -23040,6 +23048,17 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStated = {
     };
 };
 
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset = {
+    /**
+     * The Library image (its creative_asset id).
+     */
+    asset_id: string;
+    /**
+     * The roles a person states: key_image, product.
+     */
+    tags: Array<'key_image' | 'product'>;
+};
+
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
     [key: string]: unknown;
 };
@@ -23049,6 +23068,29 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvena
 };
 
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText = string;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo = {
+    /**
+     * AdCP logo variant.
+     */
+    variant?: 'primary' | 'secondary' | 'icon' | 'wordmark' | 'full-lockup';
+    /**
+     * Backgrounds the logo is made for.
+     */
+    background?: 'dark-bg' | 'light-bg' | 'transparent-bg';
+    /**
+     * Logo orientation.
+     */
+    orientation?: 'square' | 'horizontal' | 'vertical' | 'stacked';
+    /**
+     * When to use this logo.
+     */
+    usage?: string;
+    /**
+     * The Library image (its creative_asset id).
+     */
+    id: string;
+};
 
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem = string;
 
