@@ -41554,8 +41554,9 @@ paths:
                         description: Summary of the account's creative history; absent when the switch is off or there is none.
                       brandIdentity:
                         description: >-
-                          The name and logo of the account's organisation, read from its verified domain's brand.json.
-                          Present only when it has them; the Prime shows it.
+                          The name, logo and primary and secondary colours of the account's organisation, read from its
+                          verified domain's brand.json. Present only when it has a name; the colours only when the file
+                          holds them as six-digit hex values. The Prime shows it.
                         type: object
                         properties:
                           brandRef:
@@ -41596,6 +41597,24 @@ paths:
                           editingSupported:
                             type: boolean
                             const: false
+                          colors:
+                            type: object
+                            properties:
+                              primary:
+                                anyOf:
+                                  - $ref: '#/components/schemas/get_status_success_BrandIdentityColorsPrimary'
+                                  - minItems: 1
+                                    type: array
+                                    items:
+                                      $ref: '#/components/schemas/get_status_success_BrandIdentityColorsPrimaryItem'
+                              secondary:
+                                anyOf:
+                                  - $ref: '#/components/schemas/get_status_success_BrandIdentityColorsSecondary'
+                                  - minItems: 1
+                                    type: array
+                                    items:
+                                      $ref: '#/components/schemas/get_status_success_BrandIdentityColorsSecondaryItem'
+                            additionalProperties: false
                         required:
                           - brandRef
                           - name
@@ -131599,6 +131618,18 @@ components:
       required:
         - id
       additionalProperties: {}
+    get_status_success_BrandIdentityColorsPrimary:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    get_status_success_BrandIdentityColorsPrimaryItem:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    get_status_success_BrandIdentityColorsSecondary:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    get_status_success_BrandIdentityColorsSecondaryItem:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
     get_status_success_NextActionsItemArguments:
       type: object
       propertyNames:

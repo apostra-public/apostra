@@ -13068,7 +13068,7 @@ export type GetStatusResponses = {
                 recentReady: boolean;
             };
             /**
-             * The name and logo of the account's organisation, read from its verified domain's brand.json. Present only when it has them; the Prime shows it.
+             * The name, logo and primary and secondary colours of the account's organisation, read from its verified domain's brand.json. Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.
              */
             brandIdentity?: {
                 brandRef: {
@@ -13082,6 +13082,10 @@ export type GetStatusResponses = {
                 source: 'saved_brand_link' | 'brand_json' | 'hosted' | null;
                 grantsAuthority: false;
                 editingSupported: false;
+                colors?: {
+                    primary?: GetStatusSuccessBrandIdentityColorsPrimary | Array<GetStatusSuccessBrandIdentityColorsPrimaryItem>;
+                    secondary?: GetStatusSuccessBrandIdentityColorsSecondary | Array<GetStatusSuccessBrandIdentityColorsSecondaryItem>;
+                };
             };
             presence?: Array<{
                 name: string;
@@ -13296,6 +13300,14 @@ export type GetStatusSuccessAgentsResultsItemStage = 'built' | 'connected' | 'te
 export type GetStatusSuccessAgentsResultsItemStuckOnNextActionArguments = {
     [key: string]: string | boolean | Array<string>;
 };
+
+export type GetStatusSuccessBrandIdentityColorsPrimary = string;
+
+export type GetStatusSuccessBrandIdentityColorsPrimaryItem = string;
+
+export type GetStatusSuccessBrandIdentityColorsSecondary = string;
+
+export type GetStatusSuccessBrandIdentityColorsSecondaryItem = string;
 
 export type GetStatusSuccessBuyerSetup = {
     checks: Array<{
