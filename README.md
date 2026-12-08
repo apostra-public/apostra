@@ -1,4 +1,4 @@
-# Apostra (formerly Scope3 and Interchange): developer marketplace
+# Apostra: developer marketplace
 
 Connect a coding agent to Apostra, verify the account, and build an advertising
 workflow. Start with `apostra-developer`; install the narrower operating
