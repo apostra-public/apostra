@@ -36877,6 +36877,40 @@ paths:
                                   - $ref: '#/components/schemas/get_success_CatalogRefreshProblem'
                                   - type: 'null'
                                 description: What stops the refresh; null if nothing does.
+                              linkedProjects:
+                                type: object
+                                properties:
+                                  items:
+                                    maxItems: 20
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        id:
+                                          type: string
+                                          minLength: 1
+                                          maxLength: 512
+                                          description: The Project's id.
+                                        name:
+                                          type: string
+                                          description: The Project's name.
+                                      required:
+                                        - id
+                                        - name
+                                      additionalProperties: false
+                                    description: >-
+                                      At most 20 Projects you can read that link this object, the most recently linked
+                                      first. Fewer than `total` means the list was cut. Only explicit links: a Project
+                                      whose campaigns merely use the object is not listed.
+                                  total:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 9007199254740991
+                                    description: How many Projects you can read link this object.
+                                required:
+                                  - items
+                                  - total
+                                additionalProperties: false
                               advertiserIds:
                                 type: array
                                 items:
@@ -150820,10 +150854,15 @@ components:
       type: object
       properties:
         kind:
-          description: 'What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection or a seller exchange.'
+          description: >-
+            What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an
+            advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several
+            Projects; a campaign or RFP to one.
           $ref: '#/components/schemas/save_project_request_AttachmentsItemKind'
         id:
-          description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+          description: >-
+            The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id,
+            audience id or catalog id.
           $ref: '#/components/schemas/save_project_request_AttachmentsItemId'
         relation:
           type: string
@@ -150843,10 +150882,15 @@ components:
       type: object
       properties:
         kind:
-          description: 'What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection or a seller exchange.'
+          description: >-
+            What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an
+            advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several
+            Projects; a campaign or RFP to one.
           $ref: '#/components/schemas/save_project_request_AttachKind'
         id:
-          description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+          description: >-
+            The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id,
+            audience id or catalog id.
           $ref: '#/components/schemas/save_project_request_AttachId'
         relation:
           type: string
@@ -150871,6 +150915,9 @@ components:
         - material
         - connection
         - exchange
+        - creative
+        - audience
+        - catalog
     save_project_request_DetachId:
       type: string
       minLength: 1
@@ -150972,6 +151019,9 @@ components:
         - material
         - connection
         - exchange
+        - creative
+        - audience
+        - catalog
     save_project_request_AttachmentsItemId:
       type: string
       minLength: 1
@@ -150985,6 +151035,9 @@ components:
         - material
         - connection
         - exchange
+        - creative
+        - audience
+        - catalog
     save_project_request_AttachId:
       type: string
       minLength: 1
@@ -151173,7 +151226,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
@@ -151216,7 +151271,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
@@ -151588,7 +151645,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
@@ -151618,7 +151677,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
@@ -151636,7 +151697,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
@@ -151654,7 +151717,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
@@ -151669,6 +151734,80 @@ components:
                   - relation
                   - kind
                 additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: creative
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: audience
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_project_success_ObjectAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: catalog
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+        usedHere:
+          type: object
+          properties:
+            creatives:
+              $ref: '#/components/schemas/save_project_success_ObjectUsedHereCreatives'
+            audiences:
+              $ref: '#/components/schemas/save_project_success_ObjectUsedHereAudiences'
+            catalogs:
+              $ref: '#/components/schemas/save_project_success_ObjectUsedHereCatalogs'
+          required:
+            - creatives
+            - audiences
+            - catalogs
+          additionalProperties: false
         bounds:
           anyOf:
             - $ref: '#/components/schemas/save_project_success_ObjectBounds'
@@ -152098,7 +152237,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
@@ -152141,7 +152282,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
@@ -152513,7 +152656,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
@@ -152543,7 +152688,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
@@ -152561,7 +152708,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
@@ -152579,7 +152728,9 @@ components:
               - type: object
                 properties:
                   id:
-                    description: 'The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.'
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
@@ -152594,6 +152745,80 @@ components:
                   - relation
                   - kind
                 additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: creative
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: audience
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id or catalog id.
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_project_success_ProjectAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: catalog
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+        usedHere:
+          type: object
+          properties:
+            creatives:
+              $ref: '#/components/schemas/save_project_success_ProjectUsedHereCreatives'
+            audiences:
+              $ref: '#/components/schemas/save_project_success_ProjectUsedHereAudiences'
+            catalogs:
+              $ref: '#/components/schemas/save_project_success_ProjectUsedHereCatalogs'
+          required:
+            - creatives
+            - audiences
+            - catalogs
+          additionalProperties: false
         bounds:
           anyOf:
             - $ref: '#/components/schemas/save_project_success_ProjectBounds'
@@ -153511,6 +153736,99 @@ components:
           $ref: >-
             #/components/schemas/save_project_success_ObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt
       additionalProperties: {}
+    save_project_success_ObjectUsedHereCreatives:
+      type: object
+      properties:
+        items:
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The id its own read returns.
+                $ref: '#/components/schemas/save_project_success_ObjectUsedHereCreativesItemsItemId'
+              name:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: Its own name; null when it cannot be resolved.
+            required:
+              - id
+              - name
+            additionalProperties: false
+          description: At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+        total:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: How many the Project uses.
+      required:
+        - items
+        - total
+      additionalProperties: false
+    save_project_success_ObjectUsedHereAudiences:
+      type: object
+      properties:
+        items:
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The id its own read returns.
+                $ref: '#/components/schemas/save_project_success_ObjectUsedHereAudiencesItemsItemId'
+              name:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: Its own name; null when it cannot be resolved.
+            required:
+              - id
+              - name
+            additionalProperties: false
+          description: At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+        total:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: How many the Project uses.
+      required:
+        - items
+        - total
+      additionalProperties: false
+    save_project_success_ObjectUsedHereCatalogs:
+      type: object
+      properties:
+        items:
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The id its own read returns.
+                $ref: '#/components/schemas/save_project_success_ObjectUsedHereCatalogsItemsItemId'
+              name:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: Its own name; null when it cannot be resolved.
+            required:
+              - id
+              - name
+            additionalProperties: false
+          description: At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+        total:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: How many the Project uses.
+      required:
+        - items
+        - total
+      additionalProperties: false
     save_project_success_ObjectBounds:
       type: object
       properties:
@@ -154530,6 +154848,99 @@ components:
           $ref: >-
             #/components/schemas/save_project_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt
       additionalProperties: {}
+    save_project_success_ProjectUsedHereCreatives:
+      type: object
+      properties:
+        items:
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The id its own read returns.
+                $ref: '#/components/schemas/save_project_success_ProjectUsedHereCreativesItemsItemId'
+              name:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: Its own name; null when it cannot be resolved.
+            required:
+              - id
+              - name
+            additionalProperties: false
+          description: At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+        total:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: How many the Project uses.
+      required:
+        - items
+        - total
+      additionalProperties: false
+    save_project_success_ProjectUsedHereAudiences:
+      type: object
+      properties:
+        items:
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The id its own read returns.
+                $ref: '#/components/schemas/save_project_success_ProjectUsedHereAudiencesItemsItemId'
+              name:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: Its own name; null when it cannot be resolved.
+            required:
+              - id
+              - name
+            additionalProperties: false
+          description: At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+        total:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: How many the Project uses.
+      required:
+        - items
+        - total
+      additionalProperties: false
+    save_project_success_ProjectUsedHereCatalogs:
+      type: object
+      properties:
+        items:
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                description: The id its own read returns.
+                $ref: '#/components/schemas/save_project_success_ProjectUsedHereCatalogsItemsItemId'
+              name:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: Its own name; null when it cannot be resolved.
+            required:
+              - id
+              - name
+            additionalProperties: false
+          description: At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+        total:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: How many the Project uses.
+      required:
+        - items
+        - total
+      additionalProperties: false
     save_project_success_ProjectBounds:
       type: object
       properties:
@@ -155000,6 +155411,18 @@ components:
       propertyNames:
         type: string
       additionalProperties: {}
+    save_project_success_ObjectUsedHereCreativesItemsItemId:
+      type: string
+      minLength: 1
+      maxLength: 512
+    save_project_success_ObjectUsedHereAudiencesItemsItemId:
+      type: string
+      minLength: 1
+      maxLength: 512
+    save_project_success_ObjectUsedHereCatalogsItemsItemId:
+      type: string
+      minLength: 1
+      maxLength: 512
     save_project_success_ObjectBoundsChannelsRequiredItem:
       anyOf:
         - type: string
@@ -155196,6 +155619,18 @@ components:
       propertyNames:
         type: string
       additionalProperties: {}
+    save_project_success_ProjectUsedHereCreativesItemsItemId:
+      type: string
+      minLength: 1
+      maxLength: 512
+    save_project_success_ProjectUsedHereAudiencesItemsItemId:
+      type: string
+      minLength: 1
+      maxLength: 512
+    save_project_success_ProjectUsedHereCatalogsItemsItemId:
+      type: string
+      minLength: 1
+      maxLength: 512
     save_project_success_ProjectBoundsChannelsRequiredItem:
       anyOf:
         - type: string
