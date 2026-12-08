@@ -62222,7 +62222,10 @@ paths:
                       minLength: 1
                       maxLength: 5000
                     cta:
-                      description: Call-to-action label; slot cta.
+                      description: >-
+                        Call-to-action code (e.g. "SHOP_NOW"); slot cta. This is a closed, per-format enum, not a
+                        display label — call search(kind: "creative_format") to see the format's accepted values before
+                        authoring.
                       type: string
                       minLength: 1
                       maxLength: 60
