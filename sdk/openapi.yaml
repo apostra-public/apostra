@@ -133980,6 +133980,18 @@ components:
             required:
               - platform
             additionalProperties: false
+        logos:
+          description: The brand's logos, as Library images named by id. The first is the kit's logo.
+          maxItems: 4
+          type: array
+          items:
+            $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedLogo'
+        assets:
+          description: The brand's key images and products, as Library images named by asset_id.
+          maxItems: 20
+          type: array
+          items:
+            $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedAsset'
         statedAbsence:
           description: Confirmed absences.
           type: object
@@ -134028,6 +134040,78 @@ components:
           maxLength: 300
       required:
         - use
+      additionalProperties: false
+    save_advertiser_request_AdvertiserBrandProfileStatedLogo:
+      type: object
+      properties:
+        variant:
+          description: AdCP logo variant.
+          anyOf:
+            - type: string
+              const: primary
+            - type: string
+              const: secondary
+            - type: string
+              const: icon
+            - type: string
+              const: wordmark
+            - type: string
+              const: full-lockup
+        background:
+          description: Backgrounds the logo is made for.
+          anyOf:
+            - type: string
+              const: dark-bg
+            - type: string
+              const: light-bg
+            - type: string
+              const: transparent-bg
+        orientation:
+          description: Logo orientation.
+          anyOf:
+            - type: string
+              const: square
+            - type: string
+              const: horizontal
+            - type: string
+              const: vertical
+            - type: string
+              const: stacked
+        usage:
+          description: When to use this logo.
+          type: string
+        id:
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          description: The Library image (its creative_asset id).
+      required:
+        - id
+      additionalProperties: false
+    save_advertiser_request_AdvertiserBrandProfileStatedAsset:
+      type: object
+      properties:
+        asset_id:
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          description: The Library image (its creative_asset id).
+        tags:
+          minItems: 1
+          maxItems: 2
+          type: array
+          items:
+            type: string
+            enum:
+              - key_image
+              - product
+            description: 'Role: key_image or product.'
+          description: 'The roles a person states: key_image, product.'
+      required:
+        - asset_id
+        - tags
       additionalProperties: false
     save_advertiser_request_BrandCountries:
       maxItems: 249

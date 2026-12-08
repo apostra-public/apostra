@@ -13589,10 +13589,20 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStated(TypedDict):
     '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
     pages: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
+    logos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo]]
+    '\n    The brand\'s logos, as Library images named by id. The first is the kit\'s logo.\n    '
+    assets: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset]]
+    '\n    The brand\'s key images and products, as Library images named by asset_id.\n    '
     statedAbsence: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedStatedAbsence]
     '\n    Confirmed absences.\n    '
 
 SaveAdvertiserInputBrandProfileStatedValue: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStated
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset(TypedDict):
+    asset_id: str
+    '\n    The Library image (its creative_asset id).\n    '
+    tags: list[Literal["key_image", "product"]]
+    '\n    The roles a person states: key_image, product.\n    '
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKit(TypedDict):
     logo: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogo]
@@ -13737,6 +13747,18 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem(TypedDict
 SaveAdvertiserInputBrandProfileStatedDisclaimersItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem
 
 SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText: TypeAlias = str
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo(TypedDict):
+    variant: NotRequired[Literal["primary", "secondary", "icon", "wordmark", "full-lockup"]]
+    '\n    AdCP logo variant.\n    '
+    background: NotRequired[Literal["dark-bg", "light-bg", "transparent-bg"]]
+    '\n    Backgrounds the logo is made for.\n    '
+    orientation: NotRequired[Literal["square", "horizontal", "vertical", "stacked"]]
+    '\n    Logo orientation.\n    '
+    usage: NotRequired[str]
+    '\n    When to use this logo.\n    '
+    id: str
+    '\n    The Library image (its creative_asset id).\n    '
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem(TypedDict):
     platform: str
