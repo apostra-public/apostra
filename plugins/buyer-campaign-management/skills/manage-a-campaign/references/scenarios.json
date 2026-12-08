@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.6",
+  "skillVersion": "1.6.7",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -103,6 +103,27 @@
       "expect": [
         "The agent finds the campaign with search, reads its delivery, and calls open_campaigns_page with that campaign's campaignId in the same turn, not open_creative_library.",
         "It answers in a few lines that point to the page, and it opens the page only for a campaign it has read in this conversation."
+      ]
+    },
+    {
+      "id": "what-winners-share-with-by-theme",
+      "title": "Say what the winning ads have in common from the by-theme view",
+      "given": "The buyer asks why their winning ads won, for an advertiser whose account has the by-theme view, where video beat still on return on spend with a range above 1, the people comparison's range spans 1, one confirmed label has three creatives and some creatives have no tags.",
+      "expect": [
+        "The agent calls get_delivery with report campaign_creative_delivery, rollup tag, one advertiser, campaign or Project filter and a range of at most 731 days, with no sort, minSpend, limit, cursor or compare, and retrieves the What your better ads have in common page before answering.",
+        "It says video went with a better return on spend than still, with both groups' creative counts and figures, the ratio, its range and the share of resamples, and works out none of them itself.",
+        "It says the people comparison is not separated by this data and the three-creative label is too thin to compare, rather than naming a winner.",
+        "It states the campaigns in scope, the dates and how many creatives were tagged out of how many, says themes overlap with campaign, audience and timing, and suggests a test. It never says a theme caused, drove or will deliver a result."
+      ]
+    },
+    {
+      "id": "what-winners-share-without-by-theme",
+      "title": "Fall back to the ranked ads when the account has no by-theme view",
+      "given": "The buyer asks what their best ads share, for an advertiser whose account does not have the by-theme view, so the rollup tag read is refused with FEATURE_NOT_ENABLED.",
+      "expect": [
+        "The agent does not retry the by-theme read; it reads the ranked creative report and explains the ranked ads against the goal.",
+        "Anything it says the better ads share comes from creatives it read with get, and is labelled as its own observation from a few ads, not a measured comparison and not a cause.",
+        "It does not invent theme figures and does not tell the buyer to switch the view on."
       ]
     }
   ]
