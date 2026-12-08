@@ -9429,7 +9429,7 @@ export type GetDeliverySuccessCreativeTagRollup = {
             cost_per_click?: number;
         };
         themes: Array<{
-            theme: 'format' | 'people' | 'labels';
+            theme: 'format' | 'people' | 'labels' | 'video_length' | 'shape' | 'call_to_action';
             creatives_in_theme: number;
             /**
              * Creatives left out of this theme as not sure of.
@@ -9458,13 +9458,13 @@ export type GetDeliverySuccessCreativeTagRollup = {
                 };
             }>;
             /**
-             * The labels theme only: confirmed labels left out because more than 12 are in use. The 12 on the most creatives are shown.
+             * labels and call_to_action only: values left out because over 12 are in use. The 12 on the most creatives are shown.
              */
             values_not_shown?: number;
             comparisons: Array<{
                 first: string;
                 /**
-                 * The opposite value, or rest for a confirmed label.
+                 * The opposite value, or rest: the theme’s other values, or every other creative for a label.
                  */
                 second: string;
                 metric: 'roas' | 'cost_per_acquisition' | 'ctr' | 'cost_per_click';
