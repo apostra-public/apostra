@@ -1,6 +1,6 @@
 # Apostra TypeScript SDK
 
-> Apostra (formerly Scope3 and Interchange) helps you plan, run, and understand advertising across sellers from one connected place.
+> Apostra helps you plan, run, and understand advertising across sellers from one connected place.
 
 Read `SKILL.md` in this package before implementing an Apostra task.
 
