@@ -27292,7 +27292,7 @@ export type SaveCampaignData = {
             beneficiary?: string;
         }>;
         /**
-         * Per-seller AdCP 3.2 MediaBuy cap. Null clears it; draft only. Other levels are unavailable.
+         * Per-seller AdCP 3.2 MediaBuy cap. Put a cap the buyer's brief asks for here. Null clears it: tell the buyer first. Draft only. Other levels are unavailable.
          */
         frequencyCap?: {
             /**

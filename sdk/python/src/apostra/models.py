@@ -16250,7 +16250,7 @@ class SaveCampaignInput(TypedDict):
     operatorFees: NotRequired[list[SaveCampaignInputOperatorFeesItem]]
     '\n    Operator\'s fee on the campaign, AdCP adjustment fields: [{name: \'operator_fee\', rate: 0.02}] is 2% of gross budget, up to 0.49. [] clears. Only the operator organisation, when enabled; needs a budget. New media buys lock it.\n    '
     frequencyCap: NotRequired[SaveCampaignInputFrequencyCapValue | None]
-    '\n    Per-seller AdCP 3.2 MediaBuy cap. Null clears it; draft only. Other levels are unavailable.\n    '
+    '\n    Per-seller AdCP 3.2 MediaBuy cap. Put a cap the buyer\'s brief asks for here. Null clears it: tell the buyer first. Draft only. Other levels are unavailable.\n    '
     confirmLaunch: NotRequired[bool]
     '\n    Use with desiredPhase: active. Omit = preview what will launch. true = execute.\n    '
     sellerAccountIds: NotRequired[list[int]]
