@@ -19240,7 +19240,7 @@ class SaveCreativeInputSocial(TypedDict):
     primary_text: NotRequired[str]
     '\n    Primary/body text; slot primary_text.\n    '
     cta: NotRequired[str]
-    '\n    Call-to-action label; slot cta.\n    '
+    '\n    Call-to-action code (e.g. "SHOP_NOW"); slot cta. This is a closed, per-format enum, not a display label — call search(kind: "creative_format") to see the format\'s accepted values before authoring.\n    '
     brand_name: NotRequired[str]
     '\n    Brand/display name; slot brand_name.\n    '
     components: NotRequired[list[SaveCreativeInputSocialComponentsItem]]

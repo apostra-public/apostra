@@ -32493,7 +32493,7 @@ export type SaveCreativeData = {
              */
             primary_text?: string;
             /**
-             * Call-to-action label; slot cta.
+             * Call-to-action code (e.g. "SHOP_NOW"); slot cta. This is a closed, per-format enum, not a display label — call search(kind: "creative_format") to see the format's accepted values before authoring.
              */
             cta?: string;
             /**
