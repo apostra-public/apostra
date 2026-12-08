@@ -1686,7 +1686,7 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemAccountAverage(TypedDict)
     cost_per_click: NotRequired[float]
 
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItem(TypedDict):
-    theme: Literal["format", "people", "text_on_picture", "style", "labels"]
+    theme: Literal["format", "people", "labels"]
     creatives_in_theme: float
     left_out_review_band: float
     '\n    Creatives left out of this theme as not sure of.\n    '
@@ -1698,7 +1698,7 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItem(TypedDict):
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem(TypedDict):
     first: str
     second: str
-    '\n    The opposite value, or rest when the theme has more than two.\n    '
+    '\n    The opposite value, or rest for a confirmed label.\n    '
     metric: Literal["roas", "cost_per_acquisition", "ctr", "cost_per_click"]
     ratio: float
     '\n    first’s figure over second’s.\n    '
