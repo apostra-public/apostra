@@ -12061,6 +12061,25 @@ export type GetResponses = {
                  * What stops the refresh; null if nothing does.
                  */
                 refreshProblem?: GetSuccessCatalogRefreshProblem | null;
+                linkedProjects?: {
+                    /**
+                     * At most 20 Projects you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Project whose campaigns merely use the object is not listed.
+                     */
+                    items: Array<{
+                        /**
+                         * The Project's id.
+                         */
+                        id: string;
+                        /**
+                         * The Project's name.
+                         */
+                        name: string;
+                    }>;
+                    /**
+                     * How many Projects you can read link this object.
+                     */
+                    total: number;
+                };
                 advertiserIds?: Array<string>;
                 campaignId?: string | null;
                 assignment?: {
@@ -43760,11 +43779,11 @@ export type SaveProjectRequestAdvertiserId = string;
 
 export type SaveProjectRequestAttach = {
     /**
-     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection or a seller exchange.
+     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.
      */
     kind: SaveProjectRequestAttachKind;
     /**
-     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
      */
     id: SaveProjectRequestAttachId;
     /**
@@ -43775,15 +43794,15 @@ export type SaveProjectRequestAttach = {
 
 export type SaveProjectRequestAttachId = string;
 
-export type SaveProjectRequestAttachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange';
+export type SaveProjectRequestAttachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog';
 
 export type SaveProjectRequestAttachmentsItem = {
     /**
-     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection or a seller exchange.
+     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.
      */
     kind: SaveProjectRequestAttachmentsItemKind;
     /**
-     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
      */
     id: SaveProjectRequestAttachmentsItemId;
     /**
@@ -43794,7 +43813,7 @@ export type SaveProjectRequestAttachmentsItem = {
 
 export type SaveProjectRequestAttachmentsItemId = string;
 
-export type SaveProjectRequestAttachmentsItemKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange';
+export type SaveProjectRequestAttachmentsItemKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog';
 
 export type SaveProjectRequestBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
@@ -43806,7 +43825,7 @@ export type SaveProjectRequestClientRequestId = string;
 
 export type SaveProjectRequestDetachId = string;
 
-export type SaveProjectRequestDetachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange';
+export type SaveProjectRequestDetachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog';
 
 export type SaveProjectRequestId = string;
 
@@ -43974,7 +43993,7 @@ export type SaveProjectSuccessObject = {
     };
     attachments: Array<{
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessObjectAttachmentsItemId;
         name: SaveProjectSuccessObjectAttachmentsItemName;
@@ -43994,7 +44013,7 @@ export type SaveProjectSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessObjectAttachmentsItemId;
         name: SaveProjectSuccessObjectAttachmentsItemName;
@@ -44136,7 +44155,7 @@ export type SaveProjectSuccessObject = {
         status?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessObjectAttachmentsItemId;
         name: SaveProjectSuccessObjectAttachmentsItemName;
@@ -44153,7 +44172,7 @@ export type SaveProjectSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessObjectAttachmentsItemId;
         name: SaveProjectSuccessObjectAttachmentsItemName;
@@ -44170,7 +44189,7 @@ export type SaveProjectSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessObjectAttachmentsItemId;
         name: SaveProjectSuccessObjectAttachmentsItemName;
@@ -44187,7 +44206,7 @@ export type SaveProjectSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessObjectAttachmentsItemId;
         name: SaveProjectSuccessObjectAttachmentsItemName;
@@ -44202,7 +44221,63 @@ export type SaveProjectSuccessObject = {
         campaign?: never;
         state?: never;
         installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveProjectSuccessObjectAttachmentsItemId;
+        name: SaveProjectSuccessObjectAttachmentsItemName;
+        relation: SaveProjectSuccessObjectAttachmentsItemRelation;
+        kind: 'creative';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveProjectSuccessObjectAttachmentsItemId;
+        name: SaveProjectSuccessObjectAttachmentsItemName;
+        relation: SaveProjectSuccessObjectAttachmentsItemRelation;
+        kind: 'audience';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveProjectSuccessObjectAttachmentsItemId;
+        name: SaveProjectSuccessObjectAttachmentsItemName;
+        relation: SaveProjectSuccessObjectAttachmentsItemRelation;
+        kind: 'catalog';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
     }>;
+    usedHere?: {
+        creatives: SaveProjectSuccessObjectUsedHereCreatives;
+        audiences: SaveProjectSuccessObjectUsedHereAudiences;
+        catalogs: SaveProjectSuccessObjectUsedHereCatalogs;
+    };
     bounds: SaveProjectSuccessObjectBounds | null;
     pendingBounds: SaveProjectSuccessObjectPendingBounds | null;
     state: 'draft' | 'active' | 'paused' | 'archived';
@@ -44730,6 +44805,72 @@ export type SaveProjectSuccessObjectPendingBoundsChannelsRequiredItem = 'display
 
 export type SaveProjectSuccessObjectPendingBoundsTargetsMediaBuyIdsItem = string;
 
+export type SaveProjectSuccessObjectUsedHereAudiences = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveProjectSuccessObjectUsedHereAudiencesItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Project uses.
+     */
+    total: number;
+};
+
+export type SaveProjectSuccessObjectUsedHereAudiencesItemsItemId = string;
+
+export type SaveProjectSuccessObjectUsedHereCatalogs = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveProjectSuccessObjectUsedHereCatalogsItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Project uses.
+     */
+    total: number;
+};
+
+export type SaveProjectSuccessObjectUsedHereCatalogsItemsItemId = string;
+
+export type SaveProjectSuccessObjectUsedHereCreatives = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveProjectSuccessObjectUsedHereCreativesItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Project uses.
+     */
+    total: number;
+};
+
+export type SaveProjectSuccessObjectUsedHereCreativesItemsItemId = string;
+
 export type SaveProjectSuccessProject = {
     id: string;
     name: string;
@@ -44770,7 +44911,7 @@ export type SaveProjectSuccessProject = {
     };
     attachments: Array<{
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessProjectAttachmentsItemId;
         name: SaveProjectSuccessProjectAttachmentsItemName;
@@ -44790,7 +44931,7 @@ export type SaveProjectSuccessProject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessProjectAttachmentsItemId;
         name: SaveProjectSuccessProjectAttachmentsItemName;
@@ -44932,7 +45073,7 @@ export type SaveProjectSuccessProject = {
         status?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessProjectAttachmentsItemId;
         name: SaveProjectSuccessProjectAttachmentsItemName;
@@ -44949,7 +45090,7 @@ export type SaveProjectSuccessProject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessProjectAttachmentsItemId;
         name: SaveProjectSuccessProjectAttachmentsItemName;
@@ -44966,7 +45107,7 @@ export type SaveProjectSuccessProject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessProjectAttachmentsItemId;
         name: SaveProjectSuccessProjectAttachmentsItemName;
@@ -44983,7 +45124,7 @@ export type SaveProjectSuccessProject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
          */
         id: SaveProjectSuccessProjectAttachmentsItemId;
         name: SaveProjectSuccessProjectAttachmentsItemName;
@@ -44998,7 +45139,63 @@ export type SaveProjectSuccessProject = {
         campaign?: never;
         state?: never;
         installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveProjectSuccessProjectAttachmentsItemId;
+        name: SaveProjectSuccessProjectAttachmentsItemName;
+        relation: SaveProjectSuccessProjectAttachmentsItemRelation;
+        kind: 'creative';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveProjectSuccessProjectAttachmentsItemId;
+        name: SaveProjectSuccessProjectAttachmentsItemName;
+        relation: SaveProjectSuccessProjectAttachmentsItemRelation;
+        kind: 'audience';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveProjectSuccessProjectAttachmentsItemId;
+        name: SaveProjectSuccessProjectAttachmentsItemName;
+        relation: SaveProjectSuccessProjectAttachmentsItemRelation;
+        kind: 'catalog';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
     }>;
+    usedHere?: {
+        creatives: SaveProjectSuccessProjectUsedHereCreatives;
+        audiences: SaveProjectSuccessProjectUsedHereAudiences;
+        catalogs: SaveProjectSuccessProjectUsedHereCatalogs;
+    };
     bounds: SaveProjectSuccessProjectBounds | null;
     pendingBounds: SaveProjectSuccessProjectPendingBounds | null;
     state: 'draft' | 'active' | 'paused' | 'archived';
@@ -45525,6 +45722,72 @@ export type SaveProjectSuccessProjectPendingBoundsChannelsAllowedItem = 'display
 export type SaveProjectSuccessProjectPendingBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
 export type SaveProjectSuccessProjectPendingBoundsTargetsMediaBuyIdsItem = string;
+
+export type SaveProjectSuccessProjectUsedHereAudiences = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveProjectSuccessProjectUsedHereAudiencesItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Project uses.
+     */
+    total: number;
+};
+
+export type SaveProjectSuccessProjectUsedHereAudiencesItemsItemId = string;
+
+export type SaveProjectSuccessProjectUsedHereCatalogs = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveProjectSuccessProjectUsedHereCatalogsItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Project uses.
+     */
+    total: number;
+};
+
+export type SaveProjectSuccessProjectUsedHereCatalogsItemsItemId = string;
+
+export type SaveProjectSuccessProjectUsedHereCreatives = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveProjectSuccessProjectUsedHereCreativesItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Project uses.
+     */
+    total: number;
+};
+
+export type SaveProjectSuccessProjectUsedHereCreativesItemsItemId = string;
 
 export type SavePropertyListData = {
     body: unknown & {

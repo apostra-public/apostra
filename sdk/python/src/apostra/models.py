@@ -6933,6 +6933,7 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
     transform: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectTransformValue | None]
     refreshProblem: NotRequired[GetSuccessCatalogRefreshProblem | None]
     '\n    What stops the refresh; null if nothing does.\n    '
+    linkedProjects: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectLinkedProjects]
     advertiserIds: NotRequired[list[str]]
     campaignId: NotRequired[str | None]
     assignment: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectAssignmentValue | None]
@@ -6971,6 +6972,18 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
     expiresAt: str
 
 GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectIncludedVisualAssetsResultsItemPreviewAccessValue: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectIncludedVisualAssetsResultsItemPreviewAccessValue
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectLinkedProjects(TypedDict):
+    items: list[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectLinkedProjectsItemsItem]
+    '\n    At most 20 Projects you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Project whose campaigns merely use the object is not listed.\n    '
+    total: int
+    '\n    How many Projects you can read link this object.\n    '
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectLinkedProjectsItemsItem(TypedDict):
+    id: str
+    '\n    The Project\'s id.\n    '
+    name: str
+    '\n    The Project\'s name.\n    '
 
 class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectOperationsStatusAvailable(TypedDict):
     status: Literal["available"]
@@ -25542,27 +25555,27 @@ SaveProjectRequestAdvertiserId: TypeAlias = str
 
 class SaveProjectRequestAttach(TypedDict):
     kind: SaveProjectRequestAttachKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection or a seller exchange.\n    '
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
     id: SaveProjectRequestAttachId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     relation: Literal["subject", "request", "response", "evidence", "outcome"]
     '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
 
 SaveProjectRequestAttachId: TypeAlias = str
 
-SaveProjectRequestAttachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange"]
+SaveProjectRequestAttachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
 
 class SaveProjectRequestAttachmentsItem(TypedDict):
     kind: SaveProjectRequestAttachmentsItemKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection or a seller exchange.\n    '
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
     id: SaveProjectRequestAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     relation: Literal["subject", "request", "response", "evidence", "outcome"]
     '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
 
 SaveProjectRequestAttachmentsItemId: TypeAlias = str
 
-SaveProjectRequestAttachmentsItemKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange"]
+SaveProjectRequestAttachmentsItemKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
 
 SaveProjectRequestBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -25574,7 +25587,7 @@ SaveProjectRequestClientRequestId: TypeAlias = str
 
 SaveProjectRequestDetachId: TypeAlias = str
 
-SaveProjectRequestDetachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange"]
+SaveProjectRequestDetachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
 
 SaveProjectRequestId: TypeAlias = str
 
@@ -25652,7 +25665,8 @@ class SaveProjectSuccessObject(TypedDict):
     sourceSessionId: str | None
     objectives: str
     lead: SaveProjectSuccessObjectLead
-    attachments: list[SaveProjectSuccessObjectAttachmentsItemKindCampaign | SaveProjectSuccessObjectAttachmentsItemKindMediaBuy | SaveProjectSuccessObjectAttachmentsItemKindRfp | SaveProjectSuccessObjectAttachmentsItemKindMaterial | SaveProjectSuccessObjectAttachmentsItemKindConnection | SaveProjectSuccessObjectAttachmentsItemKindExchange]
+    attachments: list[SaveProjectSuccessObjectAttachmentsItemKindCampaign | SaveProjectSuccessObjectAttachmentsItemKindMediaBuy | SaveProjectSuccessObjectAttachmentsItemKindRfp | SaveProjectSuccessObjectAttachmentsItemKindMaterial | SaveProjectSuccessObjectAttachmentsItemKindConnection | SaveProjectSuccessObjectAttachmentsItemKindExchange | SaveProjectSuccessObjectAttachmentsItemKindCreative | SaveProjectSuccessObjectAttachmentsItemKindAudience | SaveProjectSuccessObjectAttachmentsItemKindCatalog]
+    usedHere: NotRequired[SaveProjectSuccessObjectUsedHere]
     bounds: SaveProjectSuccessObjectBounds | None
     pendingBounds: SaveProjectSuccessObjectPendingBounds | None
     state: Literal["draft", "active", "paused", "archived"]
@@ -25836,9 +25850,16 @@ class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVer
     agent_url: str
     feature_id: NotRequired[str]
 
+class SaveProjectSuccessObjectAttachmentsItemKindAudience(TypedDict):
+    id: SaveProjectSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveProjectSuccessObjectAttachmentsItemName
+    relation: SaveProjectSuccessObjectAttachmentsItemRelation
+    kind: Literal["audience"]
+
 class SaveProjectSuccessObjectAttachmentsItemKindCampaign(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessObjectAttachmentsItemName
     relation: SaveProjectSuccessObjectAttachmentsItemRelation
     kind: Literal["campaign"]
@@ -25848,30 +25869,44 @@ class SaveProjectSuccessObjectAttachmentsItemKindCampaign(TypedDict):
     paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict
     '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
 
+class SaveProjectSuccessObjectAttachmentsItemKindCatalog(TypedDict):
+    id: SaveProjectSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveProjectSuccessObjectAttachmentsItemName
+    relation: SaveProjectSuccessObjectAttachmentsItemRelation
+    kind: Literal["catalog"]
+
 class SaveProjectSuccessObjectAttachmentsItemKindConnection(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessObjectAttachmentsItemName
     relation: SaveProjectSuccessObjectAttachmentsItemRelation
     kind: Literal["connection"]
 
+class SaveProjectSuccessObjectAttachmentsItemKindCreative(TypedDict):
+    id: SaveProjectSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveProjectSuccessObjectAttachmentsItemName
+    relation: SaveProjectSuccessObjectAttachmentsItemRelation
+    kind: Literal["creative"]
+
 class SaveProjectSuccessObjectAttachmentsItemKindExchange(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessObjectAttachmentsItemName
     relation: SaveProjectSuccessObjectAttachmentsItemRelation
     kind: Literal["exchange"]
 
 class SaveProjectSuccessObjectAttachmentsItemKindMaterial(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessObjectAttachmentsItemName
     relation: SaveProjectSuccessObjectAttachmentsItemRelation
     kind: Literal["material"]
 
 class SaveProjectSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessObjectAttachmentsItemName
     relation: SaveProjectSuccessObjectAttachmentsItemRelation
     kind: Literal["media_buy"]
@@ -25993,7 +26028,7 @@ class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue(Typed
 
 class SaveProjectSuccessObjectAttachmentsItemKindRfp(TypedDict):
     id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessObjectAttachmentsItemName
     relation: SaveProjectSuccessObjectAttachmentsItemRelation
     kind: Literal["rfp"]
@@ -26249,6 +26284,53 @@ class SaveProjectSuccessObjectSpendValue(TypedDict):
     mediaBuysOmitted: int
     '\n    Media buys left out of the total because you cannot read them.\n    '
 
+class SaveProjectSuccessObjectUsedHere(TypedDict):
+    creatives: SaveProjectSuccessObjectUsedHereCreatives
+    audiences: SaveProjectSuccessObjectUsedHereAudiences
+    catalogs: SaveProjectSuccessObjectUsedHereCatalogs
+
+class SaveProjectSuccessObjectUsedHereAudiences(TypedDict):
+    items: list[SaveProjectSuccessObjectUsedHereAudiencesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveProjectSuccessObjectUsedHereAudiencesItemsItem(TypedDict):
+    id: SaveProjectSuccessObjectUsedHereAudiencesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveProjectSuccessObjectUsedHereAudiencesItemsItemId: TypeAlias = str
+
+class SaveProjectSuccessObjectUsedHereCatalogs(TypedDict):
+    items: list[SaveProjectSuccessObjectUsedHereCatalogsItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveProjectSuccessObjectUsedHereCatalogsItemsItem(TypedDict):
+    id: SaveProjectSuccessObjectUsedHereCatalogsItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveProjectSuccessObjectUsedHereCatalogsItemsItemId: TypeAlias = str
+
+class SaveProjectSuccessObjectUsedHereCreatives(TypedDict):
+    items: list[SaveProjectSuccessObjectUsedHereCreativesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveProjectSuccessObjectUsedHereCreativesItemsItem(TypedDict):
+    id: SaveProjectSuccessObjectUsedHereCreativesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveProjectSuccessObjectUsedHereCreativesItemsItemId: TypeAlias = str
+
 class SaveProjectSuccessObjectViewerCan(TypedDict):
     approve: bool
     '\n    You hold the role the limits approval checks on this account.\n    '
@@ -26266,7 +26348,8 @@ class SaveProjectSuccessProject(TypedDict):
     sourceSessionId: str | None
     objectives: str
     lead: SaveProjectSuccessProjectLead
-    attachments: list[SaveProjectSuccessProjectAttachmentsItemKindCampaign | SaveProjectSuccessProjectAttachmentsItemKindMediaBuy | SaveProjectSuccessProjectAttachmentsItemKindRfp | SaveProjectSuccessProjectAttachmentsItemKindMaterial | SaveProjectSuccessProjectAttachmentsItemKindConnection | SaveProjectSuccessProjectAttachmentsItemKindExchange]
+    attachments: list[SaveProjectSuccessProjectAttachmentsItemKindCampaign | SaveProjectSuccessProjectAttachmentsItemKindMediaBuy | SaveProjectSuccessProjectAttachmentsItemKindRfp | SaveProjectSuccessProjectAttachmentsItemKindMaterial | SaveProjectSuccessProjectAttachmentsItemKindConnection | SaveProjectSuccessProjectAttachmentsItemKindExchange | SaveProjectSuccessProjectAttachmentsItemKindCreative | SaveProjectSuccessProjectAttachmentsItemKindAudience | SaveProjectSuccessProjectAttachmentsItemKindCatalog]
+    usedHere: NotRequired[SaveProjectSuccessProjectUsedHere]
     bounds: SaveProjectSuccessProjectBounds | None
     pendingBounds: SaveProjectSuccessProjectPendingBounds | None
     state: Literal["draft", "active", "paused", "archived"]
@@ -26450,9 +26533,16 @@ class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVe
     agent_url: str
     feature_id: NotRequired[str]
 
+class SaveProjectSuccessProjectAttachmentsItemKindAudience(TypedDict):
+    id: SaveProjectSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveProjectSuccessProjectAttachmentsItemName
+    relation: SaveProjectSuccessProjectAttachmentsItemRelation
+    kind: Literal["audience"]
+
 class SaveProjectSuccessProjectAttachmentsItemKindCampaign(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessProjectAttachmentsItemName
     relation: SaveProjectSuccessProjectAttachmentsItemRelation
     kind: Literal["campaign"]
@@ -26462,30 +26552,44 @@ class SaveProjectSuccessProjectAttachmentsItemKindCampaign(TypedDict):
     paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict
     '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
 
+class SaveProjectSuccessProjectAttachmentsItemKindCatalog(TypedDict):
+    id: SaveProjectSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveProjectSuccessProjectAttachmentsItemName
+    relation: SaveProjectSuccessProjectAttachmentsItemRelation
+    kind: Literal["catalog"]
+
 class SaveProjectSuccessProjectAttachmentsItemKindConnection(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessProjectAttachmentsItemName
     relation: SaveProjectSuccessProjectAttachmentsItemRelation
     kind: Literal["connection"]
 
+class SaveProjectSuccessProjectAttachmentsItemKindCreative(TypedDict):
+    id: SaveProjectSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveProjectSuccessProjectAttachmentsItemName
+    relation: SaveProjectSuccessProjectAttachmentsItemRelation
+    kind: Literal["creative"]
+
 class SaveProjectSuccessProjectAttachmentsItemKindExchange(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessProjectAttachmentsItemName
     relation: SaveProjectSuccessProjectAttachmentsItemRelation
     kind: Literal["exchange"]
 
 class SaveProjectSuccessProjectAttachmentsItemKindMaterial(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessProjectAttachmentsItemName
     relation: SaveProjectSuccessProjectAttachmentsItemRelation
     kind: Literal["material"]
 
 class SaveProjectSuccessProjectAttachmentsItemKindMediaBuy(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessProjectAttachmentsItemName
     relation: SaveProjectSuccessProjectAttachmentsItemRelation
     kind: Literal["media_buy"]
@@ -26607,7 +26711,7 @@ class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue(Type
 
 class SaveProjectSuccessProjectAttachmentsItemKindRfp(TypedDict):
     id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id or connection id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     name: SaveProjectSuccessProjectAttachmentsItemName
     relation: SaveProjectSuccessProjectAttachmentsItemRelation
     kind: Literal["rfp"]
@@ -26862,6 +26966,53 @@ class SaveProjectSuccessProjectSpendValue(TypedDict):
     '\n    Counted media buys: attached ones plus those under attached campaigns that you can read.\n    '
     mediaBuysOmitted: int
     '\n    Media buys left out of the total because you cannot read them.\n    '
+
+class SaveProjectSuccessProjectUsedHere(TypedDict):
+    creatives: SaveProjectSuccessProjectUsedHereCreatives
+    audiences: SaveProjectSuccessProjectUsedHereAudiences
+    catalogs: SaveProjectSuccessProjectUsedHereCatalogs
+
+class SaveProjectSuccessProjectUsedHereAudiences(TypedDict):
+    items: list[SaveProjectSuccessProjectUsedHereAudiencesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveProjectSuccessProjectUsedHereAudiencesItemsItem(TypedDict):
+    id: SaveProjectSuccessProjectUsedHereAudiencesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveProjectSuccessProjectUsedHereAudiencesItemsItemId: TypeAlias = str
+
+class SaveProjectSuccessProjectUsedHereCatalogs(TypedDict):
+    items: list[SaveProjectSuccessProjectUsedHereCatalogsItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveProjectSuccessProjectUsedHereCatalogsItemsItem(TypedDict):
+    id: SaveProjectSuccessProjectUsedHereCatalogsItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveProjectSuccessProjectUsedHereCatalogsItemsItemId: TypeAlias = str
+
+class SaveProjectSuccessProjectUsedHereCreatives(TypedDict):
+    items: list[SaveProjectSuccessProjectUsedHereCreativesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveProjectSuccessProjectUsedHereCreativesItemsItem(TypedDict):
+    id: SaveProjectSuccessProjectUsedHereCreativesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveProjectSuccessProjectUsedHereCreativesItemsItemId: TypeAlias = str
 
 class SaveProjectSuccessProjectViewerCan(TypedDict):
     approve: bool
