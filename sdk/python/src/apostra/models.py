@@ -9041,7 +9041,7 @@ class GetStatusResult(TypedDict):
     creativeHistory: NotRequired[GetStatusResultCreativeHistory]
     '\n    Summary of the account\'s creative history; absent when the switch is off or there is none.\n    '
     brandIdentity: NotRequired[GetStatusResultBrandIdentity]
-    '\n    The name and logo of the account\'s organisation, read from its verified domain\'s brand.json. Present only when it has them; the Prime shows it.\n    '
+    '\n    The name, logo and primary and secondary colours of the account\'s organisation, read from its verified domain\'s brand.json. Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.\n    '
     presence: NotRequired[list[GetStatusResultPresenceItem]]
     phase: NotRequired[str]
     '\n    Use goLive and checks from the seller readiness include. Removed on or after 14 December 2026.\n    '
@@ -9186,10 +9186,15 @@ class GetStatusResultBrandIdentity(TypedDict):
     source: Literal["saved_brand_link", "brand_json", "hosted"] | None
     grantsAuthority: Literal[False]
     editingSupported: Literal[False]
+    colors: NotRequired[GetStatusResultBrandIdentityColors]
 
 class GetStatusResultBrandIdentityBrandRef(TypedDict):
     domain: str
     brand_id: NotRequired[str]
+
+class GetStatusResultBrandIdentityColors(TypedDict):
+    primary: NotRequired[GetStatusSuccessBrandIdentityColorsPrimary | list[GetStatusSuccessBrandIdentityColorsPrimaryItem]]
+    secondary: NotRequired[GetStatusSuccessBrandIdentityColorsSecondary | list[GetStatusSuccessBrandIdentityColorsSecondaryItem]]
 
 class GetStatusResultCaller(TypedDict):
     apps: list[GetStatusResultCallerAppsItem]
@@ -9353,6 +9358,14 @@ GetStatusSuccessAgentsResultsItemNextStage: TypeAlias = Literal["built", "connec
 GetStatusSuccessAgentsResultsItemStage: TypeAlias = Literal["built", "connected", "tested", "certified", "listed"]
 
 GetStatusSuccessAgentsResultsItemStuckOnNextActionArguments: TypeAlias = dict[str, str | bool | list[str]]
+
+GetStatusSuccessBrandIdentityColorsPrimary: TypeAlias = str
+
+GetStatusSuccessBrandIdentityColorsPrimaryItem: TypeAlias = str
+
+GetStatusSuccessBrandIdentityColorsSecondary: TypeAlias = str
+
+GetStatusSuccessBrandIdentityColorsSecondaryItem: TypeAlias = str
 
 class GetStatusSuccessBuyerSetup(TypedDict):
     checks: list[GetStatusSuccessBuyerSetupChecksItem]
