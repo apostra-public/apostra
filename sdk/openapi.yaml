@@ -57542,7 +57542,9 @@ paths:
                     additionalProperties: false
                     description: An operator fee in AdCP price-adjustment fields.
                 frequencyCap:
-                  description: Per-seller AdCP 3.2 MediaBuy cap. Null clears it; draft only. Other levels are unavailable.
+                  description: >-
+                    Per-seller AdCP 3.2 MediaBuy cap. Put a cap the buyer's brief asks for here. Null clears it: tell
+                    the buyer first. Draft only. Other levels are unavailable.
                   anyOf:
                     - type: object
                       properties:
