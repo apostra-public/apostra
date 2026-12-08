@@ -29936,6 +29936,12 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -30316,6 +30322,12 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -30626,6 +30638,12 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -30965,6 +30983,12 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -31351,6 +31375,12 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -31699,6 +31729,12 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -32059,6 +32095,12 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -32441,6 +32483,12 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -32787,6 +32835,12 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -33131,6 +33185,12 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -33439,6 +33499,12 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -33869,6 +33935,12 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -34315,6 +34387,12 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -34661,6 +34739,12 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
     names: NotRequired[list[str]]
     '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
+    startTime: NotRequired[str]
+    '\n    For kind audit_event: events at or after this time.\n    '
+    endTime: NotRequired[str]
+    '\n    For kind audit_event: events at or before this time.\n    '
+    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
+    '\n    For kind audit_event: only these resource types.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "plan_step"]]
     '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
     group: NotRequired[Literal["needs_you", "working", "done"]]
@@ -34988,7 +35072,7 @@ class SearchRequestLabelFilterEntry(TypedDict):
 
 class SearchResult(TypedDict):
     sources: list[Literal["objects", "docs", "specs"]]
-    objects: NotRequired[SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | SearchResultObjectsWithGroupByAndGroupsAndTotal | SearchResultObjectsKindMaterial | SearchResultObjectsKindMixed]
+    objects: NotRequired[SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchResultObjectsWithGroupByAndGroupsAndTotal | SearchResultObjectsKindMaterial | SearchResultObjectsKindMixed]
     objectsUnavailable: NotRequired[str]
     knowledge: NotRequired[list[JsonValue]]
     knowledgeRelevance: NotRequired[JsonValue]
@@ -35009,7 +35093,7 @@ class SearchResultObjectsKindMaterial(TypedDict):
 class SearchResultObjectsKindMixed(TypedDict):
     outcome: Literal["mixed"]
     kind: Literal["mixed"]
-    sections: list[SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput]
+    sections: list[SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput]
 
 class SearchResultObjectsWithGroupByAndGroupsAndTotal(TypedDict):
     kind: str
@@ -35703,6 +35787,70 @@ SearchSuccessSearchAskPageOutputValue: TypeAlias = JsonValue
 class SearchSuccessSearchAskUnavailableOutput(TypedDict):
     outcome: Literal["unavailable_ask"]
     kind: Literal["ask"]
+    unavailable: str
+    message: str
+
+class SearchSuccessSearchAuditEventPageOutput(TypedDict):
+    total: NotRequired[SearchSuccessSearchAuditEventPageOutputTotal]
+    totalLowerBound: NotRequired[SearchSuccessSearchAuditEventPageOutputTotalLowerBound]
+    returned: NotRequired[SearchSuccessSearchAuditEventPageOutputReturned]
+    hasMore: NotRequired[SearchSuccessSearchAuditEventPageOutputHasMore]
+    truncated: NotRequired[SearchSuccessSearchAuditEventPageOutputTruncated]
+    nextCursor: NotRequired[SearchSuccessSearchAuditEventPageOutputNextCursor]
+    results: SearchSuccessSearchAuditEventPageOutputResults
+    outcome: Literal["page_audit_event"]
+    kind: Literal["audit_event"]
+
+SearchSuccessSearchAuditEventPageOutputHasMore: TypeAlias = bool
+
+SearchSuccessSearchAuditEventPageOutputNextCursor: TypeAlias = str
+
+class SearchSuccessSearchAuditEventPageOutputResultsItem(TypedDict):
+    advertiserId: NotRequired[str]
+    name: NotRequired[str | None]
+    sandbox: NotRequired[bool]
+    sourceType: NotRequired[Literal["inline", "url", "file"] | None]
+    '\n    Where the items come from: url when url is set, file when file is set.\n    '
+    lastChangeSummary: NotRequired[SearchSuccessSearchAuditEventPageOutputResultsItemLastChangeSummaryValue | None]
+    '\n    Items in the latest version against the one before it.\n    '
+    transform: NotRequired[SearchSuccessSearchAuditEventPageOutputResultsItemTransformValue | None]
+    '\n    The active transform, if any.\n    '
+    refreshProblem: NotRequired[SearchSuccessCatalogRefreshProblem | None]
+    '\n    What stops the refresh; null if nothing does.\n    '
+    progressSummary: NotRequired[SearchSuccessCampaignGoalProgressSummary]
+    creativeFit: NotRequired[SearchSuccessSearchAuditEventPageOutputResultsItemCreativeFit]
+
+SearchSuccessSearchAuditEventPageOutputResults: TypeAlias = "list[SearchSuccessSearchAuditEventPageOutputResultsItem]"
+
+class SearchSuccessSearchAuditEventPageOutputResultsItemCreativeFit(TypedDict):
+    fits: bool
+    reasons: list[str]
+    requirements: list[str]
+    formatName: NotRequired[str]
+
+class SearchSuccessSearchAuditEventPageOutputResultsItemLastChangeSummaryValue(TypedDict):
+    added: int
+    updated: int
+    unchanged: int
+    removed: int
+
+class SearchSuccessSearchAuditEventPageOutputResultsItemTransformValue(TypedDict):
+    name: str
+    updatedAt: str
+
+SearchSuccessSearchAuditEventPageOutputReturned: TypeAlias = float
+
+SearchSuccessSearchAuditEventPageOutputTotal: TypeAlias = float
+
+SearchSuccessSearchAuditEventPageOutputTotalLowerBound: TypeAlias = float
+
+SearchSuccessSearchAuditEventPageOutputTruncated: TypeAlias = bool
+
+SearchSuccessSearchAuditEventPageOutputValue: TypeAlias = JsonValue
+
+class SearchSuccessSearchAuditEventUnavailableOutput(TypedDict):
+    outcome: Literal["unavailable_audit_event"]
+    kind: Literal["audit_event"]
     unavailable: str
     message: str
 

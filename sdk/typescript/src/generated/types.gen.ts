@@ -50820,6 +50820,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -51495,6 +51507,18 @@ export type SearchData = {
              * For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.
              */
             names?: Array<string>;
+            /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
@@ -52253,6 +52277,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -52928,6 +52964,18 @@ export type SearchData = {
              * For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.
              */
             names?: Array<string>;
+            /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
@@ -53598,6 +53646,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -54270,6 +54330,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -54941,6 +55013,18 @@ export type SearchData = {
              * For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.
              */
             names?: Array<string>;
+            /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
@@ -55765,6 +55849,18 @@ export type SearchData = {
              * For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.
              */
             names?: Array<string>;
+            /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
@@ -56608,6 +56704,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -57369,6 +57477,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -58043,6 +58163,18 @@ export type SearchData = {
              * For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.
              */
             names?: Array<string>;
+            /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
@@ -58719,6 +58851,18 @@ export type SearchData = {
              * For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.
              */
             names?: Array<string>;
+            /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
@@ -59396,6 +59540,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -60072,6 +60228,18 @@ export type SearchData = {
              */
             names?: Array<string>;
             /**
+             * For kind audit_event: events at or after this time.
+             */
+            startTime?: string;
+            /**
+             * For kind audit_event: events at or before this time.
+             */
+            endTime?: string;
+            /**
+             * For kind audit_event: only these resource types.
+             */
+            resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
+            /**
              * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
@@ -60710,7 +60878,7 @@ export type SearchResponses = {
     200: {
         data: {
             sources: Array<'objects' | 'docs' | 'specs'>;
-            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | {
+            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | {
                 kind: string;
                 groupBy: string;
                 total: number;
@@ -60746,7 +60914,7 @@ export type SearchResponses = {
             } | {
                 outcome: 'mixed';
                 kind: 'mixed';
-                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
+                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
                 [key: string]: unknown;
             };
             objectsUnavailable?: string;
@@ -61537,6 +61705,79 @@ export type SearchSuccessSearchAskPageOutputValue = unknown;
 export type SearchSuccessSearchAskUnavailableOutput = {
     outcome: 'unavailable_ask';
     kind: 'ask';
+    unavailable: string;
+    message: string;
+    [key: string]: unknown;
+};
+
+export type SearchSuccessSearchAuditEventPageOutput = {
+    total?: SearchSuccessSearchAuditEventPageOutputTotal;
+    totalLowerBound?: SearchSuccessSearchAuditEventPageOutputTotalLowerBound;
+    returned?: SearchSuccessSearchAuditEventPageOutputReturned;
+    hasMore?: SearchSuccessSearchAuditEventPageOutputHasMore;
+    truncated?: SearchSuccessSearchAuditEventPageOutputTruncated;
+    nextCursor?: SearchSuccessSearchAuditEventPageOutputNextCursor;
+    results: SearchSuccessSearchAuditEventPageOutputResults;
+    outcome: 'page_audit_event';
+    kind: 'audit_event';
+    [key: string]: SearchSuccessSearchAuditEventPageOutputValue | SearchSuccessSearchAuditEventPageOutputTotal | SearchSuccessSearchAuditEventPageOutputTotalLowerBound | SearchSuccessSearchAuditEventPageOutputReturned | SearchSuccessSearchAuditEventPageOutputHasMore | SearchSuccessSearchAuditEventPageOutputTruncated | SearchSuccessSearchAuditEventPageOutputNextCursor | SearchSuccessSearchAuditEventPageOutputResults | 'page_audit_event' | 'audit_event' | undefined;
+};
+
+export type SearchSuccessSearchAuditEventPageOutputHasMore = boolean;
+
+export type SearchSuccessSearchAuditEventPageOutputNextCursor = string;
+
+export type SearchSuccessSearchAuditEventPageOutputResults = Array<{
+    advertiserId?: string;
+    name?: string | null;
+    sandbox?: boolean;
+    /**
+     * Where the items come from: url when url is set, file when file is set.
+     */
+    sourceType?: 'inline' | 'url' | 'file' | null;
+    /**
+     * Items in the latest version against the one before it.
+     */
+    lastChangeSummary?: {
+        added: number;
+        updated: number;
+        unchanged: number;
+        removed: number;
+    } | null;
+    /**
+     * The active transform, if any.
+     */
+    transform?: {
+        name: string;
+        updatedAt: string;
+    } | null;
+    /**
+     * What stops the refresh; null if nothing does.
+     */
+    refreshProblem?: SearchSuccessCatalogRefreshProblem | null;
+    progressSummary?: SearchSuccessCampaignGoalProgressSummary;
+    creativeFit?: {
+        fits: boolean;
+        reasons: Array<string>;
+        requirements: Array<string>;
+        formatName?: string;
+    };
+    [key: string]: unknown;
+}>;
+
+export type SearchSuccessSearchAuditEventPageOutputReturned = number;
+
+export type SearchSuccessSearchAuditEventPageOutputTotal = number;
+
+export type SearchSuccessSearchAuditEventPageOutputTotalLowerBound = number;
+
+export type SearchSuccessSearchAuditEventPageOutputTruncated = boolean;
+
+export type SearchSuccessSearchAuditEventPageOutputValue = unknown;
+
+export type SearchSuccessSearchAuditEventUnavailableOutput = {
+    outcome: 'unavailable_audit_event';
+    kind: 'audit_event';
     unavailable: string;
     message: string;
     [key: string]: unknown;
