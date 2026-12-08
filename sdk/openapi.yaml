@@ -128301,8 +128301,6 @@ components:
                       enum:
                         - format
                         - people
-                        - text_on_picture
-                        - style
                         - labels
                     creatives_in_theme:
                       type: number
@@ -128373,7 +128371,7 @@ components:
                             type: string
                           second:
                             type: string
-                            description: The opposite value, or rest when the theme has more than two.
+                            description: The opposite value, or rest for a confirmed label.
                           metric:
                             type: string
                             enum:

@@ -9429,7 +9429,7 @@ export type GetDeliverySuccessCreativeTagRollup = {
             cost_per_click?: number;
         };
         themes: Array<{
-            theme: 'format' | 'people' | 'text_on_picture' | 'style' | 'labels';
+            theme: 'format' | 'people' | 'labels';
             creatives_in_theme: number;
             /**
              * Creatives left out of this theme as not sure of.
@@ -9464,7 +9464,7 @@ export type GetDeliverySuccessCreativeTagRollup = {
             comparisons: Array<{
                 first: string;
                 /**
-                 * The opposite value, or rest when the theme has more than two.
+                 * The opposite value, or rest for a confirmed label.
                  */
                 second: string;
                 metric: 'roas' | 'cost_per_acquisition' | 'ctr' | 'cost_per_click';
