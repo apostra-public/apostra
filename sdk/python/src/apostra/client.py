@@ -324,6 +324,14 @@ class Apostra(SyncTransport):
         "Open the Seller Dashboard Page: seller analytics, or the synthetic evaluation view of practice runs while this is an active demo Seller Account. The Page self-fetches. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenSellerDashboardResult], self._request_with_response("open_seller_dashboard", input, account_id=account_id, timeout=timeout))
 
+    def open_settings(self, input: models.OpenSettingsInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenSettingsResult:
+        "Open one of the account’s settings. get_status lists which this account can open. Opening changes nothing."
+        return cast("models.OpenSettingsResult", self._request("open_settings", input, account_id=account_id, timeout=timeout))
+
+    def open_settings_with_response(self, input: models.OpenSettingsInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenSettingsResult]:
+        "Open one of the account’s settings. get_status lists which this account can open. Opening changes nothing. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.OpenSettingsResult], self._request_with_response("open_settings", input, account_id=account_id, timeout=timeout))
+
     def open_variant_gallery(self, input: models.OpenVariantGalleryInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenVariantGalleryResult:
         "Show a saved Creative Session’s variants (find via search/get kind creative_session). Not for generating new variants."
         return cast("models.OpenVariantGalleryResult", self._request("open_variant_gallery", input, account_id=account_id, timeout=timeout))
@@ -1116,6 +1124,14 @@ class AsyncApostra(AsyncTransport):
     async def open_seller_dashboard_with_response(self, input: models.OpenSellerDashboardInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenSellerDashboardResult]:
         "Open the Seller Dashboard Page: seller analytics, or the synthetic evaluation view of practice runs while this is an active demo Seller Account. The Page self-fetches. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenSellerDashboardResult], await self._request_with_response("open_seller_dashboard", input, account_id=account_id, timeout=timeout))
+
+    async def open_settings(self, input: models.OpenSettingsInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenSettingsResult:
+        "Open one of the account’s settings. get_status lists which this account can open. Opening changes nothing."
+        return cast("models.OpenSettingsResult", await self._request("open_settings", input, account_id=account_id, timeout=timeout))
+
+    async def open_settings_with_response(self, input: models.OpenSettingsInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenSettingsResult]:
+        "Open one of the account’s settings. get_status lists which this account can open. Opening changes nothing. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.OpenSettingsResult], await self._request_with_response("open_settings", input, account_id=account_id, timeout=timeout))
 
     async def open_variant_gallery(self, input: models.OpenVariantGalleryInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenVariantGalleryResult:
         "Show a saved Creative Session’s variants (find via search/get kind creative_session). Not for generating new variants."

@@ -828,6 +828,25 @@
     ],
     "summary": "Open the Seller Dashboard Page: seller analytics, or the synthetic evaluation view of practice runs while this is an active demo Seller Account. The Page self-fetches."
   },
+  "open_settings": {
+    "path": "/tools/open_settings",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": false,
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:read"
+        ]
+      }
+    ],
+    "summary": "Open one of the account’s settings. get_status lists which this account can open. Opening changes nothing."
+  },
   "open_variant_gallery": {
     "path": "/tools/open_variant_gallery",
     "method": "POST",
