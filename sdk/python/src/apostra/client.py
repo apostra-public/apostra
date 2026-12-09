@@ -165,11 +165,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.OpenApprovalsResult], self._request_with_response("open_approvals", input, account_id=account_id, timeout=timeout))
 
     def open_brand_studio(self, input: models.OpenBrandStudioInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenBrandStudioResult:
-        "Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's brand. To answer one question, read get with kind: \"brand\" instead."
+        "Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one question, read get with kind: \"brand\" instead."
         return cast("models.OpenBrandStudioResult", self._request("open_brand_studio", input, account_id=account_id, timeout=timeout))
 
     def open_brand_studio_with_response(self, input: models.OpenBrandStudioInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenBrandStudioResult]:
-        "Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's brand. To answer one question, read get with kind: \"brand\" instead. Returns the data together with response headers and request ID."
+        "Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one question, read get with kind: \"brand\" instead. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenBrandStudioResult], self._request_with_response("open_brand_studio", input, account_id=account_id, timeout=timeout))
 
     def open_buyer_agents_page(self, input: models.OpenBuyerAgentsPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenBuyerAgentsPageResult:
@@ -958,11 +958,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.OpenApprovalsResult], await self._request_with_response("open_approvals", input, account_id=account_id, timeout=timeout))
 
     async def open_brand_studio(self, input: models.OpenBrandStudioInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenBrandStudioResult:
-        "Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's brand. To answer one question, read get with kind: \"brand\" instead."
+        "Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one question, read get with kind: \"brand\" instead."
         return cast("models.OpenBrandStudioResult", await self._request("open_brand_studio", input, account_id=account_id, timeout=timeout))
 
     async def open_brand_studio_with_response(self, input: models.OpenBrandStudioInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenBrandStudioResult]:
-        "Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's brand. To answer one question, read get with kind: \"brand\" instead. Returns the data together with response headers and request ID."
+        "Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one question, read get with kind: \"brand\" instead. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenBrandStudioResult], await self._request_with_response("open_brand_studio", input, account_id=account_id, timeout=timeout))
 
     async def open_buyer_agents_page(self, input: models.OpenBuyerAgentsPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenBuyerAgentsPageResult:

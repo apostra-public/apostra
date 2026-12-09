@@ -44013,13 +44013,13 @@ paths:
     post:
       operationId: open_brand_studio
       summary: >-
-        Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the
-        brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's
-        brand. To answer one question, read get with kind: "brand" instead.
+        Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and
+        how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one
+        question, read get with kind: "brand" instead.
       description: >-
-        Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the
-        brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's
-        brand. To answer one question, read get with kind: "brand" instead.
+        Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and
+        how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one
+        question, read get with kind: "brand" instead.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -44056,6 +44056,36 @@ paths:
                     - results
                     - places
                     - creators
+                proposal:
+                  type: object
+                  properties:
+                    voice:
+                      type: object
+                      properties:
+                        attributes:
+                          description: Attributes, such as warm.
+                          maxItems: 50
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/open_brand_studio_request_ProposalVoiceAttributesItem'
+                        dos:
+                          description: Rules to follow.
+                          maxItems: 50
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/open_brand_studio_request_ProposalVoiceDosItem'
+                        donts:
+                          description: Rules to avoid.
+                          maxItems: 50
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/open_brand_studio_request_ProposalVoiceDontsItem'
+                      additionalProperties: false
+                      description: Voice lines, each with its source.
+                  required:
+                    - voice
+                  additionalProperties: false
+                  description: A voice you propose, shown to confirm. Nothing is saved until they do.
                 accountId:
                   description: Apostra accountId this call runs in, from get_status.
                   anyOf:
@@ -44092,6 +44122,11 @@ paths:
                           - results
                           - places
                           - creators
+                      proposal:
+                        type: object
+                        propertyNames:
+                          type: string
+                        additionalProperties: {}
                     required:
                       - advertiserId
                       - brand
@@ -132230,6 +132265,102 @@ components:
         - events_received
         - events_processed
       additionalProperties: {}
+    open_brand_studio_request_ProposalVoiceAttributesItem:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 300
+          description: The line.
+        source:
+          type: object
+          properties:
+            kind:
+              type: string
+              enum:
+                - brand_ad
+                - brand_material
+                - person
+              description: brand_ad, brand_material or person; never the website.
+            ref:
+              description: Ad or material id.
+              type: string
+              minLength: 1
+              maxLength: 100
+              pattern: ^[A-Za-z0-9_.:-]+$
+          required:
+            - kind
+          additionalProperties: false
+          description: Where the line came from.
+      required:
+        - text
+        - source
+      additionalProperties: false
+    open_brand_studio_request_ProposalVoiceDosItem:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 300
+          description: The line.
+        source:
+          type: object
+          properties:
+            kind:
+              type: string
+              enum:
+                - brand_ad
+                - brand_material
+                - person
+              description: brand_ad, brand_material or person; never the website.
+            ref:
+              description: Ad or material id.
+              type: string
+              minLength: 1
+              maxLength: 100
+              pattern: ^[A-Za-z0-9_.:-]+$
+          required:
+            - kind
+          additionalProperties: false
+          description: Where the line came from.
+      required:
+        - text
+        - source
+      additionalProperties: false
+    open_brand_studio_request_ProposalVoiceDontsItem:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 300
+          description: The line.
+        source:
+          type: object
+          properties:
+            kind:
+              type: string
+              enum:
+                - brand_ad
+                - brand_material
+                - person
+              description: brand_ad, brand_material or person; never the website.
+            ref:
+              description: Ad or material id.
+              type: string
+              minLength: 1
+              maxLength: 100
+              pattern: ^[A-Za-z0-9_.:-]+$
+          required:
+            - kind
+          additionalProperties: false
+          description: Where the line came from.
+      required:
+        - text
+        - source
+      additionalProperties: false
     open_campaign_receipt_success_ReceiptBudgetTotal:
       type: number
       description: Total amount.
