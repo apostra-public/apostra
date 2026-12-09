@@ -82070,6 +82070,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -84217,6 +84231,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -87230,6 +87258,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -89369,6 +89411,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -91504,6 +91560,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -93640,6 +93710,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -95782,6 +95866,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -99701,6 +99799,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -103580,6 +103692,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -106605,6 +106731,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -108751,6 +108891,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -110894,6 +111048,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -113037,6 +113205,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -115181,6 +115363,20 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        deskKey:
+                          description: >-
+                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
+                            key. Not with noDesk. Lists and grouped counts both take it.
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
+                        noDesk:
+                          description: >-
+                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
+                            Lists and grouped counts both take it.
+                          type: boolean
+                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
