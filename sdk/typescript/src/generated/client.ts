@@ -601,14 +601,14 @@ export class Apostra extends Transport {
   /** Open the Approvals Page for reviews, assignments, routing, evidence, decisions, and forward recovery. Focus by exact media-buy identity or reviewRef; creativeId works only for one loaded version. Returns the data together with response headers and request ID. */
   openApprovalsWithResponse(input: OpenApprovalsInput, options?: RequestOptions): Promise<ResponseDetails<OpenApprovalsResult>> { return this.requestDetailed("open_approvals", input, options) }
   /**
-   * Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's brand. To answer one question, read get with kind: "brand" instead.
+   * Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one question, read get with kind: "brand" instead.
    *
    * @example
    * await client.openBrandStudio(input)
    */
   openBrandStudio(input: OpenBrandStudioInput, options?: RequestOptions): Promise<OpenBrandStudioResult> { return this.request("open_brand_studio", input, options) }
 
-  /** Open an advertiser's Brand Studio: who the brand is, its profile, its Library sources, and how to prove the brand is yours, then where it's live and how it's doing. Use it when setting up or reviewing an advertiser's brand. To answer one question, read get with kind: "brand" instead. Returns the data together with response headers and request ID. */
+  /** Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one question, read get with kind: "brand" instead. Returns the data together with response headers and request ID. */
   openBrandStudioWithResponse(input: OpenBrandStudioInput, options?: RequestOptions): Promise<ResponseDetails<OpenBrandStudioResult>> { return this.requestDetailed("open_brand_studio", input, options) }
   /**
    * Open the Buyer agents Page: the agents a person claimed into this account, each with its client, claim date and active or revoked state, and Revoke for an administrator. The Page loads itself, so do not repeat the list. search(kind: "buyer_agent") reads the same list; save_buyer_agent revokes.

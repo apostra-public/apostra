@@ -17058,6 +17058,28 @@ export type OpenBrandStudioData = {
          */
         tab?: 'brand' | 'presence' | 'results' | 'places' | 'creators';
         /**
+         * A voice you propose, shown to confirm. Nothing is saved until they do.
+         */
+        proposal?: {
+            /**
+             * Voice lines, each with its source.
+             */
+            voice: {
+                /**
+                 * Attributes, such as warm.
+                 */
+                attributes?: Array<OpenBrandStudioRequestProposalVoiceAttributesItem>;
+                /**
+                 * Rules to follow.
+                 */
+                dos?: Array<OpenBrandStudioRequestProposalVoiceDosItem>;
+                /**
+                 * Rules to avoid.
+                 */
+                donts?: Array<OpenBrandStudioRequestProposalVoiceDontsItem>;
+            };
+        };
+        /**
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
@@ -17132,6 +17154,66 @@ export type OpenBrandStudioErrors = {
     503: V3ToolErrorResponse;
 };
 
+export type OpenBrandStudioRequestProposalVoiceAttributesItem = {
+    /**
+     * The line.
+     */
+    text: string;
+    /**
+     * Where the line came from.
+     */
+    source: {
+        /**
+         * brand_ad, brand_material or person; never the website.
+         */
+        kind: 'brand_ad' | 'brand_material' | 'person';
+        /**
+         * Ad or material id.
+         */
+        ref?: string;
+    };
+};
+
+export type OpenBrandStudioRequestProposalVoiceDontsItem = {
+    /**
+     * The line.
+     */
+    text: string;
+    /**
+     * Where the line came from.
+     */
+    source: {
+        /**
+         * brand_ad, brand_material or person; never the website.
+         */
+        kind: 'brand_ad' | 'brand_material' | 'person';
+        /**
+         * Ad or material id.
+         */
+        ref?: string;
+    };
+};
+
+export type OpenBrandStudioRequestProposalVoiceDosItem = {
+    /**
+     * The line.
+     */
+    text: string;
+    /**
+     * Where the line came from.
+     */
+    source: {
+        /**
+         * brand_ad, brand_material or person; never the website.
+         */
+        kind: 'brand_ad' | 'brand_material' | 'person';
+        /**
+         * Ad or material id.
+         */
+        ref?: string;
+    };
+};
+
 export type OpenBrandStudioResponse = OpenBrandStudioResponses[keyof OpenBrandStudioResponses];
 
 export type OpenBrandStudioResponses = {
@@ -17143,6 +17225,9 @@ export type OpenBrandStudioResponses = {
             advertiserId: string;
             brand: string | null;
             tab: 'brand' | 'presence' | 'results' | 'places' | 'creators';
+            proposal?: {
+                [key: string]: unknown;
+            };
         };
         error: null;
     };

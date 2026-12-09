@@ -11527,13 +11527,64 @@ class OpenBrandStudioInput(TypedDict):
     '\n    The advertiser whose brand to open; resolve a name with search(kind: "advertiser") first.\n    '
     tab: NotRequired[Literal["brand", "presence", "results", "places", "creators"]]
     '\n    The tab to open on: brand (default), presence, results, places or creators.\n    '
+    proposal: NotRequired[OpenBrandStudioInputProposal]
+    '\n    A voice you propose, shown to confirm. Nothing is saved until they do.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class OpenBrandStudioInputProposal(TypedDict):
+    voice: OpenBrandStudioInputProposalVoice
+    '\n    Voice lines, each with its source.\n    '
+
+class OpenBrandStudioInputProposalVoice(TypedDict):
+    attributes: NotRequired[list[OpenBrandStudioRequestProposalVoiceAttributesItem]]
+    '\n    Attributes, such as warm.\n    '
+    dos: NotRequired[list[OpenBrandStudioRequestProposalVoiceDosItem]]
+    '\n    Rules to follow.\n    '
+    donts: NotRequired[list[OpenBrandStudioRequestProposalVoiceDontsItem]]
+    '\n    Rules to avoid.\n    '
+
+class OpenBrandStudioRequestProposalVoiceAttributesItem(TypedDict):
+    text: str
+    '\n    The line.\n    '
+    source: OpenBrandStudioRequestProposalVoiceAttributesItemSource
+    '\n    Where the line came from.\n    '
+
+class OpenBrandStudioRequestProposalVoiceAttributesItemSource(TypedDict):
+    kind: Literal["brand_ad", "brand_material", "person"]
+    '\n    brand_ad, brand_material or person; never the website.\n    '
+    ref: NotRequired[str]
+    '\n    Ad or material id.\n    '
+
+class OpenBrandStudioRequestProposalVoiceDontsItem(TypedDict):
+    text: str
+    '\n    The line.\n    '
+    source: OpenBrandStudioRequestProposalVoiceDontsItemSource
+    '\n    Where the line came from.\n    '
+
+class OpenBrandStudioRequestProposalVoiceDontsItemSource(TypedDict):
+    kind: Literal["brand_ad", "brand_material", "person"]
+    '\n    brand_ad, brand_material or person; never the website.\n    '
+    ref: NotRequired[str]
+    '\n    Ad or material id.\n    '
+
+class OpenBrandStudioRequestProposalVoiceDosItem(TypedDict):
+    text: str
+    '\n    The line.\n    '
+    source: OpenBrandStudioRequestProposalVoiceDosItemSource
+    '\n    Where the line came from.\n    '
+
+class OpenBrandStudioRequestProposalVoiceDosItemSource(TypedDict):
+    kind: Literal["brand_ad", "brand_material", "person"]
+    '\n    brand_ad, brand_material or person; never the website.\n    '
+    ref: NotRequired[str]
+    '\n    Ad or material id.\n    '
 
 class OpenBrandStudioResult(TypedDict):
     advertiserId: str
     brand: str | None
     tab: Literal["brand", "presence", "results", "places", "creators"]
+    proposal: NotRequired[dict[str, JsonValue]]
 
 class OpenBuyerAgentsPageInput(TypedDict):
     accountId: NotRequired[int | str]
