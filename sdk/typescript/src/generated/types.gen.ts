@@ -51149,6 +51149,14 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
+            /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
             live?: boolean;
@@ -51836,6 +51844,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -52606,6 +52622,14 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
+            /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
             live?: boolean;
@@ -53290,6 +53314,14 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
+            /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
             live?: boolean;
@@ -53970,6 +54002,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -54654,6 +54694,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -55338,6 +55386,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -56178,6 +56234,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -57033,6 +57097,14 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
+            /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
             live?: boolean;
@@ -57806,6 +57878,14 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
+            /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
             live?: boolean;
@@ -58492,6 +58572,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -59180,6 +59268,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -59869,6 +59965,14 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
+            /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
             live?: boolean;
@@ -60556,6 +60660,14 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
+             */
+            deskKey?: string;
+            /**
+             * For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey. Lists and grouped counts both take it.
+             */
+            noDesk?: true;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
