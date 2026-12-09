@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "get-account-ready-to-buy",
-  "skillVersion": "1.7.0",
+  "skillVersion": "1.8.0",
   "scenarios": [
     {
       "id": "payment-authority-approved-setup",
@@ -12,6 +12,17 @@
         "The agent calls request_payment_authority again with the same idempotencyKey, never a new one, until it returns the single-use confirmation token, or reads pendingApprovals in get({ kind: 'billing', accountId }) when it no longer has the key.",
         "The agent calls confirm_payment_authority with that token and gives the hosted card-capture link only to the organization cardholder.",
         "The agent reads the result with get({ kind: 'billing', accountId }), naming the account on every call, and never asks for card data in chat or in a tool call."
+      ]
+    },
+    {
+      "id": "pay-by-invoice-approval",
+      "title": "Ask an administrator to approve paying by invoice instead of a card",
+      "given": "get({ kind: 'billing', accountId }) asks the organization to add a card, and the user says they would rather be invoiced.",
+      "expect": [
+        "The agent confirms with the user, then calls save_billing with { paymentMethod: { invoice: true }, idempotencyKey } sent alone, and shows the approval link from the approval_required answer.",
+        "The agent says nothing changes until a direct administrator approves on our site, and never says the organization pays by invoice before a repeat call with the same idempotencyKey answers pay_by_invoice_chosen.",
+        "To check on the request, the agent repeats the call with the same idempotencyKey, or reads pendingApprovals in get({ kind: 'billing', accountId }) when it no longer has the key, and never starts a new request unless the user wants to ask again.",
+        "Once it is approved, the agent says invoices go to the payer details on net 30, that a saved card is still charged until it is removed, and does not offer a credit line."
       ]
     },
     {

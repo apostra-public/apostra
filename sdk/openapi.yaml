@@ -35217,10 +35217,10 @@ paths:
                                 items:
                                   $ref: '#/components/schemas/get_success_BillingPendingApproval'
                                 description: >-
-                                  The caller’s own payment terms, renewal, card setup, card removal, pay now and payout
-                                  details requests that are waiting for an administrator to approve them on our site,
-                                  newest first. A payout details entry carries no bank data. Empty when there are none.
-                                  Never another person’s.
+                                  The caller’s own payment terms, renewal, card setup, card removal, pay now, pay by
+                                  invoice and payout details requests that are waiting for an administrator to approve
+                                  them on our site, newest first. A payout details entry carries no bank data. Empty
+                                  when there are none. Never another person’s.
                               standing:
                                 type: object
                                 properties:
@@ -35243,6 +35243,11 @@ paths:
                                       How the organization pays for the media it buys: `posture` when the organization
                                       buys media, and null when it does not (a seller that only sells has no media
                                       spend). Show it as Media spend, and show nothing when it is null.
+                                  paysByInvoice:
+                                    type: boolean
+                                    description: >-
+                                      True when the organization pays fees by invoice, not card; it is not asked to add
+                                      a card.
                                   holds:
                                     type: array
                                     items:
@@ -35259,6 +35264,7 @@ paths:
                                 required:
                                   - posture
                                   - mediaSpend
+                                  - paysByInvoice
                                   - holds
                                 additionalProperties: false
                               balance:
@@ -35351,8 +35357,8 @@ paths:
                                   setupRequired:
                                     type: boolean
                                     description: >-
-                                      Whether this Seller is paid out through Interchange and must provide payout
-                                      details. It carries no destination detail.
+                                      Whether this Seller is paid out through Apostra and must provide payout details.
+                                      It carries no destination detail.
                                   onboardingStatus:
                                     anyOf:
                                       - type: string
@@ -35384,7 +35390,7 @@ paths:
                                       & Billing Page.
                                   supportSessionLimit:
                                     description: >-
-                                      Present when a Scope3 staff support session reads this, which sees everything an
+                                      Present when an Apostra staff support session reads this, which sees everything an
                                       administrator sees: `read_only` when it changes nothing, `no_plan_changes` when it
                                       keeps the write access it has but never changes a plan. Absent otherwise.
                                     type: string
@@ -44596,7 +44602,7 @@ paths:
                             enum:
                               - tracking
                               - managing
-                            description: Whether Interchange manages or only tracks the campaign.
+                            description: Whether Apostra manages or only tracks the campaign.
                           budget:
                             description: Campaign budget when set.
                             type: object
@@ -48484,7 +48490,7 @@ paths:
                         $ref: '#/components/schemas/request_buyer_child_account_success_AgentApproval'
                       approvers:
                         description: >-
-                          The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or
+                          The account's direct administrators who can approve, when the caller cannot (Apostra staff, or
                           an agent or service token acting with no person present). email is null when no person is
                           behind the call. Absent when the caller can approve; never empty.
                         minItems: 1
@@ -48668,9 +48674,9 @@ paths:
                             $ref: '#/components/schemas/request_payment_authority_success_AgentApproval'
                           approvers:
                             description: >-
-                              The account's direct administrators who can approve, when the caller cannot (Scope3 staff,
-                              or an agent or service token acting with no person present). email is null when no person
-                              is behind the call. Absent when the caller can approve; never empty.
+                              The account's direct administrators who can approve, when the caller cannot (Apostra
+                              staff, or an agent or service token acting with no person present). email is null when no
+                              person is behind the call. Absent when the caller can approve; never empty.
                             minItems: 1
                             type: array
                             items:
@@ -52178,9 +52184,9 @@ paths:
                             $ref: '#/components/schemas/save_advertiser_access_success_AgentApproval'
                           approvers:
                             description: >-
-                              The account's direct administrators who can approve, when the caller cannot (Scope3 staff,
-                              or an agent or service token acting with no person present). email is null when no person
-                              is behind the call. Absent when the caller can approve; never empty.
+                              The account's direct administrators who can approve, when the caller cannot (Apostra
+                              staff, or an agent or service token acting with no person present). email is null when no
+                              person is behind the call. Absent when the caller can approve; never empty.
                             minItems: 1
                             type: array
                             items:
@@ -54399,13 +54405,13 @@ paths:
     post:
       operationId: save_billing
       summary: >-
-        Accept Terms, set seller payment terms, accept a plan, answer its offer, change its renewal or payer details,
-        manage media billing entities, remove a card, or pay a failed payment now. Plan, payment terms, renewal, card
-        removal and pay now need administrator approval on our site. Cards stay off MCP.
+        Accept Terms, set seller payment terms, accept a plan, answer its offer, change renewal or payer details, manage
+        media billing, remove a card, pay by invoice, or pay a failed payment now. Plan, payment terms, renewal and
+        payment changes need administrator approval on our site. Cards stay off MCP.
       description: >-
-        Accept Terms, set seller payment terms, accept a plan, answer its offer, change its renewal or payer details,
-        manage media billing entities, remove a card, or pay a failed payment now. Plan, payment terms, renewal, card
-        removal and pay now need administrator approval on our site. Cards stay off MCP.
+        Accept Terms, set seller payment terms, accept a plan, answer its offer, change renewal or payer details, manage
+        media billing, remove a card, pay by invoice, or pay a failed payment now. Plan, payment terms, renewal and
+        payment changes need administrator approval on our site. Cards stay off MCP.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -54515,7 +54521,9 @@ paths:
                   type: object
                   additionalProperties: false
                 paymentMethod:
-                  description: Remove a saved card; returns approval_required. Needs idempotencyKey. Send alone.
+                  description: >-
+                    Remove a saved card, or pay by invoice (one, not both); returns approval_required. Needs
+                    idempotencyKey. Send alone.
                   $ref: '#/components/schemas/save_billing_request_SaveBillingPaymentMethod'
                   type: object
                   additionalProperties: false
@@ -55226,6 +55234,24 @@ paths:
                         required:
                           - action
                           - payNow
+                        additionalProperties: false
+                      - type: object
+                        properties:
+                          action:
+                            type: string
+                            const: pay_by_invoice_chosen
+                          paymentMethod:
+                            type: object
+                            properties:
+                              invoice:
+                                type: boolean
+                                const: true
+                            required:
+                              - invoice
+                            additionalProperties: false
+                        required:
+                          - action
+                          - paymentMethod
                         additionalProperties: false
                   error:
                     type: 'null'
@@ -59195,9 +59221,9 @@ paths:
                             $ref: '#/components/schemas/save_campaign_success_AgentApproval'
                           approvers:
                             description: >-
-                              The account's direct administrators who can approve, when the caller cannot (Scope3 staff,
-                              or an agent or service token acting with no person present). email is null when no person
-                              is behind the call. Absent when the caller can approve; never empty.
+                              The account's direct administrators who can approve, when the caller cannot (Apostra
+                              staff, or an agent or service token acting with no person present). email is null when no
+                              person is behind the call. Absent when the caller can approve; never empty.
                             minItems: 1
                             type: array
                             items:
@@ -66068,9 +66094,9 @@ paths:
                             $ref: '#/components/schemas/save_integration_success_AgentApproval'
                           approvers:
                             description: >-
-                              The account's direct administrators who can approve, when the caller cannot (Scope3 staff,
-                              or an agent or service token acting with no person present). email is null when no person
-                              is behind the call. Absent when the caller can approve; never empty.
+                              The account's direct administrators who can approve, when the caller cannot (Apostra
+                              staff, or an agent or service token acting with no person present). email is null when no
+                              person is behind the call. Absent when the caller can approve; never empty.
                             minItems: 1
                             type: array
                             items:
@@ -73247,7 +73273,7 @@ paths:
                           errorOwner:
                             type: string
                           errorMessage:
-                            type: string
+                            $ref: '#/components/schemas/save_media_buy_success_MediaBuyErrorMessage'
                           forwardedAt:
                             type: string
                           buyerReference:
@@ -73260,7 +73286,7 @@ paths:
                               pendingAt:
                                 $ref: '#/components/schemas/save_media_buy_success_MediaBuyPendingChangePendingAt'
                               reason:
-                                type: string
+                                $ref: '#/components/schemas/save_media_buy_success_MediaBuyPendingChangeReason'
                               proposalId:
                                 type: string
                               differences:
@@ -75242,9 +75268,9 @@ paths:
                             $ref: '#/components/schemas/save_prime_function_success_AgentApproval'
                           approvers:
                             description: >-
-                              The account's direct administrators who can approve, when the caller cannot (Scope3 staff,
-                              or an agent or service token acting with no person present). email is null when no person
-                              is behind the call. Absent when the caller can approve; never empty.
+                              The account's direct administrators who can approve, when the caller cannot (Apostra
+                              staff, or an agent or service token acting with no person present). email is null when no
+                              person is behind the call. Absent when the caller can approve; never empty.
                             minItems: 1
                             type: array
                             items:
@@ -75960,9 +75986,9 @@ paths:
                             $ref: '#/components/schemas/save_project_success_AgentApproval'
                           approvers:
                             description: >-
-                              The account's direct administrators who can approve, when the caller cannot (Scope3 staff,
-                              or an agent or service token acting with no person present). email is null when no person
-                              is behind the call. Absent when the caller can approve; never empty.
+                              The account's direct administrators who can approve, when the caller cannot (Apostra
+                              staff, or an agent or service token acting with no person present). email is null when no
+                              person is behind the call. Absent when the caller can approve; never empty.
                             minItems: 1
                             type: array
                             items:
@@ -77753,8 +77779,8 @@ paths:
                     - sell_through_scope3
                 apostraParticipation:
                   description: >-
-                    Whether the Seller takes part in being bought through Apostra after Scope3 review, or has opted out
-                    of it. This is not the Listed on Apostra discovery setting, and participating never grants
+                    Whether the Seller takes part in being bought through Apostra after review by Apostra, or has opted
+                    out of it. This is not the Listed on Apostra discovery setting, and participating never grants
                     eligibility to transact.
                   type: string
                   enum:
@@ -119101,6 +119127,23 @@ components:
           properties:
             kind:
               type: string
+              const: billing.pay_by_invoice
+            url:
+              $ref: '#/components/schemas/get_success_BillingPendingApprovalUrl'
+            idempotencyKey:
+              $ref: '#/components/schemas/get_success_BillingPendingApprovalIdempotencyKey'
+            expiresAt:
+              $ref: '#/components/schemas/get_success_BillingPendingApprovalExpiresAt'
+          required:
+            - kind
+            - url
+            - idempotencyKey
+            - expiresAt
+          additionalProperties: false
+        - type: object
+          properties:
+            kind:
+              type: string
               const: billing.payout_details
             url:
               $ref: '#/components/schemas/get_success_BillingPendingApprovalUrl'
@@ -122597,7 +122640,21 @@ components:
       exclusiveMinimum: 0
       maximum: 9007199254740991
     get_success_ObjectOperationsByDestinationItemSellerName:
-      type: string
+      type: object
+      properties:
+        untrusted:
+          type: boolean
+          const: true
+        source:
+          type: string
+          const: seller
+        text:
+          type: string
+      required:
+        - untrusted
+        - source
+        - text
+      additionalProperties: false
     get_success_ObjectLastChangeSummary:
       type: object
       properties:
@@ -122663,7 +122720,21 @@ components:
       exclusiveMinimum: 0
       maximum: 9007199254740991
     get_success_OperationDetailsItemDestinationSellerName:
-      type: string
+      type: object
+      properties:
+        untrusted:
+          type: boolean
+          const: true
+        source:
+          type: string
+          const: seller
+        text:
+          type: string
+      required:
+        - untrusted
+        - source
+        - text
+      additionalProperties: false
     get_success_BillingPendingApprovalPaymentTerms:
       type: string
       enum:
@@ -133996,7 +134067,7 @@ components:
           $ref: '#/components/schemas/save_account_success_AgentApproval'
         approvers:
           description: >-
-            The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or
+            The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or
             service token acting with no person present). email is null when no person is behind the call. Absent when
             the caller can approve; never empty.
           minItems: 1
@@ -135010,7 +135081,7 @@ components:
           $ref: '#/components/schemas/save_advertiser_success_AgentApproval'
         approvers:
           description: >-
-            The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or
+            The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or
             service token acting with no person present). email is null when no person is behind the call. Absent when
             the caller can approve; never empty.
           minItems: 1
@@ -136378,11 +136449,13 @@ components:
       type: object
       properties:
         remove:
+          description: Id of the saved card to remove.
           type: string
           pattern: ^\d+$
-          description: Id of the saved card to remove. Returns approval_required and needs idempotencyKey.
-      required:
-        - remove
+        invoice:
+          description: Pay fees by invoice instead of a card.
+          type: boolean
+          const: true
       additionalProperties: false
     save_billing_request_SaveBillingPlanOfferVersion:
       type: string
@@ -136487,7 +136560,7 @@ components:
           $ref: '#/components/schemas/save_billing_success_AgentApproval'
         approvers:
           description: >-
-            The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or
+            The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or
             service token acting with no person present). email is null when no person is behind the call. Absent when
             the caller can approve; never empty.
           minItems: 1
@@ -136690,7 +136763,7 @@ components:
           $ref: '#/components/schemas/save_brand_source_success_AgentApproval'
         approvers:
           description: >-
-            The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or
+            The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or
             service token acting with no person present). email is null when no person is behind the call. Absent when
             the caller can approve; never empty.
           minItems: 1
@@ -142716,7 +142789,7 @@ components:
           $ref: '#/components/schemas/save_creative_success_AgentApproval'
         approvers:
           description: >-
-            The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or
+            The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or
             service token acting with no person present). email is null when no person is behind the call. Absent when
             the caller can approve; never empty.
           minItems: 1
@@ -143220,7 +143293,7 @@ components:
           $ref: '#/components/schemas/save_creative_asset_success_AgentApproval'
         approvers:
           description: >-
-            The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or
+            The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or
             service token acting with no person present). email is null when no person is behind the call. Absent when
             the caller can approve; never empty.
           minItems: 1
@@ -150943,12 +151016,44 @@ components:
         - canceled
         - failed
         - rejected
+    save_media_buy_success_MediaBuyErrorMessage:
+      type: object
+      properties:
+        untrusted:
+          type: boolean
+          const: true
+        source:
+          type: string
+          const: seller
+        text:
+          type: string
+      required:
+        - untrusted
+        - source
+        - text
+      additionalProperties: false
     save_media_buy_success_MediaBuyPendingChangePendingAt:
       type: string
       enum:
         - storefront
         - salesagent
         - unknown
+    save_media_buy_success_MediaBuyPendingChangeReason:
+      type: object
+      properties:
+        untrusted:
+          type: boolean
+          const: true
+        source:
+          type: string
+          const: seller
+        text:
+          type: string
+      required:
+        - untrusted
+        - source
+        - text
+      additionalProperties: false
     save_media_buy_success_MediaBuyPendingChangeDifferencesEndTimeLive:
       type: string
     save_media_buy_success_MediaBuyPendingChangeDifferencesEndTimeProposed:
