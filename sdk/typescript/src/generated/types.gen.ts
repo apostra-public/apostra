@@ -12964,7 +12964,7 @@ export type GetStatusResponses = {
                  */
                 agentAutonomy?: {
                     /**
-                     * Whether the account's agent may act on its own in Projects. When false, a person approves each action.
+                     * Whether the account's agent may act on its own in at least one Project. When false, a person approves each action.
                      */
                     enabled: boolean;
                     /**
@@ -44535,6 +44535,19 @@ export type SaveProjectSuccessObject = {
          * Why not, in plain words to pass on. Null when actsOnItsOwn is true.
          */
         reason: string | null;
+        /**
+         * Read-only scores; they never gate the agent.
+         */
+        quality: {
+            /**
+             * Score 0 to 1 for answering buyer questions; null until scored.
+             */
+            chatAnswers: number | null;
+            /**
+             * Score 0 to 1 for running a simulated campaign; null until scored.
+             */
+            simulatedCampaign: number | null;
+        };
     };
     attention: Array<{
         kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'canvas_draft_waiting';
@@ -45453,6 +45466,19 @@ export type SaveProjectSuccessProject = {
          * Why not, in plain words to pass on. Null when actsOnItsOwn is true.
          */
         reason: string | null;
+        /**
+         * Read-only scores; they never gate the agent.
+         */
+        quality: {
+            /**
+             * Score 0 to 1 for answering buyer questions; null until scored.
+             */
+            chatAnswers: number | null;
+            /**
+             * Score 0 to 1 for running a simulated campaign; null until scored.
+             */
+            simulatedCampaign: number | null;
+        };
     };
     attention: Array<{
         kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'canvas_draft_waiting';

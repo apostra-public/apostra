@@ -41252,8 +41252,8 @@ paths:
                               enabled:
                                 type: boolean
                                 description: >-
-                                  Whether the account's agent may act on its own in Projects. When false, a person
-                                  approves each action.
+                                  Whether the account's agent may act on its own in at least one Project. When false, a
+                                  person approves each action.
                               paused:
                                 type: boolean
                                 description: >-
@@ -152881,9 +152881,32 @@ components:
                 - type: string
                 - type: 'null'
               description: Why not, in plain words to pass on. Null when actsOnItsOwn is true.
+            quality:
+              type: object
+              properties:
+                chatAnswers:
+                  anyOf:
+                    - type: number
+                      minimum: 0
+                      maximum: 1
+                    - type: 'null'
+                  description: Score 0 to 1 for answering buyer questions; null until scored.
+                simulatedCampaign:
+                  anyOf:
+                    - type: number
+                      minimum: 0
+                      maximum: 1
+                    - type: 'null'
+                  description: Score 0 to 1 for running a simulated campaign; null until scored.
+              required:
+                - chatAnswers
+                - simulatedCampaign
+              additionalProperties: false
+              description: Read-only scores; they never gate the agent.
           required:
             - actsOnItsOwn
             - reason
+            - quality
           additionalProperties: false
         attention:
           type: array
@@ -153892,9 +153915,32 @@ components:
                 - type: string
                 - type: 'null'
               description: Why not, in plain words to pass on. Null when actsOnItsOwn is true.
+            quality:
+              type: object
+              properties:
+                chatAnswers:
+                  anyOf:
+                    - type: number
+                      minimum: 0
+                      maximum: 1
+                    - type: 'null'
+                  description: Score 0 to 1 for answering buyer questions; null until scored.
+                simulatedCampaign:
+                  anyOf:
+                    - type: number
+                      minimum: 0
+                      maximum: 1
+                    - type: 'null'
+                  description: Score 0 to 1 for running a simulated campaign; null until scored.
+              required:
+                - chatAnswers
+                - simulatedCampaign
+              additionalProperties: false
+              description: Read-only scores; they never gate the agent.
           required:
             - actsOnItsOwn
             - reason
+            - quality
           additionalProperties: false
         attention:
           type: array

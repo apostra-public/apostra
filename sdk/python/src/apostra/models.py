@@ -9089,7 +9089,7 @@ class GetStatusResultAccount(TypedDict):
 
 class GetStatusResultAccountAgentAutonomy(TypedDict):
     enabled: bool
-    '\n    Whether the account\'s agent may act on its own in Projects. When false, a person approves each action.\n    '
+    '\n    Whether the account\'s agent may act on its own in at least one Project. When false, a person approves each action.\n    '
     paused: bool
     '\n    Whether the account stop is on. It paused every active or draft Project; clearing it resumes none. Set it with save_account autonomyPaused.\n    '
 
@@ -26135,6 +26135,14 @@ class SaveProjectSuccessObjectAutonomy(TypedDict):
     '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
     reason: str | None
     '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
+    quality: SaveProjectSuccessObjectAutonomyQuality
+    '\n    Read-only scores; they never gate the agent.\n    '
+
+class SaveProjectSuccessObjectAutonomyQuality(TypedDict):
+    chatAnswers: float | None
+    '\n    Score 0 to 1 for answering buyer questions; null until scored.\n    '
+    simulatedCampaign: float | None
+    '\n    Score 0 to 1 for running a simulated campaign; null until scored.\n    '
 
 class SaveProjectSuccessObjectBounds(TypedDict):
     flight: SaveProjectSuccessObjectBoundsFlight
@@ -26818,6 +26826,14 @@ class SaveProjectSuccessProjectAutonomy(TypedDict):
     '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
     reason: str | None
     '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
+    quality: SaveProjectSuccessProjectAutonomyQuality
+    '\n    Read-only scores; they never gate the agent.\n    '
+
+class SaveProjectSuccessProjectAutonomyQuality(TypedDict):
+    chatAnswers: float | None
+    '\n    Score 0 to 1 for answering buyer questions; null until scored.\n    '
+    simulatedCampaign: float | None
+    '\n    Score 0 to 1 for running a simulated campaign; null until scored.\n    '
 
 class SaveProjectSuccessProjectBounds(TypedDict):
     flight: SaveProjectSuccessProjectBoundsFlight
