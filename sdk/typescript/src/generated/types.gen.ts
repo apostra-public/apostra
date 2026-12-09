@@ -11427,7 +11427,7 @@ export type GetResponses = {
                     redactedFields: Array<string>;
                 };
                 /**
-                 * The caller’s own payment terms, renewal, card setup, card removal, pay now and payout details requests that are waiting for an administrator to approve them on our site, newest first. A payout details entry carries no bank data. Empty when there are none. Never another person’s.
+                 * The caller’s own payment terms, renewal, card setup, card removal, pay now, pay by invoice and payout details requests that are waiting for an administrator to approve them on our site, newest first. A payout details entry carries no bank data. Empty when there are none. Never another person’s.
                  */
                 pendingApprovals: Array<GetSuccessBillingPendingApproval>;
                 standing: {
@@ -11439,6 +11439,10 @@ export type GetResponses = {
                      * How the organization pays for the media it buys: `posture` when the organization buys media, and null when it does not (a seller that only sells has no media spend). Show it as Media spend, and show nothing when it is null.
                      */
                     mediaSpend: 'PREPAY' | 'CREDIT' | null;
+                    /**
+                     * True when the organization pays fees by invoice, not card; it is not asked to add a card.
+                     */
+                    paysByInvoice: boolean;
                     holds: Array<{
                         reason: string;
                         createdAt: GetSuccessObjectStandingHoldsItemCreatedAt;
@@ -11479,7 +11483,7 @@ export type GetResponses = {
                 };
                 payout: {
                     /**
-                     * Whether this Seller is paid out through Interchange and must provide payout details. It carries no destination detail.
+                     * Whether this Seller is paid out through Apostra and must provide payout details. It carries no destination detail.
                      */
                     setupRequired: boolean;
                     /**
@@ -11498,7 +11502,7 @@ export type GetResponses = {
                      */
                     canSetPayout: boolean;
                     /**
-                     * Present when a Scope3 staff support session reads this, which sees everything an administrator sees: `read_only` when it changes nothing, `no_plan_changes` when it keeps the write access it has but never changes a plan. Absent otherwise.
+                     * Present when an Apostra staff support session reads this, which sees everything an administrator sees: `read_only` when it changes nothing, `no_plan_changes` when it keeps the write access it has but never changes a plan. Absent otherwise.
                      */
                     supportSessionLimit?: 'read_only' | 'no_plan_changes';
                 };
@@ -13625,6 +13629,16 @@ export type GetSuccessBillingPendingApproval = {
     reason?: never;
     paymentMethodId?: never;
 } | {
+    kind: 'billing.pay_by_invoice';
+    url: GetSuccessBillingPendingApprovalUrl;
+    idempotencyKey: GetSuccessBillingPendingApprovalIdempotencyKey;
+    expiresAt: GetSuccessBillingPendingApprovalExpiresAt;
+    paymentTerms?: never;
+    action?: never;
+    renewalVersion?: never;
+    reason?: never;
+    paymentMethodId?: never;
+} | {
     kind: 'billing.payout_details';
     url: GetSuccessBillingPendingApprovalUrl;
     idempotencyKey: GetSuccessBillingPendingApprovalIdempotencyKey;
@@ -14626,7 +14640,11 @@ export type GetSuccessObjectLastChangeSummary = {
 
 export type GetSuccessObjectOperationsByDestinationItemSellerAccountId = number;
 
-export type GetSuccessObjectOperationsByDestinationItemSellerName = string;
+export type GetSuccessObjectOperationsByDestinationItemSellerName = {
+    untrusted: true;
+    source: 'seller';
+    text: string;
+};
 
 export type GetSuccessObjectOperationsByDestinationItemSellerRouteId = string;
 
@@ -15154,7 +15172,11 @@ export type GetSuccessObjectStandingHoldsItemCreatedAt = string;
 
 export type GetSuccessOperationDetailsItemDestinationSellerAccountId = number;
 
-export type GetSuccessOperationDetailsItemDestinationSellerName = string;
+export type GetSuccessOperationDetailsItemDestinationSellerName = {
+    untrusted: true;
+    source: 'seller';
+    text: string;
+};
 
 export type GetSuccessOperationDetailsItemDestinationSellerRouteId = string;
 
@@ -17557,7 +17579,7 @@ export type OpenCampaignReceiptResponses = {
                  */
                 phase: 'draft';
                 /**
-                 * Whether Interchange manages or only tracks the campaign.
+                 * Whether Apostra manages or only tracks the campaign.
                  */
                 handling: 'tracking' | 'managing';
                 /**
@@ -20334,7 +20356,7 @@ export type RequestBuyerChildAccountResponses = {
             message: string;
             approval: RequestBuyerChildAccountSuccessAgentApproval;
             /**
-             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
              */
             approvers?: Array<{
                 name: string | null;
@@ -20514,7 +20536,7 @@ export type RequestPaymentAuthorityResponses = {
             message: string;
             approval: RequestPaymentAuthoritySuccessAgentApproval;
             /**
-             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
              */
             approvers?: Array<{
                 name: string | null;
@@ -21762,7 +21784,7 @@ export type SaveAccountSuccessAgentApprovalRequired = {
     message: string;
     approval: SaveAccountSuccessAgentApproval;
     /**
-     * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+     * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
      */
     approvers?: Array<{
         name: string | null;
@@ -21993,7 +22015,7 @@ export type SaveAdvertiserAccessResponses = {
             message: string;
             approval: SaveAdvertiserAccessSuccessAgentApproval;
             /**
-             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
              */
             approvers?: Array<{
                 name: string | null;
@@ -23483,7 +23505,7 @@ export type SaveAdvertiserSuccessAgentApprovalRequired = {
     message: string;
     approval: SaveAdvertiserSuccessAgentApproval;
     /**
-     * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+     * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
      */
     approvers?: Array<{
         name: string | null;
@@ -24648,7 +24670,7 @@ export type SaveBillingData = {
          */
         primeSpendingCap?: SaveBillingRequestSaveBillingPrimeSpendingCap;
         /**
-         * Remove a saved card; returns approval_required. Needs idempotencyKey. Send alone.
+         * Remove a saved card, or pay by invoice (one, not both); returns approval_required. Needs idempotencyKey. Send alone.
          */
         paymentMethod?: SaveBillingRequestSaveBillingPaymentMethod;
         /**
@@ -24927,9 +24949,13 @@ export type SaveBillingRequestSaveBillingPaymentAuthorityOperation = SaveBilling
 
 export type SaveBillingRequestSaveBillingPaymentMethod = {
     /**
-     * Id of the saved card to remove. Returns approval_required and needs idempotencyKey.
+     * Id of the saved card to remove.
      */
-    remove: string;
+    remove?: string;
+    /**
+     * Pay fees by invoice instead of a card.
+     */
+    invoice?: true;
 };
 
 /** @deprecated use SaveBillingData */
@@ -25212,6 +25238,11 @@ export type SaveBillingResponses = {
             payNow: {
                 status: 'processing';
             };
+        } | {
+            action: 'pay_by_invoice_chosen';
+            paymentMethod: {
+                invoice: true;
+            };
         };
         error: null;
     };
@@ -25316,7 +25347,7 @@ export type SaveBillingSuccessSaveBillingApprovalRequired = {
     message: string;
     approval: SaveBillingSuccessAgentApproval;
     /**
-     * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+     * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
      */
     approvers?: Array<{
         name: string | null;
@@ -25792,7 +25823,7 @@ export type SaveBrandSourceSuccessAgentApprovalRequired = {
     message: string;
     approval: SaveBrandSourceSuccessAgentApproval;
     /**
-     * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+     * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
      */
     approvers?: Array<{
         name: string | null;
@@ -29227,7 +29258,7 @@ export type SaveCampaignResponses = {
             message: string;
             approval: SaveCampaignSuccessAgentApproval;
             /**
-             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
              */
             approvers?: Array<{
                 name: string | null;
@@ -31790,7 +31821,7 @@ export type SaveCreativeAssetSuccessAgentApprovalRequired = {
     message: string;
     approval: SaveCreativeAssetSuccessAgentApproval;
     /**
-     * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+     * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
      */
     approvers?: Array<{
         name: string | null;
@@ -34294,7 +34325,7 @@ export type SaveCreativeSuccessAgentApprovalRequired = {
     message: string;
     approval: SaveCreativeSuccessAgentApproval;
     /**
-     * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+     * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
      */
     approvers?: Array<{
         name: string | null;
@@ -35678,7 +35709,7 @@ export type SaveIntegrationResponses = {
             message: string;
             approval: SaveIntegrationSuccessAgentApproval;
             /**
-             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
              */
             approvers?: Array<{
                 name: string | null;
@@ -41926,13 +41957,13 @@ export type SaveMediaBuyResponses = {
                 pendingAt?: 'storefront' | 'salesagent' | 'unknown';
                 errorCode?: string;
                 errorOwner?: string;
-                errorMessage?: string;
+                errorMessage?: SaveMediaBuySuccessMediaBuyErrorMessage;
                 forwardedAt?: string;
                 buyerReference?: string;
                 pendingChange?: {
                     status: string;
                     pendingAt?: SaveMediaBuySuccessMediaBuyPendingChangePendingAt;
-                    reason?: string;
+                    reason?: SaveMediaBuySuccessMediaBuyPendingChangeReason;
                     proposalId?: string;
                     differences: {
                         endTime?: {
@@ -41986,6 +42017,12 @@ export type SaveMediaBuyResponses = {
         };
         error: null;
     };
+};
+
+export type SaveMediaBuySuccessMediaBuyErrorMessage = {
+    untrusted: true;
+    source: 'seller';
+    text: string;
 };
 
 /**
@@ -42163,6 +42200,12 @@ export type SaveMediaBuySuccessMediaBuyPendingChangeDifferencesEndTimeLive = str
 export type SaveMediaBuySuccessMediaBuyPendingChangeDifferencesEndTimeProposed = string;
 
 export type SaveMediaBuySuccessMediaBuyPendingChangePendingAt = 'storefront' | 'salesagent' | 'unknown';
+
+export type SaveMediaBuySuccessMediaBuyPendingChangeReason = {
+    untrusted: true;
+    source: 'seller';
+    text: string;
+};
 
 export type SaveMediaBuySuccessMediaBuyPhase = 'draft' | 'pendingApproval' | 'inputRequired' | 'active' | 'completed' | 'canceled' | 'failed' | 'rejected';
 
@@ -43438,7 +43481,7 @@ export type SavePrimeFunctionResponses = {
             message: string;
             approval: SavePrimeFunctionSuccessAgentApproval;
             /**
-             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
              */
             approvers?: Array<{
                 name: string | null;
@@ -43995,7 +44038,7 @@ export type SaveProjectResponses = {
             message: string;
             approval: SaveProjectSuccessAgentApproval;
             /**
-             * The account's direct administrators who can approve, when the caller cannot (Scope3 staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
+             * The account's direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.
              */
             approvers?: Array<{
                 name: string | null;
@@ -47668,7 +47711,7 @@ export type SaveSellerData = {
          */
         setupIntent?: 'third_party_connect' | 'sell_through_scope3';
         /**
-         * Whether the Seller takes part in being bought through Apostra after Scope3 review, or has opted out of it. This is not the Listed on Apostra discovery setting, and participating never grants eligibility to transact.
+         * Whether the Seller takes part in being bought through Apostra after review by Apostra, or has opted out of it. This is not the Listed on Apostra discovery setting, and participating never grants eligibility to transact.
          */
         apostraParticipation?: 'PARTICIPATING' | 'OPTED_OUT';
         /**
