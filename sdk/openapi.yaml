@@ -159540,6 +159540,7 @@ components:
         - MXN
         - BRL
         - ZAR
+        - TRY
     save_seller_request_PaymentCurrenciesItem:
       type: string
       enum:
@@ -159563,6 +159564,7 @@ components:
         - MXN
         - BRL
         - ZAR
+        - TRY
     save_seller_request_AdmissionBillingEntityLegalName:
       type: string
       minLength: 1

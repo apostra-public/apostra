@@ -48741,7 +48741,7 @@ export type SaveSellerRequestChannelsItem = 'display' | 'olv' | 'social' | 'sear
 
 export type SaveSellerRequestCountriesItem = string;
 
-export type SaveSellerRequestDefaultCurrency = 'USD' | 'EUR' | 'GBP' | 'JPY' | 'CHF' | 'CAD' | 'AUD' | 'NZD' | 'CNY' | 'HKD' | 'SGD' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'KRW' | 'INR' | 'MXN' | 'BRL' | 'ZAR';
+export type SaveSellerRequestDefaultCurrency = 'USD' | 'EUR' | 'GBP' | 'JPY' | 'CHF' | 'CAD' | 'AUD' | 'NZD' | 'CNY' | 'HKD' | 'SGD' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'KRW' | 'INR' | 'MXN' | 'BRL' | 'ZAR' | 'TRY';
 
 export type SaveSellerRequestListing = {
     /**
@@ -48853,7 +48853,7 @@ export type SaveSellerRequestMediaKitWebsite = string;
 
 export type SaveSellerRequestOperatorDomain = string;
 
-export type SaveSellerRequestPaymentCurrenciesItem = 'USD' | 'EUR' | 'GBP' | 'JPY' | 'CHF' | 'CAD' | 'AUD' | 'NZD' | 'CNY' | 'HKD' | 'SGD' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'KRW' | 'INR' | 'MXN' | 'BRL' | 'ZAR';
+export type SaveSellerRequestPaymentCurrenciesItem = 'USD' | 'EUR' | 'GBP' | 'JPY' | 'CHF' | 'CAD' | 'AUD' | 'NZD' | 'CNY' | 'HKD' | 'SGD' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'KRW' | 'INR' | 'MXN' | 'BRL' | 'ZAR' | 'TRY';
 
 export type SaveSellerRequestReadyToInvoiceBillingEntityLegalName = string;
 
