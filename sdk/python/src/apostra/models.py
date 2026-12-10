@@ -17600,13 +17600,18 @@ class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItem(TypedDict):
     phase: Literal["draft", "pendingApproval", "active"]
     willStart: NotRequired[bool]
     budget: NotRequired[SaveCampaignSuccessLaunchMediaBuysItemBudget]
-    sellerName: NotRequired[str]
+    sellerName: NotRequired[SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName]
     clickMacroLosses: NotRequired[list[SaveCampaignSuccessCampaignLaunchClickMacroLoss]]
     '\n    Click-URL macros that will not reach you filled. Launching is not blocked.\n    '
     clickMacroLossesTotal: NotRequired[int]
     clickMacroLossesTruncated: NotRequired[Literal[True]]
     clickMacroCheckUnavailableReason: NotRequired[Literal["seller_support_unknown", "check_failed"]]
     '\n    seller_support_unknown: the seller\'s declaration could not be read, so kept macros may not be filled. check_failed: nothing was checked.\n    '
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
 
 class SaveCampaignResultActionPendingConfirmationNextStep(TypedDict):
     tool: Literal["save_campaign"]

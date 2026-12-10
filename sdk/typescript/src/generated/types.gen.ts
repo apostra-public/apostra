@@ -29333,7 +29333,11 @@ export type SaveCampaignResponses = {
                     phase: 'draft' | 'pendingApproval' | 'active';
                     willStart?: boolean;
                     budget?: SaveCampaignSuccessLaunchMediaBuysItemBudget;
-                    sellerName?: string;
+                    sellerName?: {
+                        untrusted: true;
+                        source: 'seller';
+                        text: string;
+                    };
                     /**
                      * Click-URL macros that will not reach you filled. Launching is not blocked.
                      */
