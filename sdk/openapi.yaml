@@ -129351,6 +129351,7 @@ components:
                         - video_length
                         - shape
                         - call_to_action
+                        - main_colour
                     creatives_in_theme:
                       type: number
                     left_out_review_band:
