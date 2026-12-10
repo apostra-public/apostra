@@ -469,7 +469,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one question, read get with kind: \"brand\" instead."
+    "summary": "Open Brand Studio for an advertiser, or with brand for your own organization's brand: profile, Library sources, proof it is yours, where it's live and how it's doing. Set up or review a brand, or show a voice you propose (proposal). To answer one question, read get with kind: \"brand\" instead."
   },
   "open_buyer_agents_page": {
     "path": "/tools/open_buyer_agents_page",
