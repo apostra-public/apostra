@@ -59274,7 +59274,21 @@ paths:
                                     budget:
                                       $ref: '#/components/schemas/save_campaign_success_LaunchMediaBuysItemBudget'
                                     sellerName:
-                                      type: string
+                                      type: object
+                                      properties:
+                                        untrusted:
+                                          type: boolean
+                                          const: true
+                                        source:
+                                          type: string
+                                          const: seller
+                                        text:
+                                          type: string
+                                      required:
+                                        - untrusted
+                                        - source
+                                        - text
+                                      additionalProperties: false
                                     clickMacroLosses:
                                       description: Click-URL macros that will not reach you filled. Launching is not blocked.
                                       maxItems: 10

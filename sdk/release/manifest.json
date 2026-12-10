@@ -3035,6 +3035,7 @@
       "SaveCampaignResultActionPendingConfirmationLaunch": "object",
       "SaveCampaignResultActionPendingConfirmationLaunchBlockersItem": "object",
       "SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItem": "object",
+      "SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName": "object",
       "SaveCampaignResultActionPendingConfirmationNextStep": "object",
       "SaveCampaignResultActionPendingConfirmationNextStepArguments": "object",
       "SaveCampaignResultActionRestored": "object",
