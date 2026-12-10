@@ -2,7 +2,7 @@
   "schemaVersion": "3.0",
   "id": "set-up-a-campaign",
   "name": "Set Up a Campaign",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "description": "Create a grounded buyer campaign with a confirmed goal statement and conversion tracking, ask sellers for proposals with an RFP, compare their answers, and stage a selected media buy.",
   "steward": {
     "owner": "bokelley"
@@ -122,7 +122,7 @@
       "scenarioContract": "deterministic-v3-tool-v1"
     },
     "telemetry": {
-      "correlationSkillId": "set-up-a-campaign@1.26.0",
+      "correlationSkillId": "set-up-a-campaign@1.27.0",
       "outcomeSignals": [
         "workflow_terminal_state",
         "event_source_action_receipt",
