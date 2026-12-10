@@ -41642,7 +41642,8 @@ paths:
                       brandIdentity:
                         description: >-
                           The name, logo and primary and secondary colours of the account's organisation, read from its
-                          verified domain's brand.json. Present only when it has a name; the colours only when the file
+                          verified domain's brand.json (`source` brand_json), or else the brand it stated in Brand
+                          Studio (`source` stated). Present only when it has a name; the colours only when the file
                           holds them as six-digit hex values. The Prime shows it.
                         type: object
                         properties:
@@ -41677,6 +41678,7 @@ paths:
                                   - saved_brand_link
                                   - brand_json
                                   - hosted
+                                  - stated
                               - type: 'null'
                           grantsAuthority:
                             type: boolean
@@ -55492,13 +55494,13 @@ paths:
     post:
       operationId: save_brand
       summary: >-
-        Change a brand's own record, one change per call. authority hosts the brand's AdCP brand.json and agent, or
-        checks its domain. Not the owner: draft and host a brand.json naming your organization as operator, so the brand
-        can point at it and open its Library.
+        Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check
+        its domain, or (not the owner) draft and host a brand.json naming your organization as operator. profile: state
+        your organization's own brand profile for your clients' screens.
       description: >-
-        Change a brand's own record, one change per call. authority hosts the brand's AdCP brand.json and agent, or
-        checks its domain. Not the owner: draft and host a brand.json naming your organization as operator, so the brand
-        can point at it and open its Library.
+        Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check
+        its domain, or (not the owner) draft and host a brand.json naming your organization as operator. profile: state
+        your organization's own brand profile for your clients' screens.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -55553,6 +55555,28 @@ paths:
                       type: string
                       pattern: ^[1-9][0-9]{0,18}$
                   additionalProperties: false
+                profile:
+                  description: >-
+                    Send alone. State your organization's own brand profile, shown on your clients' screens when the
+                    brand's domain has no published brand.json. Send it from your organization's own account, not a
+                    client account. Only the organization that proved the domain may state it; while nobody has, each
+                    organization states its own and it is marked not yet proved.
+                  type: object
+                  properties:
+                    stated:
+                      description: >-
+                        Your organization's own stated brand profile, the same one an advertiser's brandProfile.stated
+                        takes: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the profile you
+                        stated before.
+                      $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStated'
+                    expectedRevision:
+                      description: The revision you read. The save is refused if the profile changed since.
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 9007199254740991
+                  required:
+                    - stated
+                  additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -55589,6 +55613,7 @@ paths:
                           - hosting_off
                           - authority_checked
                           - drafted
+                          - profile_saved
                       brand:
                         type: string
                       access:
@@ -55728,13 +55753,31 @@ paths:
                           - hosting
                           - operatorFile
                         additionalProperties: false
+                      profile:
+                        type: object
+                        properties:
+                          proof:
+                            type: string
+                            enum:
+                              - proved
+                              - not_yet_proved
+                              - superseded
+                          revision:
+                            type: integer
+                            exclusiveMinimum: 0
+                            maximum: 9007199254740991
+                          updatedAt:
+                            type: string
+                        required:
+                          - proof
+                          - revision
+                          - updatedAt
+                        additionalProperties: false
                       nextStep:
                         type: string
                     required:
                       - action
                       - brand
-                      - access
-                      - authority
                       - nextStep
                     additionalProperties: false
                   error:
@@ -136879,6 +136922,714 @@ components:
         - net_45
         - net_60
         - net_90
+    save_brand_request_AdvertiserAssetRule:
+      type: object
+      properties:
+        role:
+          description: Asset role. Give this or assetId.
+          type: string
+          enum:
+            - product
+            - logo
+            - background
+            - reference
+            - copy
+            - audio
+            - video
+        assetId:
+          description: Library asset. Give this or role.
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        use:
+          type: string
+          enum:
+            - unaltered
+            - adaptable
+          description: 'unaltered: exactly as uploaded. adaptable: may be transformed.'
+        note:
+          description: Why, for example "never cropped".
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+        - use
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedLogo:
+      type: object
+      properties:
+        variant:
+          description: AdCP logo variant.
+          anyOf:
+            - type: string
+              const: primary
+            - type: string
+              const: secondary
+            - type: string
+              const: icon
+            - type: string
+              const: wordmark
+            - type: string
+              const: full-lockup
+        background:
+          description: Backgrounds the logo is made for.
+          anyOf:
+            - type: string
+              const: dark-bg
+            - type: string
+              const: light-bg
+            - type: string
+              const: transparent-bg
+        orientation:
+          description: Logo orientation.
+          anyOf:
+            - type: string
+              const: square
+            - type: string
+              const: horizontal
+            - type: string
+              const: vertical
+            - type: string
+              const: stacked
+        usage:
+          description: When to use this logo.
+          type: string
+        id:
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          description: The Library image (its creative_asset id).
+      required:
+        - id
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedAsset:
+      type: object
+      properties:
+        asset_id:
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          description: The Library image (its creative_asset id).
+        tags:
+          minItems: 1
+          maxItems: 2
+          type: array
+          items:
+            type: string
+            enum:
+              - key_image
+              - product
+            description: 'Role: key_image or product.'
+          description: 'The roles a person states: key_image, product.'
+      required:
+        - asset_id
+        - tags
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStated:
+      type: object
+      properties:
+        brandKit:
+          description: AdCP-validated brand-kit details.
+          type: object
+          properties:
+            logo:
+              type: object
+              properties:
+                asset_type:
+                  type: string
+                  const: image
+                url:
+                  type: string
+                width:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+                height:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+                file_size_bytes:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+                pixel_ratio:
+                  type: number
+                  exclusiveMinimum: 0
+                state_id:
+                  type: string
+                breakpoint_id:
+                  type: string
+                focal_point:
+                  type: array
+                  prefixItems:
+                    - type: number
+                    - type: number
+                  items:
+                    not: {}
+                  minItems: 2
+                  maxItems: 2
+                format:
+                  type: string
+                alt_text:
+                  type: string
+                provenance:
+                  type: object
+                  properties:
+                    digital_source_type:
+                      anyOf:
+                        - type: string
+                          const: digital_capture
+                        - type: string
+                          const: digital_creation
+                        - type: string
+                          const: trained_algorithmic_media
+                        - type: string
+                          const: composite_with_trained_algorithmic_media
+                        - type: string
+                          const: algorithmic_media
+                        - type: string
+                          const: composite_capture
+                        - type: string
+                          const: composite_synthetic
+                        - type: string
+                          const: human_edits
+                        - type: string
+                          const: data_driven_media
+                    synthetic_depiction:
+                      type: boolean
+                    ai_tool:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        version:
+                          type: string
+                        provider:
+                          type: string
+                      required:
+                        - name
+                      additionalProperties: {}
+                    human_oversight:
+                      anyOf:
+                        - type: string
+                          const: none
+                        - type: string
+                          const: prompt_only
+                        - type: string
+                          const: selected
+                        - type: string
+                          const: edited
+                        - type: string
+                          const: directed
+                    declared_by:
+                      type: object
+                      properties:
+                        agent_url:
+                          type: string
+                        role:
+                          anyOf:
+                            - type: string
+                              const: creator
+                            - type: string
+                              const: advertiser
+                            - type: string
+                              const: agency
+                            - type: string
+                              const: platform
+                            - type: string
+                              const: tool
+                      required:
+                        - role
+                      additionalProperties: {}
+                    declared_at:
+                      type: string
+                    created_time:
+                      type: string
+                    c2pa:
+                      type: object
+                      properties:
+                        manifest_url:
+                          type: string
+                      required:
+                        - manifest_url
+                      additionalProperties: {}
+                    embedded_provenance:
+                      minItems: 1
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          method:
+                            anyOf:
+                              - type: string
+                                const: manifest_wrapper
+                              - type: string
+                                const: provenance_markers
+                          standard:
+                            type: string
+                          provider:
+                            type: string
+                          verify_agent:
+                            type: object
+                            properties:
+                              agent_url:
+                                type: string
+                              feature_id:
+                                type: string
+                            required:
+                              - agent_url
+                            additionalProperties: {}
+                          embedded_at:
+                            type: string
+                        required:
+                          - method
+                          - provider
+                        additionalProperties: {}
+                    watermarks:
+                      minItems: 1
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          media_type:
+                            anyOf:
+                              - type: string
+                                const: audio
+                              - type: string
+                                const: image
+                              - type: string
+                                const: video
+                              - type: string
+                                const: text
+                          provider:
+                            type: string
+                          verify_agent:
+                            type: object
+                            properties:
+                              agent_url:
+                                type: string
+                              feature_id:
+                                type: string
+                            required:
+                              - agent_url
+                            additionalProperties: {}
+                          c2pa_action:
+                            anyOf:
+                              - type: string
+                                const: c2pa.watermarked.bound
+                              - type: string
+                                const: c2pa.watermarked.unbound
+                          embedded_at:
+                            type: string
+                        required:
+                          - media_type
+                          - provider
+                        additionalProperties: {}
+                    disclosure:
+                      type: object
+                      properties:
+                        required:
+                          type: boolean
+                        jurisdictions:
+                          minItems: 1
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              country:
+                                type: string
+                              region:
+                                type: string
+                              regulation:
+                                type: string
+                              label_text:
+                                type: string
+                              render_guidance:
+                                type: object
+                                properties:
+                                  persistence:
+                                    anyOf:
+                                      - type: string
+                                        const: continuous
+                                      - type: string
+                                        const: initial
+                                      - type: string
+                                        const: flexible
+                                  min_duration_ms:
+                                    type: integer
+                                    minimum: 1
+                                    maximum: 9007199254740991
+                                  positions:
+                                    minItems: 1
+                                    type: array
+                                    items:
+                                      anyOf:
+                                        - type: string
+                                          const: prominent
+                                        - type: string
+                                          const: footer
+                                        - type: string
+                                          const: audio
+                                        - type: string
+                                          const: subtitle
+                                        - type: string
+                                          const: overlay
+                                        - type: string
+                                          const: end_card
+                                        - type: string
+                                          const: pre_roll
+                                        - type: string
+                                          const: companion
+                                  ext:
+                                    $ref: >-
+                                      #/components/schemas/save_brand_request_AdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                                additionalProperties: {}
+                            required:
+                              - country
+                              - regulation
+                            additionalProperties: {}
+                      required:
+                        - required
+                      additionalProperties: {}
+                    verification:
+                      minItems: 1
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          verified_by:
+                            type: string
+                          verified_time:
+                            type: string
+                          result:
+                            anyOf:
+                              - type: string
+                                const: authentic
+                              - type: string
+                                const: ai_generated
+                              - type: string
+                                const: ai_modified
+                              - type: string
+                                const: inconclusive
+                          confidence:
+                            type: number
+                            minimum: 0
+                            maximum: 1
+                          details_url:
+                            type: string
+                        required:
+                          - verified_by
+                          - result
+                        additionalProperties: {}
+                    ext:
+                      $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedBrandKitLogoProvenanceExt'
+                  additionalProperties: {}
+              required:
+                - asset_type
+                - url
+                - width
+                - height
+              additionalProperties: {}
+            colors:
+              type: object
+              properties:
+                primary:
+                  type: string
+                  pattern: ^#[0-9a-fA-F]{6}$
+                secondary:
+                  type: string
+                  pattern: ^#[0-9a-fA-F]{6}$
+                accent:
+                  type: string
+                  pattern: ^#[0-9a-fA-F]{6}$
+              additionalProperties: {}
+            voice:
+              type: string
+            tagline:
+              type: string
+          additionalProperties: {}
+        industry:
+          description: >-
+            Advertiser-stated override of its canonical AdCP industry code, read ahead of the industry classified from
+            the brand's published brand.json.
+          example: media_entertainment
+          type: string
+          enum:
+            - automotive
+            - automotive.electric_vehicles
+            - automotive.parts_accessories
+            - automotive.luxury
+            - beauty_cosmetics
+            - beauty_cosmetics.skincare
+            - beauty_cosmetics.fragrance
+            - beauty_cosmetics.haircare
+            - cannabis
+            - cpg
+            - cpg.personal_care
+            - cpg.household
+            - dating
+            - education
+            - education.higher_education
+            - education.online_learning
+            - education.k12
+            - energy_utilities
+            - energy_utilities.renewable
+            - fashion_apparel
+            - fashion_apparel.luxury
+            - fashion_apparel.sportswear
+            - finance
+            - finance.banking
+            - finance.insurance
+            - finance.investment
+            - finance.cryptocurrency
+            - food_beverage
+            - food_beverage.alcohol
+            - food_beverage.restaurants
+            - food_beverage.packaged_goods
+            - gambling_betting
+            - gambling_betting.sports_betting
+            - gambling_betting.casino
+            - gaming
+            - gaming.mobile
+            - gaming.console_pc
+            - gaming.esports
+            - government_nonprofit
+            - government_nonprofit.political
+            - government_nonprofit.charity
+            - healthcare
+            - healthcare.pharmaceutical
+            - healthcare.medical_devices
+            - healthcare.wellness
+            - home_garden
+            - home_garden.furniture
+            - home_garden.home_improvement
+            - media_entertainment
+            - media_entertainment.podcasts
+            - media_entertainment.music
+            - media_entertainment.film_tv
+            - media_entertainment.publishing
+            - media_entertainment.live_events
+            - pets
+            - professional_services
+            - professional_services.legal
+            - professional_services.consulting
+            - real_estate
+            - real_estate.residential
+            - real_estate.commercial
+            - recruitment_hr
+            - retail
+            - retail.ecommerce
+            - retail.department_stores
+            - sports_fitness
+            - sports_fitness.equipment
+            - sports_fitness.teams_leagues
+            - technology
+            - technology.software
+            - technology.hardware
+            - technology.ai_ml
+            - telecom
+            - telecom.mobile_carriers
+            - telecom.internet_providers
+            - transportation_logistics
+            - travel_hospitality
+            - travel_hospitality.airlines
+            - travel_hospitality.hotels
+            - travel_hospitality.cruise
+            - travel_hospitality.tourism
+        voice:
+          description: Voice guidance.
+          type: object
+          properties:
+            attributes:
+              description: Voice attributes.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedVoiceAttributesItem'
+            dos:
+              description: Voice rules to follow.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedVoiceDosItem'
+            donts:
+              description: Voice rules to avoid.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedVoiceDontsItem'
+          additionalProperties: false
+        assetRules:
+          description: >-
+            How generation may treat each kind of asset. An asset rule beats a role rule, then the default (product and
+            logo: unaltered).
+          maxItems: 40
+          type: array
+          items:
+            $ref: '#/components/schemas/save_brand_request_AdvertiserAssetRule'
+        bannedTerms:
+          description: Banned copy terms.
+          maxItems: 200
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+        disclaimers:
+          description: Copy disclaimers.
+          maxItems: 20
+          type: array
+          items:
+            type: object
+            properties:
+              text:
+                description: Disclaimer text.
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedDisclaimersItemText'
+              context:
+                description: Disclaimer context.
+                type: string
+                minLength: 1
+                maxLength: 300
+              required:
+                default: true
+                description: Required disclaimer.
+                type: boolean
+            required:
+              - text
+            additionalProperties: false
+        rejected:
+          description: >-
+            Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes
+            nothing.
+          type: object
+          properties:
+            attributes:
+              description: Rejected attributes.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedRejectedAttributesItem'
+            dos:
+              description: Rejected dos.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedRejectedDosItem'
+            donts:
+              description: Rejected donts.
+              maxItems: 50
+              type: array
+              items:
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedRejectedDontsItem'
+            disclaimers:
+              description: Rejected disclaimer texts.
+              maxItems: 20
+              type: array
+              items:
+                $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedRejectedDisclaimersItem'
+          additionalProperties: false
+        pages:
+          description: Official pages.
+          maxItems: 20
+          type: array
+          items:
+            type: object
+            properties:
+              platform:
+                type: string
+                minLength: 1
+                maxLength: 80
+                description: Page platform.
+              url:
+                description: Page URL.
+                type: string
+                maxLength: 2048
+                format: uri
+              handle:
+                description: Page handle.
+                type: string
+                minLength: 1
+                maxLength: 256
+              name:
+                description: Page name.
+                type: string
+                minLength: 1
+                maxLength: 256
+            required:
+              - platform
+            additionalProperties: false
+        logos:
+          description: The brand's logos, as Library images named by id. The first is the kit's logo.
+          maxItems: 4
+          type: array
+          items:
+            $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogo'
+        assets:
+          description: The brand's key images and products, as Library images named by asset_id.
+          maxItems: 20
+          type: array
+          items:
+            $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedAsset'
+        statedAbsence:
+          description: Confirmed absences.
+          type: object
+          properties:
+            kit:
+              description: No brand kit.
+              type: boolean
+            voice:
+              description: No voice rules.
+              type: boolean
+            disclaimers:
+              description: No disclaimers.
+              type: boolean
+          additionalProperties: false
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_brand_request_AdvertiserBrandProfileStatedBrandKitLogoProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    save_brand_request_AdvertiserBrandProfileStatedVoiceAttributesItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_brand_request_AdvertiserBrandProfileStatedVoiceDosItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_brand_request_AdvertiserBrandProfileStatedVoiceDontsItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_brand_request_AdvertiserBrandProfileStatedDisclaimersItemText:
+      type: string
+      minLength: 1
+      maxLength: 1000
+    save_brand_request_AdvertiserBrandProfileStatedRejectedAttributesItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_brand_request_AdvertiserBrandProfileStatedRejectedDosItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_brand_request_AdvertiserBrandProfileStatedRejectedDontsItem:
+      type: string
+      minLength: 1
+      maxLength: 300
+    save_brand_request_AdvertiserBrandProfileStatedRejectedDisclaimersItem:
+      type: string
+      minLength: 1
+      maxLength: 1000
     save_brand_source_request_PeopleItemName:
       type: string
       minLength: 1

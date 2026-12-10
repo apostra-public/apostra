@@ -13109,7 +13109,7 @@ export type GetStatusResponses = {
                 recentReady: boolean;
             };
             /**
-             * The name, logo and primary and secondary colours of the account's organisation, read from its verified domain's brand.json. Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.
+             * The name, logo and primary and secondary colours of the account's organisation, read from its verified domain's brand.json (`source` brand_json), or else the brand it stated in Brand Studio (`source` stated). Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.
              */
             brandIdentity?: {
                 brandRef: {
@@ -13120,7 +13120,7 @@ export type GetStatusResponses = {
                 name: string | null;
                 logoUrl: string | null;
                 manifestUrl: string | null;
-                source: 'saved_brand_link' | 'brand_json' | 'hosted' | null;
+                source: 'saved_brand_link' | 'brand_json' | 'hosted' | 'stated' | null;
                 grantsAuthority: false;
                 editingSupported: false;
                 colors?: {
@@ -25500,6 +25500,19 @@ export type SaveBrandData = {
             advertiserId?: string;
         };
         /**
+         * Send alone. State your organization's own brand profile, shown on your clients' screens when the brand's domain has no published brand.json. Send it from your organization's own account, not a client account. Only the organization that proved the domain may state it; while nobody has, each organization states its own and it is marked not yet proved.
+         */
+        profile?: {
+            /**
+             * Your organization's own stated brand profile, the same one an advertiser's brandProfile.stated takes: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the profile you stated before.
+             */
+            stated: SaveBrandRequestAdvertiserBrandProfileStated;
+            /**
+             * The revision you read. The save is refused if the profile changed since.
+             */
+            expectedRevision?: number;
+        };
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -25582,6 +25595,305 @@ export type SaveBrandErrors = {
     503: V3ToolErrorResponse;
 };
 
+export type SaveBrandRequestAdvertiserAssetRule = {
+    /**
+     * Asset role. Give this or assetId.
+     */
+    role?: 'product' | 'logo' | 'background' | 'reference' | 'copy' | 'audio' | 'video';
+    /**
+     * Library asset. Give this or role.
+     */
+    assetId?: string;
+    /**
+     * unaltered: exactly as uploaded. adaptable: may be transformed.
+     */
+    use: 'unaltered' | 'adaptable';
+    /**
+     * Why, for example "never cropped".
+     */
+    note?: string;
+};
+
+export type SaveBrandRequestAdvertiserBrandProfileStated = {
+    /**
+     * AdCP-validated brand-kit details.
+     */
+    brandKit?: {
+        logo?: {
+            asset_type: 'image';
+            url: string;
+            width: number;
+            height: number;
+            file_size_bytes?: number;
+            pixel_ratio?: number;
+            state_id?: string;
+            breakpoint_id?: string;
+            focal_point?: [
+                number,
+                number,
+                never
+            ];
+            format?: string;
+            alt_text?: string;
+            provenance?: {
+                digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+                synthetic_depiction?: boolean;
+                ai_tool?: {
+                    name: string;
+                    version?: string;
+                    provider?: string;
+                    [key: string]: unknown;
+                };
+                human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+                declared_by?: {
+                    agent_url?: string;
+                    role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+                    [key: string]: unknown;
+                };
+                declared_at?: string;
+                created_time?: string;
+                c2pa?: {
+                    manifest_url: string;
+                    [key: string]: unknown;
+                };
+                embedded_provenance?: Array<{
+                    method: 'manifest_wrapper' | 'provenance_markers';
+                    standard?: string;
+                    provider: string;
+                    verify_agent?: {
+                        agent_url: string;
+                        feature_id?: string;
+                        [key: string]: unknown;
+                    };
+                    embedded_at?: string;
+                    [key: string]: unknown;
+                }>;
+                watermarks?: Array<{
+                    media_type: 'audio' | 'image' | 'video' | 'text';
+                    provider: string;
+                    verify_agent?: {
+                        agent_url: string;
+                        feature_id?: string;
+                        [key: string]: unknown;
+                    };
+                    c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+                    embedded_at?: string;
+                    [key: string]: unknown;
+                }>;
+                disclosure?: {
+                    required: boolean;
+                    jurisdictions?: Array<{
+                        country: string;
+                        region?: string;
+                        regulation: string;
+                        label_text?: string;
+                        render_guidance?: {
+                            persistence?: 'continuous' | 'initial' | 'flexible';
+                            min_duration_ms?: number;
+                            positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                            ext?: SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                            [key: string]: unknown;
+                        };
+                        [key: string]: unknown;
+                    }>;
+                    [key: string]: unknown;
+                };
+                verification?: Array<{
+                    verified_by: string;
+                    verified_time?: string;
+                    result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+                    confidence?: number;
+                    details_url?: string;
+                    [key: string]: unknown;
+                }>;
+                ext?: SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
+        colors?: {
+            primary?: string;
+            secondary?: string;
+            accent?: string;
+            [key: string]: unknown;
+        };
+        voice?: string;
+        tagline?: string;
+        [key: string]: unknown;
+    };
+    /**
+     * Advertiser-stated override of its canonical AdCP industry code, read ahead of the industry classified from the brand's published brand.json.
+     */
+    industry?: 'automotive' | 'automotive.electric_vehicles' | 'automotive.parts_accessories' | 'automotive.luxury' | 'beauty_cosmetics' | 'beauty_cosmetics.skincare' | 'beauty_cosmetics.fragrance' | 'beauty_cosmetics.haircare' | 'cannabis' | 'cpg' | 'cpg.personal_care' | 'cpg.household' | 'dating' | 'education' | 'education.higher_education' | 'education.online_learning' | 'education.k12' | 'energy_utilities' | 'energy_utilities.renewable' | 'fashion_apparel' | 'fashion_apparel.luxury' | 'fashion_apparel.sportswear' | 'finance' | 'finance.banking' | 'finance.insurance' | 'finance.investment' | 'finance.cryptocurrency' | 'food_beverage' | 'food_beverage.alcohol' | 'food_beverage.restaurants' | 'food_beverage.packaged_goods' | 'gambling_betting' | 'gambling_betting.sports_betting' | 'gambling_betting.casino' | 'gaming' | 'gaming.mobile' | 'gaming.console_pc' | 'gaming.esports' | 'government_nonprofit' | 'government_nonprofit.political' | 'government_nonprofit.charity' | 'healthcare' | 'healthcare.pharmaceutical' | 'healthcare.medical_devices' | 'healthcare.wellness' | 'home_garden' | 'home_garden.furniture' | 'home_garden.home_improvement' | 'media_entertainment' | 'media_entertainment.podcasts' | 'media_entertainment.music' | 'media_entertainment.film_tv' | 'media_entertainment.publishing' | 'media_entertainment.live_events' | 'pets' | 'professional_services' | 'professional_services.legal' | 'professional_services.consulting' | 'real_estate' | 'real_estate.residential' | 'real_estate.commercial' | 'recruitment_hr' | 'retail' | 'retail.ecommerce' | 'retail.department_stores' | 'sports_fitness' | 'sports_fitness.equipment' | 'sports_fitness.teams_leagues' | 'technology' | 'technology.software' | 'technology.hardware' | 'technology.ai_ml' | 'telecom' | 'telecom.mobile_carriers' | 'telecom.internet_providers' | 'transportation_logistics' | 'travel_hospitality' | 'travel_hospitality.airlines' | 'travel_hospitality.hotels' | 'travel_hospitality.cruise' | 'travel_hospitality.tourism';
+    /**
+     * Voice guidance.
+     */
+    voice?: {
+        /**
+         * Voice attributes.
+         */
+        attributes?: Array<SaveBrandRequestAdvertiserBrandProfileStatedVoiceAttributesItem>;
+        /**
+         * Voice rules to follow.
+         */
+        dos?: Array<SaveBrandRequestAdvertiserBrandProfileStatedVoiceDosItem>;
+        /**
+         * Voice rules to avoid.
+         */
+        donts?: Array<SaveBrandRequestAdvertiserBrandProfileStatedVoiceDontsItem>;
+    };
+    /**
+     * How generation may treat each kind of asset. An asset rule beats a role rule, then the default (product and logo: unaltered).
+     */
+    assetRules?: Array<SaveBrandRequestAdvertiserAssetRule>;
+    /**
+     * Banned copy terms.
+     */
+    bannedTerms?: Array<string>;
+    /**
+     * Copy disclaimers.
+     */
+    disclaimers?: Array<{
+        /**
+         * Disclaimer text.
+         */
+        text: SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItemText;
+        /**
+         * Disclaimer context.
+         */
+        context?: string;
+        /**
+         * Required disclaimer.
+         */
+        required?: boolean;
+    }>;
+    /**
+     * Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.
+     */
+    rejected?: {
+        /**
+         * Rejected attributes.
+         */
+        attributes?: Array<SaveBrandRequestAdvertiserBrandProfileStatedRejectedAttributesItem>;
+        /**
+         * Rejected dos.
+         */
+        dos?: Array<SaveBrandRequestAdvertiserBrandProfileStatedRejectedDosItem>;
+        /**
+         * Rejected donts.
+         */
+        donts?: Array<SaveBrandRequestAdvertiserBrandProfileStatedRejectedDontsItem>;
+        /**
+         * Rejected disclaimer texts.
+         */
+        disclaimers?: Array<SaveBrandRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem>;
+    };
+    /**
+     * Official pages.
+     */
+    pages?: Array<{
+        /**
+         * Page platform.
+         */
+        platform: string;
+        /**
+         * Page URL.
+         */
+        url?: string;
+        /**
+         * Page handle.
+         */
+        handle?: string;
+        /**
+         * Page name.
+         */
+        name?: string;
+    }>;
+    /**
+     * The brand's logos, as Library images named by id. The first is the kit's logo.
+     */
+    logos?: Array<SaveBrandRequestAdvertiserBrandProfileStatedLogo>;
+    /**
+     * The brand's key images and products, as Library images named by asset_id.
+     */
+    assets?: Array<SaveBrandRequestAdvertiserBrandProfileStatedAsset>;
+    /**
+     * Confirmed absences.
+     */
+    statedAbsence?: {
+        /**
+         * No brand kit.
+         */
+        kit?: boolean;
+        /**
+         * No voice rules.
+         */
+        voice?: boolean;
+        /**
+         * No disclaimers.
+         */
+        disclaimers?: boolean;
+    };
+};
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedAsset = {
+    /**
+     * The Library image (its creative_asset id).
+     */
+    asset_id: string;
+    /**
+     * The roles a person states: key_image, product.
+     */
+    tags: Array<'key_image' | 'product'>;
+};
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItemText = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedLogo = {
+    /**
+     * AdCP logo variant.
+     */
+    variant?: 'primary' | 'secondary' | 'icon' | 'wordmark' | 'full-lockup';
+    /**
+     * Backgrounds the logo is made for.
+     */
+    background?: 'dark-bg' | 'light-bg' | 'transparent-bg';
+    /**
+     * Logo orientation.
+     */
+    orientation?: 'square' | 'horizontal' | 'vertical' | 'stacked';
+    /**
+     * When to use this logo.
+     */
+    usage?: string;
+    /**
+     * The Library image (its creative_asset id).
+     */
+    id: string;
+};
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedRejectedAttributesItem = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedRejectedDontsItem = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedRejectedDosItem = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedVoiceAttributesItem = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedVoiceDontsItem = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedVoiceDosItem = string;
+
 export type SaveBrandResponse = SaveBrandResponses[keyof SaveBrandResponses];
 
 export type SaveBrandResponses = {
@@ -25590,10 +25902,10 @@ export type SaveBrandResponses = {
      */
     200: {
         data: {
-            action: 'hosting_on' | 'hosting_off' | 'authority_checked' | 'drafted';
+            action: 'hosting_on' | 'hosting_off' | 'authority_checked' | 'drafted' | 'profile_saved';
             brand: string;
-            access: 'owner' | 'operator' | 'public';
-            authority: {
+            access?: 'owner' | 'operator' | 'public';
+            authority?: {
                 state: 'apostra_document' | 'apostra_agent' | 'apostra_listed' | 'own_record' | 'no_brand_json' | 'unreachable' | null;
                 authoritative: boolean;
                 via: 'domain' | null;
@@ -25625,6 +25937,11 @@ export type SaveBrandResponses = {
                         detail: string | null;
                     };
                 } | null;
+            };
+            profile?: {
+                proof: 'proved' | 'not_yet_proved' | 'superseded';
+                revision: number;
+                updatedAt: string;
             };
             nextStep: string;
         };
