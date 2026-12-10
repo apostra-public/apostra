@@ -1616,7 +1616,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Save Library docs. Discard is permanent: ask the user to confirm and wait for a separate yes before calling. For many, confirm once and call per Draft. Seller beta: preview, delete, undo or include imported documents. Delete purges it after 30 days. https://docs.apostra.com/v3/delete-from-apostra"
+    "summary": "Save Library docs. Discard is permanent: ask the user to confirm and wait for a separate yes before calling. For many, confirm once and call per Draft. Seller: preview, delete, undo or include imported documents. Delete purges it after 30 days. https://docs.apostra.com/v3/delete-from-apostra"
   },
   "save_media_buy": {
     "path": "/tools/save_media_buy",
