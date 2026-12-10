@@ -65060,7 +65060,9 @@ paths:
                   type: string
                   minLength: 1
                 approvedVariantId:
-                  description: Exact output to approve for finalisation. Also selects it.
+                  description: >-
+                    Exact output to approve for finalisation. Also selects it. Send finalization beside it to save the
+                    approved output in the same call.
                   type: string
                   minLength: 1
                 expectedRevision:
@@ -65072,14 +65074,18 @@ paths:
                   type: object
                   properties:
                     approvedVariantId:
+                      description: >-
+                        Exact approved output identifier. Required when finalization is sent alone; leave it out when
+                        approvedVariantId is sent beside it.
                       type: string
                       minLength: 1
-                      description: Exact approved output identifier.
                     approvedSessionRevision:
+                      description: >-
+                        Revision that recorded the approval. Required when finalization is sent alone; leave it out when
+                        approvedVariantId is sent beside it.
                       type: integer
                       exclusiveMinimum: 0
                       maximum: 9007199254740991
-                      description: Revision that recorded the approval.
                     name:
                       description: Optional final Creative name.
                       type: string
@@ -65099,11 +65105,11 @@ paths:
                       enum:
                         - campaign
                         - library
-                  required:
-                    - approvedVariantId
-                    - approvedSessionRevision
                   additionalProperties: false
-                  description: Finalise the exact approved output into a Creative. Send it with sessionId only.
+                  description: >-
+                    Finalise the exact approved output into a Creative. Send it with sessionId only. Or send it beside
+                    approvedVariantId, with sessionId, expectedRevision and idempotencyKey, to approve that output and
+                    save it in one call.
                 finalizeToLibrary:
                   description: >-
                     Save the Creative composer's draft to the advertiser Library as a complete ad: the image and every
@@ -65140,7 +65146,7 @@ paths:
                               - campaignId
                         - required:
                             - advertiserId
-                - oneOf:
+                - anyOf:
                     - required:
                         - draft
                     - required:
@@ -65163,6 +65169,26 @@ paths:
                           - not:
                               required:
                                 - expectedRevision
+                          - not:
+                              required:
+                                - selectedVariantId
+                          - not:
+                              required:
+                                - approvedVariantId
+                          - not:
+                              required:
+                                - finalization
+                - if:
+                    required:
+                      - selectedVariantId
+                  then:
+                    allOf:
+                      - not:
+                          required:
+                            - approvedVariantId
+                      - not:
+                          required:
+                            - finalization
                 - if:
                     required:
                       - engine
@@ -65186,8 +65212,12 @@ paths:
                               - required:
                                   - asset_id
                 - if:
-                    required:
-                      - finalization
+                    allOf:
+                      - required:
+                          - finalization
+                      - not:
+                          required:
+                            - approvedVariantId
                   then:
                     allOf:
                       - required:
@@ -65199,12 +65229,53 @@ paths:
                           - not:
                               required:
                                 - idempotencyKey
+                      - properties:
+                          finalization:
+                            allOf:
+                              - required:
+                                  - approvedVariantId
+                              - required:
+                                  - approvedSessionRevision
+                        required:
+                          - finalization
                 - if:
-                    anyOf:
+                    allOf:
                       - required:
-                          - selectedVariantId
+                          - finalization
                       - required:
                           - approvedVariantId
+                  then:
+                    allOf:
+                      - required:
+                          - sessionId
+                      - required:
+                          - expectedRevision
+                      - required:
+                          - idempotencyKey
+                      - not:
+                          required:
+                            - sessionGeneration
+                      - properties:
+                          finalization:
+                            allOf:
+                              - not:
+                                  required:
+                                    - approvedVariantId
+                              - not:
+                                  required:
+                                    - approvedSessionRevision
+                        required:
+                          - finalization
+                - if:
+                    allOf:
+                      - anyOf:
+                          - required:
+                              - selectedVariantId
+                          - required:
+                              - approvedVariantId
+                      - not:
+                          required:
+                            - finalization
                   then:
                     allOf:
                       - required:

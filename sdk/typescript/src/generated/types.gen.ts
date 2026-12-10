@@ -33806,7 +33806,7 @@ export type SaveCreativeSessionData = {
          */
         selectedVariantId?: string;
         /**
-         * Exact output to approve for finalisation. Also selects it.
+         * Exact output to approve for finalisation. Also selects it. Send finalization beside it to save the approved output in the same call.
          */
         approvedVariantId?: string;
         /**
@@ -33814,17 +33814,17 @@ export type SaveCreativeSessionData = {
          */
         expectedRevision?: number;
         /**
-         * Finalise the exact approved output into a Creative. Send it with sessionId only.
+         * Finalise the exact approved output into a Creative. Send it with sessionId only. Or send it beside approvedVariantId, with sessionId, expectedRevision and idempotencyKey, to approve that output and save it in one call.
          */
         finalization?: {
             /**
-             * Exact approved output identifier.
+             * Exact approved output identifier. Required when finalization is sent alone; leave it out when approvedVariantId is sent beside it.
              */
-            approvedVariantId: string;
+            approvedVariantId?: string;
             /**
-             * Revision that recorded the approval.
+             * Revision that recorded the approval. Required when finalization is sent alone; leave it out when approvedVariantId is sent beside it.
              */
-            approvedSessionRevision: number;
+            approvedSessionRevision?: number;
             /**
              * Optional final Creative name.
              */

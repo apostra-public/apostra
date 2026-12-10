@@ -20076,10 +20076,10 @@ class SaveCreativeSessionInputEngine(TypedDict):
     '\n    Saved engine connection identifier.\n    '
 
 class SaveCreativeSessionInputFinalization(TypedDict):
-    approvedVariantId: str
-    '\n    Exact approved output identifier.\n    '
-    approvedSessionRevision: int
-    '\n    Revision that recorded the approval.\n    '
+    approvedVariantId: NotRequired[str]
+    '\n    Exact approved output identifier. Required when finalization is sent alone; leave it out when approvedVariantId is sent beside it.\n    '
+    approvedSessionRevision: NotRequired[int]
+    '\n    Revision that recorded the approval. Required when finalization is sent alone; leave it out when approvedVariantId is sent beside it.\n    '
     name: NotRequired[str]
     '\n    Optional final Creative name.\n    '
     message: NotRequired[str]
@@ -20123,11 +20123,11 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     selectedVariantId: NotRequired[str]
     '\n    Exact generated output to select. On a composer draft it also fills the draft\'s slots from that concept.\n    '
     approvedVariantId: NotRequired[str]
-    '\n    Exact output to approve for finalisation. Also selects it.\n    '
+    '\n    Exact output to approve for finalisation. Also selects it. Send finalization beside it to save the approved output in the same call.\n    '
     expectedRevision: NotRequired[int]
     '\n    Session revision being changed. Required to updateDraft, select or approve.\n    '
     finalization: NotRequired[SaveCreativeSessionInputFinalization]
-    '\n    Finalise the exact approved output into a Creative. Send it with sessionId only.\n    '
+    '\n    Finalise the exact approved output into a Creative. Send it with sessionId only. Or send it beside approvedVariantId, with sessionId, expectedRevision and idempotencyKey, to approve that output and save it in one call.\n    '
     finalizeToLibrary: NotRequired[Literal[True]]
     '\n    Save the Creative composer\'s draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId only. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.\n    '
     expectedAccountId: NotRequired[int | str]
@@ -20155,11 +20155,11 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     selectedVariantId: NotRequired[str]
     '\n    Exact generated output to select. On a composer draft it also fills the draft\'s slots from that concept.\n    '
     approvedVariantId: NotRequired[str]
-    '\n    Exact output to approve for finalisation. Also selects it.\n    '
+    '\n    Exact output to approve for finalisation. Also selects it. Send finalization beside it to save the approved output in the same call.\n    '
     expectedRevision: NotRequired[int]
     '\n    Session revision being changed. Required to updateDraft, select or approve.\n    '
     finalization: NotRequired[SaveCreativeSessionInputFinalization]
-    '\n    Finalise the exact approved output into a Creative. Send it with sessionId only.\n    '
+    '\n    Finalise the exact approved output into a Creative. Send it with sessionId only. Or send it beside approvedVariantId, with sessionId, expectedRevision and idempotencyKey, to approve that output and save it in one call.\n    '
     finalizeToLibrary: NotRequired[Literal[True]]
     '\n    Save the Creative composer\'s draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId only. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.\n    '
     expectedAccountId: NotRequired[int | str]
