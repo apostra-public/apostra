@@ -28992,7 +28992,7 @@ SaveSellerRequestChannelsItem: TypeAlias = Literal["display", "olv", "social", "
 
 SaveSellerRequestCountriesItem: TypeAlias = str
 
-SaveSellerRequestDefaultCurrency: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR"]
+SaveSellerRequestDefaultCurrency: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR", "TRY"]
 
 class SaveSellerRequestListing(TypedDict):
     description: NotRequired[str | None]
@@ -29060,7 +29060,7 @@ SaveSellerRequestMediaKitWebsite: TypeAlias = str
 
 SaveSellerRequestOperatorDomain: TypeAlias = str
 
-SaveSellerRequestPaymentCurrenciesItem: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR"]
+SaveSellerRequestPaymentCurrenciesItem: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR", "TRY"]
 
 SaveSellerRequestReadyToInvoiceBillingEntityLegalName: TypeAlias = str
 
