@@ -2354,6 +2354,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -3917,6 +3918,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -5451,6 +5453,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -6972,6 +6975,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -8494,6 +8498,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -10023,6 +10028,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -12951,6 +12957,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -14475,6 +14482,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -18815,6 +18823,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -20337,6 +20346,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -21865,6 +21875,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -23392,6 +23403,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -24919,6 +24931,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -26446,6 +26459,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -27973,6 +27987,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -32319,6 +32334,7 @@ paths:
                           - surfaceResults
                           - library
                           - authority
+                          - profile
                           - paidResults
                           - inventory
                           - preview
@@ -44068,13 +44084,13 @@ paths:
     post:
       operationId: open_brand_studio
       summary: >-
-        Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and
-        how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one
-        question, read get with kind: "brand" instead.
+        Open Brand Studio for an advertiser, or with brand for your own organization's brand: profile, Library sources,
+        proof it is yours, where it's live and how it's doing. Set up or review a brand, or show a voice you propose
+        (proposal). To answer one question, read get with kind: "brand" instead.
       description: >-
-        Open an advertiser's Brand Studio: the brand's profile, Library sources, proof it is yours, where it's live and
-        how it's doing. Use it to set up or review a brand, or to show a voice you propose (proposal). To answer one
-        question, read get with kind: "brand" instead.
+        Open Brand Studio for an advertiser, or with brand for your own organization's brand: profile, Library sources,
+        proof it is yours, where it's live and how it's doing. Set up or review a brand, or show a voice you propose
+        (proposal). To answer one question, read get with kind: "brand" instead.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -44098,10 +44114,15 @@ paths:
               type: object
               properties:
                 advertiserId:
+                  description: 'The advertiser whose brand to open; resolve a name with search(kind: "advertiser") first.'
                   type: string
                   maxLength: 19
                   pattern: ^[1-9]\d*$
-                  description: 'The advertiser whose brand to open; resolve a name with search(kind: "advertiser") first.'
+                brand:
+                  description: Your own organization's brand, as its domain, instead of an advertiser's.
+                  type: string
+                  minLength: 1
+                  maxLength: 253
                 tab:
                   description: 'The tab to open on: brand (default), presence, results, places or creators.'
                   type: string
@@ -44148,8 +44169,6 @@ paths:
                       minimum: 1
                     - type: string
                       pattern: ^[1-9][0-9]*$
-              required:
-                - advertiserId
               additionalProperties: false
       responses:
         '200':
@@ -44164,7 +44183,9 @@ paths:
                     type: object
                     properties:
                       advertiserId:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                       brand:
                         type:
                           - string
