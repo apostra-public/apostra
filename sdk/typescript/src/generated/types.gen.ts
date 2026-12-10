@@ -9183,7 +9183,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         };
     };
     /**
-     * Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods; null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, or either period has fewer than 10 events.
+     * Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods (a count such as conversions or clicks per dollar of spend, so an ad whose events rose only with its budget is steady); null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, either period has fewer than 10 events, or a count’s period had no spend.
      */
     trend?: {
         metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
