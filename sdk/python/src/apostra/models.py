@@ -9133,7 +9133,7 @@ class GetStatusResult(TypedDict):
     creativeHistory: NotRequired[GetStatusResultCreativeHistory]
     '\n    Summary of the account\'s creative history; absent when the switch is off or there is none.\n    '
     brandIdentity: NotRequired[GetStatusResultBrandIdentity]
-    '\n    The name, logo and primary and secondary colours of the account\'s organisation, read from its verified domain\'s brand.json. Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.\n    '
+    '\n    The name, logo and primary and secondary colours of the account\'s organisation, read from its verified domain\'s brand.json (`source` brand_json), or else the brand it stated in Brand Studio (`source` stated). Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.\n    '
     presence: NotRequired[list[GetStatusResultPresenceItem]]
     phase: NotRequired[str]
     '\n    Use goLive and checks from the seller readiness include. Removed on or after 14 December 2026.\n    '
@@ -9275,7 +9275,7 @@ class GetStatusResultBrandIdentity(TypedDict):
     name: str | None
     logoUrl: str | None
     manifestUrl: str | None
-    source: Literal["saved_brand_link", "brand_json", "hosted"] | None
+    source: Literal["saved_brand_link", "brand_json", "hosted", "stated"] | None
     grantsAuthority: Literal[False]
     editingSupported: Literal[False]
     colors: NotRequired[GetStatusResultBrandIdentityColors]
@@ -15196,6 +15196,8 @@ class SaveBrandInput(TypedDict):
     '\n    The brand\'s id: its domain, or domain/brand_id for one of several brands on a domain.\n    '
     authority: NotRequired[SaveBrandInputAuthority]
     '\n    Send alone. Make Apostra able to serve the brand\'s AdCP record. The brand makes it authoritative by pointing its own brand.json there.\n    '
+    profile: NotRequired[SaveBrandInputProfile]
+    '\n    Send alone. State your organization\'s own brand profile, shown on your clients\' screens when the brand\'s domain has no published brand.json. Send it from your organization\'s own account, not a client account. Only the organization that proved the domain may state it; while nobody has, each organization states its own and it is marked not yet proved.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -15211,11 +15213,232 @@ class SaveBrandInputAuthority(TypedDict):
     advertiserId: NotRequired[str]
     '\n    With draft: whose brand profile to draft from, when several advertisers name the brand.\n    '
 
+class SaveBrandInputProfile(TypedDict):
+    stated: SaveBrandRequestAdvertiserBrandProfileStated
+    '\n    Your organization\'s own stated brand profile, the same one an advertiser\'s brandProfile.stated takes: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the profile you stated before.\n    '
+    expectedRevision: NotRequired[int]
+    '\n    The revision you read. The save is refused if the profile changed since.\n    '
+
+class SaveBrandRequestAdvertiserAssetRule(TypedDict):
+    role: NotRequired[Literal["product", "logo", "background", "reference", "copy", "audio", "video"]]
+    '\n    Asset role. Give this or assetId.\n    '
+    assetId: NotRequired[str]
+    '\n    Library asset. Give this or role.\n    '
+    use: Literal["unaltered", "adaptable"]
+    '\n    unaltered: exactly as uploaded. adaptable: may be transformed.\n    '
+    note: NotRequired[str]
+    '\n    Why, for example "never cropped".\n    '
+
+class SaveBrandRequestAdvertiserBrandProfileStated(TypedDict):
+    brandKit: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKit]
+    '\n    AdCP-validated brand-kit details.\n    '
+    industry: NotRequired[Literal["automotive", "automotive.electric_vehicles", "automotive.parts_accessories", "automotive.luxury", "beauty_cosmetics", "beauty_cosmetics.skincare", "beauty_cosmetics.fragrance", "beauty_cosmetics.haircare", "cannabis", "cpg", "cpg.personal_care", "cpg.household", "dating", "education", "education.higher_education", "education.online_learning", "education.k12", "energy_utilities", "energy_utilities.renewable", "fashion_apparel", "fashion_apparel.luxury", "fashion_apparel.sportswear", "finance", "finance.banking", "finance.insurance", "finance.investment", "finance.cryptocurrency", "food_beverage", "food_beverage.alcohol", "food_beverage.restaurants", "food_beverage.packaged_goods", "gambling_betting", "gambling_betting.sports_betting", "gambling_betting.casino", "gaming", "gaming.mobile", "gaming.console_pc", "gaming.esports", "government_nonprofit", "government_nonprofit.political", "government_nonprofit.charity", "healthcare", "healthcare.pharmaceutical", "healthcare.medical_devices", "healthcare.wellness", "home_garden", "home_garden.furniture", "home_garden.home_improvement", "media_entertainment", "media_entertainment.podcasts", "media_entertainment.music", "media_entertainment.film_tv", "media_entertainment.publishing", "media_entertainment.live_events", "pets", "professional_services", "professional_services.legal", "professional_services.consulting", "real_estate", "real_estate.residential", "real_estate.commercial", "recruitment_hr", "retail", "retail.ecommerce", "retail.department_stores", "sports_fitness", "sports_fitness.equipment", "sports_fitness.teams_leagues", "technology", "technology.software", "technology.hardware", "technology.ai_ml", "telecom", "telecom.mobile_carriers", "telecom.internet_providers", "transportation_logistics", "travel_hospitality", "travel_hospitality.airlines", "travel_hospitality.hotels", "travel_hospitality.cruise", "travel_hospitality.tourism"]]
+    '\n    Advertiser-stated override of its canonical AdCP industry code, read ahead of the industry classified from the brand\'s published brand.json.\n    '
+    voice: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedVoice]
+    '\n    Voice guidance.\n    '
+    assetRules: NotRequired[list[SaveBrandRequestAdvertiserAssetRule]]
+    '\n    How generation may treat each kind of asset. An asset rule beats a role rule, then the default (product and logo: unaltered).\n    '
+    bannedTerms: NotRequired[list[str]]
+    '\n    Banned copy terms.\n    '
+    disclaimers: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItem]]
+    '\n    Copy disclaimers.\n    '
+    rejected: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedRejected]
+    '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
+    pages: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedPagesItem]]
+    '\n    Official pages.\n    '
+    logos: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedLogo]]
+    '\n    The brand\'s logos, as Library images named by id. The first is the kit\'s logo.\n    '
+    assets: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedAsset]]
+    '\n    The brand\'s key images and products, as Library images named by asset_id.\n    '
+    statedAbsence: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedStatedAbsence]
+    '\n    Confirmed absences.\n    '
+
+class SaveBrandRequestAdvertiserBrandProfileStatedAsset(TypedDict):
+    asset_id: str
+    '\n    The Library image (its creative_asset id).\n    '
+    tags: list[Literal["key_image", "product"]]
+    '\n    The roles a person states: key_image, product.\n    '
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKit(TypedDict):
+    logo: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogo]
+    colors: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitColors]
+    voice: NotRequired[str]
+    tagline: NotRequired[str]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitColors(TypedDict):
+    primary: NotRequired[str]
+    secondary: NotRequired[str]
+    accent: NotRequired[str]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogo(TypedDict):
+    asset_type: Literal["image"]
+    url: str
+    width: int
+    height: int
+    file_size_bytes: NotRequired[int]
+    pixel_ratio: NotRequired[float]
+    state_id: NotRequired[str]
+    breakpoint_id: NotRequired[str]
+    focal_point: NotRequired[list[JsonValue]]
+    format: NotRequired[str]
+    alt_text: NotRequired[str]
+    provenance: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenance]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosure]
+    verification: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceVerificationItem]]
+    ext: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceExt]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItem]]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItem(TypedDict):
+    text: SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItemText
+    '\n    Disclaimer text.\n    '
+    context: NotRequired[str]
+    '\n    Disclaimer context.\n    '
+    required: NotRequired[bool]
+    '\n    Required disclaimer.\n    '
+
+SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItemText: TypeAlias = str
+
+class SaveBrandRequestAdvertiserBrandProfileStatedLogo(TypedDict):
+    variant: NotRequired[Literal["primary", "secondary", "icon", "wordmark", "full-lockup"]]
+    '\n    AdCP logo variant.\n    '
+    background: NotRequired[Literal["dark-bg", "light-bg", "transparent-bg"]]
+    '\n    Backgrounds the logo is made for.\n    '
+    orientation: NotRequired[Literal["square", "horizontal", "vertical", "stacked"]]
+    '\n    Logo orientation.\n    '
+    usage: NotRequired[str]
+    '\n    When to use this logo.\n    '
+    id: str
+    '\n    The Library image (its creative_asset id).\n    '
+
+class SaveBrandRequestAdvertiserBrandProfileStatedPagesItem(TypedDict):
+    platform: str
+    '\n    Page platform.\n    '
+    url: NotRequired[str]
+    '\n    Page URL.\n    '
+    handle: NotRequired[str]
+    '\n    Page handle.\n    '
+    name: NotRequired[str]
+    '\n    Page name.\n    '
+
+class SaveBrandRequestAdvertiserBrandProfileStatedRejected(TypedDict):
+    attributes: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedRejectedAttributesItem]]
+    '\n    Rejected attributes.\n    '
+    dos: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedRejectedDosItem]]
+    '\n    Rejected dos.\n    '
+    donts: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedRejectedDontsItem]]
+    '\n    Rejected donts.\n    '
+    disclaimers: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem]]
+    '\n    Rejected disclaimer texts.\n    '
+
+SaveBrandRequestAdvertiserBrandProfileStatedRejectedAttributesItem: TypeAlias = str
+
+SaveBrandRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem: TypeAlias = str
+
+SaveBrandRequestAdvertiserBrandProfileStatedRejectedDontsItem: TypeAlias = str
+
+SaveBrandRequestAdvertiserBrandProfileStatedRejectedDosItem: TypeAlias = str
+
+class SaveBrandRequestAdvertiserBrandProfileStatedStatedAbsence(TypedDict):
+    kit: NotRequired[bool]
+    '\n    No brand kit.\n    '
+    voice: NotRequired[bool]
+    '\n    No voice rules.\n    '
+    disclaimers: NotRequired[bool]
+    '\n    No disclaimers.\n    '
+
+class SaveBrandRequestAdvertiserBrandProfileStatedVoice(TypedDict):
+    attributes: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedVoiceAttributesItem]]
+    '\n    Voice attributes.\n    '
+    dos: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedVoiceDosItem]]
+    '\n    Voice rules to follow.\n    '
+    donts: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedVoiceDontsItem]]
+    '\n    Voice rules to avoid.\n    '
+
+SaveBrandRequestAdvertiserBrandProfileStatedVoiceAttributesItem: TypeAlias = str
+
+SaveBrandRequestAdvertiserBrandProfileStatedVoiceDontsItem: TypeAlias = str
+
+SaveBrandRequestAdvertiserBrandProfileStatedVoiceDosItem: TypeAlias = str
+
 class SaveBrandResult(TypedDict):
-    action: Literal["hosting_on", "hosting_off", "authority_checked", "drafted"]
+    action: Literal["hosting_on", "hosting_off", "authority_checked", "drafted", "profile_saved"]
     brand: str
-    access: Literal["owner", "operator", "public"]
-    authority: SaveBrandResultAuthority
+    access: NotRequired[Literal["owner", "operator", "public"]]
+    authority: NotRequired[SaveBrandResultAuthority]
+    profile: NotRequired[SaveBrandResultProfile]
     nextStep: str
 
 class SaveBrandResultAuthority(TypedDict):
@@ -15253,6 +15476,11 @@ class SaveBrandResultAuthorityOperatorFileValue(TypedDict):
     draft: dict[str, JsonValue]
     publish: SaveBrandResultAuthorityOperatorFileStateDraftAndPublishedPublish
     check: SaveBrandResultAuthorityOperatorFileStateDraftAndPublishedCheck
+
+class SaveBrandResultProfile(TypedDict):
+    proof: Literal["proved", "not_yet_proved", "superseded"]
+    revision: int
+    updatedAt: str
 
 class SaveBrandSourceInput(TypedDict):
     idempotencyKey: NotRequired[str]
