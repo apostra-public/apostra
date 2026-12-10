@@ -46,7 +46,7 @@ output the developer actually needs:
 | An agent answers a question about one campaign | V3 `get_delivery` with the exact campaign ID and window; Apostra reads the connected provider live |
 | A backend pulls campaign delivery on a schedule | V3 `get_delivery` over `/api/v3/tools/get_delivery` and the application's scheduler |
 | A one-off aggregate file | The documented CSV export; fetch its signed URL through the consuming backend |
-| Recurring log-level data in owned cloud storage | Data Delivery credential and Output configuration with an observed destination probe |
+| Recurring log-level data in owned cloud storage | Not available today. The v2 Data Delivery export is retired and V3 has no setup tool. Do not plan a pipeline on it |
 
 For agent reports, read the current `get_delivery` schema and
 [delivery workflow](https://docs.apostra.com/v2/setup/v3/buyer-workflows#7-query-campaign-delivery).
@@ -70,12 +70,10 @@ For a scheduled aggregate pull, implement this small pipeline:
 5. Record last successful fetch, source period, and destination write time.
    An empty response alone does not prove the source is current.
 
-For recurring Data Delivery, use the documented cloud-access handoff, read
-current configuration, preserve unrelated entries in full-replacement arrays,
-register the destination, observe its validation status, and configure the
-requested Outputs. The cloud owner grants IAM access. A validated probe proves
-destination access; report the pipeline as delivering only after the intended
-output is observed. Do not invent an empty file when no source data exists.
+Recurring delivery of data to your own cloud storage is not available today.
+The v2 Data Delivery export is retired and V3 has no Data Delivery setup tool,
+so there is no setup route. Use `get_delivery` or the stored delivery reads for
+recurring extraction.
 
 Keep signed export URLs and cloud credentials out of logs, chat, fixtures, and
 screenshots. A reporting export is sensitive data even after it is downloaded.
