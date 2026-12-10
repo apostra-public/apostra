@@ -2314,6 +2314,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -3876,6 +3877,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -5413,6 +5415,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -6935,6 +6938,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -8458,6 +8462,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -9988,6 +9993,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -12917,6 +12923,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -14442,6 +14449,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -18783,6 +18791,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -20306,6 +20315,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -21835,6 +21845,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -23363,6 +23374,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -24891,6 +24903,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -26419,6 +26432,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -27947,6 +27961,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -32294,6 +32309,7 @@ paths:
                           - pulse
                           - progress
                           - testability
+                          - creativeCoverage
                           - versions
                           - discounts
                           - rate_card
@@ -56363,6 +56379,15 @@ paths:
                     - auto
                     - manual
                     - ai_assisted
+                rfpResponseApproval:
+                  description: >-
+                    How the agent answers buyer RFPs: auto sends what it answers; ai_assisted sends only within your AI
+                    Business Rules; manual has a person send every answer.
+                  type: string
+                  enum:
+                    - auto
+                    - manual
+                    - ai_assisted
                 accountApproval:
                   description: >-
                     New buyer accounts: auto accepts those within accountMaxAutoAcceptPaymentTerms; manual queues every
@@ -56710,6 +56735,8 @@ paths:
                             - creativeApproval
                         - required:
                             - mediaBuyApproval
+                        - required:
+                            - rfpResponseApproval
                         - required:
                             - accountApproval
                         - required:
