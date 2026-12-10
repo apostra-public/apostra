@@ -39421,7 +39421,7 @@ class SearchSuccessV3CampaignPhaseCounts(TypedDict):
 
 class StartCertificationRunInput(TypedDict):
     sourceId: NotRequired[str]
-    '\n    Exact source ID to certify through. Required for a seller. An agent owner may leave it out when the agent has exactly one bound source.\n    '
+    '\n    The source to certify through, by either id a read returns: its sourceId or its numeric id. Required for a seller. An agent owner may leave it out when the agent has exactly one bound source.\n    '
     agentId: NotRequired[str]
     '\n    The agent to certify, for an owner. Without sourceId it must have exactly one bound source.\n    '
     expectedAccountId: NotRequired[int | str]

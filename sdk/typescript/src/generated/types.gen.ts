@@ -65910,7 +65910,7 @@ export type SearchSuccessV3CampaignPhaseCounts = {
 export type StartCertificationRunData = {
     body: {
         /**
-         * Exact source ID to certify through. Required for a seller. An agent owner may leave it out when the agent has exactly one bound source.
+         * The source to certify through, by either id a read returns: its sourceId or its numeric id. Required for a seller. An agent owner may leave it out when the agent has exactly one bound source.
          */
         sourceId?: string;
         /**
