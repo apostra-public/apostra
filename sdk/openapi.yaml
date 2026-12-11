@@ -37596,7 +37596,7 @@ paths:
                   description: >-
                     Select seller delivery, stored campaign delivery, live provider campaign delivery, margin, live
                     per-ad delivery for one campaign, or stored per-creative delivery by day with each creative's first
-                    delivery date.
+                    delivery date. The two live reports take filters.campaignId only: send no metrics or dimensions.
                   type: string
                   enum:
                     - delivery

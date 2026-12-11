@@ -7740,7 +7740,7 @@ export type GetDeliveryData = {
          */
         sponsoredBuyerCustomerId?: string;
         /**
-         * Select seller delivery, stored campaign delivery, live provider campaign delivery, margin, live per-ad delivery for one campaign, or stored per-creative delivery by day with each creative's first delivery date.
+         * Select seller delivery, stored campaign delivery, live provider campaign delivery, margin, live per-ad delivery for one campaign, or stored per-creative delivery by day with each creative's first delivery date. The two live reports take filters.campaignId only: send no metrics or dimensions.
          */
         report?: 'delivery' | 'campaign_delivery' | 'live_campaign_delivery' | 'margin' | 'live_ad_delivery' | 'campaign_creative_delivery';
         /**
