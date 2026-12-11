@@ -12840,9 +12840,9 @@ export type GetStatusData = {
          */
         cursor?: string;
         /**
-         * setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone.
+         * setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone. people adds the People settings state: the domain and whether it is verified, and whether single sign-on is connected.
          */
-        include?: Array<'setup' | 'pendingOperations'>;
+        include?: Array<'setup' | 'pendingOperations' | 'people'>;
         /**
          * With include pendingOperations: manual source work items to return, 1 to 200. Default 200.
          */
@@ -13005,6 +13005,10 @@ export type GetStatusResponses = {
                 sections: Array<{
                     id: 'people' | 'billing' | 'integrations' | 'communications' | 'api-keys' | 'distribution' | 'accounts' | 'support-channel';
                     scope: 'account' | 'organization';
+                    /**
+                     * People only: the tabs this person may open inside it, in tab order (members, domain, single-sign-on).
+                     */
+                    tabs?: Array<string>;
                 }>;
             };
             supportChannel?: {
@@ -13024,6 +13028,48 @@ export type GetStatusResponses = {
                  * The web page where the channel is created, its invite resent or more people invited.
                  */
                 manageUrl: string;
+            };
+            people?: {
+                members: {
+                    /**
+                     * The web page where people are invited, their role changed or removed. Those changes are made there.
+                     */
+                    manageUrl: string;
+                };
+                /**
+                 * Present when this person may open the Domain tab and the read succeeded.
+                 */
+                domain?: {
+                    /**
+                     * The account's domain, or null if none is set.
+                     */
+                    domain: string | null;
+                    /**
+                     * Whether the account proved control of the domain, by a DNS record or a staff review. An email address that matches the domain is not proof.
+                     */
+                    verified: boolean;
+                    /**
+                     * The web page where the domain is set or verified.
+                     */
+                    manageUrl: string;
+                };
+                /**
+                 * Present when this person may open the Single sign-on tab and the read succeeded.
+                 */
+                singleSignOn?: {
+                    /**
+                     * Whether a single sign-on connection is active.
+                     */
+                    connected: boolean;
+                    /**
+                     * The active connection's type, or null if none.
+                     */
+                    type: string | null;
+                    /**
+                     * The web page that opens the identity provider setup portal. Setup and changes are made there.
+                     */
+                    manageUrl: string;
+                };
             };
             state: string;
             canTransact?: boolean;
@@ -19694,9 +19740,9 @@ export type OpenSellerDashboardResponses = {
 export type OpenSettingsData = {
     body: {
         /**
-         * The setting to open: support-channel. get_status lists the ones this account can open.
+         * The setting to open: support-channel, people. get_status lists the ones this account can open.
          */
-        section: 'support-channel';
+        section: 'support-channel' | 'people';
         /**
          * Apostra accountId this call runs in, from get_status.
          */
@@ -19780,7 +19826,7 @@ export type OpenSettingsResponses = {
      */
     200: {
         data: {
-            section: 'support-channel';
+            section: 'support-channel' | 'people';
         };
         error: null;
     };

@@ -9094,8 +9094,8 @@ GetSellerReportingReceiptsSuccessReceiptsItemReceivedTotalsViews: TypeAlias = st
 class GetStatusInput(TypedDict):
     cursor: NotRequired[str]
     '\n    accounts.nextCursor\n    '
-    include: NotRequired[list[Literal["setup", "pendingOperations"]]]
-    '\n    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone.\n    '
+    include: NotRequired[list[Literal["setup", "pendingOperations", "people"]]]
+    '\n    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone. people adds the People settings state: the domain and whether it is verified, and whether single sign-on is connected.\n    '
     manualWorkTake: NotRequired[int]
     '\n    With include pendingOperations: manual source work items to return, 1 to 200. Default 200.\n    '
     manualWorkSkip: NotRequired[int]
@@ -9128,6 +9128,7 @@ class GetStatusResult(TypedDict):
     caller: NotRequired[GetStatusResultCaller]
     settings: NotRequired[GetStatusResultSettings]
     supportChannel: NotRequired[GetStatusResultSupportChannel]
+    people: NotRequired[GetStatusResultPeople]
     state: str
     canTransact: NotRequired[bool]
     platformReady: NotRequired[bool]
@@ -9413,6 +9414,33 @@ class GetStatusResultOperatorIdentityOrganization(TypedDict):
     relationship: Literal["same_organization", "portfolio_brand", "external_operator", "unresolved"]
     verificationSource: Literal["member_or_admin", "organization_domain", "aao_house", "none"]
 
+class GetStatusResultPeople(TypedDict):
+    members: GetStatusResultPeopleMembers
+    domain: NotRequired[GetStatusResultPeopleDomain]
+    '\n    Present when this person may open the Domain tab and the read succeeded.\n    '
+    singleSignOn: NotRequired[GetStatusResultPeopleSingleSignOn]
+    '\n    Present when this person may open the Single sign-on tab and the read succeeded.\n    '
+
+class GetStatusResultPeopleDomain(TypedDict):
+    domain: str | None
+    '\n    The account\'s domain, or null if none is set.\n    '
+    verified: bool
+    '\n    Whether the account proved control of the domain, by a DNS record or a staff review. An email address that matches the domain is not proof.\n    '
+    manageUrl: str
+    '\n    The web page where the domain is set or verified.\n    '
+
+class GetStatusResultPeopleMembers(TypedDict):
+    manageUrl: str
+    '\n    The web page where people are invited, their role changed or removed. Those changes are made there.\n    '
+
+class GetStatusResultPeopleSingleSignOn(TypedDict):
+    connected: bool
+    '\n    Whether a single sign-on connection is active.\n    '
+    type: str | None
+    '\n    The active connection\'s type, or null if none.\n    '
+    manageUrl: str
+    '\n    The web page that opens the identity provider setup portal. Setup and changes are made there.\n    '
+
 class GetStatusResultPresenceItem(TypedDict):
     name: str
     lastSeenAt: str
@@ -9445,6 +9473,8 @@ class GetStatusResultSettings(TypedDict):
 class GetStatusResultSettingsSectionsItem(TypedDict):
     id: Literal["people", "billing", "integrations", "communications", "api-keys", "distribution", "accounts", "support-channel"]
     scope: Literal["account", "organization"]
+    tabs: NotRequired[list[str]]
+    '\n    People only: the tabs this person may open inside it, in tab order (members, domain, single-sign-on).\n    '
 
 class GetStatusResultSupportChannel(TypedDict):
     connected: bool
@@ -12241,13 +12271,13 @@ class OpenSellerDashboardResult(TypedDict):
     pass
 
 class OpenSettingsInput(TypedDict):
-    section: Literal["support-channel"]
-    '\n    The setting to open: support-channel. get_status lists the ones this account can open.\n    '
+    section: Literal["support-channel", "people"]
+    '\n    The setting to open: support-channel, people. get_status lists the ones this account can open.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
 class OpenSettingsResult(TypedDict):
-    section: Literal["support-channel"]
+    section: Literal["support-channel", "people"]
 
 class OpenVariantGalleryInputWithAdvertiserId(TypedDict):
     sessionId: str
