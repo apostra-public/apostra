@@ -25998,6 +25998,8 @@ class SaveProjectInput(TypedDict):
     '\n    true stops this Project\'s lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.\n    '
     isArchived: NotRequired[bool]
     '\n    Edit only: true archives the Project, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.\n    '
+    follow: NotRequired[bool]
+    '\n    Edit only: true follows the Project, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Project. Send it alone with the id.\n    '
     canvas: NotRequired[SaveProjectInputCanvas]
     '\n    Edit only: the Prime\'s canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.\n    '
     canvasDraft: NotRequired[SaveProjectInputCanvasDraft]
@@ -26242,6 +26244,7 @@ class SaveProjectSuccessObject(TypedDict):
     attention: list[SaveProjectSuccessObjectAttentionItem]
     stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
     viewerCan: SaveProjectSuccessObjectViewerCan
+    viewerFollows: bool
     url: str
 
 class SaveProjectSuccessObjectAdvertiserValue(TypedDict):
@@ -26933,6 +26936,7 @@ class SaveProjectSuccessProject(TypedDict):
     attention: list[SaveProjectSuccessProjectAttentionItem]
     stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
     viewerCan: SaveProjectSuccessProjectViewerCan
+    viewerFollows: bool
     url: str
 
 class SaveProjectSuccessProjectAdvertiserValue(TypedDict):
