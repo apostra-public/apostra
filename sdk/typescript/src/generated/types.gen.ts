@@ -11687,7 +11687,7 @@ export type GetResponses = {
                      */
                     helpAvailable: boolean;
                     /**
-                     * Whether the plan choices are on display: the organization is being asked to choose, with no accepted successor and no ended plan awaiting renewal review. Show the choices only when this is true.
+                     * Whether the plan choices are on display, with no accepted successor and no ended plan awaiting renewal review: the organization is being asked to choose (`nextAction` says so), or it is on a plan and the offer holds a plan with another code it can switch to. Show the choices only when this is true.
                      */
                     showsChoices: boolean;
                     /**
