@@ -39681,7 +39681,7 @@ export type SaveMediaBuyData = {
              */
             pricingOptionId?: string;
             /**
-             * Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized.
+             * Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized. Not with the top-level budget on the same line item: send one or the other.
              */
             budget?: number;
             /**
@@ -40316,7 +40316,7 @@ export type SaveMediaBuyData = {
             };
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**
@@ -40638,7 +40638,7 @@ export type SaveMediaBuyData = {
              */
             pricingOptionId?: string;
             /**
-             * Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized.
+             * Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized. Not with the top-level budget on the same line item: send one or the other.
              */
             budget?: number;
             /**
@@ -41255,7 +41255,7 @@ export type SaveMediaBuyData = {
             };
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**
@@ -41572,7 +41572,7 @@ export type SaveMediaBuyData = {
             bidPrice: number;
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**

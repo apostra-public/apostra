@@ -69087,7 +69087,8 @@ paths:
                           budget:
                             description: >-
                               Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation;
-                              refused with seller_optimized.
+                              refused with seller_optimized. Not with the top-level budget on the same line item: send
+                              one or the other.
                             type: number
                             minimum: 0
                           bidPrice:
@@ -70604,7 +70605,8 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure.
+                        book, within the seller's guidance; omit for its figure. Not together with products[].budget on
+                        the same line item: send one or the other.
                       type: object
                       properties:
                         total:
@@ -71085,7 +71087,8 @@ paths:
                           budget:
                             description: >-
                               Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation;
-                              refused with seller_optimized.
+                              refused with seller_optimized. Not with the top-level budget on the same line item: send
+                              one or the other.
                             type: number
                             minimum: 0
                           bidPrice:
@@ -72700,7 +72703,8 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure.
+                        book, within the seller's guidance; omit for its figure. Not together with products[].budget on
+                        the same line item: send one or the other.
                       type: object
                       properties:
                         total:
@@ -73175,7 +73179,8 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure.
+                        book, within the seller's guidance; omit for its figure. Not together with products[].budget on
+                        the same line item: send one or the other.
                       type: object
                       properties:
                         total:
