@@ -332,6 +332,7 @@
       "GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas": "object",
       "GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoasRange": "object",
       "GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemThin": "object",
+      "GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemTopCreative": "object",
       "GetDeliverySuccessCreativeTagRollupScope": "object",
       "GetDeliverySuccessCreativeTagRollupScopeCampaignsItem": "object",
       "GetDeliverySuccessCurrencyConversions": "other",
