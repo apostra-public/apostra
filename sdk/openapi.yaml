@@ -133309,6 +133309,7 @@ components:
                 - ui://agentic-api/tars-library-figure-review/mcp-app.html
                 - ui://agentic-api/tars-initiative-status/mcp-app.html
                 - ui://agentic-api/tars-run-rate/mcp-app.html
+                - ui://agentic-api/tars-meeting/mcp-app.html
                 - ui://agentic-api/tars-connections/mcp-app.html
                 - ui://agentic-api/tars-internal-library/mcp-app.html
                 - ui://agentic-api/tars-marketing-email-library/mcp-app.html
