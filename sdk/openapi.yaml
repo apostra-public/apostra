@@ -129448,6 +129448,23 @@ components:
                             type: string
                           creatives:
                             type: number
+                          top_creative:
+                            description: >-
+                              The creative in this group that spent the most: name it as the group’s example ad, never
+                              one you pick yourself.
+                            type: object
+                            properties:
+                              creative_id:
+                                type: string
+                              creative_name:
+                                anyOf:
+                                  - type: string
+                                  - type: 'null'
+                                description: The name the creative’s ads carry in the report; null when none has one.
+                            required:
+                              - creative_id
+                              - creative_name
+                            additionalProperties: false
                           clusters:
                             type: number
                             description: 'Distinct pictures: creatives that share a picture count once.'

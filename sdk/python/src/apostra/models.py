@@ -1715,6 +1715,8 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem(TypedDict):
     value: str
     creatives: float
+    top_creative: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemTopCreative]
+    '\n    The creative in this group that spent the most: name it as the group’s example ad, never one you pick yourself.\n    '
     clusters: float
     '\n    Distinct pictures: creatives that share a picture count once.\n    '
     spend: float
@@ -1779,6 +1781,11 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFigur
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemThin(TypedDict):
     reason: Literal["too_few_creatives"]
     min_creatives: float
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemTopCreative(TypedDict):
+    creative_id: str
+    creative_name: str | None
+    '\n    The name the creative’s ads carry in the report; null when none has one.\n    '
 
 class GetDeliverySuccessCreativeTagRollupScope(TypedDict):
     advertiser_ids: list[str]
