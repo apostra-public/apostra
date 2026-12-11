@@ -16823,6 +16823,18 @@ class SaveCampaignInputBudget(TypedDict):
     '\n    Daily spend cap.\n    '
     pacing: NotRequired[Literal["even", "asap", "front_loaded"]]
     '\n    Delivery pacing strategy.\n    '
+    periods: NotRequired[list[SaveCampaignInputBudgetPeriodsItem]]
+    '\n    Windows inside the flight splitting the budget by time. Amounts total at most total. Send every existing period; none can be removed. Omit to keep.\n    '
+
+class SaveCampaignInputBudgetPeriodsItem(TypedDict):
+    budget_period_id: NotRequired[str]
+    '\n    Omit on a new period.\n    '
+    start: str
+    '\n    Inclusive.\n    '
+    end: str
+    '\n    Exclusive.\n    '
+    amount: float
+    '\n    Most to commit in the period. 0 stops it.\n    '
 
 class SaveCampaignInputChannelGroupsItemKindCustom(TypedDict):
     channelGroupId: SaveCampaignRequestChannelGroupsItemChannelGroupId

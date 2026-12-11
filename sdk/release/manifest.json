@@ -2934,6 +2934,7 @@
       "SaveCampaignInputBiddingKindRoas": "object",
       "SaveCampaignInputBiddingKindRoasRoas": "object",
       "SaveCampaignInputBudget": "object",
+      "SaveCampaignInputBudgetPeriodsItem": "object",
       "SaveCampaignInputChannelGroupsItemKindCustom": "object",
       "SaveCampaignInputChannelGroupsItemKindCustomInventory": "object",
       "SaveCampaignInputChannelGroupsItemKindPreset": "object",

@@ -27853,6 +27853,27 @@ export type SaveCampaignData = {
              * Delivery pacing strategy.
              */
             pacing?: 'even' | 'asap' | 'front_loaded';
+            /**
+             * Windows inside the flight splitting the budget by time. Amounts total at most total. Send every existing period; none can be removed. Omit to keep.
+             */
+            periods?: Array<{
+                /**
+                 * Omit on a new period.
+                 */
+                budget_period_id?: string;
+                /**
+                 * Inclusive.
+                 */
+                start: string;
+                /**
+                 * Exclusive.
+                 */
+                end: string;
+                /**
+                 * Most to commit in the period. 0 stops it.
+                 */
+                amount: number;
+            }>;
         };
         /**
          * Operator's fee on the campaign, AdCP adjustment fields: [{name: 'operator_fee', rate: 0.02}] is 2% of gross budget, up to 0.49. [] clears. Only the operator organisation, when enabled; needs a budget. New media buys lock it.

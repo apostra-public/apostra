@@ -57861,6 +57861,37 @@ paths:
                         - even
                         - asap
                         - front_loaded
+                    periods:
+                      minItems: 1
+                      maxItems: 366
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          budget_period_id:
+                            type: string
+                            minLength: 1
+                            maxLength: 64
+                            pattern: ^[A-Za-z0-9_.:-]+$
+                            description: Omit on a new period.
+                          start:
+                            type: string
+                            description: Inclusive.
+                          end:
+                            type: string
+                            description: Exclusive.
+                          amount:
+                            type: number
+                            minimum: 0
+                            description: Most to commit in the period. 0 stops it.
+                        required:
+                          - start
+                          - end
+                          - amount
+                        additionalProperties: false
+                      description: >-
+                        Windows inside the flight splitting the budget by time. Amounts total at most total. Send every
+                        existing period; none can be removed. Omit to keep.
                   required:
                     - total
                     - currency
