@@ -23358,7 +23358,7 @@ class SaveMediaBuyInputKindCreate(TypedDict):
     '\n    The seller\'s Account id. Not the seller object\'s id, which is a different number. Required for explicit creation.\n    '
     products: list[SaveMediaBuyInputKindCreateProductsItem]
     budget: NotRequired[SaveMediaBuyInputKindCreateBudget]
-    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure.\n    '
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindCreateBudgetAllocationModeFixed | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimized]
     '\n    Meta: fixed = ad-set budgets; seller_optimized = shared budget. Ask if unclear; required when both modes are supported.\n    '
     daily_budget_cap: NotRequired[float]
@@ -23499,7 +23499,7 @@ class SaveMediaBuyInputKindCreateProductsItem(TypedDict):
     pricingOptionId: NotRequired[str]
     '\n    Returned Product pricing option ID. Pass unchanged when present.\n    '
     budget: NotRequired[float]
-    '\n    Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized.\n    '
+    '\n    Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized. Not with the top-level budget on the same line item: send one or the other.\n    '
     bidPrice: NotRequired[float]
     '\n    Bid in campaign currency. Required for auction products; omit for fixed-price.\n    '
     performanceStandards: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItem] | None]
@@ -23965,7 +23965,7 @@ class SaveMediaBuyInputKindProposal(TypedDict):
     products: NotRequired[list[SaveMediaBuyInputKindProposalProductsItem]]
     '\n    Bids for the proposal\'s auction products. Omit when none needs one.\n    '
     budget: NotRequired[SaveMediaBuyInputKindProposalBudget]
-    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure.\n    '
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
     daily_budget_cap: NotRequired[float]
     '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
     budget_cap_timezone: NotRequired[str]
@@ -24041,7 +24041,7 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     '\n    channelGroupId for a new buy. Required when campaign has channelGroups; invalid on updates.\n    '
     products: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItem]]
     budget: NotRequired[SaveMediaBuyInputKindUpdateBudget]
-    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure.\n    '
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindUpdateBudgetAllocationModeFixed | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimized]
     '\n    Meta: fixed = ad-set budgets; seller_optimized = shared budget. Ask if unclear; required when both modes are supported.\n    '
     daily_budget_cap: NotRequired[float]
@@ -24186,7 +24186,7 @@ class SaveMediaBuyInputKindUpdateProductsItem(TypedDict):
     pricingOptionId: NotRequired[str]
     '\n    Returned Product pricing option ID. Pass unchanged when present.\n    '
     budget: NotRequired[float]
-    '\n    Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized.\n    '
+    '\n    Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized. Not with the top-level budget on the same line item: send one or the other.\n    '
     bidPrice: NotRequired[float]
     '\n    Bid in campaign currency. Required for auction products; omit for fixed-price.\n    '
     performanceStandards: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItem] | None]
