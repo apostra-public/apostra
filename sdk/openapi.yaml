@@ -75850,11 +75850,11 @@ paths:
       operationId: save_project
       summary: >-
         Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds,
-        autonomyPaused (stop; an administrator resumes), isArchived (archive or restore), canvas or canvasDraft. Wider
+        autonomyPaused (stop; an admin resumes), isArchived (archive or restore), follow, canvas or canvasDraft. Wider
         bounds return approval_required. reallocation_threshold is a currency amount.
       description: >-
         Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds,
-        autonomyPaused (stop; an administrator resumes), isArchived (archive or restore), canvas or canvasDraft. Wider
+        autonomyPaused (stop; an admin resumes), isArchived (archive or restore), follow, canvas or canvasDraft. Wider
         bounds return approval_required. reallocation_threshold is a currency amount.
       security:
         - apiKeyAuth: []
@@ -76164,6 +76164,12 @@ paths:
                     Edit only: true archives the Project, which stops its lead and makes it and its conversation
                     read-only; false restores it, and it then needs its limits approved again. Send it alone with the
                     id.
+                  type: boolean
+                follow:
+                  description: >-
+                    Edit only: true follows the Project, so you get its updates without being in it; false stops
+                    following. Following gives no decision and no write. Refused when you are already in the Project.
+                    Send it alone with the id.
                   type: boolean
                 canvas:
                   description: >-
@@ -154326,6 +154332,9 @@ components:
             - archive
             - restore
           additionalProperties: false
+        viewerFollows:
+          default: false
+          type: boolean
         url:
           type: string
       required:
@@ -154353,6 +154362,7 @@ components:
         - attention
         - stateMark
         - viewerCan
+        - viewerFollows
         - url
       additionalProperties: false
     save_project_success_Project:
@@ -155360,6 +155370,9 @@ components:
             - archive
             - restore
           additionalProperties: false
+        viewerFollows:
+          default: false
+          type: boolean
         url:
           type: string
       required:
@@ -155387,6 +155400,7 @@ components:
         - attention
         - stateMark
         - viewerCan
+        - viewerFollows
         - url
       additionalProperties: false
     save_project_success_ObjectLeadPrincipalId:

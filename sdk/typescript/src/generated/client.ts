@@ -1265,14 +1265,14 @@ export class Apostra extends Transport {
   /** Propose, pause or resume a Prime function: a workspace .py file revision that runs on a schedule, an event or a webhook, read-only. Only the account’s own agent proposes, in a turn a person started; an administrator reads the code and approves it on our site. Returns the data together with response headers and request ID. */
   savePrimeFunctionWithResponse(input: SavePrimeFunctionInput, options: WriteRequestOptions): Promise<ResponseDetails<SavePrimeFunctionResult>> { return this.requestDetailed("save_prime_function", input, options) }
   /**
-   * Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds, autonomyPaused (stop; an administrator resumes), isArchived (archive or restore), canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
+   * Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds, autonomyPaused (stop; an admin resumes), isArchived (archive or restore), follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
    *
    * @example
    * await client.saveProject(input, { idempotencyKey: 'stable-key' })
    */
   saveProject(input: SaveProjectInput, options: WriteRequestOptions): Promise<SaveProjectResult> { return this.request("save_project", input, options) }
 
-  /** Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds, autonomyPaused (stop; an administrator resumes), isArchived (archive or restore), canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID. */
+  /** Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds, autonomyPaused (stop; an admin resumes), isArchived (archive or restore), follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID. */
   saveProjectWithResponse(input: SaveProjectInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveProjectResult>> { return this.requestDetailed("save_project", input, options) }
   /**
    * Create, update, archive, restore, or AAO-check an advertiser property list. Check uses identifiers without saving. Search/get read saved lists.

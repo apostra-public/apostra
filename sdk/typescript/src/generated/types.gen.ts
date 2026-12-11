@@ -44334,6 +44334,10 @@ export type SaveProjectData = {
          */
         isArchived?: boolean;
         /**
+         * Edit only: true follows the Project, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Project. Send it alone with the id.
+         */
+        follow?: boolean;
+        /**
          * Edit only: the Prime's canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
          */
         canvas?: {
@@ -45146,6 +45150,7 @@ export type SaveProjectSuccessObject = {
         archive: boolean;
         restore: boolean;
     };
+    viewerFollows: boolean;
     url: string;
 };
 
@@ -46077,6 +46082,7 @@ export type SaveProjectSuccessProject = {
         archive: boolean;
         restore: boolean;
     };
+    viewerFollows: boolean;
     url: string;
 };
 
