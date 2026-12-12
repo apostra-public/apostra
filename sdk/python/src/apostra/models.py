@@ -16424,6 +16424,8 @@ class SaveBuyerRfpInput(TypedDict):
     '\n    AdCP media channels. null clears.\n    '
     geo: NotRequired[SaveBuyerRfpRequestBuyerRfpGeo | None]
     '\n    ISO country and region codes, never names. null clears.\n    '
+    targetingOverlay: NotRequired[SaveBuyerRfpInputTargetingOverlayValue | None]
+    '\n    AdCP targeting overlay sent to sellers, as save_campaign takes it: language, devices, demographics, metros, postal areas, excludes. Countries and regions go in geo. A save replaces it; null clears.\n    '
     answer: NotRequired[SaveBuyerRfpInputAnswer]
     '\n    Answer one seller\'s open question on this RFP. Send with rfpId only.\n    '
     expectedAccountId: NotRequired[int | str]
@@ -16436,6 +16438,150 @@ class SaveBuyerRfpInputAnswer(TypedDict):
     '\n    The question to answer, from sellers[].question.questionId.\n    '
     text: str
     '\n    Your answer, sent to that seller only. Up to 2,000 characters.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayAgeRestriction(TypedDict):
+    min: int
+    '\n    Minimum age.\n    '
+    verification_required: NotRequired[bool]
+    '\n    Require age verification.\n    '
+    accepted_methods: NotRequired[list[Literal["facial_age_estimation", "id_document", "digital_id", "credit_card", "world_id"]]]
+    '\n    Accepted age-verification methods.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayDaypartTargetsItem(TypedDict):
+    days: list[Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]]
+    '\n    Weekdays in this window.\n    '
+    start_hour: NotRequired[int]
+    '\n    Start hour.\n    '
+    end_hour: NotRequired[int]
+    '\n    End hour.\n    '
+    start_time: NotRequired[str]
+    '\n    Targeting value.\n    '
+    end_time: NotRequired[str]
+    '\n    Targeting value.\n    '
+    timezone: NotRequired[Literal["inventory_local"] | JsonValue]
+    '\n    IANA timezone.\n    '
+    label: NotRequired[str]
+    '\n    Optional display label.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayDemographics(TypedDict):
+    age: NotRequired[SaveBuyerRfpInputTargetingOverlayDemographicsAgeKindMinimum | SaveBuyerRfpInputTargetingOverlayDemographicsAgeKindMaximum | SaveBuyerRfpInputTargetingOverlayDemographicsAgeKindRange]
+    '\n    Age range.\n    '
+    gender: NotRequired[SaveBuyerRfpInputTargetingOverlayDemographicsGender]
+    '\n    Targeting value.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayDemographicsAgeKindMaximum(TypedDict):
+    kind: Literal["maximum"]
+    '\n    range=min+max, minimum=min, maximum=max.\n    '
+    max: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMax
+    '\n    Maximum age.\n    '
+    include_unknown: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown
+    '\n    Include unknown ages.\n    '
+    accepted_bases: NotRequired[SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases]
+    '\n    Accepted age-data bases.\n    '
+    accepted_verification_methods: NotRequired[SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+    '\n    Methods.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayDemographicsAgeKindMinimum(TypedDict):
+    kind: Literal["minimum"]
+    '\n    range=min+max, minimum=min, maximum=max.\n    '
+    min: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMin
+    '\n    Minimum age.\n    '
+    include_unknown: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown
+    '\n    Include unknown ages.\n    '
+    accepted_bases: NotRequired[SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases]
+    '\n    Accepted age-data bases.\n    '
+    accepted_verification_methods: NotRequired[SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+    '\n    Methods.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayDemographicsAgeKindRange(TypedDict):
+    kind: Literal["range"]
+    '\n    range=min+max, minimum=min, maximum=max.\n    '
+    min: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMin
+    '\n    Minimum age.\n    '
+    max: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMax
+    '\n    Maximum age.\n    '
+    include_unknown: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown
+    '\n    Include unknown ages.\n    '
+    accepted_bases: NotRequired[SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases]
+    '\n    Accepted age-data bases.\n    '
+    accepted_verification_methods: NotRequired[SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+    '\n    Methods.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayDemographicsGender(TypedDict):
+    values: list[Literal["female", "male", "non_binary"]]
+    '\n    Values in this system.\n    '
+    include_unknown: bool
+    '\n    Include unknown ages.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayGeoProximityItem(TypedDict):
+    lat: NotRequired[float]
+    '\n    Latitude.\n    '
+    lng: NotRequired[float]
+    '\n    Longitude.\n    '
+    label: NotRequired[str]
+    '\n    Optional display label.\n    '
+    travel_time: NotRequired[SaveBuyerRfpInputTargetingOverlayGeoProximityItemTravelTime]
+    '\n    Maximum travel time.\n    '
+    transport_mode: NotRequired[Literal["walking", "cycling", "driving", "public_transport"]]
+    '\n    Travel mode.\n    '
+    radius: NotRequired[SaveBuyerRfpInputTargetingOverlayGeoProximityItemRadius]
+    '\n    Radius.\n    '
+    geometry: NotRequired[SaveBuyerRfpInputTargetingOverlayGeoProximityItemGeometry]
+    '\n    Geographic boundary.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayGeoProximityItemGeometry(TypedDict):
+    type: Literal["Polygon", "MultiPolygon"]
+    '\n    Geometry type.\n    '
+    coordinates: list[JsonValue]
+    '\n    Geometry coordinates.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayGeoProximityItemRadius(TypedDict):
+    value: float
+    '\n    Value.\n    '
+    unit: Literal["km", "mi", "m"]
+    '\n    Unit.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayGeoProximityItemTravelTime(TypedDict):
+    value: float
+    '\n    Value.\n    '
+    unit: Literal["min", "hr"]
+    '\n    Unit.\n    '
+
+class SaveBuyerRfpInputTargetingOverlayValue(TypedDict):
+    geo_countries: NotRequired[list[str]]
+    '\n    Country codes.\n    '
+    geo_countries_exclude: NotRequired[list[str]]
+    '\n    Country codes.\n    '
+    geo_regions: NotRequired[list[str]]
+    '\n    Subdivision codes.\n    '
+    geo_regions_exclude: NotRequired[list[str]]
+    '\n    Subdivision codes.\n    '
+    geo_metros: NotRequired[SaveBuyerRfpRequestTargetingOverlayGeoMetros]
+    geo_metros_exclude: NotRequired[SaveBuyerRfpRequestTargetingOverlayGeoMetrosExclude]
+    geo_postal_areas: NotRequired[SaveBuyerRfpRequestTargetingOverlayGeoPostalAreas]
+    geo_postal_areas_exclude: NotRequired[SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExclude]
+    geo_places: NotRequired[SaveBuyerRfpRequestTargetingOverlayGeoPlaces]
+    geo_places_exclude: NotRequired[SaveBuyerRfpRequestTargetingOverlayGeoPlacesExclude]
+    geo_proximity: NotRequired[list[SaveBuyerRfpInputTargetingOverlayGeoProximityItem]]
+    '\n    Location and radius groups.\n    '
+    language: NotRequired[list[str]]
+    '\n    Language codes to include.\n    '
+    device_type: NotRequired[SaveBuyerRfpRequestTargetingOverlayDeviceType]
+    device_type_exclude: NotRequired[SaveBuyerRfpRequestTargetingOverlayDeviceTypeExclude]
+    device_platform: NotRequired[SaveBuyerRfpRequestTargetingOverlayDevicePlatform]
+    device_platform_exclude: NotRequired[SaveBuyerRfpRequestTargetingOverlayDevicePlatformExclude]
+    browser: NotRequired[SaveBuyerRfpRequestTargetingOverlayBrowser]
+    browser_exclude: NotRequired[SaveBuyerRfpRequestTargetingOverlayBrowserExclude]
+    demographics: NotRequired[SaveBuyerRfpInputTargetingOverlayDemographics]
+    '\n    Demographic criteria.\n    '
+    daypart_targets: NotRequired[list[SaveBuyerRfpInputTargetingOverlayDaypartTargetsItem]]
+    '\n    Delivery windows.\n    '
+    age_restriction: NotRequired[SaveBuyerRfpInputTargetingOverlayAgeRestriction]
+    '\n    Minimum audience age.\n    '
+    geo_value_labels: NotRequired[dict[str, str]]
+    '\n    Names by code; ignored on save.\n    '
 
 class SaveBuyerRfpInputWindow(TypedDict):
     responseDeadline: NotRequired[str]
@@ -16465,6 +16611,412 @@ class SaveBuyerRfpRequestBuyerRfpGeo(TypedDict):
     regions: NotRequired[list[str]]
     '\n    ISO 3166-2 subdivision codes, such as US-CA.\n    '
 
+SaveBuyerRfpRequestTargetingOverlayBrowser: TypeAlias = list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]]
+
+SaveBuyerRfpRequestTargetingOverlayBrowserExclude: TypeAlias = list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]]
+
+SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases: TypeAlias = list[Literal["verified", "declared", "inferred"]]
+
+SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods: TypeAlias = list[Literal["facial_age_estimation", "id_document", "digital_id", "credit_card", "world_id"]]
+
+SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown: TypeAlias = bool
+
+SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMax: TypeAlias = int
+
+SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMin: TypeAlias = int
+
+SaveBuyerRfpRequestTargetingOverlayDevicePlatform: TypeAlias = list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]]
+
+SaveBuyerRfpRequestTargetingOverlayDevicePlatformExclude: TypeAlias = list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]]
+
+SaveBuyerRfpRequestTargetingOverlayDeviceType: TypeAlias = list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]]
+
+SaveBuyerRfpRequestTargetingOverlayDeviceTypeExclude: TypeAlias = list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]]
+
+class SaveBuyerRfpRequestTargetingOverlayGeoMetrosExcludeItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+
+SaveBuyerRfpRequestTargetingOverlayGeoMetrosExclude: TypeAlias = "list[SaveBuyerRfpRequestTargetingOverlayGeoMetrosExcludeItem]"
+
+class SaveBuyerRfpRequestTargetingOverlayGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+
+SaveBuyerRfpRequestTargetingOverlayGeoMetros: TypeAlias = "list[SaveBuyerRfpRequestTargetingOverlayGeoMetrosItem]"
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPlacesExcludeItemWithSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPlacesExcludeItemWithoutSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+SaveBuyerRfpRequestTargetingOverlayGeoPlacesExclude: TypeAlias = "list[SaveBuyerRfpRequestTargetingOverlayGeoPlacesExcludeItemWithoutSystem | SaveBuyerRfpRequestTargetingOverlayGeoPlacesExcludeItemWithSystem]"
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPlacesItemWithSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPlacesItemWithoutSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+SaveBuyerRfpRequestTargetingOverlayGeoPlaces: TypeAlias = "list[SaveBuyerRfpRequestTargetingOverlayGeoPlacesItemWithoutSystem | SaveBuyerRfpRequestTargetingOverlayGeoPlacesItemWithSystem]"
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExclude: TypeAlias = "list[SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryUS | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryGB | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryCA | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryFR | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryAU | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryBR | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryIN | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemCountryZA | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExcludeItemWithSystemValues]"
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+
+class SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+SaveBuyerRfpRequestTargetingOverlayGeoPostalAreas: TypeAlias = "list[SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryUS | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryGB | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryCA | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryFR | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryAU | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryBR | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryIN | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemCountryZA | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom | SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasItemWithSystemValues]"
+
 class SaveBuyerRfpResult(TypedDict):
     action: SaveBuyerRfpSuccessSaveBuyerRfpAction
     buyerRfp: SaveBuyerRfpSuccessBuyerRfp
@@ -16482,6 +17034,8 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     budgetRange: SaveBuyerRfpSuccessBuyerRfpBudgetRange | None
     channels: list[str] | None
     geo: SaveBuyerRfpSuccessBuyerRfpGeo | None
+    targetingOverlay: dict[str, JsonValue] | None
+    '\n    AdCP targeting overlay as saved, with geo_value_labels. Null when none.\n    '
     window: SaveBuyerRfpSuccessBuyerRfpWindow | None
     duplicatedFromRfpId: str | None
     createdAt: str
@@ -30558,7 +31112,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -30948,7 +31502,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -31268,7 +31822,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -31617,7 +32171,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -32013,7 +32567,7 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -32371,7 +32925,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -32741,7 +33295,7 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -33133,7 +33687,7 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -33489,7 +34043,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -34161,7 +34715,7 @@ class SearchInputKindCreativeFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -34449,7 +35003,7 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserIdDestination(TypedDict)
 
 class SearchInputKindCreativeSessionWithFilterAdvertiserIdFilter(TypedDict):
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
     '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
 
@@ -34899,7 +35453,7 @@ class SearchInputKindEventSourceDestination(TypedDict):
 
 class SearchInputKindEventSourceFilter(TypedDict):
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
 
 class SearchInputKindInventorySourceItem(TypedDict):
     accountId: NotRequired[int | str]
@@ -35057,7 +35611,7 @@ class SearchInputKindProposalFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
@@ -35413,7 +35967,7 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     campaignName: NotRequired[str]
     '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
     '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
     rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
