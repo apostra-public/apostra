@@ -79488,13 +79488,13 @@ paths:
     post:
       operationId: save_session
       summary: >-
-        Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with
-        runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action
-        record_note, note, clientRequestId). Never messages a customer.
+        Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop),
+        clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session:
+        private note (action record_note, note, clientRequestId). Never messages a customer.
       description: >-
-        Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with
-        runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action
-        record_note, note, clientRequestId). Never messages a customer.
+        Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop),
+        clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session:
+        private note (action record_note, note, clientRequestId). Never messages a customer.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -79606,6 +79606,76 @@ paths:
                       const: true
                   required:
                     - runId
+                  additionalProperties: false
+                report:
+                  description: Report your own harness run to a Project. Needs clientRequestId, no other change.
+                  type: object
+                  properties:
+                    runId:
+                      description: The run, from the first report's answer; leave out on the first.
+                      $ref: '#/components/schemas/save_session_request_ReportRunId'
+                    harness:
+                      description: 'First report: the tool you work in.'
+                      type: string
+                      enum:
+                        - traycer
+                        - claude-code
+                        - codex
+                    repository:
+                      description: 'First report: GitHub owner/name.'
+                      type: string
+                      maxLength: 200
+                      pattern: ^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$
+                    brief:
+                      description: 'First report: what you set out to do.'
+                      type: string
+                      minLength: 1
+                      maxLength: 1000
+                    steps:
+                      description: Steps since the last report.
+                      maxItems: 50
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          label:
+                            type: string
+                            minLength: 1
+                            maxLength: 200
+                            description: The step.
+                          detail:
+                            description: What it did.
+                            type: string
+                            maxLength: 2000
+                        required:
+                          - label
+                        additionalProperties: false
+                    branch:
+                      description: Set once.
+                      type: string
+                      minLength: 1
+                      maxLength: 255
+                    pullRequestUrl:
+                      description: GitHub pull request in the repository; set once.
+                      type: string
+                      maxLength: 500
+                    outcome:
+                      description: Ends the run.
+                      type: string
+                      enum:
+                        - done
+                        - failed
+                        - stopped
+                    summary:
+                      description: One-line result.
+                      type: string
+                      minLength: 1
+                      maxLength: 1000
+                    reportedSpendUsd:
+                      description: Total spend so far, as you claim it.
+                      type: number
+                      minimum: 0
+                      maximum: 100000
                   additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
@@ -79784,6 +79854,31 @@ paths:
                               - status
                               - stoppedRunIds
                             additionalProperties: false
+                      report:
+                        type: object
+                        properties:
+                          runId:
+                            type: string
+                          status:
+                            type: string
+                            enum:
+                              - running
+                              - done
+                              - failed
+                              - stopped
+                          stepsRecorded:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
+                          reportedSpendUsd:
+                            type: number
+                            minimum: 0
+                        required:
+                          - runId
+                          - status
+                          - stepsRecorded
+                          - reportedSpendUsd
+                        additionalProperties: false
                     required:
                       - sessionId
                       - receipt
@@ -160730,6 +160825,10 @@ components:
       minLength: 1
       maxLength: 512
     save_session_request_RunQuestionId:
+      type: string
+      minLength: 1
+      maxLength: 512
+    save_session_request_ReportRunId:
       type: string
       minLength: 1
       maxLength: 512

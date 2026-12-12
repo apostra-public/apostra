@@ -29449,6 +29449,8 @@ class SaveSessionInput(TypedDict):
     '\n    People and agents to add, remove or give a role. A Session always keeps exactly one lead.\n    '
     run: NotRequired[SaveSessionInputRun]
     '\n    Steer a run as the signed-in person. Needs clientRequestId and no other change.\n    '
+    report: NotRequired[SaveSessionInputReport]
+    '\n    Report your own harness run to a Project. Needs clientRequestId, no other change.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -29466,6 +29468,34 @@ class SaveSessionInputParticipantsItem(TypedDict):
     inSession: bool
     '\n    true adds or changes the role; false removes.\n    '
 
+class SaveSessionInputReport(TypedDict):
+    runId: NotRequired[SaveSessionRequestReportRunId]
+    '\n    The run, from the first report\'s answer; leave out on the first.\n    '
+    harness: NotRequired[Literal["traycer", "claude-code", "codex"]]
+    '\n    First report: the tool you work in.\n    '
+    repository: NotRequired[str]
+    '\n    First report: GitHub owner/name.\n    '
+    brief: NotRequired[str]
+    '\n    First report: what you set out to do.\n    '
+    steps: NotRequired[list[SaveSessionInputReportStepsItem]]
+    '\n    Steps since the last report.\n    '
+    branch: NotRequired[str]
+    '\n    Set once.\n    '
+    pullRequestUrl: NotRequired[str]
+    '\n    GitHub pull request in the repository; set once.\n    '
+    outcome: NotRequired[Literal["done", "failed", "stopped"]]
+    '\n    Ends the run.\n    '
+    summary: NotRequired[str]
+    '\n    One-line result.\n    '
+    reportedSpendUsd: NotRequired[float]
+    '\n    Total spend so far, as you claim it.\n    '
+
+class SaveSessionInputReportStepsItem(TypedDict):
+    label: str
+    '\n    The step.\n    '
+    detail: NotRequired[str]
+    '\n    What it did.\n    '
+
 class SaveSessionInputRun(TypedDict):
     runId: SaveSessionRequestRunRunId
     '\n    A run id from a runs read.\n    '
@@ -29479,6 +29509,8 @@ class SaveSessionInputRun(TypedDict):
 SaveSessionRequestClientRequestId: TypeAlias = str
 
 SaveSessionRequestParticipantsItemPrincipalId: TypeAlias = str
+
+SaveSessionRequestReportRunId: TypeAlias = str
 
 SaveSessionRequestRunQuestionId: TypeAlias = str
 
@@ -29495,6 +29527,7 @@ class SaveSessionResult(TypedDict):
     privateNoteId: str | None
     participants: NotRequired[list[SaveSessionResultParticipantsItem]]
     run: NotRequired[SaveSessionResultRunCallMessageAndAnswer | SaveSessionResultRunCallStop]
+    report: NotRequired[SaveSessionResultReport]
 
 class SaveSessionResultParticipantsItem(TypedDict):
     kind: Literal["human", "agent", "assistant"]
@@ -29507,6 +29540,12 @@ class SaveSessionResultReceiptValue(TypedDict):
     state: Literal["recorded", "queued", "sent", "failed"]
     messageEventId: SaveSessionSuccessReceiptMessageEventId
     deliveryRef: SaveSessionSuccessReceiptDeliveryRef | None
+
+class SaveSessionResultReport(TypedDict):
+    runId: str
+    status: Literal["running", "done", "failed", "stopped"]
+    stepsRecorded: int
+    reportedSpendUsd: float
 
 class SaveSessionResultRunCallMessageAndAnswer(TypedDict):
     call: Literal["message", "answer"]

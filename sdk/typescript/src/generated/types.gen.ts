@@ -49379,6 +49379,60 @@ export type SaveSessionData = {
             stop?: true;
         };
         /**
+         * Report your own harness run to a Project. Needs clientRequestId, no other change.
+         */
+        report?: {
+            /**
+             * The run, from the first report's answer; leave out on the first.
+             */
+            runId?: SaveSessionRequestReportRunId;
+            /**
+             * First report: the tool you work in.
+             */
+            harness?: 'traycer' | 'claude-code' | 'codex';
+            /**
+             * First report: GitHub owner/name.
+             */
+            repository?: string;
+            /**
+             * First report: what you set out to do.
+             */
+            brief?: string;
+            /**
+             * Steps since the last report.
+             */
+            steps?: Array<{
+                /**
+                 * The step.
+                 */
+                label: string;
+                /**
+                 * What it did.
+                 */
+                detail?: string;
+            }>;
+            /**
+             * Set once.
+             */
+            branch?: string;
+            /**
+             * GitHub pull request in the repository; set once.
+             */
+            pullRequestUrl?: string;
+            /**
+             * Ends the run.
+             */
+            outcome?: 'done' | 'failed' | 'stopped';
+            /**
+             * One-line result.
+             */
+            summary?: string;
+            /**
+             * Total spend so far, as you claim it.
+             */
+            reportedSpendUsd?: number;
+        };
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -49465,6 +49519,8 @@ export type SaveSessionRequestClientRequestId = string;
 
 export type SaveSessionRequestParticipantsItemPrincipalId = string;
 
+export type SaveSessionRequestReportRunId = string;
+
 export type SaveSessionRequestRunQuestionId = string;
 
 export type SaveSessionRequestRunRunId = string;
@@ -49521,6 +49577,12 @@ export type SaveSessionResponses = {
                 runStatus?: never;
                 queuedAhead?: never;
                 questionId?: never;
+            };
+            report?: {
+                runId: string;
+                status: 'running' | 'done' | 'failed' | 'stopped';
+                stepsRecorded: number;
+                reportedSpendUsd: number;
             };
             [key: string]: unknown;
         };
