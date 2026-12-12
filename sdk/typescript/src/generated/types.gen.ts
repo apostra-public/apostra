@@ -1042,6 +1042,10 @@ export type GenerateVariantsSuccessGalleryVariants = Array<{
         state: 'placed' | 'not_placed';
         detail?: string;
     };
+    heldBack?: {
+        reason: 'person_resembles_named_person' | 'product_text_changed' | 'check_unavailable';
+        detail: string;
+    };
 }>;
 
 export type GetData = {
@@ -20023,6 +20027,10 @@ export type OpenVariantGallerySuccessGalleryVariants = Array<{
         state: 'placed' | 'not_placed';
         detail?: string;
     };
+    heldBack?: {
+        reason: 'person_resembles_named_person' | 'product_text_changed' | 'check_unavailable';
+        detail: string;
+    };
 }>;
 
 export type RefineProposalsData = {
@@ -35460,6 +35468,10 @@ export type SaveCreativeSessionSuccessCreativeSessionGalleryVariants = Array<{
     lockedProduct?: {
         state: 'placed' | 'not_placed';
         detail?: string;
+    };
+    heldBack?: {
+        reason: 'person_resembles_named_person' | 'product_text_changed' | 'check_unavailable';
+        detail: string;
     };
 }>;
 

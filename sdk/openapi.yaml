@@ -119890,6 +119890,23 @@ components:
             required:
               - state
             additionalProperties: false
+          heldBack:
+            type: object
+            properties:
+              reason:
+                type: string
+                enum:
+                  - person_resembles_named_person
+                  - product_text_changed
+                  - check_unavailable
+              detail:
+                type: string
+                minLength: 1
+                maxLength: 300
+            required:
+              - reason
+              - detail
+            additionalProperties: false
         required:
           - id
           - name
@@ -134156,6 +134173,23 @@ components:
             required:
               - state
             additionalProperties: false
+          heldBack:
+            type: object
+            properties:
+              reason:
+                type: string
+                enum:
+                  - person_resembles_named_person
+                  - product_text_changed
+                  - check_unavailable
+              detail:
+                type: string
+                minLength: 1
+                maxLength: 300
+            required:
+              - reason
+              - detail
+            additionalProperties: false
         required:
           - id
           - name
@@ -146832,6 +146866,23 @@ components:
                 maxLength: 300
             required:
               - state
+            additionalProperties: false
+          heldBack:
+            type: object
+            properties:
+              reason:
+                type: string
+                enum:
+                  - person_resembles_named_person
+                  - product_text_changed
+                  - check_unavailable
+              detail:
+                type: string
+                minLength: 1
+                maxLength: 300
+            required:
+              - reason
+              - detail
             additionalProperties: false
         required:
           - id
