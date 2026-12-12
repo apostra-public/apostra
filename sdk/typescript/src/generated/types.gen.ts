@@ -27353,6 +27353,10 @@ export type SaveBuyerRfpData = {
          */
         budgetRange?: SaveBuyerRfpRequestBuyerRfpBudgetRange | null;
         /**
+         * Your private total, never sent to sellers. Without budgetRange, opening sends the band suggested from it. null clears.
+         */
+        totalBudget?: SaveBuyerRfpRequestBuyerRfpTotalBudget | null;
+        /**
          * AdCP media channels. null clears.
          */
         channels?: Array<'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence'> | null;
@@ -27753,6 +27757,19 @@ export type SaveBuyerRfpRequestBuyerRfpGeo = {
      */
     regions?: Array<string>;
 };
+
+export type SaveBuyerRfpRequestBuyerRfpTotalBudget = {
+    /**
+     * The total, in `currency`.
+     */
+    amount: SaveBuyerRfpRequestBuyerRfpTotalBudgetAmount;
+    /**
+     * ISO 4217 currency code, upper case.
+     */
+    currency: string;
+};
+
+export type SaveBuyerRfpRequestBuyerRfpTotalBudgetAmount = number;
 
 /**
  * Browsers.
@@ -28414,6 +28431,13 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
         sessionId: string | null;
     }>;
     sellersNextAfter?: string;
+    totalBudget: SaveBuyerRfpSuccessBuyerRfpTotalBudget | null;
+    /**
+     * The band suggested from totalBudget: the total over the sellers asked, half to double each share. Null without a total or sellers.
+     */
+    budgetSuggestion?: {
+        budgetRange: SaveBuyerRfpSuccessBuyerRfpBudgetRange;
+    } | null;
     /**
      * All sellers counted by stage. Null before opening.
      */
@@ -28492,6 +28516,19 @@ export type SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeProductsItemSellerAccou
 export type SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeSellerAccountId = number;
 
 export type SaveBuyerRfpSuccessBuyerRfpSellersItemSellerAccountId = number;
+
+export type SaveBuyerRfpSuccessBuyerRfpTotalBudget = {
+    /**
+     * The total, in `currency`.
+     */
+    amount: SaveBuyerRfpSuccessBuyerRfpTotalBudgetAmount;
+    /**
+     * ISO 4217 currency code, upper case.
+     */
+    currency: string;
+};
+
+export type SaveBuyerRfpSuccessBuyerRfpTotalBudgetAmount = number;
 
 export type SaveBuyerRfpSuccessBuyerRfpWindow = {
     openedAt: string;

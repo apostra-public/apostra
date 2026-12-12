@@ -16430,6 +16430,8 @@ class SaveBuyerRfpInput(TypedDict):
     '\n    When to run (AdCP date range), not how long the RFP stays open. null clears.\n    '
     budgetRange: NotRequired[SaveBuyerRfpRequestBuyerRfpBudgetRange | None]
     '\n    Size of proposal wanted back (AdCP budget range), not a pot. null clears.\n    '
+    totalBudget: NotRequired[SaveBuyerRfpRequestBuyerRfpTotalBudget | None]
+    '\n    Your private total, never sent to sellers. Without budgetRange, opening sends the band suggested from it. null clears.\n    '
     channels: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]] | None]
     '\n    AdCP media channels. null clears.\n    '
     geo: NotRequired[SaveBuyerRfpRequestBuyerRfpGeo | None]
@@ -16620,6 +16622,14 @@ class SaveBuyerRfpRequestBuyerRfpGeo(TypedDict):
     '\n    ISO 3166-1 alpha-2 country codes, upper case.\n    '
     regions: NotRequired[list[str]]
     '\n    ISO 3166-2 subdivision codes, such as US-CA.\n    '
+
+class SaveBuyerRfpRequestBuyerRfpTotalBudget(TypedDict):
+    amount: SaveBuyerRfpRequestBuyerRfpTotalBudgetAmount
+    '\n    The total, in `currency`.\n    '
+    currency: str
+    '\n    ISO 4217 currency code, upper case.\n    '
+
+SaveBuyerRfpRequestBuyerRfpTotalBudgetAmount: TypeAlias = float
 
 SaveBuyerRfpRequestTargetingOverlayBrowser: TypeAlias = list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]]
 
@@ -17052,6 +17062,9 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     updatedAt: str
     sellers: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItem]]
     sellersNextAfter: NotRequired[str]
+    totalBudget: SaveBuyerRfpSuccessBuyerRfpTotalBudget | None
+    budgetSuggestion: NotRequired[SaveBuyerRfpSuccessBuyerRfpBudgetSuggestionValue | None]
+    '\n    The band suggested from totalBudget: the total over the sellers asked, half to double each share. Null without a total or sellers.\n    '
     sellerCounts: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellerCounts | None]
     '\n    All sellers counted by stage. Null before opening.\n    '
 
@@ -17066,6 +17079,9 @@ class SaveBuyerRfpSuccessBuyerRfpBudgetRange(TypedDict):
 SaveBuyerRfpSuccessBuyerRfpBudgetRangeMax: TypeAlias = float
 
 SaveBuyerRfpSuccessBuyerRfpBudgetRangeMin: TypeAlias = float
+
+class SaveBuyerRfpSuccessBuyerRfpBudgetSuggestionValue(TypedDict):
+    budgetRange: SaveBuyerRfpSuccessBuyerRfpBudgetRange
 
 class SaveBuyerRfpSuccessBuyerRfpFlight(TypedDict):
     start: str
@@ -17261,6 +17277,14 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue(TypedDict):
     inclusionPropertyList: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedInclusionPropertyList]
 
 SaveBuyerRfpSuccessBuyerRfpSellersItemSellerAccountId: TypeAlias = int
+
+class SaveBuyerRfpSuccessBuyerRfpTotalBudget(TypedDict):
+    amount: SaveBuyerRfpSuccessBuyerRfpTotalBudgetAmount
+    '\n    The total, in `currency`.\n    '
+    currency: str
+    '\n    ISO 4217 currency code, upper case.\n    '
+
+SaveBuyerRfpSuccessBuyerRfpTotalBudgetAmount: TypeAlias = float
 
 class SaveBuyerRfpSuccessBuyerRfpWindow(TypedDict):
     openedAt: str
