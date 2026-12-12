@@ -155484,6 +155484,50 @@ components:
             - audiences
             - catalogs
           additionalProperties: false
+        plan:
+          anyOf:
+            - type: object
+              properties:
+                stepsDone:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                  description: Plan steps that were done.
+                stepsTotal:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                  description: 'Plan steps in the plan: those done and those still open.'
+                next:
+                  anyOf:
+                    - type: object
+                      properties:
+                        title:
+                          type: string
+                          description: The step's title, written by a person or the Prime.
+                        dueAt:
+                          anyOf:
+                            - type: string
+                            - type: 'null'
+                          description: The date it is planned for, as a calendar date; null when undated.
+                        isOverdue:
+                          type: boolean
+                          description: Whether its date has passed.
+                      required:
+                        - title
+                        - dueAt
+                        - isOverdue
+                      additionalProperties: false
+                    - type: 'null'
+                  description: >-
+                    The next open step: soonest date first, undated last, then the one made first. Null when no step is
+                    open.
+              required:
+                - stepsDone
+                - stepsTotal
+                - next
+              additionalProperties: false
+            - type: 'null'
         bounds:
           anyOf:
             - $ref: '#/components/schemas/save_project_success_ObjectBounds'
@@ -156522,6 +156566,50 @@ components:
             - audiences
             - catalogs
           additionalProperties: false
+        plan:
+          anyOf:
+            - type: object
+              properties:
+                stepsDone:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                  description: Plan steps that were done.
+                stepsTotal:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                  description: 'Plan steps in the plan: those done and those still open.'
+                next:
+                  anyOf:
+                    - type: object
+                      properties:
+                        title:
+                          type: string
+                          description: The step's title, written by a person or the Prime.
+                        dueAt:
+                          anyOf:
+                            - type: string
+                            - type: 'null'
+                          description: The date it is planned for, as a calendar date; null when undated.
+                        isOverdue:
+                          type: boolean
+                          description: Whether its date has passed.
+                      required:
+                        - title
+                        - dueAt
+                        - isOverdue
+                      additionalProperties: false
+                    - type: 'null'
+                  description: >-
+                    The next open step: soonest date first, undated last, then the one made first. Null when no step is
+                    open.
+              required:
+                - stepsDone
+                - stepsTotal
+                - next
+              additionalProperties: false
+            - type: 'null'
         bounds:
           anyOf:
             - $ref: '#/components/schemas/save_project_success_ProjectBounds'
