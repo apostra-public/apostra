@@ -57606,7 +57606,9 @@ paths:
                   type: object
                   properties:
                     responseDeadline:
-                      description: 'When responses are due: one hour to 30 days from opening. Defaults to 48 hours.'
+                      description: >-
+                        When responses are due: one hour to 30 days from opening. Omit it to keep the RFP open until you
+                        close it.
                       type: string
                       format: date-time
                       pattern: >-

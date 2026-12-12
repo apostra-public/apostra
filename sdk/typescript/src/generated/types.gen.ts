@@ -27320,7 +27320,7 @@ export type SaveBuyerRfpData = {
          */
         window?: {
             /**
-             * When responses are due: one hour to 30 days from opening. Defaults to 48 hours.
+             * When responses are due: one hour to 30 days from opening. Omit it to keep the RFP open until you close it.
              */
             responseDeadline?: string;
         };
