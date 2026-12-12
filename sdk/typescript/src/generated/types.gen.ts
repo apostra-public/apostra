@@ -1163,7 +1163,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -1468,7 +1468,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -1773,7 +1773,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -2074,7 +2074,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -2376,7 +2376,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -2682,7 +2682,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -2983,7 +2983,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -3282,7 +3282,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -3584,7 +3584,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -3890,7 +3890,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -4192,7 +4192,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -4490,7 +4490,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -4792,7 +4792,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -5098,7 +5098,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -5403,7 +5403,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -5708,7 +5708,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -6013,7 +6013,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -6318,7 +6318,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -6623,7 +6623,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -6925,7 +6925,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -7227,7 +7227,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount, modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
@@ -7532,7 +7532,7 @@ export type GetData = {
         /**
          * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
-        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -48477,6 +48477,13 @@ export type SaveRfpSuccessSaveRfpSuccessReleased = {
     turnId: SaveRfpSuccessSaveRfpSuccessReleasedTurnId;
     idempotentReplay: SaveRfpSuccessSaveRfpSuccessReleasedIdempotentReplay;
     released: true;
+    delivery?: {
+        status: 'queued';
+        reason?: never;
+    } | {
+        status: 'not_awaiting';
+        reason: 'already_settled';
+    };
     next: SaveRfpSuccessSaveRfpSuccessReleasedNextRfp;
     [key: string]: unknown;
 };
@@ -48554,7 +48561,7 @@ export type SaveRfpSuccessSaveRfpSuccessTurnSavedTurnId = string;
 
 export type SaveRfpTurnData = {
     /**
-     * Save RFP turn. clientRequestId, rfpId and turnId required, then exactly one of: released true; representation (a proposal file); cancelRepresentationId; feedback (optionally with grade, ledBy, commentary, or those alone); outcome. Feedback and outcome append to the turn.
+     * Save RFP turn. clientRequestId, rfpId and turnId required, then exactly one of: released true; representation (a proposal file); cancelRepresentationId; feedback (optionally with grade, ledBy, commentary, or those alone); outcome; declineReason or retry on a request your agent could not answer (see work_item rfp_response). Feedback and outcome append to the turn.
      */
     body: unknown & {
         /**
@@ -48649,6 +48656,14 @@ export type SaveRfpTurnData = {
                 value: SaveRfpTurnRequestOutcomeDetailsItemValue;
             }>;
         };
+        /**
+         * Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.
+         */
+        declineReason?: unknown & SaveRfpTurnRequestCommentary;
+        /**
+         * true has your proposal agent answer the unanswered request again.
+         */
+        retry?: true;
         /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
@@ -48766,7 +48781,7 @@ export type SaveRfpTurnResponses = {
      * Typed operation result
      */
     200: {
-        data: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSaved | SaveRfpTurnSuccessSaveRfpSuccessReleased | SaveRfpTurnSuccessSaveRfpSuccessRepresentationSaved | SaveRfpTurnSuccessSaveRfpSuccessOutcomeSaved;
+        data: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSaved | SaveRfpTurnSuccessSaveRfpSuccessReleased | SaveRfpTurnSuccessSaveRfpSuccessRepresentationSaved | SaveRfpTurnSuccessSaveRfpSuccessOutcomeSaved | SaveRfpTurnSuccessSaveRfpSuccessDeclined | SaveRfpTurnSuccessSaveRfpSuccessRetried;
         error: null;
     };
     /**
@@ -48786,6 +48801,40 @@ export type SaveRfpTurnResponses = {
         error: null;
     };
 };
+
+export type SaveRfpTurnSuccessSaveRfpSuccessDeclined = {
+    outcome: 'declined';
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessDeclinedRfpId;
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessDeclinedTurnId;
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessDeclinedIdempotentReplay;
+    declined: true;
+    delivery: SaveRfpTurnSuccessSaveRfpSuccessDeclinedDelivery;
+    next: SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItem;
+    [key: string]: unknown;
+};
+
+export type SaveRfpTurnSuccessSaveRfpSuccessDeclinedDelivery = {
+    status: 'queued';
+    reason?: never;
+} | {
+    status: 'not_awaiting';
+    reason: 'already_settled';
+};
+
+export type SaveRfpTurnSuccessSaveRfpSuccessDeclinedIdempotentReplay = boolean;
+
+export type SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItem = {
+    tool: 'get';
+    arguments: {
+        kind: 'work_item';
+        workItemKind: 'rfp_response';
+        id: string;
+    };
+};
+
+export type SaveRfpTurnSuccessSaveRfpSuccessDeclinedRfpId = string;
+
+export type SaveRfpTurnSuccessSaveRfpSuccessDeclinedTurnId = string;
 
 export type SaveRfpTurnSuccessSaveRfpSuccessFeedbackSaved = {
     outcome: 'feedback_saved';
@@ -48846,6 +48895,7 @@ export type SaveRfpTurnSuccessSaveRfpSuccessReleased = {
     turnId: SaveRfpTurnSuccessSaveRfpSuccessReleasedTurnId;
     idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessReleasedIdempotentReplay;
     released: true;
+    delivery?: SaveRfpTurnSuccessSaveRfpSuccessReleasedDelivery;
     next: {
         tool: 'get';
         arguments: {
@@ -48856,6 +48906,14 @@ export type SaveRfpTurnSuccessSaveRfpSuccessReleased = {
         [key: string]: unknown;
     };
     [key: string]: unknown;
+};
+
+export type SaveRfpTurnSuccessSaveRfpSuccessReleasedDelivery = {
+    status: 'queued';
+    reason?: never;
+} | {
+    status: 'not_awaiting';
+    reason: 'already_settled';
 };
 
 export type SaveRfpTurnSuccessSaveRfpSuccessReleasedIdempotentReplay = boolean;
@@ -48891,6 +48949,34 @@ export type SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn = {
 export type SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedRfpId = string;
 
 export type SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedTurnId = string;
+
+export type SaveRfpTurnSuccessSaveRfpSuccessRetried = {
+    outcome: 'retried';
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessRetriedRfpId;
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessRetriedTurnId;
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessRetriedIdempotentReplay;
+    retried: true;
+    delivery: {
+        status: 'queued';
+    };
+    next: SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItem;
+    [key: string]: unknown;
+};
+
+export type SaveRfpTurnSuccessSaveRfpSuccessRetriedIdempotentReplay = boolean;
+
+export type SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItem = {
+    tool: 'get';
+    arguments: {
+        kind: 'work_item';
+        workItemKind: 'rfp_response';
+        id: string;
+    };
+};
+
+export type SaveRfpTurnSuccessSaveRfpSuccessRetriedRfpId = string;
+
+export type SaveRfpTurnSuccessSaveRfpSuccessRetriedTurnId = string;
 
 export type SaveSellerData = {
     body: unknown & {
@@ -52298,9 +52384,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -52994,9 +53080,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -53771,9 +53857,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -54467,9 +54553,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -55156,9 +55242,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -55848,9 +55934,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -56540,9 +56626,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -57384,9 +57470,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -58246,9 +58332,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -59027,9 +59113,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -59722,9 +59808,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -60418,9 +60504,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -61114,9 +61200,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */
@@ -61810,9 +61896,9 @@ export type SearchData = {
              */
             resourceTypes?: Array<'ADVERTISER' | 'CAMPAIGN' | 'CREATIVE' | 'MEDIA_BUY' | 'PRODUCT' | 'PACKAGE' | 'REPORTING_PIPELINE'>;
             /**
-             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; modular_source is follow-up work on a source and accepts the top-level sourceId.
+             * For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.
              */
-            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'plan_step';
+            workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
              * For plan steps: needs_you, working or done.
              */

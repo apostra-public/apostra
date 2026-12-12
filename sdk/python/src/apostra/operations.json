@@ -1786,7 +1786,7 @@
         ]
       }
     ],
-    "summary": "Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One of these per call; revise, endorse and attach a response with save_rfp."
+    "summary": "Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with save_rfp."
   },
   "save_seller": {
     "path": "/tools/save_seller",

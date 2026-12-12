@@ -1295,14 +1295,14 @@ export class Apostra extends Transport {
   /** Save an RFP: create it from an origin, revise it with a new request, endorse or unendorse its response, or attach an imported response. A turn’s feedback, release, proposal files and outcome use save_rfp_turn. Returns the data together with response headers and request ID. */
   saveRfpWithResponse(input: SaveRfpInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveRfpResult>> { return this.requestDetailed("save_rfp", input, options) }
   /**
-   * Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One of these per call; revise, endorse and attach a response with save_rfp.
+   * Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with save_rfp.
    *
    * @example
    * await client.saveRfpTurn(input, { idempotencyKey: 'stable-key' })
    */
   saveRfpTurn(input: SaveRfpTurnInput, options: WriteRequestOptions): Promise<SaveRfpTurnResult> { return this.request("save_rfp_turn", input, options) }
 
-  /** Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One of these per call; revise, endorse and attach a response with save_rfp. Returns the data together with response headers and request ID. */
+  /** Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with save_rfp. Returns the data together with response headers and request ID. */
   saveRfpTurnWithResponse(input: SaveRfpTurnInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveRfpTurnResult>> { return this.requestDetailed("save_rfp_turn", input, options) }
   /**
    * Save Seller identity, capabilities, buyer-visible listing (mediaKit is a deprecated alias), one Distribution change, an admission, the intake hold, demo, or use-case stances. Send useCases in its own save_seller call. Apostra eligibility and Market Maker entitlements are read-only here.
