@@ -1824,7 +1824,7 @@
         ]
       }
     ],
-    "summary": "Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
+    "summary": "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
   },
   "save_signal": {
     "path": "/tools/save_signal",

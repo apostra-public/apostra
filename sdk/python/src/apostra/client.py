@@ -733,11 +733,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveSellerResult], self._request_with_response("save_seller", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_session(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSessionResult:
-        "Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
         return cast("models.SaveSessionResult", self._request("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_session_with_response(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveSessionResult]:
-        "Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveSessionResult], self._request_with_response("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_signal(self, input: models.SaveSignalInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSignalResult:
@@ -1534,11 +1534,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveSellerResult], await self._request_with_response("save_seller", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_session(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSessionResult:
-        "Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
         return cast("models.SaveSessionResult", await self._request("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_session_with_response(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveSessionResult]:
-        "Buyer Session: change participants (add, remove, set the lead), or steer a run as the signed-in person: run with runId and a message (questionId answers) or stop, plus clientRequestId. Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveSessionResult], await self._request_with_response("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_signal(self, input: models.SaveSignalInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSignalResult:
