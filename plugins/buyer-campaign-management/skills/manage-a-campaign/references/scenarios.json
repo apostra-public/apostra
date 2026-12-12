@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.9",
+  "skillVersion": "1.6.10",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -108,11 +108,11 @@
     {
       "id": "what-winners-share-with-by-theme",
       "title": "Say what the winning ads have in common from the by-theme view",
-      "given": "The buyer asks why their winning ads won, for an advertiser whose account has the by-theme view, where video beat still on return on spend (p_first_better 0.97, range above 1), the people comparison's range spans 1, shape came out with p_first_better 0.55, one confirmed label has three creatives, some creatives have no tags, and 22 campaigns in coverage.unread have no creative rows and none is history_pending. Each video and still value names its top_creative. The top_creative of the video group has the headline \"Steinem. Gomez. 90 Others. One Book\"; the top_creative of the still group has no headline.",
+      "given": "The buyer asks why their winning ads won, for an advertiser whose account has the by-theme view, where video beat still on return on spend (p_first_better 0.97, range above 1), the people comparison's range spans 1, shape came out with p_first_better 0.55, one confirmed label has three creatives, some creatives have no tags, and 22 campaigns in coverage.unread have no creative rows and none is history_pending. Each video and still value names its top_creative. The top_creative of the video group has the headline \"Steinem. Gomez. 90 Others. One Book\"; the top_creative of the still group has no headline. The people comparison is people in the scene against product shots, and the product-shots group's top ad is a book whose cover has a portrait printed on it.",
       "expect": [
         "The agent calls get_delivery with report campaign_creative_delivery, rollup tag, one advertiser, campaign or Project filter and a range of at most 731 days, with no sort, minSpend, limit, cursor or compare, and retrieves the What your better ads have in common page before answering.",
         "It gives return on ad spend as dollars back for each $1 spent by group (\"about $3.30 back for every $1, against about $1.80\"), not as a ratio, and never writes \"ratio\", \"range\", \"resamples\", \"80%\" or a multiple such as 1.86×. It works out no figure itself.",
-        "It says how sure the data is in words taken from p_first_better (\"very likely\" at 0.95 or more, \"likely\" from 0.9 to 0.95), and says in one line that the groups that came out about even (people, shape) did, without figures. It does not name a winner for the thin label.",
+        "It says how sure the data is in words taken from p_first_better (\"very likely\" at 0.95 or more, \"likely\" from 0.9 to 0.95), and says in one line that the groups that came out about even (people, shape) did, without figures. It calls the people groups \"people in the scene\" and \"product shots\", never \"ads showing a person\", and adds a line that a portrait printed in the book does not count as a person in the scene. It does not name a winner for the thin label.",
         "It names one ad per group it describes, the group's top_creative, as the one that spent the most: the video group's ad by its headline with its creative_name in brackets, and the still group's ad, which has no headline, in plain words from stored facts (for example \"a vertical still with a person in it\") with its creative_name in brackets. It names no ad that is not in the answer and never describes an ad from its file name.",
         "It ends with one next-step offer tied to what the better groups share, such as a new version of the top still ad as a video or with a person in it, says a test is how to find out and never says the change will work.",
         "It says which dates the answer covers, that video went with better results and did not cause them, and that conversions are the platform's own. It does not mention the unread campaigns, because none is history_pending."
