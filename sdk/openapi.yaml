@@ -129660,8 +129660,8 @@ components:
                             type: number
                           top_creative:
                             description: >-
-                              The creative in this group that spent the most: name it as the group’s example ad, never
-                              one you pick yourself.
+                              The creative in this group that spent the most: name it as the group’s example ad, by its
+                              headline with creative_name in brackets, never one you pick yourself.
                             type: object
                             properties:
                               creative_id:
@@ -129670,7 +129670,14 @@ components:
                                 anyOf:
                                   - type: string
                                   - type: 'null'
-                                description: The name the creative’s ads carry in the report; null when none has one.
+                                description: >-
+                                  The name the creative’s ads carry in the report, the file name on the platform; null
+                                  when none has one.
+                              headline:
+                                description: >-
+                                  The creative’s stored headline, as a ranked row’s copy.headline shows it. Absent when
+                                  it has none.
+                                type: string
                             required:
                               - creative_id
                               - creative_name

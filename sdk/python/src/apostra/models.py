@@ -1716,7 +1716,7 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem(Type
     value: str
     creatives: float
     top_creative: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemTopCreative]
-    '\n    The creative in this group that spent the most: name it as the group’s example ad, never one you pick yourself.\n    '
+    '\n    The creative in this group that spent the most: name it as the group’s example ad, by its headline with creative_name in brackets, never one you pick yourself.\n    '
     clusters: float
     '\n    Distinct pictures: creatives that share a picture count once.\n    '
     spend: float
@@ -1785,7 +1785,9 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemThin(
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemTopCreative(TypedDict):
     creative_id: str
     creative_name: str | None
-    '\n    The name the creative’s ads carry in the report; null when none has one.\n    '
+    '\n    The name the creative’s ads carry in the report, the file name on the platform; null when none has one.\n    '
+    headline: NotRequired[str]
+    '\n    The creative’s stored headline, as a ranked row’s copy.headline shows it. Absent when it has none.\n    '
 
 class GetDeliverySuccessCreativeTagRollupScope(TypedDict):
     advertiser_ids: list[str]

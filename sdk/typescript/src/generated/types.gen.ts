@@ -9439,14 +9439,18 @@ export type GetDeliverySuccessCreativeTagRollup = {
                 value: string;
                 creatives: number;
                 /**
-                 * The creative in this group that spent the most: name it as the group’s example ad, never one you pick yourself.
+                 * The creative in this group that spent the most: name it as the group’s example ad, by its headline with creative_name in brackets, never one you pick yourself.
                  */
                 top_creative?: {
                     creative_id: string;
                     /**
-                     * The name the creative’s ads carry in the report; null when none has one.
+                     * The name the creative’s ads carry in the report, the file name on the platform; null when none has one.
                      */
                     creative_name: string | null;
+                    /**
+                     * The creative’s stored headline, as a ranked row’s copy.headline shows it. Absent when it has none.
+                     */
+                    headline?: string;
                 };
                 /**
                  * Distinct pictures: creatives that share a picture count once.
