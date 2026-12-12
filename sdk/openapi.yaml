@@ -57662,6 +57662,13 @@ paths:
                   anyOf:
                     - $ref: '#/components/schemas/save_buyer_rfp_request_BuyerRfpBudgetRange'
                     - type: 'null'
+                totalBudget:
+                  description: >-
+                    Your private total, never sent to sellers. Without budgetRange, opening sends the band suggested
+                    from it. null clears.
+                  anyOf:
+                    - $ref: '#/components/schemas/save_buyer_rfp_request_BuyerRfpTotalBudget'
+                    - type: 'null'
                 channels:
                   description: AdCP media channels. null clears.
                   anyOf:
@@ -139818,6 +139825,23 @@ components:
       required:
         - currency
       additionalProperties: false
+    save_buyer_rfp_request_BuyerRfpTotalBudget:
+      type: object
+      properties:
+        amount:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1000000000000
+          description: The total, in `currency`.
+          $ref: '#/components/schemas/save_buyer_rfp_request_BuyerRfpTotalBudgetAmount'
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+          description: ISO 4217 currency code, upper case.
+      required:
+        - amount
+        - currency
+      additionalProperties: false
     save_buyer_rfp_request_BuyerRfpGeo:
       type: object
       properties:
@@ -140704,6 +140728,10 @@ components:
       type: number
       minimum: 0
       maximum: 1000000000000
+    save_buyer_rfp_request_BuyerRfpTotalBudgetAmount:
+      type: number
+      minimum: 0
+      maximum: 1000000000000
     save_buyer_rfp_success_SaveBuyerRfpAction:
       type: string
       enum:
@@ -141171,6 +141199,23 @@ components:
             additionalProperties: false
         sellersNextAfter:
           type: string
+        totalBudget:
+          anyOf:
+            - $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpTotalBudget'
+            - type: 'null'
+        budgetSuggestion:
+          description: >-
+            The band suggested from totalBudget: the total over the sellers asked, half to double each share. Null
+            without a total or sellers.
+          anyOf:
+            - type: object
+              properties:
+                budgetRange:
+                  $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpBudgetRange'
+              required:
+                - budgetRange
+              additionalProperties: false
+            - type: 'null'
         sellerCounts:
           description: All sellers counted by stage. Null before opening.
           anyOf:
@@ -141193,6 +141238,7 @@ components:
         - duplicatedFromRfpId
         - createdAt
         - updatedAt
+        - totalBudget
       additionalProperties: false
     save_buyer_rfp_success_BuyerRfpFlight:
       type: object
@@ -141424,6 +141470,23 @@ components:
         - open
         - answer
       additionalProperties: false
+    save_buyer_rfp_success_BuyerRfpTotalBudget:
+      type: object
+      properties:
+        amount:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1000000000000
+          description: The total, in `currency`.
+          $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpTotalBudgetAmount'
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+          description: ISO 4217 currency code, upper case.
+      required:
+        - amount
+        - currency
+      additionalProperties: false
     save_buyer_rfp_success_BuyerRfpSellerCounts:
       type: object
       properties:
@@ -141481,6 +141544,10 @@ components:
       minimum: 0
       maximum: 1000000000000
     save_buyer_rfp_success_BuyerRfpBudgetRangeMax:
+      type: number
+      minimum: 0
+      maximum: 1000000000000
+    save_buyer_rfp_success_BuyerRfpTotalBudgetAmount:
       type: number
       minimum: 0
       maximum: 1000000000000
