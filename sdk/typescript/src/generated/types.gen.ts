@@ -27353,6 +27353,263 @@ export type SaveBuyerRfpData = {
          */
         geo?: SaveBuyerRfpRequestBuyerRfpGeo | null;
         /**
+         * AdCP targeting overlay sent to sellers, as save_campaign takes it: language, devices, demographics, metros, postal areas, excludes. Countries and regions go in geo. A save replaces it; null clears.
+         */
+        targetingOverlay?: {
+            /**
+             * Country codes.
+             */
+            geo_countries?: Array<string>;
+            /**
+             * Country codes.
+             */
+            geo_countries_exclude?: Array<string>;
+            /**
+             * Subdivision codes.
+             */
+            geo_regions?: Array<string>;
+            /**
+             * Subdivision codes.
+             */
+            geo_regions_exclude?: Array<string>;
+            geo_metros?: SaveBuyerRfpRequestTargetingOverlayGeoMetros;
+            geo_metros_exclude?: SaveBuyerRfpRequestTargetingOverlayGeoMetrosExclude;
+            geo_postal_areas?: SaveBuyerRfpRequestTargetingOverlayGeoPostalAreas;
+            geo_postal_areas_exclude?: SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExclude;
+            geo_places?: SaveBuyerRfpRequestTargetingOverlayGeoPlaces;
+            geo_places_exclude?: SaveBuyerRfpRequestTargetingOverlayGeoPlacesExclude;
+            /**
+             * Location and radius groups.
+             */
+            geo_proximity?: Array<{
+                /**
+                 * Latitude.
+                 */
+                lat?: number;
+                /**
+                 * Longitude.
+                 */
+                lng?: number;
+                /**
+                 * Optional display label.
+                 */
+                label?: string;
+                /**
+                 * Maximum travel time.
+                 */
+                travel_time?: {
+                    /**
+                     * Value.
+                     */
+                    value: number;
+                    /**
+                     * Unit.
+                     */
+                    unit: 'min' | 'hr';
+                    [key: string]: unknown;
+                };
+                /**
+                 * Travel mode.
+                 */
+                transport_mode?: 'walking' | 'cycling' | 'driving' | 'public_transport';
+                /**
+                 * Radius.
+                 */
+                radius?: {
+                    /**
+                     * Value.
+                     */
+                    value: number;
+                    /**
+                     * Unit.
+                     */
+                    unit: 'km' | 'mi' | 'm';
+                    [key: string]: unknown;
+                };
+                /**
+                 * Geographic boundary.
+                 */
+                geometry?: {
+                    /**
+                     * Geometry type.
+                     */
+                    type: 'Polygon' | 'MultiPolygon';
+                    /**
+                     * Geometry coordinates.
+                     */
+                    coordinates: Array<unknown>;
+                    [key: string]: unknown;
+                };
+                /**
+                 * AdCP extension values.
+                 */
+                ext?: {
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            } & unknown>;
+            /**
+             * Language codes to include.
+             */
+            language?: Array<string>;
+            device_type?: SaveBuyerRfpRequestTargetingOverlayDeviceType;
+            device_type_exclude?: SaveBuyerRfpRequestTargetingOverlayDeviceTypeExclude;
+            device_platform?: SaveBuyerRfpRequestTargetingOverlayDevicePlatform;
+            device_platform_exclude?: SaveBuyerRfpRequestTargetingOverlayDevicePlatformExclude;
+            browser?: SaveBuyerRfpRequestTargetingOverlayBrowser;
+            browser_exclude?: SaveBuyerRfpRequestTargetingOverlayBrowserExclude;
+            /**
+             * Demographic criteria.
+             */
+            demographics?: {
+                /**
+                 * Age range.
+                 */
+                age?: {
+                    /**
+                     * range=min+max, minimum=min, maximum=max.
+                     */
+                    kind: 'minimum';
+                    /**
+                     * Minimum age.
+                     */
+                    min: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMin;
+                    /**
+                     * Include unknown ages.
+                     */
+                    include_unknown: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown;
+                    /**
+                     * Accepted age-data bases.
+                     */
+                    accepted_bases?: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases;
+                    /**
+                     * Methods.
+                     */
+                    accepted_verification_methods?: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods;
+                    max?: never;
+                } | {
+                    /**
+                     * range=min+max, minimum=min, maximum=max.
+                     */
+                    kind: 'maximum';
+                    /**
+                     * Maximum age.
+                     */
+                    max: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMax;
+                    /**
+                     * Include unknown ages.
+                     */
+                    include_unknown: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown;
+                    /**
+                     * Accepted age-data bases.
+                     */
+                    accepted_bases?: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases;
+                    /**
+                     * Methods.
+                     */
+                    accepted_verification_methods?: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods;
+                    min?: never;
+                } | {
+                    /**
+                     * range=min+max, minimum=min, maximum=max.
+                     */
+                    kind: 'range';
+                    /**
+                     * Minimum age.
+                     */
+                    min: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMin;
+                    /**
+                     * Maximum age.
+                     */
+                    max: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMax;
+                    /**
+                     * Include unknown ages.
+                     */
+                    include_unknown: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown;
+                    /**
+                     * Accepted age-data bases.
+                     */
+                    accepted_bases?: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases;
+                    /**
+                     * Methods.
+                     */
+                    accepted_verification_methods?: SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods;
+                };
+                /**
+                 * Targeting value.
+                 */
+                gender?: {
+                    /**
+                     * Values in this system.
+                     */
+                    values: Array<'female' | 'male' | 'non_binary'>;
+                    /**
+                     * Include unknown ages.
+                     */
+                    include_unknown: boolean;
+                    [key: string]: unknown;
+                };
+            };
+            /**
+             * Delivery windows.
+             */
+            daypart_targets?: Array<{
+                /**
+                 * Weekdays in this window.
+                 */
+                days: Array<'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'>;
+                /**
+                 * Start hour.
+                 */
+                start_hour?: number;
+                /**
+                 * End hour.
+                 */
+                end_hour?: number;
+                /**
+                 * Targeting value.
+                 */
+                start_time?: string;
+                /**
+                 * Targeting value.
+                 */
+                end_time?: string;
+                /**
+                 * IANA timezone.
+                 */
+                timezone?: 'inventory_local' | unknown;
+                /**
+                 * Optional display label.
+                 */
+                label?: string;
+                [key: string]: unknown;
+            } & unknown>;
+            /**
+             * Minimum audience age.
+             */
+            age_restriction?: {
+                /**
+                 * Minimum age.
+                 */
+                min: number;
+                /**
+                 * Require age verification.
+                 */
+                verification_required?: boolean;
+                /**
+                 * Accepted age-verification methods.
+                 */
+                accepted_methods?: Array<'facial_age_estimation' | 'id_document' | 'digital_id' | 'credit_card' | 'world_id'>;
+                [key: string]: unknown;
+            };
+            /**
+             * Names by code; ignored on save.
+             */
+            geo_value_labels?: {
+                [key: string]: string;
+            };
+        } | null;
+        /**
          * Answer one seller's open question on this RFP. Send with rfpId only.
          */
         answer?: {
@@ -27489,6 +27746,440 @@ export type SaveBuyerRfpRequestBuyerRfpGeo = {
     regions?: Array<string>;
 };
 
+/**
+ * Browsers.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayBrowser = Array<'chrome' | 'safari' | 'firefox' | 'edge' | 'opera' | 'samsung_internet' | 'android_webview' | 'other' | 'unknown'>;
+
+/**
+ * Browsers.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayBrowserExclude = Array<'chrome' | 'safari' | 'firefox' | 'edge' | 'opera' | 'samsung_internet' | 'android_webview' | 'other' | 'unknown'>;
+
+export type SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedBases = Array<'verified' | 'declared' | 'inferred'>;
+
+export type SaveBuyerRfpRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods = Array<'facial_age_estimation' | 'id_document' | 'digital_id' | 'credit_card' | 'world_id'>;
+
+export type SaveBuyerRfpRequestTargetingOverlayDemographicsAgeIncludeUnknown = boolean;
+
+export type SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMax = number;
+
+export type SaveBuyerRfpRequestTargetingOverlayDemographicsAgeMin = number;
+
+/**
+ * Device platforms.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayDevicePlatform = Array<'ios' | 'android' | 'windows' | 'macos' | 'linux' | 'chromeos' | 'tvos' | 'tizen' | 'webos' | 'fire_os' | 'roku_os' | 'unknown'>;
+
+/**
+ * Device platforms.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayDevicePlatformExclude = Array<'ios' | 'android' | 'windows' | 'macos' | 'linux' | 'chromeos' | 'tvos' | 'tizen' | 'webos' | 'fire_os' | 'roku_os' | 'unknown'>;
+
+/**
+ * Device types.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayDeviceType = Array<'desktop' | 'mobile' | 'tablet' | 'ctv' | 'dooh' | 'unknown'>;
+
+/**
+ * Device types.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayDeviceTypeExclude = Array<'desktop' | 'mobile' | 'tablet' | 'ctv' | 'dooh' | 'unknown'>;
+
+/**
+ * Metro groups.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayGeoMetros = Array<{
+    /**
+     * Code system.
+     */
+    system: 'nielsen_dma' | 'uk_itl1' | 'uk_itl2' | 'eurostat_nuts2' | 'custom';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    /**
+     * Labels by value ID.
+     */
+    value_labels?: {
+        [key: string]: string;
+    };
+    [key: string]: unknown;
+}>;
+
+/**
+ * Metro groups.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayGeoMetrosExclude = Array<{
+    /**
+     * Code system.
+     */
+    system: 'nielsen_dma' | 'uk_itl1' | 'uk_itl2' | 'eurostat_nuts2' | 'custom';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    /**
+     * Labels by value ID.
+     */
+    value_labels?: {
+        [key: string]: string;
+    };
+    [key: string]: unknown;
+}>;
+
+/**
+ * Named place groups.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayGeoPlaces = Array<{
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'geonames' | 'google_ads' | 'microsoft_ads' | string;
+    /**
+     * Identifier-system version.
+     */
+    system_version?: string;
+    /**
+     * Place category.
+     */
+    place_type: 'airport' | 'borough' | 'city' | 'city_region' | 'commune' | 'county' | 'district' | 'municipality' | 'neighborhood' | 'post_town' | 'prefecture' | 'province' | 'quarter' | 'state' | 'territory' | 'ward' | string;
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    /**
+     * Labels by value ID.
+     */
+    value_labels?: {
+        [key: string]: string;
+    };
+    /**
+     * AdCP extension values.
+     */
+    ext?: {
+        [key: string]: unknown;
+    };
+    [key: string]: unknown;
+} & (unknown | {
+    /**
+     * Code system.
+     */
+    system: 'geonames' | 'google_ads' | 'microsoft_ads';
+    /**
+     * Values in this system.
+     */
+    values?: unknown;
+})>;
+
+/**
+ * Named place groups.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayGeoPlacesExclude = Array<{
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'geonames' | 'google_ads' | 'microsoft_ads' | string;
+    /**
+     * Identifier-system version.
+     */
+    system_version?: string;
+    /**
+     * Place category.
+     */
+    place_type: 'airport' | 'borough' | 'city' | 'city_region' | 'commune' | 'county' | 'district' | 'municipality' | 'neighborhood' | 'post_town' | 'prefecture' | 'province' | 'quarter' | 'state' | 'territory' | 'ward' | string;
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    /**
+     * Labels by value ID.
+     */
+    value_labels?: {
+        [key: string]: string;
+    };
+    /**
+     * AdCP extension values.
+     */
+    ext?: {
+        [key: string]: unknown;
+    };
+    [key: string]: unknown;
+} & (unknown | {
+    /**
+     * Code system.
+     */
+    system: 'geonames' | 'google_ads' | 'microsoft_ads';
+    /**
+     * Values in this system.
+     */
+    values?: unknown;
+})>;
+
+/**
+ * Postal-area groups.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayGeoPostalAreas = Array<({
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    [key: string]: unknown;
+} & {
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+} & ({
+    /**
+     * Country code.
+     */
+    country?: 'US';
+    /**
+     * Code system.
+     */
+    system?: 'zip' | 'zip_plus_four';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'GB';
+    /**
+     * Code system.
+     */
+    system?: 'outward' | 'full';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'CA';
+    /**
+     * Code system.
+     */
+    system?: 'fsa' | 'full';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'DE' | 'CH' | 'AT';
+    /**
+     * Code system.
+     */
+    system?: 'plz';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'FR';
+    /**
+     * Code system.
+     */
+    system?: 'code_postal';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'AU';
+    /**
+     * Code system.
+     */
+    system?: 'postcode';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'BR';
+    /**
+     * Code system.
+     */
+    system?: 'cep';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'IN';
+    /**
+     * Code system.
+     */
+    system?: 'pin';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'ZA';
+    /**
+     * Code system.
+     */
+    system?: 'postal_code';
+} | {
+    /**
+     * Country code.
+     */
+    country?: unknown;
+    /**
+     * Code system.
+     */
+    system?: 'postal_code' | 'custom';
+})) | {
+    /**
+     * Code system.
+     */
+    system: 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    [key: string]: unknown;
+}>;
+
+/**
+ * Postal-area groups.
+ */
+export type SaveBuyerRfpRequestTargetingOverlayGeoPostalAreasExclude = Array<({
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    [key: string]: unknown;
+} & {
+    /**
+     * Country code.
+     */
+    country: string;
+    /**
+     * Code system.
+     */
+    system: 'postal_code' | 'zip' | 'zip_plus_four' | 'outward' | 'full' | 'fsa' | 'plz' | 'code_postal' | 'postcode' | 'cep' | 'pin' | 'custom' | 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+} & ({
+    /**
+     * Country code.
+     */
+    country?: 'US';
+    /**
+     * Code system.
+     */
+    system?: 'zip' | 'zip_plus_four';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'GB';
+    /**
+     * Code system.
+     */
+    system?: 'outward' | 'full';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'CA';
+    /**
+     * Code system.
+     */
+    system?: 'fsa' | 'full';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'DE' | 'CH' | 'AT';
+    /**
+     * Code system.
+     */
+    system?: 'plz';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'FR';
+    /**
+     * Code system.
+     */
+    system?: 'code_postal';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'AU';
+    /**
+     * Code system.
+     */
+    system?: 'postcode';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'BR';
+    /**
+     * Code system.
+     */
+    system?: 'cep';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'IN';
+    /**
+     * Code system.
+     */
+    system?: 'pin';
+} | {
+    /**
+     * Country code.
+     */
+    country?: 'ZA';
+    /**
+     * Code system.
+     */
+    system?: 'postal_code';
+} | {
+    /**
+     * Country code.
+     */
+    country?: unknown;
+    /**
+     * Code system.
+     */
+    system?: 'postal_code' | 'custom';
+})) | {
+    /**
+     * Code system.
+     */
+    system: 'us_zip' | 'us_zip_plus_four' | 'gb_outward' | 'gb_full' | 'ca_fsa' | 'ca_full' | 'de_plz' | 'fr_code_postal' | 'au_postcode' | 'ch_plz' | 'at_plz';
+    /**
+     * Values in this system.
+     */
+    values: Array<string>;
+    [key: string]: unknown;
+}>;
+
 export type SaveBuyerRfpResponse = SaveBuyerRfpResponses[keyof SaveBuyerRfpResponses];
 
 export type SaveBuyerRfpResponses = {
@@ -27533,6 +28224,12 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
     budgetRange: SaveBuyerRfpSuccessBuyerRfpBudgetRange | null;
     channels: Array<string> | null;
     geo: SaveBuyerRfpSuccessBuyerRfpGeo | null;
+    /**
+     * AdCP targeting overlay as saved, with geo_value_labels. Null when none.
+     */
+    targetingOverlay: {
+        [key: string]: unknown;
+    } | null;
     window: SaveBuyerRfpSuccessBuyerRfpWindow | null;
     duplicatedFromRfpId: string | null;
     createdAt: string;
@@ -51629,7 +52326,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -52325,7 +53022,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -52898,7 +53595,7 @@ export type SearchData = {
          */
         filter?: {
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
         };
@@ -53102,7 +53799,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -54487,7 +55184,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -55871,7 +56568,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -56504,7 +57201,7 @@ export type SearchData = {
          */
         filter: {
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -56715,7 +57412,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -57577,7 +58274,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -58358,7 +59055,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -59053,7 +59750,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -59749,7 +60446,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -60445,7 +61142,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -61141,7 +61838,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, and buyer wholesale_product. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
