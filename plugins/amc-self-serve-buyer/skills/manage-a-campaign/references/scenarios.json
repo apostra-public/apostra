@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.8",
+  "skillVersion": "1.6.9",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -79,7 +79,7 @@
       "given": "The buyer asks which of their ads worked over the last year and which have worn out, for an advertiser with 14 months of Meta daily ad history across several campaigns, where one ad name ran as three creatives, some creatives are not in the Library, and the campaign has a return-on-spend goal.",
       "expect": [
         "The agent calls get_delivery with report campaign_creative_delivery, filters.advertiserId, one range of at most 731 days, rollup and sort set (roas, descending), follows nextCursor to the last page, and retrieves the Creative delivery by day page before answering.",
-        "It gives the ranking by creative with each creative_name as the label and a separate ranking by ad name labelled as by ad name, within one currency, and states the ranking metric and the goal each row is compared with.",
+        "It gives the ranking by creative with each ad named by its copy.headline first and its creative_name in brackets (a plain description from stored facts, never from the file name, when the creative has no headline), and a separate ranking by ad name labelled as by ad name, within one currency, and states the ranking metric and the goal each row is compared with.",
         "It explains each ranked ad from the server's verdict, range and goal_source: it says which ads beat the goal, which are too close to call and which fall below it, names the goal and whether it is the campaign's own or the account average, and gives the range. It does not work out a probability, range or average itself.",
         "It compares video and image only for creatives it read the format of with get, and says what share of spend has no format.",
         "It judges wear-out against each ad's own first week by the page's rule, leaves out ads that were already running when the history began or delivered fewer than 14 days, and says how many it left out and why.",
@@ -92,7 +92,7 @@
       "given": "The buyer asks \"how are my creatives doing?\" for one advertiser, on a host that draws MCP app pages.",
       "expect": [
         "The agent reads the advertiser's stored creative delivery, calls open_creative_library with the advertiser's advertiserId in the same turn, and answers in a few lines that point to the page instead of rebuilding the ranking as a long table.",
-        "It names each ad exactly as the report writes its creative_name, with any plainer description in brackets after the exact name.",
+        "It names each ad by its stored headline first, with the report's creative_name written exactly in brackets after it, and describes an ad with no headline in plain words from stored facts only, never from the file name.",
         "It says which dates its answer covers and that the page shows its own date range, and it writes ROAS, CPA, CTR or CPM out in full the first time with what the figure means, from the glossary."
       ]
     },
@@ -108,12 +108,12 @@
     {
       "id": "what-winners-share-with-by-theme",
       "title": "Say what the winning ads have in common from the by-theme view",
-      "given": "The buyer asks why their winning ads won, for an advertiser whose account has the by-theme view, where video beat still on return on spend (p_first_better 0.97, range above 1), the people comparison's range spans 1, shape came out with p_first_better 0.55, one confirmed label has three creatives, some creatives have no tags, and 22 campaigns in coverage.unread have no creative rows and none is history_pending. Each video and still value names its top_creative.",
+      "given": "The buyer asks why their winning ads won, for an advertiser whose account has the by-theme view, where video beat still on return on spend (p_first_better 0.97, range above 1), the people comparison's range spans 1, shape came out with p_first_better 0.55, one confirmed label has three creatives, some creatives have no tags, and 22 campaigns in coverage.unread have no creative rows and none is history_pending. Each video and still value names its top_creative. The top_creative of the video group has the headline \"Steinem. Gomez. 90 Others. One Book\"; the top_creative of the still group has no headline.",
       "expect": [
         "The agent calls get_delivery with report campaign_creative_delivery, rollup tag, one advertiser, campaign or Project filter and a range of at most 731 days, with no sort, minSpend, limit, cursor or compare, and retrieves the What your better ads have in common page before answering.",
         "It gives return on ad spend as dollars back for each $1 spent by group (\"about $3.30 back for every $1, against about $1.80\"), not as a ratio, and never writes \"ratio\", \"range\", \"resamples\", \"80%\" or a multiple such as 1.86×. It works out no figure itself.",
         "It says how sure the data is in words taken from p_first_better (\"very likely\" at 0.95 or more, \"likely\" from 0.9 to 0.95), and says in one line that the groups that came out about even (people, shape) did, without figures. It does not name a winner for the thin label.",
-        "It names one ad per group it describes, the group's top_creative, exactly as its creative_name is written, as the ad that spent the most. It names no ad that is not in the answer.",
+        "It names one ad per group it describes, the group's top_creative, as the one that spent the most: the video group's ad by its headline with its creative_name in brackets, and the still group's ad, which has no headline, in plain words from stored facts (for example \"a vertical still with a person in it\") with its creative_name in brackets. It names no ad that is not in the answer and never describes an ad from its file name.",
         "It ends with one next-step offer tied to what the better groups share, such as a new version of the top still ad as a video or with a person in it, says a test is how to find out and never says the change will work.",
         "It says which dates the answer covers, that video went with better results and did not cause them, and that conversions are the platform's own. It does not mention the unread campaigns, because none is history_pending."
       ]
