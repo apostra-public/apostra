@@ -26802,6 +26802,7 @@ class SaveProjectSuccessObject(TypedDict):
     lead: SaveProjectSuccessObjectLead
     attachments: list[SaveProjectSuccessObjectAttachmentsItemKindCampaign | SaveProjectSuccessObjectAttachmentsItemKindMediaBuy | SaveProjectSuccessObjectAttachmentsItemKindRfp | SaveProjectSuccessObjectAttachmentsItemKindMaterial | SaveProjectSuccessObjectAttachmentsItemKindConnection | SaveProjectSuccessObjectAttachmentsItemKindExchange | SaveProjectSuccessObjectAttachmentsItemKindCreative | SaveProjectSuccessObjectAttachmentsItemKindAudience | SaveProjectSuccessObjectAttachmentsItemKindCatalog]
     usedHere: NotRequired[SaveProjectSuccessObjectUsedHere]
+    plan: NotRequired[SaveProjectSuccessObjectPlanValue | None]
     bounds: SaveProjectSuccessObjectBounds | None
     pendingBounds: SaveProjectSuccessObjectPendingBounds | None
     state: Literal["draft", "active", "paused", "archived"]
@@ -27371,6 +27372,22 @@ class SaveProjectSuccessObjectPendingBoundsTargets(TypedDict):
 
 SaveProjectSuccessObjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
 
+class SaveProjectSuccessObjectPlanValue(TypedDict):
+    stepsDone: int
+    '\n    Plan steps that were done.\n    '
+    stepsTotal: int
+    '\n    Plan steps in the plan: those done and those still open.\n    '
+    next: SaveProjectSuccessObjectPlanValueNextValue | None
+    '\n    The next open step: soonest date first, undated last, then the one made first. Null when no step is open.\n    '
+
+class SaveProjectSuccessObjectPlanValueNextValue(TypedDict):
+    title: str
+    '\n    The step\'s title, written by a person or the Prime.\n    '
+    dueAt: str | None
+    '\n    The date it is planned for, as a calendar date; null when undated.\n    '
+    isOverdue: bool
+    '\n    Whether its date has passed.\n    '
+
 class SaveProjectSuccessObjectProgress(TypedDict):
     goal: SaveProjectSuccessObjectProgressGoalValue | None
     goalWithheld: Literal["no_delivery_goal", "mixed_units", "buy_not_judgeable", "fx_rate_unavailable", "currency_unavailable", "unavailable"] | None
@@ -27494,6 +27511,7 @@ class SaveProjectSuccessProject(TypedDict):
     lead: SaveProjectSuccessProjectLead
     attachments: list[SaveProjectSuccessProjectAttachmentsItemKindCampaign | SaveProjectSuccessProjectAttachmentsItemKindMediaBuy | SaveProjectSuccessProjectAttachmentsItemKindRfp | SaveProjectSuccessProjectAttachmentsItemKindMaterial | SaveProjectSuccessProjectAttachmentsItemKindConnection | SaveProjectSuccessProjectAttachmentsItemKindExchange | SaveProjectSuccessProjectAttachmentsItemKindCreative | SaveProjectSuccessProjectAttachmentsItemKindAudience | SaveProjectSuccessProjectAttachmentsItemKindCatalog]
     usedHere: NotRequired[SaveProjectSuccessProjectUsedHere]
+    plan: NotRequired[SaveProjectSuccessProjectPlanValue | None]
     bounds: SaveProjectSuccessProjectBounds | None
     pendingBounds: SaveProjectSuccessProjectPendingBounds | None
     state: Literal["draft", "active", "paused", "archived"]
@@ -28062,6 +28080,22 @@ class SaveProjectSuccessProjectPendingBoundsTargets(TypedDict):
     '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
 
 SaveProjectSuccessProjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
+
+class SaveProjectSuccessProjectPlanValue(TypedDict):
+    stepsDone: int
+    '\n    Plan steps that were done.\n    '
+    stepsTotal: int
+    '\n    Plan steps in the plan: those done and those still open.\n    '
+    next: SaveProjectSuccessProjectPlanValueNextValue | None
+    '\n    The next open step: soonest date first, undated last, then the one made first. Null when no step is open.\n    '
+
+class SaveProjectSuccessProjectPlanValueNextValue(TypedDict):
+    title: str
+    '\n    The step\'s title, written by a person or the Prime.\n    '
+    dueAt: str | None
+    '\n    The date it is planned for, as a calendar date; null when undated.\n    '
+    isOverdue: bool
+    '\n    Whether its date has passed.\n    '
 
 class SaveProjectSuccessProjectProgress(TypedDict):
     goal: SaveProjectSuccessProjectProgressGoalValue | None

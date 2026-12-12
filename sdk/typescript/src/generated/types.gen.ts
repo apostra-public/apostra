@@ -45708,6 +45708,33 @@ export type SaveProjectSuccessObject = {
         audiences: SaveProjectSuccessObjectUsedHereAudiences;
         catalogs: SaveProjectSuccessObjectUsedHereCatalogs;
     };
+    plan?: {
+        /**
+         * Plan steps that were done.
+         */
+        stepsDone: number;
+        /**
+         * Plan steps in the plan: those done and those still open.
+         */
+        stepsTotal: number;
+        /**
+         * The next open step: soonest date first, undated last, then the one made first. Null when no step is open.
+         */
+        next: {
+            /**
+             * The step's title, written by a person or the Prime.
+             */
+            title: string;
+            /**
+             * The date it is planned for, as a calendar date; null when undated.
+             */
+            dueAt: string | null;
+            /**
+             * Whether its date has passed.
+             */
+            isOverdue: boolean;
+        } | null;
+    } | null;
     bounds: SaveProjectSuccessObjectBounds | null;
     pendingBounds: SaveProjectSuccessObjectPendingBounds | null;
     state: 'draft' | 'active' | 'paused' | 'archived';
@@ -46640,6 +46667,33 @@ export type SaveProjectSuccessProject = {
         audiences: SaveProjectSuccessProjectUsedHereAudiences;
         catalogs: SaveProjectSuccessProjectUsedHereCatalogs;
     };
+    plan?: {
+        /**
+         * Plan steps that were done.
+         */
+        stepsDone: number;
+        /**
+         * Plan steps in the plan: those done and those still open.
+         */
+        stepsTotal: number;
+        /**
+         * The next open step: soonest date first, undated last, then the one made first. Null when no step is open.
+         */
+        next: {
+            /**
+             * The step's title, written by a person or the Prime.
+             */
+            title: string;
+            /**
+             * The date it is planned for, as a calendar date; null when undated.
+             */
+            dueAt: string | null;
+            /**
+             * Whether its date has passed.
+             */
+            isOverdue: boolean;
+        } | null;
+    } | null;
     bounds: SaveProjectSuccessProjectBounds | null;
     pendingBounds: SaveProjectSuccessProjectPendingBounds | null;
     state: 'draft' | 'active' | 'paused' | 'archived';
