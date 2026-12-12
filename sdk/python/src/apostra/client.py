@@ -717,11 +717,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveRfpResult], self._request_with_response("save_rfp", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_rfp_turn(self, input: models.SaveRfpTurnInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveRfpTurnResult:
-        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One of these per call; revise, endorse and attach a response with save_rfp."
+        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with save_rfp."
         return cast("models.SaveRfpTurnResult", self._request("save_rfp_turn", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_rfp_turn_with_response(self, input: models.SaveRfpTurnInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveRfpTurnResult]:
-        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One of these per call; revise, endorse and attach a response with save_rfp. Returns the data together with response headers and request ID."
+        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with save_rfp. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveRfpTurnResult], self._request_with_response("save_rfp_turn", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_seller(self, input: models.SaveSellerInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSellerResult:
@@ -1518,11 +1518,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveRfpResult], await self._request_with_response("save_rfp", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_rfp_turn(self, input: models.SaveRfpTurnInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveRfpTurnResult:
-        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One of these per call; revise, endorse and attach a response with save_rfp."
+        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with save_rfp."
         return cast("models.SaveRfpTurnResult", await self._request("save_rfp_turn", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_rfp_turn_with_response(self, input: models.SaveRfpTurnInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveRfpTurnResult]:
-        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One of these per call; revise, endorse and attach a response with save_rfp. Returns the data together with response headers and request ID."
+        "Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with save_rfp. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveRfpTurnResult], await self._request_with_response("save_rfp_turn", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_seller(self, input: models.SaveSellerInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSellerResult:

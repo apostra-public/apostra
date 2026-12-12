@@ -2273,6 +2273,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -3836,6 +3837,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -5374,6 +5376,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -6897,6 +6900,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -8421,6 +8425,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -9952,6 +9957,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -11476,6 +11482,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       not: {}
@@ -12882,6 +12889,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -14408,6 +14416,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -15938,6 +15947,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       not: {}
@@ -17347,6 +17357,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       not: {}
@@ -18750,6 +18761,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -20274,6 +20286,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -21804,6 +21817,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -23333,6 +23347,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -24862,6 +24877,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -26391,6 +26407,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -27920,6 +27937,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -29450,6 +29468,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       not: {}
@@ -30859,6 +30878,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       not: {}
@@ -32268,6 +32288,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       description: >-
@@ -33797,6 +33818,7 @@ paths:
                         - modular_source
                         - contract_conflict
                         - gam_cleanup
+                        - rfp_response
                         - plan_step
                     include:
                       not: {}
@@ -78232,11 +78254,13 @@ paths:
     post:
       operationId: save_rfp_turn
       summary: >-
-        Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One
-        of these per call; revise, endorse and attach a response with save_rfp.
+        Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or
+        decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with
+        save_rfp.
       description: >-
-        Change one RFP turn: release it, request or cancel a proposal file, append feedback, or record its outcome. One
-        of these per call; revise, endorse and attach a response with save_rfp.
+        Change one RFP turn: release it, request or cancel a proposal file, append feedback, record its outcome, or
+        decline or retry an unanswered request. One of these per call; revise, endorse and attach a response with
+        save_rfp.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -78403,6 +78427,19 @@ paths:
                           - value
                         additionalProperties: false
                   additionalProperties: false
+                declineReason:
+                  description: >-
+                    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write
+                    nothing private in it.
+                  maxLength: 1048576
+                  allOf:
+                    - pattern: ^\s*\S(?:[\s\S]{0,498}\S)?\s*$
+                    - $ref: '#/components/schemas/save_rfp_turn_request_p'
+                  type: string
+                retry:
+                  description: true has your proposal agent answer the unanswered request again.
+                  type: boolean
+                  const: true
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -78425,7 +78462,8 @@ paths:
               description: >-
                 Save RFP turn. clientRequestId, rfpId and turnId required, then exactly one of: released true;
                 representation (a proposal file); cancelRepresentationId; feedback (optionally with grade, ledBy,
-                commentary, or those alone); outcome. Feedback and outcome append to the turn.
+                commentary, or those alone); outcome; declineReason or retry on a request your agent could not answer
+                (see work_item rfp_response). Feedback and outcome append to the turn.
               allOf:
                 - oneOf:
                     - required:
@@ -78460,6 +78498,8 @@ paths:
                       - $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessReleased'
                       - $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessRepresentationSaved'
                       - $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessOutcomeSaved'
+                      - $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessDeclined'
+                      - $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessRetried'
                   error:
                     type: 'null'
                 required:
@@ -82574,8 +82614,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -82583,6 +82624,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -84737,8 +84779,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -84746,6 +84789,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -87768,8 +87812,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -87777,6 +87822,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -89932,8 +89978,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -89941,6 +89988,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -92078,8 +92126,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -92087,6 +92136,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -94233,8 +94283,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -94242,6 +94293,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -96386,8 +96438,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -96395,6 +96448,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -100317,8 +100371,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -100326,6 +100381,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -104212,8 +104268,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -104221,6 +104278,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -107253,8 +107311,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -107262,6 +107321,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -109415,8 +109475,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -109424,6 +109485,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -111574,8 +111636,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -111583,6 +111646,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -113733,8 +113797,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -113742,6 +113807,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -115893,8 +115959,9 @@ paths:
                           description: >-
                             For kind work_item: one queue. creative_review and media_buy_approval are approval
                             decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM
-                            order to archive or record as cleaned up; modular_source is follow-up work on a source and
-                            accepts the top-level sourceId.
+                            order to archive or record as cleaned up; rfp_response is a buyer request your agent could
+                            not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is
+                            follow-up work on a source and accepts the top-level sourceId.
                           type: string
                           enum:
                             - creative_review
@@ -115902,6 +115969,7 @@ paths:
                             - modular_source
                             - contract_conflict
                             - gam_cleanup
+                            - rfp_response
                             - plan_step
                         group:
                           description: 'For plan steps: needs_you, working or done.'
@@ -160534,6 +160602,28 @@ components:
         released:
           type: boolean
           const: true
+        delivery:
+          oneOf:
+            - type: object
+              properties:
+                status:
+                  type: string
+                  const: queued
+              required:
+                - status
+              additionalProperties: false
+            - type: object
+              properties:
+                status:
+                  type: string
+                  const: not_awaiting
+                reason:
+                  type: string
+                  const: already_settled
+              required:
+                - status
+                - reason
+              additionalProperties: false
         next:
           $ref: '#/components/schemas/save_rfp_success_SaveRfpSuccessReleasedNextRfp'
       required:
@@ -160861,6 +160951,8 @@ components:
         released:
           type: boolean
           const: true
+        delivery:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessReleasedDelivery'
         next:
           type: object
           properties:
@@ -160951,6 +161043,69 @@ components:
         - outcomeId
         - next
       additionalProperties: {}
+    save_rfp_turn_success_SaveRfpSuccessDeclined:
+      type: object
+      properties:
+        outcome:
+          type: string
+          const: declined
+        rfpId:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessDeclinedRfpId'
+        turnId:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessDeclinedTurnId'
+        idempotentReplay:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessDeclinedIdempotentReplay'
+        declined:
+          type: boolean
+          const: true
+        delivery:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessDeclinedDelivery'
+        next:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessDeclinedNextWorkItem'
+      required:
+        - outcome
+        - rfpId
+        - turnId
+        - idempotentReplay
+        - declined
+        - delivery
+        - next
+      additionalProperties: {}
+    save_rfp_turn_success_SaveRfpSuccessRetried:
+      type: object
+      properties:
+        outcome:
+          type: string
+          const: retried
+        rfpId:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessRetriedRfpId'
+        turnId:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessRetriedTurnId'
+        idempotentReplay:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessRetriedIdempotentReplay'
+        retried:
+          type: boolean
+          const: true
+        delivery:
+          type: object
+          properties:
+            status:
+              type: string
+              const: queued
+          required:
+            - status
+          additionalProperties: false
+        next:
+          $ref: '#/components/schemas/save_rfp_turn_success_SaveRfpSuccessRetriedNextWorkItem'
+      required:
+        - outcome
+        - rfpId
+        - turnId
+        - idempotentReplay
+        - retried
+        - delivery
+        - next
+      additionalProperties: {}
     save_rfp_turn_success_SaveRfpSuccessFeedbackSavedRfpId:
       type: string
     save_rfp_turn_success_SaveRfpSuccessFeedbackSavedTurnId:
@@ -160985,6 +161140,28 @@ components:
       type: string
     save_rfp_turn_success_SaveRfpSuccessReleasedIdempotentReplay:
       type: boolean
+    save_rfp_turn_success_SaveRfpSuccessReleasedDelivery:
+      oneOf:
+        - type: object
+          properties:
+            status:
+              type: string
+              const: queued
+          required:
+            - status
+          additionalProperties: false
+        - type: object
+          properties:
+            status:
+              type: string
+              const: not_awaiting
+            reason:
+              type: string
+              const: already_settled
+          required:
+            - status
+            - reason
+          additionalProperties: false
     save_rfp_turn_success_SaveRfpSuccessRepresentationSavedRfpId:
       type: string
     save_rfp_turn_success_SaveRfpSuccessRepresentationSavedTurnId:
@@ -161041,6 +161218,92 @@ components:
         - tool
         - arguments
       additionalProperties: {}
+    save_rfp_turn_success_SaveRfpSuccessDeclinedRfpId:
+      type: string
+    save_rfp_turn_success_SaveRfpSuccessDeclinedTurnId:
+      type: string
+    save_rfp_turn_success_SaveRfpSuccessDeclinedIdempotentReplay:
+      type: boolean
+    save_rfp_turn_success_SaveRfpSuccessDeclinedDelivery:
+      oneOf:
+        - type: object
+          properties:
+            status:
+              type: string
+              const: queued
+          required:
+            - status
+          additionalProperties: false
+        - type: object
+          properties:
+            status:
+              type: string
+              const: not_awaiting
+            reason:
+              type: string
+              const: already_settled
+          required:
+            - status
+            - reason
+          additionalProperties: false
+    save_rfp_turn_success_SaveRfpSuccessDeclinedNextWorkItem:
+      type: object
+      properties:
+        tool:
+          type: string
+          const: get
+        arguments:
+          type: object
+          properties:
+            kind:
+              type: string
+              const: work_item
+            workItemKind:
+              type: string
+              const: rfp_response
+            id:
+              type: string
+          required:
+            - kind
+            - workItemKind
+            - id
+          additionalProperties: false
+      required:
+        - tool
+        - arguments
+      additionalProperties: false
+    save_rfp_turn_success_SaveRfpSuccessRetriedRfpId:
+      type: string
+    save_rfp_turn_success_SaveRfpSuccessRetriedTurnId:
+      type: string
+    save_rfp_turn_success_SaveRfpSuccessRetriedIdempotentReplay:
+      type: boolean
+    save_rfp_turn_success_SaveRfpSuccessRetriedNextWorkItem:
+      type: object
+      properties:
+        tool:
+          type: string
+          const: get
+        arguments:
+          type: object
+          properties:
+            kind:
+              type: string
+              const: work_item
+            workItemKind:
+              type: string
+              const: rfp_response
+            id:
+              type: string
+          required:
+            - kind
+            - workItemKind
+            - id
+          additionalProperties: false
+      required:
+        - tool
+        - arguments
+      additionalProperties: false
     save_seller_request_SellerProposalAgentInput:
       type: object
       properties:
