@@ -16439,7 +16439,7 @@ class SaveBuyerRfpInputAnswer(TypedDict):
 
 class SaveBuyerRfpInputWindow(TypedDict):
     responseDeadline: NotRequired[str]
-    '\n    When responses are due: one hour to 30 days from opening. Defaults to 48 hours.\n    '
+    '\n    When responses are due: one hour to 30 days from opening. Omit it to keep the RFP open until you close it.\n    '
 
 class SaveBuyerRfpRequestBuyerRfpBudgetRange(TypedDict):
     min: NotRequired[SaveBuyerRfpRequestBuyerRfpBudgetRangeMin]
