@@ -421,11 +421,16 @@ class GenerateVariantsSuccessGalleryVariantsItem(TypedDict):
     preview: GenerateVariantsSuccessGalleryVariantsItemPreview
     briefMatch: NotRequired[GenerateVariantsSuccessGalleryVariantsItemBriefMatch]
     lockedProduct: NotRequired[GenerateVariantsSuccessGalleryVariantsItemLockedProduct]
+    heldBack: NotRequired[GenerateVariantsSuccessGalleryVariantsItemHeldBack]
 
 GenerateVariantsSuccessGalleryVariants: TypeAlias = "list[GenerateVariantsSuccessGalleryVariantsItem]"
 
 class GenerateVariantsSuccessGalleryVariantsItemBriefMatch(TypedDict):
     status: Literal["pass", "warn", "fail"]
+    detail: str
+
+class GenerateVariantsSuccessGalleryVariantsItemHeldBack(TypedDict):
+    reason: Literal["person_resembles_named_person", "product_text_changed", "check_unavailable"]
     detail: str
 
 class GenerateVariantsSuccessGalleryVariantsItemLockedProduct(TypedDict):
@@ -12387,11 +12392,16 @@ class OpenVariantGallerySuccessGalleryVariantsItem(TypedDict):
     preview: OpenVariantGallerySuccessGalleryVariantsItemPreview
     briefMatch: NotRequired[OpenVariantGallerySuccessGalleryVariantsItemBriefMatch]
     lockedProduct: NotRequired[OpenVariantGallerySuccessGalleryVariantsItemLockedProduct]
+    heldBack: NotRequired[OpenVariantGallerySuccessGalleryVariantsItemHeldBack]
 
 OpenVariantGallerySuccessGalleryVariants: TypeAlias = "list[OpenVariantGallerySuccessGalleryVariantsItem]"
 
 class OpenVariantGallerySuccessGalleryVariantsItemBriefMatch(TypedDict):
     status: Literal["pass", "warn", "fail"]
+    detail: str
+
+class OpenVariantGallerySuccessGalleryVariantsItemHeldBack(TypedDict):
+    reason: Literal["person_resembles_named_person", "product_text_changed", "check_unavailable"]
     detail: str
 
 class OpenVariantGallerySuccessGalleryVariantsItemLockedProduct(TypedDict):
@@ -21216,11 +21226,16 @@ class SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItem(TypedDict):
     preview: SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemPreview
     briefMatch: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemBriefMatch]
     lockedProduct: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemLockedProduct]
+    heldBack: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemHeldBack]
 
 SaveCreativeSessionSuccessCreativeSessionGalleryVariants: TypeAlias = "list[SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItem]"
 
 class SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemBriefMatch(TypedDict):
     status: Literal["pass", "warn", "fail"]
+    detail: str
+
+class SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemHeldBack(TypedDict):
+    reason: Literal["person_resembles_named_person", "product_text_changed", "check_unavailable"]
     detail: str
 
 class SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemLockedProduct(TypedDict):
