@@ -11916,8 +11916,13 @@ export type GetResponses = {
                         };
                     };
                     certification: {
-                        status: 'certified' | 'exempt' | 'beta' | 'not_certified';
+                        status: 'exempt' | 'beta' | null;
                         until: string | null;
+                        certifiedUseCases: Array<{
+                            useCaseId: string;
+                            route: 'brief' | 'wholesale';
+                            displayName: string;
+                        }>;
                         sentence: string | null;
                     } | null;
                     knownLimits: Array<string>;

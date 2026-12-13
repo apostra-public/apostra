@@ -36576,16 +36576,35 @@ paths:
                                         - type: object
                                           properties:
                                             status:
-                                              type: string
-                                              enum:
-                                                - certified
-                                                - exempt
-                                                - beta
-                                                - not_certified
+                                              anyOf:
+                                                - type: string
+                                                  enum:
+                                                    - exempt
+                                                    - beta
+                                                - type: 'null'
                                             until:
                                               type:
                                                 - string
                                                 - 'null'
+                                            certifiedUseCases:
+                                              type: array
+                                              items:
+                                                type: object
+                                                properties:
+                                                  useCaseId:
+                                                    type: string
+                                                  route:
+                                                    type: string
+                                                    enum:
+                                                      - brief
+                                                      - wholesale
+                                                  displayName:
+                                                    type: string
+                                                required:
+                                                  - useCaseId
+                                                  - route
+                                                  - displayName
+                                                additionalProperties: false
                                             sentence:
                                               type:
                                                 - string
@@ -36593,6 +36612,7 @@ paths:
                                           required:
                                             - status
                                             - until
+                                            - certifiedUseCases
                                             - sentence
                                           additionalProperties: false
                                         - type: 'null'
