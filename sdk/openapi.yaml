@@ -76252,13 +76252,13 @@ paths:
     post:
       operationId: save_project
       summary: >-
-        Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds,
-        autonomyPaused (stop; an admin resumes), isArchived (archive or restore), follow, canvas or canvasDraft. Wider
-        bounds return approval_required. reallocation_threshold is a currency amount.
+        Create a Buyer account's Project (omit id), or with id one change: details, one attach or detach,
+        parentProjectId, bounds, autonomyPaused (stop; admin resumes), isArchived (or restore), follow, canvas or
+        canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
       description: >-
-        Create a Buyer account's Project (omit id), or with id make one change: details, one attach or detach, bounds,
-        autonomyPaused (stop; an admin resumes), isArchived (archive or restore), follow, canvas or canvasDraft. Wider
-        bounds return approval_required. reallocation_threshold is a currency amount.
+        Create a Buyer account's Project (omit id), or with id one change: details, one attach or detach,
+        parentProjectId, bounds, autonomyPaused (stop; admin resumes), isArchived (or restore), follow, canvas or
+        canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -76315,6 +76315,14 @@ paths:
                     on an empty account-level Project. Then fixed.
                   $ref: '#/components/schemas/save_project_request_AdvertiserId'
                   type: string
+                parentProjectId:
+                  description: >-
+                    The Project this one is part of: another Project of the same organisation that you can read, and not
+                    itself or one of its own parts. null clears it. With an id, send it alone.
+                  anyOf:
+                    - type: string
+                      pattern: ^prj_[0-9a-f]{24}$
+                    - type: 'null'
                 sessionId:
                   description: >-
                     Create only: an existing active, shared chat of yours that becomes the Project's conversation, once.
@@ -83099,6 +83107,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -85264,6 +85279,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -88297,6 +88319,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -90452,6 +90481,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -92605,6 +92641,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -94757,6 +94800,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -96917,6 +96967,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -100856,6 +100913,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -104753,6 +104817,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -107796,6 +107867,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -109960,6 +110038,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -112121,6 +112206,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -114282,6 +114374,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -116444,6 +116543,13 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        parentProjectId:
+                          description: >-
+                            For kind project: keeps the Projects of this account that are part of the Project with this
+                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            organisation. Lists and grouped counts both take it.
+                          type: string
+                          pattern: ^prj_[0-9a-f]{24}$
                         deskKey:
                           description: >-
                             For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
@@ -154938,6 +155044,29 @@ components:
                 - name
               additionalProperties: false
             - type: 'null'
+        parentProject:
+          default: null
+          anyOf:
+            - type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+                  maxLength: 200
+                accountId:
+                  type: integer
+                  exclusiveMinimum: 0
+                  maximum: 9007199254740991
+                url:
+                  type: string
+              required:
+                - id
+                - name
+                - accountId
+                - url
+              additionalProperties: false
+            - type: 'null'
         sessionId:
           type: string
         sourceSessionId:
@@ -155949,6 +156078,7 @@ components:
         - createdBy
         - advertiserId
         - advertiser
+        - parentProject
         - sessionId
         - sourceSessionId
         - objectives
@@ -156018,6 +156148,29 @@ components:
               required:
                 - id
                 - name
+              additionalProperties: false
+            - type: 'null'
+        parentProject:
+          default: null
+          anyOf:
+            - type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+                  maxLength: 200
+                accountId:
+                  type: integer
+                  exclusiveMinimum: 0
+                  maximum: 9007199254740991
+                url:
+                  type: string
+              required:
+                - id
+                - name
+                - accountId
+                - url
               additionalProperties: false
             - type: 'null'
         sessionId:
@@ -157031,6 +157184,7 @@ components:
         - createdBy
         - advertiserId
         - advertiser
+        - parentProject
         - sessionId
         - sourceSessionId
         - objectives
