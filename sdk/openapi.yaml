@@ -2692,6 +2692,109 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    reportingStatusRequest:
+                      description: >-
+                        For a buyer media_buy with reporting_status included: read the bound seller's AdCP reporting
+                        status with this view and pagination cursor.
+                      type: object
+                      properties:
+                        adcp_version:
+                          type: string
+                          pattern: ^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?)?$
+                        adcp_major_version:
+                          type: integer
+                          minimum: 1
+                          maximum: 99
+                        view:
+                          anyOf:
+                            - type: string
+                              const: summary
+                            - type: string
+                              const: periods
+                            - type: string
+                              const: revision
+                        delivery_config_ids:
+                          maxItems: 16
+                          type: array
+                          items:
+                            type: string
+                        feed_purposes:
+                          maxItems: 32
+                          type: array
+                          items:
+                            anyOf:
+                              - type: string
+                                const: pacing
+                              - type: string
+                                const: analytics
+                              - type: string
+                                const: billing
+                        period:
+                          type: object
+                          properties:
+                            start:
+                              type: string
+                            end:
+                              type: string
+                          required:
+                            - start
+                            - end
+                          additionalProperties: {}
+                        health:
+                          maxItems: 32
+                          type: array
+                          items:
+                            anyOf:
+                              - type: string
+                                const: healthy
+                              - type: string
+                                const: waiting
+                              - type: string
+                                const: delayed
+                              - type: string
+                                const: action_required
+                              - type: string
+                                const: complete
+                        finality:
+                          maxItems: 32
+                          type: array
+                          items:
+                            anyOf:
+                              - type: string
+                                const: snapshot
+                              - type: string
+                                const: official
+                        reporting_revision_id:
+                          type: string
+                          minLength: 1
+                          maxLength: 255
+                          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                        changes_after:
+                          type: string
+                          minLength: 1
+                          maxLength: 2048
+                        pagination:
+                          type: object
+                          properties:
+                            max_results:
+                              type: integer
+                              minimum: 1
+                              maximum: 100
+                            cursor:
+                              type: string
+                          additionalProperties: {}
+                        context:
+                          type: object
+                          properties: {}
+                          additionalProperties: {}
+                        ext:
+                          type: object
+                          propertyNames:
+                            type: string
+                          additionalProperties: {}
+                      required:
+                        - view
+                      additionalProperties: false
                   required:
                     - kind
                     - id
@@ -3148,6 +3251,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -4715,6 +4834,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -6252,6 +6387,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -7777,6 +7928,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -9300,6 +9467,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -10835,6 +11018,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -12238,6 +12437,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -13767,6 +13982,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -15292,6 +15523,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -16704,6 +16951,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -18112,6 +18375,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -19639,6 +19918,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -21162,6 +21457,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -22694,6 +23005,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -24222,6 +24549,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -25754,6 +26097,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -27282,6 +27641,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -28815,6 +29190,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -30225,6 +30616,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -31633,6 +32040,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -33165,6 +33588,22 @@ paths:
                           - kind
                     - if:
                         required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
                           - advertiserId
                       then:
                         properties:
@@ -34573,6 +35012,22 @@ paths:
                             const: media_buy
                         required:
                           - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
                     - if:
                         required:
                           - advertiserId
@@ -37424,25 +37879,9 @@ paths:
                                       minimum: -9007199254740991
                                       maximum: 9007199254740991
                                     feed_purpose:
-                                      anyOf:
-                                        - type: string
-                                          const: pacing
-                                        - type: string
-                                          const: analytics
-                                        - type: string
-                                          const: billing
+                                      $ref: '#/components/schemas/get_success_ReportingStatusObligationsItemFeedPurpose'
                                     health:
-                                      anyOf:
-                                        - type: string
-                                          const: healthy
-                                        - type: string
-                                          const: waiting
-                                        - type: string
-                                          const: delayed
-                                        - type: string
-                                          const: action_required
-                                        - type: string
-                                          const: complete
+                                      $ref: '#/components/schemas/get_success_ReportingStatusObligationsItemHealth'
                                     issue_ids:
                                       type: array
                                       items:
@@ -37463,6 +37902,8 @@ paths:
                               - obligations
                               - obligationsOmitted
                             additionalProperties: false
+                          sellerReportingStatus:
+                            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatus'
                           operationDetails:
                             type: array
                             items:
@@ -120880,17 +121321,9 @@ components:
       type: object
       properties:
         code:
-          type: string
-          minLength: 1
-          maxLength: 64
+          $ref: '#/components/schemas/get_success_CampaignCancelSellerErrorCode'
         recovery:
-          anyOf:
-            - type: string
-              const: transient
-            - type: string
-              const: correctable
-            - type: string
-              const: terminal
+          $ref: '#/components/schemas/get_success_CampaignCancelSellerErrorRecovery'
       additionalProperties: false
       description: >-
         The structured part of the error the seller refused the cancel with, in AdCP's own field names: `code` (a
@@ -121991,6 +122424,1274 @@ components:
         - upper
         - halfWidth
       additionalProperties: false
+    get_success_SellerAdcpReportingStatus:
+      allOf:
+        - type: object
+          properties:
+            adcp_version:
+              type: string
+              pattern: ^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?)?$
+            adcp_major_version:
+              type: integer
+              minimum: 1
+              maximum: 99
+            context_id:
+              type: string
+            context:
+              $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusContext'
+            task_id:
+              type: string
+              minLength: 1
+            status:
+              anyOf:
+                - type: string
+                  const: submitted
+                - type: string
+                  const: working
+                - type: string
+                  const: input-required
+                - type: string
+                  const: completed
+                - type: string
+                  const: canceled
+                - type: string
+                  const: failed
+                - type: string
+                  const: rejected
+                - type: string
+                  const: auth-required
+                - type: string
+                  const: unknown
+            message:
+              type: string
+              maxLength: 2000
+            timestamp:
+              type: string
+            replayed:
+              type: boolean
+            adcp_error:
+              $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusAdcpError'
+            push_notification_config:
+              type: object
+              properties:
+                url:
+                  type: string
+                operation_id:
+                  type: string
+                  minLength: 1
+                  maxLength: 255
+                  pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                token:
+                  type: string
+                  minLength: 16
+                  maxLength: 4096
+                authentication:
+                  type: object
+                  properties:
+                    schemes:
+                      type: array
+                      prefixItems:
+                        - anyOf:
+                            - type: string
+                              const: Bearer
+                            - type: string
+                              const: HMAC-SHA256
+                      items:
+                        not: {}
+                      minItems: 1
+                      maxItems: 1
+                    credentials:
+                      type: string
+                      minLength: 32
+                  required:
+                    - schemes
+                    - credentials
+                  additionalProperties: {}
+                signing_profile:
+                  anyOf:
+                    - type: string
+                      const: adcp/webhook-signing/v1
+                    - type: string
+                      const: web-bot-auth
+              required:
+                - url
+              additionalProperties: {}
+            governance_context:
+              type: string
+              minLength: 1
+              maxLength: 4096
+              pattern: ^[\x20-\x7E]+$
+            payload:
+              type: object
+              properties: {}
+              additionalProperties: {}
+            view:
+              anyOf:
+                - type: string
+                  const: summary
+                - type: string
+                  const: periods
+                - type: string
+                  const: revision
+            ledger_snapshot_id:
+              type: string
+              minLength: 1
+              maxLength: 255
+            ledger_as_of:
+              type: string
+            changes_checkpoint:
+              type: string
+              minLength: 1
+              maxLength: 2048
+            account_id:
+              type: string
+              minLength: 1
+              maxLength: 255
+            scope:
+              type: object
+              properties:
+                period_start:
+                  type: string
+                period_end:
+                  type: string
+                scope_closed:
+                  type: boolean
+                media_buy_ids:
+                  maxItems: 1000
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusScopeMediaBuyIdsItem'
+                all_accessible_media_buys:
+                  type: boolean
+                delivery_config_generations:
+                  maxItems: 1000
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      delivery_config_id:
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                      delivery_config_version:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      feed_purpose:
+                        $ref: >-
+                          #/components/schemas/get_success_SellerAdcpReportingStatusScopeDeliveryConfigGenerationsItemFeedPurpose
+                      offering_id:
+                        type: string
+                        minLength: 1
+                        maxLength: 128
+                        pattern: ^[A-Za-z0-9_.:-]{1,128}$
+                    required:
+                      - delivery_config_id
+                      - delivery_config_version
+                      - feed_purpose
+                    additionalProperties: {}
+                feed_purposes:
+                  maxItems: 32
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusScopeFeedPurposesItem'
+                finality:
+                  maxItems: 32
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusScopeFinalityItem'
+                ledger_retained_from:
+                  type: string
+                coverage_complete:
+                  type: boolean
+              required:
+                - period_start
+                - period_end
+                - scope_closed
+                - all_accessible_media_buys
+                - delivery_config_generations
+                - feed_purposes
+                - finality
+                - ledger_retained_from
+                - coverage_complete
+              additionalProperties: {}
+            health:
+              $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusHealth'
+            coverage:
+              $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverage'
+            data_through:
+              type:
+                - string
+                - 'null'
+            next_expected_at:
+              type: string
+            obligation_counts:
+              type: object
+              properties:
+                total:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                waiting:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                healthy:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                delayed:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                action_required:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                complete:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                consumer_status_pending:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+              required:
+                - total
+                - waiting
+                - healthy
+                - delayed
+                - action_required
+                - complete
+              additionalProperties: {}
+            issues:
+              maxItems: 100
+              type: array
+              items:
+                $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusIssuesItem'
+            periods:
+              maxItems: 1000
+              type: array
+              items:
+                type: object
+                properties:
+                  reporting_obligation_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  delivery_config_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[A-Za-z0-9_.:-]{1,64}$
+                  delivery_config_version:
+                    type: integer
+                    minimum: 1
+                    maximum: 9007199254740991
+                  report_definition_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  offering_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 128
+                    pattern: ^[A-Za-z0-9_.:-]{1,128}$
+                  feed_purpose:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemFeedPurpose'
+                  stub:
+                    type: boolean
+                    const: true
+                  reporting_profile:
+                    type: string
+                    minLength: 1
+                    maxLength: 128
+                  account_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                  media_buy_ids:
+                    maxItems: 1000
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemMediaBuyIdsItem'
+                  scope_resolved_at:
+                    type: string
+                  coverage:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverage'
+                  period:
+                    type: object
+                    properties:
+                      start:
+                        type: string
+                      end:
+                        type: string
+                      source_timezone:
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                    required:
+                      - start
+                      - end
+                      - source_timezone
+                    additionalProperties: {}
+                  expected_at:
+                    type: string
+                  schedule:
+                    type: object
+                    properties:
+                      period_duration:
+                        type: string
+                      alignment:
+                        anyOf:
+                          - type: string
+                            const: utc
+                          - type: string
+                            const: account_timezone
+                          - type: string
+                            const: source_timezone
+                          - type: string
+                            const: billing_cycle
+                      period_anchor:
+                        type: string
+                      period_timezone:
+                        type: string
+                        minLength: 1
+                        maxLength: 255
+                      delivery_sla:
+                        type: string
+                        maxLength: 255
+                        pattern: ^P(?=\d|T)(?=.*\d)(?:\d+Y)?(?:\d+M)?(?:\d+D)?(?:T(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+S)?)?$
+                    required:
+                      - period_duration
+                      - alignment
+                      - delivery_sla
+                    additionalProperties: {}
+                  destination_ref:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                  required_finality:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemRequiredFinality'
+                  reconciliation_mode:
+                    anyOf:
+                      - type: string
+                        const: delivery_only
+                      - type: string
+                        const: consumer_receipt
+                  reconciliation_status:
+                    anyOf:
+                      - type: string
+                        const: not_required
+                      - type: string
+                        const: pending
+                      - type: string
+                        const: accepted
+                      - type: string
+                        const: rejected
+                  health:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemHealth'
+                  production_status:
+                    anyOf:
+                      - type: string
+                        const: not_due
+                      - type: string
+                        const: pending
+                      - type: string
+                        const: published
+                      - type: string
+                        const: failed
+                  revision_count:
+                    type: number
+                  consumer_status_count:
+                    type: number
+                  current_consumer_status_id:
+                    type: string
+                    minLength: 16
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                  adjustment_count:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  materialization_count:
+                    type: number
+                  successful_materialization_count:
+                    type: number
+                  receipt_count:
+                    type: number
+                  accepted_receipt_count:
+                    type: number
+                  adjustment_receipt_count:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  accepted_adjustment_receipt_count:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  pending_adjustment_count:
+                    type: number
+                  issues:
+                    maxItems: 100
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemIssuesItem'
+                  resource_retained_until:
+                    type: string
+                required:
+                  - reporting_obligation_id
+                  - delivery_config_id
+                  - delivery_config_version
+                  - report_definition_id
+                  - feed_purpose
+                  - reporting_profile
+                  - account_id
+                  - media_buy_ids
+                  - scope_resolved_at
+                  - coverage
+                  - period
+                  - expected_at
+                  - schedule
+                  - required_finality
+                  - reconciliation_mode
+                  - reconciliation_status
+                  - health
+                  - production_status
+                  - revision_count
+                  - issues
+                additionalProperties: {}
+            revisions:
+              maxItems: 1000
+              type: array
+              items:
+                $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItem'
+            adjustments:
+              maxItems: 1000
+              type: array
+              items:
+                type: object
+                properties:
+                  reporting_adjustment_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  adjusts_reporting_revision_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  reason_code:
+                    anyOf:
+                      - type: string
+                        const: invalid_traffic
+                      - type: string
+                        const: late_attribution
+                      - type: string
+                        const: source_correction
+                      - type: string
+                        const: mapping_correction
+                      - type: string
+                        const: commercial_adjustment
+                      - type: string
+                        const: other
+                  reason_detail:
+                    type: string
+                    minLength: 1
+                    maxLength: 1024
+                  accounting_period:
+                    type: object
+                    properties:
+                      start:
+                        type: string
+                      end:
+                        type: string
+                    required:
+                      - start
+                      - end
+                    additionalProperties: {}
+                  control_total_deltas:
+                    minItems: 1
+                    maxItems: 100
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItem'
+                  canonical_adjustment_sha256:
+                    type: string
+                    pattern: ^[A-Fa-f0-9]{64}$
+                  correction_observed_at:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                  - reporting_adjustment_id
+                  - adjusts_reporting_revision_id
+                  - reason_code
+                  - accounting_period
+                  - control_total_deltas
+                  - correction_observed_at
+                  - created_at
+                additionalProperties: {}
+            consumer_statuses:
+              maxItems: 1000
+              type: array
+              items:
+                type: object
+                properties:
+                  reporting_status_id:
+                    type: string
+                    minLength: 16
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                  supersedes_reporting_status_id:
+                    type: string
+                    minLength: 16
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                  delivery_config_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[A-Za-z0-9_.:-]{1,64}$
+                  delivery_config_version:
+                    type: integer
+                    minimum: 1
+                    maximum: 9007199254740991
+                  report_definition_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  offering_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 128
+                    pattern: ^[A-Za-z0-9_.:-]{1,128}$
+                  period:
+                    type: object
+                    properties:
+                      start:
+                        type: string
+                      end:
+                        type: string
+                      source_timezone:
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                    required:
+                      - start
+                      - end
+                      - source_timezone
+                    additionalProperties: {}
+                  reporting_obligation_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  reporting_revision_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  observed_revision_content_sha256:
+                    type: string
+                    pattern: ^[A-Fa-f0-9]{64}$
+                  consumer_status:
+                    anyOf:
+                      - type: string
+                        const: received
+                      - type: string
+                        const: obligation_missing
+                      - type: string
+                        const: revision_missing
+                      - type: string
+                        const: unreadable
+                      - type: string
+                        const: content_mismatch
+                  status_as_of:
+                    type: string
+                  mismatch_code:
+                    anyOf:
+                      - type: string
+                        const: scope_media_buy_missing
+                      - type: string
+                        const: coverage_short
+                      - type: string
+                        const: metric_missing
+                      - type: string
+                        const: schema_nonconformant
+                      - type: string
+                        const: currency_mismatch
+                      - type: string
+                        const: period_mismatch
+                  failure_code:
+                    anyOf:
+                      - type: string
+                        const: access_denied
+                      - type: string
+                        const: resource_not_found
+                      - type: string
+                        const: integrity_mismatch
+                      - type: string
+                        const: reader_incompatible
+                      - type: string
+                        const: transport_failed
+                  consumer_commit_ref:
+                    type: string
+                    minLength: 1
+                    maxLength: 512
+                    pattern: ^[A-Za-z0-9_.:-]{1,512}$
+                  seller_ledger_snapshot_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                  seller_ledger_as_of:
+                    type: string
+                  recorded_at:
+                    type: string
+                required:
+                  - reporting_status_id
+                  - delivery_config_id
+                  - delivery_config_version
+                  - report_definition_id
+                  - period
+                  - consumer_status
+                  - status_as_of
+                additionalProperties: {}
+            adjustment_receipts:
+              maxItems: 1000
+              type: array
+              items:
+                type: object
+                properties:
+                  reporting_receipt_id:
+                    type: string
+                    minLength: 16
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                  reporting_adjustment_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  adjusts_reporting_revision_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  supersedes_reporting_receipt_id:
+                    type: string
+                    minLength: 16
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                  status:
+                    anyOf:
+                      - type: string
+                        const: accepted
+                      - type: string
+                        const: rejected
+                  observed_adjustment_sha256:
+                    type: string
+                    pattern: ^[A-Fa-f0-9]{64}$
+                  rejection_codes:
+                    minItems: 1
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: string
+                  observed_at:
+                    type: string
+                  received_at:
+                    type: string
+                required:
+                  - reporting_receipt_id
+                  - reporting_adjustment_id
+                  - adjusts_reporting_revision_id
+                  - status
+                  - observed_adjustment_sha256
+                  - observed_at
+                additionalProperties: {}
+            pagination:
+              type: object
+              properties:
+                has_more:
+                  type: boolean
+                cursor:
+                  type: string
+                total_count:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+              required:
+                - has_more
+              additionalProperties: {}
+            revision:
+              $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevision'
+            materializations:
+              maxItems: 1000
+              type: array
+              items:
+                type: object
+                properties:
+                  reporting_materialization_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  reporting_revision_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  reporting_obligation_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  delivery_config_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[A-Za-z0-9_.:-]{1,64}$
+                  delivery_config_version:
+                    type: integer
+                    minimum: 1
+                    maximum: 9007199254740991
+                  destination_ref:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                  feed_purpose:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemFeedPurpose'
+                  method:
+                    anyOf:
+                      - type: string
+                        const: file_transfer
+                      - type: string
+                        const: dataset_share
+                      - type: string
+                        const: warehouse_materialization
+                  transport:
+                    type: string
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[a-z][a-z0-9_.-]*$
+                  attempt:
+                    type: integer
+                    minimum: 1
+                    maximum: 9007199254740991
+                  status:
+                    anyOf:
+                      - type: string
+                        const: pending
+                      - type: string
+                        const: available
+                      - type: string
+                        const: delivered
+                      - type: string
+                        const: failed
+                  ready_at:
+                    type: string
+                  failed_at:
+                    type: string
+                  failure_code:
+                    type: string
+                    minLength: 1
+                    maxLength: 128
+                    pattern: ^[A-Z][A-Z0-9_]*$
+                  resource:
+                    type: object
+                    properties:
+                      resource_ref:
+                        type: string
+                        minLength: 1
+                        maxLength: 255
+                        pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                      kind:
+                        anyOf:
+                          - type: string
+                            const: manifest
+                          - type: string
+                            const: dataset
+                          - type: string
+                            const: warehouse_relation
+                      location:
+                        type: string
+                        minLength: 1
+                        maxLength: 2048
+                      native_version_ref:
+                        $ref: >-
+                          #/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemResourceNativeVersionRef
+                      manifest_version:
+                        type: string
+                        const: '1.0'
+                      manifest_sha256:
+                        type: string
+                        pattern: ^[A-Fa-f0-9]{64}$
+                      immutability:
+                        anyOf:
+                          - type: string
+                            const: immutable_location
+                          - type: string
+                            const: native_version
+                      expires_at:
+                        type: string
+                      reader_compatibility:
+                        maxItems: 100
+                        type: array
+                        items:
+                          type: string
+                          minLength: 1
+                          maxLength: 128
+                    required:
+                      - resource_ref
+                      - kind
+                      - location
+                      - immutability
+                      - expires_at
+                    additionalProperties: {}
+                  verification:
+                    type: object
+                    properties:
+                      verified_at:
+                        type: string
+                      verification_path:
+                        anyOf:
+                          - type: string
+                            const: producer
+                          - type: string
+                            const: representative_consumer
+                          - type: string
+                            const: destination
+                      verification_profile:
+                        $ref: >-
+                          #/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemVerificationVerificationProfile
+                      row_count:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                      control_totals:
+                        maxItems: 100
+                        type: array
+                        items:
+                          $ref: >-
+                            #/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItem
+                      canonical_content_digest:
+                        $ref: >-
+                          #/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemVerificationCanonicalContentDigest
+                      physical_checksums:
+                        minItems: 1
+                        maxItems: 100
+                        type: array
+                        items:
+                          anyOf:
+                            - type: object
+                              properties:
+                                object_ref:
+                                  $ref: >-
+                                    #/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef
+                                algorithm:
+                                  type: string
+                                  const: sha256
+                                value:
+                                  type: string
+                              required:
+                                - object_ref
+                                - algorithm
+                                - value
+                              additionalProperties: {}
+                            - type: object
+                              properties:
+                                object_ref:
+                                  $ref: >-
+                                    #/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef
+                                algorithm:
+                                  type: string
+                                  const: sha512
+                                value:
+                                  type: string
+                              required:
+                                - object_ref
+                                - algorithm
+                                - value
+                              additionalProperties: {}
+                      native_commit_evidence:
+                        type: object
+                        properties:
+                          native_version_ref:
+                            $ref: >-
+                              #/components/schemas/get_success_SellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidenceNativeVersionRef
+                          observed_through:
+                            anyOf:
+                              - type: string
+                                const: representative_consumer
+                              - type: string
+                                const: destination
+                        required:
+                          - native_version_ref
+                          - observed_through
+                        additionalProperties: {}
+                    required:
+                      - verified_at
+                      - verification_path
+                      - verification_profile
+                      - row_count
+                      - control_totals
+                    additionalProperties: {}
+                  created_at:
+                    type: string
+                required:
+                  - reporting_materialization_id
+                  - reporting_revision_id
+                  - reporting_obligation_id
+                  - delivery_config_id
+                  - delivery_config_version
+                  - destination_ref
+                  - feed_purpose
+                  - method
+                  - attempt
+                  - status
+                  - created_at
+                additionalProperties: {}
+            receipts:
+              maxItems: 1000
+              type: array
+              items:
+                type: object
+                properties:
+                  reporting_receipt_id:
+                    type: string
+                    minLength: 16
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                  reporting_obligation_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  reporting_revision_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  reporting_materialization_id:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                  supersedes_reporting_receipt_id:
+                    type: string
+                    minLength: 16
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                  status:
+                    anyOf:
+                      - type: string
+                        const: accepted
+                      - type: string
+                        const: rejected
+                  verification_profile:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusReceiptsItemVerificationProfile'
+                  observed_row_count:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  observed_control_totals:
+                    maxItems: 100
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusReceiptsItemObservedControlTotalsItem'
+                  observed_canonical_content_digest:
+                    $ref: >-
+                      #/components/schemas/get_success_SellerAdcpReportingStatusReceiptsItemObservedCanonicalContentDigest
+                  observed_manifest_sha256:
+                    type: string
+                    pattern: ^[A-Fa-f0-9]{64}$
+                  observed_native_version_ref:
+                    $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusReceiptsItemObservedNativeVersionRef'
+                  consumer_commit_ref:
+                    type: string
+                    minLength: 1
+                    maxLength: 512
+                  rejection_codes:
+                    minItems: 1
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: string
+                  observed_at:
+                    type: string
+                  received_at:
+                    type: string
+                required:
+                  - reporting_receipt_id
+                  - reporting_obligation_id
+                  - reporting_revision_id
+                  - reporting_materialization_id
+                  - status
+                  - verification_profile
+                  - observed_row_count
+                  - observed_control_totals
+                  - observed_at
+                additionalProperties: {}
+            subscription_coverage:
+              maxItems: 1000
+              type: array
+              items:
+                type: object
+                properties:
+                  subscription_id:
+                    type: string
+                  subscription_version:
+                    type: integer
+                    minimum: 1
+                    maximum: 9007199254740991
+                  status:
+                    anyOf:
+                      - type: string
+                        const: active
+                      - type: string
+                        const: excluded
+                      - type: string
+                        const: action_required
+                      - type: string
+                        const: inactive
+                  deactivated_at:
+                    type: string
+                  pending_action:
+                    type: object
+                    properties:
+                      waiting_on:
+                        anyOf:
+                          - type: string
+                            const: seller
+                          - type: string
+                            const: buyer
+                      kind:
+                        anyOf:
+                          - type: string
+                            const: review
+                          - type: string
+                            const: sign_up
+                          - type: string
+                            const: accept_terms
+                          - type: string
+                            const: credit_application
+                          - type: string
+                            const: add_payment
+                          - type: string
+                            const: grant
+                          - type: string
+                            const: connect_credentials
+                      url:
+                        type: string
+                        pattern: ^https:\/\/
+                      message:
+                        type: string
+                        maxLength: 1000
+                      expires_at:
+                        type: string
+                    required:
+                      - waiting_on
+                      - kind
+                      - message
+                    additionalProperties: {}
+                  excluded:
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: object
+                      properties: {}
+                      additionalProperties: {}
+                  timezone_cutovers:
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        offering_id:
+                          type: string
+                          minLength: 1
+                          maxLength: 255
+                        previous_timezone:
+                          type: string
+                          minLength: 1
+                          maxLength: 255
+                        effective_at:
+                          type: string
+                        timezone:
+                          type: string
+                          minLength: 1
+                          maxLength: 255
+                      required:
+                        - effective_at
+                        - timezone
+                      additionalProperties: {}
+                  gaps:
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        offering_id:
+                          type: string
+                          minLength: 1
+                          maxLength: 255
+                        from:
+                          type: string
+                        until:
+                          type: string
+                        reason:
+                          type: string
+                          const: unauthorized
+                      required:
+                        - from
+                        - until
+                        - reason
+                      additionalProperties: {}
+                required:
+                  - subscription_id
+                  - subscription_version
+                  - status
+                  - excluded
+                additionalProperties: {}
+            errors:
+              maxItems: 100
+              type: array
+              items:
+                $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusErrorsItem'
+            ext:
+              $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusExt'
+          required:
+            - status
+          additionalProperties: {}
+        - anyOf:
+            - anyOf:
+                - type: object
+                  properties:
+                    view:
+                      type: string
+                      const: summary
+                  required:
+                    - view
+                  additionalProperties: {}
+                - type: object
+                  properties:
+                    view:
+                      type: string
+                      const: periods
+                    pagination:
+                      type: object
+                      properties: {}
+                      additionalProperties: {}
+                  required:
+                    - view
+                    - pagination
+                  additionalProperties: {}
+                - type: object
+                  properties:
+                    view:
+                      type: string
+                      const: revision
+                    pagination:
+                      type: object
+                      properties: {}
+                      additionalProperties: {}
+                  required:
+                    - view
+                    - pagination
+                  additionalProperties: {}
+            - anyOf:
+                - type: object
+                  properties:
+                    status:
+                      type: string
+                      const: failed
+                    view:
+                      anyOf:
+                        - type: string
+                          const: summary
+                        - type: string
+                          const: periods
+                        - type: string
+                          const: revision
+                    failure_kind:
+                      type: string
+                      const: lookup_unavailable
+                    context:
+                      $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusContext'
+                    message:
+                      type: string
+                      const: Reporting status resource is unavailable.
+                    adcp_error:
+                      type: object
+                      properties:
+                        code:
+                          type: string
+                          const: NOT_FOUND
+                        message:
+                          type: string
+                          const: Reporting status resource is unavailable.
+                      required:
+                        - code
+                        - message
+                      additionalProperties: {}
+                    errors:
+                      maxItems: 1
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          code:
+                            type: string
+                            const: NOT_FOUND
+                          message:
+                            type: string
+                            const: Reporting status resource is unavailable.
+                        required:
+                          - code
+                          - message
+                        additionalProperties: {}
+                  required:
+                    - status
+                    - view
+                    - failure_kind
+                    - errors
+                  additionalProperties: {}
+                - type: object
+                  properties:
+                    status:
+                      type: string
+                      const: failed
+                    view:
+                      anyOf:
+                        - type: string
+                          const: summary
+                        - type: string
+                          const: periods
+                        - type: string
+                          const: revision
+                    failure_kind:
+                      type: string
+                      const: operational
+                    context:
+                      $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusContext'
+                    errors:
+                      maxItems: 100
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusErrorsItem'
+                  required:
+                    - status
+                    - view
+                    - failure_kind
+                    - errors
+                  additionalProperties: {}
+          description: Must also satisfy at least one of these alternatives.
+      description: The bound seller's validated AdCP get_reporting_status response, with its view-specific fields unchanged.
     get_success_ObjectOrganizationCurrency:
       type: string
       minLength: 3
@@ -124035,6 +125736,26 @@ components:
         - $ref: '#/components/schemas/get_success_BrandLibraryMaterialBrandKey'
         - type: 'null'
       description: The AdCP BrandRef; the brand noun id is domain or domain/brand_id.
+    get_success_ReportingStatusObligationsItemFeedPurpose:
+      anyOf:
+        - type: string
+          const: pacing
+        - type: string
+          const: analytics
+        - type: string
+          const: billing
+    get_success_ReportingStatusObligationsItemHealth:
+      anyOf:
+        - type: string
+          const: healthy
+        - type: string
+          const: waiting
+        - type: string
+          const: delayed
+        - type: string
+          const: action_required
+        - type: string
+          const: complete
     get_success_OperationDetailsItemDestinationSellerRouteId:
       type: string
     get_success_OperationDetailsItemDestinationUnassigned:
@@ -124095,6 +125816,18 @@ components:
     get_success_BrandLibraryMaterialBrandKeyBrandId:
       type: string
       pattern: ^[a-z0-9_]+$
+    get_success_CampaignCancelSellerErrorCode:
+      type: string
+      minLength: 1
+      maxLength: 64
+    get_success_CampaignCancelSellerErrorRecovery:
+      anyOf:
+        - type: string
+          const: transient
+        - type: string
+          const: correctable
+        - type: string
+          const: terminal
     get_success_CampaignTestabilityBlocker:
       type: string
       enum:
@@ -124688,6 +126421,1273 @@ components:
         - projected_end_state
         - basis
         - as_of
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusContext:
+      type: object
+      properties: {}
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusAdcpError:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusAdcpErrorCode'
+        message:
+          type: string
+        buyer_reason:
+          type: object
+          properties:
+            code:
+              type: string
+              minLength: 1
+              maxLength: 64
+            message:
+              type: string
+          required:
+            - code
+            - message
+          additionalProperties: {}
+        field:
+          type: string
+        suggestion:
+          type: string
+        retry_after:
+          type: number
+          minimum: 1
+          maximum: 3600
+        issues:
+          type: array
+          items:
+            type: object
+            properties:
+              pointer:
+                type: string
+              message:
+                type: string
+              keyword:
+                type: string
+              schemaPath:
+                type: string
+              schema_id:
+                type: string
+              discriminator:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    property_name:
+                      type: string
+                    value:
+                      type:
+                        - string
+                        - number
+                        - boolean
+                        - 'null'
+                  required:
+                    - property_name
+                    - value
+                  additionalProperties: {}
+            required:
+              - pointer
+              - message
+              - keyword
+            additionalProperties: {}
+        details:
+          type: object
+          properties: {}
+          additionalProperties: {}
+        recovery:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusAdcpErrorRecovery'
+        mutation_outcome:
+          type: string
+          minLength: 1
+          maxLength: 32
+        source:
+          anyOf:
+            - type: string
+              const: producer
+            - type: string
+              const: sdk
+        sdk_id:
+          type: string
+      required:
+        - code
+        - message
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusScopeMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusScopeDeliveryConfigGenerationsItemFeedPurpose:
+      anyOf:
+        - type: string
+          const: pacing
+        - type: string
+          const: analytics
+        - type: string
+          const: billing
+    get_success_SellerAdcpReportingStatusScopeFeedPurposesItem:
+      anyOf:
+        - type: string
+          const: pacing
+        - type: string
+          const: analytics
+        - type: string
+          const: billing
+    get_success_SellerAdcpReportingStatusScopeFinalityItem:
+      anyOf:
+        - type: string
+          const: snapshot
+        - type: string
+          const: official
+    get_success_SellerAdcpReportingStatusHealth:
+      anyOf:
+        - type: string
+          const: healthy
+        - type: string
+          const: waiting
+        - type: string
+          const: delayed
+        - type: string
+          const: action_required
+        - type: string
+          const: complete
+    get_success_SellerAdcpReportingStatusCoverage:
+      type: object
+      properties:
+        status:
+          anyOf:
+            - type: string
+              const: full
+            - type: string
+              const: partial
+            - type: string
+              const: none
+            - type: string
+              const: unknown
+        evaluated_at:
+          type: string
+        media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageMediaBuyIdsItem'
+        fully_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageFullyCoveredMediaBuyIdsItem'
+        partially_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoveragePartiallyCoveredMediaBuyIdsItem'
+        unsupported_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageUnsupportedMediaBuyIdsItem'
+        unknown_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageUnknownMediaBuyIdsItem'
+        package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoveragePackageIdsItem'
+        covered_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageCoveredPackageIdsItem'
+        unsupported_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageUnsupportedPackageIdsItem'
+        unknown_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageUnknownPackageIdsItem'
+        limitations:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              reason:
+                anyOf:
+                  - type: string
+                    const: offering_unsupported
+                  - type: string
+                    const: account_entitlement_unavailable
+                  - type: string
+                    const: credential_scope_insufficient
+                  - type: string
+                    const: provider_limitation
+                  - type: string
+                    const: capability_unknown
+              media_buy_id:
+                $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageLimitationsItemMediaBuyId'
+              package_ids:
+                minItems: 1
+                maxItems: 1000
+                type: array
+                items:
+                  $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusCoverageLimitationsItemPackageIdsItem'
+            required:
+              - reason
+              - media_buy_id
+            additionalProperties: {}
+      required:
+        - status
+        - evaluated_at
+        - media_buy_ids
+        - fully_covered_media_buy_ids
+        - partially_covered_media_buy_ids
+        - unsupported_media_buy_ids
+        - unknown_media_buy_ids
+        - package_ids
+        - covered_package_ids
+        - unsupported_package_ids
+        - unknown_package_ids
+        - limitations
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusIssuesItem:
+      type: object
+      properties:
+        issue_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        code:
+          anyOf:
+            - type: string
+              const: REPORT_OVERDUE
+            - type: string
+              const: PRODUCTION_FAILED
+            - type: string
+              const: DELIVERY_FAILED
+            - type: string
+              const: ACCESS_REQUIRED
+            - type: string
+              const: CONFIGURATION_REQUIRED
+            - type: string
+              const: REPORTING_COVERAGE_INCOMPLETE
+            - type: string
+              const: RESOURCE_EXPIRED
+            - type: string
+              const: READER_INCOMPATIBLE
+            - type: string
+              const: HISTORY_UNAVAILABLE
+            - type: string
+              const: REVISION_UNREADABLE
+            - type: string
+              const: RECEIPT_REQUIRED
+            - type: string
+              const: RECEIPT_REJECTED
+            - type: string
+              const: ADJUSTMENT_RECEIPT_REQUIRED
+            - type: string
+              const: ADJUSTMENT_RECEIPT_REJECTED
+            - type: string
+              const: CONSUMER_STATUS_MISMATCH
+        severity:
+          anyOf:
+            - type: string
+              const: delayed
+            - type: string
+              const: action_required
+        opened_at:
+          type: string
+        issue_state:
+          anyOf:
+            - type: string
+              const: open
+            - type: string
+              const: acknowledged
+            - type: string
+              const: resolved
+            - type: string
+              const: waived
+        external_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[A-Za-z0-9_.:-]{1,128}$
+        responsible_party:
+          anyOf:
+            - type: string
+              const: buyer
+            - type: string
+              const: seller
+            - type: string
+              const: provider
+        recommended_action:
+          anyOf:
+            - type: string
+              const: wait_for_retry
+            - type: string
+              const: contact_buyer
+            - type: string
+              const: contact_seller
+            - type: string
+              const: contact_provider
+            - type: string
+              const: repair_access
+            - type: string
+              const: update_configuration
+            - type: string
+              const: change_reporting_scope
+            - type: string
+              const: use_supported_reader
+        message:
+          type: string
+          maxLength: 500
+        reporting_obligation_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        reporting_revision_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        reporting_status_id:
+          type: string
+          minLength: 16
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{16,255}$
+        delivery_config_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9_.:-]{1,64}$
+        delivery_config_version:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        feed_purpose:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusIssuesItemFeedPurpose'
+        media_buy_ids:
+          minItems: 1
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusIssuesItemMediaBuyIdsItem'
+        package_ids:
+          minItems: 1
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusIssuesItemPackageIdsItem'
+        period_start:
+          type: string
+        period_end:
+          type: string
+        expected_at:
+          type: string
+      required:
+        - issue_id
+        - code
+        - severity
+        - responsible_party
+        - recommended_action
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusPeriodsItemFeedPurpose:
+      anyOf:
+        - type: string
+          const: pacing
+        - type: string
+          const: analytics
+        - type: string
+          const: billing
+    get_success_SellerAdcpReportingStatusPeriodsItemMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverage:
+      type: object
+      properties:
+        status:
+          anyOf:
+            - type: string
+              const: full
+            - type: string
+              const: partial
+            - type: string
+              const: none
+            - type: string
+              const: unknown
+        evaluated_at:
+          type: string
+        media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageMediaBuyIdsItem'
+        fully_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageFullyCoveredMediaBuyIdsItem'
+        partially_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: >-
+              #/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoveragePartiallyCoveredMediaBuyIdsItem
+        unsupported_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnsupportedMediaBuyIdsItem'
+        unknown_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnknownMediaBuyIdsItem'
+        package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoveragePackageIdsItem'
+        covered_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageCoveredPackageIdsItem'
+        unsupported_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnsupportedPackageIdsItem'
+        unknown_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnknownPackageIdsItem'
+        limitations:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              reason:
+                anyOf:
+                  - type: string
+                    const: offering_unsupported
+                  - type: string
+                    const: account_entitlement_unavailable
+                  - type: string
+                    const: credential_scope_insufficient
+                  - type: string
+                    const: provider_limitation
+                  - type: string
+                    const: capability_unknown
+              media_buy_id:
+                $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemMediaBuyId'
+              package_ids:
+                minItems: 1
+                maxItems: 1000
+                type: array
+                items:
+                  $ref: >-
+                    #/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemPackageIdsItem
+            required:
+              - reason
+              - media_buy_id
+            additionalProperties: {}
+      required:
+        - status
+        - evaluated_at
+        - media_buy_ids
+        - fully_covered_media_buy_ids
+        - partially_covered_media_buy_ids
+        - unsupported_media_buy_ids
+        - unknown_media_buy_ids
+        - package_ids
+        - covered_package_ids
+        - unsupported_package_ids
+        - unknown_package_ids
+        - limitations
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusPeriodsItemRequiredFinality:
+      anyOf:
+        - type: string
+          const: snapshot
+        - type: string
+          const: official
+    get_success_SellerAdcpReportingStatusPeriodsItemHealth:
+      anyOf:
+        - type: string
+          const: healthy
+        - type: string
+          const: waiting
+        - type: string
+          const: delayed
+        - type: string
+          const: action_required
+        - type: string
+          const: complete
+    get_success_SellerAdcpReportingStatusPeriodsItemIssuesItem:
+      type: object
+      properties:
+        issue_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        code:
+          anyOf:
+            - type: string
+              const: REPORT_OVERDUE
+            - type: string
+              const: PRODUCTION_FAILED
+            - type: string
+              const: DELIVERY_FAILED
+            - type: string
+              const: ACCESS_REQUIRED
+            - type: string
+              const: CONFIGURATION_REQUIRED
+            - type: string
+              const: REPORTING_COVERAGE_INCOMPLETE
+            - type: string
+              const: RESOURCE_EXPIRED
+            - type: string
+              const: READER_INCOMPATIBLE
+            - type: string
+              const: HISTORY_UNAVAILABLE
+            - type: string
+              const: REVISION_UNREADABLE
+            - type: string
+              const: RECEIPT_REQUIRED
+            - type: string
+              const: RECEIPT_REJECTED
+            - type: string
+              const: ADJUSTMENT_RECEIPT_REQUIRED
+            - type: string
+              const: ADJUSTMENT_RECEIPT_REJECTED
+            - type: string
+              const: CONSUMER_STATUS_MISMATCH
+        severity:
+          anyOf:
+            - type: string
+              const: delayed
+            - type: string
+              const: action_required
+        opened_at:
+          type: string
+        issue_state:
+          anyOf:
+            - type: string
+              const: open
+            - type: string
+              const: acknowledged
+            - type: string
+              const: resolved
+            - type: string
+              const: waived
+        external_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[A-Za-z0-9_.:-]{1,128}$
+        responsible_party:
+          anyOf:
+            - type: string
+              const: buyer
+            - type: string
+              const: seller
+            - type: string
+              const: provider
+        recommended_action:
+          anyOf:
+            - type: string
+              const: wait_for_retry
+            - type: string
+              const: contact_buyer
+            - type: string
+              const: contact_seller
+            - type: string
+              const: contact_provider
+            - type: string
+              const: repair_access
+            - type: string
+              const: update_configuration
+            - type: string
+              const: change_reporting_scope
+            - type: string
+              const: use_supported_reader
+        message:
+          type: string
+          maxLength: 500
+        reporting_obligation_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        reporting_revision_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        reporting_status_id:
+          type: string
+          minLength: 16
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{16,255}$
+        delivery_config_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9_.:-]{1,64}$
+        delivery_config_version:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        feed_purpose:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemIssuesItemFeedPurpose'
+        media_buy_ids:
+          minItems: 1
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemIssuesItemMediaBuyIdsItem'
+        package_ids:
+          minItems: 1
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusPeriodsItemIssuesItemPackageIdsItem'
+        period_start:
+          type: string
+        period_end:
+          type: string
+        expected_at:
+          type: string
+      required:
+        - issue_id
+        - code
+        - severity
+        - responsible_party
+        - recommended_action
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusRevisionsItem:
+      type: object
+      properties:
+        reporting_revision_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        revision_content_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        report_definition_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        report_definition_uri:
+          type: string
+          pattern: ^https:\/\/
+        report_definition_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        reporting_profile:
+          type: string
+          minLength: 1
+          maxLength: 128
+        schema_version:
+          type: string
+          minLength: 1
+          maxLength: 64
+        schema_uri:
+          type: string
+          pattern: ^https:\/\/
+        schema_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        schema_dialect:
+          type: string
+          const: https://json-schema.org/draft/2020-12/schema
+        schema_ref_policy:
+          type: string
+          const: local_fragment_only
+        account_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+        media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemMediaBuyIdsItem'
+        coverage:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverage'
+        period:
+          type: object
+          properties:
+            start:
+              type: string
+            end:
+              type: string
+            source_timezone:
+              type: string
+              minLength: 1
+              maxLength: 64
+          required:
+            - start
+            - end
+            - source_timezone
+          additionalProperties: {}
+        finality:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemFinality'
+        finality_basis:
+          anyOf:
+            - type: string
+              const: source_final
+            - type: string
+              const: contractual_cutoff
+            - type: string
+              const: stabilized
+        finality_policy_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        finalized_at:
+          type: string
+        observed_at:
+          type: string
+        data_through:
+          type:
+            - string
+            - 'null'
+        data_through_precision:
+          anyOf:
+            - type: string
+              const: exact
+            - type: string
+              const: lower_bound
+            - type: string
+              const: unknown
+        supersedes_reporting_revision_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        row_count:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        control_totals:
+          maxItems: 100
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemControlTotalsItem'
+        canonical_content_digest:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCanonicalContentDigest'
+        created_at:
+          type: string
+      required:
+        - reporting_revision_id
+        - revision_content_sha256
+        - report_definition_id
+        - report_definition_uri
+        - report_definition_sha256
+        - reporting_profile
+        - schema_version
+        - schema_uri
+        - schema_sha256
+        - schema_dialect
+        - schema_ref_policy
+        - account_id
+        - media_buy_ids
+        - coverage
+        - period
+        - finality
+        - observed_at
+        - data_through
+        - data_through_precision
+        - row_count
+        - control_totals
+        - created_at
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItem:
+      anyOf:
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)$
+            value_type:
+              type: string
+              const: integer
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
+            value_type:
+              type: string
+              const: decimal
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+    get_success_SellerAdcpReportingStatusRevision:
+      type: object
+      properties:
+        reporting_revision_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        revision_content_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        report_definition_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        report_definition_uri:
+          type: string
+          pattern: ^https:\/\/
+        report_definition_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        reporting_profile:
+          type: string
+          minLength: 1
+          maxLength: 128
+        schema_version:
+          type: string
+          minLength: 1
+          maxLength: 64
+        schema_uri:
+          type: string
+          pattern: ^https:\/\/
+        schema_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        schema_dialect:
+          type: string
+          const: https://json-schema.org/draft/2020-12/schema
+        schema_ref_policy:
+          type: string
+          const: local_fragment_only
+        account_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+        media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionMediaBuyIdsItem'
+        coverage:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverage'
+        period:
+          type: object
+          properties:
+            start:
+              type: string
+            end:
+              type: string
+            source_timezone:
+              type: string
+              minLength: 1
+              maxLength: 64
+          required:
+            - start
+            - end
+            - source_timezone
+          additionalProperties: {}
+        finality:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionFinality'
+        finality_basis:
+          anyOf:
+            - type: string
+              const: source_final
+            - type: string
+              const: contractual_cutoff
+            - type: string
+              const: stabilized
+        finality_policy_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        finalized_at:
+          type: string
+        observed_at:
+          type: string
+        data_through:
+          type:
+            - string
+            - 'null'
+        data_through_precision:
+          anyOf:
+            - type: string
+              const: exact
+            - type: string
+              const: lower_bound
+            - type: string
+              const: unknown
+        supersedes_reporting_revision_id:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: ^[A-Za-z0-9_.:-]{1,255}$
+        row_count:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        control_totals:
+          maxItems: 100
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionControlTotalsItem'
+        canonical_content_digest:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCanonicalContentDigest'
+        created_at:
+          type: string
+      required:
+        - reporting_revision_id
+        - revision_content_sha256
+        - report_definition_id
+        - report_definition_uri
+        - report_definition_sha256
+        - reporting_profile
+        - schema_version
+        - schema_uri
+        - schema_sha256
+        - schema_dialect
+        - schema_ref_policy
+        - account_id
+        - media_buy_ids
+        - coverage
+        - period
+        - finality
+        - observed_at
+        - data_through
+        - data_through_precision
+        - row_count
+        - control_totals
+        - created_at
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusMaterializationsItemFeedPurpose:
+      anyOf:
+        - type: string
+          const: pacing
+        - type: string
+          const: analytics
+        - type: string
+          const: billing
+    get_success_SellerAdcpReportingStatusMaterializationsItemResourceNativeVersionRef:
+      type: string
+      minLength: 1
+      maxLength: 1024
+    get_success_SellerAdcpReportingStatusMaterializationsItemVerificationVerificationProfile:
+      anyOf:
+        - type: string
+          const: native_commit
+        - type: string
+          const: manifest_checksums
+        - type: string
+          const: canonical_digest
+    get_success_SellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItem:
+      anyOf:
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)$
+            value_type:
+              type: string
+              const: integer
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
+            value_type:
+              type: string
+              const: decimal
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+    get_success_SellerAdcpReportingStatusMaterializationsItemVerificationCanonicalContentDigest:
+      type: object
+      properties:
+        algorithm:
+          type: string
+          const: sha256
+        value:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        canonicalization_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        canonicalization_uri:
+          type: string
+          pattern: ^https:\/\/
+        canonicalization_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+      required:
+        - algorithm
+        - value
+        - canonicalization_id
+        - canonicalization_uri
+        - canonicalization_sha256
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef:
+      type: string
+      minLength: 1
+      maxLength: 1024
+    get_success_SellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidenceNativeVersionRef:
+      type: string
+      minLength: 1
+      maxLength: 1024
+    get_success_SellerAdcpReportingStatusReceiptsItemVerificationProfile:
+      anyOf:
+        - type: string
+          const: native_commit
+        - type: string
+          const: manifest_checksums
+        - type: string
+          const: canonical_digest
+    get_success_SellerAdcpReportingStatusReceiptsItemObservedControlTotalsItem:
+      anyOf:
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)$
+            value_type:
+              type: string
+              const: integer
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
+            value_type:
+              type: string
+              const: decimal
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+    get_success_SellerAdcpReportingStatusReceiptsItemObservedCanonicalContentDigest:
+      type: object
+      properties:
+        algorithm:
+          type: string
+          const: sha256
+        value:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        canonicalization_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        canonicalization_uri:
+          type: string
+          pattern: ^https:\/\/
+        canonicalization_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+      required:
+        - algorithm
+        - value
+        - canonicalization_id
+        - canonicalization_uri
+        - canonicalization_sha256
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusReceiptsItemObservedNativeVersionRef:
+      type: string
+      minLength: 1
+      maxLength: 1024
+    get_success_SellerAdcpReportingStatusErrorsItem:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusErrorsItemCode'
+        message:
+          type: string
+        buyer_reason:
+          type: object
+          properties:
+            code:
+              type: string
+              minLength: 1
+              maxLength: 64
+            message:
+              type: string
+          required:
+            - code
+            - message
+          additionalProperties: {}
+        field:
+          type: string
+        suggestion:
+          type: string
+        retry_after:
+          type: number
+          minimum: 1
+          maximum: 3600
+        issues:
+          type: array
+          items:
+            type: object
+            properties:
+              pointer:
+                type: string
+              message:
+                type: string
+              keyword:
+                type: string
+              schemaPath:
+                type: string
+              schema_id:
+                type: string
+              discriminator:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    property_name:
+                      type: string
+                    value:
+                      type:
+                        - string
+                        - number
+                        - boolean
+                        - 'null'
+                  required:
+                    - property_name
+                    - value
+                  additionalProperties: {}
+            required:
+              - pointer
+              - message
+              - keyword
+            additionalProperties: {}
+        details:
+          type: object
+          properties: {}
+          additionalProperties: {}
+        recovery:
+          $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusErrorsItemRecovery'
+        mutation_outcome:
+          type: string
+          minLength: 1
+          maxLength: 32
+        source:
+          anyOf:
+            - type: string
+              const: producer
+            - type: string
+              const: sdk
+        sdk_id:
+          type: string
+      required:
+        - code
+        - message
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusExt:
+      type: object
+      propertyNames:
+        type: string
       additionalProperties: {}
     get_success_ObjectPlanCurrentPlanId:
       type: string
@@ -125447,6 +128447,530 @@ components:
       propertyNames:
         type: string
       additionalProperties: {}
+    get_success_SellerAdcpReportingStatusAdcpErrorCode:
+      type: string
+      minLength: 1
+      maxLength: 64
+    get_success_SellerAdcpReportingStatusAdcpErrorRecovery:
+      anyOf:
+        - type: string
+          const: transient
+        - type: string
+          const: correctable
+        - type: string
+          const: terminal
+    get_success_SellerAdcpReportingStatusCoverageMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageFullyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoveragePartiallyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageUnsupportedMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageUnknownMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoveragePackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageCoveredPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageUnsupportedPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageUnknownPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageLimitationsItemMediaBuyId:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusCoverageLimitationsItemPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusIssuesItemFeedPurpose:
+      anyOf:
+        - type: string
+          const: pacing
+        - type: string
+          const: analytics
+        - type: string
+          const: billing
+    get_success_SellerAdcpReportingStatusIssuesItemMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusIssuesItemPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageFullyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoveragePartiallyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnsupportedMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnknownMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoveragePackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageCoveredPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnsupportedPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageUnknownPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemMediaBuyId:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemIssuesItemFeedPurpose:
+      anyOf:
+        - type: string
+          const: pacing
+        - type: string
+          const: analytics
+        - type: string
+          const: billing
+    get_success_SellerAdcpReportingStatusPeriodsItemIssuesItemMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusPeriodsItemIssuesItemPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverage:
+      type: object
+      properties:
+        status:
+          anyOf:
+            - type: string
+              const: full
+            - type: string
+              const: partial
+            - type: string
+              const: none
+            - type: string
+              const: unknown
+        evaluated_at:
+          type: string
+        media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageMediaBuyIdsItem'
+        fully_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageFullyCoveredMediaBuyIdsItem'
+        partially_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: >-
+              #/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoveragePartiallyCoveredMediaBuyIdsItem
+        unsupported_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnsupportedMediaBuyIdsItem'
+        unknown_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnknownMediaBuyIdsItem'
+        package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoveragePackageIdsItem'
+        covered_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageCoveredPackageIdsItem'
+        unsupported_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnsupportedPackageIdsItem'
+        unknown_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnknownPackageIdsItem'
+        limitations:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              reason:
+                anyOf:
+                  - type: string
+                    const: offering_unsupported
+                  - type: string
+                    const: account_entitlement_unavailable
+                  - type: string
+                    const: credential_scope_insufficient
+                  - type: string
+                    const: provider_limitation
+                  - type: string
+                    const: capability_unknown
+              media_buy_id:
+                $ref: >-
+                  #/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemMediaBuyId
+              package_ids:
+                minItems: 1
+                maxItems: 1000
+                type: array
+                items:
+                  $ref: >-
+                    #/components/schemas/get_success_SellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemPackageIdsItem
+            required:
+              - reason
+              - media_buy_id
+            additionalProperties: {}
+      required:
+        - status
+        - evaluated_at
+        - media_buy_ids
+        - fully_covered_media_buy_ids
+        - partially_covered_media_buy_ids
+        - unsupported_media_buy_ids
+        - unknown_media_buy_ids
+        - package_ids
+        - covered_package_ids
+        - unsupported_package_ids
+        - unknown_package_ids
+        - limitations
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusRevisionsItemFinality:
+      anyOf:
+        - type: string
+          const: snapshot
+        - type: string
+          const: official
+    get_success_SellerAdcpReportingStatusRevisionsItemControlTotalsItem:
+      anyOf:
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)$
+            value_type:
+              type: string
+              const: integer
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
+            value_type:
+              type: string
+              const: decimal
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+    get_success_SellerAdcpReportingStatusRevisionsItemCanonicalContentDigest:
+      type: object
+      properties:
+        algorithm:
+          type: string
+          const: sha256
+        value:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        canonicalization_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        canonicalization_uri:
+          type: string
+          pattern: ^https:\/\/
+        canonicalization_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+      required:
+        - algorithm
+        - value
+        - canonicalization_id
+        - canonicalization_uri
+        - canonicalization_sha256
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusRevisionMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverage:
+      type: object
+      properties:
+        status:
+          anyOf:
+            - type: string
+              const: full
+            - type: string
+              const: partial
+            - type: string
+              const: none
+            - type: string
+              const: unknown
+        evaluated_at:
+          type: string
+        media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageMediaBuyIdsItem'
+        fully_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageFullyCoveredMediaBuyIdsItem'
+        partially_covered_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoveragePartiallyCoveredMediaBuyIdsItem'
+        unsupported_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageUnsupportedMediaBuyIdsItem'
+        unknown_media_buy_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageUnknownMediaBuyIdsItem'
+        package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoveragePackageIdsItem'
+        covered_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageCoveredPackageIdsItem'
+        unsupported_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageUnsupportedPackageIdsItem'
+        unknown_package_ids:
+          maxItems: 1000
+          type: array
+          items:
+            $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageUnknownPackageIdsItem'
+        limitations:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              reason:
+                anyOf:
+                  - type: string
+                    const: offering_unsupported
+                  - type: string
+                    const: account_entitlement_unavailable
+                  - type: string
+                    const: credential_scope_insufficient
+                  - type: string
+                    const: provider_limitation
+                  - type: string
+                    const: capability_unknown
+              media_buy_id:
+                $ref: '#/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageLimitationsItemMediaBuyId'
+              package_ids:
+                minItems: 1
+                maxItems: 1000
+                type: array
+                items:
+                  $ref: >-
+                    #/components/schemas/get_success_SellerAdcpReportingStatusRevisionCoverageLimitationsItemPackageIdsItem
+            required:
+              - reason
+              - media_buy_id
+            additionalProperties: {}
+      required:
+        - status
+        - evaluated_at
+        - media_buy_ids
+        - fully_covered_media_buy_ids
+        - partially_covered_media_buy_ids
+        - unsupported_media_buy_ids
+        - unknown_media_buy_ids
+        - package_ids
+        - covered_package_ids
+        - unsupported_package_ids
+        - unknown_package_ids
+        - limitations
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusRevisionFinality:
+      anyOf:
+        - type: string
+          const: snapshot
+        - type: string
+          const: official
+    get_success_SellerAdcpReportingStatusRevisionControlTotalsItem:
+      anyOf:
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)$
+            value_type:
+              type: string
+              const: integer
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+        - type: object
+          properties:
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+            value:
+              type: string
+              maxLength: 255
+              pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
+            value_type:
+              type: string
+              const: decimal
+            unit:
+              type: string
+              minLength: 1
+              maxLength: 32
+          required:
+            - name
+            - value
+            - value_type
+          additionalProperties: {}
+    get_success_SellerAdcpReportingStatusRevisionCanonicalContentDigest:
+      type: object
+      properties:
+        algorithm:
+          type: string
+          const: sha256
+        value:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+        canonicalization_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        canonicalization_uri:
+          type: string
+          pattern: ^https:\/\/
+        canonicalization_sha256:
+          type: string
+          pattern: ^[A-Fa-f0-9]{64}$
+      required:
+        - algorithm
+        - value
+        - canonicalization_id
+        - canonicalization_uri
+        - canonicalization_sha256
+      additionalProperties: {}
+    get_success_SellerAdcpReportingStatusErrorsItemCode:
+      type: string
+      minLength: 1
+      maxLength: 64
+    get_success_SellerAdcpReportingStatusErrorsItemRecovery:
+      anyOf:
+        - type: string
+          const: transient
+        - type: string
+          const: correctable
+        - type: string
+          const: terminal
     get_success_ObjectPlanCurrentPaymentOptionCurrency:
       type: string
       minLength: 3
@@ -125455,6 +128979,94 @@ components:
       type: string
       minLength: 3
       maxLength: 3
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageFullyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoveragePartiallyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnsupportedMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnknownMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoveragePackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageCoveredPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnsupportedPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageUnknownPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemMediaBuyId:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageFullyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoveragePartiallyCoveredMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageUnsupportedMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageUnknownMediaBuyIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoveragePackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageCoveredPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageUnsupportedPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageUnknownPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageLimitationsItemMediaBuyId:
+      type: string
+      minLength: 1
+      maxLength: 500
+    get_success_SellerAdcpReportingStatusRevisionCoverageLimitationsItemPackageIdsItem:
+      type: string
+      minLength: 1
+      maxLength: 500
     get_delivery_request_ReportingDimensionsCatalogItemSortBy:
       anyOf:
         - type: string

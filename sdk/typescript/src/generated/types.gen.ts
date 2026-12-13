@@ -1382,6 +1382,36 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        /**
+         * For a buyer media_buy with reporting_status included: read the bound seller's AdCP reporting status with this view and pagination cursor.
+         */
+        reportingStatusRequest?: {
+            adcp_version?: string;
+            adcp_major_version?: number;
+            view: 'summary' | 'periods' | 'revision';
+            delivery_config_ids?: Array<string>;
+            feed_purposes?: Array<'pacing' | 'analytics' | 'billing'>;
+            period?: {
+                start: string;
+                end: string;
+                [key: string]: unknown;
+            };
+            health?: Array<'healthy' | 'waiting' | 'delayed' | 'action_required' | 'complete'>;
+            finality?: Array<'snapshot' | 'official'>;
+            reporting_revision_id?: string;
+            changes_after?: string;
+            pagination?: {
+                max_results?: number;
+                cursor?: string;
+                [key: string]: unknown;
+            };
+            context?: {
+                [key: string]: unknown;
+            };
+            ext?: {
+                [key: string]: unknown;
+            };
+        };
     }) | (unknown & {
         kind: 'seller';
         /**
@@ -1687,6 +1717,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'notification_config';
         /**
@@ -1992,6 +2023,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'audience';
         /**
@@ -2294,6 +2326,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         id?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'advertiser_access';
         /**
@@ -2596,6 +2629,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         id?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'catalog' | 'event_source';
         /**
@@ -2901,6 +2935,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'creative_format';
         /**
@@ -3200,6 +3235,7 @@ export type GetData = {
         canvasSourceCursor?: string;
         sourceId?: never;
         include?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'creative' | 'creative_collection';
         /**
@@ -3502,6 +3538,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         advertiserId?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'creative' | 'creative_collection';
         /**
@@ -3804,6 +3841,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         sourceId?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'creative_engine';
         /**
@@ -4106,6 +4144,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         include?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'creative_session';
         /**
@@ -4408,6 +4447,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         include?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'wholesale_product';
         /**
@@ -4710,6 +4750,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         advertiserId?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'wholesale_product';
         /**
@@ -5012,6 +5053,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         sourceId?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'material';
         /**
@@ -5317,6 +5359,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'proposal';
         /**
@@ -5622,6 +5665,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'connection';
         /**
@@ -5927,6 +5971,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'session';
         /**
@@ -6232,6 +6277,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'work_item';
         /**
@@ -6537,6 +6583,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'buyer_rfp';
         /**
@@ -6839,6 +6886,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         include?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'agent_record';
         /**
@@ -7141,6 +7189,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         include?: never;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'workspace_file';
         /**
@@ -7446,6 +7495,7 @@ export type GetData = {
          * For include canvas_source: the nextCursor from the previous page of the same canvas.
          */
         canvasSourceCursor?: string;
+        reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'prime_function';
         /**
@@ -7748,6 +7798,7 @@ export type GetData = {
          */
         canvasSourceCursor?: string;
         include?: never;
+        reportingStatusRequest?: never;
     });
     headers?: {
         /**
@@ -12247,12 +12298,13 @@ export type GetResponses = {
                     reporting_obligation_id: string;
                     delivery_config_id: string;
                     delivery_config_version: number;
-                    feed_purpose: 'pacing' | 'analytics' | 'billing';
-                    health: 'healthy' | 'waiting' | 'delayed' | 'action_required' | 'complete';
+                    feed_purpose: GetSuccessReportingStatusObligationsItemFeedPurpose;
+                    health: GetSuccessReportingStatusObligationsItemHealth;
                     issue_ids: Array<string>;
                 }>;
                 obligationsOmitted: number;
             };
+            sellerReportingStatus?: GetSuccessSellerAdcpReportingStatus;
             operationDetails?: Array<{
                 operationId: string;
                 kind: string;
@@ -13795,9 +13847,13 @@ export type GetSuccessBrandLibraryMaterialBrandKeyDomain = string;
  * The structured part of the error the seller refused the cancel with, in AdCP's own field names: `code` (a standard AdCP error code) and `recovery` (`transient`, `correctable` or `terminal`). The seller's `message`, `suggestion`, `details` and `buyer_reason` are never returned. Absent fields were not reported or were not safe to keep.
  */
 export type GetSuccessCampaignCancelSellerError = {
-    code?: string;
-    recovery?: 'transient' | 'correctable' | 'terminal';
+    code?: GetSuccessCampaignCancelSellerErrorCode;
+    recovery?: GetSuccessCampaignCancelSellerErrorRecovery;
 };
+
+export type GetSuccessCampaignCancelSellerErrorCode = string;
+
+export type GetSuccessCampaignCancelSellerErrorRecovery = 'transient' | 'correctable' | 'terminal';
 
 export type GetSuccessCampaignGoalProgress = {
     scope: GetSuccessCampaignGoalProgressScope;
@@ -15456,6 +15512,10 @@ export type GetSuccessPricing = {
     }>;
 };
 
+export type GetSuccessReportingStatusObligationsItemFeedPurpose = 'pacing' | 'analytics' | 'billing';
+
+export type GetSuccessReportingStatusObligationsItemHealth = 'healthy' | 'waiting' | 'delayed' | 'action_required' | 'complete';
+
 export type GetSuccessRfpTurnRequest = {
     brief: string;
     budget?: {
@@ -15505,6 +15565,873 @@ export type GetSuccessRfpTurnRequestDimensions = {
     creativeInputs?: Array<string>;
     [key: string]: unknown;
 };
+
+/**
+ * The bound seller's validated AdCP get_reporting_status response, with its view-specific fields unchanged.
+ */
+export type GetSuccessSellerAdcpReportingStatus = {
+    adcp_version?: string;
+    adcp_major_version?: number;
+    context_id?: string;
+    context?: GetSuccessSellerAdcpReportingStatusContext;
+    task_id?: string;
+    status: 'submitted' | 'working' | 'input-required' | 'completed' | 'canceled' | 'failed' | 'rejected' | 'auth-required' | 'unknown';
+    message?: string;
+    timestamp?: string;
+    replayed?: boolean;
+    adcp_error?: GetSuccessSellerAdcpReportingStatusAdcpError;
+    push_notification_config?: {
+        url: string;
+        operation_id?: string;
+        token?: string;
+        authentication?: {
+            schemes: [
+                'Bearer' | 'HMAC-SHA256',
+                never
+            ];
+            credentials: string;
+            [key: string]: unknown;
+        };
+        signing_profile?: 'adcp/webhook-signing/v1' | 'web-bot-auth';
+        [key: string]: unknown;
+    };
+    governance_context?: string;
+    payload?: {
+        [key: string]: unknown;
+    };
+    view?: 'summary' | 'periods' | 'revision';
+    ledger_snapshot_id?: string;
+    ledger_as_of?: string;
+    changes_checkpoint?: string;
+    account_id?: string;
+    scope?: {
+        period_start: string;
+        period_end: string;
+        scope_closed: boolean;
+        media_buy_ids?: Array<GetSuccessSellerAdcpReportingStatusScopeMediaBuyIdsItem>;
+        all_accessible_media_buys: boolean;
+        delivery_config_generations: Array<{
+            delivery_config_id: string;
+            delivery_config_version: number;
+            feed_purpose: GetSuccessSellerAdcpReportingStatusScopeDeliveryConfigGenerationsItemFeedPurpose;
+            offering_id?: string;
+            [key: string]: unknown;
+        }>;
+        feed_purposes: Array<GetSuccessSellerAdcpReportingStatusScopeFeedPurposesItem>;
+        finality: Array<GetSuccessSellerAdcpReportingStatusScopeFinalityItem>;
+        ledger_retained_from: string;
+        coverage_complete: boolean;
+        [key: string]: unknown;
+    };
+    health?: GetSuccessSellerAdcpReportingStatusHealth;
+    coverage?: GetSuccessSellerAdcpReportingStatusCoverage;
+    data_through?: string | null;
+    next_expected_at?: string;
+    obligation_counts?: {
+        total: number;
+        waiting: number;
+        healthy: number;
+        delayed: number;
+        action_required: number;
+        complete: number;
+        consumer_status_pending?: number;
+        [key: string]: unknown;
+    };
+    issues?: Array<GetSuccessSellerAdcpReportingStatusIssuesItem>;
+    periods?: Array<{
+        reporting_obligation_id: string;
+        delivery_config_id: string;
+        delivery_config_version: number;
+        report_definition_id: string;
+        offering_id?: string;
+        feed_purpose: GetSuccessSellerAdcpReportingStatusPeriodsItemFeedPurpose;
+        stub?: true;
+        reporting_profile: string;
+        account_id: string;
+        media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemMediaBuyIdsItem>;
+        scope_resolved_at: string;
+        coverage: GetSuccessSellerAdcpReportingStatusPeriodsItemCoverage;
+        period: {
+            start: string;
+            end: string;
+            source_timezone: string;
+            [key: string]: unknown;
+        };
+        expected_at: string;
+        schedule: {
+            period_duration: string;
+            alignment: 'utc' | 'account_timezone' | 'source_timezone' | 'billing_cycle';
+            period_anchor?: string;
+            period_timezone?: string;
+            delivery_sla: string;
+            [key: string]: unknown;
+        };
+        destination_ref?: string;
+        required_finality: GetSuccessSellerAdcpReportingStatusPeriodsItemRequiredFinality;
+        reconciliation_mode: 'delivery_only' | 'consumer_receipt';
+        reconciliation_status: 'not_required' | 'pending' | 'accepted' | 'rejected';
+        health: GetSuccessSellerAdcpReportingStatusPeriodsItemHealth;
+        production_status: 'not_due' | 'pending' | 'published' | 'failed';
+        revision_count: number;
+        consumer_status_count?: number;
+        current_consumer_status_id?: string;
+        adjustment_count?: number;
+        materialization_count?: number;
+        successful_materialization_count?: number;
+        receipt_count?: number;
+        accepted_receipt_count?: number;
+        adjustment_receipt_count?: number;
+        accepted_adjustment_receipt_count?: number;
+        pending_adjustment_count?: number;
+        issues: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItem>;
+        resource_retained_until?: string;
+        [key: string]: unknown;
+    }>;
+    revisions?: Array<GetSuccessSellerAdcpReportingStatusRevisionsItem>;
+    adjustments?: Array<{
+        reporting_adjustment_id: string;
+        adjusts_reporting_revision_id: string;
+        reason_code: 'invalid_traffic' | 'late_attribution' | 'source_correction' | 'mapping_correction' | 'commercial_adjustment' | 'other';
+        reason_detail?: string;
+        accounting_period: {
+            start: string;
+            end: string;
+            [key: string]: unknown;
+        };
+        control_total_deltas: Array<GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItem>;
+        canonical_adjustment_sha256?: string;
+        correction_observed_at: string;
+        created_at: string;
+        [key: string]: unknown;
+    }>;
+    consumer_statuses?: Array<{
+        reporting_status_id: string;
+        supersedes_reporting_status_id?: string;
+        delivery_config_id: string;
+        delivery_config_version: number;
+        report_definition_id: string;
+        offering_id?: string;
+        period: {
+            start: string;
+            end: string;
+            source_timezone: string;
+            [key: string]: unknown;
+        };
+        reporting_obligation_id?: string;
+        reporting_revision_id?: string;
+        observed_revision_content_sha256?: string;
+        consumer_status: 'received' | 'obligation_missing' | 'revision_missing' | 'unreadable' | 'content_mismatch';
+        status_as_of: string;
+        mismatch_code?: 'scope_media_buy_missing' | 'coverage_short' | 'metric_missing' | 'schema_nonconformant' | 'currency_mismatch' | 'period_mismatch';
+        failure_code?: 'access_denied' | 'resource_not_found' | 'integrity_mismatch' | 'reader_incompatible' | 'transport_failed';
+        consumer_commit_ref?: string;
+        seller_ledger_snapshot_id?: string;
+        seller_ledger_as_of?: string;
+        recorded_at?: string;
+        [key: string]: unknown;
+    }>;
+    adjustment_receipts?: Array<{
+        reporting_receipt_id: string;
+        reporting_adjustment_id: string;
+        adjusts_reporting_revision_id: string;
+        supersedes_reporting_receipt_id?: string;
+        status: 'accepted' | 'rejected';
+        observed_adjustment_sha256: string;
+        rejection_codes?: Array<string>;
+        observed_at: string;
+        received_at?: string;
+        [key: string]: unknown;
+    }>;
+    pagination?: {
+        has_more: boolean;
+        cursor?: string;
+        total_count?: number;
+        [key: string]: unknown;
+    };
+    revision?: GetSuccessSellerAdcpReportingStatusRevision;
+    materializations?: Array<{
+        reporting_materialization_id: string;
+        reporting_revision_id: string;
+        reporting_obligation_id: string;
+        delivery_config_id: string;
+        delivery_config_version: number;
+        destination_ref: string;
+        feed_purpose: GetSuccessSellerAdcpReportingStatusMaterializationsItemFeedPurpose;
+        method: 'file_transfer' | 'dataset_share' | 'warehouse_materialization';
+        transport?: string;
+        attempt: number;
+        status: 'pending' | 'available' | 'delivered' | 'failed';
+        ready_at?: string;
+        failed_at?: string;
+        failure_code?: string;
+        resource?: {
+            resource_ref: string;
+            kind: 'manifest' | 'dataset' | 'warehouse_relation';
+            location: string;
+            native_version_ref?: GetSuccessSellerAdcpReportingStatusMaterializationsItemResourceNativeVersionRef;
+            manifest_version?: '1.0';
+            manifest_sha256?: string;
+            immutability: 'immutable_location' | 'native_version';
+            expires_at: string;
+            reader_compatibility?: Array<string>;
+            [key: string]: unknown;
+        };
+        verification?: {
+            verified_at: string;
+            verification_path: 'producer' | 'representative_consumer' | 'destination';
+            verification_profile: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationVerificationProfile;
+            row_count: number;
+            control_totals: Array<GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItem>;
+            canonical_content_digest?: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationCanonicalContentDigest;
+            physical_checksums?: Array<{
+                object_ref: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef;
+                algorithm: 'sha256';
+                value: string;
+                [key: string]: unknown;
+            } | {
+                object_ref: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef;
+                algorithm: 'sha512';
+                value: string;
+                [key: string]: unknown;
+            }>;
+            native_commit_evidence?: {
+                native_version_ref: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidenceNativeVersionRef;
+                observed_through: 'representative_consumer' | 'destination';
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
+        created_at: string;
+        [key: string]: unknown;
+    }>;
+    receipts?: Array<{
+        reporting_receipt_id: string;
+        reporting_obligation_id: string;
+        reporting_revision_id: string;
+        reporting_materialization_id: string;
+        supersedes_reporting_receipt_id?: string;
+        status: 'accepted' | 'rejected';
+        verification_profile: GetSuccessSellerAdcpReportingStatusReceiptsItemVerificationProfile;
+        observed_row_count: number;
+        observed_control_totals: Array<GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItem>;
+        observed_canonical_content_digest?: GetSuccessSellerAdcpReportingStatusReceiptsItemObservedCanonicalContentDigest;
+        observed_manifest_sha256?: string;
+        observed_native_version_ref?: GetSuccessSellerAdcpReportingStatusReceiptsItemObservedNativeVersionRef;
+        consumer_commit_ref?: string;
+        rejection_codes?: Array<string>;
+        observed_at: string;
+        received_at?: string;
+        [key: string]: unknown;
+    }>;
+    subscription_coverage?: Array<{
+        subscription_id: string;
+        subscription_version: number;
+        status: 'active' | 'excluded' | 'action_required' | 'inactive';
+        deactivated_at?: string;
+        pending_action?: {
+            waiting_on: 'seller' | 'buyer';
+            kind: 'review' | 'sign_up' | 'accept_terms' | 'credit_application' | 'add_payment' | 'grant' | 'connect_credentials';
+            url?: string;
+            message: string;
+            expires_at?: string;
+            [key: string]: unknown;
+        };
+        excluded: Array<{
+            [key: string]: unknown;
+        }>;
+        timezone_cutovers?: Array<{
+            offering_id?: string;
+            previous_timezone?: string;
+            effective_at: string;
+            timezone: string;
+            [key: string]: unknown;
+        }>;
+        gaps?: Array<{
+            offering_id?: string;
+            from: string;
+            until: string;
+            reason: 'unauthorized';
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    }>;
+    errors?: Array<GetSuccessSellerAdcpReportingStatusErrorsItem>;
+    ext?: GetSuccessSellerAdcpReportingStatusExt;
+    [key: string]: unknown;
+} & ({
+    view: 'summary';
+    [key: string]: unknown;
+} | {
+    view: 'periods';
+    pagination: {
+        [key: string]: unknown;
+    };
+    [key: string]: unknown;
+} | {
+    view: 'revision';
+    pagination: {
+        [key: string]: unknown;
+    };
+    [key: string]: unknown;
+} | {
+    status: 'failed';
+    view: 'summary' | 'periods' | 'revision';
+    failure_kind: 'lookup_unavailable';
+    context?: GetSuccessSellerAdcpReportingStatusContext;
+    message?: 'Reporting status resource is unavailable.';
+    adcp_error?: {
+        code: 'NOT_FOUND';
+        message: 'Reporting status resource is unavailable.';
+        [key: string]: unknown;
+    };
+    errors: Array<{
+        code: 'NOT_FOUND';
+        message: 'Reporting status resource is unavailable.';
+        [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+} | {
+    status: 'failed';
+    view: 'summary' | 'periods' | 'revision';
+    failure_kind: 'operational';
+    context?: GetSuccessSellerAdcpReportingStatusContext;
+    errors: Array<GetSuccessSellerAdcpReportingStatusErrorsItem>;
+    [key: string]: unknown;
+});
+
+export type GetSuccessSellerAdcpReportingStatusAdcpError = {
+    code: GetSuccessSellerAdcpReportingStatusAdcpErrorCode;
+    message: string;
+    buyer_reason?: {
+        code: string;
+        message: string;
+        [key: string]: unknown;
+    };
+    field?: string;
+    suggestion?: string;
+    retry_after?: number;
+    issues?: Array<{
+        pointer: string;
+        message: string;
+        keyword: string;
+        schemaPath?: string;
+        schema_id?: string;
+        discriminator?: Array<{
+            property_name: string;
+            value: string | number | boolean | null;
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    }>;
+    details?: {
+        [key: string]: unknown;
+    };
+    recovery?: GetSuccessSellerAdcpReportingStatusAdcpErrorRecovery;
+    mutation_outcome?: string;
+    source?: 'producer' | 'sdk';
+    sdk_id?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusAdcpErrorCode = string;
+
+export type GetSuccessSellerAdcpReportingStatusAdcpErrorRecovery = 'transient' | 'correctable' | 'terminal';
+
+export type GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItem = {
+    name: string;
+    value: string;
+    value_type: 'integer';
+    unit?: string;
+    [key: string]: unknown;
+} | {
+    name: string;
+    value: string;
+    value_type: 'decimal';
+    unit?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusContext = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusCoverage = {
+    status: 'full' | 'partial' | 'none' | 'unknown';
+    evaluated_at: string;
+    media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusCoverageMediaBuyIdsItem>;
+    fully_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusCoverageFullyCoveredMediaBuyIdsItem>;
+    partially_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusCoveragePartiallyCoveredMediaBuyIdsItem>;
+    unsupported_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusCoverageUnsupportedMediaBuyIdsItem>;
+    unknown_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusCoverageUnknownMediaBuyIdsItem>;
+    package_ids: Array<GetSuccessSellerAdcpReportingStatusCoveragePackageIdsItem>;
+    covered_package_ids: Array<GetSuccessSellerAdcpReportingStatusCoverageCoveredPackageIdsItem>;
+    unsupported_package_ids: Array<GetSuccessSellerAdcpReportingStatusCoverageUnsupportedPackageIdsItem>;
+    unknown_package_ids: Array<GetSuccessSellerAdcpReportingStatusCoverageUnknownPackageIdsItem>;
+    limitations: Array<{
+        reason: 'offering_unsupported' | 'account_entitlement_unavailable' | 'credential_scope_insufficient' | 'provider_limitation' | 'capability_unknown';
+        media_buy_id: GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemMediaBuyId;
+        package_ids?: Array<GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemPackageIdsItem>;
+        [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusCoverageCoveredPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageFullyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemMediaBuyId = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoveragePackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoveragePartiallyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageUnknownMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageUnknownPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageUnsupportedMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusCoverageUnsupportedPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusErrorsItem = {
+    code: GetSuccessSellerAdcpReportingStatusErrorsItemCode;
+    message: string;
+    buyer_reason?: {
+        code: string;
+        message: string;
+        [key: string]: unknown;
+    };
+    field?: string;
+    suggestion?: string;
+    retry_after?: number;
+    issues?: Array<{
+        pointer: string;
+        message: string;
+        keyword: string;
+        schemaPath?: string;
+        schema_id?: string;
+        discriminator?: Array<{
+            property_name: string;
+            value: string | number | boolean | null;
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    }>;
+    details?: {
+        [key: string]: unknown;
+    };
+    recovery?: GetSuccessSellerAdcpReportingStatusErrorsItemRecovery;
+    mutation_outcome?: string;
+    source?: 'producer' | 'sdk';
+    sdk_id?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusErrorsItemCode = string;
+
+export type GetSuccessSellerAdcpReportingStatusErrorsItemRecovery = 'transient' | 'correctable' | 'terminal';
+
+export type GetSuccessSellerAdcpReportingStatusExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusHealth = 'healthy' | 'waiting' | 'delayed' | 'action_required' | 'complete';
+
+export type GetSuccessSellerAdcpReportingStatusIssuesItem = {
+    issue_id: string;
+    code: 'REPORT_OVERDUE' | 'PRODUCTION_FAILED' | 'DELIVERY_FAILED' | 'ACCESS_REQUIRED' | 'CONFIGURATION_REQUIRED' | 'REPORTING_COVERAGE_INCOMPLETE' | 'RESOURCE_EXPIRED' | 'READER_INCOMPATIBLE' | 'HISTORY_UNAVAILABLE' | 'REVISION_UNREADABLE' | 'RECEIPT_REQUIRED' | 'RECEIPT_REJECTED' | 'ADJUSTMENT_RECEIPT_REQUIRED' | 'ADJUSTMENT_RECEIPT_REJECTED' | 'CONSUMER_STATUS_MISMATCH';
+    severity: 'delayed' | 'action_required';
+    opened_at?: string;
+    issue_state?: 'open' | 'acknowledged' | 'resolved' | 'waived';
+    external_ref?: string;
+    responsible_party: 'buyer' | 'seller' | 'provider';
+    recommended_action: 'wait_for_retry' | 'contact_buyer' | 'contact_seller' | 'contact_provider' | 'repair_access' | 'update_configuration' | 'change_reporting_scope' | 'use_supported_reader';
+    message?: string;
+    reporting_obligation_id?: string;
+    reporting_revision_id?: string;
+    reporting_status_id?: string;
+    delivery_config_id?: string;
+    delivery_config_version?: number;
+    feed_purpose?: GetSuccessSellerAdcpReportingStatusIssuesItemFeedPurpose;
+    media_buy_ids?: Array<GetSuccessSellerAdcpReportingStatusIssuesItemMediaBuyIdsItem>;
+    package_ids?: Array<GetSuccessSellerAdcpReportingStatusIssuesItemPackageIdsItem>;
+    period_start?: string;
+    period_end?: string;
+    expected_at?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusIssuesItemFeedPurpose = 'pacing' | 'analytics' | 'billing';
+
+export type GetSuccessSellerAdcpReportingStatusIssuesItemMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusIssuesItemPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusMaterializationsItemFeedPurpose = 'pacing' | 'analytics' | 'billing';
+
+export type GetSuccessSellerAdcpReportingStatusMaterializationsItemResourceNativeVersionRef = string;
+
+export type GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationCanonicalContentDigest = {
+    algorithm: 'sha256';
+    value: string;
+    canonicalization_id: string;
+    canonicalization_uri: string;
+    canonicalization_sha256: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItem = {
+    name: string;
+    value: string;
+    value_type: 'integer';
+    unit?: string;
+    [key: string]: unknown;
+} | {
+    name: string;
+    value: string;
+    value_type: 'decimal';
+    unit?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidenceNativeVersionRef = string;
+
+export type GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef = string;
+
+export type GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationVerificationProfile = 'native_commit' | 'manifest_checksums' | 'canonical_digest';
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverage = {
+    status: 'full' | 'partial' | 'none' | 'unknown';
+    evaluated_at: string;
+    media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageMediaBuyIdsItem>;
+    fully_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageFullyCoveredMediaBuyIdsItem>;
+    partially_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePartiallyCoveredMediaBuyIdsItem>;
+    unsupported_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedMediaBuyIdsItem>;
+    unknown_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownMediaBuyIdsItem>;
+    package_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePackageIdsItem>;
+    covered_package_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageCoveredPackageIdsItem>;
+    unsupported_package_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedPackageIdsItem>;
+    unknown_package_ids: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownPackageIdsItem>;
+    limitations: Array<{
+        reason: 'offering_unsupported' | 'account_entitlement_unavailable' | 'credential_scope_insufficient' | 'provider_limitation' | 'capability_unknown';
+        media_buy_id: GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemMediaBuyId;
+        package_ids?: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemPackageIdsItem>;
+        [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageCoveredPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageFullyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemMediaBuyId = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePartiallyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemFeedPurpose = 'pacing' | 'analytics' | 'billing';
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemHealth = 'healthy' | 'waiting' | 'delayed' | 'action_required' | 'complete';
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItem = {
+    issue_id: string;
+    code: 'REPORT_OVERDUE' | 'PRODUCTION_FAILED' | 'DELIVERY_FAILED' | 'ACCESS_REQUIRED' | 'CONFIGURATION_REQUIRED' | 'REPORTING_COVERAGE_INCOMPLETE' | 'RESOURCE_EXPIRED' | 'READER_INCOMPATIBLE' | 'HISTORY_UNAVAILABLE' | 'REVISION_UNREADABLE' | 'RECEIPT_REQUIRED' | 'RECEIPT_REJECTED' | 'ADJUSTMENT_RECEIPT_REQUIRED' | 'ADJUSTMENT_RECEIPT_REJECTED' | 'CONSUMER_STATUS_MISMATCH';
+    severity: 'delayed' | 'action_required';
+    opened_at?: string;
+    issue_state?: 'open' | 'acknowledged' | 'resolved' | 'waived';
+    external_ref?: string;
+    responsible_party: 'buyer' | 'seller' | 'provider';
+    recommended_action: 'wait_for_retry' | 'contact_buyer' | 'contact_seller' | 'contact_provider' | 'repair_access' | 'update_configuration' | 'change_reporting_scope' | 'use_supported_reader';
+    message?: string;
+    reporting_obligation_id?: string;
+    reporting_revision_id?: string;
+    reporting_status_id?: string;
+    delivery_config_id?: string;
+    delivery_config_version?: number;
+    feed_purpose?: GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemFeedPurpose;
+    media_buy_ids?: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemMediaBuyIdsItem>;
+    package_ids?: Array<GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemPackageIdsItem>;
+    period_start?: string;
+    period_end?: string;
+    expected_at?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemFeedPurpose = 'pacing' | 'analytics' | 'billing';
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusPeriodsItemRequiredFinality = 'snapshot' | 'official';
+
+export type GetSuccessSellerAdcpReportingStatusReceiptsItemObservedCanonicalContentDigest = {
+    algorithm: 'sha256';
+    value: string;
+    canonicalization_id: string;
+    canonicalization_uri: string;
+    canonicalization_sha256: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItem = {
+    name: string;
+    value: string;
+    value_type: 'integer';
+    unit?: string;
+    [key: string]: unknown;
+} | {
+    name: string;
+    value: string;
+    value_type: 'decimal';
+    unit?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusReceiptsItemObservedNativeVersionRef = string;
+
+export type GetSuccessSellerAdcpReportingStatusReceiptsItemVerificationProfile = 'native_commit' | 'manifest_checksums' | 'canonical_digest';
+
+export type GetSuccessSellerAdcpReportingStatusRevision = {
+    reporting_revision_id: string;
+    revision_content_sha256: string;
+    report_definition_id: string;
+    report_definition_uri: string;
+    report_definition_sha256: string;
+    reporting_profile: string;
+    schema_version: string;
+    schema_uri: string;
+    schema_sha256: string;
+    schema_dialect: 'https://json-schema.org/draft/2020-12/schema';
+    schema_ref_policy: 'local_fragment_only';
+    account_id: string;
+    media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionMediaBuyIdsItem>;
+    coverage: GetSuccessSellerAdcpReportingStatusRevisionCoverage;
+    period: {
+        start: string;
+        end: string;
+        source_timezone: string;
+        [key: string]: unknown;
+    };
+    finality: GetSuccessSellerAdcpReportingStatusRevisionFinality;
+    finality_basis?: 'source_final' | 'contractual_cutoff' | 'stabilized';
+    finality_policy_id?: string;
+    finalized_at?: string;
+    observed_at: string;
+    data_through: string | null;
+    data_through_precision: 'exact' | 'lower_bound' | 'unknown';
+    supersedes_reporting_revision_id?: string;
+    row_count: number;
+    control_totals: Array<GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItem>;
+    canonical_content_digest?: GetSuccessSellerAdcpReportingStatusRevisionCanonicalContentDigest;
+    created_at: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCanonicalContentDigest = {
+    algorithm: 'sha256';
+    value: string;
+    canonicalization_id: string;
+    canonicalization_uri: string;
+    canonicalization_sha256: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItem = {
+    name: string;
+    value: string;
+    value_type: 'integer';
+    unit?: string;
+    [key: string]: unknown;
+} | {
+    name: string;
+    value: string;
+    value_type: 'decimal';
+    unit?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverage = {
+    status: 'full' | 'partial' | 'none' | 'unknown';
+    evaluated_at: string;
+    media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageMediaBuyIdsItem>;
+    fully_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageFullyCoveredMediaBuyIdsItem>;
+    partially_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoveragePartiallyCoveredMediaBuyIdsItem>;
+    unsupported_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedMediaBuyIdsItem>;
+    unknown_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownMediaBuyIdsItem>;
+    package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoveragePackageIdsItem>;
+    covered_package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageCoveredPackageIdsItem>;
+    unsupported_package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedPackageIdsItem>;
+    unknown_package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownPackageIdsItem>;
+    limitations: Array<{
+        reason: 'offering_unsupported' | 'account_entitlement_unavailable' | 'credential_scope_insufficient' | 'provider_limitation' | 'capability_unknown';
+        media_buy_id: GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemMediaBuyId;
+        package_ids?: Array<GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemPackageIdsItem>;
+        [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageCoveredPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageFullyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemMediaBuyId = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoveragePackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoveragePartiallyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionFinality = 'snapshot' | 'official';
+
+export type GetSuccessSellerAdcpReportingStatusRevisionMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItem = {
+    reporting_revision_id: string;
+    revision_content_sha256: string;
+    report_definition_id: string;
+    report_definition_uri: string;
+    report_definition_sha256: string;
+    reporting_profile: string;
+    schema_version: string;
+    schema_uri: string;
+    schema_sha256: string;
+    schema_dialect: 'https://json-schema.org/draft/2020-12/schema';
+    schema_ref_policy: 'local_fragment_only';
+    account_id: string;
+    media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemMediaBuyIdsItem>;
+    coverage: GetSuccessSellerAdcpReportingStatusRevisionsItemCoverage;
+    period: {
+        start: string;
+        end: string;
+        source_timezone: string;
+        [key: string]: unknown;
+    };
+    finality: GetSuccessSellerAdcpReportingStatusRevisionsItemFinality;
+    finality_basis?: 'source_final' | 'contractual_cutoff' | 'stabilized';
+    finality_policy_id?: string;
+    finalized_at?: string;
+    observed_at: string;
+    data_through: string | null;
+    data_through_precision: 'exact' | 'lower_bound' | 'unknown';
+    supersedes_reporting_revision_id?: string;
+    row_count: number;
+    control_totals: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItem>;
+    canonical_content_digest?: GetSuccessSellerAdcpReportingStatusRevisionsItemCanonicalContentDigest;
+    created_at: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCanonicalContentDigest = {
+    algorithm: 'sha256';
+    value: string;
+    canonicalization_id: string;
+    canonicalization_uri: string;
+    canonicalization_sha256: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItem = {
+    name: string;
+    value: string;
+    value_type: 'integer';
+    unit?: string;
+    [key: string]: unknown;
+} | {
+    name: string;
+    value: string;
+    value_type: 'decimal';
+    unit?: string;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverage = {
+    status: 'full' | 'partial' | 'none' | 'unknown';
+    evaluated_at: string;
+    media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageMediaBuyIdsItem>;
+    fully_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageFullyCoveredMediaBuyIdsItem>;
+    partially_covered_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePartiallyCoveredMediaBuyIdsItem>;
+    unsupported_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedMediaBuyIdsItem>;
+    unknown_media_buy_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownMediaBuyIdsItem>;
+    package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePackageIdsItem>;
+    covered_package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageCoveredPackageIdsItem>;
+    unsupported_package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedPackageIdsItem>;
+    unknown_package_ids: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownPackageIdsItem>;
+    limitations: Array<{
+        reason: 'offering_unsupported' | 'account_entitlement_unavailable' | 'credential_scope_insufficient' | 'provider_limitation' | 'capability_unknown';
+        media_buy_id: GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemMediaBuyId;
+        package_ids?: Array<GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemPackageIdsItem>;
+        [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+};
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageCoveredPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageFullyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemMediaBuyId = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePartiallyCoveredMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedPackageIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemFinality = 'snapshot' | 'official';
+
+export type GetSuccessSellerAdcpReportingStatusRevisionsItemMediaBuyIdsItem = string;
+
+export type GetSuccessSellerAdcpReportingStatusScopeDeliveryConfigGenerationsItemFeedPurpose = 'pacing' | 'analytics' | 'billing';
+
+export type GetSuccessSellerAdcpReportingStatusScopeFeedPurposesItem = 'pacing' | 'analytics' | 'billing';
+
+export type GetSuccessSellerAdcpReportingStatusScopeFinalityItem = 'snapshot' | 'official';
+
+export type GetSuccessSellerAdcpReportingStatusScopeMediaBuyIdsItem = string;
 
 export type GetSuccessUnavailableIncludes = Array<{
     include: string;

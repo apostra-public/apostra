@@ -3439,6 +3439,8 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
     canvasSourceCursor: NotRequired[str]
     '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+    reportingStatusRequest: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequest]
+    '\n    For a buyer media_buy with reporting_status included: read the bound seller\'s AdCP reporting status with this view and pagination cursor.\n    '
 
 class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3509,6 +3511,32 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequest(TypedDict):
+    adcp_version: NotRequired[str]
+    adcp_major_version: NotRequired[int]
+    view: Literal["summary", "periods", "revision"]
+    delivery_config_ids: NotRequired[list[str]]
+    feed_purposes: NotRequired[list[Literal["pacing", "analytics", "billing"]]]
+    period: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPeriod]
+    health: NotRequired[list[Literal["healthy", "waiting", "delayed", "action_required", "complete"]]]
+    finality: NotRequired[list[Literal["snapshot", "official"]]]
+    reporting_revision_id: NotRequired[str]
+    changes_after: NotRequired[str]
+    pagination: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPagination]
+    context: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestContext]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestContext(TypedDict):
+    pass
+
+class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPagination(TypedDict):
+    max_results: NotRequired[int]
+    cursor: NotRequired[str]
+
+class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPeriod(TypedDict):
+    start: str
+    end: str
 
 GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationship: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationship
 
@@ -6857,6 +6885,7 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
     testability: NotRequired[GetSuccessCampaignTestability]
     goalProgress: NotRequired[list[GetSuccessCampaignGoalProgress]]
     reportingStatus: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus]
+    sellerReportingStatus: NotRequired[GetSuccessSellerAdcpReportingStatus]
     operationDetails: NotRequired[list[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem]]
     operationDetailsTruncated: NotRequired[Literal[True]]
     messages: NotRequired[list[JsonValue]]
@@ -7242,8 +7271,8 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
     reporting_obligation_id: str
     delivery_config_id: str
     delivery_config_version: int
-    feed_purpose: Literal["pacing", "analytics", "billing"]
-    health: Literal["healthy", "waiting", "delayed", "action_required", "complete"]
+    feed_purpose: GetSuccessReportingStatusObligationsItemFeedPurpose
+    health: GetSuccessReportingStatusObligationsItemHealth
     issue_ids: list[str]
 
 GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem
@@ -9806,8 +9835,12 @@ GetSuccessBrandLibraryMaterialBrandKeyBrandId: TypeAlias = str
 GetSuccessBrandLibraryMaterialBrandKeyDomain: TypeAlias = str
 
 class GetSuccessCampaignCancelSellerError(TypedDict):
-    code: NotRequired[str]
-    recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
+    code: NotRequired[GetSuccessCampaignCancelSellerErrorCode]
+    recovery: NotRequired[GetSuccessCampaignCancelSellerErrorRecovery]
+
+GetSuccessCampaignCancelSellerErrorCode: TypeAlias = str
+
+GetSuccessCampaignCancelSellerErrorRecovery: TypeAlias = Literal["transient", "correctable", "terminal"]
 
 class GetSuccessCampaignGoalProgress(TypedDict):
     scope: GetSuccessCampaignGoalProgressScope
@@ -11038,6 +11071,10 @@ class GetSuccessPricingRatesItem(TypedDict):
     unit: Literal["CPM", "RECORD", "FLAT_RATE"] | None
     currency: str | None
 
+GetSuccessReportingStatusObligationsItemFeedPurpose: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+GetSuccessReportingStatusObligationsItemHealth: TypeAlias = Literal["healthy", "waiting", "delayed", "action_required", "complete"]
+
 class GetSuccessRfpTurnRequest(TypedDict):
     brief: str
     budget: NotRequired[GetSuccessRfpTurnRequestBudgetKindZeroDecimal | GetSuccessRfpTurnRequestBudgetKindTwoDecimal | GetSuccessRfpTurnRequestBudgetKindThreeDecimal]
@@ -11083,6 +11120,976 @@ class GetSuccessRfpTurnRequestDimensions(TypedDict):
 class GetSuccessRfpTurnRequestFlight(TypedDict):
     start: str
     end: str
+
+class GetSuccessSellerAdcpReportingStatusAdcpError(TypedDict):
+    code: GetSuccessSellerAdcpReportingStatusAdcpErrorCode
+    message: str
+    buyer_reason: NotRequired[GetSuccessSellerAdcpReportingStatusAdcpErrorBuyerReason]
+    field: NotRequired[str]
+    suggestion: NotRequired[str]
+    retry_after: NotRequired[float]
+    issues: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdcpErrorIssuesItem]]
+    details: NotRequired[GetSuccessSellerAdcpReportingStatusAdcpErrorDetails]
+    recovery: NotRequired[GetSuccessSellerAdcpReportingStatusAdcpErrorRecovery]
+    mutation_outcome: NotRequired[str]
+    source: NotRequired[Literal["producer", "sdk"]]
+    sdk_id: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusAdcpErrorBuyerReason(TypedDict):
+    code: str
+    message: str
+
+GetSuccessSellerAdcpReportingStatusAdcpErrorCode: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusAdcpErrorDetails(TypedDict):
+    pass
+
+class GetSuccessSellerAdcpReportingStatusAdcpErrorIssuesItem(TypedDict):
+    pointer: str
+    message: str
+    keyword: str
+    schemaPath: NotRequired[str]
+    schema_id: NotRequired[str]
+    discriminator: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdcpErrorIssuesItemDiscriminatorItem]]
+
+class GetSuccessSellerAdcpReportingStatusAdcpErrorIssuesItemDiscriminatorItem(TypedDict):
+    property_name: str
+    value: str | float | bool | None
+
+GetSuccessSellerAdcpReportingStatusAdcpErrorRecovery: TypeAlias = Literal["transient", "correctable", "terminal"]
+
+class GetSuccessSellerAdcpReportingStatusAdjustmentReceiptsItem(TypedDict):
+    reporting_receipt_id: str
+    reporting_adjustment_id: str
+    adjusts_reporting_revision_id: str
+    supersedes_reporting_receipt_id: NotRequired[str]
+    status: Literal["accepted", "rejected"]
+    observed_adjustment_sha256: str
+    rejection_codes: NotRequired[list[str]]
+    observed_at: str
+    received_at: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusAdjustmentsItem(TypedDict):
+    reporting_adjustment_id: str
+    adjusts_reporting_revision_id: str
+    reason_code: Literal["invalid_traffic", "late_attribution", "source_correction", "mapping_correction", "commercial_adjustment", "other"]
+    reason_detail: NotRequired[str]
+    accounting_period: GetSuccessSellerAdcpReportingStatusAdjustmentsItemAccountingPeriod
+    control_total_deltas: list[GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItem]
+    canonical_adjustment_sha256: NotRequired[str]
+    correction_observed_at: str
+    created_at: str
+
+class GetSuccessSellerAdcpReportingStatusAdjustmentsItemAccountingPeriod(TypedDict):
+    start: str
+    end: str
+
+class GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItemValueTypeDecimal(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["decimal"]
+    unit: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItemValueTypeInteger(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["integer"]
+    unit: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItem: TypeAlias = "GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItemValueTypeInteger | GetSuccessSellerAdcpReportingStatusAdjustmentsItemControlTotalDeltasItemValueTypeDecimal"
+
+class GetSuccessSellerAdcpReportingStatusConsumerStatusesItem(TypedDict):
+    reporting_status_id: str
+    supersedes_reporting_status_id: NotRequired[str]
+    delivery_config_id: str
+    delivery_config_version: int
+    report_definition_id: str
+    offering_id: NotRequired[str]
+    period: GetSuccessSellerAdcpReportingStatusConsumerStatusesItemPeriod
+    reporting_obligation_id: NotRequired[str]
+    reporting_revision_id: NotRequired[str]
+    observed_revision_content_sha256: NotRequired[str]
+    consumer_status: Literal["received", "obligation_missing", "revision_missing", "unreadable", "content_mismatch"]
+    status_as_of: str
+    mismatch_code: NotRequired[Literal["scope_media_buy_missing", "coverage_short", "metric_missing", "schema_nonconformant", "currency_mismatch", "period_mismatch"]]
+    failure_code: NotRequired[Literal["access_denied", "resource_not_found", "integrity_mismatch", "reader_incompatible", "transport_failed"]]
+    consumer_commit_ref: NotRequired[str]
+    seller_ledger_snapshot_id: NotRequired[str]
+    seller_ledger_as_of: NotRequired[str]
+    recorded_at: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusConsumerStatusesItemPeriod(TypedDict):
+    start: str
+    end: str
+    source_timezone: str
+
+class GetSuccessSellerAdcpReportingStatusContext(TypedDict):
+    pass
+
+class GetSuccessSellerAdcpReportingStatusCoverage(TypedDict):
+    status: Literal["full", "partial", "none", "unknown"]
+    evaluated_at: str
+    media_buy_ids: list[GetSuccessSellerAdcpReportingStatusCoverageMediaBuyIdsItem]
+    fully_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusCoverageFullyCoveredMediaBuyIdsItem]
+    partially_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusCoveragePartiallyCoveredMediaBuyIdsItem]
+    unsupported_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusCoverageUnsupportedMediaBuyIdsItem]
+    unknown_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusCoverageUnknownMediaBuyIdsItem]
+    package_ids: list[GetSuccessSellerAdcpReportingStatusCoveragePackageIdsItem]
+    covered_package_ids: list[GetSuccessSellerAdcpReportingStatusCoverageCoveredPackageIdsItem]
+    unsupported_package_ids: list[GetSuccessSellerAdcpReportingStatusCoverageUnsupportedPackageIdsItem]
+    unknown_package_ids: list[GetSuccessSellerAdcpReportingStatusCoverageUnknownPackageIdsItem]
+    limitations: list[GetSuccessSellerAdcpReportingStatusCoverageLimitationsItem]
+
+GetSuccessSellerAdcpReportingStatusCoverageCoveredPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoverageFullyCoveredMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusCoverageLimitationsItem(TypedDict):
+    reason: Literal["offering_unsupported", "account_entitlement_unavailable", "credential_scope_insufficient", "provider_limitation", "capability_unknown"]
+    media_buy_id: GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemMediaBuyId
+    package_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemPackageIdsItem]]
+
+GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemMediaBuyId: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoverageLimitationsItemPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoverageMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoveragePackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoveragePartiallyCoveredMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoverageUnknownMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoverageUnknownPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoverageUnsupportedMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusCoverageUnsupportedPackageIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusErrorsItem(TypedDict):
+    code: GetSuccessSellerAdcpReportingStatusErrorsItemCode
+    message: str
+    buyer_reason: NotRequired[GetSuccessSellerAdcpReportingStatusErrorsItemBuyerReason]
+    field: NotRequired[str]
+    suggestion: NotRequired[str]
+    retry_after: NotRequired[float]
+    issues: NotRequired[list[GetSuccessSellerAdcpReportingStatusErrorsItemIssuesItem]]
+    details: NotRequired[GetSuccessSellerAdcpReportingStatusErrorsItemDetails]
+    recovery: NotRequired[GetSuccessSellerAdcpReportingStatusErrorsItemRecovery]
+    mutation_outcome: NotRequired[str]
+    source: NotRequired[Literal["producer", "sdk"]]
+    sdk_id: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusErrorsItemBuyerReason(TypedDict):
+    code: str
+    message: str
+
+GetSuccessSellerAdcpReportingStatusErrorsItemCode: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusErrorsItemDetails(TypedDict):
+    pass
+
+class GetSuccessSellerAdcpReportingStatusErrorsItemIssuesItem(TypedDict):
+    pointer: str
+    message: str
+    keyword: str
+    schemaPath: NotRequired[str]
+    schema_id: NotRequired[str]
+    discriminator: NotRequired[list[GetSuccessSellerAdcpReportingStatusErrorsItemIssuesItemDiscriminatorItem]]
+
+class GetSuccessSellerAdcpReportingStatusErrorsItemIssuesItemDiscriminatorItem(TypedDict):
+    property_name: str
+    value: str | float | bool | None
+
+GetSuccessSellerAdcpReportingStatusErrorsItemRecovery: TypeAlias = Literal["transient", "correctable", "terminal"]
+
+GetSuccessSellerAdcpReportingStatusHealth: TypeAlias = Literal["healthy", "waiting", "delayed", "action_required", "complete"]
+
+class GetSuccessSellerAdcpReportingStatusIssuesItem(TypedDict):
+    issue_id: str
+    code: Literal["REPORT_OVERDUE", "PRODUCTION_FAILED", "DELIVERY_FAILED", "ACCESS_REQUIRED", "CONFIGURATION_REQUIRED", "REPORTING_COVERAGE_INCOMPLETE", "RESOURCE_EXPIRED", "READER_INCOMPATIBLE", "HISTORY_UNAVAILABLE", "REVISION_UNREADABLE", "RECEIPT_REQUIRED", "RECEIPT_REJECTED", "ADJUSTMENT_RECEIPT_REQUIRED", "ADJUSTMENT_RECEIPT_REJECTED", "CONSUMER_STATUS_MISMATCH"]
+    severity: Literal["delayed", "action_required"]
+    opened_at: NotRequired[str]
+    issue_state: NotRequired[Literal["open", "acknowledged", "resolved", "waived"]]
+    external_ref: NotRequired[str]
+    responsible_party: Literal["buyer", "seller", "provider"]
+    recommended_action: Literal["wait_for_retry", "contact_buyer", "contact_seller", "contact_provider", "repair_access", "update_configuration", "change_reporting_scope", "use_supported_reader"]
+    message: NotRequired[str]
+    reporting_obligation_id: NotRequired[str]
+    reporting_revision_id: NotRequired[str]
+    reporting_status_id: NotRequired[str]
+    delivery_config_id: NotRequired[str]
+    delivery_config_version: NotRequired[int]
+    feed_purpose: NotRequired[GetSuccessSellerAdcpReportingStatusIssuesItemFeedPurpose]
+    media_buy_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusIssuesItemMediaBuyIdsItem]]
+    package_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusIssuesItemPackageIdsItem]]
+    period_start: NotRequired[str]
+    period_end: NotRequired[str]
+    expected_at: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusIssuesItemFeedPurpose: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+GetSuccessSellerAdcpReportingStatusIssuesItemMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusIssuesItemPackageIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItem(TypedDict):
+    reporting_materialization_id: str
+    reporting_revision_id: str
+    reporting_obligation_id: str
+    delivery_config_id: str
+    delivery_config_version: int
+    destination_ref: str
+    feed_purpose: GetSuccessSellerAdcpReportingStatusMaterializationsItemFeedPurpose
+    method: Literal["file_transfer", "dataset_share", "warehouse_materialization"]
+    transport: NotRequired[str]
+    attempt: int
+    status: Literal["pending", "available", "delivered", "failed"]
+    ready_at: NotRequired[str]
+    failed_at: NotRequired[str]
+    failure_code: NotRequired[str]
+    resource: NotRequired[GetSuccessSellerAdcpReportingStatusMaterializationsItemResource]
+    verification: NotRequired[GetSuccessSellerAdcpReportingStatusMaterializationsItemVerification]
+    created_at: str
+
+GetSuccessSellerAdcpReportingStatusMaterializationsItemFeedPurpose: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemResource(TypedDict):
+    resource_ref: str
+    kind: Literal["manifest", "dataset", "warehouse_relation"]
+    location: str
+    native_version_ref: NotRequired[GetSuccessSellerAdcpReportingStatusMaterializationsItemResourceNativeVersionRef]
+    manifest_version: NotRequired[Literal["1.0"]]
+    manifest_sha256: NotRequired[str]
+    immutability: Literal["immutable_location", "native_version"]
+    expires_at: str
+    reader_compatibility: NotRequired[list[str]]
+
+GetSuccessSellerAdcpReportingStatusMaterializationsItemResourceNativeVersionRef: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemVerification(TypedDict):
+    verified_at: str
+    verification_path: Literal["producer", "representative_consumer", "destination"]
+    verification_profile: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationVerificationProfile
+    row_count: int
+    control_totals: list[GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItem]
+    canonical_content_digest: NotRequired[GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationCanonicalContentDigest]
+    physical_checksums: NotRequired[list[GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemAlgorithmSha256 | GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemAlgorithmSha512]]
+    native_commit_evidence: NotRequired[GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidence]
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationCanonicalContentDigest(TypedDict):
+    algorithm: Literal["sha256"]
+    value: str
+    canonicalization_id: str
+    canonicalization_uri: str
+    canonicalization_sha256: str
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItemValueTypeDecimal(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["decimal"]
+    unit: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItemValueTypeInteger(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["integer"]
+    unit: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItem: TypeAlias = "GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItemValueTypeInteger | GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationControlTotalsItemValueTypeDecimal"
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidence(TypedDict):
+    native_version_ref: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidenceNativeVersionRef
+    observed_through: Literal["representative_consumer", "destination"]
+
+GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationNativeCommitEvidenceNativeVersionRef: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemAlgorithmSha256(TypedDict):
+    object_ref: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef
+    algorithm: Literal["sha256"]
+    value: str
+
+class GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemAlgorithmSha512(TypedDict):
+    object_ref: GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef
+    algorithm: Literal["sha512"]
+    value: str
+
+GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationPhysicalChecksumsItemObjectRef: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusMaterializationsItemVerificationVerificationProfile: TypeAlias = Literal["native_commit", "manifest_checksums", "canonical_digest"]
+
+class GetSuccessSellerAdcpReportingStatusObligationCounts(TypedDict):
+    total: int
+    waiting: int
+    healthy: int
+    delayed: int
+    action_required: int
+    complete: int
+    consumer_status_pending: NotRequired[int]
+
+class GetSuccessSellerAdcpReportingStatusPagination(TypedDict):
+    has_more: bool
+    cursor: NotRequired[str]
+    total_count: NotRequired[int]
+
+class GetSuccessSellerAdcpReportingStatusPayload(TypedDict):
+    pass
+
+class GetSuccessSellerAdcpReportingStatusPeriodsItem(TypedDict):
+    reporting_obligation_id: str
+    delivery_config_id: str
+    delivery_config_version: int
+    report_definition_id: str
+    offering_id: NotRequired[str]
+    feed_purpose: GetSuccessSellerAdcpReportingStatusPeriodsItemFeedPurpose
+    stub: NotRequired[Literal[True]]
+    reporting_profile: str
+    account_id: str
+    media_buy_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemMediaBuyIdsItem]
+    scope_resolved_at: str
+    coverage: GetSuccessSellerAdcpReportingStatusPeriodsItemCoverage
+    period: GetSuccessSellerAdcpReportingStatusPeriodsItemPeriod
+    expected_at: str
+    schedule: GetSuccessSellerAdcpReportingStatusPeriodsItemSchedule
+    destination_ref: NotRequired[str]
+    required_finality: GetSuccessSellerAdcpReportingStatusPeriodsItemRequiredFinality
+    reconciliation_mode: Literal["delivery_only", "consumer_receipt"]
+    reconciliation_status: Literal["not_required", "pending", "accepted", "rejected"]
+    health: GetSuccessSellerAdcpReportingStatusPeriodsItemHealth
+    production_status: Literal["not_due", "pending", "published", "failed"]
+    revision_count: float
+    consumer_status_count: NotRequired[float]
+    current_consumer_status_id: NotRequired[str]
+    adjustment_count: NotRequired[int]
+    materialization_count: NotRequired[float]
+    successful_materialization_count: NotRequired[float]
+    receipt_count: NotRequired[float]
+    accepted_receipt_count: NotRequired[float]
+    adjustment_receipt_count: NotRequired[int]
+    accepted_adjustment_receipt_count: NotRequired[int]
+    pending_adjustment_count: NotRequired[float]
+    issues: list[GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItem]
+    resource_retained_until: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusPeriodsItemCoverage(TypedDict):
+    status: Literal["full", "partial", "none", "unknown"]
+    evaluated_at: str
+    media_buy_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageMediaBuyIdsItem]
+    fully_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageFullyCoveredMediaBuyIdsItem]
+    partially_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePartiallyCoveredMediaBuyIdsItem]
+    unsupported_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedMediaBuyIdsItem]
+    unknown_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownMediaBuyIdsItem]
+    package_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePackageIdsItem]
+    covered_package_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageCoveredPackageIdsItem]
+    unsupported_package_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedPackageIdsItem]
+    unknown_package_ids: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownPackageIdsItem]
+    limitations: list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItem]
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageCoveredPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageFullyCoveredMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItem(TypedDict):
+    reason: Literal["offering_unsupported", "account_entitlement_unavailable", "credential_scope_insufficient", "provider_limitation", "capability_unknown"]
+    media_buy_id: GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemMediaBuyId
+    package_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemPackageIdsItem]]
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemMediaBuyId: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageLimitationsItemPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoveragePartiallyCoveredMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnknownPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemCoverageUnsupportedPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemFeedPurpose: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemHealth: TypeAlias = Literal["healthy", "waiting", "delayed", "action_required", "complete"]
+
+class GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItem(TypedDict):
+    issue_id: str
+    code: Literal["REPORT_OVERDUE", "PRODUCTION_FAILED", "DELIVERY_FAILED", "ACCESS_REQUIRED", "CONFIGURATION_REQUIRED", "REPORTING_COVERAGE_INCOMPLETE", "RESOURCE_EXPIRED", "READER_INCOMPATIBLE", "HISTORY_UNAVAILABLE", "REVISION_UNREADABLE", "RECEIPT_REQUIRED", "RECEIPT_REJECTED", "ADJUSTMENT_RECEIPT_REQUIRED", "ADJUSTMENT_RECEIPT_REJECTED", "CONSUMER_STATUS_MISMATCH"]
+    severity: Literal["delayed", "action_required"]
+    opened_at: NotRequired[str]
+    issue_state: NotRequired[Literal["open", "acknowledged", "resolved", "waived"]]
+    external_ref: NotRequired[str]
+    responsible_party: Literal["buyer", "seller", "provider"]
+    recommended_action: Literal["wait_for_retry", "contact_buyer", "contact_seller", "contact_provider", "repair_access", "update_configuration", "change_reporting_scope", "use_supported_reader"]
+    message: NotRequired[str]
+    reporting_obligation_id: NotRequired[str]
+    reporting_revision_id: NotRequired[str]
+    reporting_status_id: NotRequired[str]
+    delivery_config_id: NotRequired[str]
+    delivery_config_version: NotRequired[int]
+    feed_purpose: NotRequired[GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemFeedPurpose]
+    media_buy_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemMediaBuyIdsItem]]
+    package_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemPackageIdsItem]]
+    period_start: NotRequired[str]
+    period_end: NotRequired[str]
+    expected_at: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemFeedPurpose: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemIssuesItemPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusPeriodsItemPeriod(TypedDict):
+    start: str
+    end: str
+    source_timezone: str
+
+GetSuccessSellerAdcpReportingStatusPeriodsItemRequiredFinality: TypeAlias = Literal["snapshot", "official"]
+
+class GetSuccessSellerAdcpReportingStatusPeriodsItemSchedule(TypedDict):
+    period_duration: str
+    alignment: Literal["utc", "account_timezone", "source_timezone", "billing_cycle"]
+    period_anchor: NotRequired[str]
+    period_timezone: NotRequired[str]
+    delivery_sla: str
+
+class GetSuccessSellerAdcpReportingStatusPushNotificationConfig(TypedDict):
+    url: str
+    operation_id: NotRequired[str]
+    token: NotRequired[str]
+    authentication: NotRequired[GetSuccessSellerAdcpReportingStatusPushNotificationConfigAuthentication]
+    signing_profile: NotRequired[Literal["adcp/webhook-signing/v1", "web-bot-auth"]]
+
+class GetSuccessSellerAdcpReportingStatusPushNotificationConfigAuthentication(TypedDict):
+    schemes: list[JsonValue]
+    credentials: str
+
+class GetSuccessSellerAdcpReportingStatusReceiptsItem(TypedDict):
+    reporting_receipt_id: str
+    reporting_obligation_id: str
+    reporting_revision_id: str
+    reporting_materialization_id: str
+    supersedes_reporting_receipt_id: NotRequired[str]
+    status: Literal["accepted", "rejected"]
+    verification_profile: GetSuccessSellerAdcpReportingStatusReceiptsItemVerificationProfile
+    observed_row_count: int
+    observed_control_totals: list[GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItem]
+    observed_canonical_content_digest: NotRequired[GetSuccessSellerAdcpReportingStatusReceiptsItemObservedCanonicalContentDigest]
+    observed_manifest_sha256: NotRequired[str]
+    observed_native_version_ref: NotRequired[GetSuccessSellerAdcpReportingStatusReceiptsItemObservedNativeVersionRef]
+    consumer_commit_ref: NotRequired[str]
+    rejection_codes: NotRequired[list[str]]
+    observed_at: str
+    received_at: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusReceiptsItemObservedCanonicalContentDigest(TypedDict):
+    algorithm: Literal["sha256"]
+    value: str
+    canonicalization_id: str
+    canonicalization_uri: str
+    canonicalization_sha256: str
+
+class GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItemValueTypeDecimal(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["decimal"]
+    unit: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItemValueTypeInteger(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["integer"]
+    unit: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItem: TypeAlias = "GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItemValueTypeInteger | GetSuccessSellerAdcpReportingStatusReceiptsItemObservedControlTotalsItemValueTypeDecimal"
+
+GetSuccessSellerAdcpReportingStatusReceiptsItemObservedNativeVersionRef: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusReceiptsItemVerificationProfile: TypeAlias = Literal["native_commit", "manifest_checksums", "canonical_digest"]
+
+class GetSuccessSellerAdcpReportingStatusRevision(TypedDict):
+    reporting_revision_id: str
+    revision_content_sha256: str
+    report_definition_id: str
+    report_definition_uri: str
+    report_definition_sha256: str
+    reporting_profile: str
+    schema_version: str
+    schema_uri: str
+    schema_sha256: str
+    schema_dialect: Literal["https://json-schema.org/draft/2020-12/schema"]
+    schema_ref_policy: Literal["local_fragment_only"]
+    account_id: str
+    media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionMediaBuyIdsItem]
+    coverage: GetSuccessSellerAdcpReportingStatusRevisionCoverage
+    period: GetSuccessSellerAdcpReportingStatusRevisionPeriod
+    finality: GetSuccessSellerAdcpReportingStatusRevisionFinality
+    finality_basis: NotRequired[Literal["source_final", "contractual_cutoff", "stabilized"]]
+    finality_policy_id: NotRequired[str]
+    finalized_at: NotRequired[str]
+    observed_at: str
+    data_through: str | None
+    data_through_precision: Literal["exact", "lower_bound", "unknown"]
+    supersedes_reporting_revision_id: NotRequired[str]
+    row_count: int
+    control_totals: list[GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItem]
+    canonical_content_digest: NotRequired[GetSuccessSellerAdcpReportingStatusRevisionCanonicalContentDigest]
+    created_at: str
+
+class GetSuccessSellerAdcpReportingStatusRevisionCanonicalContentDigest(TypedDict):
+    algorithm: Literal["sha256"]
+    value: str
+    canonicalization_id: str
+    canonicalization_uri: str
+    canonicalization_sha256: str
+
+class GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItemValueTypeDecimal(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["decimal"]
+    unit: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItemValueTypeInteger(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["integer"]
+    unit: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItem: TypeAlias = "GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItemValueTypeInteger | GetSuccessSellerAdcpReportingStatusRevisionControlTotalsItemValueTypeDecimal"
+
+class GetSuccessSellerAdcpReportingStatusRevisionCoverage(TypedDict):
+    status: Literal["full", "partial", "none", "unknown"]
+    evaluated_at: str
+    media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageMediaBuyIdsItem]
+    fully_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageFullyCoveredMediaBuyIdsItem]
+    partially_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoveragePartiallyCoveredMediaBuyIdsItem]
+    unsupported_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedMediaBuyIdsItem]
+    unknown_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownMediaBuyIdsItem]
+    package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoveragePackageIdsItem]
+    covered_package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageCoveredPackageIdsItem]
+    unsupported_package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedPackageIdsItem]
+    unknown_package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownPackageIdsItem]
+    limitations: list[GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItem]
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageCoveredPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageFullyCoveredMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItem(TypedDict):
+    reason: Literal["offering_unsupported", "account_entitlement_unavailable", "credential_scope_insufficient", "provider_limitation", "capability_unknown"]
+    media_buy_id: GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemMediaBuyId
+    package_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemPackageIdsItem]]
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemMediaBuyId: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageLimitationsItemPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoveragePackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoveragePartiallyCoveredMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageUnknownPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionCoverageUnsupportedPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionFinality: TypeAlias = Literal["snapshot", "official"]
+
+GetSuccessSellerAdcpReportingStatusRevisionMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusRevisionPeriod(TypedDict):
+    start: str
+    end: str
+    source_timezone: str
+
+class GetSuccessSellerAdcpReportingStatusRevisionsItem(TypedDict):
+    reporting_revision_id: str
+    revision_content_sha256: str
+    report_definition_id: str
+    report_definition_uri: str
+    report_definition_sha256: str
+    reporting_profile: str
+    schema_version: str
+    schema_uri: str
+    schema_sha256: str
+    schema_dialect: Literal["https://json-schema.org/draft/2020-12/schema"]
+    schema_ref_policy: Literal["local_fragment_only"]
+    account_id: str
+    media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemMediaBuyIdsItem]
+    coverage: GetSuccessSellerAdcpReportingStatusRevisionsItemCoverage
+    period: GetSuccessSellerAdcpReportingStatusRevisionsItemPeriod
+    finality: GetSuccessSellerAdcpReportingStatusRevisionsItemFinality
+    finality_basis: NotRequired[Literal["source_final", "contractual_cutoff", "stabilized"]]
+    finality_policy_id: NotRequired[str]
+    finalized_at: NotRequired[str]
+    observed_at: str
+    data_through: str | None
+    data_through_precision: Literal["exact", "lower_bound", "unknown"]
+    supersedes_reporting_revision_id: NotRequired[str]
+    row_count: int
+    control_totals: list[GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItem]
+    canonical_content_digest: NotRequired[GetSuccessSellerAdcpReportingStatusRevisionsItemCanonicalContentDigest]
+    created_at: str
+
+class GetSuccessSellerAdcpReportingStatusRevisionsItemCanonicalContentDigest(TypedDict):
+    algorithm: Literal["sha256"]
+    value: str
+    canonicalization_id: str
+    canonicalization_uri: str
+    canonicalization_sha256: str
+
+class GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItemValueTypeDecimal(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["decimal"]
+    unit: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItemValueTypeInteger(TypedDict):
+    name: str
+    value: str
+    value_type: Literal["integer"]
+    unit: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItem: TypeAlias = "GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItemValueTypeInteger | GetSuccessSellerAdcpReportingStatusRevisionsItemControlTotalsItemValueTypeDecimal"
+
+class GetSuccessSellerAdcpReportingStatusRevisionsItemCoverage(TypedDict):
+    status: Literal["full", "partial", "none", "unknown"]
+    evaluated_at: str
+    media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageMediaBuyIdsItem]
+    fully_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageFullyCoveredMediaBuyIdsItem]
+    partially_covered_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePartiallyCoveredMediaBuyIdsItem]
+    unsupported_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedMediaBuyIdsItem]
+    unknown_media_buy_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownMediaBuyIdsItem]
+    package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePackageIdsItem]
+    covered_package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageCoveredPackageIdsItem]
+    unsupported_package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedPackageIdsItem]
+    unknown_package_ids: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownPackageIdsItem]
+    limitations: list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItem]
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageCoveredPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageFullyCoveredMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItem(TypedDict):
+    reason: Literal["offering_unsupported", "account_entitlement_unavailable", "credential_scope_insufficient", "provider_limitation", "capability_unknown"]
+    media_buy_id: GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemMediaBuyId
+    package_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemPackageIdsItem]]
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemMediaBuyId: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageLimitationsItemPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoveragePartiallyCoveredMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnknownPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedMediaBuyIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemCoverageUnsupportedPackageIdsItem: TypeAlias = str
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemFinality: TypeAlias = Literal["snapshot", "official"]
+
+GetSuccessSellerAdcpReportingStatusRevisionsItemMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusRevisionsItemPeriod(TypedDict):
+    start: str
+    end: str
+    source_timezone: str
+
+class GetSuccessSellerAdcpReportingStatusScope(TypedDict):
+    period_start: str
+    period_end: str
+    scope_closed: bool
+    media_buy_ids: NotRequired[list[GetSuccessSellerAdcpReportingStatusScopeMediaBuyIdsItem]]
+    all_accessible_media_buys: bool
+    delivery_config_generations: list[GetSuccessSellerAdcpReportingStatusScopeDeliveryConfigGenerationsItem]
+    feed_purposes: list[GetSuccessSellerAdcpReportingStatusScopeFeedPurposesItem]
+    finality: list[GetSuccessSellerAdcpReportingStatusScopeFinalityItem]
+    ledger_retained_from: str
+    coverage_complete: bool
+
+class GetSuccessSellerAdcpReportingStatusScopeDeliveryConfigGenerationsItem(TypedDict):
+    delivery_config_id: str
+    delivery_config_version: int
+    feed_purpose: GetSuccessSellerAdcpReportingStatusScopeDeliveryConfigGenerationsItemFeedPurpose
+    offering_id: NotRequired[str]
+
+GetSuccessSellerAdcpReportingStatusScopeDeliveryConfigGenerationsItemFeedPurpose: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+GetSuccessSellerAdcpReportingStatusScopeFeedPurposesItem: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+GetSuccessSellerAdcpReportingStatusScopeFinalityItem: TypeAlias = Literal["snapshot", "official"]
+
+GetSuccessSellerAdcpReportingStatusScopeMediaBuyIdsItem: TypeAlias = str
+
+class GetSuccessSellerAdcpReportingStatusStatusFailedAdcpError(TypedDict):
+    code: Literal["NOT_FOUND"]
+    message: Literal["Reporting status resource is unavailable."]
+
+class GetSuccessSellerAdcpReportingStatusStatusFailedErrorsItem(TypedDict):
+    code: Literal["NOT_FOUND"]
+    message: Literal["Reporting status resource is unavailable."]
+
+class GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItem(TypedDict):
+    subscription_id: str
+    subscription_version: int
+    status: Literal["active", "excluded", "action_required", "inactive"]
+    deactivated_at: NotRequired[str]
+    pending_action: NotRequired[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemPendingAction]
+    excluded: list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemExcludedItem]
+    timezone_cutovers: NotRequired[list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemTimezoneCutoversItem]]
+    gaps: NotRequired[list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemGapsItem]]
+
+class GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemExcludedItem(TypedDict):
+    pass
+
+GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemGapsItem = TypedDict(
+    "GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemGapsItem",
+    {
+        "offering_id": NotRequired["str"],
+        "from": Required["str"],
+        "until": Required["str"],
+        "reason": Required["Literal[\"unauthorized\"]"],
+    },
+    total=False,
+)
+
+class GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemPendingAction(TypedDict):
+    waiting_on: Literal["seller", "buyer"]
+    kind: Literal["review", "sign_up", "accept_terms", "credit_application", "add_payment", "grant", "connect_credentials"]
+    url: NotRequired[str]
+    message: str
+    expires_at: NotRequired[str]
+
+class GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItemTimezoneCutoversItem(TypedDict):
+    offering_id: NotRequired[str]
+    previous_timezone: NotRequired[str]
+    effective_at: str
+    timezone: str
+
+class GetSuccessSellerAdcpReportingStatusViewPeriodsPagination(TypedDict):
+    pass
+
+class GetSuccessSellerAdcpReportingStatusViewRevisionPagination(TypedDict):
+    pass
+
+class GetSuccessSellerAdcpReportingStatusWithStatusViewFailureKindErrorsStatusFailedFailureKindLookupUnavailableMessageReportingStatusResourceIsUnavailable(TypedDict):
+    adcp_version: NotRequired[str]
+    adcp_major_version: NotRequired[int]
+    context_id: NotRequired[str]
+    context: NotRequired[GetSuccessSellerAdcpReportingStatusContext]
+    task_id: NotRequired[str]
+    status: Literal["failed"]
+    message: NotRequired[Literal["Reporting status resource is unavailable."]]
+    timestamp: NotRequired[str]
+    replayed: NotRequired[bool]
+    adcp_error: NotRequired[GetSuccessSellerAdcpReportingStatusStatusFailedAdcpError]
+    push_notification_config: NotRequired[GetSuccessSellerAdcpReportingStatusPushNotificationConfig]
+    governance_context: NotRequired[str]
+    payload: NotRequired[GetSuccessSellerAdcpReportingStatusPayload]
+    view: Literal["summary", "periods", "revision"]
+    ledger_snapshot_id: NotRequired[str]
+    ledger_as_of: NotRequired[str]
+    changes_checkpoint: NotRequired[str]
+    account_id: NotRequired[str]
+    scope: NotRequired[GetSuccessSellerAdcpReportingStatusScope]
+    health: NotRequired[GetSuccessSellerAdcpReportingStatusHealth]
+    coverage: NotRequired[GetSuccessSellerAdcpReportingStatusCoverage]
+    data_through: NotRequired[str | None]
+    next_expected_at: NotRequired[str]
+    obligation_counts: NotRequired[GetSuccessSellerAdcpReportingStatusObligationCounts]
+    issues: NotRequired[list[GetSuccessSellerAdcpReportingStatusIssuesItem]]
+    periods: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItem]]
+    revisions: NotRequired[list[GetSuccessSellerAdcpReportingStatusRevisionsItem]]
+    adjustments: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentsItem]]
+    consumer_statuses: NotRequired[list[GetSuccessSellerAdcpReportingStatusConsumerStatusesItem]]
+    adjustment_receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentReceiptsItem]]
+    pagination: NotRequired[GetSuccessSellerAdcpReportingStatusPagination]
+    revision: NotRequired[GetSuccessSellerAdcpReportingStatusRevision]
+    materializations: NotRequired[list[GetSuccessSellerAdcpReportingStatusMaterializationsItem]]
+    receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusReceiptsItem]]
+    subscription_coverage: NotRequired[list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItem]]
+    errors: list[GetSuccessSellerAdcpReportingStatusStatusFailedErrorsItem]
+    ext: NotRequired[GetSuccessSellerAdcpReportingStatusExt]
+    failure_kind: Literal["lookup_unavailable"]
+
+class GetSuccessSellerAdcpReportingStatusWithStatusViewFailureKindErrorsStatusFailedFailureKindOperational(TypedDict):
+    adcp_version: NotRequired[str]
+    adcp_major_version: NotRequired[int]
+    context_id: NotRequired[str]
+    context: NotRequired[GetSuccessSellerAdcpReportingStatusContext]
+    task_id: NotRequired[str]
+    status: Literal["failed"]
+    message: NotRequired[str]
+    timestamp: NotRequired[str]
+    replayed: NotRequired[bool]
+    adcp_error: NotRequired[GetSuccessSellerAdcpReportingStatusAdcpError]
+    push_notification_config: NotRequired[GetSuccessSellerAdcpReportingStatusPushNotificationConfig]
+    governance_context: NotRequired[str]
+    payload: NotRequired[GetSuccessSellerAdcpReportingStatusPayload]
+    view: Literal["summary", "periods", "revision"]
+    ledger_snapshot_id: NotRequired[str]
+    ledger_as_of: NotRequired[str]
+    changes_checkpoint: NotRequired[str]
+    account_id: NotRequired[str]
+    scope: NotRequired[GetSuccessSellerAdcpReportingStatusScope]
+    health: NotRequired[GetSuccessSellerAdcpReportingStatusHealth]
+    coverage: NotRequired[GetSuccessSellerAdcpReportingStatusCoverage]
+    data_through: NotRequired[str | None]
+    next_expected_at: NotRequired[str]
+    obligation_counts: NotRequired[GetSuccessSellerAdcpReportingStatusObligationCounts]
+    issues: NotRequired[list[GetSuccessSellerAdcpReportingStatusIssuesItem]]
+    periods: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItem]]
+    revisions: NotRequired[list[GetSuccessSellerAdcpReportingStatusRevisionsItem]]
+    adjustments: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentsItem]]
+    consumer_statuses: NotRequired[list[GetSuccessSellerAdcpReportingStatusConsumerStatusesItem]]
+    adjustment_receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentReceiptsItem]]
+    pagination: NotRequired[GetSuccessSellerAdcpReportingStatusPagination]
+    revision: NotRequired[GetSuccessSellerAdcpReportingStatusRevision]
+    materializations: NotRequired[list[GetSuccessSellerAdcpReportingStatusMaterializationsItem]]
+    receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusReceiptsItem]]
+    subscription_coverage: NotRequired[list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItem]]
+    errors: list[GetSuccessSellerAdcpReportingStatusErrorsItem]
+    ext: NotRequired[GetSuccessSellerAdcpReportingStatusExt]
+    failure_kind: Literal["operational"]
+
+class GetSuccessSellerAdcpReportingStatusWithViewPaginationGetSuccessSellerAdcpReportingStatusViewPeriods(TypedDict):
+    adcp_version: NotRequired[str]
+    adcp_major_version: NotRequired[int]
+    context_id: NotRequired[str]
+    context: NotRequired[GetSuccessSellerAdcpReportingStatusContext]
+    task_id: NotRequired[str]
+    status: Literal["submitted", "working", "input-required", "completed", "canceled", "failed", "rejected", "auth-required", "unknown"]
+    message: NotRequired[str]
+    timestamp: NotRequired[str]
+    replayed: NotRequired[bool]
+    adcp_error: NotRequired[GetSuccessSellerAdcpReportingStatusAdcpError]
+    push_notification_config: NotRequired[GetSuccessSellerAdcpReportingStatusPushNotificationConfig]
+    governance_context: NotRequired[str]
+    payload: NotRequired[GetSuccessSellerAdcpReportingStatusPayload]
+    view: Literal["periods"]
+    ledger_snapshot_id: NotRequired[str]
+    ledger_as_of: NotRequired[str]
+    changes_checkpoint: NotRequired[str]
+    account_id: NotRequired[str]
+    scope: NotRequired[GetSuccessSellerAdcpReportingStatusScope]
+    health: NotRequired[GetSuccessSellerAdcpReportingStatusHealth]
+    coverage: NotRequired[GetSuccessSellerAdcpReportingStatusCoverage]
+    data_through: NotRequired[str | None]
+    next_expected_at: NotRequired[str]
+    obligation_counts: NotRequired[GetSuccessSellerAdcpReportingStatusObligationCounts]
+    issues: NotRequired[list[GetSuccessSellerAdcpReportingStatusIssuesItem]]
+    periods: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItem]]
+    revisions: NotRequired[list[GetSuccessSellerAdcpReportingStatusRevisionsItem]]
+    adjustments: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentsItem]]
+    consumer_statuses: NotRequired[list[GetSuccessSellerAdcpReportingStatusConsumerStatusesItem]]
+    adjustment_receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentReceiptsItem]]
+    pagination: GetSuccessSellerAdcpReportingStatusViewPeriodsPagination
+    revision: NotRequired[GetSuccessSellerAdcpReportingStatusRevision]
+    materializations: NotRequired[list[GetSuccessSellerAdcpReportingStatusMaterializationsItem]]
+    receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusReceiptsItem]]
+    subscription_coverage: NotRequired[list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItem]]
+    errors: NotRequired[list[GetSuccessSellerAdcpReportingStatusErrorsItem]]
+    ext: NotRequired[GetSuccessSellerAdcpReportingStatusExt]
+
+class GetSuccessSellerAdcpReportingStatusWithViewPaginationGetSuccessSellerAdcpReportingStatusViewRevision(TypedDict):
+    adcp_version: NotRequired[str]
+    adcp_major_version: NotRequired[int]
+    context_id: NotRequired[str]
+    context: NotRequired[GetSuccessSellerAdcpReportingStatusContext]
+    task_id: NotRequired[str]
+    status: Literal["submitted", "working", "input-required", "completed", "canceled", "failed", "rejected", "auth-required", "unknown"]
+    message: NotRequired[str]
+    timestamp: NotRequired[str]
+    replayed: NotRequired[bool]
+    adcp_error: NotRequired[GetSuccessSellerAdcpReportingStatusAdcpError]
+    push_notification_config: NotRequired[GetSuccessSellerAdcpReportingStatusPushNotificationConfig]
+    governance_context: NotRequired[str]
+    payload: NotRequired[GetSuccessSellerAdcpReportingStatusPayload]
+    view: Literal["revision"]
+    ledger_snapshot_id: NotRequired[str]
+    ledger_as_of: NotRequired[str]
+    changes_checkpoint: NotRequired[str]
+    account_id: NotRequired[str]
+    scope: NotRequired[GetSuccessSellerAdcpReportingStatusScope]
+    health: NotRequired[GetSuccessSellerAdcpReportingStatusHealth]
+    coverage: NotRequired[GetSuccessSellerAdcpReportingStatusCoverage]
+    data_through: NotRequired[str | None]
+    next_expected_at: NotRequired[str]
+    obligation_counts: NotRequired[GetSuccessSellerAdcpReportingStatusObligationCounts]
+    issues: NotRequired[list[GetSuccessSellerAdcpReportingStatusIssuesItem]]
+    periods: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItem]]
+    revisions: NotRequired[list[GetSuccessSellerAdcpReportingStatusRevisionsItem]]
+    adjustments: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentsItem]]
+    consumer_statuses: NotRequired[list[GetSuccessSellerAdcpReportingStatusConsumerStatusesItem]]
+    adjustment_receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentReceiptsItem]]
+    pagination: GetSuccessSellerAdcpReportingStatusViewRevisionPagination
+    revision: NotRequired[GetSuccessSellerAdcpReportingStatusRevision]
+    materializations: NotRequired[list[GetSuccessSellerAdcpReportingStatusMaterializationsItem]]
+    receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusReceiptsItem]]
+    subscription_coverage: NotRequired[list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItem]]
+    errors: NotRequired[list[GetSuccessSellerAdcpReportingStatusErrorsItem]]
+    ext: NotRequired[GetSuccessSellerAdcpReportingStatusExt]
+
+class GetSuccessSellerAdcpReportingStatusWithViewPaginationGetSuccessSellerAdcpReportingStatusViewSummary(TypedDict):
+    adcp_version: NotRequired[str]
+    adcp_major_version: NotRequired[int]
+    context_id: NotRequired[str]
+    context: NotRequired[GetSuccessSellerAdcpReportingStatusContext]
+    task_id: NotRequired[str]
+    status: Literal["submitted", "working", "input-required", "completed", "canceled", "failed", "rejected", "auth-required", "unknown"]
+    message: NotRequired[str]
+    timestamp: NotRequired[str]
+    replayed: NotRequired[bool]
+    adcp_error: NotRequired[GetSuccessSellerAdcpReportingStatusAdcpError]
+    push_notification_config: NotRequired[GetSuccessSellerAdcpReportingStatusPushNotificationConfig]
+    governance_context: NotRequired[str]
+    payload: NotRequired[GetSuccessSellerAdcpReportingStatusPayload]
+    view: Literal["summary"]
+    ledger_snapshot_id: NotRequired[str]
+    ledger_as_of: NotRequired[str]
+    changes_checkpoint: NotRequired[str]
+    account_id: NotRequired[str]
+    scope: NotRequired[GetSuccessSellerAdcpReportingStatusScope]
+    health: NotRequired[GetSuccessSellerAdcpReportingStatusHealth]
+    coverage: NotRequired[GetSuccessSellerAdcpReportingStatusCoverage]
+    data_through: NotRequired[str | None]
+    next_expected_at: NotRequired[str]
+    obligation_counts: NotRequired[GetSuccessSellerAdcpReportingStatusObligationCounts]
+    issues: NotRequired[list[GetSuccessSellerAdcpReportingStatusIssuesItem]]
+    periods: NotRequired[list[GetSuccessSellerAdcpReportingStatusPeriodsItem]]
+    revisions: NotRequired[list[GetSuccessSellerAdcpReportingStatusRevisionsItem]]
+    adjustments: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentsItem]]
+    consumer_statuses: NotRequired[list[GetSuccessSellerAdcpReportingStatusConsumerStatusesItem]]
+    adjustment_receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusAdjustmentReceiptsItem]]
+    pagination: NotRequired[GetSuccessSellerAdcpReportingStatusPagination]
+    revision: NotRequired[GetSuccessSellerAdcpReportingStatusRevision]
+    materializations: NotRequired[list[GetSuccessSellerAdcpReportingStatusMaterializationsItem]]
+    receipts: NotRequired[list[GetSuccessSellerAdcpReportingStatusReceiptsItem]]
+    subscription_coverage: NotRequired[list[GetSuccessSellerAdcpReportingStatusSubscriptionCoverageItem]]
+    errors: NotRequired[list[GetSuccessSellerAdcpReportingStatusErrorsItem]]
+    ext: NotRequired[GetSuccessSellerAdcpReportingStatusExt]
+
+GetSuccessSellerAdcpReportingStatus: TypeAlias = "GetSuccessSellerAdcpReportingStatusWithViewPaginationGetSuccessSellerAdcpReportingStatusViewSummary | GetSuccessSellerAdcpReportingStatusWithViewPaginationGetSuccessSellerAdcpReportingStatusViewPeriods | GetSuccessSellerAdcpReportingStatusWithViewPaginationGetSuccessSellerAdcpReportingStatusViewRevision | GetSuccessSellerAdcpReportingStatusWithStatusViewFailureKindErrorsStatusFailedFailureKindLookupUnavailableMessageReportingStatusResourceIsUnavailable | GetSuccessSellerAdcpReportingStatusWithStatusViewFailureKindErrorsStatusFailedFailureKindOperational"
 
 class GetSuccessUnavailableIncludesItem(TypedDict):
     include: str
@@ -11454,6 +12461,8 @@ GetSuccessCampaignGoalProgressVendorAttestedBasisVendorValue: TypeAlias = JsonVa
 GetSuccessDeliveryGoalProgressDeliveryProjectionExt: TypeAlias = dict[str, JsonValue]
 
 GetSuccessDeliveryGoalProgressSellerDeliveryProjectionExt: TypeAlias = dict[str, JsonValue]
+
+GetSuccessSellerAdcpReportingStatusExt: TypeAlias = dict[str, JsonValue]
 
 class LogEventInput(TypedDict):
     advertiserId: str
