@@ -130239,6 +130239,7 @@ components:
                         - shape
                         - call_to_action
                         - main_colour
+                        - text_amount
                     creatives_in_theme:
                       type: number
                     left_out_review_band:
