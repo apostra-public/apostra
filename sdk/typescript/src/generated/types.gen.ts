@@ -26031,7 +26031,7 @@ export type SaveBrandResponses = {
                 } | null;
             };
             profile?: {
-                proof: 'proved' | 'not_yet_proved' | 'superseded';
+                claim: 'proved_owner' | 'operator' | 'unclaimed' | 'organisation_private' | 'superseded';
                 revision: number;
                 updatedAt: string;
             };

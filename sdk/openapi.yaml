@@ -55912,11 +55912,13 @@ paths:
                       profile:
                         type: object
                         properties:
-                          proof:
+                          claim:
                             type: string
                             enum:
-                              - proved
-                              - not_yet_proved
+                              - proved_owner
+                              - operator
+                              - unclaimed
+                              - organisation_private
                               - superseded
                           revision:
                             type: integer
@@ -55925,7 +55927,7 @@ paths:
                           updatedAt:
                             type: string
                         required:
-                          - proof
+                          - claim
                           - revision
                           - updatedAt
                         additionalProperties: false

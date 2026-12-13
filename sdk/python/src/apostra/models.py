@@ -15546,7 +15546,7 @@ class SaveBrandResultAuthorityOperatorFileValue(TypedDict):
     check: SaveBrandResultAuthorityOperatorFileStateDraftAndPublishedCheck
 
 class SaveBrandResultProfile(TypedDict):
-    proof: Literal["proved", "not_yet_proved", "superseded"]
+    claim: Literal["proved_owner", "operator", "unclaimed", "organisation_private", "superseded"]
     revision: int
     updatedAt: str
 
