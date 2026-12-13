@@ -59943,6 +59943,12 @@ paths:
                                 type: array
                                 items:
                                   $ref: '#/components/schemas/save_campaign_success_LaunchBudgetsByCurrencyItem'
+                              iuCost:
+                                description: >-
+                                  IUs this launch starts in the current billing period, priced from the accepted Rate
+                                  Card. totalIus 0 with no rows for a sandbox advertiser or a launch that starts nothing
+                                  billable. Absent when the price could not be read.
+                                $ref: '#/components/schemas/save_campaign_success_IuCost'
                               blockers:
                                 type: array
                                 items:
@@ -144033,6 +144039,36 @@ components:
         - macro
         - source
         - reason
+      additionalProperties: false
+    save_campaign_success_IuCost:
+      type: object
+      properties:
+        totalIus:
+          type: number
+          minimum: 0
+          description: >-
+            IUs this call starts in the current billing period, priced from the accepted Rate Card. It covers what the
+            call starts, not later activity or later periods.
+        byActivity:
+          type: array
+          items:
+            type: object
+            properties:
+              activityCode:
+                type: string
+              displayName:
+                type: string
+              ius:
+                type: number
+                exclusiveMinimum: 0
+            required:
+              - activityCode
+              - displayName
+              - ius
+            additionalProperties: false
+      required:
+        - totalIus
+        - byActivity
       additionalProperties: false
     save_campaign_success_AgentApproval:
       type: object

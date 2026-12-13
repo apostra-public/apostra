@@ -30520,6 +30520,10 @@ export type SaveCampaignResponses = {
                 mediaBuysTruncated?: true;
                 combinedBudget: SaveCampaignSuccessLaunchCombinedBudget | null;
                 budgetsByCurrency?: Array<SaveCampaignSuccessLaunchBudgetsByCurrencyItem>;
+                /**
+                 * IUs this launch starts in the current billing period, priced from the accepted Rate Card. totalIus 0 with no rows for a sandbox advertiser or a launch that starts nothing billable. Absent when the price could not be read.
+                 */
+                iuCost?: SaveCampaignSuccessIuCost;
                 blockers?: Array<{
                     code: string;
                     message: string;
@@ -31171,6 +31175,18 @@ export type SaveCampaignSuccessExecution = {
 export type SaveCampaignSuccessExecutionWarningsItemDroppedItemAppliedPacing = 'even' | 'asap' | 'front_loaded';
 
 export type SaveCampaignSuccessExecutionWarningsItemDroppedItemRequestedPacing = 'even' | 'asap' | 'front_loaded';
+
+export type SaveCampaignSuccessIuCost = {
+    /**
+     * IUs this call starts in the current billing period, priced from the accepted Rate Card. It covers what the call starts, not later activity or later periods.
+     */
+    totalIus: number;
+    byActivity: Array<{
+        activityCode: string;
+        displayName: string;
+        ius: number;
+    }>;
+};
 
 export type SaveCampaignSuccessLaunchBudgetsByCurrencyItem = {
     total: number;

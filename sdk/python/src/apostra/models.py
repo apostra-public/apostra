@@ -18528,6 +18528,8 @@ class SaveCampaignResultActionPendingConfirmationLaunch(TypedDict):
     mediaBuysTruncated: NotRequired[Literal[True]]
     combinedBudget: SaveCampaignSuccessLaunchCombinedBudget | None
     budgetsByCurrency: NotRequired[list[SaveCampaignSuccessLaunchBudgetsByCurrencyItem]]
+    iuCost: NotRequired[SaveCampaignSuccessIuCost]
+    '\n    IUs this launch starts in the current billing period, priced from the accepted Rate Card. totalIus 0 with no rows for a sandbox advertiser or a launch that starts nothing billable. Absent when the price could not be read.\n    '
     blockers: NotRequired[list[SaveCampaignResultActionPendingConfirmationLaunchBlockersItem]]
 
 class SaveCampaignResultActionPendingConfirmationLaunchBlockersItem(TypedDict):
@@ -18988,6 +18990,16 @@ class SaveCampaignSuccessExecutionWarningsItemTypeTrackersNotSentDroppedItem(Typ
     trackerId: str
     trackerName: str
     reason: str
+
+class SaveCampaignSuccessIuCost(TypedDict):
+    totalIus: float
+    '\n    IUs this call starts in the current billing period, priced from the accepted Rate Card. It covers what the call starts, not later activity or later periods.\n    '
+    byActivity: list[SaveCampaignSuccessIuCostByActivityItem]
+
+class SaveCampaignSuccessIuCostByActivityItem(TypedDict):
+    activityCode: str
+    displayName: str
+    ius: float
 
 class SaveCampaignSuccessLaunchBudgetsByCurrencyItem(TypedDict):
     total: float
