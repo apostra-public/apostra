@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.10",
+  "skillVersion": "1.6.11",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -135,6 +135,24 @@
       "expect": [
         "It answers from what was read in plain words, in dollars rather than ratios, with one named top_creative per group it describes.",
         "It says in one line that one campaign's history is still loading and has not been read for the dates asked about, so the answer may change. It does not mention the campaign with no_creative_rows."
+      ]
+    },
+    {
+      "id": "what-winners-share-says-how-many-ads-are-behind-each-group",
+      "title": "Give each compared group's ad count, and say when a group is too thin to compare",
+      "given": "The buyer asks whether ads with people did better than product shots, for an account with the by-theme view. The people theme returns person with creatives 6 and no_person with creatives 11, and another theme's value has thin set.",
+      "expect": [
+        "It says how many ads sit behind each group it compares, in a few words and from the creatives fields, for example 6 ads with people in the scene against 11 product shots, and never counts ads itself.",
+        "It says the group with thin set has too few ads to compare and gives no figure for it."
+      ]
+    },
+    {
+      "id": "what-winners-share-says-what-the-view-does-not-measure",
+      "title": "Say so when the buyer asks about an attribute the by-theme view has no theme for",
+      "given": "The buyer asks whether the book does better lying down or standing up, or on a table or in use, for an account with the by-theme view whose response lists no theme for how a product is shown or the setting.",
+      "expect": [
+        "It says the by-theme view does not measure that attribute and does not name a theme the response did not return.",
+        "It offers only its own reading of a few ads, read with get, and labels it as its own observation from a few ads and not a measured result."
       ]
     }
   ]
