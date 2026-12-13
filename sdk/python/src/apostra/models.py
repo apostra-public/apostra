@@ -12198,6 +12198,8 @@ class OpenMediaPartnersPageResult(TypedDict):
     '\n    The search text the page opened with.\n    '
     tab: NotRequired[Literal["overview", "offer", "record", "advertisers", "settings"]]
     '\n    The partner tab the page opened on.\n    '
+    partnerPageAvailable: NotRequired[bool]
+    '\n    Whether this account sees the partner page when it opens a partner.\n    '
 
 OpenConnectionsPageResult: TypeAlias = OpenMediaPartnersPageResult
 

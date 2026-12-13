@@ -19127,6 +19127,10 @@ export type OpenMediaPartnersPageResponses = {
              * The partner tab the page opened on.
              */
             tab?: 'overview' | 'offer' | 'record' | 'advertisers' | 'settings';
+            /**
+             * Whether this account sees the partner page when it opens a partner.
+             */
+            partnerPageAvailable?: boolean;
         };
         error: null;
     };
