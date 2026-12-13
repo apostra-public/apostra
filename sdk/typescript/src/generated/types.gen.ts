@@ -44964,6 +44964,10 @@ export type SaveProjectData = {
          */
         advertiserId?: SaveProjectRequestAdvertiserId;
         /**
+         * The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
+         */
+        parentProjectId?: string | null;
+        /**
          * Create only: an existing active, shared chat of yours that becomes the Project's conversation, once. Omit it to make a new conversation.
          */
         sessionId?: SaveProjectRequestSessionId;
@@ -45444,6 +45448,12 @@ export type SaveProjectSuccessObject = {
          * The advertiser's name, read-only. Null when you cannot read the advertiser.
          */
         name: string | null;
+    } | null;
+    parentProject: {
+        id: string;
+        name: string;
+        accountId: number;
+        url: string;
     } | null;
     sessionId: string;
     sourceSessionId: string | null;
@@ -46403,6 +46413,12 @@ export type SaveProjectSuccessProject = {
          * The advertiser's name, read-only. Null when you cannot read the advertiser.
          */
         name: string | null;
+    } | null;
+    parentProject: {
+        id: string;
+        name: string;
+        accountId: number;
+        url: string;
     } | null;
     sessionId: string;
     sourceSessionId: string | null;
@@ -52715,6 +52731,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
+            /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
             deskKey?: string;
@@ -53410,6 +53430,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
@@ -54188,6 +54212,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
+            /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
             deskKey?: string;
@@ -54880,6 +54908,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
+            /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
             deskKey?: string;
@@ -55568,6 +55600,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
@@ -56260,6 +56296,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
@@ -56952,6 +56992,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
@@ -57800,6 +57844,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
@@ -58663,6 +58711,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
+            /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
             deskKey?: string;
@@ -59444,6 +59496,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
+            /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
             deskKey?: string;
@@ -60138,6 +60194,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
@@ -60834,6 +60894,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
@@ -61531,6 +61595,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
+            /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */
             deskKey?: string;
@@ -62226,6 +62294,10 @@ export type SearchData = {
              * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             */
+            parentProjectId?: string;
             /**
              * For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.
              */

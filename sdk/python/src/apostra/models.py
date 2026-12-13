@@ -26577,6 +26577,8 @@ class SaveProjectInput(TypedDict):
     '\n    What success is, in words, up to 2,000 characters (AdCP objectives).\n    '
     advertiserId: NotRequired[SaveProjectRequestAdvertiserId]
     '\n    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.\n    '
+    parentProjectId: NotRequired[str | None]
+    '\n    The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.\n    '
     sessionId: NotRequired[SaveProjectRequestSessionId]
     '\n    Create only: an existing active, shared chat of yours that becomes the Project\'s conversation, once. Omit it to make a new conversation.\n    '
     attachments: NotRequired[list[SaveProjectRequestAttachmentsItem]]
@@ -26820,6 +26822,7 @@ class SaveProjectSuccessObject(TypedDict):
     createdBy: SaveProjectSuccessObjectCreatedByValue | None
     advertiserId: str | None
     advertiser: SaveProjectSuccessObjectAdvertiserValue | None
+    parentProject: SaveProjectSuccessObjectParentProjectValue | None
     sessionId: str
     sourceSessionId: str | None
     objectives: str
@@ -27323,6 +27326,12 @@ class SaveProjectSuccessObjectLead(TypedDict):
 
 SaveProjectSuccessObjectLeadPrincipalId: TypeAlias = str
 
+class SaveProjectSuccessObjectParentProjectValue(TypedDict):
+    id: str
+    name: str
+    accountId: int
+    url: str
+
 class SaveProjectSuccessObjectPendingBounds(TypedDict):
     flight: SaveProjectSuccessObjectPendingBoundsFlight
     channels: NotRequired[SaveProjectSuccessObjectPendingBoundsChannels]
@@ -27529,6 +27538,7 @@ class SaveProjectSuccessProject(TypedDict):
     createdBy: SaveProjectSuccessProjectCreatedByValue | None
     advertiserId: str | None
     advertiser: SaveProjectSuccessProjectAdvertiserValue | None
+    parentProject: SaveProjectSuccessProjectParentProjectValue | None
     sessionId: str
     sourceSessionId: str | None
     objectives: str
@@ -28031,6 +28041,12 @@ class SaveProjectSuccessProjectLead(TypedDict):
     '\n    The account\'s Prime: the agent the buyer_agent read returns as the account agent.\n    '
 
 SaveProjectSuccessProjectLeadPrincipalId: TypeAlias = str
+
+class SaveProjectSuccessProjectParentProjectValue(TypedDict):
+    id: str
+    name: str
+    accountId: int
+    url: str
 
 class SaveProjectSuccessProjectPendingBounds(TypedDict):
     flight: SaveProjectSuccessProjectPendingBoundsFlight
@@ -31394,6 +31410,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -31784,6 +31802,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -32104,6 +32124,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -32453,6 +32475,8 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -32849,6 +32873,8 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -33207,6 +33233,8 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -33577,6 +33605,8 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -33969,6 +33999,8 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -34323,6 +34355,8 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -34677,6 +34711,8 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -34995,6 +35031,8 @@ class SearchInputKindCreativeFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -35435,6 +35473,8 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -35893,6 +35933,8 @@ class SearchInputKindProposalFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
@@ -36249,6 +36291,8 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     '\n    For kind project: also list archived Projects. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
+    parentProjectId: NotRequired[str]
+    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
     deskKey: NotRequired[str]
     '\n    For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map key. Not with noDesk. Lists and grouped counts both take it.\n    '
     noDesk: NotRequired[Literal[True]]
