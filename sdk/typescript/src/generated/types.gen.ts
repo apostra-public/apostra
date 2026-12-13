@@ -9433,7 +9433,7 @@ export type GetDeliverySuccessCreativeTagRollup = {
             cost_per_click?: number;
         };
         themes: Array<{
-            theme: 'format' | 'people' | 'labels' | 'video_length' | 'shape' | 'call_to_action' | 'main_colour';
+            theme: 'format' | 'people' | 'labels' | 'video_length' | 'shape' | 'call_to_action' | 'main_colour' | 'text_amount';
             creatives_in_theme: number;
             /**
              * Creatives left out of this theme as not sure of.

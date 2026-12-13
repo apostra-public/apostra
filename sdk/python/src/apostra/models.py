@@ -1691,7 +1691,7 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemAccountAverage(TypedDict)
     cost_per_click: NotRequired[float]
 
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItem(TypedDict):
-    theme: Literal["format", "people", "labels", "video_length", "shape", "call_to_action", "main_colour"]
+    theme: Literal["format", "people", "labels", "video_length", "shape", "call_to_action", "main_colour", "text_amount"]
     creatives_in_theme: float
     left_out_review_band: float
     '\n    Creatives left out of this theme as not sure of.\n    '
