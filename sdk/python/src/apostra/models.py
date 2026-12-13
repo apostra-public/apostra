@@ -328,6 +328,8 @@ class GenerateVariantsResultGalleryKindAdvertiser(TypedDict):
     finalCreativeId: NotRequired[GenerateVariantsSuccessGalleryFinalCreativeId]
     finalDestination: NotRequired[GenerateVariantsSuccessGalleryFinalDestination]
     generationPending: GenerateVariantsSuccessGalleryGenerationPending
+    images: NotRequired[GenerateVariantsSuccessGalleryImages]
+    focusImageId: NotRequired[GenerateVariantsSuccessGalleryFocusImageId]
     terminal: NotRequired[GenerateVariantsSuccessGalleryTerminal]
     kind: Literal["advertiser"]
     advertiserId: GenerateVariantsSuccessGalleryAdvertiserId
@@ -344,6 +346,8 @@ class GenerateVariantsResultGalleryKindCampaign(TypedDict):
     finalCreativeId: NotRequired[GenerateVariantsSuccessGalleryFinalCreativeId]
     finalDestination: NotRequired[GenerateVariantsSuccessGalleryFinalDestination]
     generationPending: GenerateVariantsSuccessGalleryGenerationPending
+    images: NotRequired[GenerateVariantsSuccessGalleryImages]
+    focusImageId: NotRequired[GenerateVariantsSuccessGalleryFocusImageId]
     terminal: NotRequired[GenerateVariantsSuccessGalleryTerminal]
     kind: Literal["campaign"]
     campaignId: str
@@ -395,7 +399,34 @@ GenerateVariantsSuccessGalleryFinalCreativeId: TypeAlias = str
 
 GenerateVariantsSuccessGalleryFinalDestination: TypeAlias = Literal["campaign", "library"]
 
+GenerateVariantsSuccessGalleryFocusImageId: TypeAlias = str
+
 GenerateVariantsSuccessGalleryGenerationPending: TypeAlias = bool
+
+class GenerateVariantsSuccessGalleryImagesItem(TypedDict):
+    id: str
+    state: Literal["queued", "making", "done", "failed"]
+    label: str
+    variantId: NotRequired[str]
+    imageUrl: NotRequired[str]
+    failureMessage: NotRequired[str]
+    retryable: NotRequired[bool]
+    useThisAd: NotRequired[GenerateVariantsSuccessGalleryImagesItemUseThisAd]
+
+GenerateVariantsSuccessGalleryImages: TypeAlias = "list[GenerateVariantsSuccessGalleryImagesItem]"
+
+class GenerateVariantsSuccessGalleryImagesItemUseThisAd(TypedDict):
+    tool: Literal["save_creative_session"]
+    arguments: GenerateVariantsSuccessGalleryImagesItemUseThisAdArguments
+
+class GenerateVariantsSuccessGalleryImagesItemUseThisAdArguments(TypedDict):
+    campaignId: NotRequired[str]
+    advertiserId: NotRequired[GenerateVariantsSuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId]
+    sessionId: str
+    approvedVariantId: str
+    expectedRevision: int
+
+GenerateVariantsSuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId: TypeAlias = str
 
 GenerateVariantsSuccessGalleryLibraryAdvertiserId: TypeAlias = str
 
@@ -12301,6 +12332,8 @@ class OpenVariantGalleryInputWithAdvertiserId(TypedDict):
     '\n    Optional campaign scope to verify.\n    '
     advertiserId: str
     '\n    Optional advertiser library scope to verify.\n    '
+    imageId: NotRequired[str]
+    '\n    An `images[].id` from this session\'s gallery, to open on that image.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -12311,6 +12344,8 @@ class OpenVariantGalleryInputWithCampaignId(TypedDict):
     '\n    Optional campaign scope to verify.\n    '
     advertiserId: NotRequired[str]
     '\n    Optional advertiser library scope to verify.\n    '
+    imageId: NotRequired[str]
+    '\n    An `images[].id` from this session\'s gallery, to open on that image.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -12321,6 +12356,8 @@ class OpenVariantGalleryInputWithoutCampaignIdAdvertiserId(TypedDict):
     '\n    Optional campaign scope to verify.\n    '
     advertiserId: NotRequired[str]
     '\n    Optional advertiser library scope to verify.\n    '
+    imageId: NotRequired[str]
+    '\n    An `images[].id` from this session\'s gallery, to open on that image.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -12341,6 +12378,8 @@ class OpenVariantGalleryResultGalleryKindAdvertiser(TypedDict):
     finalCreativeId: NotRequired[OpenVariantGallerySuccessGalleryFinalCreativeId]
     finalDestination: NotRequired[OpenVariantGallerySuccessGalleryFinalDestination]
     generationPending: OpenVariantGallerySuccessGalleryGenerationPending
+    images: NotRequired[OpenVariantGallerySuccessGalleryImages]
+    focusImageId: NotRequired[OpenVariantGallerySuccessGalleryFocusImageId]
     terminal: NotRequired[OpenVariantGallerySuccessGalleryTerminal]
     kind: Literal["advertiser"]
     advertiserId: OpenVariantGallerySuccessGalleryAdvertiserId
@@ -12357,6 +12396,8 @@ class OpenVariantGalleryResultGalleryKindCampaign(TypedDict):
     finalCreativeId: NotRequired[OpenVariantGallerySuccessGalleryFinalCreativeId]
     finalDestination: NotRequired[OpenVariantGallerySuccessGalleryFinalDestination]
     generationPending: OpenVariantGallerySuccessGalleryGenerationPending
+    images: NotRequired[OpenVariantGallerySuccessGalleryImages]
+    focusImageId: NotRequired[OpenVariantGallerySuccessGalleryFocusImageId]
     terminal: NotRequired[OpenVariantGallerySuccessGalleryTerminal]
     kind: Literal["campaign"]
     campaignId: str
@@ -12374,7 +12415,34 @@ OpenVariantGallerySuccessGalleryFinalCreativeId: TypeAlias = str
 
 OpenVariantGallerySuccessGalleryFinalDestination: TypeAlias = Literal["campaign", "library"]
 
+OpenVariantGallerySuccessGalleryFocusImageId: TypeAlias = str
+
 OpenVariantGallerySuccessGalleryGenerationPending: TypeAlias = bool
+
+class OpenVariantGallerySuccessGalleryImagesItem(TypedDict):
+    id: str
+    state: Literal["queued", "making", "done", "failed"]
+    label: str
+    variantId: NotRequired[str]
+    imageUrl: NotRequired[str]
+    failureMessage: NotRequired[str]
+    retryable: NotRequired[bool]
+    useThisAd: NotRequired[OpenVariantGallerySuccessGalleryImagesItemUseThisAd]
+
+OpenVariantGallerySuccessGalleryImages: TypeAlias = "list[OpenVariantGallerySuccessGalleryImagesItem]"
+
+class OpenVariantGallerySuccessGalleryImagesItemUseThisAd(TypedDict):
+    tool: Literal["save_creative_session"]
+    arguments: OpenVariantGallerySuccessGalleryImagesItemUseThisAdArguments
+
+class OpenVariantGallerySuccessGalleryImagesItemUseThisAdArguments(TypedDict):
+    campaignId: NotRequired[str]
+    advertiserId: NotRequired[OpenVariantGallerySuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId]
+    sessionId: str
+    approvedVariantId: str
+    expectedRevision: int
+
+OpenVariantGallerySuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId: TypeAlias = str
 
 OpenVariantGallerySuccessGalleryLibraryAdvertiserId: TypeAlias = str
 
@@ -21209,7 +21277,34 @@ SaveCreativeSessionSuccessCreativeSessionGalleryFinalCreativeId: TypeAlias = str
 
 SaveCreativeSessionSuccessCreativeSessionGalleryFinalDestination: TypeAlias = Literal["campaign", "library"]
 
+SaveCreativeSessionSuccessCreativeSessionGalleryFocusImageId: TypeAlias = str
+
 SaveCreativeSessionSuccessCreativeSessionGalleryGenerationPending: TypeAlias = bool
+
+class SaveCreativeSessionSuccessCreativeSessionGalleryImagesItem(TypedDict):
+    id: str
+    state: Literal["queued", "making", "done", "failed"]
+    label: str
+    variantId: NotRequired[str]
+    imageUrl: NotRequired[str]
+    failureMessage: NotRequired[str]
+    retryable: NotRequired[bool]
+    useThisAd: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAd]
+
+SaveCreativeSessionSuccessCreativeSessionGalleryImages: TypeAlias = "list[SaveCreativeSessionSuccessCreativeSessionGalleryImagesItem]"
+
+class SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAd(TypedDict):
+    tool: Literal["save_creative_session"]
+    arguments: SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAdArguments
+
+class SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAdArguments(TypedDict):
+    campaignId: NotRequired[str]
+    advertiserId: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAdArgumentsAdvertiserId]
+    sessionId: str
+    approvedVariantId: str
+    expectedRevision: int
+
+SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAdArgumentsAdvertiserId: TypeAlias = str
 
 class SaveCreativeSessionSuccessCreativeSessionGalleryKindAdvertiser(TypedDict):
     sessionId: SaveCreativeSessionSuccessCreativeSessionGallerySessionId
@@ -21223,6 +21318,8 @@ class SaveCreativeSessionSuccessCreativeSessionGalleryKindAdvertiser(TypedDict):
     finalCreativeId: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryFinalCreativeId]
     finalDestination: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryFinalDestination]
     generationPending: SaveCreativeSessionSuccessCreativeSessionGalleryGenerationPending
+    images: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryImages]
+    focusImageId: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryFocusImageId]
     terminal: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryTerminal]
     kind: Literal["advertiser"]
     advertiserId: SaveCreativeSessionSuccessCreativeSessionGalleryAdvertiserId
@@ -21239,6 +21336,8 @@ class SaveCreativeSessionSuccessCreativeSessionGalleryKindCampaign(TypedDict):
     finalCreativeId: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryFinalCreativeId]
     finalDestination: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryFinalDestination]
     generationPending: SaveCreativeSessionSuccessCreativeSessionGalleryGenerationPending
+    images: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryImages]
+    focusImageId: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryFocusImageId]
     terminal: NotRequired[SaveCreativeSessionSuccessCreativeSessionGalleryTerminal]
     kind: Literal["campaign"]
     campaignId: str

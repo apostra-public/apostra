@@ -948,6 +948,8 @@ export type GenerateVariantsResponses = {
                 finalCreativeId?: GenerateVariantsSuccessGalleryFinalCreativeId;
                 finalDestination?: GenerateVariantsSuccessGalleryFinalDestination;
                 generationPending: GenerateVariantsSuccessGalleryGenerationPending;
+                images?: GenerateVariantsSuccessGalleryImages;
+                focusImageId?: GenerateVariantsSuccessGalleryFocusImageId;
                 terminal?: GenerateVariantsSuccessGalleryTerminal;
                 kind: 'campaign';
                 campaignId: string;
@@ -965,6 +967,8 @@ export type GenerateVariantsResponses = {
                 finalCreativeId?: GenerateVariantsSuccessGalleryFinalCreativeId;
                 finalDestination?: GenerateVariantsSuccessGalleryFinalDestination;
                 generationPending: GenerateVariantsSuccessGalleryGenerationPending;
+                images?: GenerateVariantsSuccessGalleryImages;
+                focusImageId?: GenerateVariantsSuccessGalleryFocusImageId;
                 terminal?: GenerateVariantsSuccessGalleryTerminal;
                 kind: 'advertiser';
                 advertiserId: GenerateVariantsSuccessGalleryAdvertiserId;
@@ -1004,7 +1008,31 @@ export type GenerateVariantsSuccessGalleryFinalCreativeId = string;
 
 export type GenerateVariantsSuccessGalleryFinalDestination = 'campaign' | 'library';
 
+export type GenerateVariantsSuccessGalleryFocusImageId = string;
+
 export type GenerateVariantsSuccessGalleryGenerationPending = boolean;
+
+export type GenerateVariantsSuccessGalleryImages = Array<{
+    id: string;
+    state: 'queued' | 'making' | 'done' | 'failed';
+    label: string;
+    variantId?: string;
+    imageUrl?: string;
+    failureMessage?: string;
+    retryable?: boolean;
+    useThisAd?: {
+        tool: 'save_creative_session';
+        arguments: {
+            campaignId?: string;
+            advertiserId?: GenerateVariantsSuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId;
+            sessionId: string;
+            approvedVariantId: string;
+            expectedRevision: number;
+        };
+    };
+}>;
+
+export type GenerateVariantsSuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId = string;
 
 export type GenerateVariantsSuccessGalleryLibraryAdvertiserId = string;
 
@@ -19864,6 +19892,10 @@ export type OpenVariantGalleryData = {
          */
         advertiserId?: string;
         /**
+         * An `images[].id` from this session's gallery, to open on that image.
+         */
+        imageId?: string;
+        /**
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
@@ -19958,6 +19990,8 @@ export type OpenVariantGalleryResponses = {
                 finalCreativeId?: OpenVariantGallerySuccessGalleryFinalCreativeId;
                 finalDestination?: OpenVariantGallerySuccessGalleryFinalDestination;
                 generationPending: OpenVariantGallerySuccessGalleryGenerationPending;
+                images?: OpenVariantGallerySuccessGalleryImages;
+                focusImageId?: OpenVariantGallerySuccessGalleryFocusImageId;
                 terminal?: OpenVariantGallerySuccessGalleryTerminal;
                 kind: 'campaign';
                 campaignId: string;
@@ -19975,6 +20009,8 @@ export type OpenVariantGalleryResponses = {
                 finalCreativeId?: OpenVariantGallerySuccessGalleryFinalCreativeId;
                 finalDestination?: OpenVariantGallerySuccessGalleryFinalDestination;
                 generationPending: OpenVariantGallerySuccessGalleryGenerationPending;
+                images?: OpenVariantGallerySuccessGalleryImages;
+                focusImageId?: OpenVariantGallerySuccessGalleryFocusImageId;
                 terminal?: OpenVariantGallerySuccessGalleryTerminal;
                 kind: 'advertiser';
                 advertiserId: OpenVariantGallerySuccessGalleryAdvertiserId;
@@ -19998,7 +20034,31 @@ export type OpenVariantGallerySuccessGalleryFinalCreativeId = string;
 
 export type OpenVariantGallerySuccessGalleryFinalDestination = 'campaign' | 'library';
 
+export type OpenVariantGallerySuccessGalleryFocusImageId = string;
+
 export type OpenVariantGallerySuccessGalleryGenerationPending = boolean;
+
+export type OpenVariantGallerySuccessGalleryImages = Array<{
+    id: string;
+    state: 'queued' | 'making' | 'done' | 'failed';
+    label: string;
+    variantId?: string;
+    imageUrl?: string;
+    failureMessage?: string;
+    retryable?: boolean;
+    useThisAd?: {
+        tool: 'save_creative_session';
+        arguments: {
+            campaignId?: string;
+            advertiserId?: OpenVariantGallerySuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId;
+            sessionId: string;
+            approvedVariantId: string;
+            expectedRevision: number;
+        };
+    };
+}>;
+
+export type OpenVariantGallerySuccessGalleryImagesItemUseThisAdArgumentsAdvertiserId = string;
 
 export type OpenVariantGallerySuccessGalleryLibraryAdvertiserId = string;
 
@@ -35457,6 +35517,8 @@ export type SaveCreativeSessionSuccessCreativeSessionGallery = {
     finalCreativeId?: SaveCreativeSessionSuccessCreativeSessionGalleryFinalCreativeId;
     finalDestination?: SaveCreativeSessionSuccessCreativeSessionGalleryFinalDestination;
     generationPending: SaveCreativeSessionSuccessCreativeSessionGalleryGenerationPending;
+    images?: SaveCreativeSessionSuccessCreativeSessionGalleryImages;
+    focusImageId?: SaveCreativeSessionSuccessCreativeSessionGalleryFocusImageId;
     terminal?: SaveCreativeSessionSuccessCreativeSessionGalleryTerminal;
     kind: 'campaign';
     campaignId: string;
@@ -35474,6 +35536,8 @@ export type SaveCreativeSessionSuccessCreativeSessionGallery = {
     finalCreativeId?: SaveCreativeSessionSuccessCreativeSessionGalleryFinalCreativeId;
     finalDestination?: SaveCreativeSessionSuccessCreativeSessionGalleryFinalDestination;
     generationPending: SaveCreativeSessionSuccessCreativeSessionGalleryGenerationPending;
+    images?: SaveCreativeSessionSuccessCreativeSessionGalleryImages;
+    focusImageId?: SaveCreativeSessionSuccessCreativeSessionGalleryFocusImageId;
     terminal?: SaveCreativeSessionSuccessCreativeSessionGalleryTerminal;
     kind: 'advertiser';
     advertiserId: SaveCreativeSessionSuccessCreativeSessionGalleryAdvertiserId;
@@ -35493,7 +35557,31 @@ export type SaveCreativeSessionSuccessCreativeSessionGalleryFinalCreativeId = st
 
 export type SaveCreativeSessionSuccessCreativeSessionGalleryFinalDestination = 'campaign' | 'library';
 
+export type SaveCreativeSessionSuccessCreativeSessionGalleryFocusImageId = string;
+
 export type SaveCreativeSessionSuccessCreativeSessionGalleryGenerationPending = boolean;
+
+export type SaveCreativeSessionSuccessCreativeSessionGalleryImages = Array<{
+    id: string;
+    state: 'queued' | 'making' | 'done' | 'failed';
+    label: string;
+    variantId?: string;
+    imageUrl?: string;
+    failureMessage?: string;
+    retryable?: boolean;
+    useThisAd?: {
+        tool: 'save_creative_session';
+        arguments: {
+            campaignId?: string;
+            advertiserId?: SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAdArgumentsAdvertiserId;
+            sessionId: string;
+            approvedVariantId: string;
+            expectedRevision: number;
+        };
+    };
+}>;
+
+export type SaveCreativeSessionSuccessCreativeSessionGalleryImagesItemUseThisAdArgumentsAdvertiserId = string;
 
 export type SaveCreativeSessionSuccessCreativeSessionGalleryLibraryAdvertiserId = string;
 

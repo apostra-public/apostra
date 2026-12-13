@@ -1846,6 +1846,10 @@ paths:
                                 $ref: '#/components/schemas/generate_variants_success_GalleryFinalDestination'
                               generationPending:
                                 $ref: '#/components/schemas/generate_variants_success_GalleryGenerationPending'
+                              images:
+                                $ref: '#/components/schemas/generate_variants_success_GalleryImages'
+                              focusImageId:
+                                $ref: '#/components/schemas/generate_variants_success_GalleryFocusImageId'
                               terminal:
                                 $ref: '#/components/schemas/generate_variants_success_GalleryTerminal'
                               kind:
@@ -1888,6 +1892,10 @@ paths:
                                 $ref: '#/components/schemas/generate_variants_success_GalleryFinalDestination'
                               generationPending:
                                 $ref: '#/components/schemas/generate_variants_success_GalleryGenerationPending'
+                              images:
+                                $ref: '#/components/schemas/generate_variants_success_GalleryImages'
+                              focusImageId:
+                                $ref: '#/components/schemas/generate_variants_success_GalleryFocusImageId'
                               terminal:
                                 $ref: '#/components/schemas/generate_variants_success_GalleryTerminal'
                               kind:
@@ -48072,6 +48080,11 @@ paths:
                   type: string
                   maxLength: 19
                   pattern: ^[1-9][0-9]*$
+                imageId:
+                  description: An `images[].id` from this session's gallery, to open on that image.
+                  type: string
+                  minLength: 1
+                  maxLength: 80
                 accountId:
                   description: Apostra accountId this call runs in, from get_status.
                   anyOf:
@@ -48141,6 +48154,10 @@ paths:
                                 $ref: '#/components/schemas/open_variant_gallery_success_GalleryFinalDestination'
                               generationPending:
                                 $ref: '#/components/schemas/open_variant_gallery_success_GalleryGenerationPending'
+                              images:
+                                $ref: '#/components/schemas/open_variant_gallery_success_GalleryImages'
+                              focusImageId:
+                                $ref: '#/components/schemas/open_variant_gallery_success_GalleryFocusImageId'
                               terminal:
                                 $ref: '#/components/schemas/open_variant_gallery_success_GalleryTerminal'
                               kind:
@@ -48183,6 +48200,10 @@ paths:
                                 $ref: '#/components/schemas/open_variant_gallery_success_GalleryFinalDestination'
                               generationPending:
                                 $ref: '#/components/schemas/open_variant_gallery_success_GalleryGenerationPending'
+                              images:
+                                $ref: '#/components/schemas/open_variant_gallery_success_GalleryImages'
+                              focusImageId:
+                                $ref: '#/components/schemas/open_variant_gallery_success_GalleryFocusImageId'
                               terminal:
                                 $ref: '#/components/schemas/open_variant_gallery_success_GalleryTerminal'
                               kind:
@@ -120080,6 +120101,81 @@ components:
         - library
     generate_variants_success_GalleryGenerationPending:
       type: boolean
+    generate_variants_success_GalleryImages:
+      maxItems: 48
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            minLength: 1
+            maxLength: 80
+          state:
+            type: string
+            enum:
+              - queued
+              - making
+              - done
+              - failed
+          label:
+            type: string
+            minLength: 1
+            maxLength: 80
+          variantId:
+            type: string
+            minLength: 1
+          imageUrl:
+            type: string
+            minLength: 1
+          failureMessage:
+            type: string
+            minLength: 1
+            maxLength: 300
+          retryable:
+            type: boolean
+          useThisAd:
+            type: object
+            properties:
+              tool:
+                type: string
+                const: save_creative_session
+              arguments:
+                type: object
+                properties:
+                  campaignId:
+                    type: string
+                    minLength: 1
+                  advertiserId:
+                    $ref: '#/components/schemas/generate_variants_success_GalleryImagesItemUseThisAdArgumentsAdvertiserId'
+                  sessionId:
+                    type: string
+                    minLength: 1
+                  approvedVariantId:
+                    type: string
+                    minLength: 1
+                  expectedRevision:
+                    type: integer
+                    exclusiveMinimum: 0
+                    maximum: 9007199254740991
+                required:
+                  - sessionId
+                  - approvedVariantId
+                  - expectedRevision
+                additionalProperties: false
+            required:
+              - tool
+              - arguments
+            additionalProperties: false
+        required:
+          - id
+          - state
+          - label
+        additionalProperties: false
+    generate_variants_success_GalleryFocusImageId:
+      type: string
+      minLength: 1
+      maxLength: 80
     generate_variants_success_GalleryTerminal:
       type: object
       properties:
@@ -120107,6 +120203,10 @@ components:
       maxLength: 19
       pattern: ^[1-9][0-9]*$
     generate_variants_success_GalleryAdvertiserId:
+      type: string
+      maxLength: 19
+      pattern: ^[1-9][0-9]*$
+    generate_variants_success_GalleryImagesItemUseThisAdArgumentsAdvertiserId:
       type: string
       maxLength: 19
       pattern: ^[1-9][0-9]*$
@@ -134364,6 +134464,81 @@ components:
         - library
     open_variant_gallery_success_GalleryGenerationPending:
       type: boolean
+    open_variant_gallery_success_GalleryImages:
+      maxItems: 48
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            minLength: 1
+            maxLength: 80
+          state:
+            type: string
+            enum:
+              - queued
+              - making
+              - done
+              - failed
+          label:
+            type: string
+            minLength: 1
+            maxLength: 80
+          variantId:
+            type: string
+            minLength: 1
+          imageUrl:
+            type: string
+            minLength: 1
+          failureMessage:
+            type: string
+            minLength: 1
+            maxLength: 300
+          retryable:
+            type: boolean
+          useThisAd:
+            type: object
+            properties:
+              tool:
+                type: string
+                const: save_creative_session
+              arguments:
+                type: object
+                properties:
+                  campaignId:
+                    type: string
+                    minLength: 1
+                  advertiserId:
+                    $ref: '#/components/schemas/open_variant_gallery_success_GalleryImagesItemUseThisAdArgumentsAdvertiserId'
+                  sessionId:
+                    type: string
+                    minLength: 1
+                  approvedVariantId:
+                    type: string
+                    minLength: 1
+                  expectedRevision:
+                    type: integer
+                    exclusiveMinimum: 0
+                    maximum: 9007199254740991
+                required:
+                  - sessionId
+                  - approvedVariantId
+                  - expectedRevision
+                additionalProperties: false
+            required:
+              - tool
+              - arguments
+            additionalProperties: false
+        required:
+          - id
+          - state
+          - label
+        additionalProperties: false
+    open_variant_gallery_success_GalleryFocusImageId:
+      type: string
+      minLength: 1
+      maxLength: 80
     open_variant_gallery_success_GalleryTerminal:
       type: object
       properties:
@@ -134391,6 +134566,10 @@ components:
       maxLength: 19
       pattern: ^[1-9][0-9]*$
     open_variant_gallery_success_GalleryAdvertiserId:
+      type: string
+      maxLength: 19
+      pattern: ^[1-9][0-9]*$
+    open_variant_gallery_success_GalleryImagesItemUseThisAdArgumentsAdvertiserId:
       type: string
       maxLength: 19
       pattern: ^[1-9][0-9]*$
@@ -146949,6 +147128,10 @@ components:
               $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryFinalDestination'
             generationPending:
               $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryGenerationPending'
+            images:
+              $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryImages'
+            focusImageId:
+              $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryFocusImageId'
             terminal:
               $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryTerminal'
             kind:
@@ -146991,6 +147174,10 @@ components:
               $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryFinalDestination'
             generationPending:
               $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryGenerationPending'
+            images:
+              $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryImages'
+            focusImageId:
+              $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryFocusImageId'
             terminal:
               $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGalleryTerminal'
             kind:
@@ -147148,6 +147335,82 @@ components:
         - library
     save_creative_session_success_CreativeSessionGalleryGenerationPending:
       type: boolean
+    save_creative_session_success_CreativeSessionGalleryImages:
+      maxItems: 48
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            minLength: 1
+            maxLength: 80
+          state:
+            type: string
+            enum:
+              - queued
+              - making
+              - done
+              - failed
+          label:
+            type: string
+            minLength: 1
+            maxLength: 80
+          variantId:
+            type: string
+            minLength: 1
+          imageUrl:
+            type: string
+            minLength: 1
+          failureMessage:
+            type: string
+            minLength: 1
+            maxLength: 300
+          retryable:
+            type: boolean
+          useThisAd:
+            type: object
+            properties:
+              tool:
+                type: string
+                const: save_creative_session
+              arguments:
+                type: object
+                properties:
+                  campaignId:
+                    type: string
+                    minLength: 1
+                  advertiserId:
+                    $ref: >-
+                      #/components/schemas/save_creative_session_success_CreativeSessionGalleryImagesItemUseThisAdArgumentsAdvertiserId
+                  sessionId:
+                    type: string
+                    minLength: 1
+                  approvedVariantId:
+                    type: string
+                    minLength: 1
+                  expectedRevision:
+                    type: integer
+                    exclusiveMinimum: 0
+                    maximum: 9007199254740991
+                required:
+                  - sessionId
+                  - approvedVariantId
+                  - expectedRevision
+                additionalProperties: false
+            required:
+              - tool
+              - arguments
+            additionalProperties: false
+        required:
+          - id
+          - state
+          - label
+        additionalProperties: false
+    save_creative_session_success_CreativeSessionGalleryFocusImageId:
+      type: string
+      minLength: 1
+      maxLength: 80
     save_creative_session_success_CreativeSessionGalleryTerminal:
       type: object
       properties:
@@ -147175,6 +147438,10 @@ components:
       maxLength: 19
       pattern: ^[1-9][0-9]*$
     save_creative_session_success_CreativeSessionGalleryAdvertiserId:
+      type: string
+      maxLength: 19
+      pattern: ^[1-9][0-9]*$
+    save_creative_session_success_CreativeSessionGalleryImagesItemUseThisAdArgumentsAdvertiserId:
       type: string
       maxLength: 19
       pattern: ^[1-9][0-9]*$
