@@ -22398,6 +22398,7 @@ export type RequestProposalsSuccessProposalRequestSellerError = {
     code: string;
     message: string;
     recovery?: 'transient' | 'correctable' | 'terminal';
+    field?: string;
     buyer_reason?: {
         code: string;
         message: string;
@@ -29607,6 +29608,7 @@ export type SaveBuyerRfpSuccessProposalRequestSellerError = {
     code: string;
     message: string;
     recovery?: 'transient' | 'correctable' | 'terminal';
+    field?: string;
     buyer_reason?: {
         code: string;
         message: string;

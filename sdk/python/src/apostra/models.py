@@ -14181,6 +14181,7 @@ class RequestProposalsSuccessProposalRequestSellerError(TypedDict):
     code: str
     message: str
     recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
+    field: NotRequired[str]
     buyer_reason: NotRequired[RequestProposalsSuccessProposalRequestSellerErrorBuyerReason]
     seller_explanation: NotRequired[str]
 
@@ -18439,6 +18440,7 @@ class SaveBuyerRfpSuccessProposalRequestSellerError(TypedDict):
     code: str
     message: str
     recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
+    field: NotRequired[str]
     buyer_reason: NotRequired[SaveBuyerRfpSuccessProposalRequestSellerErrorBuyerReason]
     seller_explanation: NotRequired[str]
 

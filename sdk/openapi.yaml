@@ -139183,6 +139183,8 @@ components:
               const: correctable
             - type: string
               const: terminal
+        field:
+          type: string
         buyer_reason:
           type: object
           properties:
@@ -145571,6 +145573,8 @@ components:
               const: correctable
             - type: string
               const: terminal
+        field:
+          type: string
         buyer_reason:
           type: object
           properties:
