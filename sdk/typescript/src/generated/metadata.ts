@@ -1731,7 +1731,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Create a Buyer account's Project (omit id), or with id one change: details, one attach or detach, parentProjectId, bounds, autonomyPaused (stop; admin resumes), isArchived (or restore), follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+    "summary": "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
   },
   "save_property_list": {
     "path": "/tools/save_property_list",

@@ -46060,6 +46060,36 @@ export type SaveProjectData = {
          */
         attachments?: Array<SaveProjectRequestAttachmentsItem>;
         /**
+         * Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it to create a Project with no plan.
+         */
+        planSteps?: Array<{
+            /**
+             * One line. It never changes afterwards.
+             */
+            title: string;
+            /**
+             * Who the step waits on.
+             */
+            waitingOn: {
+                /**
+                 * person: a person on the Project. partner: the sellers. agent: the Prime.
+                 */
+                party: 'person' | 'partner' | 'agent';
+            };
+            /**
+             * The planned date, YYYY-MM-DD in UTC.
+             */
+            dueAt?: string;
+            /**
+             * Its type, when it has one.
+             */
+            stepType?: 'account-ready' | 'align-objective' | 'gather-materials' | 'research-past-campaigns' | 'write-brief' | 'send-brief' | 'collect-answers' | 'another-round' | 'decide-plan-split' | 'place-buys' | 'creatives' | 'measurement' | 'launch' | 'first-report' | 'outcome-data' | 'optimise' | 'wrap-up';
+            /**
+             * What ends the step, one line.
+             */
+            doneWhen?: string;
+        }>;
+        /**
          * Edit only: attach one campaign, media buy, RFP, material, connection or seller exchange.
          */
         attach?: SaveProjectRequestAttach;
