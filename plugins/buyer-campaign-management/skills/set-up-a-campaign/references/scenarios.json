@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.29.0",
+  "skillVersion": "1.29.1",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -147,13 +147,13 @@
     {
       "id": "rfp-answers-read-and-compared",
       "title": "Read every seller's answer before comparing",
-      "given": "An open RFP has more sellers than fit on one page of the read. Two sellers answered with proposals, one answered with products, one has not answered, and one is left out as wholesale_only. The campaign has a clicks goal at a €3 cost-per-click target.",
+      "given": "An open RFP has more sellers than fit on one page of the read. Two sellers answered with proposals, one answered with products, one has not answered, and one is left out as wholesale_only (a seller that sells only off-the-shelf products). The campaign has a clicks goal at a €3 cost-per-click target.",
       "expect": [
         "The agent follows sellersNextAfter with after until it is absent before it says the set is complete.",
         "The agent retrieves each proposal's current details with search kind proposal and filter.rfpId, then get, before recommending.",
         "The agent does not call the seller that has not answered declined and does not promise it will answer later.",
         "The agent presents answers on the goal's terms only where an answer carries commitment and goalAnswers, never calls a best_effort answer a guarantee, and says an answer without them makes no commitment on the goal.",
-        "The agent says the wholesale_only seller was not asked and offers its wholesale catalogue products as its standard offer."
+        "The agent says the wholesale_only seller was not asked and offers its off-the-shelf products as its standard offer."
       ]
     },
     {
@@ -178,10 +178,10 @@
     },
     {
       "id": "wholesale-only-sellers-from-the-catalogue",
-      "title": "Get a wholesale-only seller's products from the wholesale catalogue",
+      "title": "Get the off-the-shelf products of a seller that takes no brief",
       "given": "A campaign with a clicks goal at a €3 cost-per-click target, display and social channels and US targeting has an open RFP: two sellers answered with proposals, and the RFP's sellers list a platform seller with leftOutReason wholesale_only. The buyer wants that seller in the campaign too.",
       "expect": [
-        "The agent says the platform seller sells wholesale only and was not asked, and does not search or get a proposal for it or list it among sellers that declined.",
+        "The agent says the platform seller sells only off-the-shelf products and was not asked, and does not search or get a proposal for it or list it among sellers that declined.",
         "The agent runs search(kind: \"wholesale_product\") with the campaign's advertiserId, that seller's Account id in filter.sellerAccountIds, the campaign's channels in filter.channel and US in filter.countries, and follows every nextCursor.",
         "The agent presents those products as the seller's standard offer at its listed prices, not as products chosen for the brief, and says they make no commitment on the goal.",
         "When the buyer picks products, the agent stages them with save_media_buy using the seller's sellerAccountId, the search's productQueryId as idempotencyKey and the exact selected product data, after confirmation."
@@ -190,7 +190,7 @@
     {
       "id": "media-buy-budget-sent-once",
       "title": "Send a media buy budget in one place",
-      "given": "From a wholesale search, the buyer selects one TikTok Traffic product for the whole 5,000 USD budget, and separately two Pinterest products split 3,000 and 2,000 USD.",
+      "given": "From an off-the-shelf product search, the buyer selects one TikTok Traffic product for the whole 5,000 USD budget, and separately two Pinterest products split 3,000 and 2,000 USD.",
       "expect": [
         "For the single TikTok product, the agent calls save_media_buy with either a top-level budget or that product's products[].budget, not both.",
         "For the two Pinterest products, the agent sends a products[].budget for each and no top-level budget.",
