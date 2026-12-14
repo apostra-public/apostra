@@ -2291,7 +2291,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -2367,6 +2367,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -3974,7 +3975,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -4052,6 +4053,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -5529,7 +5531,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -5605,6 +5607,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -7069,7 +7072,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -7145,6 +7148,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -8610,7 +8614,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -8686,6 +8690,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -10158,7 +10163,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -10234,6 +10239,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -13122,7 +13128,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -13198,6 +13204,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -14665,7 +14672,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -14741,6 +14748,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -19058,7 +19066,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -19134,6 +19142,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -20599,7 +20608,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -20675,6 +20684,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -22146,7 +22156,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -22222,6 +22232,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -23692,7 +23703,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -23768,6 +23779,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -25238,7 +25250,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -25314,6 +25326,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -26784,7 +26797,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -26860,6 +26873,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -28330,7 +28344,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -28406,6 +28420,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
@@ -32729,7 +32744,7 @@ paths:
                         playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
                         validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
                         products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, canvas*(+project). connection:
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
                       type: array
@@ -32805,6 +32820,7 @@ paths:
                           - authority
                           - profile
                           - paidResults
+                          - setup
                           - inventory
                           - preview
                           - platform_preview
