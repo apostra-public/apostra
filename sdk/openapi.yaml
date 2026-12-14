@@ -139258,6 +139258,7 @@ components:
           enum:
             - buyer
             - seller
+            - developer
         enabled:
           type: boolean
         status:
@@ -139276,7 +139277,7 @@ components:
           anyOf:
             - type: string
             - type: 'null'
-          description: The Organization the account sits in; null only for a buyer account outside one.
+          description: The Organization the account sits in; null for a standalone account, one that sits in no Organization.
         settings:
           type: object
           properties:
