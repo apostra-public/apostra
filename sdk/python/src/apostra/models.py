@@ -9213,6 +9213,8 @@ class GetStatusResult(TypedDict):
     agent: NotRequired[GetStatusResultAgentValue | None]
     creativeHistory: NotRequired[GetStatusResultCreativeHistory]
     '\n    Summary of the account\'s creative history; absent when the switch is off or there is none.\n    '
+    primeFirstMessage: NotRequired[GetStatusResultPrimeFirstMessage]
+    '\n    The Prime\'s first message for this person\'s home, present only while the account has had no Project approved. The web app and the home widget draw it; its reply box starts a Prime conversation.\n    '
     brandIdentity: NotRequired[GetStatusResultBrandIdentity]
     '\n    The name, logo and primary and secondary colours of the account\'s organisation, read from its verified domain\'s brand.json (`source` brand_json), or else the brand it stated in Brand Studio (`source` stated). Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.\n    '
     presence: NotRequired[list[GetStatusResultPresenceItem]]
@@ -9528,6 +9530,32 @@ class GetStatusResultPeopleSingleSignOn(TypedDict):
 class GetStatusResultPresenceItem(TypedDict):
     name: str
     lastSeenAt: str
+
+class GetStatusResultPrimeFirstMessage(TypedDict):
+    primeName: str
+    '\n    What the message calls the Prime: the name the account gave its agent, or else the account name followed by "Prime". Never the bare word "Prime". Customer text, at most 80 characters, the whole name included; draw it as plain text. On `get_status` it arrives inside an untrusted-text fence.\n    '
+    accountFacts: GetStatusResultPrimeFirstMessageAccountFactsValue | None
+    '\n    What the Prime already read of the caller\'s account, as they may open it. Null when it could not be read in time, was too large to read, or held nothing: the message then says nothing about the account. Names are customer text, at most 80 characters each; draw them as plain text. On `get_status` each arrives inside an untrusted-text fence.\n    '
+
+class GetStatusResultPrimeFirstMessageAccountFactsAdvertisers(TypedDict):
+    count: int
+    named: list[GetStatusResultPrimeFirstMessageAccountFactsAdvertisersNamedItem]
+
+class GetStatusResultPrimeFirstMessageAccountFactsAdvertisersNamedItem(TypedDict):
+    name: str
+    brandDomain: str | None
+
+class GetStatusResultPrimeFirstMessageAccountFactsCampaigns(TypedDict):
+    count: int
+    newest: list[str]
+
+class GetStatusResultPrimeFirstMessageAccountFactsValue(TypedDict):
+    advertisers: GetStatusResultPrimeFirstMessageAccountFactsAdvertisers
+    linkedAdAccounts: int
+    campaigns: GetStatusResultPrimeFirstMessageAccountFactsCampaigns
+    creatives: int
+    readAt: str
+    '\n    An ISO time: when the facts were read.\n    '
 
 class GetStatusResultReachableAccountsItem(TypedDict):
     customerId: float

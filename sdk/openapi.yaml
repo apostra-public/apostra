@@ -42282,6 +42282,95 @@ paths:
                           - recentReady
                         additionalProperties: false
                         description: Summary of the account's creative history; absent when the switch is off or there is none.
+                      primeFirstMessage:
+                        description: >-
+                          The Prime's first message for this person's home, present only while the account has had no
+                          Project approved. The web app and the home widget draw it; its reply box starts a Prime
+                          conversation.
+                        type: object
+                        properties:
+                          primeName:
+                            type: string
+                            description: >-
+                              What the message calls the Prime: the name the account gave its agent, or else the account
+                              name followed by "Prime". Never the bare word "Prime". Customer text, at most 80
+                              characters, the whole name included; draw it as plain text. On `get_status` it arrives
+                              inside an untrusted-text fence.
+                          accountFacts:
+                            anyOf:
+                              - type: object
+                                properties:
+                                  advertisers:
+                                    type: object
+                                    properties:
+                                      count:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                      named:
+                                        maxItems: 5
+                                        type: array
+                                        items:
+                                          type: object
+                                          properties:
+                                            name:
+                                              type: string
+                                            brandDomain:
+                                              type:
+                                                - string
+                                                - 'null'
+                                          required:
+                                            - name
+                                            - brandDomain
+                                          additionalProperties: false
+                                    required:
+                                      - count
+                                      - named
+                                    additionalProperties: false
+                                  linkedAdAccounts:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 9007199254740991
+                                  campaigns:
+                                    type: object
+                                    properties:
+                                      count:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                      newest:
+                                        maxItems: 5
+                                        type: array
+                                        items:
+                                          type: string
+                                    required:
+                                      - count
+                                      - newest
+                                    additionalProperties: false
+                                  creatives:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 9007199254740991
+                                  readAt:
+                                    type: string
+                                    description: 'An ISO time: when the facts were read.'
+                                required:
+                                  - advertisers
+                                  - linkedAdAccounts
+                                  - campaigns
+                                  - creatives
+                                  - readAt
+                                additionalProperties: false
+                              - type: 'null'
+                            description: >-
+                              What the Prime already read of the caller's account, as they may open it. Null when it
+                              could not be read in time, was too large to read, or held nothing: the message then says
+                              nothing about the account. Names are customer text, at most 80 characters each; draw them
+                              as plain text. On `get_status` each arrives inside an untrusted-text fence.
+                        required:
+                          - primeName
+                          - accountFacts
+                        additionalProperties: false
                       brandIdentity:
                         description: >-
                           The name, logo and primary and secondary colours of the account's organisation, read from its
