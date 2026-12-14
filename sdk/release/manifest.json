@@ -4638,6 +4638,7 @@
       "SaveProjectInputCanvasSummary": "object",
       "SaveProjectInputDetach": "object",
       "SaveProjectInputPlanStepsItem": "object",
+      "SaveProjectInputPlanStepsItemRepeat": "object",
       "SaveProjectInputPlanStepsItemWaitingOn": "object",
       "SaveProjectRequestAdvertiserId": "scalar",
       "SaveProjectRequestAttach": "object",
