@@ -13271,6 +13271,37 @@ export type GetStatusResponses = {
                 recentReady: boolean;
             };
             /**
+             * The Prime's first message for this person's home, present only while the account has had no Project approved. The web app and the home widget draw it; its reply box starts a Prime conversation.
+             */
+            primeFirstMessage?: {
+                /**
+                 * What the message calls the Prime: the name the account gave its agent, or else the account name followed by "Prime". Never the bare word "Prime". Customer text, at most 80 characters, the whole name included; draw it as plain text. On `get_status` it arrives inside an untrusted-text fence.
+                 */
+                primeName: string;
+                /**
+                 * What the Prime already read of the caller's account, as they may open it. Null when it could not be read in time, was too large to read, or held nothing: the message then says nothing about the account. Names are customer text, at most 80 characters each; draw them as plain text. On `get_status` each arrives inside an untrusted-text fence.
+                 */
+                accountFacts: {
+                    advertisers: {
+                        count: number;
+                        named: Array<{
+                            name: string;
+                            brandDomain: string | null;
+                        }>;
+                    };
+                    linkedAdAccounts: number;
+                    campaigns: {
+                        count: number;
+                        newest: Array<string>;
+                    };
+                    creatives: number;
+                    /**
+                     * An ISO time: when the facts were read.
+                     */
+                    readAt: string;
+                } | null;
+            };
+            /**
              * The name, logo and primary and secondary colours of the account's organisation, read from its verified domain's brand.json (`source` brand_json), or else the brand it stated in Brand Studio (`source` stated). Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.
              */
             brandIdentity?: {
