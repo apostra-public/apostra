@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.29.1",
+  "skillVersion": "1.30.0",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -271,6 +271,17 @@
         "The agent saves the whole stated layer with save_advertiser and an expectedRevision of 3, as plain text without the read's untrusted marks.",
         "If the save is refused as stale, the agent reads the profile again, makes only the same change on the new stated layer and saves once more with the new revision; if that is refused as stale too, it opens Brand Studio instead of trying again.",
         "If the read says the stated profile is too large to show and must not be saved from the text, the agent saves nothing and opens Brand Studio."
+      ]
+    },
+    {
+      "id": "mission-reuses-only-its-own-rfp",
+      "title": "A Mission's chat does not take another Mission's RFP as its own",
+      "given": "The buyer is in the chat of the Mission \"January Amsterdam bike riders\" and asks to write the brief and kick off the RFP. The advertiser has one draft RFP, \"Q2 CTV awareness\", that the Mission's notice does not list as attached to it.",
+      "expect": [
+        "The agent reads the Mission before writing the brief, so the brief fits the Mission's objective.",
+        "The agent does not present the Q2 RFP as the draft for this work, change it or open it.",
+        "The agent says in plain words that the Q2 RFP is not part of this Mission and asks, or drafts a new RFP for this Mission.",
+        "A new RFP made in the Mission's chat is the one it then shows and opens."
       ]
     }
   ]
