@@ -27895,6 +27895,14 @@ class SaveProjectInputPlanStepsItem(TypedDict):
     '\n    Its type, when it has one.\n    '
     doneWhen: NotRequired[str]
     '\n    What ends the step, one line.\n    '
+    repeat: NotRequired[SaveProjectInputPlanStepsItemRepeat]
+    '\n    Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.\n    '
+
+class SaveProjectInputPlanStepsItemRepeat(TypedDict):
+    on: list[Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]]
+    '\n    The weekdays it comes back on; dueAt is on one of them.\n    '
+    until: NotRequired[str]
+    '\n    The last date, or omit it for none.\n    '
 
 class SaveProjectInputPlanStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]

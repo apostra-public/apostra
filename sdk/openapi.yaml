@@ -77032,6 +77032,32 @@ paths:
                         minLength: 1
                         maxLength: 200
                         pattern: ^[^\r\n]+$
+                      repeat:
+                        description: 'Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.'
+                        type: object
+                        properties:
+                          on:
+                            minItems: 1
+                            maxItems: 7
+                            type: array
+                            items:
+                              type: string
+                              enum:
+                                - mon
+                                - tue
+                                - wed
+                                - thu
+                                - fri
+                                - sat
+                                - sun
+                            description: The weekdays it comes back on; dueAt is on one of them.
+                          until:
+                            description: The last date, or omit it for none.
+                            type: string
+                            pattern: ^\d{4}-\d{2}-\d{2}$
+                        required:
+                          - on
+                        additionalProperties: false
                     required:
                       - title
                       - waitingOn

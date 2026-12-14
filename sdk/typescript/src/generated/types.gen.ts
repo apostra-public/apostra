@@ -46093,6 +46093,19 @@ export type SaveProjectData = {
              * What ends the step, one line.
              */
             doneWhen?: string;
+            /**
+             * Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.
+             */
+            repeat?: {
+                /**
+                 * The weekdays it comes back on; dueAt is on one of them.
+                 */
+                on: Array<'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'>;
+                /**
+                 * The last date, or omit it for none.
+                 */
+                until?: string;
+            };
         }>;
         /**
          * Edit only: attach one campaign, media buy, RFP, material, connection or seller exchange.
