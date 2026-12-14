@@ -27750,6 +27750,8 @@ class SaveProjectInput(TypedDict):
     '\n    Create only: an existing active, shared chat of yours that becomes the Project\'s conversation, once. Omit it to make a new conversation.\n    '
     attachments: NotRequired[list[SaveProjectRequestAttachmentsItem]]
     '\n    Create only: what the Project is about.\n    '
+    planSteps: NotRequired[list[SaveProjectInputPlanStepsItem]]
+    '\n    Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it to create a Project with no plan.\n    '
     attach: NotRequired[SaveProjectRequestAttach]
     '\n    Edit only: attach one campaign, media buy, RFP, material, connection or seller exchange.\n    '
     detach: NotRequired[SaveProjectInputDetach]
@@ -27878,6 +27880,22 @@ class SaveProjectInputDetach(TypedDict):
     '\n    The kind of the attachment.\n    '
     id: SaveProjectRequestDetachId
     '\n    The id the attachment was attached with.\n    '
+
+class SaveProjectInputPlanStepsItem(TypedDict):
+    title: str
+    '\n    One line. It never changes afterwards.\n    '
+    waitingOn: SaveProjectInputPlanStepsItemWaitingOn
+    '\n    Who the step waits on.\n    '
+    dueAt: NotRequired[str]
+    '\n    The planned date, YYYY-MM-DD in UTC.\n    '
+    stepType: NotRequired[Literal["account-ready", "align-objective", "gather-materials", "research-past-campaigns", "write-brief", "send-brief", "collect-answers", "another-round", "decide-plan-split", "place-buys", "creatives", "measurement", "launch", "first-report", "outcome-data", "optimise", "wrap-up"]]
+    '\n    Its type, when it has one.\n    '
+    doneWhen: NotRequired[str]
+    '\n    What ends the step, one line.\n    '
+
+class SaveProjectInputPlanStepsItemWaitingOn(TypedDict):
+    party: Literal["person", "partner", "agent"]
+    '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
 
 SaveProjectRequestAdvertiserId: TypeAlias = str
 

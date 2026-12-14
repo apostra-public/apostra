@@ -76867,13 +76867,13 @@ paths:
     post:
       operationId: save_project
       summary: >-
-        Create a Buyer account's Project (omit id), or with id one change: details, one attach or detach,
-        parentProjectId, bounds, autonomyPaused (stop; admin resumes), isArchived (or restore), follow, canvas or
-        canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
+        Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details,
+        attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider
+        bounds return approval_required. reallocation_threshold is a currency amount.
       description: >-
-        Create a Buyer account's Project (omit id), or with id one change: details, one attach or detach,
-        parentProjectId, bounds, autonomyPaused (stop; admin resumes), isArchived (or restore), follow, canvas or
-        canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
+        Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details,
+        attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider
+        bounds return approval_required. reallocation_threshold is a currency amount.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -76950,6 +76950,71 @@ paths:
                   type: array
                   items:
                     $ref: '#/components/schemas/save_project_request_AttachmentsItem'
+                planSteps:
+                  description: >-
+                    Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it
+                    to create a Project with no plan.
+                  minItems: 1
+                  maxItems: 100
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      title:
+                        type: string
+                        minLength: 1
+                        maxLength: 120
+                        pattern: ^[^\r\n]+$
+                        description: One line. It never changes afterwards.
+                      waitingOn:
+                        type: object
+                        properties:
+                          party:
+                            type: string
+                            enum:
+                              - person
+                              - partner
+                              - agent
+                            description: 'person: a person on the Project. partner: the sellers. agent: the Prime.'
+                        required:
+                          - party
+                        additionalProperties: false
+                        description: Who the step waits on.
+                      dueAt:
+                        description: The planned date, YYYY-MM-DD in UTC.
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}$
+                      stepType:
+                        description: Its type, when it has one.
+                        type: string
+                        enum:
+                          - account-ready
+                          - align-objective
+                          - gather-materials
+                          - research-past-campaigns
+                          - write-brief
+                          - send-brief
+                          - collect-answers
+                          - another-round
+                          - decide-plan-split
+                          - place-buys
+                          - creatives
+                          - measurement
+                          - launch
+                          - first-report
+                          - outcome-data
+                          - optimise
+                          - wrap-up
+                      doneWhen:
+                        description: What ends the step, one line.
+                        type: string
+                        minLength: 1
+                        maxLength: 200
+                        pattern: ^[^\r\n]+$
+                    required:
+                      - title
+                      - waitingOn
+                    additionalProperties: false
                 attach:
                   description: 'Edit only: attach one campaign, media buy, RFP, material, connection or seller exchange.'
                   $ref: '#/components/schemas/save_project_request_Attach'
