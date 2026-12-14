@@ -14444,12 +14444,12 @@ class SaveAccountSuccessSaveAccountObject(TypedDict):
     id: str
     name: str
     company: str
-    accountType: Literal["buyer", "seller"]
+    accountType: Literal["buyer", "seller", "developer"]
     enabled: bool
     status: Literal["ACTIVE", "ARCHIVED"]
     archivedAt: str | None
     organizationId: str | None
-    '\n    The Organization the account sits in; null only for a buyer account outside one.\n    '
+    '\n    The Organization the account sits in; null for a standalone account, one that sits in no Organization.\n    '
     settings: SaveAccountSuccessSaveAccountObjectSettings
     requireSpendApproval: bool | None
     '\n    Whether new spend waits for website approval: a boolean on a buyer account, null otherwise.\n    '

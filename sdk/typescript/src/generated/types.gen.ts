@@ -23041,12 +23041,12 @@ export type SaveAccountSuccessSaveAccountObject = {
     id: string;
     name: string;
     company: string;
-    accountType: 'buyer' | 'seller';
+    accountType: 'buyer' | 'seller' | 'developer';
     enabled: boolean;
     status: 'ACTIVE' | 'ARCHIVED';
     archivedAt: string | null;
     /**
-     * The Organization the account sits in; null only for a buyer account outside one.
+     * The Organization the account sits in; null for a standalone account, one that sits in no Organization.
      */
     organizationId: string | null;
     settings: {
