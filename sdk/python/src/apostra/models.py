@@ -9372,10 +9372,21 @@ class GetStatusResultBrandIdentityColors(TypedDict):
 class GetStatusResultCaller(TypedDict):
     apps: list[GetStatusResultCallerAppsItem]
     '\n    The caller\'s own apps.\n    '
+    preferences: GetStatusResultCallerPreferences
+    '\n    The caller\'s own language and locale, each null when they have set none. There is no personal timezone or currency: times and money show in the advertiser\'s or account\'s, labelled.\n    '
+    aiDisclosure: GetStatusResultCallerAiDisclosure
+    '\n    owed is true while the web chat still owes the caller the sentence "You are interacting with an AI agent." A caller it cannot identify, or a receipt it cannot read, is owed it.\n    '
+
+class GetStatusResultCallerAiDisclosure(TypedDict):
+    owed: bool
 
 class GetStatusResultCallerAppsItem(TypedDict):
     platform: Literal["mac", "iphone", "android"]
     lastSignedInAt: str
+
+class GetStatusResultCallerPreferences(TypedDict):
+    language: str | None
+    locale: str | None
 
 class GetStatusResultChanges(TypedDict):
     notices: list[GetStatusResultChangesNoticesItem]
