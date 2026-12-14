@@ -45735,6 +45735,10 @@ export type SavePrimeFunctionData = {
          */
         projectId?: string;
         /**
+         * Reserved for Apostra’s own account; always null on yours, and a proposal that sets it is refused.
+         */
+        seat?: string;
+        /**
          * The one memory record type a run may save (fact or event), or null for none. Required to propose.
          */
         outputs?: {
@@ -45935,6 +45939,7 @@ export type SavePrimeFunctionSuccessPrimeFunction = {
     advertiserId: string | null;
     advertiserIds: Array<string> | null;
     projectId: string | null;
+    seat: string | null;
     workspaceFileId: string | null;
     workspaceRevision: number;
     contentSha256: string;

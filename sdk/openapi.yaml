@@ -76687,6 +76687,11 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 64
+                seat:
+                  description: Reserved for Apostra’s own account; always null on yours, and a proposal that sets it is refused.
+                  type: string
+                  maxLength: 80
+                  pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
                 outputs:
                   description: The one memory record type a run may save (fact or event), or null for none. Required to propose.
                   type: object
@@ -158498,6 +158503,10 @@ components:
           type:
             - string
             - 'null'
+        seat:
+          type:
+            - string
+            - 'null'
         workspaceFileId:
           type:
             - string
@@ -158688,6 +158697,7 @@ components:
         - advertiserId
         - advertiserIds
         - projectId
+        - seat
         - workspaceFileId
         - workspaceRevision
         - contentSha256

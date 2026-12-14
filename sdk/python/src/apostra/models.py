@@ -27574,6 +27574,8 @@ class SavePrimeFunctionInput(TypedDict):
     '\n    An account-level function’s advertisers, 1 to 20. Or send advertiserId.\n    '
     projectId: NotRequired[str]
     '\n    The Project it works for: that advertiser’s, or an account-level Project holding every named advertiser.\n    '
+    seat: NotRequired[str]
+    '\n    Reserved for Apostra’s own account; always null on yours, and a proposal that sets it is refused.\n    '
     outputs: NotRequired[SavePrimeFunctionInputOutputs]
     '\n    The one memory record type a run may save (fact or event), or null for none. Required to propose.\n    '
     reason: NotRequired[str]
@@ -27673,6 +27675,7 @@ class SavePrimeFunctionSuccessPrimeFunction(TypedDict):
     advertiserId: str | None
     advertiserIds: list[str] | None
     projectId: str | None
+    seat: str | None
     workspaceFileId: str | None
     workspaceRevision: int
     contentSha256: str
