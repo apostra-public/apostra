@@ -42712,7 +42712,7 @@ export type SaveMediaBuyData = {
             endAt: string;
         };
         /**
-         * Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy (campaign unaffected). Send alone. false unsupported.
+         * Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.
          */
         isArchived?: boolean;
         /**
@@ -43655,7 +43655,7 @@ export type SaveMediaBuyData = {
          */
         name?: string;
         /**
-         * Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy (campaign unaffected). Send alone. false unsupported.
+         * Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.
          */
         isArchived?: boolean;
         /**
@@ -43790,7 +43790,7 @@ export type SaveMediaBuyData = {
             endAt: string;
         };
         /**
-         * Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy (campaign unaffected). Send alone. false unsupported.
+         * Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.
          */
         isArchived?: boolean;
         /**

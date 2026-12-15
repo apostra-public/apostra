@@ -72449,8 +72449,8 @@ paths:
                       additionalProperties: false
                     isArchived:
                       description: >-
-                        Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy (campaign unaffected).
-                        Send alone. false unsupported.
+                        Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose
+                        seller takes no cancellation (campaign unaffected). Send alone. false unsupported.
                       type: boolean
                     isPaused:
                       description: >-
@@ -74554,8 +74554,8 @@ paths:
                       maxLength: 255
                     isArchived:
                       description: >-
-                        Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy (campaign unaffected).
-                        Send alone. false unsupported.
+                        Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose
+                        seller takes no cancellation (campaign unaffected). Send alone. false unsupported.
                       type: boolean
                     isPaused:
                       description: >-
@@ -74751,8 +74751,8 @@ paths:
                       additionalProperties: false
                     isArchived:
                       description: >-
-                        Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy (campaign unaffected).
-                        Send alone. false unsupported.
+                        Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose
+                        seller takes no cancellation (campaign unaffected). Send alone. false unsupported.
                       type: boolean
                     isPaused:
                       description: >-
