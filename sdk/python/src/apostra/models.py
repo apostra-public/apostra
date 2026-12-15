@@ -945,7 +945,7 @@ class GetDeliveryResultReportLiveAdDeliveryReportingPeriod(TypedDict):
     timezone: str
 
 class GetDeliveryResultReportLiveAdDeliverySemantics(TypedDict):
-    sourceOperation: Literal["meta_ad_insights", "tiktok_ad_report"]
+    sourceOperation: Literal["meta_ad_insights", "tiktok_ad_report", "spotify_ad_report"]
     genericFallback: Literal[False]
     measurement: Literal["excluded"]
     missingValues: str

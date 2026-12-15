@@ -8757,7 +8757,7 @@ export type GetDeliveryResponses = {
             };
             authority: 'live_provider';
             semantics: {
-                sourceOperation: 'meta_ad_insights' | 'tiktok_ad_report';
+                sourceOperation: 'meta_ad_insights' | 'tiktok_ad_report' | 'spotify_ad_report';
                 genericFallback: false;
                 measurement: 'excluded';
                 missingValues: string;

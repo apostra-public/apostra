@@ -40003,6 +40003,7 @@ paths:
                                 enum:
                                   - meta_ad_insights
                                   - tiktok_ad_report
+                                  - spotify_ad_report
                               genericFallback:
                                 type: boolean
                                 const: false
