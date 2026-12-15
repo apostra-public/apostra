@@ -65133,6 +65133,7 @@ paths:
                                           - failed
                                           - unassigned
                                           - held
+                                          - already_at_seller
                                       message:
                                         type: string
                                     required:
