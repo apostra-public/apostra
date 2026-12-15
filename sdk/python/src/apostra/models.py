@@ -27973,7 +27973,7 @@ class SaveProjectInputBounds(TypedDict):
     human_review_required: NotRequired[bool]
     budget: SaveProjectInputBoundsBudget
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveProjectInputBoundsLimits
     '\n    Daily action count and IU cap.\n    '
     targets: SaveProjectInputBoundsTargets
@@ -28616,7 +28616,7 @@ class SaveProjectSuccessObjectBounds(TypedDict):
     human_review_required: NotRequired[bool]
     budget: SaveProjectSuccessObjectBoundsBudget
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveProjectSuccessObjectBoundsLimits
     '\n    Daily action count and IU cap.\n    '
     targets: SaveProjectSuccessObjectBoundsTargets
@@ -28715,7 +28715,7 @@ class SaveProjectSuccessObjectPendingBounds(TypedDict):
     human_review_required: NotRequired[bool]
     budget: SaveProjectSuccessObjectPendingBoundsBudget
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveProjectSuccessObjectPendingBoundsLimits
     '\n    Daily action count and IU cap.\n    '
     targets: SaveProjectSuccessObjectPendingBoundsTargets
@@ -29332,7 +29332,7 @@ class SaveProjectSuccessProjectBounds(TypedDict):
     human_review_required: NotRequired[bool]
     budget: SaveProjectSuccessProjectBoundsBudget
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveProjectSuccessProjectBoundsLimits
     '\n    Daily action count and IU cap.\n    '
     targets: SaveProjectSuccessProjectBoundsTargets
@@ -29431,7 +29431,7 @@ class SaveProjectSuccessProjectPendingBounds(TypedDict):
     human_review_required: NotRequired[bool]
     budget: SaveProjectSuccessProjectPendingBoundsBudget
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, and a revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveProjectSuccessProjectPendingBoundsLimits
     '\n    Daily action count and IU cap.\n    '
     targets: SaveProjectSuccessProjectPendingBoundsTargets
