@@ -133934,6 +133934,12 @@ components:
           type: string
         creative_name:
           type: string
+        display_name:
+          description: >-
+            The name to show for the ad: its first headline, otherwise creative_name with the platform’s date, hash,
+            file extension and size left off. Name the ad by this, with creative_name in brackets so a person can find
+            it in the platform.
+          type: string
         label:
           description: >-
             A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with
@@ -134367,8 +134373,8 @@ components:
                             type: number
                           top_creative:
                             description: >-
-                              The creative in this group that spent the most: name it as the group’s example ad, by its
-                              headline with creative_name in brackets, never one you pick yourself.
+                              The creative in this group that spent the most: name it as the group’s example ad, by
+                              display_name with creative_name in brackets, never one you pick yourself.
                             type: object
                             properties:
                               creative_id:
@@ -134384,6 +134390,11 @@ components:
                                 description: >-
                                   The creative’s stored headline, as a ranked row’s copy.headline shows it. Absent when
                                   it has none.
+                                type: string
+                              display_name:
+                                description: >-
+                                  The name to show for the example ad: its headline, otherwise creative_name with the
+                                  platform’s date, hash, file extension and size left off.
                                 type: string
                             required:
                               - creative_id

@@ -1491,6 +1491,8 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     roas: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRoas]
     key: str
     creative_name: NotRequired[str]
+    display_name: NotRequired[str]
+    '\n    The name to show for the ad: its first headline, otherwise creative_name with the platform’s date, hash, file extension and size left off. Name the ad by this, with creative_name in brackets so a person can find it in the platform.\n    '
     label: NotRequired[str]
     '\n    A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own.\n    '
     creative_ids: list[str]
@@ -1810,7 +1812,7 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem(Type
     value: str
     creatives: float
     top_creative: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemTopCreative]
-    '\n    The creative in this group that spent the most: name it as the group’s example ad, by its headline with creative_name in brackets, never one you pick yourself.\n    '
+    '\n    The creative in this group that spent the most: name it as the group’s example ad, by display_name with creative_name in brackets, never one you pick yourself.\n    '
     clusters: float
     '\n    Distinct pictures: creatives that share a picture count once.\n    '
     spend: float
@@ -1882,6 +1884,8 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemTopCr
     '\n    The name the creative’s ads carry in the report, the file name on the platform; null when none has one.\n    '
     headline: NotRequired[str]
     '\n    The creative’s stored headline, as a ranked row’s copy.headline shows it. Absent when it has none.\n    '
+    display_name: NotRequired[str]
+    '\n    The name to show for the example ad: its headline, otherwise creative_name with the platform’s date, hash, file extension and size left off.\n    '
 
 class GetDeliverySuccessCreativeTagRollupScope(TypedDict):
     advertiser_ids: list[str]
