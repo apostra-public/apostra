@@ -38261,6 +38261,13 @@ paths:
                         server-chosen one, echoed in the answer.
                       type: number
                       minimum: 0
+                    relaunch:
+                      description: >-
+                        With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads
+                        the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted
+                        in rollup.not_relaunch.
+                      type: boolean
+                      const: true
                   additionalProperties: false
                 compare:
                   description: >-
@@ -40074,6 +40081,9 @@ paths:
                                     type: string
                                   minSpend:
                                     type: number
+                                  relaunch:
+                                    type: boolean
+                                    const: true
                                 additionalProperties: false
                             required:
                               - range
@@ -126862,6 +126872,15 @@ components:
           items:
             type: object
             properties:
+              source:
+                type: string
+                enum:
+                  - standard
+                  - custom
+                  - inherited
+                description: >-
+                  Where this rate comes from, as `pricing.source`. An agreement with no seller fee for a billing type
+                  shows the Standard row, `standard`.
               customerRole:
                 type: string
                 enum:
@@ -126900,6 +126919,7 @@ components:
                   - string
                   - 'null'
             required:
+              - source
               - customerRole
               - billingType
               - pricingType
@@ -135200,6 +135220,9 @@ components:
         below_min_spend:
           type: number
           description: Rows the floor left out.
+        not_relaunch:
+          description: 'Set with filters.relaunch: the rows left out because they carry no relaunch marker, after the spend floor.'
+          type: number
         by_creative_truncated:
           type: boolean
           description: >-
@@ -135671,6 +135694,36 @@ components:
                 - verdict
               additionalProperties: false
             - type: 'null'
+        relaunch:
+          description: >-
+            On a rollup by creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: set by the server when
+            the ad is at rest (no spend for 30 days in any media buy of the advertiser, over all stored history; a
+            Library creative must also be assigned to no running buy) and worth another run. Absent otherwise. It
+            describes what ran and does not say a relaunch will win; the figures it rests on are the row’s own. "Low
+            spend" means at or below the average ad spend, not the typical ad.
+          type: object
+          properties:
+            reason:
+              type: string
+              enum:
+                - good_results_low_spend
+                - underspent_beside_winner
+              description: >-
+                good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or
+                below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in,
+                another ad that likely beats the goal spent at least 10 times as much. The first that applies.
+            last_delivery_date:
+              type: string
+              description: >-
+                The last day the ad reported spend, in any media buy of the advertiser and over all stored history
+                (YYYY-MM-DD).
+            winner_key:
+              description: 'underspent_beside_winner only: the key of the sibling row that beats the goal.'
+              type: string
+          required:
+            - reason
+            - last_delivery_date
+          additionalProperties: false
         actions:
           description: >-
             On a rollup by creative: the next steps the server suggests for this Library creative, from its goal
@@ -136155,6 +136208,13 @@ components:
                 one, echoed in the answer.
               type: number
               minimum: 0
+            relaunch:
+              description: >-
+                With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the
+                server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in
+                rollup.not_relaunch.
+              type: boolean
+              const: true
           additionalProperties: false
       required:
         - metrics

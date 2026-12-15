@@ -7899,6 +7899,10 @@ export type GetDeliveryData = {
              * With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.
              */
             minSpend?: number;
+            /**
+             * With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.
+             */
+            relaunch?: true;
         };
         /**
          * Bounded range; campaign_delivery or a creative rollup: also return the change on the previous equal period, as comparison.
@@ -8801,6 +8805,7 @@ export type GetDeliveryResponses = {
                     creativeId?: string;
                     projectId?: string;
                     minSpend?: number;
+                    relaunch?: true;
                 };
             };
             media_buy_deliveries: Array<GetDeliverySuccessCampaignCreativeMediaBuy>;
@@ -9143,6 +9148,10 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
      */
     below_min_spend: number;
     /**
+     * Set with filters.relaunch: the rows left out because they carry no relaunch marker, after the spend floor.
+     */
+    not_relaunch?: number;
+    /**
      * true when a seller cut a package creative list on a day in the range, so a creative it left out is in no row.
      */
     by_creative_truncated: boolean;
@@ -9308,6 +9317,23 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         verdict: 'improving' | 'slipping' | 'steady';
     } | null;
     /**
+     * On a rollup by creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: set by the server when the ad is at rest (no spend for 30 days in any media buy of the advertiser, over all stored history; a Library creative must also be assigned to no running buy) and worth another run. Absent otherwise. It describes what ran and does not say a relaunch will win; the figures it rests on are the row’s own. "Low spend" means at or below the average ad spend, not the typical ad.
+     */
+    relaunch?: {
+        /**
+         * good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much. The first that applies.
+         */
+        reason: 'good_results_low_spend' | 'underspent_beside_winner';
+        /**
+         * The last day the ad reported spend, in any media buy of the advertiser and over all stored history (YYYY-MM-DD).
+         */
+        last_delivery_date: string;
+        /**
+         * underspent_beside_winner only: the key of the sibling row that beats the goal.
+         */
+        winner_key?: string;
+    };
+    /**
      * On a rollup by creative: the next steps the server suggests for this Library creative, from its goal verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal, scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool, with its normal checks.
      */
     actions?: Array<GetDeliverySuccessCampaignCreativeNextStep>;
@@ -9338,7 +9364,20 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
     } | {
         metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
         verdict: 'improving' | 'slipping' | 'steady';
-    } | null | Array<GetDeliverySuccessCampaignCreativeNextStep> | undefined;
+    } | null | {
+        /**
+         * good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much. The first that applies.
+         */
+        reason: 'good_results_low_spend' | 'underspent_beside_winner';
+        /**
+         * The last day the ad reported spend, in any media buy of the advertiser and over all stored history (YYYY-MM-DD).
+         */
+        last_delivery_date: string;
+        /**
+         * underspent_beside_winner only: the key of the sibling row that beats the goal.
+         */
+        winner_key?: string;
+    } | Array<GetDeliverySuccessCampaignCreativeNextStep> | undefined;
 };
 
 export type GetDeliverySuccessCampaignCreativeRollupRowClicks = number;
@@ -11069,6 +11108,10 @@ export type GetDeliverySuccessQuery = {
          * With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.
          */
         minSpend?: number;
+        /**
+         * With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.
+         */
+        relaunch?: true;
     };
 };
 
@@ -15651,6 +15694,10 @@ export type GetSuccessPricing = {
      */
     source: 'standard' | 'custom' | 'inherited' | null;
     rates: Array<{
+        /**
+         * Where this rate comes from, as `pricing.source`. An agreement with no seller fee for a billing type shows the Standard row, `standard`.
+         */
+        source: 'standard' | 'custom' | 'inherited';
         customerRole: 'BUYER' | 'SELLER';
         billingType: 'DECISIONED' | 'ROUTED';
         pricingType: 'MARGIN' | 'UNIT';

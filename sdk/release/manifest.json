@@ -289,6 +289,7 @@
       "GetDeliverySuccessCampaignCreativeRollupRowImpressions": "scalar",
       "GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem": "object",
       "GetDeliverySuccessCampaignCreativeRollupRowRange": "object",
+      "GetDeliverySuccessCampaignCreativeRollupRowRelaunch": "object",
       "GetDeliverySuccessCampaignCreativeRollupRowRoas": "scalar",
       "GetDeliverySuccessCampaignCreativeRollupRowShare": "object",
       "GetDeliverySuccessCampaignCreativeRollupRowSpend": "scalar",
