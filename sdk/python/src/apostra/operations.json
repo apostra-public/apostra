@@ -714,6 +714,25 @@
     ],
     "summary": "Open the buyer Media Partners Page. Optionally scope to an advertiser or seller; connectionAction \"connect\" opens that media partner at connection setup without mutating until the user confirms."
   },
+  "open_mission_page": {
+    "path": "/tools/open_mission_page",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": false,
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:read"
+        ]
+      }
+    ],
+    "summary": "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+  },
   "open_page": {
     "path": "/tools/open_page",
     "method": "POST",
@@ -788,7 +807,7 @@
         ]
       }
     ],
-    "summary": "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+    "summary": "Deprecated: open_project_page is the former name of open_mission_page and runs the same operation. Use open_mission_page."
   },
   "open_proposal_pass": {
     "path": "/tools/open_proposal_pass",
@@ -1653,6 +1672,25 @@
     ],
     "summary": "Deprecated compatibility tool (\"listing\" is the modern term). It writes only the legacy businessProfile and does not update the canonical buyer-visible listing. New clients must read with `get({ kind: \"seller\", include: [\"listing\"] })` and write with `save_seller`."
   },
+  "save_mission": {
+    "path": "/tools/save_mission",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": true,
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:read"
+        ]
+      }
+    ],
+    "summary": "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+  },
   "save_notification_config": {
     "path": "/tools/save_notification_config",
     "method": "POST",
@@ -1727,7 +1765,7 @@
         ]
       }
     ],
-    "summary": "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+    "summary": "Deprecated: save_project is the former name of save_mission and runs the same operation. Use save_mission."
   },
   "save_property_list": {
     "path": "/tools/save_property_list",

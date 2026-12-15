@@ -276,6 +276,14 @@ class Apostra(SyncTransport):
         "Open the buyer Media Partners Page. Optionally scope to an advertiser or seller; connectionAction \"connect\" opens that media partner at connection setup without mutating until the user confirms. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenMediaPartnersPageResult], self._request_with_response("open_media_partners_page", input, account_id=account_id, timeout=timeout))
 
+    def open_mission_page(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenMissionPageResult:
+        "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+        return cast("models.OpenMissionPageResult", self._request("open_mission_page", input, account_id=account_id, timeout=timeout))
+
+    def open_mission_page_with_response(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenMissionPageResult]:
+        "Open a Project as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.OpenMissionPageResult], self._request_with_response("open_mission_page", input, account_id=account_id, timeout=timeout))
+
     def open_page(self, input: models.OpenPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenPageResult:
         "Open a compatibility Page. Owners create or attach the Agent in source_diagnostics. External hosts may return text. Credentials and authority changes remain human ceremonies."
         return cast("models.OpenPageResult", self._request("open_page", input, account_id=account_id, timeout=timeout))
@@ -301,11 +309,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.OpenPlanAndBillingResult], self._request_with_response("open_plan_and_billing", input, account_id=account_id, timeout=timeout))
 
     def open_project_page(self, input: models.OpenProjectPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenProjectPageResult:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+        "Deprecated: open_project_page is the former name of open_mission_page and runs the same operation. Use open_mission_page."
         return cast("models.OpenProjectPageResult", self._request("open_project_page", input, account_id=account_id, timeout=timeout))
 
     def open_project_page_with_response(self, input: models.OpenProjectPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenProjectPageResult]:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        "Deprecated: open_project_page is the former name of open_mission_page and runs the same operation. Use open_mission_page. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenProjectPageResult], self._request_with_response("open_project_page", input, account_id=account_id, timeout=timeout))
 
     def open_proposal_pass(self, input: models.OpenProposalPassInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenProposalPassResult:
@@ -668,6 +676,14 @@ class Apostra(SyncTransport):
         "Deprecated compatibility tool (\"listing\" is the modern term). It writes only the legacy businessProfile and does not update the canonical buyer-visible listing. New clients must read with `get({ kind: \"seller\", include: [\"listing\"] })` and write with `save_seller`. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveMediaKitResult], self._request_with_response("save_media_kit", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
+    def save_mission(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveMissionResult:
+        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+        return cast("models.SaveMissionResult", self._request("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    def save_mission_with_response(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveMissionResult]:
+        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveMissionResult], self._request_with_response("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
     def save_notification_config(self, input: models.SaveNotificationConfigInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveNotificationConfigResult:
         "Create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices."
         return cast("models.SaveNotificationConfigResult", self._request("save_notification_config", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
@@ -693,11 +709,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SavePrimeFunctionResult], self._request_with_response("save_prime_function", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_project(self, input: models.SaveProjectInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveProjectResult:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+        "Deprecated: save_project is the former name of save_mission and runs the same operation. Use save_mission."
         return cast("models.SaveProjectResult", self._request("save_project", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_project_with_response(self, input: models.SaveProjectInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveProjectResult]:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
+        "Deprecated: save_project is the former name of save_mission and runs the same operation. Use save_mission. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveProjectResult], self._request_with_response("save_project", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_property_list(self, input: models.SavePropertyListInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SavePropertyListResult:
@@ -1077,6 +1093,14 @@ class AsyncApostra(AsyncTransport):
         "Open the buyer Media Partners Page. Optionally scope to an advertiser or seller; connectionAction \"connect\" opens that media partner at connection setup without mutating until the user confirms. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenMediaPartnersPageResult], await self._request_with_response("open_media_partners_page", input, account_id=account_id, timeout=timeout))
 
+    async def open_mission_page(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenMissionPageResult:
+        "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+        return cast("models.OpenMissionPageResult", await self._request("open_mission_page", input, account_id=account_id, timeout=timeout))
+
+    async def open_mission_page_with_response(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenMissionPageResult]:
+        "Open a Project as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.OpenMissionPageResult], await self._request_with_response("open_mission_page", input, account_id=account_id, timeout=timeout))
+
     async def open_page(self, input: models.OpenPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenPageResult:
         "Open a compatibility Page. Owners create or attach the Agent in source_diagnostics. External hosts may return text. Credentials and authority changes remain human ceremonies."
         return cast("models.OpenPageResult", await self._request("open_page", input, account_id=account_id, timeout=timeout))
@@ -1102,11 +1126,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.OpenPlanAndBillingResult], await self._request_with_response("open_plan_and_billing", input, account_id=account_id, timeout=timeout))
 
     async def open_project_page(self, input: models.OpenProjectPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenProjectPageResult:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+        "Deprecated: open_project_page is the former name of open_mission_page and runs the same operation. Use open_mission_page."
         return cast("models.OpenProjectPageResult", await self._request("open_project_page", input, account_id=account_id, timeout=timeout))
 
     async def open_project_page_with_response(self, input: models.OpenProjectPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenProjectPageResult]:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        "Deprecated: open_project_page is the former name of open_mission_page and runs the same operation. Use open_mission_page. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenProjectPageResult], await self._request_with_response("open_project_page", input, account_id=account_id, timeout=timeout))
 
     async def open_proposal_pass(self, input: models.OpenProposalPassInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenProposalPassResult:
@@ -1469,6 +1493,14 @@ class AsyncApostra(AsyncTransport):
         "Deprecated compatibility tool (\"listing\" is the modern term). It writes only the legacy businessProfile and does not update the canonical buyer-visible listing. New clients must read with `get({ kind: \"seller\", include: [\"listing\"] })` and write with `save_seller`. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveMediaKitResult], await self._request_with_response("save_media_kit", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
+    async def save_mission(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveMissionResult:
+        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+        return cast("models.SaveMissionResult", await self._request("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def save_mission_with_response(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveMissionResult]:
+        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveMissionResult], await self._request_with_response("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
     async def save_notification_config(self, input: models.SaveNotificationConfigInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveNotificationConfigResult:
         "Create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices."
         return cast("models.SaveNotificationConfigResult", await self._request("save_notification_config", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
@@ -1494,11 +1526,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SavePrimeFunctionResult], await self._request_with_response("save_prime_function", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_project(self, input: models.SaveProjectInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveProjectResult:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+        "Deprecated: save_project is the former name of save_mission and runs the same operation. Use save_mission."
         return cast("models.SaveProjectResult", await self._request("save_project", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_project_with_response(self, input: models.SaveProjectInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveProjectResult]:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
+        "Deprecated: save_project is the former name of save_mission and runs the same operation. Use save_mission. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveProjectResult], await self._request_with_response("save_project", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_property_list(self, input: models.SavePropertyListInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SavePropertyListResult:
