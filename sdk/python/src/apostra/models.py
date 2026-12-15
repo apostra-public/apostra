@@ -527,6 +527,8 @@ class GetDeliveryInputFilters(TypedDict):
     '\n    campaign_creative_delivery: filter to one creative.\n    '
     minSpend: NotRequired[float]
     '\n    With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.\n    '
+    relaunch: NotRequired[Literal[True]]
+    '\n    With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.\n    '
 
 class GetDeliveryInputRange(TypedDict):
     startDate: NotRequired[str]
@@ -780,6 +782,7 @@ class GetDeliveryResultReportCampaignCreativeDeliveryQueryFilters(TypedDict):
     creativeId: NotRequired[str]
     projectId: NotRequired[str]
     minSpend: NotRequired[float]
+    relaunch: NotRequired[Literal[True]]
 
 class GetDeliveryResultReportCampaignCreativeDeliveryQueryRange(TypedDict):
     startDate: str
@@ -1422,6 +1425,8 @@ class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     '\n    Spend floor applied per currency; source says who set it.\n    '
     below_min_spend: float
     '\n    Rows the floor left out.\n    '
+    not_relaunch: NotRequired[float]
+    '\n    Set with filters.relaunch: the rows left out because they carry no relaunch marker, after the spend floor.\n    '
     by_creative_truncated: bool
     '\n    true when a seller cut a package creative list on a day in the range, so a creative it left out is in no row.\n    '
     ranking: NotRequired[GetDeliverySuccessCampaignCreativeRollupRanking]
@@ -1533,6 +1538,8 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     '\n    Present when compare is previous_period: for each figure the row carries, its value in the previous period of the same length, its value now, the change and the percent change (null, never zero, when the previous value is zero). A period the ad did not deliver in counts as zero for a count or an amount.\n    '
     trend: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowTrendValue | None]
     '\n    Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods (a count such as conversions or clicks per dollar of spend, so an ad whose events rose only with its budget is steady); null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, either period has fewer than 10 events, or a count’s period had no spend.\n    '
+    relaunch: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRelaunch]
+    '\n    On a rollup by creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: set by the server when the ad is at rest (no spend for 30 days in any media buy of the advertiser, over all stored history; a Library creative must also be assigned to no running buy) and worth another run. Absent otherwise. It describes what ran and does not say a relaunch will win; the figures it rests on are the row’s own. "Low spend" means at or below the average ad spend, not the typical ad.\n    '
     actions: NotRequired[list[GetDeliverySuccessCampaignCreativeNextStep]]
     '\n    On a rollup by creative: the next steps the server suggests for this Library creative, from its goal verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal, scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool, with its normal checks.\n    '
 
@@ -1576,6 +1583,14 @@ class GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem(TypedDict):
 class GetDeliverySuccessCampaignCreativeRollupRowRange(TypedDict):
     low: float
     high: float
+
+class GetDeliverySuccessCampaignCreativeRollupRowRelaunch(TypedDict):
+    reason: Literal["good_results_low_spend", "underspent_beside_winner"]
+    '\n    good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much. The first that applies.\n    '
+    last_delivery_date: str
+    '\n    The last day the ad reported spend, in any media buy of the advertiser and over all stored history (YYYY-MM-DD).\n    '
+    winner_key: NotRequired[str]
+    '\n    underspent_beside_winner only: the key of the sibling row that beats the goal.\n    '
 
 GetDeliverySuccessCampaignCreativeRollupRowRoas: TypeAlias = float
 
@@ -3006,6 +3021,8 @@ class GetDeliverySuccessQueryFilters(TypedDict):
     '\n    campaign_creative_delivery: filter to one creative.\n    '
     minSpend: NotRequired[float]
     '\n    With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.\n    '
+    relaunch: NotRequired[Literal[True]]
+    '\n    With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.\n    '
 
 class GetDeliverySuccessQueryRange(TypedDict):
     startDate: NotRequired[str]
@@ -11200,6 +11217,8 @@ class GetSuccessPricing(TypedDict):
     rates: list[GetSuccessPricingRatesItem]
 
 class GetSuccessPricingRatesItem(TypedDict):
+    source: Literal["standard", "custom", "inherited"]
+    '\n    Where this rate comes from, as `pricing.source`. An agreement with no seller fee for a billing type shows the Standard row, `standard`.\n    '
     customerRole: Literal["BUYER", "SELLER"]
     billingType: Literal["DECISIONED", "ROUTED"]
     pricingType: Literal["MARGIN", "UNIT"]
