@@ -35857,7 +35857,7 @@ export type SaveCreativeSessionData = {
             connectionId: string;
         };
         /**
-         * Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size: request.params {width, height}.
+         * Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size and video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief (AdCP VideoBrief).
          */
         draft?: {
             /**
