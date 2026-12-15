@@ -16506,7 +16506,7 @@ class SaveBrandInput(TypedDict):
     chatAgent: NotRequired[SaveBrandInputChatAgent]
     '\n    Send alone. Turn the brand\'s own chat agent on in preview for your account, or off. Read it back with get include chatAgent.\n    '
     profile: NotRequired[SaveBrandInputProfile]
-    '\n    Send alone. State your organization\'s own brand profile, shown on your clients\' screens when the brand\'s domain has no published brand.json. Send it from your organization\'s own account, not a client account. Only the organization that proved the domain may state it; while nobody has, each organization states its own and it is marked not yet proved.\n    '
+    '\n    Send alone. State your organization\'s own brand profile, shown on your clients\' screens when the brand\'s domain has no published brand.json. Send it from your organization\'s own account, not a client account. Only the organization that proved the domain may state it; while nobody has, each organization states its own and it is marked not yet proved. Values you state for a domain your organization has proved apply to every advertiser on that brand, and any organization with such an advertiser can read them.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
