@@ -125856,6 +125856,10 @@ components:
             - COMPLETED_INTERCHANGE_MERCHANDISING_CYCLE
             - SOCIAL_ACCOUNT_INTELLIGENCE_BILLING_PERIOD
             - INTERCHANGE_MEDIA_BUY_BILLING_PERIOD
+            - AGENT_TASK_MICRO
+            - AGENT_TASK_SMALL
+            - AGENT_TASK_MEDIUM
+            - AGENT_TASK_LARGE
         displayName:
           type: string
           minLength: 1
@@ -125885,6 +125889,7 @@ components:
             - GIB_SCANNED
             - ACTIVE_SOURCE_MONTH
             - OUTPUT_SECOND
+            - TASK
         catalogStatus:
           type: string
           enum:
@@ -126042,6 +126047,10 @@ components:
             - COMPLETED_INTERCHANGE_MERCHANDISING_CYCLE
             - SOCIAL_ACCOUNT_INTELLIGENCE_BILLING_PERIOD
             - INTERCHANGE_MEDIA_BUY_BILLING_PERIOD
+            - AGENT_TASK_MICRO
+            - AGENT_TASK_SMALL
+            - AGENT_TASK_MEDIUM
+            - AGENT_TASK_LARGE
         displayName:
           type: string
           minLength: 1
@@ -126071,6 +126080,7 @@ components:
             - GIB_SCANNED
             - ACTIVE_SOURCE_MONTH
             - OUTPUT_SECOND
+            - TASK
         catalogStatus:
           type: string
           enum:
@@ -129665,6 +129675,10 @@ components:
             - COMPLETED_INTERCHANGE_MERCHANDISING_CYCLE
             - SOCIAL_ACCOUNT_INTELLIGENCE_BILLING_PERIOD
             - INTERCHANGE_MEDIA_BUY_BILLING_PERIOD
+            - AGENT_TASK_MICRO
+            - AGENT_TASK_SMALL
+            - AGENT_TASK_MEDIUM
+            - AGENT_TASK_LARGE
         displayName:
           type: string
           minLength: 1
@@ -129694,6 +129708,7 @@ components:
             - GIB_SCANNED
             - ACTIVE_SOURCE_MONTH
             - OUTPUT_SECOND
+            - TASK
         catalogStatus:
           type: string
           enum:
