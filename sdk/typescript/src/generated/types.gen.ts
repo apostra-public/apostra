@@ -18281,9 +18281,9 @@ export type OpenBrandStudioData = {
          */
         brand?: string;
         /**
-         * The tab to open on: brand (default), presence, results, places or creators.
+         * The tab to open on: brand (default), agent (its chat agent), presence, results, places or creators.
          */
-        tab?: 'brand' | 'presence' | 'results' | 'places' | 'creators';
+        tab?: 'brand' | 'agent' | 'presence' | 'results' | 'places' | 'creators';
         /**
          * A voice you propose, shown to confirm. Nothing is saved until they do.
          */
@@ -18451,7 +18451,7 @@ export type OpenBrandStudioResponses = {
         data: {
             advertiserId: string | null;
             brand: string | null;
-            tab: 'brand' | 'presence' | 'results' | 'places' | 'creators';
+            tab: 'brand' | 'agent' | 'presence' | 'results' | 'places' | 'creators';
             proposal?: {
                 [key: string]: unknown;
             };
