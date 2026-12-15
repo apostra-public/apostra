@@ -22186,7 +22186,7 @@ class SaveCreativeSessionInputUpdateDraftSlotsItem(TypedDict):
 
 class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     draft: NotRequired[SaveCreativeSessionInputDraft]
-    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size: request.params {width, height}.\n    '
+    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size and video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief (AdCP VideoBrief).\n    '
     campaignId: NotRequired[str]
     '\n    Campaign that owns the session. Or send advertiserId.\n    '
     advertiserId: str
@@ -22218,7 +22218,7 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
 
 class SaveCreativeSessionInputWithCampaignId(TypedDict):
     draft: NotRequired[SaveCreativeSessionInputDraft]
-    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size: request.params {width, height}.\n    '
+    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size and video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief (AdCP VideoBrief).\n    '
     campaignId: str
     '\n    Campaign that owns the session. Or send advertiserId.\n    '
     advertiserId: NotRequired[str]
