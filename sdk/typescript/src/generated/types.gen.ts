@@ -35172,6 +35172,77 @@ export type SaveCreativeData = {
          */
         labels?: Array<SaveCreativeRequestLabelWriteEntry>;
         /**
+         * How the creative was made: AdCP provenance. We forward your declaration; we do not verify it. Replaces any provenance from its Library assets. null clears it.
+         */
+        provenance?: {
+            digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+            synthetic_depiction?: boolean;
+            ai_tool?: {
+                name: string;
+                version?: string;
+                provider?: string;
+                [key: string]: unknown;
+            };
+            human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+            declared_at?: string;
+            created_time?: string;
+            c2pa?: {
+                manifest_url: string;
+                [key: string]: unknown;
+            };
+            embedded_provenance?: Array<{
+                method: 'manifest_wrapper' | 'provenance_markers';
+                standard?: string;
+                provider: string;
+                verify_agent?: {
+                    agent_url: string;
+                    feature_id?: string;
+                    [key: string]: unknown;
+                };
+                embedded_at?: string;
+                [key: string]: unknown;
+            }>;
+            watermarks?: Array<{
+                media_type: 'audio' | 'image' | 'video' | 'text';
+                provider: string;
+                verify_agent?: {
+                    agent_url: string;
+                    feature_id?: string;
+                    [key: string]: unknown;
+                };
+                c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+                embedded_at?: string;
+                [key: string]: unknown;
+            }>;
+            disclosure?: {
+                required: boolean;
+                jurisdictions?: Array<{
+                    country: string;
+                    region?: string;
+                    regulation: string;
+                    label_text?: string;
+                    render_guidance?: {
+                        persistence?: 'continuous' | 'initial' | 'flexible';
+                        min_duration_ms?: number;
+                        positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                        ext?: SaveCreativeRequestProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                        [key: string]: unknown;
+                    };
+                    [key: string]: unknown;
+                }>;
+                [key: string]: unknown;
+            };
+            verification?: Array<{
+                verified_by: string;
+                verified_time?: string;
+                result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+                confidence?: number;
+                details_url?: string;
+                [key: string]: unknown;
+            }>;
+            ext?: SaveCreativeRequestProvenanceExt;
+        } | null;
+        /**
          * Suggest theme tags; with creativeId and advertiserId, send alone.
          */
         labelSuggestions?: SaveCreativeRequestLabelSuggestionChanges;
@@ -35340,6 +35411,14 @@ export type SaveCreativeRequestPreviewBulkUpdateUpdateClickUrl = string;
 export type SaveCreativeRequestPreviewBulkUpdateUpdateFormatKind = 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom';
 
 export type SaveCreativeRequestPreviewBulkUpdateUpdateFormatParams = {
+    [key: string]: unknown;
+};
+
+export type SaveCreativeRequestProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveCreativeRequestProvenanceExt = {
     [key: string]: unknown;
 };
 
