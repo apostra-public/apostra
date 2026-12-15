@@ -35721,7 +35721,7 @@ export type SaveCreativeResponses = {
                 mediaBuys: Array<{
                     mediaBuyId: string;
                     sellerAccountId?: number;
-                    status: 'sent' | 'failed' | 'unassigned' | 'held';
+                    status: 'sent' | 'failed' | 'unassigned' | 'held' | 'already_at_seller';
                     message?: string;
                 }>;
             }>;

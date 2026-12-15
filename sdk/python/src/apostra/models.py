@@ -21906,7 +21906,7 @@ class SaveCreativeResultActionCampaignResyncedCreativesItem(TypedDict):
 class SaveCreativeResultActionCampaignResyncedCreativesItemMediaBuysItem(TypedDict):
     mediaBuyId: str
     sellerAccountId: NotRequired[int]
-    status: Literal["sent", "failed", "unassigned", "held"]
+    status: Literal["sent", "failed", "unassigned", "held", "already_at_seller"]
     message: NotRequired[str]
 
 class SaveCreativeResultActionCampaignResyncedMediaBuysItem(TypedDict):
