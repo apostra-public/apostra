@@ -485,11 +485,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveBillingResult], self._request_with_response("save_billing", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_brand(self, input: models.SaveBrandInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveBrandResult:
-        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) draft and host a brand.json naming your organization as operator. profile: state your organization's own brand profile for your clients' screens."
+        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) host a brand.json naming your organization as operator. profile: your organization's own brand profile. chatAgent: your preview of the brand's chat agent."
         return cast("models.SaveBrandResult", self._request("save_brand", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_brand_with_response(self, input: models.SaveBrandInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveBrandResult]:
-        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) draft and host a brand.json naming your organization as operator. profile: state your organization's own brand profile for your clients' screens. Returns the data together with response headers and request ID."
+        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) host a brand.json naming your organization as operator. profile: your organization's own brand profile. chatAgent: your preview of the brand's chat agent. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveBrandResult], self._request_with_response("save_brand", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_brand_source(self, input: models.SaveBrandSourceInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveBrandSourceResult:
@@ -1302,11 +1302,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveBillingResult], await self._request_with_response("save_billing", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_brand(self, input: models.SaveBrandInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveBrandResult:
-        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) draft and host a brand.json naming your organization as operator. profile: state your organization's own brand profile for your clients' screens."
+        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) host a brand.json naming your organization as operator. profile: your organization's own brand profile. chatAgent: your preview of the brand's chat agent."
         return cast("models.SaveBrandResult", await self._request("save_brand", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_brand_with_response(self, input: models.SaveBrandInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveBrandResult]:
-        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) draft and host a brand.json naming your organization as operator. profile: state your organization's own brand profile for your clients' screens. Returns the data together with response headers and request ID."
+        "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) host a brand.json naming your organization as operator. profile: your organization's own brand profile. chatAgent: your preview of the brand's chat agent. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveBrandResult], await self._request_with_response("save_brand", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_brand_source(self, input: models.SaveBrandSourceInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveBrandSourceResult:

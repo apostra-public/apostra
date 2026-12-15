@@ -1227,7 +1227,7 @@
         ]
       }
     ],
-    "summary": "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) draft and host a brand.json naming your organization as operator. profile: state your organization's own brand profile for your clients' screens."
+    "summary": "Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check its domain, or (not the owner) host a brand.json naming your organization as operator. profile: your organization's own brand profile. chatAgent: your preview of the brand's chat agent."
   },
   "save_brand_source": {
     "path": "/tools/save_brand_source",
