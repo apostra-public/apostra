@@ -13388,6 +13388,28 @@ class OpenMediaPartnersPageResult(TypedDict):
 
 OpenConnectionsPageResult: TypeAlias = OpenMediaPartnersPageResult
 
+class OpenMissionPageInput(TypedDict):
+    projectId: str
+    '\n    The Project.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class OpenMissionPageResult(TypedDict):
+    deprecated: NotRequired[Literal[True]]
+    '\n    True when the call used an old name of this tool.\n    '
+    replacement: NotRequired[OpenMissionPageResultReplacement]
+    '\n    The tool that replaces the old name called.\n    '
+    subject: OpenMissionPageResultSubject
+    openInBrowserUrl: str | None
+
+class OpenMissionPageResultReplacement(TypedDict):
+    tool: str
+
+class OpenMissionPageResultSubject(TypedDict):
+    kind: Literal["project"]
+    id: str
+    name: str
+
 class OpenPageInput(TypedDict):
     relationshipId: NotRequired[str]
     '\n    Relationship to focus on.\n    '
@@ -13425,20 +13447,14 @@ class OpenPlanAndBillingInput(TypedDict):
 class OpenPlanAndBillingResult(TypedDict):
     opened: Literal[True]
 
-class OpenProjectPageInput(TypedDict):
-    projectId: str
-    '\n    The Project.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
+OpenProjectPageInput: TypeAlias = OpenMissionPageInput
 
-class OpenProjectPageResult(TypedDict):
-    subject: OpenProjectPageResultSubject
-    openInBrowserUrl: str | None
+OpenProjectPageResult: TypeAlias = OpenMissionPageResult
 
-class OpenProjectPageResultSubject(TypedDict):
-    kind: Literal["project"]
-    id: str
-    name: str
+class OpenProjectPageResultReplacement(TypedDict):
+    tool: str
+
+OpenProjectPageResultSubject: TypeAlias = OpenMissionPageResultSubject
 
 class OpenProposalPassInput(TypedDict):
     rfpId: str
@@ -27288,6 +27304,1730 @@ class SaveMediaKitResultReplacement(TypedDict):
     tool: Literal["save_seller"]
     projection: Literal["listing"]
 
+class SaveMissionInput(TypedDict):
+    id: NotRequired[SaveMissionRequestId]
+    '\n    The Project to change. Omit it to create a Project.\n    '
+    clientRequestId: NotRequired[SaveMissionRequestClientRequestId]
+    '\n    Idempotency key for a create: repeating it returns the same Project and conversation.\n    '
+    name: NotRequired[str]
+    '\n    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".\n    '
+    objectives: NotRequired[str]
+    '\n    What success is, in words, up to 2,000 characters (AdCP objectives).\n    '
+    advertiserId: NotRequired[SaveMissionRequestAdvertiserId]
+    '\n    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.\n    '
+    parentProjectId: NotRequired[str | None]
+    '\n    The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.\n    '
+    sessionId: NotRequired[SaveMissionRequestSessionId]
+    '\n    Create only: an existing active, shared chat of yours that becomes the Project\'s conversation, once. Omit it to make a new conversation.\n    '
+    attachments: NotRequired[list[SaveMissionRequestAttachmentsItem]]
+    '\n    Create only: what the Project is about.\n    '
+    planSteps: NotRequired[list[SaveMissionInputPlanStepsItem]]
+    '\n    Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it to create a Project with no plan.\n    '
+    attach: NotRequired[SaveMissionRequestAttach]
+    '\n    Edit only: attach one campaign, media buy, RFP, material, connection or seller exchange.\n    '
+    detach: NotRequired[SaveMissionInputDetach]
+    '\n    Edit only: detach one attachment. A detached media buy leaves the bounds in a narrower revision.\n    '
+    bounds: NotRequired[SaveMissionInputBounds]
+    '\n    The limits the lead may work inside. A revision that is not narrower in every field waits for an administrator to approve it on our site.\n    '
+    expectedRevision: NotRequired[int]
+    '\n    Edit only, with bounds: the newest bounds revision from your last read of the Project, pendingBounds.revision when one waits, else bounds.revision. If the Project has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Project again and retry. Omit it to save without the check.\n    '
+    autonomyPaused: NotRequired[bool]
+    '\n    true stops this Project\'s lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.\n    '
+    isArchived: NotRequired[bool]
+    '\n    Edit only: true archives the Project, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.\n    '
+    follow: NotRequired[bool]
+    '\n    Edit only: true follows the Project, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Project. Send it alone with the id.\n    '
+    canvas: NotRequired[SaveMissionInputCanvas]
+    '\n    Edit only: the Prime\'s canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.\n    '
+    canvasDraft: NotRequired[SaveMissionInputCanvasDraft]
+    '\n    Edit only: accept or decline the draft you previewed. Send it with the id, expectedVersion (the current version, which must be the draft\'s basedOnVersion) and optionally idempotencyKey.\n    '
+    expectedVersion: NotRequired[int]
+    '\n    Edit only, with canvas or canvasDraft: the current canvas version you read, 0 when none. A stale one is refused with CONFLICT.\n    '
+    reason: NotRequired[str]
+    '\n    Edit only: with autonomyPaused, why, kept with the stop; with canvas in a scheduled or event turn, your one-line suggestion, such as "I\'d like to add a fatigue panel".\n    '
+    idempotencyKey: NotRequired[str]
+    '\n    Edit only: with autonomyPaused false, a UUID for this resume (repeat the same call to see the approval outcome; required unless dryRun); with canvas or canvasDraft, a UUID so a retry returns the same result.\n    '
+    dryRun: NotRequired[bool]
+    '\n    Edit only: with autonomyPaused true or canvas, checks the change and records nothing.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveMissionInputBounds(TypedDict):
+    flight: SaveMissionInputBoundsFlight
+    channels: NotRequired[SaveMissionInputBoundsChannels]
+    countries: NotRequired[list[str]]
+    regions: NotRequired[list[str]]
+    policy_ids: NotRequired[list[str]]
+    policy_categories: NotRequired[list[str]]
+    approved_sellers: NotRequired[list[str] | None]
+    human_review_required: NotRequired[bool]
+    budget: SaveMissionInputBoundsBudget
+    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    limits: SaveMissionInputBoundsLimits
+    '\n    Daily action count and IU cap.\n    '
+    targets: SaveMissionInputBoundsTargets
+    '\n    The media buys autonomous actions may change.\n    '
+    custom_policies: NotRequired[list[JsonValue]]
+    '\n    Not available yet: refused with NOT_IMPLEMENTED. Use policy_ids and policy_categories.\n    '
+
+class SaveMissionInputBoundsBudget(TypedDict):
+    total: float
+    currency: str
+    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
+    per_seller_max_pct: NotRequired[float]
+    reallocation_threshold: float
+    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
+    allocations: NotRequired[dict[str, SaveMissionInputBoundsBudgetAllocationsValue]]
+    periods: NotRequired[list[SaveMissionInputBoundsBudgetPeriodsItem]]
+
+class SaveMissionInputBoundsBudgetAllocationsValue(TypedDict):
+    amount: NotRequired[float]
+    max_pct: NotRequired[float]
+
+class SaveMissionInputBoundsBudgetPeriodsItem(TypedDict):
+    budget_period_id: str
+    start: str
+    end: str
+    amount: float
+
+class SaveMissionInputBoundsChannels(TypedDict):
+    required: NotRequired[list[SaveMissionRequestBoundsChannelsRequiredItem]]
+    allowed: NotRequired[list[SaveMissionRequestBoundsChannelsAllowedItem]]
+    mix_targets: NotRequired[dict[str, SaveMissionInputBoundsChannelsMixTargetsValue]]
+
+class SaveMissionInputBoundsChannelsMixTargetsValue(TypedDict):
+    min_pct: NotRequired[float]
+    max_pct: NotRequired[float]
+
+class SaveMissionInputBoundsFlight(TypedDict):
+    start: str
+    end: str
+
+class SaveMissionInputBoundsLimits(TypedDict):
+    maxActionsPerDay: NotRequired[int]
+    '\n    Autonomous actions allowed per day.\n    '
+    iuBudget: NotRequired[float | None]
+    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+
+class SaveMissionInputBoundsTargets(TypedDict):
+    mediaBuyIds: list[SaveMissionRequestBoundsTargetsMediaBuyIdsItem]
+    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
+
+class SaveMissionInputCanvas(TypedDict):
+    bundle: NotRequired[str]
+    '\n    One HTML document, UTF-8, at most 1 MB. Not with patch.\n    '
+    patch: NotRequired[list[SaveMissionInputCanvasPatchItem]]
+    '\n    Up to 50 edits to the current bundle, in order. Not with bundle.\n    '
+    kitVersion: str
+    '\n    The component kit version the bundle was built on.\n    '
+    summary: NotRequired[SaveMissionInputCanvasSummary]
+    '\n    Headline and values every host can draw. Omit to keep the current one.\n    '
+
+class SaveMissionInputCanvasDraft(TypedDict):
+    version: int
+    '\n    The draft\'s version.\n    '
+    sha256: str
+    '\n    The hash of the bundle the preview loaded.\n    '
+    decision: Literal["accept", "decline"]
+    '\n    accept or decline.\n    '
+
+class SaveMissionInputCanvasPatchItem(TypedDict):
+    find: str
+    '\n    Text that matches exactly once.\n    '
+    replace: str
+    '\n    What replaces it.\n    '
+
+class SaveMissionInputCanvasSummary(TypedDict):
+    headline: list[JsonValue]
+    '\n    Headline parts: {text}, {value}, {date}, {period} or {name}.\n    '
+    values: list[JsonValue]
+    '\n    2 or 3 values: {id, label, read: {tool: get_delivery, params}, field, advertiserId?}.\n    '
+
+class SaveMissionInputDetach(TypedDict):
+    kind: SaveMissionRequestDetachKind
+    '\n    The kind of the attachment.\n    '
+    id: SaveMissionRequestDetachId
+    '\n    The id the attachment was attached with.\n    '
+
+class SaveMissionInputPlanStepsItem(TypedDict):
+    title: str
+    '\n    One line. It never changes afterwards.\n    '
+    waitingOn: SaveMissionInputPlanStepsItemWaitingOn
+    '\n    Who the step waits on.\n    '
+    dueAt: NotRequired[str]
+    '\n    The planned date, YYYY-MM-DD in UTC.\n    '
+    stepType: NotRequired[Literal["account-ready", "align-objective", "gather-materials", "research-past-campaigns", "write-brief", "send-brief", "collect-answers", "another-round", "decide-plan-split", "place-buys", "creatives", "measurement", "launch", "first-report", "outcome-data", "optimise", "wrap-up"]]
+    '\n    Its type, when it has one.\n    '
+    doneWhen: NotRequired[str]
+    '\n    What ends the step, one line.\n    '
+    repeat: NotRequired[SaveMissionInputPlanStepsItemRepeat]
+    '\n    Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.\n    '
+
+class SaveMissionInputPlanStepsItemRepeat(TypedDict):
+    on: list[Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]]
+    '\n    The weekdays it comes back on; dueAt is on one of them.\n    '
+    until: NotRequired[str]
+    '\n    The last date, or omit it for none.\n    '
+
+class SaveMissionInputPlanStepsItemWaitingOn(TypedDict):
+    party: Literal["person", "partner", "agent"]
+    '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
+
+SaveMissionRequestAdvertiserId: TypeAlias = str
+
+class SaveMissionRequestAttach(TypedDict):
+    kind: SaveMissionRequestAttachKind
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
+    id: SaveMissionRequestAttachId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    relation: Literal["subject", "request", "response", "evidence", "outcome"]
+    '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
+
+SaveMissionRequestAttachId: TypeAlias = str
+
+SaveMissionRequestAttachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
+
+class SaveMissionRequestAttachmentsItem(TypedDict):
+    kind: SaveMissionRequestAttachmentsItemKind
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
+    id: SaveMissionRequestAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    relation: Literal["subject", "request", "response", "evidence", "outcome"]
+    '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
+
+SaveMissionRequestAttachmentsItemId: TypeAlias = str
+
+SaveMissionRequestAttachmentsItemKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
+
+SaveMissionRequestBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+SaveMissionRequestBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+SaveMissionRequestBoundsTargetsMediaBuyIdsItem: TypeAlias = str
+
+SaveMissionRequestClientRequestId: TypeAlias = str
+
+SaveMissionRequestDetachId: TypeAlias = str
+
+SaveMissionRequestDetachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
+
+SaveMissionRequestId: TypeAlias = str
+
+SaveMissionRequestSessionId: TypeAlias = str
+
+class SaveMissionResultActionApprovalRequired(TypedDict):
+    action: Literal["approval_required"]
+    message: str
+    approval: SaveMissionSuccessAgentApproval
+    approvers: NotRequired[list[SaveMissionResultActionApprovalRequiredApproversItem]]
+    '\n    The account\'s direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.\n    '
+    deprecated: NotRequired[SaveMissionSuccessDeprecated]
+    '\n    True when the call used an old name of this tool.\n    '
+    replacement: NotRequired[SaveMissionSuccessReplacement]
+    '\n    The tool that replaces the old name called.\n    '
+    project: SaveMissionSuccessProject
+
+class SaveMissionResultActionApprovalRequiredApproversItem(TypedDict):
+    name: str | None
+    email: str | None
+
+class SaveMissionResultActionPreview(TypedDict):
+    deprecated: NotRequired[SaveMissionSuccessDeprecated]
+    '\n    True when the call used an old name of this tool.\n    '
+    replacement: NotRequired[SaveMissionSuccessReplacement]
+    '\n    The tool that replaces the old name called.\n    '
+    action: Literal["preview"]
+    change: Literal["stop", "resume"]
+    outcome: Literal["would_save", "would_request_approval", "unchanged"]
+    project: SaveMissionSuccessProject
+
+class SaveMissionResultKindProject(TypedDict):
+    deprecated: NotRequired[SaveMissionSuccessDeprecated]
+    '\n    True when the call used an old name of this tool.\n    '
+    replacement: NotRequired[SaveMissionSuccessReplacement]
+    '\n    The tool that replaces the old name called.\n    '
+    kind: Literal["project"]
+    object: SaveMissionSuccessObject
+    canvas: NotRequired[SaveMissionResultKindProjectCanvas]
+
+SaveMissionResult: TypeAlias = "SaveMissionResultKindProject | SaveMissionResultActionApprovalRequired | SaveMissionResultActionPreview"
+
+class SaveMissionResultKindProjectCanvas(TypedDict):
+    action: Literal["saved", "draft_saved", "accepted", "declined", "unchanged", "would_save"]
+    version: SaveMissionResultKindProjectCanvasVersion
+
+class SaveMissionResultKindProjectCanvasVersion(TypedDict):
+    version: int
+    state: Literal["draft", "accepted", "declined", "superseded"]
+    basedOnVersion: int | None
+    sha256: str
+    sizeBytes: int
+    updatedAt: str
+
+class SaveMissionSuccessAgentApproval(TypedDict):
+    id: str
+    '\n    Approval id.\n    '
+    kind: str
+    '\n    Kind of sensitive action, for example `buyer_child_account.create`.\n    '
+    state: Literal["pending", "executing", "succeeded", "failed", "rejected", "expired"]
+    '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
+    targetCustomerId: str
+    '\n    Account the action applies to.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
+    summary: str | None
+    '\n    What will happen, in one line. Null once the approval is final.\n    '
+    url: str
+    '\n    Page on our site where a signed-in person approves or rejects the request.\n    '
+    createdAt: str
+    expiresAt: str
+    decidedAt: str | None
+    completedAt: str | None
+    resultReference: dict[str, str | float | bool] | None
+    '\n    Reference to the result once succeeded.\n    '
+    failureCode: str | None
+    '\n    Reason code when the action failed.\n    '
+
+SaveMissionSuccessDeprecated: TypeAlias = Literal[True]
+
+class SaveMissionSuccessObject(TypedDict):
+    id: str
+    name: str
+    createdByUserId: str | None
+    createdBy: SaveMissionSuccessObjectCreatedByValue | None
+    advertiserId: str | None
+    advertiser: SaveMissionSuccessObjectAdvertiserValue | None
+    parentProject: SaveMissionSuccessObjectParentProjectValue | None
+    sessionId: str
+    sourceSessionId: str | None
+    objectives: str
+    lead: SaveMissionSuccessObjectLead
+    attachments: list[SaveMissionSuccessObjectAttachmentsItemKindCampaign | SaveMissionSuccessObjectAttachmentsItemKindMediaBuy | SaveMissionSuccessObjectAttachmentsItemKindRfp | SaveMissionSuccessObjectAttachmentsItemKindMaterial | SaveMissionSuccessObjectAttachmentsItemKindConnection | SaveMissionSuccessObjectAttachmentsItemKindExchange | SaveMissionSuccessObjectAttachmentsItemKindCreative | SaveMissionSuccessObjectAttachmentsItemKindAudience | SaveMissionSuccessObjectAttachmentsItemKindCatalog]
+    usedHere: NotRequired[SaveMissionSuccessObjectUsedHere]
+    plan: NotRequired[SaveMissionSuccessObjectPlanValue | None]
+    bounds: SaveMissionSuccessObjectBounds | None
+    pendingBounds: SaveMissionSuccessObjectPendingBounds | None
+    state: Literal["draft", "active", "paused", "archived"]
+    pausedReason: Literal["stopped_by_person", "stopped_by_agent", "account_stopped", "approver_lost_authority", "write_outcome_unknown", "flight_ended", "unarchived"] | None
+    archivedAt: str | None
+    archivedByUserId: str | None
+    progress: SaveMissionSuccessObjectProgress
+    spend: SaveMissionSuccessObjectSpendValue | None
+    iuUse: SaveMissionSuccessObjectIuUseValue | None
+    autonomy: SaveMissionSuccessObjectAutonomy
+    attention: list[SaveMissionSuccessObjectAttentionItem]
+    stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
+    viewerCan: SaveMissionSuccessObjectViewerCan
+    viewerFollows: bool
+    url: str
+
+class SaveMissionSuccessObjectAdvertiserValue(TypedDict):
+    id: str
+    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    name: str | None
+    '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
+
+class SaveMissionSuccessObjectAttachmentsItemFlightValue(TypedDict):
+    start: str
+    end: str
+
+SaveMissionSuccessObjectAttachmentsItemFlight: TypeAlias = "SaveMissionSuccessObjectAttachmentsItemFlightValue | None"
+
+SaveMissionSuccessObjectAttachmentsItemId: TypeAlias = str
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure]
+    verification: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem]]
+    ext: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem]]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure]
+    verification: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem]]
+    ext: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem]]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemKindAudience(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["audience"]
+
+class SaveMissionSuccessObjectAttachmentsItemKindCampaign(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["campaign"]
+    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
+    partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    flight: SaveMissionSuccessObjectAttachmentsItemFlight
+    paceVerdict: SaveMissionSuccessObjectAttachmentsItemPaceVerdict
+    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
+
+class SaveMissionSuccessObjectAttachmentsItemKindCatalog(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["catalog"]
+
+class SaveMissionSuccessObjectAttachmentsItemKindConnection(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["connection"]
+
+class SaveMissionSuccessObjectAttachmentsItemKindCreative(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["creative"]
+
+class SaveMissionSuccessObjectAttachmentsItemKindExchange(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["exchange"]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMaterial(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["material"]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["media_buy"]
+    phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
+    isPaused: bool | None
+    campaign: SaveMissionSuccessObjectAttachmentsItemKindMediaBuyCampaignValue | None
+    partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    flight: SaveMissionSuccessObjectAttachmentsItemFlight
+    paceVerdict: SaveMissionSuccessObjectAttachmentsItemPaceVerdict
+    '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
+    state: Literal["on_plan", "at_risk", "problem"] | None
+    '\n    Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.\n    '
+    installments: SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue | None
+    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
+    packageId: str
+    installment: SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+    '\n    AdCP\'s installment. Its status and scheduled_at are the seller\'s latest report when statusSource is seller_report, else the product\'s.\n    '
+    publication: SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue | None
+    '\n    Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.\n    '
+    statusSource: Literal["seller_report", "product_plan"]
+    '\n    Where installment.status and scheduled_at came from: the seller\'s latest delivery report, or the product\'s plan.\n    '
+    reportedAt: str | None
+    '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
+    plannedScheduledAt: str | None
+    '\n    The product\'s planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).\n    '
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
+    installment_id: str
+    collection_ref: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
+    name: NotRequired[str]
+    scheduled_at: NotRequired[str]
+    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
+    publisher_domain: str
+    collection_id: str
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence(TypedDict):
+    url: str
+    captured_at: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    notes: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem(TypedDict):
+    asset_type: Literal["published_post"]
+    post_url: NotRequired[str]
+    platform: NotRequired[str]
+    platform_post_id: NotRequired[str]
+    identity_ref: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef]
+    published_at: NotRequired[str]
+    reference_authorization: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization]
+    provenance: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef(TypedDict):
+    handle: NotRequired[str]
+    profile_url: NotRequired[str]
+    platform_identity_id: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization(TypedDict):
+    status: Literal["authorized", "pending", "expired", "revoked", "not_required", "unknown"]
+    checked_at: NotRequired[str]
+    expires_at: NotRequired[str]
+    authorization_url: NotRequired[str]
+    authorization_instructions: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue(TypedDict):
+    published_at: str
+    posts: list[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem]
+    evidence: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence]
+    verified_by: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy(TypedDict):
+    domain: str
+    brand_id: NotRequired[str]
+    countries: NotRequired[list[str]]
+    industries: NotRequired[list[str]]
+    data_subject_contestation: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation]
+    brand_kit_override: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride(TypedDict):
+    logo: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo]
+    colors: NotRequired[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors]
+    voice: NotRequired[str]
+    tagline: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors(TypedDict):
+    primary: NotRequired[str]
+    secondary: NotRequired[str]
+    accent: NotRequired[str]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo(TypedDict):
+    asset_type: Literal["image"]
+    url: str
+    width: int
+    height: int
+    file_size_bytes: NotRequired[int]
+    pixel_ratio: NotRequired[float]
+    state_id: NotRequired[str]
+    breakpoint_id: NotRequired[str]
+    focal_point: NotRequired[list[JsonValue]]
+    format: NotRequired[str]
+    alt_text: NotRequired[str]
+    provenance: NotRequired[SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance]
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation(TypedDict):
+    pass
+
+class SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
+    items: list[SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
+    '\n    Earliest first, at most 50.\n    '
+    total: int
+
+class SaveMissionSuccessObjectAttachmentsItemKindRfp(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["rfp"]
+    status: Literal["draft", "open", "closed"] | None
+    partners: SaveMissionSuccessObjectAttachmentsItemPartners
+
+SaveMissionSuccessObjectAttachmentsItemName: TypeAlias = str | None
+
+SaveMissionSuccessObjectAttachmentsItemPaceVerdict: TypeAlias = Literal["far_behind", "behind", "on_pace", "ahead"] | None
+
+class SaveMissionSuccessObjectAttachmentsItemPartnersItem(TypedDict):
+    id: str
+    '\n    The seller\'s id, as a media buy\'s own read gives it.\n    '
+    name: str | None
+    '\n    The seller name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessObjectAttachmentsItemPartners: TypeAlias = "list[SaveMissionSuccessObjectAttachmentsItemPartnersItem]"
+
+SaveMissionSuccessObjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
+
+class SaveMissionSuccessObjectAttentionItem(TypedDict):
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
+    blocking: bool
+    reason: str
+    url: str | None
+
+class SaveMissionSuccessObjectAutonomy(TypedDict):
+    actsOnItsOwn: bool
+    '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
+    reason: str | None
+    '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
+    quality: SaveMissionSuccessObjectAutonomyQuality
+    '\n    Read-only scores; they never gate the agent.\n    '
+
+class SaveMissionSuccessObjectAutonomyQuality(TypedDict):
+    chatAnswers: float | None
+    '\n    Score 0 to 1 for answering buyer questions; null until scored.\n    '
+    simulatedCampaign: float | None
+    '\n    Score 0 to 1 for running a simulated campaign; null until scored.\n    '
+
+class SaveMissionSuccessObjectBounds(TypedDict):
+    flight: SaveMissionSuccessObjectBoundsFlight
+    channels: NotRequired[SaveMissionSuccessObjectBoundsChannels]
+    countries: NotRequired[list[str]]
+    regions: NotRequired[list[str]]
+    policy_ids: NotRequired[list[str]]
+    policy_categories: NotRequired[list[str]]
+    approved_sellers: NotRequired[list[str] | None]
+    human_review_required: NotRequired[bool]
+    budget: SaveMissionSuccessObjectBoundsBudget
+    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    limits: SaveMissionSuccessObjectBoundsLimits
+    '\n    Daily action count and IU cap.\n    '
+    targets: SaveMissionSuccessObjectBoundsTargets
+    '\n    The media buys autonomous actions may change.\n    '
+    revision: int
+    approval: SaveMissionSuccessObjectBoundsApprovalValue | None
+
+class SaveMissionSuccessObjectBoundsApprovalValue(TypedDict):
+    approvedBy: str | None
+    approvedAt: str
+    approvedRevision: int
+
+class SaveMissionSuccessObjectBoundsBudget(TypedDict):
+    total: float
+    currency: str
+    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
+    per_seller_max_pct: NotRequired[float]
+    reallocation_threshold: float
+    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
+    allocations: NotRequired[dict[str, SaveMissionSuccessObjectBoundsBudgetAllocationsValue]]
+    periods: NotRequired[list[SaveMissionSuccessObjectBoundsBudgetPeriodsItem]]
+
+class SaveMissionSuccessObjectBoundsBudgetAllocationsValue(TypedDict):
+    amount: NotRequired[float]
+    max_pct: NotRequired[float]
+
+class SaveMissionSuccessObjectBoundsBudgetPeriodsItem(TypedDict):
+    budget_period_id: str
+    start: str
+    end: str
+    amount: float
+
+class SaveMissionSuccessObjectBoundsChannels(TypedDict):
+    required: NotRequired[list[SaveMissionSuccessObjectBoundsChannelsRequiredItem]]
+    allowed: NotRequired[list[SaveMissionSuccessObjectBoundsChannelsAllowedItem]]
+    mix_targets: NotRequired[dict[str, SaveMissionSuccessObjectBoundsChannelsMixTargetsValue]]
+
+SaveMissionSuccessObjectBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessObjectBoundsChannelsMixTargetsValue(TypedDict):
+    min_pct: NotRequired[float]
+    max_pct: NotRequired[float]
+
+SaveMissionSuccessObjectBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessObjectBoundsFlight(TypedDict):
+    start: str
+    end: str
+
+class SaveMissionSuccessObjectBoundsLimits(TypedDict):
+    maxActionsPerDay: int
+    '\n    Autonomous actions allowed per day.\n    '
+    iuBudget: float | None
+    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+
+class SaveMissionSuccessObjectBoundsTargets(TypedDict):
+    mediaBuyIds: list[SaveMissionSuccessObjectBoundsTargetsMediaBuyIdsItem]
+    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
+
+SaveMissionSuccessObjectBoundsTargetsMediaBuyIdsItem: TypeAlias = str
+
+class SaveMissionSuccessObjectCreatedByValue(TypedDict):
+    id: str
+    '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
+    name: str | None
+    '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
+
+class SaveMissionSuccessObjectIuUseValue(TypedDict):
+    usedIus: float
+    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
+    capIus: float | None
+    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
+
+class SaveMissionSuccessObjectLead(TypedDict):
+    kind: Literal["agent"]
+    '\n    The account\'s Prime, its own agent.\n    '
+    principalId: SaveMissionSuccessObjectLeadPrincipalId
+    '\n    The account\'s Prime: the agent the buyer_agent read returns as the account agent.\n    '
+
+SaveMissionSuccessObjectLeadPrincipalId: TypeAlias = str
+
+class SaveMissionSuccessObjectParentProjectValue(TypedDict):
+    id: str
+    name: str
+    accountId: int
+    url: str
+
+class SaveMissionSuccessObjectPendingBounds(TypedDict):
+    flight: SaveMissionSuccessObjectPendingBoundsFlight
+    channels: NotRequired[SaveMissionSuccessObjectPendingBoundsChannels]
+    countries: NotRequired[list[str]]
+    regions: NotRequired[list[str]]
+    policy_ids: NotRequired[list[str]]
+    policy_categories: NotRequired[list[str]]
+    approved_sellers: NotRequired[list[str] | None]
+    human_review_required: NotRequired[bool]
+    budget: SaveMissionSuccessObjectPendingBoundsBudget
+    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    limits: SaveMissionSuccessObjectPendingBoundsLimits
+    '\n    Daily action count and IU cap.\n    '
+    targets: SaveMissionSuccessObjectPendingBoundsTargets
+    '\n    The media buys autonomous actions may change.\n    '
+    revision: int
+    approval: SaveMissionSuccessObjectPendingBoundsApprovalValue | None
+
+class SaveMissionSuccessObjectPendingBoundsApprovalValue(TypedDict):
+    approvedBy: str | None
+    approvedAt: str
+    approvedRevision: int
+
+class SaveMissionSuccessObjectPendingBoundsBudget(TypedDict):
+    total: float
+    currency: str
+    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
+    per_seller_max_pct: NotRequired[float]
+    reallocation_threshold: float
+    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
+    allocations: NotRequired[dict[str, SaveMissionSuccessObjectPendingBoundsBudgetAllocationsValue]]
+    periods: NotRequired[list[SaveMissionSuccessObjectPendingBoundsBudgetPeriodsItem]]
+
+class SaveMissionSuccessObjectPendingBoundsBudgetAllocationsValue(TypedDict):
+    amount: NotRequired[float]
+    max_pct: NotRequired[float]
+
+class SaveMissionSuccessObjectPendingBoundsBudgetPeriodsItem(TypedDict):
+    budget_period_id: str
+    start: str
+    end: str
+    amount: float
+
+class SaveMissionSuccessObjectPendingBoundsChannels(TypedDict):
+    required: NotRequired[list[SaveMissionSuccessObjectPendingBoundsChannelsRequiredItem]]
+    allowed: NotRequired[list[SaveMissionSuccessObjectPendingBoundsChannelsAllowedItem]]
+    mix_targets: NotRequired[dict[str, SaveMissionSuccessObjectPendingBoundsChannelsMixTargetsValue]]
+
+SaveMissionSuccessObjectPendingBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessObjectPendingBoundsChannelsMixTargetsValue(TypedDict):
+    min_pct: NotRequired[float]
+    max_pct: NotRequired[float]
+
+SaveMissionSuccessObjectPendingBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessObjectPendingBoundsFlight(TypedDict):
+    start: str
+    end: str
+
+class SaveMissionSuccessObjectPendingBoundsLimits(TypedDict):
+    maxActionsPerDay: int
+    '\n    Autonomous actions allowed per day.\n    '
+    iuBudget: float | None
+    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+
+class SaveMissionSuccessObjectPendingBoundsTargets(TypedDict):
+    mediaBuyIds: list[SaveMissionSuccessObjectPendingBoundsTargetsMediaBuyIdsItem]
+    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
+
+SaveMissionSuccessObjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
+
+class SaveMissionSuccessObjectPlanValue(TypedDict):
+    stepsDone: int
+    '\n    Plan steps that were done.\n    '
+    stepsTotal: int
+    '\n    Plan steps in the plan: those done and those still open.\n    '
+    next: SaveMissionSuccessObjectPlanValueNextValue | None
+    '\n    The next open step: soonest date first, undated last, then the one made first. Null when no step is open.\n    '
+
+class SaveMissionSuccessObjectPlanValueNextValue(TypedDict):
+    title: str
+    '\n    The step\'s title, written by a person or the Prime.\n    '
+    dueAt: str | None
+    '\n    The date it is planned for, as a calendar date; null when undated.\n    '
+    isOverdue: bool
+    '\n    Whether its date has passed.\n    '
+
+class SaveMissionSuccessObjectProgress(TypedDict):
+    goal: SaveMissionSuccessObjectProgressGoalValue | None
+    goalWithheld: Literal["no_delivery_goal", "mixed_units", "buy_not_judgeable", "fx_rate_unavailable", "currency_unavailable", "unavailable"] | None
+    '\n    Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.\n    '
+    judge: None
+    '\n    The Project judge\'s verdict on the objective and each wave. Not built yet.\n    '
+
+class SaveMissionSuccessObjectProgressGoalValue(TypedDict):
+    unit: Literal["spend", "impressions"]
+    '\n    The delivery goal\'s unit: money, or a count of impressions.\n    '
+    currency: str | None
+    '\n    The currency of a spend goal; null for impressions.\n    '
+    target: float
+    '\n    What the counted buys were ordered to deliver, in `unit`.\n    '
+    delivered: float
+    '\n    Delivered over the flight so far, in `unit`.\n    '
+    expectedByNow: float
+    '\n    What the plan says should be delivered by today, in `unit`.\n    '
+    pacingIndex: float | None
+    '\n    Delivered divided by expectedByNow; null when it cannot be judged.\n    '
+    paceVerdict: Literal["far_behind", "behind", "on_pace", "ahead"] | None
+    '\n    How the Project is pacing now, from the pacing index and the account\'s pacing bands.\n    '
+    neededPerDay: float | None
+    '\n    What is left divided by the days left, today included, in `unit`. Null once the flight has ended.\n    '
+    lastSevenDayRate: float | None
+    '\n    The plain average per day over the last seven reporting days.\n    '
+    shortfall: float | None
+    '\n    How far short it finishes at lastSevenDayRate; null when it finishes on or over target.\n    '
+    flightStart: str
+    '\n    The earliest start among the counted buys, as an ISO date.\n    '
+    flightEnd: str
+    '\n    The latest end among the counted buys, as an ISO date.\n    '
+    daysLeft: int
+    '\n    Whole days from today to flightEnd, today included; 0 once it has ended.\n    '
+    mediaBuysIncluded: int
+    '\n    Counted media buys: the same set `spend` counts.\n    '
+    mediaBuysOmitted: int
+    '\n    Media buys left out because you cannot read them.\n    '
+
+class SaveMissionSuccessObjectSpendDataThrough(TypedDict):
+    earliest: str | None
+    latest: str | None
+
+class SaveMissionSuccessObjectSpendValue(TypedDict):
+    total: float | None
+    '\n    Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.\n    '
+    currency: str
+    '\n    The budget currency of the Project\'s current bounds revision.\n    '
+    reason: Literal["fx_rate_unavailable", "currency_unavailable"] | None
+    '\n    Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.\n    '
+    dataThrough: SaveMissionSuccessObjectSpendDataThrough
+    '\n    The earliest and latest last-held reporting day across the counted buys. Null parts when no counted buy holds delivery.\n    '
+    mediaBuysIncluded: int
+    '\n    Counted media buys: attached ones plus those under attached campaigns that you can read.\n    '
+    mediaBuysOmitted: int
+    '\n    Media buys left out of the total because you cannot read them.\n    '
+
+class SaveMissionSuccessObjectUsedHere(TypedDict):
+    creatives: SaveMissionSuccessObjectUsedHereCreatives
+    audiences: SaveMissionSuccessObjectUsedHereAudiences
+    catalogs: SaveMissionSuccessObjectUsedHereCatalogs
+
+class SaveMissionSuccessObjectUsedHereAudiences(TypedDict):
+    items: list[SaveMissionSuccessObjectUsedHereAudiencesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveMissionSuccessObjectUsedHereAudiencesItemsItem(TypedDict):
+    id: SaveMissionSuccessObjectUsedHereAudiencesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessObjectUsedHereAudiencesItemsItemId: TypeAlias = str
+
+class SaveMissionSuccessObjectUsedHereCatalogs(TypedDict):
+    items: list[SaveMissionSuccessObjectUsedHereCatalogsItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveMissionSuccessObjectUsedHereCatalogsItemsItem(TypedDict):
+    id: SaveMissionSuccessObjectUsedHereCatalogsItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessObjectUsedHereCatalogsItemsItemId: TypeAlias = str
+
+class SaveMissionSuccessObjectUsedHereCreatives(TypedDict):
+    items: list[SaveMissionSuccessObjectUsedHereCreativesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveMissionSuccessObjectUsedHereCreativesItemsItem(TypedDict):
+    id: SaveMissionSuccessObjectUsedHereCreativesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessObjectUsedHereCreativesItemsItemId: TypeAlias = str
+
+class SaveMissionSuccessObjectViewerCan(TypedDict):
+    approve: bool
+    '\n    You hold the role the limits approval checks on this account.\n    '
+    archive: bool
+    restore: bool
+
+class SaveMissionSuccessProject(TypedDict):
+    id: str
+    name: str
+    createdByUserId: str | None
+    createdBy: SaveMissionSuccessProjectCreatedByValue | None
+    advertiserId: str | None
+    advertiser: SaveMissionSuccessProjectAdvertiserValue | None
+    parentProject: SaveMissionSuccessProjectParentProjectValue | None
+    sessionId: str
+    sourceSessionId: str | None
+    objectives: str
+    lead: SaveMissionSuccessProjectLead
+    attachments: list[SaveMissionSuccessProjectAttachmentsItemKindCampaign | SaveMissionSuccessProjectAttachmentsItemKindMediaBuy | SaveMissionSuccessProjectAttachmentsItemKindRfp | SaveMissionSuccessProjectAttachmentsItemKindMaterial | SaveMissionSuccessProjectAttachmentsItemKindConnection | SaveMissionSuccessProjectAttachmentsItemKindExchange | SaveMissionSuccessProjectAttachmentsItemKindCreative | SaveMissionSuccessProjectAttachmentsItemKindAudience | SaveMissionSuccessProjectAttachmentsItemKindCatalog]
+    usedHere: NotRequired[SaveMissionSuccessProjectUsedHere]
+    plan: NotRequired[SaveMissionSuccessProjectPlanValue | None]
+    bounds: SaveMissionSuccessProjectBounds | None
+    pendingBounds: SaveMissionSuccessProjectPendingBounds | None
+    state: Literal["draft", "active", "paused", "archived"]
+    pausedReason: Literal["stopped_by_person", "stopped_by_agent", "account_stopped", "approver_lost_authority", "write_outcome_unknown", "flight_ended", "unarchived"] | None
+    archivedAt: str | None
+    archivedByUserId: str | None
+    progress: SaveMissionSuccessProjectProgress
+    spend: SaveMissionSuccessProjectSpendValue | None
+    iuUse: SaveMissionSuccessProjectIuUseValue | None
+    autonomy: SaveMissionSuccessProjectAutonomy
+    attention: list[SaveMissionSuccessProjectAttentionItem]
+    stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
+    viewerCan: SaveMissionSuccessProjectViewerCan
+    viewerFollows: bool
+    url: str
+
+class SaveMissionSuccessProjectAdvertiserValue(TypedDict):
+    id: str
+    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    name: str | None
+    '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
+
+class SaveMissionSuccessProjectAttachmentsItemFlightValue(TypedDict):
+    start: str
+    end: str
+
+SaveMissionSuccessProjectAttachmentsItemFlight: TypeAlias = "SaveMissionSuccessProjectAttachmentsItemFlightValue | None"
+
+SaveMissionSuccessProjectAttachmentsItemId: TypeAlias = str
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure]
+    verification: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem]]
+    ext: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem]]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure]
+    verification: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem]]
+    ext: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem]]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemKindAudience(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["audience"]
+
+class SaveMissionSuccessProjectAttachmentsItemKindCampaign(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["campaign"]
+    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
+    partners: SaveMissionSuccessProjectAttachmentsItemPartners
+    flight: SaveMissionSuccessProjectAttachmentsItemFlight
+    paceVerdict: SaveMissionSuccessProjectAttachmentsItemPaceVerdict
+    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
+
+class SaveMissionSuccessProjectAttachmentsItemKindCatalog(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["catalog"]
+
+class SaveMissionSuccessProjectAttachmentsItemKindConnection(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["connection"]
+
+class SaveMissionSuccessProjectAttachmentsItemKindCreative(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["creative"]
+
+class SaveMissionSuccessProjectAttachmentsItemKindExchange(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["exchange"]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMaterial(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["material"]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuy(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["media_buy"]
+    phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
+    isPaused: bool | None
+    campaign: SaveMissionSuccessProjectAttachmentsItemKindMediaBuyCampaignValue | None
+    partners: SaveMissionSuccessProjectAttachmentsItemPartners
+    flight: SaveMissionSuccessProjectAttachmentsItemFlight
+    paceVerdict: SaveMissionSuccessProjectAttachmentsItemPaceVerdict
+    '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
+    state: Literal["on_plan", "at_risk", "problem"] | None
+    '\n    Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.\n    '
+    installments: SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue | None
+    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
+    packageId: str
+    installment: SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+    '\n    AdCP\'s installment. Its status and scheduled_at are the seller\'s latest report when statusSource is seller_report, else the product\'s.\n    '
+    publication: SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue | None
+    '\n    Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.\n    '
+    statusSource: Literal["seller_report", "product_plan"]
+    '\n    Where installment.status and scheduled_at came from: the seller\'s latest delivery report, or the product\'s plan.\n    '
+    reportedAt: str | None
+    '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
+    plannedScheduledAt: str | None
+    '\n    The product\'s planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).\n    '
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
+    installment_id: str
+    collection_ref: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
+    name: NotRequired[str]
+    scheduled_at: NotRequired[str]
+    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
+    publisher_domain: str
+    collection_id: str
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence(TypedDict):
+    url: str
+    captured_at: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    notes: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem(TypedDict):
+    asset_type: Literal["published_post"]
+    post_url: NotRequired[str]
+    platform: NotRequired[str]
+    platform_post_id: NotRequired[str]
+    identity_ref: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef]
+    published_at: NotRequired[str]
+    reference_authorization: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization]
+    provenance: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef(TypedDict):
+    handle: NotRequired[str]
+    profile_url: NotRequired[str]
+    platform_identity_id: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization(TypedDict):
+    status: Literal["authorized", "pending", "expired", "revoked", "not_required", "unknown"]
+    checked_at: NotRequired[str]
+    expires_at: NotRequired[str]
+    authorization_url: NotRequired[str]
+    authorization_instructions: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue(TypedDict):
+    published_at: str
+    posts: list[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem]
+    evidence: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence]
+    verified_by: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy(TypedDict):
+    domain: str
+    brand_id: NotRequired[str]
+    countries: NotRequired[list[str]]
+    industries: NotRequired[list[str]]
+    data_subject_contestation: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation]
+    brand_kit_override: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride(TypedDict):
+    logo: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo]
+    colors: NotRequired[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors]
+    voice: NotRequired[str]
+    tagline: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors(TypedDict):
+    primary: NotRequired[str]
+    secondary: NotRequired[str]
+    accent: NotRequired[str]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo(TypedDict):
+    asset_type: Literal["image"]
+    url: str
+    width: int
+    height: int
+    file_size_bytes: NotRequired[int]
+    pixel_ratio: NotRequired[float]
+    state_id: NotRequired[str]
+    breakpoint_id: NotRequired[str]
+    focal_point: NotRequired[list[JsonValue]]
+    format: NotRequired[str]
+    alt_text: NotRequired[str]
+    provenance: NotRequired[SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance]
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation(TypedDict):
+    pass
+
+class SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
+    items: list[SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
+    '\n    Earliest first, at most 50.\n    '
+    total: int
+
+class SaveMissionSuccessProjectAttachmentsItemKindRfp(TypedDict):
+    id: SaveMissionSuccessProjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    name: SaveMissionSuccessProjectAttachmentsItemName
+    relation: SaveMissionSuccessProjectAttachmentsItemRelation
+    kind: Literal["rfp"]
+    status: Literal["draft", "open", "closed"] | None
+    partners: SaveMissionSuccessProjectAttachmentsItemPartners
+
+SaveMissionSuccessProjectAttachmentsItemName: TypeAlias = str | None
+
+SaveMissionSuccessProjectAttachmentsItemPaceVerdict: TypeAlias = Literal["far_behind", "behind", "on_pace", "ahead"] | None
+
+class SaveMissionSuccessProjectAttachmentsItemPartnersItem(TypedDict):
+    id: str
+    '\n    The seller\'s id, as a media buy\'s own read gives it.\n    '
+    name: str | None
+    '\n    The seller name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessProjectAttachmentsItemPartners: TypeAlias = "list[SaveMissionSuccessProjectAttachmentsItemPartnersItem]"
+
+SaveMissionSuccessProjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
+
+class SaveMissionSuccessProjectAttentionItem(TypedDict):
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
+    blocking: bool
+    reason: str
+    url: str | None
+
+class SaveMissionSuccessProjectAutonomy(TypedDict):
+    actsOnItsOwn: bool
+    '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
+    reason: str | None
+    '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
+    quality: SaveMissionSuccessProjectAutonomyQuality
+    '\n    Read-only scores; they never gate the agent.\n    '
+
+class SaveMissionSuccessProjectAutonomyQuality(TypedDict):
+    chatAnswers: float | None
+    '\n    Score 0 to 1 for answering buyer questions; null until scored.\n    '
+    simulatedCampaign: float | None
+    '\n    Score 0 to 1 for running a simulated campaign; null until scored.\n    '
+
+class SaveMissionSuccessProjectBounds(TypedDict):
+    flight: SaveMissionSuccessProjectBoundsFlight
+    channels: NotRequired[SaveMissionSuccessProjectBoundsChannels]
+    countries: NotRequired[list[str]]
+    regions: NotRequired[list[str]]
+    policy_ids: NotRequired[list[str]]
+    policy_categories: NotRequired[list[str]]
+    approved_sellers: NotRequired[list[str] | None]
+    human_review_required: NotRequired[bool]
+    budget: SaveMissionSuccessProjectBoundsBudget
+    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    limits: SaveMissionSuccessProjectBoundsLimits
+    '\n    Daily action count and IU cap.\n    '
+    targets: SaveMissionSuccessProjectBoundsTargets
+    '\n    The media buys autonomous actions may change.\n    '
+    revision: int
+    approval: SaveMissionSuccessProjectBoundsApprovalValue | None
+
+class SaveMissionSuccessProjectBoundsApprovalValue(TypedDict):
+    approvedBy: str | None
+    approvedAt: str
+    approvedRevision: int
+
+class SaveMissionSuccessProjectBoundsBudget(TypedDict):
+    total: float
+    currency: str
+    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
+    per_seller_max_pct: NotRequired[float]
+    reallocation_threshold: float
+    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
+    allocations: NotRequired[dict[str, SaveMissionSuccessProjectBoundsBudgetAllocationsValue]]
+    periods: NotRequired[list[SaveMissionSuccessProjectBoundsBudgetPeriodsItem]]
+
+class SaveMissionSuccessProjectBoundsBudgetAllocationsValue(TypedDict):
+    amount: NotRequired[float]
+    max_pct: NotRequired[float]
+
+class SaveMissionSuccessProjectBoundsBudgetPeriodsItem(TypedDict):
+    budget_period_id: str
+    start: str
+    end: str
+    amount: float
+
+class SaveMissionSuccessProjectBoundsChannels(TypedDict):
+    required: NotRequired[list[SaveMissionSuccessProjectBoundsChannelsRequiredItem]]
+    allowed: NotRequired[list[SaveMissionSuccessProjectBoundsChannelsAllowedItem]]
+    mix_targets: NotRequired[dict[str, SaveMissionSuccessProjectBoundsChannelsMixTargetsValue]]
+
+SaveMissionSuccessProjectBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessProjectBoundsChannelsMixTargetsValue(TypedDict):
+    min_pct: NotRequired[float]
+    max_pct: NotRequired[float]
+
+SaveMissionSuccessProjectBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessProjectBoundsFlight(TypedDict):
+    start: str
+    end: str
+
+class SaveMissionSuccessProjectBoundsLimits(TypedDict):
+    maxActionsPerDay: int
+    '\n    Autonomous actions allowed per day.\n    '
+    iuBudget: float | None
+    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+
+class SaveMissionSuccessProjectBoundsTargets(TypedDict):
+    mediaBuyIds: list[SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem]
+    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
+
+SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem: TypeAlias = str
+
+class SaveMissionSuccessProjectCreatedByValue(TypedDict):
+    id: str
+    '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
+    name: str | None
+    '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
+
+class SaveMissionSuccessProjectIuUseValue(TypedDict):
+    usedIus: float
+    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
+    capIus: float | None
+    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
+
+class SaveMissionSuccessProjectLead(TypedDict):
+    kind: Literal["agent"]
+    '\n    The account\'s Prime, its own agent.\n    '
+    principalId: SaveMissionSuccessProjectLeadPrincipalId
+    '\n    The account\'s Prime: the agent the buyer_agent read returns as the account agent.\n    '
+
+SaveMissionSuccessProjectLeadPrincipalId: TypeAlias = str
+
+class SaveMissionSuccessProjectParentProjectValue(TypedDict):
+    id: str
+    name: str
+    accountId: int
+    url: str
+
+class SaveMissionSuccessProjectPendingBounds(TypedDict):
+    flight: SaveMissionSuccessProjectPendingBoundsFlight
+    channels: NotRequired[SaveMissionSuccessProjectPendingBoundsChannels]
+    countries: NotRequired[list[str]]
+    regions: NotRequired[list[str]]
+    policy_ids: NotRequired[list[str]]
+    policy_categories: NotRequired[list[str]]
+    approved_sellers: NotRequired[list[str] | None]
+    human_review_required: NotRequired[bool]
+    budget: SaveMissionSuccessProjectPendingBoundsBudget
+    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
+    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
+    limits: SaveMissionSuccessProjectPendingBoundsLimits
+    '\n    Daily action count and IU cap.\n    '
+    targets: SaveMissionSuccessProjectPendingBoundsTargets
+    '\n    The media buys autonomous actions may change.\n    '
+    revision: int
+    approval: SaveMissionSuccessProjectPendingBoundsApprovalValue | None
+
+class SaveMissionSuccessProjectPendingBoundsApprovalValue(TypedDict):
+    approvedBy: str | None
+    approvedAt: str
+    approvedRevision: int
+
+class SaveMissionSuccessProjectPendingBoundsBudget(TypedDict):
+    total: float
+    currency: str
+    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
+    per_seller_max_pct: NotRequired[float]
+    reallocation_threshold: float
+    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
+    allocations: NotRequired[dict[str, SaveMissionSuccessProjectPendingBoundsBudgetAllocationsValue]]
+    periods: NotRequired[list[SaveMissionSuccessProjectPendingBoundsBudgetPeriodsItem]]
+
+class SaveMissionSuccessProjectPendingBoundsBudgetAllocationsValue(TypedDict):
+    amount: NotRequired[float]
+    max_pct: NotRequired[float]
+
+class SaveMissionSuccessProjectPendingBoundsBudgetPeriodsItem(TypedDict):
+    budget_period_id: str
+    start: str
+    end: str
+    amount: float
+
+class SaveMissionSuccessProjectPendingBoundsChannels(TypedDict):
+    required: NotRequired[list[SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem]]
+    allowed: NotRequired[list[SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem]]
+    mix_targets: NotRequired[dict[str, SaveMissionSuccessProjectPendingBoundsChannelsMixTargetsValue]]
+
+SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessProjectPendingBoundsChannelsMixTargetsValue(TypedDict):
+    min_pct: NotRequired[float]
+    max_pct: NotRequired[float]
+
+SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessProjectPendingBoundsFlight(TypedDict):
+    start: str
+    end: str
+
+class SaveMissionSuccessProjectPendingBoundsLimits(TypedDict):
+    maxActionsPerDay: int
+    '\n    Autonomous actions allowed per day.\n    '
+    iuBudget: float | None
+    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+
+class SaveMissionSuccessProjectPendingBoundsTargets(TypedDict):
+    mediaBuyIds: list[SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem]
+    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
+
+SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
+
+class SaveMissionSuccessProjectPlanValue(TypedDict):
+    stepsDone: int
+    '\n    Plan steps that were done.\n    '
+    stepsTotal: int
+    '\n    Plan steps in the plan: those done and those still open.\n    '
+    next: SaveMissionSuccessProjectPlanValueNextValue | None
+    '\n    The next open step: soonest date first, undated last, then the one made first. Null when no step is open.\n    '
+
+class SaveMissionSuccessProjectPlanValueNextValue(TypedDict):
+    title: str
+    '\n    The step\'s title, written by a person or the Prime.\n    '
+    dueAt: str | None
+    '\n    The date it is planned for, as a calendar date; null when undated.\n    '
+    isOverdue: bool
+    '\n    Whether its date has passed.\n    '
+
+class SaveMissionSuccessProjectProgress(TypedDict):
+    goal: SaveMissionSuccessProjectProgressGoalValue | None
+    goalWithheld: Literal["no_delivery_goal", "mixed_units", "buy_not_judgeable", "fx_rate_unavailable", "currency_unavailable", "unavailable"] | None
+    '\n    Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.\n    '
+    judge: None
+    '\n    The Project judge\'s verdict on the objective and each wave. Not built yet.\n    '
+
+class SaveMissionSuccessProjectProgressGoalValue(TypedDict):
+    unit: Literal["spend", "impressions"]
+    '\n    The delivery goal\'s unit: money, or a count of impressions.\n    '
+    currency: str | None
+    '\n    The currency of a spend goal; null for impressions.\n    '
+    target: float
+    '\n    What the counted buys were ordered to deliver, in `unit`.\n    '
+    delivered: float
+    '\n    Delivered over the flight so far, in `unit`.\n    '
+    expectedByNow: float
+    '\n    What the plan says should be delivered by today, in `unit`.\n    '
+    pacingIndex: float | None
+    '\n    Delivered divided by expectedByNow; null when it cannot be judged.\n    '
+    paceVerdict: Literal["far_behind", "behind", "on_pace", "ahead"] | None
+    '\n    How the Project is pacing now, from the pacing index and the account\'s pacing bands.\n    '
+    neededPerDay: float | None
+    '\n    What is left divided by the days left, today included, in `unit`. Null once the flight has ended.\n    '
+    lastSevenDayRate: float | None
+    '\n    The plain average per day over the last seven reporting days.\n    '
+    shortfall: float | None
+    '\n    How far short it finishes at lastSevenDayRate; null when it finishes on or over target.\n    '
+    flightStart: str
+    '\n    The earliest start among the counted buys, as an ISO date.\n    '
+    flightEnd: str
+    '\n    The latest end among the counted buys, as an ISO date.\n    '
+    daysLeft: int
+    '\n    Whole days from today to flightEnd, today included; 0 once it has ended.\n    '
+    mediaBuysIncluded: int
+    '\n    Counted media buys: the same set `spend` counts.\n    '
+    mediaBuysOmitted: int
+    '\n    Media buys left out because you cannot read them.\n    '
+
+class SaveMissionSuccessProjectSpendDataThrough(TypedDict):
+    earliest: str | None
+    latest: str | None
+
+class SaveMissionSuccessProjectSpendValue(TypedDict):
+    total: float | None
+    '\n    Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.\n    '
+    currency: str
+    '\n    The budget currency of the Project\'s current bounds revision.\n    '
+    reason: Literal["fx_rate_unavailable", "currency_unavailable"] | None
+    '\n    Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.\n    '
+    dataThrough: SaveMissionSuccessProjectSpendDataThrough
+    '\n    The earliest and latest last-held reporting day across the counted buys. Null parts when no counted buy holds delivery.\n    '
+    mediaBuysIncluded: int
+    '\n    Counted media buys: attached ones plus those under attached campaigns that you can read.\n    '
+    mediaBuysOmitted: int
+    '\n    Media buys left out of the total because you cannot read them.\n    '
+
+class SaveMissionSuccessProjectUsedHere(TypedDict):
+    creatives: SaveMissionSuccessProjectUsedHereCreatives
+    audiences: SaveMissionSuccessProjectUsedHereAudiences
+    catalogs: SaveMissionSuccessProjectUsedHereCatalogs
+
+class SaveMissionSuccessProjectUsedHereAudiences(TypedDict):
+    items: list[SaveMissionSuccessProjectUsedHereAudiencesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveMissionSuccessProjectUsedHereAudiencesItemsItem(TypedDict):
+    id: SaveMissionSuccessProjectUsedHereAudiencesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessProjectUsedHereAudiencesItemsItemId: TypeAlias = str
+
+class SaveMissionSuccessProjectUsedHereCatalogs(TypedDict):
+    items: list[SaveMissionSuccessProjectUsedHereCatalogsItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveMissionSuccessProjectUsedHereCatalogsItemsItem(TypedDict):
+    id: SaveMissionSuccessProjectUsedHereCatalogsItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessProjectUsedHereCatalogsItemsItemId: TypeAlias = str
+
+class SaveMissionSuccessProjectUsedHereCreatives(TypedDict):
+    items: list[SaveMissionSuccessProjectUsedHereCreativesItemsItem]
+    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
+    total: int
+    '\n    How many the Project uses.\n    '
+
+class SaveMissionSuccessProjectUsedHereCreativesItemsItem(TypedDict):
+    id: SaveMissionSuccessProjectUsedHereCreativesItemsItemId
+    '\n    The id its own read returns.\n    '
+    name: str | None
+    '\n    Its own name; null when it cannot be resolved.\n    '
+
+SaveMissionSuccessProjectUsedHereCreativesItemsItemId: TypeAlias = str
+
+class SaveMissionSuccessProjectViewerCan(TypedDict):
+    approve: bool
+    '\n    You hold the role the limits approval checks on this account.\n    '
+    archive: bool
+    restore: bool
+
+class SaveMissionSuccessReplacement(TypedDict):
+    tool: str
+
 class SaveNotificationConfigInput(TypedDict):
     eventSubscription: NotRequired[SaveNotificationConfigInputEventSubscriptionActionCreate | SaveNotificationConfigInputEventSubscriptionActionPatch | SaveNotificationConfigInputEventSubscriptionActionDelete]
     '\n    Manage one agent-owned V3 event subscription through a verified endpoint.\n    '
@@ -27931,153 +29671,35 @@ class SavePrimeFunctionSuccessPrimeFunctionTriggerKindWebhook(TypedDict):
     kind: Literal["webhook"]
     '\n    Runs when a signed webhook arrives.\n    '
 
-class SaveProjectInput(TypedDict):
-    id: NotRequired[SaveProjectRequestId]
-    '\n    The Project to change. Omit it to create a Project.\n    '
-    clientRequestId: NotRequired[SaveProjectRequestClientRequestId]
-    '\n    Idempotency key for a create: repeating it returns the same Project and conversation.\n    '
-    name: NotRequired[str]
-    '\n    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".\n    '
-    objectives: NotRequired[str]
-    '\n    What success is, in words, up to 2,000 characters (AdCP objectives).\n    '
-    advertiserId: NotRequired[SaveProjectRequestAdvertiserId]
-    '\n    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.\n    '
-    parentProjectId: NotRequired[str | None]
-    '\n    The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.\n    '
-    sessionId: NotRequired[SaveProjectRequestSessionId]
-    '\n    Create only: an existing active, shared chat of yours that becomes the Project\'s conversation, once. Omit it to make a new conversation.\n    '
-    attachments: NotRequired[list[SaveProjectRequestAttachmentsItem]]
-    '\n    Create only: what the Project is about.\n    '
-    planSteps: NotRequired[list[SaveProjectInputPlanStepsItem]]
-    '\n    Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it to create a Project with no plan.\n    '
-    attach: NotRequired[SaveProjectRequestAttach]
-    '\n    Edit only: attach one campaign, media buy, RFP, material, connection or seller exchange.\n    '
-    detach: NotRequired[SaveProjectInputDetach]
-    '\n    Edit only: detach one attachment. A detached media buy leaves the bounds in a narrower revision.\n    '
-    bounds: NotRequired[SaveProjectInputBounds]
-    '\n    The limits the lead may work inside. A revision that is not narrower in every field waits for an administrator to approve it on our site.\n    '
-    expectedRevision: NotRequired[int]
-    '\n    Edit only, with bounds: the newest bounds revision from your last read of the Project, pendingBounds.revision when one waits, else bounds.revision. If the Project has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Project again and retry. Omit it to save without the check.\n    '
-    autonomyPaused: NotRequired[bool]
-    '\n    true stops this Project\'s lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Edit only: true archives the Project, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.\n    '
-    follow: NotRequired[bool]
-    '\n    Edit only: true follows the Project, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Project. Send it alone with the id.\n    '
-    canvas: NotRequired[SaveProjectInputCanvas]
-    '\n    Edit only: the Prime\'s canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.\n    '
-    canvasDraft: NotRequired[SaveProjectInputCanvasDraft]
-    '\n    Edit only: accept or decline the draft you previewed. Send it with the id, expectedVersion (the current version, which must be the draft\'s basedOnVersion) and optionally idempotencyKey.\n    '
-    expectedVersion: NotRequired[int]
-    '\n    Edit only, with canvas or canvasDraft: the current canvas version you read, 0 when none. A stale one is refused with CONFLICT.\n    '
-    reason: NotRequired[str]
-    '\n    Edit only: with autonomyPaused, why, kept with the stop; with canvas in a scheduled or event turn, your one-line suggestion, such as "I\'d like to add a fatigue panel".\n    '
-    idempotencyKey: NotRequired[str]
-    '\n    Edit only: with autonomyPaused false, a UUID for this resume (repeat the same call to see the approval outcome; required unless dryRun); with canvas or canvasDraft, a UUID so a retry returns the same result.\n    '
-    dryRun: NotRequired[bool]
-    '\n    Edit only: with autonomyPaused true or canvas, checks the change and records nothing.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
+SaveProjectInput: TypeAlias = SaveMissionInput
 
-class SaveProjectInputBounds(TypedDict):
-    flight: SaveProjectInputBoundsFlight
-    channels: NotRequired[SaveProjectInputBoundsChannels]
-    countries: NotRequired[list[str]]
-    regions: NotRequired[list[str]]
-    policy_ids: NotRequired[list[str]]
-    policy_categories: NotRequired[list[str]]
-    approved_sellers: NotRequired[list[str] | None]
-    human_review_required: NotRequired[bool]
-    budget: SaveProjectInputBoundsBudget
-    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
-    limits: SaveProjectInputBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
-    targets: SaveProjectInputBoundsTargets
-    '\n    The media buys autonomous actions may change.\n    '
-    custom_policies: NotRequired[list[JsonValue]]
-    '\n    Not available yet: refused with NOT_IMPLEMENTED. Use policy_ids and policy_categories.\n    '
+SaveProjectInputBounds: TypeAlias = SaveMissionInputBounds
 
-class SaveProjectInputBoundsBudget(TypedDict):
-    total: float
-    currency: str
-    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
-    per_seller_max_pct: NotRequired[float]
-    reallocation_threshold: float
-    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
-    allocations: NotRequired[dict[str, SaveProjectInputBoundsBudgetAllocationsValue]]
-    periods: NotRequired[list[SaveProjectInputBoundsBudgetPeriodsItem]]
+SaveProjectInputBoundsBudget: TypeAlias = SaveMissionInputBoundsBudget
 
-class SaveProjectInputBoundsBudgetAllocationsValue(TypedDict):
-    amount: NotRequired[float]
-    max_pct: NotRequired[float]
+SaveProjectInputBoundsBudgetAllocationsValue: TypeAlias = SaveMissionInputBoundsBudgetAllocationsValue
 
-class SaveProjectInputBoundsBudgetPeriodsItem(TypedDict):
-    budget_period_id: str
-    start: str
-    end: str
-    amount: float
+SaveProjectInputBoundsBudgetPeriodsItem: TypeAlias = SaveMissionInputBoundsBudgetPeriodsItem
 
-class SaveProjectInputBoundsChannels(TypedDict):
-    required: NotRequired[list[SaveProjectRequestBoundsChannelsRequiredItem]]
-    allowed: NotRequired[list[SaveProjectRequestBoundsChannelsAllowedItem]]
-    mix_targets: NotRequired[dict[str, SaveProjectInputBoundsChannelsMixTargetsValue]]
+SaveProjectInputBoundsChannels: TypeAlias = SaveMissionInputBoundsChannels
 
-class SaveProjectInputBoundsChannelsMixTargetsValue(TypedDict):
-    min_pct: NotRequired[float]
-    max_pct: NotRequired[float]
+SaveProjectInputBoundsChannelsMixTargetsValue: TypeAlias = SaveMissionInputBoundsChannelsMixTargetsValue
 
-class SaveProjectInputBoundsFlight(TypedDict):
-    start: str
-    end: str
+SaveProjectInputBoundsFlight: TypeAlias = SaveMissionInputBoundsFlight
 
-class SaveProjectInputBoundsLimits(TypedDict):
-    maxActionsPerDay: NotRequired[int]
-    '\n    Autonomous actions allowed per day.\n    '
-    iuBudget: NotRequired[float | None]
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+SaveProjectInputBoundsLimits: TypeAlias = SaveMissionInputBoundsLimits
 
-class SaveProjectInputBoundsTargets(TypedDict):
-    mediaBuyIds: list[SaveProjectRequestBoundsTargetsMediaBuyIdsItem]
-    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
+SaveProjectInputBoundsTargets: TypeAlias = SaveMissionInputBoundsTargets
 
-class SaveProjectInputCanvas(TypedDict):
-    bundle: NotRequired[str]
-    '\n    One HTML document, UTF-8, at most 1 MB. Not with patch.\n    '
-    patch: NotRequired[list[SaveProjectInputCanvasPatchItem]]
-    '\n    Up to 50 edits to the current bundle, in order. Not with bundle.\n    '
-    kitVersion: str
-    '\n    The component kit version the bundle was built on.\n    '
-    summary: NotRequired[SaveProjectInputCanvasSummary]
-    '\n    Headline and values every host can draw. Omit to keep the current one.\n    '
+SaveProjectInputCanvas: TypeAlias = SaveMissionInputCanvas
 
-class SaveProjectInputCanvasDraft(TypedDict):
-    version: int
-    '\n    The draft\'s version.\n    '
-    sha256: str
-    '\n    The hash of the bundle the preview loaded.\n    '
-    decision: Literal["accept", "decline"]
-    '\n    accept or decline.\n    '
+SaveProjectInputCanvasDraft: TypeAlias = SaveMissionInputCanvasDraft
 
-class SaveProjectInputCanvasPatchItem(TypedDict):
-    find: str
-    '\n    Text that matches exactly once.\n    '
-    replace: str
-    '\n    What replaces it.\n    '
+SaveProjectInputCanvasPatchItem: TypeAlias = SaveMissionInputCanvasPatchItem
 
-class SaveProjectInputCanvasSummary(TypedDict):
-    headline: list[JsonValue]
-    '\n    Headline parts: {text}, {value}, {date}, {period} or {name}.\n    '
-    values: list[JsonValue]
-    '\n    2 or 3 values: {id, label, read: {tool: get_delivery, params}, field, advertiserId?}.\n    '
+SaveProjectInputCanvasSummary: TypeAlias = SaveMissionInputCanvasSummary
 
-class SaveProjectInputDetach(TypedDict):
-    kind: SaveProjectRequestDetachKind
-    '\n    The kind of the attachment.\n    '
-    id: SaveProjectRequestDetachId
-    '\n    The id the attachment was attached with.\n    '
+SaveProjectInputDetach: TypeAlias = SaveMissionInputDetach
 
 class SaveProjectInputPlanStepsItem(TypedDict):
     title: str
@@ -28103,1540 +29725,397 @@ class SaveProjectInputPlanStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]
     '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
 
-SaveProjectRequestAdvertiserId: TypeAlias = str
+SaveProjectRequestAttach: TypeAlias = SaveMissionRequestAttach
 
-class SaveProjectRequestAttach(TypedDict):
-    kind: SaveProjectRequestAttachKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
-    id: SaveProjectRequestAttachId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    relation: Literal["subject", "request", "response", "evidence", "outcome"]
-    '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
+SaveProjectRequestAttachmentsItem: TypeAlias = SaveMissionRequestAttachmentsItem
 
-SaveProjectRequestAttachId: TypeAlias = str
+SaveProjectResultActionApprovalRequired: TypeAlias = SaveMissionResultActionApprovalRequired
 
-SaveProjectRequestAttachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
+SaveProjectResultActionApprovalRequiredApproversItem: TypeAlias = SaveMissionResultActionApprovalRequiredApproversItem
 
-class SaveProjectRequestAttachmentsItem(TypedDict):
-    kind: SaveProjectRequestAttachmentsItemKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
-    id: SaveProjectRequestAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    relation: Literal["subject", "request", "response", "evidence", "outcome"]
-    '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
+SaveProjectResultActionPreview: TypeAlias = SaveMissionResultActionPreview
 
-SaveProjectRequestAttachmentsItemId: TypeAlias = str
-
-SaveProjectRequestAttachmentsItemKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
-
-SaveProjectRequestBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-SaveProjectRequestBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-SaveProjectRequestBoundsTargetsMediaBuyIdsItem: TypeAlias = str
-
-SaveProjectRequestClientRequestId: TypeAlias = str
-
-SaveProjectRequestDetachId: TypeAlias = str
-
-SaveProjectRequestDetachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
-
-SaveProjectRequestId: TypeAlias = str
-
-SaveProjectRequestSessionId: TypeAlias = str
-
-class SaveProjectResultActionApprovalRequired(TypedDict):
-    action: Literal["approval_required"]
-    message: str
-    approval: SaveProjectSuccessAgentApproval
-    approvers: NotRequired[list[SaveProjectResultActionApprovalRequiredApproversItem]]
-    '\n    The account\'s direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.\n    '
-    project: SaveProjectSuccessProject
-
-class SaveProjectResultActionApprovalRequiredApproversItem(TypedDict):
-    name: str | None
-    email: str | None
-
-class SaveProjectResultActionPreview(TypedDict):
-    action: Literal["preview"]
-    change: Literal["stop", "resume"]
-    outcome: Literal["would_save", "would_request_approval", "unchanged"]
-    project: SaveProjectSuccessProject
-
-class SaveProjectResultKindProject(TypedDict):
-    kind: Literal["project"]
-    object: SaveProjectSuccessObject
-    canvas: NotRequired[SaveProjectResultKindProjectCanvas]
+SaveProjectResultKindProject: TypeAlias = SaveMissionResultKindProject
 
 SaveProjectResult: TypeAlias = "SaveProjectResultKindProject | SaveProjectResultActionApprovalRequired | SaveProjectResultActionPreview"
 
-class SaveProjectResultKindProjectCanvas(TypedDict):
-    action: Literal["saved", "draft_saved", "accepted", "declined", "unchanged", "would_save"]
-    version: SaveProjectResultKindProjectCanvasVersion
-
-class SaveProjectResultKindProjectCanvasVersion(TypedDict):
-    version: int
-    state: Literal["draft", "accepted", "declined", "superseded"]
-    basedOnVersion: int | None
-    sha256: str
-    sizeBytes: int
-    updatedAt: str
-
-class SaveProjectSuccessAgentApproval(TypedDict):
-    id: str
-    '\n    Approval id.\n    '
-    kind: str
-    '\n    Kind of sensitive action, for example `buyer_child_account.create`.\n    '
-    state: Literal["pending", "executing", "succeeded", "failed", "rejected", "expired"]
-    '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
-    targetCustomerId: str
-    '\n    Account the action applies to.\n    '
-    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
-    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
-    summary: str | None
-    '\n    What will happen, in one line. Null once the approval is final.\n    '
-    url: str
-    '\n    Page on our site where a signed-in person approves or rejects the request.\n    '
-    createdAt: str
-    expiresAt: str
-    decidedAt: str | None
-    completedAt: str | None
-    resultReference: dict[str, str | float | bool] | None
-    '\n    Reference to the result once succeeded.\n    '
-    failureCode: str | None
-    '\n    Reason code when the action failed.\n    '
-
-class SaveProjectSuccessObject(TypedDict):
-    id: str
-    name: str
-    createdByUserId: str | None
-    createdBy: SaveProjectSuccessObjectCreatedByValue | None
-    advertiserId: str | None
-    advertiser: SaveProjectSuccessObjectAdvertiserValue | None
-    parentProject: SaveProjectSuccessObjectParentProjectValue | None
-    sessionId: str
-    sourceSessionId: str | None
-    objectives: str
-    lead: SaveProjectSuccessObjectLead
-    attachments: list[SaveProjectSuccessObjectAttachmentsItemKindCampaign | SaveProjectSuccessObjectAttachmentsItemKindMediaBuy | SaveProjectSuccessObjectAttachmentsItemKindRfp | SaveProjectSuccessObjectAttachmentsItemKindMaterial | SaveProjectSuccessObjectAttachmentsItemKindConnection | SaveProjectSuccessObjectAttachmentsItemKindExchange | SaveProjectSuccessObjectAttachmentsItemKindCreative | SaveProjectSuccessObjectAttachmentsItemKindAudience | SaveProjectSuccessObjectAttachmentsItemKindCatalog]
-    usedHere: NotRequired[SaveProjectSuccessObjectUsedHere]
-    plan: NotRequired[SaveProjectSuccessObjectPlanValue | None]
-    bounds: SaveProjectSuccessObjectBounds | None
-    pendingBounds: SaveProjectSuccessObjectPendingBounds | None
-    state: Literal["draft", "active", "paused", "archived"]
-    pausedReason: Literal["stopped_by_person", "stopped_by_agent", "account_stopped", "approver_lost_authority", "write_outcome_unknown", "flight_ended", "unarchived"] | None
-    archivedAt: str | None
-    archivedByUserId: str | None
-    progress: SaveProjectSuccessObjectProgress
-    spend: SaveProjectSuccessObjectSpendValue | None
-    iuUse: SaveProjectSuccessObjectIuUseValue | None
-    autonomy: SaveProjectSuccessObjectAutonomy
-    attention: list[SaveProjectSuccessObjectAttentionItem]
-    stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
-    viewerCan: SaveProjectSuccessObjectViewerCan
-    viewerFollows: bool
-    url: str
-
-class SaveProjectSuccessObjectAdvertiserValue(TypedDict):
-    id: str
-    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
-    name: str | None
-    '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
-
-class SaveProjectSuccessObjectAttachmentsItemFlightValue(TypedDict):
-    start: str
-    end: str
-
-SaveProjectSuccessObjectAttachmentsItemFlight: TypeAlias = "SaveProjectSuccessObjectAttachmentsItemFlightValue | None"
-
-SaveProjectSuccessObjectAttachmentsItemId: TypeAlias = str
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance(TypedDict):
-    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
-    synthetic_depiction: NotRequired[bool]
-    ai_tool: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool]
-    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
-    declared_by: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy]
-    declared_at: NotRequired[str]
-    created_time: NotRequired[str]
-    c2pa: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa]
-    embedded_provenance: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem]]
-    watermarks: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem]]
-    disclosure: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure]
-    verification: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem]]
-    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool(TypedDict):
-    name: str
-    version: NotRequired[str]
-    provider: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa(TypedDict):
-    manifest_url: str
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy(TypedDict):
-    agent_url: NotRequired[str]
-    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure(TypedDict):
-    required: bool
-    jurisdictions: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem]]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem(TypedDict):
-    country: str
-    region: NotRequired[str]
-    regulation: str
-    label_text: NotRequired[str]
-    render_guidance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
-    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
-    min_duration_ms: NotRequired[int]
-    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
-    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
-
-SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem(TypedDict):
-    method: Literal["manifest_wrapper", "provenance_markers"]
-    standard: NotRequired[str]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem(TypedDict):
-    verified_by: str
-    verified_time: NotRequired[str]
-    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
-    confidence: NotRequired[float]
-    details_url: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem(TypedDict):
-    media_type: Literal["audio", "image", "video", "text"]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent]
-    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance(TypedDict):
-    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
-    synthetic_depiction: NotRequired[bool]
-    ai_tool: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool]
-    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
-    declared_by: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy]
-    declared_at: NotRequired[str]
-    created_time: NotRequired[str]
-    c2pa: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa]
-    embedded_provenance: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem]]
-    watermarks: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem]]
-    disclosure: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure]
-    verification: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem]]
-    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool(TypedDict):
-    name: str
-    version: NotRequired[str]
-    provider: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa(TypedDict):
-    manifest_url: str
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy(TypedDict):
-    agent_url: NotRequired[str]
-    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure(TypedDict):
-    required: bool
-    jurisdictions: NotRequired[list[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem]]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
-    country: str
-    region: NotRequired[str]
-    regulation: str
-    label_text: NotRequired[str]
-    render_guidance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
-    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
-    min_duration_ms: NotRequired[int]
-    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
-    ext: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
-
-SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem(TypedDict):
-    method: Literal["manifest_wrapper", "provenance_markers"]
-    standard: NotRequired[str]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem(TypedDict):
-    verified_by: str
-    verified_time: NotRequired[str]
-    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
-    confidence: NotRequired[float]
-    details_url: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem(TypedDict):
-    media_type: Literal["audio", "image", "video", "text"]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent]
-    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemKindAudience(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["audience"]
-
-class SaveProjectSuccessObjectAttachmentsItemKindCampaign(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["campaign"]
-    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
-    partners: SaveProjectSuccessObjectAttachmentsItemPartners
-    flight: SaveProjectSuccessObjectAttachmentsItemFlight
-    paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict
-    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
-
-class SaveProjectSuccessObjectAttachmentsItemKindCatalog(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["catalog"]
-
-class SaveProjectSuccessObjectAttachmentsItemKindConnection(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["connection"]
-
-class SaveProjectSuccessObjectAttachmentsItemKindCreative(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["creative"]
-
-class SaveProjectSuccessObjectAttachmentsItemKindExchange(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["exchange"]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMaterial(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["material"]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["media_buy"]
-    phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
-    isPaused: bool | None
-    campaign: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue | None
-    partners: SaveProjectSuccessObjectAttachmentsItemPartners
-    flight: SaveProjectSuccessObjectAttachmentsItemFlight
-    paceVerdict: SaveProjectSuccessObjectAttachmentsItemPaceVerdict
-    '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
-    state: Literal["on_plan", "at_risk", "problem"] | None
-    '\n    Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.\n    '
-    installments: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue | None
-    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
-    id: str
-    name: str | None
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
-    packageId: str
-    installment: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
-    '\n    AdCP\'s installment. Its status and scheduled_at are the seller\'s latest report when statusSource is seller_report, else the product\'s.\n    '
-    publication: SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue | None
-    '\n    Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.\n    '
-    statusSource: Literal["seller_report", "product_plan"]
-    '\n    Where installment.status and scheduled_at came from: the seller\'s latest delivery report, or the product\'s plan.\n    '
-    reportedAt: str | None
-    '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
-    plannedScheduledAt: str | None
-    '\n    The product\'s planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).\n    '
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
-    installment_id: str
-    collection_ref: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
-    name: NotRequired[str]
-    scheduled_at: NotRequired[str]
-    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
-    publisher_domain: str
-    collection_id: str
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence(TypedDict):
-    url: str
-    captured_at: NotRequired[str]
-    latitude: NotRequired[float]
-    longitude: NotRequired[float]
-    notes: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem(TypedDict):
-    asset_type: Literal["published_post"]
-    post_url: NotRequired[str]
-    platform: NotRequired[str]
-    platform_post_id: NotRequired[str]
-    identity_ref: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef]
-    published_at: NotRequired[str]
-    reference_authorization: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization]
-    provenance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef(TypedDict):
-    handle: NotRequired[str]
-    profile_url: NotRequired[str]
-    platform_identity_id: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization(TypedDict):
-    status: Literal["authorized", "pending", "expired", "revoked", "not_required", "unknown"]
-    checked_at: NotRequired[str]
-    expires_at: NotRequired[str]
-    authorization_url: NotRequired[str]
-    authorization_instructions: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue(TypedDict):
-    published_at: str
-    posts: list[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem]
-    evidence: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence]
-    verified_by: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy(TypedDict):
-    domain: str
-    brand_id: NotRequired[str]
-    countries: NotRequired[list[str]]
-    industries: NotRequired[list[str]]
-    data_subject_contestation: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation]
-    brand_kit_override: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride(TypedDict):
-    logo: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo]
-    colors: NotRequired[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors]
-    voice: NotRequired[str]
-    tagline: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors(TypedDict):
-    primary: NotRequired[str]
-    secondary: NotRequired[str]
-    accent: NotRequired[str]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo(TypedDict):
-    asset_type: Literal["image"]
-    url: str
-    width: int
-    height: int
-    file_size_bytes: NotRequired[int]
-    pixel_ratio: NotRequired[float]
-    state_id: NotRequired[str]
-    breakpoint_id: NotRequired[str]
-    focal_point: NotRequired[list[JsonValue]]
-    format: NotRequired[str]
-    alt_text: NotRequired[str]
-    provenance: NotRequired[SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance]
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation(TypedDict):
-    pass
-
-class SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
-    items: list[SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
-    '\n    Earliest first, at most 50.\n    '
-    total: int
-
-class SaveProjectSuccessObjectAttachmentsItemKindRfp(TypedDict):
-    id: SaveProjectSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessObjectAttachmentsItemName
-    relation: SaveProjectSuccessObjectAttachmentsItemRelation
-    kind: Literal["rfp"]
-    status: Literal["draft", "open", "closed"] | None
-    partners: SaveProjectSuccessObjectAttachmentsItemPartners
-
-SaveProjectSuccessObjectAttachmentsItemName: TypeAlias = str | None
-
-SaveProjectSuccessObjectAttachmentsItemPaceVerdict: TypeAlias = Literal["far_behind", "behind", "on_pace", "ahead"] | None
-
-class SaveProjectSuccessObjectAttachmentsItemPartnersItem(TypedDict):
-    id: str
-    '\n    The seller\'s id, as a media buy\'s own read gives it.\n    '
-    name: str | None
-    '\n    The seller name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessObjectAttachmentsItemPartners: TypeAlias = "list[SaveProjectSuccessObjectAttachmentsItemPartnersItem]"
-
-SaveProjectSuccessObjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
-
-class SaveProjectSuccessObjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
-    blocking: bool
-    reason: str
-    url: str | None
-
-class SaveProjectSuccessObjectAutonomy(TypedDict):
-    actsOnItsOwn: bool
-    '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
-    reason: str | None
-    '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
-    quality: SaveProjectSuccessObjectAutonomyQuality
-    '\n    Read-only scores; they never gate the agent.\n    '
-
-class SaveProjectSuccessObjectAutonomyQuality(TypedDict):
-    chatAnswers: float | None
-    '\n    Score 0 to 1 for answering buyer questions; null until scored.\n    '
-    simulatedCampaign: float | None
-    '\n    Score 0 to 1 for running a simulated campaign; null until scored.\n    '
-
-class SaveProjectSuccessObjectBounds(TypedDict):
-    flight: SaveProjectSuccessObjectBoundsFlight
-    channels: NotRequired[SaveProjectSuccessObjectBoundsChannels]
-    countries: NotRequired[list[str]]
-    regions: NotRequired[list[str]]
-    policy_ids: NotRequired[list[str]]
-    policy_categories: NotRequired[list[str]]
-    approved_sellers: NotRequired[list[str] | None]
-    human_review_required: NotRequired[bool]
-    budget: SaveProjectSuccessObjectBoundsBudget
-    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
-    limits: SaveProjectSuccessObjectBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
-    targets: SaveProjectSuccessObjectBoundsTargets
-    '\n    The media buys autonomous actions may change.\n    '
-    revision: int
-    approval: SaveProjectSuccessObjectBoundsApprovalValue | None
-
-class SaveProjectSuccessObjectBoundsApprovalValue(TypedDict):
-    approvedBy: str | None
-    approvedAt: str
-    approvedRevision: int
-
-class SaveProjectSuccessObjectBoundsBudget(TypedDict):
-    total: float
-    currency: str
-    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
-    per_seller_max_pct: NotRequired[float]
-    reallocation_threshold: float
-    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
-    allocations: NotRequired[dict[str, SaveProjectSuccessObjectBoundsBudgetAllocationsValue]]
-    periods: NotRequired[list[SaveProjectSuccessObjectBoundsBudgetPeriodsItem]]
-
-class SaveProjectSuccessObjectBoundsBudgetAllocationsValue(TypedDict):
-    amount: NotRequired[float]
-    max_pct: NotRequired[float]
-
-class SaveProjectSuccessObjectBoundsBudgetPeriodsItem(TypedDict):
-    budget_period_id: str
-    start: str
-    end: str
-    amount: float
-
-class SaveProjectSuccessObjectBoundsChannels(TypedDict):
-    required: NotRequired[list[SaveProjectSuccessObjectBoundsChannelsRequiredItem]]
-    allowed: NotRequired[list[SaveProjectSuccessObjectBoundsChannelsAllowedItem]]
-    mix_targets: NotRequired[dict[str, SaveProjectSuccessObjectBoundsChannelsMixTargetsValue]]
-
-SaveProjectSuccessObjectBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessObjectBoundsChannelsMixTargetsValue(TypedDict):
-    min_pct: NotRequired[float]
-    max_pct: NotRequired[float]
-
-SaveProjectSuccessObjectBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessObjectBoundsFlight(TypedDict):
-    start: str
-    end: str
-
-class SaveProjectSuccessObjectBoundsLimits(TypedDict):
-    maxActionsPerDay: int
-    '\n    Autonomous actions allowed per day.\n    '
-    iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
-
-class SaveProjectSuccessObjectBoundsTargets(TypedDict):
-    mediaBuyIds: list[SaveProjectSuccessObjectBoundsTargetsMediaBuyIdsItem]
-    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
-
-SaveProjectSuccessObjectBoundsTargetsMediaBuyIdsItem: TypeAlias = str
-
-class SaveProjectSuccessObjectCreatedByValue(TypedDict):
-    id: str
-    '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
-    name: str | None
-    '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
-
-class SaveProjectSuccessObjectIuUseValue(TypedDict):
-    usedIus: float
-    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
-    capIus: float | None
-    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
-
-class SaveProjectSuccessObjectLead(TypedDict):
-    kind: Literal["agent"]
-    '\n    The account\'s Prime, its own agent.\n    '
-    principalId: SaveProjectSuccessObjectLeadPrincipalId
-    '\n    The account\'s Prime: the agent the buyer_agent read returns as the account agent.\n    '
-
-SaveProjectSuccessObjectLeadPrincipalId: TypeAlias = str
-
-class SaveProjectSuccessObjectParentProjectValue(TypedDict):
-    id: str
-    name: str
-    accountId: int
-    url: str
-
-class SaveProjectSuccessObjectPendingBounds(TypedDict):
-    flight: SaveProjectSuccessObjectPendingBoundsFlight
-    channels: NotRequired[SaveProjectSuccessObjectPendingBoundsChannels]
-    countries: NotRequired[list[str]]
-    regions: NotRequired[list[str]]
-    policy_ids: NotRequired[list[str]]
-    policy_categories: NotRequired[list[str]]
-    approved_sellers: NotRequired[list[str] | None]
-    human_review_required: NotRequired[bool]
-    budget: SaveProjectSuccessObjectPendingBoundsBudget
-    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
-    limits: SaveProjectSuccessObjectPendingBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
-    targets: SaveProjectSuccessObjectPendingBoundsTargets
-    '\n    The media buys autonomous actions may change.\n    '
-    revision: int
-    approval: SaveProjectSuccessObjectPendingBoundsApprovalValue | None
-
-class SaveProjectSuccessObjectPendingBoundsApprovalValue(TypedDict):
-    approvedBy: str | None
-    approvedAt: str
-    approvedRevision: int
-
-class SaveProjectSuccessObjectPendingBoundsBudget(TypedDict):
-    total: float
-    currency: str
-    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
-    per_seller_max_pct: NotRequired[float]
-    reallocation_threshold: float
-    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
-    allocations: NotRequired[dict[str, SaveProjectSuccessObjectPendingBoundsBudgetAllocationsValue]]
-    periods: NotRequired[list[SaveProjectSuccessObjectPendingBoundsBudgetPeriodsItem]]
-
-class SaveProjectSuccessObjectPendingBoundsBudgetAllocationsValue(TypedDict):
-    amount: NotRequired[float]
-    max_pct: NotRequired[float]
-
-class SaveProjectSuccessObjectPendingBoundsBudgetPeriodsItem(TypedDict):
-    budget_period_id: str
-    start: str
-    end: str
-    amount: float
-
-class SaveProjectSuccessObjectPendingBoundsChannels(TypedDict):
-    required: NotRequired[list[SaveProjectSuccessObjectPendingBoundsChannelsRequiredItem]]
-    allowed: NotRequired[list[SaveProjectSuccessObjectPendingBoundsChannelsAllowedItem]]
-    mix_targets: NotRequired[dict[str, SaveProjectSuccessObjectPendingBoundsChannelsMixTargetsValue]]
-
-SaveProjectSuccessObjectPendingBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessObjectPendingBoundsChannelsMixTargetsValue(TypedDict):
-    min_pct: NotRequired[float]
-    max_pct: NotRequired[float]
-
-SaveProjectSuccessObjectPendingBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessObjectPendingBoundsFlight(TypedDict):
-    start: str
-    end: str
-
-class SaveProjectSuccessObjectPendingBoundsLimits(TypedDict):
-    maxActionsPerDay: int
-    '\n    Autonomous actions allowed per day.\n    '
-    iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
-
-class SaveProjectSuccessObjectPendingBoundsTargets(TypedDict):
-    mediaBuyIds: list[SaveProjectSuccessObjectPendingBoundsTargetsMediaBuyIdsItem]
-    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
-
-SaveProjectSuccessObjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
-
-class SaveProjectSuccessObjectPlanValue(TypedDict):
-    stepsDone: int
-    '\n    Plan steps that were done.\n    '
-    stepsTotal: int
-    '\n    Plan steps in the plan: those done and those still open.\n    '
-    next: SaveProjectSuccessObjectPlanValueNextValue | None
-    '\n    The next open step: soonest date first, undated last, then the one made first. Null when no step is open.\n    '
-
-class SaveProjectSuccessObjectPlanValueNextValue(TypedDict):
-    title: str
-    '\n    The step\'s title, written by a person or the Prime.\n    '
-    dueAt: str | None
-    '\n    The date it is planned for, as a calendar date; null when undated.\n    '
-    isOverdue: bool
-    '\n    Whether its date has passed.\n    '
-
-class SaveProjectSuccessObjectProgress(TypedDict):
-    goal: SaveProjectSuccessObjectProgressGoalValue | None
-    goalWithheld: Literal["no_delivery_goal", "mixed_units", "buy_not_judgeable", "fx_rate_unavailable", "currency_unavailable", "unavailable"] | None
-    '\n    Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.\n    '
-    judge: None
-    '\n    The Project judge\'s verdict on the objective and each wave. Not built yet.\n    '
-
-class SaveProjectSuccessObjectProgressGoalValue(TypedDict):
-    unit: Literal["spend", "impressions"]
-    '\n    The delivery goal\'s unit: money, or a count of impressions.\n    '
-    currency: str | None
-    '\n    The currency of a spend goal; null for impressions.\n    '
-    target: float
-    '\n    What the counted buys were ordered to deliver, in `unit`.\n    '
-    delivered: float
-    '\n    Delivered over the flight so far, in `unit`.\n    '
-    expectedByNow: float
-    '\n    What the plan says should be delivered by today, in `unit`.\n    '
-    pacingIndex: float | None
-    '\n    Delivered divided by expectedByNow; null when it cannot be judged.\n    '
-    paceVerdict: Literal["far_behind", "behind", "on_pace", "ahead"] | None
-    '\n    How the Project is pacing now, from the pacing index and the account\'s pacing bands.\n    '
-    neededPerDay: float | None
-    '\n    What is left divided by the days left, today included, in `unit`. Null once the flight has ended.\n    '
-    lastSevenDayRate: float | None
-    '\n    The plain average per day over the last seven reporting days.\n    '
-    shortfall: float | None
-    '\n    How far short it finishes at lastSevenDayRate; null when it finishes on or over target.\n    '
-    flightStart: str
-    '\n    The earliest start among the counted buys, as an ISO date.\n    '
-    flightEnd: str
-    '\n    The latest end among the counted buys, as an ISO date.\n    '
-    daysLeft: int
-    '\n    Whole days from today to flightEnd, today included; 0 once it has ended.\n    '
-    mediaBuysIncluded: int
-    '\n    Counted media buys: the same set `spend` counts.\n    '
-    mediaBuysOmitted: int
-    '\n    Media buys left out because you cannot read them.\n    '
-
-class SaveProjectSuccessObjectSpendDataThrough(TypedDict):
-    earliest: str | None
-    latest: str | None
-
-class SaveProjectSuccessObjectSpendValue(TypedDict):
-    total: float | None
-    '\n    Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.\n    '
-    currency: str
-    '\n    The budget currency of the Project\'s current bounds revision.\n    '
-    reason: Literal["fx_rate_unavailable", "currency_unavailable"] | None
-    '\n    Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.\n    '
-    dataThrough: SaveProjectSuccessObjectSpendDataThrough
-    '\n    The earliest and latest last-held reporting day across the counted buys. Null parts when no counted buy holds delivery.\n    '
-    mediaBuysIncluded: int
-    '\n    Counted media buys: attached ones plus those under attached campaigns that you can read.\n    '
-    mediaBuysOmitted: int
-    '\n    Media buys left out of the total because you cannot read them.\n    '
-
-class SaveProjectSuccessObjectUsedHere(TypedDict):
-    creatives: SaveProjectSuccessObjectUsedHereCreatives
-    audiences: SaveProjectSuccessObjectUsedHereAudiences
-    catalogs: SaveProjectSuccessObjectUsedHereCatalogs
-
-class SaveProjectSuccessObjectUsedHereAudiences(TypedDict):
-    items: list[SaveProjectSuccessObjectUsedHereAudiencesItemsItem]
-    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
-    total: int
-    '\n    How many the Project uses.\n    '
-
-class SaveProjectSuccessObjectUsedHereAudiencesItemsItem(TypedDict):
-    id: SaveProjectSuccessObjectUsedHereAudiencesItemsItemId
-    '\n    The id its own read returns.\n    '
-    name: str | None
-    '\n    Its own name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessObjectUsedHereAudiencesItemsItemId: TypeAlias = str
-
-class SaveProjectSuccessObjectUsedHereCatalogs(TypedDict):
-    items: list[SaveProjectSuccessObjectUsedHereCatalogsItemsItem]
-    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
-    total: int
-    '\n    How many the Project uses.\n    '
-
-class SaveProjectSuccessObjectUsedHereCatalogsItemsItem(TypedDict):
-    id: SaveProjectSuccessObjectUsedHereCatalogsItemsItemId
-    '\n    The id its own read returns.\n    '
-    name: str | None
-    '\n    Its own name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessObjectUsedHereCatalogsItemsItemId: TypeAlias = str
-
-class SaveProjectSuccessObjectUsedHereCreatives(TypedDict):
-    items: list[SaveProjectSuccessObjectUsedHereCreativesItemsItem]
-    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
-    total: int
-    '\n    How many the Project uses.\n    '
-
-class SaveProjectSuccessObjectUsedHereCreativesItemsItem(TypedDict):
-    id: SaveProjectSuccessObjectUsedHereCreativesItemsItemId
-    '\n    The id its own read returns.\n    '
-    name: str | None
-    '\n    Its own name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessObjectUsedHereCreativesItemsItemId: TypeAlias = str
-
-class SaveProjectSuccessObjectViewerCan(TypedDict):
-    approve: bool
-    '\n    You hold the role the limits approval checks on this account.\n    '
-    archive: bool
-    restore: bool
-
-class SaveProjectSuccessProject(TypedDict):
-    id: str
-    name: str
-    createdByUserId: str | None
-    createdBy: SaveProjectSuccessProjectCreatedByValue | None
-    advertiserId: str | None
-    advertiser: SaveProjectSuccessProjectAdvertiserValue | None
-    parentProject: SaveProjectSuccessProjectParentProjectValue | None
-    sessionId: str
-    sourceSessionId: str | None
-    objectives: str
-    lead: SaveProjectSuccessProjectLead
-    attachments: list[SaveProjectSuccessProjectAttachmentsItemKindCampaign | SaveProjectSuccessProjectAttachmentsItemKindMediaBuy | SaveProjectSuccessProjectAttachmentsItemKindRfp | SaveProjectSuccessProjectAttachmentsItemKindMaterial | SaveProjectSuccessProjectAttachmentsItemKindConnection | SaveProjectSuccessProjectAttachmentsItemKindExchange | SaveProjectSuccessProjectAttachmentsItemKindCreative | SaveProjectSuccessProjectAttachmentsItemKindAudience | SaveProjectSuccessProjectAttachmentsItemKindCatalog]
-    usedHere: NotRequired[SaveProjectSuccessProjectUsedHere]
-    plan: NotRequired[SaveProjectSuccessProjectPlanValue | None]
-    bounds: SaveProjectSuccessProjectBounds | None
-    pendingBounds: SaveProjectSuccessProjectPendingBounds | None
-    state: Literal["draft", "active", "paused", "archived"]
-    pausedReason: Literal["stopped_by_person", "stopped_by_agent", "account_stopped", "approver_lost_authority", "write_outcome_unknown", "flight_ended", "unarchived"] | None
-    archivedAt: str | None
-    archivedByUserId: str | None
-    progress: SaveProjectSuccessProjectProgress
-    spend: SaveProjectSuccessProjectSpendValue | None
-    iuUse: SaveProjectSuccessProjectIuUseValue | None
-    autonomy: SaveProjectSuccessProjectAutonomy
-    attention: list[SaveProjectSuccessProjectAttentionItem]
-    stateMark: Literal["needs_you", "awaiting_approval", "draft", "paused"] | None
-    viewerCan: SaveProjectSuccessProjectViewerCan
-    viewerFollows: bool
-    url: str
-
-class SaveProjectSuccessProjectAdvertiserValue(TypedDict):
-    id: str
-    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
-    name: str | None
-    '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
-
-class SaveProjectSuccessProjectAttachmentsItemFlightValue(TypedDict):
-    start: str
-    end: str
-
-SaveProjectSuccessProjectAttachmentsItemFlight: TypeAlias = "SaveProjectSuccessProjectAttachmentsItemFlightValue | None"
-
-SaveProjectSuccessProjectAttachmentsItemId: TypeAlias = str
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance(TypedDict):
-    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
-    synthetic_depiction: NotRequired[bool]
-    ai_tool: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool]
-    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
-    declared_by: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy]
-    declared_at: NotRequired[str]
-    created_time: NotRequired[str]
-    c2pa: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa]
-    embedded_provenance: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem]]
-    watermarks: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem]]
-    disclosure: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure]
-    verification: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem]]
-    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool(TypedDict):
-    name: str
-    version: NotRequired[str]
-    provider: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa(TypedDict):
-    manifest_url: str
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy(TypedDict):
-    agent_url: NotRequired[str]
-    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure(TypedDict):
-    required: bool
-    jurisdictions: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem]]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem(TypedDict):
-    country: str
-    region: NotRequired[str]
-    regulation: str
-    label_text: NotRequired[str]
-    render_guidance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
-    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
-    min_duration_ms: NotRequired[int]
-    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
-    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
-
-SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem(TypedDict):
-    method: Literal["manifest_wrapper", "provenance_markers"]
-    standard: NotRequired[str]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem(TypedDict):
-    verified_by: str
-    verified_time: NotRequired[str]
-    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
-    confidence: NotRequired[float]
-    details_url: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem(TypedDict):
-    media_type: Literal["audio", "image", "video", "text"]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent]
-    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance(TypedDict):
-    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
-    synthetic_depiction: NotRequired[bool]
-    ai_tool: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool]
-    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
-    declared_by: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy]
-    declared_at: NotRequired[str]
-    created_time: NotRequired[str]
-    c2pa: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa]
-    embedded_provenance: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem]]
-    watermarks: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem]]
-    disclosure: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure]
-    verification: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem]]
-    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool(TypedDict):
-    name: str
-    version: NotRequired[str]
-    provider: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa(TypedDict):
-    manifest_url: str
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy(TypedDict):
-    agent_url: NotRequired[str]
-    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure(TypedDict):
-    required: bool
-    jurisdictions: NotRequired[list[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem]]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
-    country: str
-    region: NotRequired[str]
-    regulation: str
-    label_text: NotRequired[str]
-    render_guidance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
-    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
-    min_duration_ms: NotRequired[int]
-    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
-    ext: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
-
-SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem(TypedDict):
-    method: Literal["manifest_wrapper", "provenance_markers"]
-    standard: NotRequired[str]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem(TypedDict):
-    verified_by: str
-    verified_time: NotRequired[str]
-    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
-    confidence: NotRequired[float]
-    details_url: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem(TypedDict):
-    media_type: Literal["audio", "image", "video", "text"]
-    provider: str
-    verify_agent: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent]
-    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
-    embedded_at: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
-    agent_url: str
-    feature_id: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemKindAudience(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["audience"]
-
-class SaveProjectSuccessProjectAttachmentsItemKindCampaign(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["campaign"]
-    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
-    partners: SaveProjectSuccessProjectAttachmentsItemPartners
-    flight: SaveProjectSuccessProjectAttachmentsItemFlight
-    paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict
-    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
-
-class SaveProjectSuccessProjectAttachmentsItemKindCatalog(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["catalog"]
-
-class SaveProjectSuccessProjectAttachmentsItemKindConnection(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["connection"]
-
-class SaveProjectSuccessProjectAttachmentsItemKindCreative(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["creative"]
-
-class SaveProjectSuccessProjectAttachmentsItemKindExchange(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["exchange"]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMaterial(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["material"]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuy(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["media_buy"]
-    phase: Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"] | None
-    isPaused: bool | None
-    campaign: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue | None
-    partners: SaveProjectSuccessProjectAttachmentsItemPartners
-    flight: SaveProjectSuccessProjectAttachmentsItemFlight
-    paceVerdict: SaveProjectSuccessProjectAttachmentsItemPaceVerdict
-    '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
-    state: Literal["on_plan", "at_risk", "problem"] | None
-    '\n    Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.\n    '
-    installments: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue | None
-    '\n    Dated drops inside each package\'s flight, in AdCP\'s installment shape, from the seller\'s last product answer. Null if unreadable.\n    '
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue(TypedDict):
-    id: str
-    name: str | None
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem(TypedDict):
-    packageId: str
-    installment: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
-    '\n    AdCP\'s installment. Its status and scheduled_at are the seller\'s latest report when statusSource is seller_report, else the product\'s.\n    '
-    publication: SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue | None
-    '\n    Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.\n    '
-    statusSource: Literal["seller_report", "product_plan"]
-    '\n    Where installment.status and scheduled_at came from: the seller\'s latest delivery report, or the product\'s plan.\n    '
-    reportedAt: str | None
-    '\n    End of the period the seller\'s report covers. Set only when statusSource is seller_report.\n    '
-    plannedScheduledAt: str | None
-    '\n    The product\'s planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).\n    '
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment(TypedDict):
-    installment_id: str
-    collection_ref: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef]
-    name: NotRequired[str]
-    scheduled_at: NotRequired[str]
-    status: NotRequired[Literal["scheduled", "tentative", "live", "postponed", "cancelled", "aired", "published"]]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef(TypedDict):
-    publisher_domain: str
-    collection_id: str
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence(TypedDict):
-    url: str
-    captured_at: NotRequired[str]
-    latitude: NotRequired[float]
-    longitude: NotRequired[float]
-    notes: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem(TypedDict):
-    asset_type: Literal["published_post"]
-    post_url: NotRequired[str]
-    platform: NotRequired[str]
-    platform_post_id: NotRequired[str]
-    identity_ref: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef]
-    published_at: NotRequired[str]
-    reference_authorization: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization]
-    provenance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef(TypedDict):
-    handle: NotRequired[str]
-    profile_url: NotRequired[str]
-    platform_identity_id: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization(TypedDict):
-    status: Literal["authorized", "pending", "expired", "revoked", "not_required", "unknown"]
-    checked_at: NotRequired[str]
-    expires_at: NotRequired[str]
-    authorization_url: NotRequired[str]
-    authorization_instructions: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue(TypedDict):
-    published_at: str
-    posts: list[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem]
-    evidence: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence]
-    verified_by: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy(TypedDict):
-    domain: str
-    brand_id: NotRequired[str]
-    countries: NotRequired[list[str]]
-    industries: NotRequired[list[str]]
-    data_subject_contestation: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation]
-    brand_kit_override: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride(TypedDict):
-    logo: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo]
-    colors: NotRequired[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors]
-    voice: NotRequired[str]
-    tagline: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors(TypedDict):
-    primary: NotRequired[str]
-    secondary: NotRequired[str]
-    accent: NotRequired[str]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo(TypedDict):
-    asset_type: Literal["image"]
-    url: str
-    width: int
-    height: int
-    file_size_bytes: NotRequired[int]
-    pixel_ratio: NotRequired[float]
-    state_id: NotRequired[str]
-    breakpoint_id: NotRequired[str]
-    focal_point: NotRequired[list[JsonValue]]
-    format: NotRequired[str]
-    alt_text: NotRequired[str]
-    provenance: NotRequired[SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance]
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation(TypedDict):
-    pass
-
-class SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue(TypedDict):
-    items: list[SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem]
-    '\n    Earliest first, at most 50.\n    '
-    total: int
-
-class SaveProjectSuccessProjectAttachmentsItemKindRfp(TypedDict):
-    id: SaveProjectSuccessProjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
-    name: SaveProjectSuccessProjectAttachmentsItemName
-    relation: SaveProjectSuccessProjectAttachmentsItemRelation
-    kind: Literal["rfp"]
-    status: Literal["draft", "open", "closed"] | None
-    partners: SaveProjectSuccessProjectAttachmentsItemPartners
-
-SaveProjectSuccessProjectAttachmentsItemName: TypeAlias = str | None
-
-SaveProjectSuccessProjectAttachmentsItemPaceVerdict: TypeAlias = Literal["far_behind", "behind", "on_pace", "ahead"] | None
-
-class SaveProjectSuccessProjectAttachmentsItemPartnersItem(TypedDict):
-    id: str
-    '\n    The seller\'s id, as a media buy\'s own read gives it.\n    '
-    name: str | None
-    '\n    The seller name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessProjectAttachmentsItemPartners: TypeAlias = "list[SaveProjectSuccessProjectAttachmentsItemPartnersItem]"
-
-SaveProjectSuccessProjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
-
-class SaveProjectSuccessProjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
-    blocking: bool
-    reason: str
-    url: str | None
-
-class SaveProjectSuccessProjectAutonomy(TypedDict):
-    actsOnItsOwn: bool
-    '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
-    reason: str | None
-    '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
-    quality: SaveProjectSuccessProjectAutonomyQuality
-    '\n    Read-only scores; they never gate the agent.\n    '
-
-class SaveProjectSuccessProjectAutonomyQuality(TypedDict):
-    chatAnswers: float | None
-    '\n    Score 0 to 1 for answering buyer questions; null until scored.\n    '
-    simulatedCampaign: float | None
-    '\n    Score 0 to 1 for running a simulated campaign; null until scored.\n    '
-
-class SaveProjectSuccessProjectBounds(TypedDict):
-    flight: SaveProjectSuccessProjectBoundsFlight
-    channels: NotRequired[SaveProjectSuccessProjectBoundsChannels]
-    countries: NotRequired[list[str]]
-    regions: NotRequired[list[str]]
-    policy_ids: NotRequired[list[str]]
-    policy_categories: NotRequired[list[str]]
-    approved_sellers: NotRequired[list[str] | None]
-    human_review_required: NotRequired[bool]
-    budget: SaveProjectSuccessProjectBoundsBudget
-    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
-    limits: SaveProjectSuccessProjectBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
-    targets: SaveProjectSuccessProjectBoundsTargets
-    '\n    The media buys autonomous actions may change.\n    '
-    revision: int
-    approval: SaveProjectSuccessProjectBoundsApprovalValue | None
-
-class SaveProjectSuccessProjectBoundsApprovalValue(TypedDict):
-    approvedBy: str | None
-    approvedAt: str
-    approvedRevision: int
-
-class SaveProjectSuccessProjectBoundsBudget(TypedDict):
-    total: float
-    currency: str
-    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
-    per_seller_max_pct: NotRequired[float]
-    reallocation_threshold: float
-    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
-    allocations: NotRequired[dict[str, SaveProjectSuccessProjectBoundsBudgetAllocationsValue]]
-    periods: NotRequired[list[SaveProjectSuccessProjectBoundsBudgetPeriodsItem]]
-
-class SaveProjectSuccessProjectBoundsBudgetAllocationsValue(TypedDict):
-    amount: NotRequired[float]
-    max_pct: NotRequired[float]
-
-class SaveProjectSuccessProjectBoundsBudgetPeriodsItem(TypedDict):
-    budget_period_id: str
-    start: str
-    end: str
-    amount: float
-
-class SaveProjectSuccessProjectBoundsChannels(TypedDict):
-    required: NotRequired[list[SaveProjectSuccessProjectBoundsChannelsRequiredItem]]
-    allowed: NotRequired[list[SaveProjectSuccessProjectBoundsChannelsAllowedItem]]
-    mix_targets: NotRequired[dict[str, SaveProjectSuccessProjectBoundsChannelsMixTargetsValue]]
-
-SaveProjectSuccessProjectBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessProjectBoundsChannelsMixTargetsValue(TypedDict):
-    min_pct: NotRequired[float]
-    max_pct: NotRequired[float]
-
-SaveProjectSuccessProjectBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessProjectBoundsFlight(TypedDict):
-    start: str
-    end: str
-
-class SaveProjectSuccessProjectBoundsLimits(TypedDict):
-    maxActionsPerDay: int
-    '\n    Autonomous actions allowed per day.\n    '
-    iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
-
-class SaveProjectSuccessProjectBoundsTargets(TypedDict):
-    mediaBuyIds: list[SaveProjectSuccessProjectBoundsTargetsMediaBuyIdsItem]
-    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
-
-SaveProjectSuccessProjectBoundsTargetsMediaBuyIdsItem: TypeAlias = str
-
-class SaveProjectSuccessProjectCreatedByValue(TypedDict):
-    id: str
-    '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
-    name: str | None
-    '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
-
-class SaveProjectSuccessProjectIuUseValue(TypedDict):
-    usedIus: float
-    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
-    capIus: float | None
-    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
-
-class SaveProjectSuccessProjectLead(TypedDict):
-    kind: Literal["agent"]
-    '\n    The account\'s Prime, its own agent.\n    '
-    principalId: SaveProjectSuccessProjectLeadPrincipalId
-    '\n    The account\'s Prime: the agent the buyer_agent read returns as the account agent.\n    '
-
-SaveProjectSuccessProjectLeadPrincipalId: TypeAlias = str
-
-class SaveProjectSuccessProjectParentProjectValue(TypedDict):
-    id: str
-    name: str
-    accountId: int
-    url: str
-
-class SaveProjectSuccessProjectPendingBounds(TypedDict):
-    flight: SaveProjectSuccessProjectPendingBoundsFlight
-    channels: NotRequired[SaveProjectSuccessProjectPendingBoundsChannels]
-    countries: NotRequired[list[str]]
-    regions: NotRequired[list[str]]
-    policy_ids: NotRequired[list[str]]
-    policy_categories: NotRequired[list[str]]
-    approved_sellers: NotRequired[list[str] | None]
-    human_review_required: NotRequired[bool]
-    budget: SaveProjectSuccessProjectPendingBoundsBudget
-    autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
-    '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
-    limits: SaveProjectSuccessProjectPendingBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
-    targets: SaveProjectSuccessProjectPendingBoundsTargets
-    '\n    The media buys autonomous actions may change.\n    '
-    revision: int
-    approval: SaveProjectSuccessProjectPendingBoundsApprovalValue | None
-
-class SaveProjectSuccessProjectPendingBoundsApprovalValue(TypedDict):
-    approvedBy: str | None
-    approvedAt: str
-    approvedRevision: int
-
-class SaveProjectSuccessProjectPendingBoundsBudget(TypedDict):
-    total: float
-    currency: str
-    accounting_mode: NotRequired[Literal["gross_commitment", "verified_net_cost"]]
-    per_seller_max_pct: NotRequired[float]
-    reallocation_threshold: float
-    '\n    An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.\n    '
-    allocations: NotRequired[dict[str, SaveProjectSuccessProjectPendingBoundsBudgetAllocationsValue]]
-    periods: NotRequired[list[SaveProjectSuccessProjectPendingBoundsBudgetPeriodsItem]]
-
-class SaveProjectSuccessProjectPendingBoundsBudgetAllocationsValue(TypedDict):
-    amount: NotRequired[float]
-    max_pct: NotRequired[float]
-
-class SaveProjectSuccessProjectPendingBoundsBudgetPeriodsItem(TypedDict):
-    budget_period_id: str
-    start: str
-    end: str
-    amount: float
-
-class SaveProjectSuccessProjectPendingBoundsChannels(TypedDict):
-    required: NotRequired[list[SaveProjectSuccessProjectPendingBoundsChannelsRequiredItem]]
-    allowed: NotRequired[list[SaveProjectSuccessProjectPendingBoundsChannelsAllowedItem]]
-    mix_targets: NotRequired[dict[str, SaveProjectSuccessProjectPendingBoundsChannelsMixTargetsValue]]
-
-SaveProjectSuccessProjectPendingBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessProjectPendingBoundsChannelsMixTargetsValue(TypedDict):
-    min_pct: NotRequired[float]
-    max_pct: NotRequired[float]
-
-SaveProjectSuccessProjectPendingBoundsChannelsRequiredItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-class SaveProjectSuccessProjectPendingBoundsFlight(TypedDict):
-    start: str
-    end: str
-
-class SaveProjectSuccessProjectPendingBoundsLimits(TypedDict):
-    maxActionsPerDay: int
-    '\n    Autonomous actions allowed per day.\n    '
-    iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
-
-class SaveProjectSuccessProjectPendingBoundsTargets(TypedDict):
-    mediaBuyIds: list[SaveProjectSuccessProjectPendingBoundsTargetsMediaBuyIdsItem]
-    '\n    Attached media buys the lead may change. A buy added later is a wider revision.\n    '
-
-SaveProjectSuccessProjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
-
-class SaveProjectSuccessProjectPlanValue(TypedDict):
-    stepsDone: int
-    '\n    Plan steps that were done.\n    '
-    stepsTotal: int
-    '\n    Plan steps in the plan: those done and those still open.\n    '
-    next: SaveProjectSuccessProjectPlanValueNextValue | None
-    '\n    The next open step: soonest date first, undated last, then the one made first. Null when no step is open.\n    '
-
-class SaveProjectSuccessProjectPlanValueNextValue(TypedDict):
-    title: str
-    '\n    The step\'s title, written by a person or the Prime.\n    '
-    dueAt: str | None
-    '\n    The date it is planned for, as a calendar date; null when undated.\n    '
-    isOverdue: bool
-    '\n    Whether its date has passed.\n    '
-
-class SaveProjectSuccessProjectProgress(TypedDict):
-    goal: SaveProjectSuccessProjectProgressGoalValue | None
-    goalWithheld: Literal["no_delivery_goal", "mixed_units", "buy_not_judgeable", "fx_rate_unavailable", "currency_unavailable", "unavailable"] | None
-    '\n    Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.\n    '
-    judge: None
-    '\n    The Project judge\'s verdict on the objective and each wave. Not built yet.\n    '
-
-class SaveProjectSuccessProjectProgressGoalValue(TypedDict):
-    unit: Literal["spend", "impressions"]
-    '\n    The delivery goal\'s unit: money, or a count of impressions.\n    '
-    currency: str | None
-    '\n    The currency of a spend goal; null for impressions.\n    '
-    target: float
-    '\n    What the counted buys were ordered to deliver, in `unit`.\n    '
-    delivered: float
-    '\n    Delivered over the flight so far, in `unit`.\n    '
-    expectedByNow: float
-    '\n    What the plan says should be delivered by today, in `unit`.\n    '
-    pacingIndex: float | None
-    '\n    Delivered divided by expectedByNow; null when it cannot be judged.\n    '
-    paceVerdict: Literal["far_behind", "behind", "on_pace", "ahead"] | None
-    '\n    How the Project is pacing now, from the pacing index and the account\'s pacing bands.\n    '
-    neededPerDay: float | None
-    '\n    What is left divided by the days left, today included, in `unit`. Null once the flight has ended.\n    '
-    lastSevenDayRate: float | None
-    '\n    The plain average per day over the last seven reporting days.\n    '
-    shortfall: float | None
-    '\n    How far short it finishes at lastSevenDayRate; null when it finishes on or over target.\n    '
-    flightStart: str
-    '\n    The earliest start among the counted buys, as an ISO date.\n    '
-    flightEnd: str
-    '\n    The latest end among the counted buys, as an ISO date.\n    '
-    daysLeft: int
-    '\n    Whole days from today to flightEnd, today included; 0 once it has ended.\n    '
-    mediaBuysIncluded: int
-    '\n    Counted media buys: the same set `spend` counts.\n    '
-    mediaBuysOmitted: int
-    '\n    Media buys left out because you cannot read them.\n    '
-
-class SaveProjectSuccessProjectSpendDataThrough(TypedDict):
-    earliest: str | None
-    latest: str | None
-
-class SaveProjectSuccessProjectSpendValue(TypedDict):
-    total: float | None
-    '\n    Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.\n    '
-    currency: str
-    '\n    The budget currency of the Project\'s current bounds revision.\n    '
-    reason: Literal["fx_rate_unavailable", "currency_unavailable"] | None
-    '\n    Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.\n    '
-    dataThrough: SaveProjectSuccessProjectSpendDataThrough
-    '\n    The earliest and latest last-held reporting day across the counted buys. Null parts when no counted buy holds delivery.\n    '
-    mediaBuysIncluded: int
-    '\n    Counted media buys: attached ones plus those under attached campaigns that you can read.\n    '
-    mediaBuysOmitted: int
-    '\n    Media buys left out of the total because you cannot read them.\n    '
-
-class SaveProjectSuccessProjectUsedHere(TypedDict):
-    creatives: SaveProjectSuccessProjectUsedHereCreatives
-    audiences: SaveProjectSuccessProjectUsedHereAudiences
-    catalogs: SaveProjectSuccessProjectUsedHereCatalogs
-
-class SaveProjectSuccessProjectUsedHereAudiences(TypedDict):
-    items: list[SaveProjectSuccessProjectUsedHereAudiencesItemsItem]
-    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
-    total: int
-    '\n    How many the Project uses.\n    '
-
-class SaveProjectSuccessProjectUsedHereAudiencesItemsItem(TypedDict):
-    id: SaveProjectSuccessProjectUsedHereAudiencesItemsItemId
-    '\n    The id its own read returns.\n    '
-    name: str | None
-    '\n    Its own name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessProjectUsedHereAudiencesItemsItemId: TypeAlias = str
-
-class SaveProjectSuccessProjectUsedHereCatalogs(TypedDict):
-    items: list[SaveProjectSuccessProjectUsedHereCatalogsItemsItem]
-    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
-    total: int
-    '\n    How many the Project uses.\n    '
-
-class SaveProjectSuccessProjectUsedHereCatalogsItemsItem(TypedDict):
-    id: SaveProjectSuccessProjectUsedHereCatalogsItemsItemId
-    '\n    The id its own read returns.\n    '
-    name: str | None
-    '\n    Its own name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessProjectUsedHereCatalogsItemsItemId: TypeAlias = str
-
-class SaveProjectSuccessProjectUsedHereCreatives(TypedDict):
-    items: list[SaveProjectSuccessProjectUsedHereCreativesItemsItem]
-    '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
-    total: int
-    '\n    How many the Project uses.\n    '
-
-class SaveProjectSuccessProjectUsedHereCreativesItemsItem(TypedDict):
-    id: SaveProjectSuccessProjectUsedHereCreativesItemsItemId
-    '\n    The id its own read returns.\n    '
-    name: str | None
-    '\n    Its own name; null when it cannot be resolved.\n    '
-
-SaveProjectSuccessProjectUsedHereCreativesItemsItemId: TypeAlias = str
-
-class SaveProjectSuccessProjectViewerCan(TypedDict):
-    approve: bool
-    '\n    You hold the role the limits approval checks on this account.\n    '
-    archive: bool
-    restore: bool
+SaveProjectResultKindProjectCanvas: TypeAlias = SaveMissionResultKindProjectCanvas
+
+SaveProjectResultKindProjectCanvasVersion: TypeAlias = SaveMissionResultKindProjectCanvasVersion
+
+SaveProjectSuccessAgentApproval: TypeAlias = SaveMissionSuccessAgentApproval
+
+SaveProjectSuccessObject: TypeAlias = SaveMissionSuccessObject
+
+SaveProjectSuccessObjectAdvertiserValue: TypeAlias = SaveMissionSuccessObjectAdvertiserValue
+
+SaveProjectSuccessObjectAttachmentsItemFlightValue: TypeAlias = SaveMissionSuccessObjectAttachmentsItemFlightValue
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem
+
+SaveProjectSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent: TypeAlias = SaveMissionSuccessObjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent
+
+SaveProjectSuccessObjectAttachmentsItemKindAudience: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindAudience
+
+SaveProjectSuccessObjectAttachmentsItemKindCampaign: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindCampaign
+
+SaveProjectSuccessObjectAttachmentsItemKindCatalog: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindCatalog
+
+SaveProjectSuccessObjectAttachmentsItemKindConnection: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindConnection
+
+SaveProjectSuccessObjectAttachmentsItemKindCreative: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindCreative
+
+SaveProjectSuccessObjectAttachmentsItemKindExchange: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindExchange
+
+SaveProjectSuccessObjectAttachmentsItemKindMaterial: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMaterial
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuy: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuy
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyCampaignValue: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyCampaignValue
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItem
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation
+
+SaveProjectSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindMediaBuyInstallmentsValue
+
+SaveProjectSuccessObjectAttachmentsItemKindRfp: TypeAlias = SaveMissionSuccessObjectAttachmentsItemKindRfp
+
+SaveProjectSuccessObjectAttachmentsItemPartnersItem: TypeAlias = SaveMissionSuccessObjectAttachmentsItemPartnersItem
+
+SaveProjectSuccessObjectAttentionItem: TypeAlias = SaveMissionSuccessObjectAttentionItem
+
+SaveProjectSuccessObjectAutonomy: TypeAlias = SaveMissionSuccessObjectAutonomy
+
+SaveProjectSuccessObjectAutonomyQuality: TypeAlias = SaveMissionSuccessObjectAutonomyQuality
+
+SaveProjectSuccessObjectBounds: TypeAlias = SaveMissionSuccessObjectBounds
+
+SaveProjectSuccessObjectBoundsApprovalValue: TypeAlias = SaveMissionSuccessObjectBoundsApprovalValue
+
+SaveProjectSuccessObjectBoundsBudget: TypeAlias = SaveMissionSuccessObjectBoundsBudget
+
+SaveProjectSuccessObjectBoundsBudgetAllocationsValue: TypeAlias = SaveMissionSuccessObjectBoundsBudgetAllocationsValue
+
+SaveProjectSuccessObjectBoundsBudgetPeriodsItem: TypeAlias = SaveMissionSuccessObjectBoundsBudgetPeriodsItem
+
+SaveProjectSuccessObjectBoundsChannels: TypeAlias = SaveMissionSuccessObjectBoundsChannels
+
+SaveProjectSuccessObjectBoundsChannelsMixTargetsValue: TypeAlias = SaveMissionSuccessObjectBoundsChannelsMixTargetsValue
+
+SaveProjectSuccessObjectBoundsFlight: TypeAlias = SaveMissionSuccessObjectBoundsFlight
+
+SaveProjectSuccessObjectBoundsLimits: TypeAlias = SaveMissionSuccessObjectBoundsLimits
+
+SaveProjectSuccessObjectBoundsTargets: TypeAlias = SaveMissionSuccessObjectBoundsTargets
+
+SaveProjectSuccessObjectCreatedByValue: TypeAlias = SaveMissionSuccessObjectCreatedByValue
+
+SaveProjectSuccessObjectIuUseValue: TypeAlias = SaveMissionSuccessObjectIuUseValue
+
+SaveProjectSuccessObjectLead: TypeAlias = SaveMissionSuccessObjectLead
+
+SaveProjectSuccessObjectParentProjectValue: TypeAlias = SaveMissionSuccessObjectParentProjectValue
+
+SaveProjectSuccessObjectPendingBounds: TypeAlias = SaveMissionSuccessObjectPendingBounds
+
+SaveProjectSuccessObjectPendingBoundsApprovalValue: TypeAlias = SaveMissionSuccessObjectPendingBoundsApprovalValue
+
+SaveProjectSuccessObjectPendingBoundsBudget: TypeAlias = SaveMissionSuccessObjectPendingBoundsBudget
+
+SaveProjectSuccessObjectPendingBoundsBudgetAllocationsValue: TypeAlias = SaveMissionSuccessObjectPendingBoundsBudgetAllocationsValue
+
+SaveProjectSuccessObjectPendingBoundsBudgetPeriodsItem: TypeAlias = SaveMissionSuccessObjectPendingBoundsBudgetPeriodsItem
+
+SaveProjectSuccessObjectPendingBoundsChannels: TypeAlias = SaveMissionSuccessObjectPendingBoundsChannels
+
+SaveProjectSuccessObjectPendingBoundsChannelsMixTargetsValue: TypeAlias = SaveMissionSuccessObjectPendingBoundsChannelsMixTargetsValue
+
+SaveProjectSuccessObjectPendingBoundsFlight: TypeAlias = SaveMissionSuccessObjectPendingBoundsFlight
+
+SaveProjectSuccessObjectPendingBoundsLimits: TypeAlias = SaveMissionSuccessObjectPendingBoundsLimits
+
+SaveProjectSuccessObjectPendingBoundsTargets: TypeAlias = SaveMissionSuccessObjectPendingBoundsTargets
+
+SaveProjectSuccessObjectPlanValue: TypeAlias = SaveMissionSuccessObjectPlanValue
+
+SaveProjectSuccessObjectPlanValueNextValue: TypeAlias = SaveMissionSuccessObjectPlanValueNextValue
+
+SaveProjectSuccessObjectProgress: TypeAlias = SaveMissionSuccessObjectProgress
+
+SaveProjectSuccessObjectProgressGoalValue: TypeAlias = SaveMissionSuccessObjectProgressGoalValue
+
+SaveProjectSuccessObjectSpendDataThrough: TypeAlias = SaveMissionSuccessObjectSpendDataThrough
+
+SaveProjectSuccessObjectSpendValue: TypeAlias = SaveMissionSuccessObjectSpendValue
+
+SaveProjectSuccessObjectUsedHere: TypeAlias = SaveMissionSuccessObjectUsedHere
+
+SaveProjectSuccessObjectUsedHereAudiences: TypeAlias = SaveMissionSuccessObjectUsedHereAudiences
+
+SaveProjectSuccessObjectUsedHereAudiencesItemsItem: TypeAlias = SaveMissionSuccessObjectUsedHereAudiencesItemsItem
+
+SaveProjectSuccessObjectUsedHereCatalogs: TypeAlias = SaveMissionSuccessObjectUsedHereCatalogs
+
+SaveProjectSuccessObjectUsedHereCatalogsItemsItem: TypeAlias = SaveMissionSuccessObjectUsedHereCatalogsItemsItem
+
+SaveProjectSuccessObjectUsedHereCreatives: TypeAlias = SaveMissionSuccessObjectUsedHereCreatives
+
+SaveProjectSuccessObjectUsedHereCreativesItemsItem: TypeAlias = SaveMissionSuccessObjectUsedHereCreativesItemsItem
+
+SaveProjectSuccessObjectViewerCan: TypeAlias = SaveMissionSuccessObjectViewerCan
+
+SaveProjectSuccessProject: TypeAlias = SaveMissionSuccessProject
+
+SaveProjectSuccessProjectAdvertiserValue: TypeAlias = SaveMissionSuccessProjectAdvertiserValue
+
+SaveProjectSuccessProjectAttachmentsItemFlightValue: TypeAlias = SaveMissionSuccessProjectAttachmentsItemFlightValue
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceAiTool
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceC2pa
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDeclaredBy
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosure
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidance
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceEmbeddedProvenanceItemVerifyAgent
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceVerificationItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceWatermarksItemVerifyAgent
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceAiTool
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceC2pa
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDeclaredBy
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosure
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidance
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceEmbeddedProvenanceItemVerifyAgent
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceVerificationItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItem
+
+SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent: TypeAlias = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceWatermarksItemVerifyAgent
+
+SaveProjectSuccessProjectAttachmentsItemKindAudience: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindAudience
+
+SaveProjectSuccessProjectAttachmentsItemKindCampaign: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindCampaign
+
+SaveProjectSuccessProjectAttachmentsItemKindCatalog: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindCatalog
+
+SaveProjectSuccessProjectAttachmentsItemKindConnection: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindConnection
+
+SaveProjectSuccessProjectAttachmentsItemKindCreative: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindCreative
+
+SaveProjectSuccessProjectAttachmentsItemKindExchange: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindExchange
+
+SaveProjectSuccessProjectAttachmentsItemKindMaterial: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMaterial
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuy: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuy
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyCampaignValue: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyCampaignValue
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItem
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallment
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemInstallmentCollectionRef
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationEvidence
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItem
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemIdentityRef
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationPostsItemReferenceAuthorization
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationValue
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedBy
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverride
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideColors
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogo
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsItemsItemPublicationVerifiedByDataSubjectContestation
+
+SaveProjectSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindMediaBuyInstallmentsValue
+
+SaveProjectSuccessProjectAttachmentsItemKindRfp: TypeAlias = SaveMissionSuccessProjectAttachmentsItemKindRfp
+
+SaveProjectSuccessProjectAttachmentsItemPartnersItem: TypeAlias = SaveMissionSuccessProjectAttachmentsItemPartnersItem
+
+SaveProjectSuccessProjectAttentionItem: TypeAlias = SaveMissionSuccessProjectAttentionItem
+
+SaveProjectSuccessProjectAutonomy: TypeAlias = SaveMissionSuccessProjectAutonomy
+
+SaveProjectSuccessProjectAutonomyQuality: TypeAlias = SaveMissionSuccessProjectAutonomyQuality
+
+SaveProjectSuccessProjectBounds: TypeAlias = SaveMissionSuccessProjectBounds
+
+SaveProjectSuccessProjectBoundsApprovalValue: TypeAlias = SaveMissionSuccessProjectBoundsApprovalValue
+
+SaveProjectSuccessProjectBoundsBudget: TypeAlias = SaveMissionSuccessProjectBoundsBudget
+
+SaveProjectSuccessProjectBoundsBudgetAllocationsValue: TypeAlias = SaveMissionSuccessProjectBoundsBudgetAllocationsValue
+
+SaveProjectSuccessProjectBoundsBudgetPeriodsItem: TypeAlias = SaveMissionSuccessProjectBoundsBudgetPeriodsItem
+
+SaveProjectSuccessProjectBoundsChannels: TypeAlias = SaveMissionSuccessProjectBoundsChannels
+
+SaveProjectSuccessProjectBoundsChannelsMixTargetsValue: TypeAlias = SaveMissionSuccessProjectBoundsChannelsMixTargetsValue
+
+SaveProjectSuccessProjectBoundsFlight: TypeAlias = SaveMissionSuccessProjectBoundsFlight
+
+SaveProjectSuccessProjectBoundsLimits: TypeAlias = SaveMissionSuccessProjectBoundsLimits
+
+SaveProjectSuccessProjectBoundsTargets: TypeAlias = SaveMissionSuccessProjectBoundsTargets
+
+SaveProjectSuccessProjectCreatedByValue: TypeAlias = SaveMissionSuccessProjectCreatedByValue
+
+SaveProjectSuccessProjectIuUseValue: TypeAlias = SaveMissionSuccessProjectIuUseValue
+
+SaveProjectSuccessProjectLead: TypeAlias = SaveMissionSuccessProjectLead
+
+SaveProjectSuccessProjectParentProjectValue: TypeAlias = SaveMissionSuccessProjectParentProjectValue
+
+SaveProjectSuccessProjectPendingBounds: TypeAlias = SaveMissionSuccessProjectPendingBounds
+
+SaveProjectSuccessProjectPendingBoundsApprovalValue: TypeAlias = SaveMissionSuccessProjectPendingBoundsApprovalValue
+
+SaveProjectSuccessProjectPendingBoundsBudget: TypeAlias = SaveMissionSuccessProjectPendingBoundsBudget
+
+SaveProjectSuccessProjectPendingBoundsBudgetAllocationsValue: TypeAlias = SaveMissionSuccessProjectPendingBoundsBudgetAllocationsValue
+
+SaveProjectSuccessProjectPendingBoundsBudgetPeriodsItem: TypeAlias = SaveMissionSuccessProjectPendingBoundsBudgetPeriodsItem
+
+SaveProjectSuccessProjectPendingBoundsChannels: TypeAlias = SaveMissionSuccessProjectPendingBoundsChannels
+
+SaveProjectSuccessProjectPendingBoundsChannelsMixTargetsValue: TypeAlias = SaveMissionSuccessProjectPendingBoundsChannelsMixTargetsValue
+
+SaveProjectSuccessProjectPendingBoundsFlight: TypeAlias = SaveMissionSuccessProjectPendingBoundsFlight
+
+SaveProjectSuccessProjectPendingBoundsLimits: TypeAlias = SaveMissionSuccessProjectPendingBoundsLimits
+
+SaveProjectSuccessProjectPendingBoundsTargets: TypeAlias = SaveMissionSuccessProjectPendingBoundsTargets
+
+SaveProjectSuccessProjectPlanValue: TypeAlias = SaveMissionSuccessProjectPlanValue
+
+SaveProjectSuccessProjectPlanValueNextValue: TypeAlias = SaveMissionSuccessProjectPlanValueNextValue
+
+SaveProjectSuccessProjectProgress: TypeAlias = SaveMissionSuccessProjectProgress
+
+SaveProjectSuccessProjectProgressGoalValue: TypeAlias = SaveMissionSuccessProjectProgressGoalValue
+
+SaveProjectSuccessProjectSpendDataThrough: TypeAlias = SaveMissionSuccessProjectSpendDataThrough
+
+SaveProjectSuccessProjectSpendValue: TypeAlias = SaveMissionSuccessProjectSpendValue
+
+SaveProjectSuccessProjectUsedHere: TypeAlias = SaveMissionSuccessProjectUsedHere
+
+SaveProjectSuccessProjectUsedHereAudiences: TypeAlias = SaveMissionSuccessProjectUsedHereAudiences
+
+SaveProjectSuccessProjectUsedHereAudiencesItemsItem: TypeAlias = SaveMissionSuccessProjectUsedHereAudiencesItemsItem
+
+SaveProjectSuccessProjectUsedHereCatalogs: TypeAlias = SaveMissionSuccessProjectUsedHereCatalogs
+
+SaveProjectSuccessProjectUsedHereCatalogsItemsItem: TypeAlias = SaveMissionSuccessProjectUsedHereCatalogsItemsItem
+
+SaveProjectSuccessProjectUsedHereCreatives: TypeAlias = SaveMissionSuccessProjectUsedHereCreatives
+
+SaveProjectSuccessProjectUsedHereCreativesItemsItem: TypeAlias = SaveMissionSuccessProjectUsedHereCreativesItemsItem
+
+SaveProjectSuccessProjectViewerCan: TypeAlias = SaveMissionSuccessProjectViewerCan
 
 class SavePropertyListInput(TypedDict):
     advertiserId: str
@@ -42179,6 +42658,8 @@ OpenMediaBuysPageError: TypeAlias = "V3ToolErrorResponse"
 
 OpenMediaPartnersPageError: TypeAlias = "V3ToolErrorResponse"
 
+OpenMissionPageError: TypeAlias = "V3ToolErrorResponse"
+
 OpenPageError: TypeAlias = "V3ToolErrorResponse"
 
 OpenPendingApprovalsError: TypeAlias = "V3ToolErrorResponse"
@@ -42276,6 +42757,8 @@ SaveMaterialError: TypeAlias = "V3ToolErrorResponse"
 SaveMediaBuyError: TypeAlias = "V3ToolErrorResponse"
 
 SaveMediaKitError: TypeAlias = "V3ToolErrorResponse"
+
+SaveMissionError: TypeAlias = "V3ToolErrorResponse"
 
 SaveNotificationConfigError: TypeAlias = "V3ToolErrorResponse"
 
