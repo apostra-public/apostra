@@ -38778,7 +38778,119 @@ paths:
                           period:
                             $ref: '#/components/schemas/get_delivery_success_Period'
                           rows:
-                            $ref: '#/components/schemas/get_delivery_success_Rows'
+                            maxItems: 100
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                dimensions:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemDimensions'
+                                metrics:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemMetrics'
+                                authority:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemAuthority'
+                                source:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemSource'
+                                currency:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemCurrency'
+                                denomination:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemDenomination'
+                                dataThrough:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemDataThrough'
+                                freshness:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemFreshness'
+                                finality:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemFinality'
+                                billingEligibility:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemBillingEligibility'
+                                settlementStatus:
+                                  $ref: '#/components/schemas/get_delivery_success_RowsItemSettlementStatus'
+                                adjustments:
+                                  description: >-
+                                    Separate AdCP corrections to this row’s committed Official revision, only when its
+                                    report root names exactly one media buy. They do not change metrics or totals.
+                                  maxItems: 100
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      reporting_adjustment_id:
+                                        type: string
+                                        minLength: 1
+                                        maxLength: 255
+                                        pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                                      adjusts_reporting_revision_id:
+                                        type: string
+                                        minLength: 1
+                                        maxLength: 255
+                                        pattern: ^[A-Za-z0-9_.:-]{1,255}$
+                                      reason_code:
+                                        anyOf:
+                                          - type: string
+                                            const: invalid_traffic
+                                          - type: string
+                                            const: late_attribution
+                                          - type: string
+                                            const: source_correction
+                                          - type: string
+                                            const: mapping_correction
+                                          - type: string
+                                            const: commercial_adjustment
+                                          - type: string
+                                            const: other
+                                      reason_detail:
+                                        type: string
+                                        minLength: 1
+                                        maxLength: 1024
+                                      accounting_period:
+                                        type: object
+                                        properties:
+                                          start:
+                                            type: string
+                                          end:
+                                            type: string
+                                        required:
+                                          - start
+                                          - end
+                                        additionalProperties: {}
+                                      control_total_deltas:
+                                        minItems: 1
+                                        maxItems: 100
+                                        type: array
+                                        items:
+                                          anyOf:
+                                            - $ref: >-
+                                                #/components/schemas/get_delivery_success_CampaignDeliveryIntegerAdjustmentDelta
+                                            - $ref: >-
+                                                #/components/schemas/get_delivery_success_CampaignDeliveryDecimalAdjustmentDelta
+                                      canonical_adjustment_sha256:
+                                        type: string
+                                        pattern: ^[A-Fa-f0-9]{64}$
+                                      correction_observed_at:
+                                        type: string
+                                      created_at:
+                                        type: string
+                                    required:
+                                      - reporting_adjustment_id
+                                      - adjusts_reporting_revision_id
+                                      - reason_code
+                                      - accounting_period
+                                      - control_total_deltas
+                                      - correction_observed_at
+                                      - created_at
+                                    additionalProperties: {}
+                              required:
+                                - dimensions
+                                - metrics
+                                - authority
+                                - source
+                                - currency
+                                - denomination
+                                - dataThrough
+                                - freshness
+                                - finality
+                                - billingEligibility
+                              additionalProperties: false
                           totals:
                             $ref: '#/components/schemas/get_delivery_success_Totals'
                           totalsByFinality:
@@ -130853,52 +130965,8 @@ components:
           type: array
           items:
             anyOf:
-              - type: object
-                properties:
-                  name:
-                    type: string
-                    minLength: 1
-                    maxLength: 128
-                    pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
-                  value:
-                    type: string
-                    maxLength: 255
-                    pattern: ^-?(?:0|[1-9][0-9]*)$
-                  value_type:
-                    type: string
-                    const: integer
-                  unit:
-                    type: string
-                    minLength: 1
-                    maxLength: 32
-                required:
-                  - name
-                  - value
-                  - value_type
-                additionalProperties: false
-              - type: object
-                properties:
-                  name:
-                    type: string
-                    minLength: 1
-                    maxLength: 128
-                    pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
-                  value:
-                    type: string
-                    maxLength: 255
-                    pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
-                  value_type:
-                    type: string
-                    const: decimal
-                  unit:
-                    type: string
-                    minLength: 1
-                    maxLength: 32
-                required:
-                  - name
-                  - value
-                  - value_type
-                additionalProperties: false
+              - $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionIntegerTotal'
+              - $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionDecimalTotal'
         canonical_content_digest:
           type: object
           properties:
@@ -131073,6 +131141,38 @@ components:
         - start
         - end
         - source_timezone
+      additionalProperties: false
+    get_delivery_success_DeliveryRevisionIntegerTotal:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionIntegerTotalName'
+        value:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionIntegerTotalValue'
+        value_type:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionIntegerTotalValueType'
+        unit:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionIntegerTotalUnit'
+      required:
+        - name
+        - value
+        - value_type
+      additionalProperties: false
+    get_delivery_success_DeliveryRevisionDecimalTotal:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionDecimalTotalName'
+        value:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionDecimalTotalValue'
+        value_type:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionDecimalTotalValueType'
+        unit:
+          $ref: '#/components/schemas/get_delivery_success_DeliveryRevisionDecimalTotalUnit'
+      required:
+        - name
+        - value
+        - value_type
       additionalProperties: false
     get_delivery_success_CampaignGoalProgress:
       type: object
@@ -132686,6 +132786,38 @@ components:
         Present when compare is previous_period: the previous period of the same length, its totals, and per metric the
         previous and current value, the change and the percent change (null when the previous value is zero or a figure
         is unavailable).
+    get_delivery_success_CampaignDeliveryIntegerAdjustmentDelta:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaName'
+        value:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaValue'
+        value_type:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaValueType'
+        unit:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaUnit'
+      required:
+        - name
+        - value
+        - value_type
+      additionalProperties: {}
+    get_delivery_success_CampaignDeliveryDecimalAdjustmentDelta:
+      type: object
+      properties:
+        name:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaName'
+        value:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaValue'
+        value_type:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaValueType'
+        unit:
+          $ref: '#/components/schemas/get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaUnit'
+      required:
+        - name
+        - value
+        - value_type
+      additionalProperties: {}
     get_delivery_success_DeliveryPropertyRow:
       type: object
       properties:
@@ -134571,120 +134703,27 @@ components:
         type: object
         properties:
           dimensions:
-            type: object
-            propertyNames:
-              type: string
-            additionalProperties:
-              anyOf:
-                - type: string
-                - type: number
-                - type: 'null'
-                - type: array
-                  items:
-                    type: string
-                - $ref: '#/components/schemas/get_delivery_success_DeliveryAudienceDimension'
-                - type: object
-                  properties:
-                    id:
-                      type:
-                        - string
-                        - number
-                    name:
-                      type:
-                        - string
-                        - 'null'
-                    status:
-                      type: string
-                    management:
-                      type: string
-                    productId:
-                      type:
-                        - string
-                        - 'null'
-                    productName:
-                      type:
-                        - string
-                        - 'null'
-                    sellerPackageId:
-                      type:
-                        - string
-                        - 'null'
-                    upstreamMediaBuyId:
-                      type: string
-                    upstreamPackageId:
-                      type: string
-                  required:
-                    - id
-                  additionalProperties: false
+            $ref: '#/components/schemas/get_delivery_success_RowsItemDimensions'
           metrics:
-            type: object
-            propertyNames:
-              type: string
-            additionalProperties:
-              $ref: '#/components/schemas/get_delivery_success_RowsItemMetricsValue'
+            $ref: '#/components/schemas/get_delivery_success_RowsItemMetrics'
           authority:
-            type: string
-            enum:
-              - seller_reported_delivery
-              - seller_reported_buyer_projection
-              - seller_spread_ledger
-              - synthetic_demo
+            $ref: '#/components/schemas/get_delivery_success_RowsItemAuthority'
           source:
-            type: object
-            properties:
-              operation:
-                $ref: '#/components/schemas/get_delivery_success_RowsItemSourceOperation'
-              inventorySourceIds:
-                maxItems: 20
-                type: array
-                items:
-                  type: string
-              inventorySourceIdsTotal:
-                type: integer
-                minimum: 0
-                maximum: 9007199254740991
-              inventorySourceIdsTruncated:
-                type: boolean
-              revisionEvidence:
-                type: string
-                enum:
-                  - available
-                  - unavailable
-                  - not_applicable
-            required:
-              - operation
-              - inventorySourceIds
-              - inventorySourceIdsTotal
-              - inventorySourceIdsTruncated
-              - revisionEvidence
-            additionalProperties: false
+            $ref: '#/components/schemas/get_delivery_success_RowsItemSource'
           currency:
-            type:
-              - string
-              - 'null'
+            $ref: '#/components/schemas/get_delivery_success_RowsItemCurrency'
           denomination:
-            type: string
-            enum:
-              - net
-              - gross_buyer
-              - ledger_settlement
+            $ref: '#/components/schemas/get_delivery_success_RowsItemDenomination'
           dataThrough:
-            type:
-              - string
-              - 'null'
+            $ref: '#/components/schemas/get_delivery_success_RowsItemDataThrough'
           freshness:
-            type: string
-            enum:
-              - unverified
-              - ledger_as_of
-              - unavailable
+            $ref: '#/components/schemas/get_delivery_success_RowsItemFreshness'
           finality:
             $ref: '#/components/schemas/get_delivery_success_RowsItemFinality'
           billingEligibility:
-            type: string
-            const: not_evaluated
+            $ref: '#/components/schemas/get_delivery_success_RowsItemBillingEligibility'
           settlementStatus:
-            type: string
+            $ref: '#/components/schemas/get_delivery_success_RowsItemSettlementStatus'
         required:
           - dimensions
           - metrics
@@ -134839,6 +134878,159 @@ components:
         - scenarioId
         - notice
       additionalProperties: false
+    get_delivery_success_RowsItemDimensions:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties:
+        anyOf:
+          - type: string
+          - type: number
+          - type: 'null'
+          - type: array
+            items:
+              type: string
+          - $ref: '#/components/schemas/get_delivery_success_DeliveryAudienceDimension'
+          - type: object
+            properties:
+              id:
+                type:
+                  - string
+                  - number
+              name:
+                type:
+                  - string
+                  - 'null'
+              status:
+                type: string
+              management:
+                type: string
+              productId:
+                type:
+                  - string
+                  - 'null'
+              productName:
+                type:
+                  - string
+                  - 'null'
+              sellerPackageId:
+                type:
+                  - string
+                  - 'null'
+              upstreamMediaBuyId:
+                type: string
+              upstreamPackageId:
+                type: string
+            required:
+              - id
+            additionalProperties: false
+    get_delivery_success_RowsItemMetrics:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties:
+        $ref: '#/components/schemas/get_delivery_success_RowsItemMetricsValue'
+    get_delivery_success_RowsItemAuthority:
+      type: string
+      enum:
+        - seller_reported_delivery
+        - seller_reported_buyer_projection
+        - seller_spread_ledger
+        - synthetic_demo
+    get_delivery_success_RowsItemSource:
+      type: object
+      properties:
+        operation:
+          $ref: '#/components/schemas/get_delivery_success_RowsItemSourceOperation'
+        inventorySourceIds:
+          maxItems: 20
+          type: array
+          items:
+            type: string
+        inventorySourceIdsTotal:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        inventorySourceIdsTruncated:
+          type: boolean
+        revisionEvidence:
+          type: string
+          enum:
+            - available
+            - unavailable
+            - not_applicable
+      required:
+        - operation
+        - inventorySourceIds
+        - inventorySourceIdsTotal
+        - inventorySourceIdsTruncated
+        - revisionEvidence
+      additionalProperties: false
+    get_delivery_success_RowsItemCurrency:
+      type:
+        - string
+        - 'null'
+    get_delivery_success_RowsItemDenomination:
+      type: string
+      enum:
+        - net
+        - gross_buyer
+        - ledger_settlement
+    get_delivery_success_RowsItemDataThrough:
+      type:
+        - string
+        - 'null'
+    get_delivery_success_RowsItemFreshness:
+      type: string
+      enum:
+        - unverified
+        - ledger_as_of
+        - unavailable
+    get_delivery_success_RowsItemFinality:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - available
+            - unavailable
+            - not_applicable
+        class:
+          anyOf:
+            - type: string
+              enum:
+                - SNAPSHOT
+                - OFFICIAL
+            - type: 'null'
+        revision:
+          anyOf:
+            - $ref: '#/components/schemas/get_delivery_success_DeliveryRevision'
+            - type: 'null'
+        reason:
+          type: string
+          enum:
+            - revision_evidence_unavailable
+            - revision_evidence_mixed
+            - revision_unreadable
+            - cumulative_margin_ledger
+            - closed_period_statement
+        supportedClasses:
+          type: array
+          items:
+            type: string
+            enum:
+              - SNAPSHOT
+              - OFFICIAL
+      required:
+        - status
+        - class
+        - revision
+      additionalProperties: false
+    get_delivery_success_RowsItemBillingEligibility:
+      type: string
+      const: not_evaluated
+    get_delivery_success_RowsItemSettlementStatus:
+      type: string
     get_delivery_success_DeliverySummaryPagination:
       type: object
       properties:
@@ -135405,6 +135597,38 @@ components:
       type: string
       minLength: 1
       maxLength: 500
+    get_delivery_success_DeliveryRevisionIntegerTotalName:
+      type: string
+      minLength: 1
+      maxLength: 128
+      pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+    get_delivery_success_DeliveryRevisionIntegerTotalValue:
+      type: string
+      maxLength: 255
+      pattern: ^-?(?:0|[1-9][0-9]*)$
+    get_delivery_success_DeliveryRevisionIntegerTotalValueType:
+      type: string
+      const: integer
+    get_delivery_success_DeliveryRevisionIntegerTotalUnit:
+      type: string
+      minLength: 1
+      maxLength: 32
+    get_delivery_success_DeliveryRevisionDecimalTotalName:
+      type: string
+      minLength: 1
+      maxLength: 128
+      pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+    get_delivery_success_DeliveryRevisionDecimalTotalValue:
+      type: string
+      maxLength: 255
+      pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
+    get_delivery_success_DeliveryRevisionDecimalTotalValueType:
+      type: string
+      const: decimal
+    get_delivery_success_DeliveryRevisionDecimalTotalUnit:
+      type: string
+      minLength: 1
+      maxLength: 32
     get_delivery_success_GetDeliveryGoalProgressOptimizationGoalMetricVendorCountries:
       minItems: 1
       type: array
@@ -136124,6 +136348,38 @@ components:
     get_delivery_success_GetDeliveryComparisonTotalsBillingEligibility:
       type: string
       const: not_evaluated
+    get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaName:
+      type: string
+      minLength: 1
+      maxLength: 128
+      pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+    get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaValue:
+      type: string
+      maxLength: 255
+      pattern: ^-?(?:0|[1-9][0-9]*)$
+    get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaValueType:
+      type: string
+      const: integer
+    get_delivery_success_CampaignDeliveryIntegerAdjustmentDeltaUnit:
+      type: string
+      minLength: 1
+      maxLength: 32
+    get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaName:
+      type: string
+      minLength: 1
+      maxLength: 128
+      pattern: ^[A-Za-z][A-Za-z0-9_.:-]{0,127}$
+    get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaValue:
+      type: string
+      maxLength: 255
+      pattern: ^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$
+    get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaValueType:
+      type: string
+      const: decimal
+    get_delivery_success_CampaignDeliveryDecimalAdjustmentDeltaUnit:
+      type: string
+      minLength: 1
+      maxLength: 32
     get_delivery_success_DeliveryPropertyRowDimensionsProperty:
       type: object
       properties:
@@ -136622,102 +136878,6 @@ components:
         - low
         - high
       additionalProperties: false
-    get_delivery_success_RowsItemMetricsValue:
-      type: object
-      properties:
-        value:
-          type:
-            - number
-            - boolean
-            - 'null'
-        status:
-          type: string
-          enum:
-            - available
-            - unavailable
-        reason:
-          type: string
-          enum:
-            - projected_zero
-            - missing
-            - currency_unavailable
-            - incomplete
-            - revision_unreadable
-            - finality_mixed
-            - fx_rate_unavailable
-            - not_additive
-        basis:
-          description: >-
-            grps only: the AdCP measurement_window the points belong to and is_final. A field is absent when it is not
-            known for every day behind the value. Points that are not final can still change, for example when C7
-            ratings replace C3.
-          type: object
-          properties:
-            measurement_window:
-              type: string
-              maxLength: 50
-            is_final:
-              type: boolean
-          additionalProperties: false
-        reach_unit:
-          description: 'reach and frequency only: AdCP reach_unit, what the seller counted. Absent when the seller named none.'
-          $ref: '#/components/schemas/get_delivery_success_MetricDatumReachUnit'
-        reach_window:
-          description: >-
-            reach and frequency only: AdCP reach_window, the period the value covers. Absent when the seller declared
-            none, which leaves the window unspecified.
-          $ref: '#/components/schemas/get_delivery_success_MetricDatumReachWindow'
-      required:
-        - value
-        - status
-      additionalProperties: false
-    get_delivery_success_RowsItemSourceOperation:
-      type: string
-      enum:
-        - get_seller_reporting_metrics
-        - get_buyer_reporting_metrics
-        - get_buyer_creative_delivery_days
-        - get_seller_margin_reporting
-    get_delivery_success_RowsItemFinality:
-      type: object
-      properties:
-        status:
-          type: string
-          enum:
-            - available
-            - unavailable
-            - not_applicable
-        class:
-          anyOf:
-            - type: string
-              enum:
-                - SNAPSHOT
-                - OFFICIAL
-            - type: 'null'
-        revision:
-          anyOf:
-            - $ref: '#/components/schemas/get_delivery_success_DeliveryRevision'
-            - type: 'null'
-        reason:
-          type: string
-          enum:
-            - revision_evidence_unavailable
-            - revision_evidence_mixed
-            - revision_unreadable
-            - cumulative_margin_ledger
-            - closed_period_statement
-        supportedClasses:
-          type: array
-          items:
-            type: string
-            enum:
-              - SNAPSHOT
-              - OFFICIAL
-      required:
-        - status
-        - class
-        - revision
-      additionalProperties: false
     get_delivery_success_TotalsRowsIncluded:
       type: integer
       minimum: 0
@@ -136851,6 +137011,62 @@ components:
       type: string
       const: not_evaluated
     get_delivery_success_SemanticsSourceOperation:
+      type: string
+      enum:
+        - get_seller_reporting_metrics
+        - get_buyer_reporting_metrics
+        - get_buyer_creative_delivery_days
+        - get_seller_margin_reporting
+    get_delivery_success_RowsItemMetricsValue:
+      type: object
+      properties:
+        value:
+          type:
+            - number
+            - boolean
+            - 'null'
+        status:
+          type: string
+          enum:
+            - available
+            - unavailable
+        reason:
+          type: string
+          enum:
+            - projected_zero
+            - missing
+            - currency_unavailable
+            - incomplete
+            - revision_unreadable
+            - finality_mixed
+            - fx_rate_unavailable
+            - not_additive
+        basis:
+          description: >-
+            grps only: the AdCP measurement_window the points belong to and is_final. A field is absent when it is not
+            known for every day behind the value. Points that are not final can still change, for example when C7
+            ratings replace C3.
+          type: object
+          properties:
+            measurement_window:
+              type: string
+              maxLength: 50
+            is_final:
+              type: boolean
+          additionalProperties: false
+        reach_unit:
+          description: 'reach and frequency only: AdCP reach_unit, what the seller counted. Absent when the seller named none.'
+          $ref: '#/components/schemas/get_delivery_success_MetricDatumReachUnit'
+        reach_window:
+          description: >-
+            reach and frequency only: AdCP reach_window, the period the value covers. Absent when the seller declared
+            none, which leaves the window unspecified.
+          $ref: '#/components/schemas/get_delivery_success_MetricDatumReachWindow'
+      required:
+        - value
+        - status
+      additionalProperties: false
+    get_delivery_success_RowsItemSourceOperation:
       type: string
       enum:
         - get_seller_reporting_metrics

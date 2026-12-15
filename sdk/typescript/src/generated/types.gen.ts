@@ -8275,7 +8275,38 @@ export type GetDeliveryResponses = {
             report: 'campaign_delivery';
             query: GetDeliverySuccessQuery;
             period?: GetDeliverySuccessPeriod;
-            rows: GetDeliverySuccessRows;
+            rows: Array<{
+                dimensions: GetDeliverySuccessRowsItemDimensions;
+                metrics: GetDeliverySuccessRowsItemMetrics;
+                authority: GetDeliverySuccessRowsItemAuthority;
+                source: GetDeliverySuccessRowsItemSource;
+                currency: GetDeliverySuccessRowsItemCurrency;
+                denomination: GetDeliverySuccessRowsItemDenomination;
+                dataThrough: GetDeliverySuccessRowsItemDataThrough;
+                freshness: GetDeliverySuccessRowsItemFreshness;
+                finality: GetDeliverySuccessRowsItemFinality;
+                billingEligibility: GetDeliverySuccessRowsItemBillingEligibility;
+                settlementStatus?: GetDeliverySuccessRowsItemSettlementStatus;
+                /**
+                 * Separate AdCP corrections to this row’s committed Official revision, only when its report root names exactly one media buy. They do not change metrics or totals.
+                 */
+                adjustments?: Array<{
+                    reporting_adjustment_id: string;
+                    adjusts_reporting_revision_id: string;
+                    reason_code: 'invalid_traffic' | 'late_attribution' | 'source_correction' | 'mapping_correction' | 'commercial_adjustment' | 'other';
+                    reason_detail?: string;
+                    accounting_period: {
+                        start: string;
+                        end: string;
+                        [key: string]: unknown;
+                    };
+                    control_total_deltas: Array<GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDelta | GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDelta>;
+                    canonical_adjustment_sha256?: string;
+                    correction_observed_at: string;
+                    created_at: string;
+                    [key: string]: unknown;
+                }>;
+            }>;
             totals?: GetDeliverySuccessTotals;
             /**
              * Totals per finality class, when classes differ.
@@ -9410,6 +9441,38 @@ export type GetDeliverySuccessCampaignDeliveryCoverage = {
     };
 };
 
+export type GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDelta = {
+    name: GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaName;
+    value: GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValue;
+    value_type: GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValueType;
+    unit?: GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaUnit;
+    [key: string]: unknown;
+};
+
+export type GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaName = string;
+
+export type GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaUnit = string;
+
+export type GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValue = string;
+
+export type GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValueType = 'decimal';
+
+export type GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDelta = {
+    name: GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaName;
+    value: GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValue;
+    value_type: GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValueType;
+    unit?: GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaUnit;
+    [key: string]: unknown;
+};
+
+export type GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaName = string;
+
+export type GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaUnit = string;
+
+export type GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValue = string;
+
+export type GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValueType = 'integer';
+
 export type GetDeliverySuccessCampaignGoalProgress = {
     campaigns: Array<GetDeliverySuccessCampaignGoalProgressCampaign>;
     mediaBuys: Array<GetDeliverySuccessCampaignGoalProgressMediaBuy>;
@@ -9886,17 +9949,7 @@ export type GetDeliverySuccessDeliveryRevision = {
     data_through_precision: 'exact' | 'lower_bound' | 'unknown';
     supersedes_reporting_revision_id?: string;
     row_count: number;
-    control_totals: Array<{
-        name: string;
-        value: string;
-        value_type: 'integer';
-        unit?: string;
-    } | {
-        name: string;
-        value: string;
-        value_type: 'decimal';
-        unit?: string;
-    }>;
+    control_totals: Array<GetDeliverySuccessDeliveryRevisionIntegerTotal | GetDeliverySuccessDeliveryRevisionDecimalTotal>;
     canonical_content_digest?: {
         algorithm: 'sha256';
         value: string;
@@ -9951,9 +10004,39 @@ export type GetDeliverySuccessDeliveryRevisionCoverageUnsupportedPackageIdsItem 
 
 export type GetDeliverySuccessDeliveryRevisionDataThrough = string | null;
 
+export type GetDeliverySuccessDeliveryRevisionDecimalTotal = {
+    name: GetDeliverySuccessDeliveryRevisionDecimalTotalName;
+    value: GetDeliverySuccessDeliveryRevisionDecimalTotalValue;
+    value_type: GetDeliverySuccessDeliveryRevisionDecimalTotalValueType;
+    unit?: GetDeliverySuccessDeliveryRevisionDecimalTotalUnit;
+};
+
+export type GetDeliverySuccessDeliveryRevisionDecimalTotalName = string;
+
+export type GetDeliverySuccessDeliveryRevisionDecimalTotalUnit = string;
+
+export type GetDeliverySuccessDeliveryRevisionDecimalTotalValue = string;
+
+export type GetDeliverySuccessDeliveryRevisionDecimalTotalValueType = 'decimal';
+
 export type GetDeliverySuccessDeliveryRevisionFinality = 'snapshot' | 'official';
 
 export type GetDeliverySuccessDeliveryRevisionFinalizedAt = string;
+
+export type GetDeliverySuccessDeliveryRevisionIntegerTotal = {
+    name: GetDeliverySuccessDeliveryRevisionIntegerTotalName;
+    value: GetDeliverySuccessDeliveryRevisionIntegerTotalValue;
+    value_type: GetDeliverySuccessDeliveryRevisionIntegerTotalValueType;
+    unit?: GetDeliverySuccessDeliveryRevisionIntegerTotalUnit;
+};
+
+export type GetDeliverySuccessDeliveryRevisionIntegerTotalName = string;
+
+export type GetDeliverySuccessDeliveryRevisionIntegerTotalUnit = string;
+
+export type GetDeliverySuccessDeliveryRevisionIntegerTotalValue = string;
+
+export type GetDeliverySuccessDeliveryRevisionIntegerTotalValueType = 'integer';
 
 export type GetDeliverySuccessDeliveryRevisionMediaBuyIdsItem = string;
 
@@ -10982,38 +11065,42 @@ export type GetDeliverySuccessQuery = {
 };
 
 export type GetDeliverySuccessRows = Array<{
-    dimensions: {
-        [key: string]: string | number | null | Array<string> | GetDeliverySuccessDeliveryAudienceDimension | {
-            id: string | number;
-            name?: string | null;
-            status?: string;
-            management?: string;
-            productId?: string | null;
-            productName?: string | null;
-            sellerPackageId?: string | null;
-            upstreamMediaBuyId?: string;
-            upstreamPackageId?: string;
-        };
-    };
-    metrics: {
-        [key: string]: GetDeliverySuccessRowsItemMetricsValue;
-    };
-    authority: 'seller_reported_delivery' | 'seller_reported_buyer_projection' | 'seller_spread_ledger' | 'synthetic_demo';
-    source: {
-        operation: GetDeliverySuccessRowsItemSourceOperation;
-        inventorySourceIds: Array<string>;
-        inventorySourceIdsTotal: number;
-        inventorySourceIdsTruncated: boolean;
-        revisionEvidence: 'available' | 'unavailable' | 'not_applicable';
-    };
-    currency: string | null;
-    denomination: 'net' | 'gross_buyer' | 'ledger_settlement';
-    dataThrough: string | null;
-    freshness: 'unverified' | 'ledger_as_of' | 'unavailable';
+    dimensions: GetDeliverySuccessRowsItemDimensions;
+    metrics: GetDeliverySuccessRowsItemMetrics;
+    authority: GetDeliverySuccessRowsItemAuthority;
+    source: GetDeliverySuccessRowsItemSource;
+    currency: GetDeliverySuccessRowsItemCurrency;
+    denomination: GetDeliverySuccessRowsItemDenomination;
+    dataThrough: GetDeliverySuccessRowsItemDataThrough;
+    freshness: GetDeliverySuccessRowsItemFreshness;
     finality: GetDeliverySuccessRowsItemFinality;
-    billingEligibility: 'not_evaluated';
-    settlementStatus?: string;
+    billingEligibility: GetDeliverySuccessRowsItemBillingEligibility;
+    settlementStatus?: GetDeliverySuccessRowsItemSettlementStatus;
 }>;
+
+export type GetDeliverySuccessRowsItemAuthority = 'seller_reported_delivery' | 'seller_reported_buyer_projection' | 'seller_spread_ledger' | 'synthetic_demo';
+
+export type GetDeliverySuccessRowsItemBillingEligibility = 'not_evaluated';
+
+export type GetDeliverySuccessRowsItemCurrency = string | null;
+
+export type GetDeliverySuccessRowsItemDataThrough = string | null;
+
+export type GetDeliverySuccessRowsItemDenomination = 'net' | 'gross_buyer' | 'ledger_settlement';
+
+export type GetDeliverySuccessRowsItemDimensions = {
+    [key: string]: string | number | null | Array<string> | GetDeliverySuccessDeliveryAudienceDimension | {
+        id: string | number;
+        name?: string | null;
+        status?: string;
+        management?: string;
+        productId?: string | null;
+        productName?: string | null;
+        sellerPackageId?: string | null;
+        upstreamMediaBuyId?: string;
+        upstreamPackageId?: string;
+    };
+};
 
 export type GetDeliverySuccessRowsItemFinality = {
     status: 'available' | 'unavailable' | 'not_applicable';
@@ -11021,6 +11108,12 @@ export type GetDeliverySuccessRowsItemFinality = {
     revision: GetDeliverySuccessDeliveryRevision | null;
     reason?: 'revision_evidence_unavailable' | 'revision_evidence_mixed' | 'revision_unreadable' | 'cumulative_margin_ledger' | 'closed_period_statement';
     supportedClasses?: Array<'SNAPSHOT' | 'OFFICIAL'>;
+};
+
+export type GetDeliverySuccessRowsItemFreshness = 'unverified' | 'ledger_as_of' | 'unavailable';
+
+export type GetDeliverySuccessRowsItemMetrics = {
+    [key: string]: GetDeliverySuccessRowsItemMetricsValue;
 };
 
 export type GetDeliverySuccessRowsItemMetricsValue = {
@@ -11042,6 +11135,16 @@ export type GetDeliverySuccessRowsItemMetricsValue = {
      * reach and frequency only: AdCP reach_window, the period the value covers. Absent when the seller declared none, which leaves the window unspecified.
      */
     reach_window?: GetDeliverySuccessMetricDatumReachWindow;
+};
+
+export type GetDeliverySuccessRowsItemSettlementStatus = string;
+
+export type GetDeliverySuccessRowsItemSource = {
+    operation: GetDeliverySuccessRowsItemSourceOperation;
+    inventorySourceIds: Array<string>;
+    inventorySourceIdsTotal: number;
+    inventorySourceIdsTruncated: boolean;
+    revisionEvidence: 'available' | 'unavailable' | 'not_applicable';
 };
 
 export type GetDeliverySuccessRowsItemSourceOperation = 'get_seller_reporting_metrics' | 'get_buyer_reporting_metrics' | 'get_buyer_creative_delivery_days' | 'get_seller_margin_reporting';

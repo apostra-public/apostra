@@ -799,7 +799,7 @@ class GetDeliveryResultReportCampaignDelivery(TypedDict):
     report: Literal["campaign_delivery"]
     query: GetDeliverySuccessQuery
     period: NotRequired[GetDeliverySuccessPeriod]
-    rows: GetDeliverySuccessRows
+    rows: list[GetDeliveryResultReportCampaignDeliveryRowsItem]
     totals: NotRequired[GetDeliverySuccessTotals]
     totalsByFinality: NotRequired[GetDeliverySuccessTotalsByFinality]
     '\n    Totals per finality class, when classes differ.\n    '
@@ -825,6 +825,36 @@ class GetDeliveryResultReportCampaignDelivery(TypedDict):
     comparison: NotRequired[GetDeliverySuccessGetDeliveryComparison]
     synthetic: NotRequired[GetDeliverySuccessSynthetic]
     '\n    Present only for the Apostra-owned synthetic Demo Storefront scenario. This data is unsuitable for commercial decisions.\n    '
+
+class GetDeliveryResultReportCampaignDeliveryRowsItem(TypedDict):
+    dimensions: GetDeliverySuccessRowsItemDimensions
+    metrics: GetDeliverySuccessRowsItemMetrics
+    authority: GetDeliverySuccessRowsItemAuthority
+    source: GetDeliverySuccessRowsItemSource
+    currency: GetDeliverySuccessRowsItemCurrency
+    denomination: GetDeliverySuccessRowsItemDenomination
+    dataThrough: GetDeliverySuccessRowsItemDataThrough
+    freshness: GetDeliverySuccessRowsItemFreshness
+    finality: GetDeliverySuccessRowsItemFinality
+    billingEligibility: GetDeliverySuccessRowsItemBillingEligibility
+    settlementStatus: NotRequired[GetDeliverySuccessRowsItemSettlementStatus]
+    adjustments: NotRequired[list[GetDeliveryResultReportCampaignDeliveryRowsItemAdjustmentsItem]]
+    '\n    Separate AdCP corrections to this row’s committed Official revision, only when its report root names exactly one media buy. They do not change metrics or totals.\n    '
+
+class GetDeliveryResultReportCampaignDeliveryRowsItemAdjustmentsItem(TypedDict):
+    reporting_adjustment_id: str
+    adjusts_reporting_revision_id: str
+    reason_code: Literal["invalid_traffic", "late_attribution", "source_correction", "mapping_correction", "commercial_adjustment", "other"]
+    reason_detail: NotRequired[str]
+    accounting_period: GetDeliveryResultReportCampaignDeliveryRowsItemAdjustmentsItemAccountingPeriod
+    control_total_deltas: list[GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDelta | GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDelta]
+    canonical_adjustment_sha256: NotRequired[str]
+    correction_observed_at: str
+    created_at: str
+
+class GetDeliveryResultReportCampaignDeliveryRowsItemAdjustmentsItemAccountingPeriod(TypedDict):
+    start: str
+    end: str
 
 class GetDeliveryResultReportCampaignPropertyDelivery(TypedDict):
     report: Literal["campaign_property_delivery"]
@@ -1632,6 +1662,34 @@ class GetDeliverySuccessCampaignDeliveryCoverageWithoutStoredRowsCampaignsItemNe
     startDate: str
     endDate: str
 
+class GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDelta(TypedDict):
+    name: GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaName
+    value: GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValue
+    value_type: GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValueType
+    unit: NotRequired[GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaUnit]
+
+GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaName: TypeAlias = str
+
+GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaUnit: TypeAlias = str
+
+GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValue: TypeAlias = str
+
+GetDeliverySuccessCampaignDeliveryDecimalAdjustmentDeltaValueType: TypeAlias = Literal["decimal"]
+
+class GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDelta(TypedDict):
+    name: GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaName
+    value: GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValue
+    value_type: GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValueType
+    unit: NotRequired[GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaUnit]
+
+GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaName: TypeAlias = str
+
+GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaUnit: TypeAlias = str
+
+GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValue: TypeAlias = str
+
+GetDeliverySuccessCampaignDeliveryIntegerAdjustmentDeltaValueType: TypeAlias = Literal["integer"]
+
 class GetDeliverySuccessCampaignGoalProgress(TypedDict):
     campaigns: list[GetDeliverySuccessCampaignGoalProgressCampaign]
     mediaBuys: list[GetDeliverySuccessCampaignGoalProgressMediaBuy]
@@ -1987,7 +2045,7 @@ class GetDeliverySuccessDeliveryRevision(TypedDict):
     data_through_precision: Literal["exact", "lower_bound", "unknown"]
     supersedes_reporting_revision_id: NotRequired[str]
     row_count: int
-    control_totals: list[GetDeliverySuccessDeliveryRevisionControlTotalsItemValueTypeInteger | GetDeliverySuccessDeliveryRevisionControlTotalsItemValueTypeDecimal]
+    control_totals: list[GetDeliverySuccessDeliveryRevisionIntegerTotal | GetDeliverySuccessDeliveryRevisionDecimalTotal]
     canonical_content_digest: NotRequired[GetDeliverySuccessDeliveryRevisionCanonicalContentDigest]
     created_at: str
     received_at: str
@@ -1998,18 +2056,6 @@ class GetDeliverySuccessDeliveryRevisionCanonicalContentDigest(TypedDict):
     canonicalization_id: str
     canonicalization_uri: str
     canonicalization_sha256: str
-
-class GetDeliverySuccessDeliveryRevisionControlTotalsItemValueTypeDecimal(TypedDict):
-    name: str
-    value: str
-    value_type: Literal["decimal"]
-    unit: NotRequired[str]
-
-class GetDeliverySuccessDeliveryRevisionControlTotalsItemValueTypeInteger(TypedDict):
-    name: str
-    value: str
-    value_type: Literal["integer"]
-    unit: NotRequired[str]
 
 class GetDeliverySuccessDeliveryRevisionCoverage(TypedDict):
     status: Literal["full", "partial", "none", "unknown"]
@@ -2054,9 +2100,41 @@ GetDeliverySuccessDeliveryRevisionCoverageUnsupportedPackageIdsItem: TypeAlias =
 
 GetDeliverySuccessDeliveryRevisionDataThrough: TypeAlias = str | None
 
+class GetDeliverySuccessDeliveryRevisionDecimalTotal(TypedDict):
+    name: GetDeliverySuccessDeliveryRevisionDecimalTotalName
+    value: GetDeliverySuccessDeliveryRevisionDecimalTotalValue
+    value_type: GetDeliverySuccessDeliveryRevisionDecimalTotalValueType
+    unit: NotRequired[GetDeliverySuccessDeliveryRevisionDecimalTotalUnit]
+
+GetDeliverySuccessDeliveryRevisionControlTotalsItemValueTypeDecimal: TypeAlias = GetDeliverySuccessDeliveryRevisionDecimalTotal
+
+GetDeliverySuccessDeliveryRevisionDecimalTotalName: TypeAlias = str
+
+GetDeliverySuccessDeliveryRevisionDecimalTotalUnit: TypeAlias = str
+
+GetDeliverySuccessDeliveryRevisionDecimalTotalValue: TypeAlias = str
+
+GetDeliverySuccessDeliveryRevisionDecimalTotalValueType: TypeAlias = Literal["decimal"]
+
 GetDeliverySuccessDeliveryRevisionFinality: TypeAlias = Literal["snapshot", "official"]
 
 GetDeliverySuccessDeliveryRevisionFinalizedAt: TypeAlias = str
+
+class GetDeliverySuccessDeliveryRevisionIntegerTotal(TypedDict):
+    name: GetDeliverySuccessDeliveryRevisionIntegerTotalName
+    value: GetDeliverySuccessDeliveryRevisionIntegerTotalValue
+    value_type: GetDeliverySuccessDeliveryRevisionIntegerTotalValueType
+    unit: NotRequired[GetDeliverySuccessDeliveryRevisionIntegerTotalUnit]
+
+GetDeliverySuccessDeliveryRevisionControlTotalsItemValueTypeInteger: TypeAlias = GetDeliverySuccessDeliveryRevisionIntegerTotal
+
+GetDeliverySuccessDeliveryRevisionIntegerTotalName: TypeAlias = str
+
+GetDeliverySuccessDeliveryRevisionIntegerTotalUnit: TypeAlias = str
+
+GetDeliverySuccessDeliveryRevisionIntegerTotalValue: TypeAlias = str
+
+GetDeliverySuccessDeliveryRevisionIntegerTotalValueType: TypeAlias = Literal["integer"]
 
 GetDeliverySuccessDeliveryRevisionMediaBuyIdsItem: TypeAlias = str
 
@@ -2931,19 +3009,29 @@ class GetDeliverySuccessQueryRange(TypedDict):
     lifetime: NotRequired[Literal[True]]
 
 class GetDeliverySuccessRowsItem(TypedDict):
-    dimensions: dict[str, str | float | None | list[str] | GetDeliverySuccessDeliveryAudienceDimension | GetDeliverySuccessRowsItemDimensionsValueValue]
-    metrics: dict[str, GetDeliverySuccessRowsItemMetricsValue]
-    authority: Literal["seller_reported_delivery", "seller_reported_buyer_projection", "seller_spread_ledger", "synthetic_demo"]
+    dimensions: GetDeliverySuccessRowsItemDimensions
+    metrics: GetDeliverySuccessRowsItemMetrics
+    authority: GetDeliverySuccessRowsItemAuthority
     source: GetDeliverySuccessRowsItemSource
-    currency: str | None
-    denomination: Literal["net", "gross_buyer", "ledger_settlement"]
-    dataThrough: str | None
-    freshness: Literal["unverified", "ledger_as_of", "unavailable"]
+    currency: GetDeliverySuccessRowsItemCurrency
+    denomination: GetDeliverySuccessRowsItemDenomination
+    dataThrough: GetDeliverySuccessRowsItemDataThrough
+    freshness: GetDeliverySuccessRowsItemFreshness
     finality: GetDeliverySuccessRowsItemFinality
-    billingEligibility: Literal["not_evaluated"]
-    settlementStatus: NotRequired[str]
+    billingEligibility: GetDeliverySuccessRowsItemBillingEligibility
+    settlementStatus: NotRequired[GetDeliverySuccessRowsItemSettlementStatus]
 
 GetDeliverySuccessRows: TypeAlias = "list[GetDeliverySuccessRowsItem]"
+
+GetDeliverySuccessRowsItemAuthority: TypeAlias = Literal["seller_reported_delivery", "seller_reported_buyer_projection", "seller_spread_ledger", "synthetic_demo"]
+
+GetDeliverySuccessRowsItemBillingEligibility: TypeAlias = Literal["not_evaluated"]
+
+GetDeliverySuccessRowsItemCurrency: TypeAlias = str | None
+
+GetDeliverySuccessRowsItemDataThrough: TypeAlias = str | None
+
+GetDeliverySuccessRowsItemDenomination: TypeAlias = Literal["net", "gross_buyer", "ledger_settlement"]
 
 class GetDeliverySuccessRowsItemDimensionsValueValue(TypedDict):
     id: str | float
@@ -2955,6 +3043,8 @@ class GetDeliverySuccessRowsItemDimensionsValueValue(TypedDict):
     sellerPackageId: NotRequired[str | None]
     upstreamMediaBuyId: NotRequired[str]
     upstreamPackageId: NotRequired[str]
+
+GetDeliverySuccessRowsItemDimensions: TypeAlias = "dict[str, str | float | None | list[str] | GetDeliverySuccessDeliveryAudienceDimension | GetDeliverySuccessRowsItemDimensionsValueValue]"
 
 GetDeliverySuccessRowsItemFinality = TypedDict(
     "GetDeliverySuccessRowsItemFinality",
@@ -2968,6 +3058,8 @@ GetDeliverySuccessRowsItemFinality = TypedDict(
     total=False,
 )
 
+GetDeliverySuccessRowsItemFreshness: TypeAlias = Literal["unverified", "ledger_as_of", "unavailable"]
+
 class GetDeliverySuccessRowsItemMetricsValue(TypedDict):
     value: float | bool | None
     status: Literal["available", "unavailable"]
@@ -2979,9 +3071,13 @@ class GetDeliverySuccessRowsItemMetricsValue(TypedDict):
     reach_window: NotRequired[GetDeliverySuccessMetricDatumReachWindow]
     '\n    reach and frequency only: AdCP reach_window, the period the value covers. Absent when the seller declared none, which leaves the window unspecified.\n    '
 
+GetDeliverySuccessRowsItemMetrics: TypeAlias = "dict[str, GetDeliverySuccessRowsItemMetricsValue]"
+
 class GetDeliverySuccessRowsItemMetricsValueBasis(TypedDict):
     measurement_window: NotRequired[str]
     is_final: NotRequired[bool]
+
+GetDeliverySuccessRowsItemSettlementStatus: TypeAlias = str
 
 class GetDeliverySuccessRowsItemSource(TypedDict):
     operation: GetDeliverySuccessRowsItemSourceOperation
