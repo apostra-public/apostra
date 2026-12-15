@@ -53376,6 +53376,54 @@ export type SaveWholesaleProductData = {
              */
             format_kind: 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom';
             /**
+             * Subset of the product's channels this format applies to. Omit it and the format applies to every channel on the product.
+             */
+            applies_to_channels?: Array<'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence'>;
+            /**
+             * AdCP: this format has no v1 projection, so no v1 format_id is derived for it.
+             */
+            canonical_formats_only?: boolean;
+            /**
+             * The seller's own name for this format.
+             */
+            display_name?: string;
+            /**
+             * AdCP: this declaration may not work as declared. Buyers should preflight it.
+             */
+            experimental?: boolean;
+            /**
+             * AdCP: the recognized shape of a custom format.
+             */
+            format_shape?: string;
+            /**
+             * Public HTTPS page showing a sample render of this format.
+             */
+            sample_render_url?: string;
+            /**
+             * AdCP's soft routing hint within the product's accepted formats.
+             */
+            seller_preference?: 'preferred' | 'accepted' | 'discouraged';
+            /**
+             * AdCP: the declaration states every technical creative constraint.
+             */
+            technical_requirements_complete?: boolean;
+            /**
+             * AdCP: URI and digest of a custom format's schema.
+             */
+            format_schema?: unknown;
+            /**
+             * AdCP: the seller's creative-locale constraint for this format.
+             */
+            locale_policy?: unknown;
+            /**
+             * AdCP: the macros the ad server fills for this format. The ad server declares them; a read returns them.
+             */
+            macro_resolution_capabilities?: unknown;
+            /**
+             * AdCP: the trackers this format accepts and initiates.
+             */
+            tracker_execution_contract?: unknown;
+            /**
              * Canonical constraints, checked against the kind's AdCP params. Publisher formats must equal or narrow the catalog declaration.
              */
             params: {

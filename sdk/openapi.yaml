@@ -82059,6 +82059,95 @@ paths:
                           - type: string
                             const: custom
                         description: Canonical AdCP creative format kind.
+                      applies_to_channels:
+                        description: >-
+                          Subset of the product's channels this format applies to. Omit it and the format applies to
+                          every channel on the product.
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: display
+                            - type: string
+                              const: olv
+                            - type: string
+                              const: social
+                            - type: string
+                              const: search
+                            - type: string
+                              const: ctv
+                            - type: string
+                              const: linear_tv
+                            - type: string
+                              const: radio
+                            - type: string
+                              const: streaming_audio
+                            - type: string
+                              const: podcast
+                            - type: string
+                              const: dooh
+                            - type: string
+                              const: ooh
+                            - type: string
+                              const: print
+                            - type: string
+                              const: cinema
+                            - type: string
+                              const: email
+                            - type: string
+                              const: gaming
+                            - type: string
+                              const: retail_media
+                            - type: string
+                              const: influencer
+                            - type: string
+                              const: affiliate
+                            - type: string
+                              const: product_placement
+                            - type: string
+                              const: sponsored_intelligence
+                      canonical_formats_only:
+                        description: 'AdCP: this format has no v1 projection, so no v1 format_id is derived for it.'
+                        type: boolean
+                      display_name:
+                        description: The seller's own name for this format.
+                        type: string
+                      experimental:
+                        description: 'AdCP: this declaration may not work as declared. Buyers should preflight it.'
+                        type: boolean
+                      format_shape:
+                        description: 'AdCP: the recognized shape of a custom format.'
+                        type: string
+                      sample_render_url:
+                        description: Public HTTPS page showing a sample render of this format.
+                        type: string
+                        pattern: ^https:\/\/
+                      seller_preference:
+                        description: AdCP's soft routing hint within the product's accepted formats.
+                        anyOf:
+                          - type: string
+                            const: preferred
+                          - type: string
+                            const: accepted
+                          - type: string
+                            const: discouraged
+                      technical_requirements_complete:
+                        description: 'AdCP: the declaration states every technical creative constraint.'
+                        type: boolean
+                      format_schema:
+                        description: 'AdCP: URI and digest of a custom format''s schema.'
+                        additionalProperties: true
+                      locale_policy:
+                        description: 'AdCP: the seller''s creative-locale constraint for this format.'
+                        additionalProperties: true
+                      macro_resolution_capabilities:
+                        description: >-
+                          AdCP: the macros the ad server fills for this format. The ad server declares them; a read
+                          returns them.
+                        additionalProperties: true
+                      tracker_execution_contract:
+                        description: 'AdCP: the trackers this format accepts and initiates.'
+                        additionalProperties: true
                       params:
                         type: object
                         propertyNames:
