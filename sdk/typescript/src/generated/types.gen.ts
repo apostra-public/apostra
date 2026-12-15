@@ -9201,6 +9201,10 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
     key: string;
     creative_name?: string;
     /**
+     * The name to show for the ad: its first headline, otherwise creative_name with the platform’s date, hash, file extension and size left off. Name the ad by this, with creative_name in brackets so a person can find it in the platform.
+     */
+    display_name?: string;
+    /**
      * A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own.
      */
     label?: string;
@@ -9585,7 +9589,7 @@ export type GetDeliverySuccessCreativeTagRollup = {
                 value: string;
                 creatives: number;
                 /**
-                 * The creative in this group that spent the most: name it as the group’s example ad, by its headline with creative_name in brackets, never one you pick yourself.
+                 * The creative in this group that spent the most: name it as the group’s example ad, by display_name with creative_name in brackets, never one you pick yourself.
                  */
                 top_creative?: {
                     creative_id: string;
@@ -9597,6 +9601,10 @@ export type GetDeliverySuccessCreativeTagRollup = {
                      * The creative’s stored headline, as a ranked row’s copy.headline shows it. Absent when it has none.
                      */
                     headline?: string;
+                    /**
+                     * The name to show for the example ad: its headline, otherwise creative_name with the platform’s date, hash, file extension and size left off.
+                     */
+                    display_name?: string;
                 };
                 /**
                  * Distinct pictures: creatives that share a picture count once.
