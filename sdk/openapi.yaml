@@ -83392,14 +83392,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -83407,6 +83407,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -85551,14 +85552,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -85566,6 +85567,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -87711,14 +87713,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -87726,6 +87728,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -88579,14 +88582,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -88594,6 +88597,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -90739,14 +90743,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -90754,6 +90758,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -92881,14 +92886,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -92896,6 +92901,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -95032,14 +95038,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -95047,6 +95053,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -97181,14 +97188,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -97196,6 +97203,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -99328,14 +99336,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -99343,6 +99351,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -100213,14 +100222,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -100228,6 +100237,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -101110,14 +101120,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -101125,6 +101135,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -103268,14 +103279,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -103283,6 +103294,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -104150,14 +104162,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -104165,6 +104177,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -105003,14 +105016,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -105018,6 +105031,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -107161,14 +107175,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -107176,6 +107190,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -108041,14 +108056,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -108056,6 +108071,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -110199,14 +110215,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -110214,6 +110230,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -112354,14 +112371,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -112369,6 +112386,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -114509,14 +114527,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -114524,6 +114542,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
@@ -116665,14 +116684,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page-text matches for query) or browse (app rows). seller:
-                        commitmentRecord. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
-                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck, creativeFit (filter.campaignId; format fit per product). Buyer
+                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
+                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
+                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
+                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status per
-                        value; mapping). inventory_source_item: adServerMetadata (app only).
+                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
+                        mapping). inventory_source_item: adServerMetadata (app only).
                       type: array
                       items:
                         type: string
@@ -116680,6 +116699,7 @@ paths:
                           - evidence_matches
                           - browse
                           - commitmentRecord
+                          - advertisingPolicies
                           - executionReadiness
                           - executionResources
                           - creativeFit
