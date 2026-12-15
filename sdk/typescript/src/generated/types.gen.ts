@@ -32791,7 +32791,7 @@ export type SaveConnectionData = {
          */
         selection?: {
             /**
-             * Account decision. REMOVE (sellerAccountIds only): a seller you added goes to DEFAULT, one Apostra added to ALWAYS_EXCLUDE.
+             * Account decision. ALWAYS_INCLUDE turns the seller on for every advertiser that fits its markets and channels, never one that does not; for one advertiser use advertiserActivation. REMOVE (sellerAccountIds only): a seller you added goes to DEFAULT, one Apostra added to ALWAYS_EXCLUDE.
              */
             decision: SaveConnectionRequestBuyerStorefrontSelectionDecision | 'REMOVE';
             /**
@@ -33151,7 +33151,7 @@ export type SaveConnectionRequestAdvertiserMappingLinkId = string;
 export type SaveConnectionRequestBuyerAdvertiserStorefrontActivationPreferenceDecision = 'DEFAULT' | 'ENABLED' | 'DISABLED';
 
 /**
- * Buyer-account override for one exact Storefront. DEFAULT removes the override.
+ * Buyer-account override for one exact Storefront. ALWAYS_INCLUDE turns it on for every current and future advertiser that fits its markets and channels, never one that does not. ALWAYS_EXCLUDE turns it off for every advertiser. DEFAULT removes the override.
  */
 export type SaveConnectionRequestBuyerStorefrontSelectionDecision = 'DEFAULT' | 'ALWAYS_INCLUDE' | 'ALWAYS_EXCLUDE';
 
