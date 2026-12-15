@@ -44951,10 +44951,11 @@ paths:
                   minLength: 1
                   maxLength: 253
                 tab:
-                  description: 'The tab to open on: brand (default), presence, results, places or creators.'
+                  description: 'The tab to open on: brand (default), agent (its chat agent), presence, results, places or creators.'
                   type: string
                   enum:
                     - brand
+                    - agent
                     - presence
                     - results
                     - places
@@ -45021,6 +45022,7 @@ paths:
                         type: string
                         enum:
                           - brand
+                          - agent
                           - presence
                           - results
                           - places

@@ -12862,8 +12862,8 @@ class OpenBrandStudioInput(TypedDict):
     '\n    The advertiser whose brand to open; resolve a name with search(kind: "advertiser") first.\n    '
     brand: NotRequired[str]
     '\n    Your own organization\'s brand, as its domain, instead of an advertiser\'s.\n    '
-    tab: NotRequired[Literal["brand", "presence", "results", "places", "creators"]]
-    '\n    The tab to open on: brand (default), presence, results, places or creators.\n    '
+    tab: NotRequired[Literal["brand", "agent", "presence", "results", "places", "creators"]]
+    '\n    The tab to open on: brand (default), agent (its chat agent), presence, results, places or creators.\n    '
     proposal: NotRequired[OpenBrandStudioInputProposal]
     '\n    A voice you propose, shown to confirm. Nothing is saved until they do.\n    '
     accountId: NotRequired[int | str]
@@ -12920,7 +12920,7 @@ class OpenBrandStudioRequestProposalVoiceDosItemSource(TypedDict):
 class OpenBrandStudioResult(TypedDict):
     advertiserId: str | None
     brand: str | None
-    tab: Literal["brand", "presence", "results", "places", "creators"]
+    tab: Literal["brand", "agent", "presence", "results", "places", "creators"]
     proposal: NotRequired[dict[str, JsonValue]]
 
 class OpenBuyerAgentsPageInput(TypedDict):
