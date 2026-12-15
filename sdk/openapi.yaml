@@ -61847,8 +61847,10 @@ paths:
                         - type: string
                           const: REMOVE
                       description: >-
-                        Account decision. REMOVE (sellerAccountIds only): a seller you added goes to DEFAULT, one
-                        Apostra added to ALWAYS_EXCLUDE.
+                        Account decision. ALWAYS_INCLUDE turns the seller on for every advertiser that fits its markets
+                        and channels, never one that does not; for one advertiser use advertiserActivation. REMOVE
+                        (sellerAccountIds only): a seller you added goes to DEFAULT, one Apostra added to
+                        ALWAYS_EXCLUDE.
                     sellerAccountIds:
                       description: Up to 100 sellers by Account id, instead of sellerAccountId. Each is answered alone.
                       $ref: '#/components/schemas/save_connection_request_SelectionSellerAccountIds'
@@ -149009,7 +149011,10 @@ components:
         - DEFAULT
         - ALWAYS_INCLUDE
         - ALWAYS_EXCLUDE
-      description: Buyer-account override for one exact Storefront. DEFAULT removes the override.
+      description: >-
+        Buyer-account override for one exact Storefront. ALWAYS_INCLUDE turns it on for every current and future
+        advertiser that fits its markets and channels, never one that does not. ALWAYS_EXCLUDE turns it off for every
+        advertiser. DEFAULT removes the override.
     save_connection_request_BuyerAdvertiserStorefrontActivationPreferenceDecision:
       type: string
       enum:

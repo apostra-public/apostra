@@ -20580,7 +20580,7 @@ class SaveConnectionInputOwnedLinkKindShowWithUrl(TypedDict):
 
 class SaveConnectionInputSelection(TypedDict):
     decision: SaveConnectionRequestBuyerStorefrontSelectionDecision | Literal["REMOVE"]
-    '\n    Account decision. REMOVE (sellerAccountIds only): a seller you added goes to DEFAULT, one Apostra added to ALWAYS_EXCLUDE.\n    '
+    '\n    Account decision. ALWAYS_INCLUDE turns the seller on for every advertiser that fits its markets and channels, never one that does not; for one advertiser use advertiserActivation. REMOVE (sellerAccountIds only): a seller you added goes to DEFAULT, one Apostra added to ALWAYS_EXCLUDE.\n    '
     sellerAccountIds: NotRequired[SaveConnectionRequestSelectionSellerAccountIds]
     '\n    Up to 100 sellers by Account id, instead of sellerAccountId. Each is answered alone.\n    '
 
