@@ -32629,6 +32629,30 @@ class SaveWholesaleProductInputFormatOptionsItem(TypedDict):
     '\n    Lower-case publisher catalog namespace for format_option_id. Omit for a product-local format.\n    '
     format_kind: Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]
     '\n    Canonical AdCP creative format kind.\n    '
+    applies_to_channels: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]]]
+    '\n    Subset of the product\'s channels this format applies to. Omit it and the format applies to every channel on the product.\n    '
+    canonical_formats_only: NotRequired[bool]
+    '\n    AdCP: this format has no v1 projection, so no v1 format_id is derived for it.\n    '
+    display_name: NotRequired[str]
+    '\n    The seller\'s own name for this format.\n    '
+    experimental: NotRequired[bool]
+    '\n    AdCP: this declaration may not work as declared. Buyers should preflight it.\n    '
+    format_shape: NotRequired[str]
+    '\n    AdCP: the recognized shape of a custom format.\n    '
+    sample_render_url: NotRequired[str]
+    '\n    Public HTTPS page showing a sample render of this format.\n    '
+    seller_preference: NotRequired[Literal["preferred", "accepted", "discouraged"]]
+    '\n    AdCP\'s soft routing hint within the product\'s accepted formats.\n    '
+    technical_requirements_complete: NotRequired[bool]
+    '\n    AdCP: the declaration states every technical creative constraint.\n    '
+    format_schema: NotRequired[JsonValue]
+    '\n    AdCP: URI and digest of a custom format\'s schema.\n    '
+    locale_policy: NotRequired[JsonValue]
+    '\n    AdCP: the seller\'s creative-locale constraint for this format.\n    '
+    macro_resolution_capabilities: NotRequired[JsonValue]
+    '\n    AdCP: the macros the ad server fills for this format. The ad server declares them; a read returns them.\n    '
+    tracker_execution_contract: NotRequired[JsonValue]
+    '\n    AdCP: the trackers this format accepts and initiates.\n    '
     params: dict[str, JsonValue]
     '\n    Canonical constraints, checked against the kind\'s AdCP params. Publisher formats must equal or narrow the catalog declaration.\n    '
 
