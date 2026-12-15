@@ -143,7 +143,6 @@ paths:
                               - public
                               - organization_private
                               - relationship_private
-                              - staff_private
                           maintenanceMode:
                             type: string
                             enum:
@@ -2392,7 +2391,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -4078,7 +4076,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -5632,7 +5629,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -7173,7 +7169,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -8715,7 +8710,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -10264,7 +10258,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -13229,7 +13222,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -14773,7 +14765,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -19167,7 +19158,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -20709,7 +20699,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -22257,7 +22246,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -23804,7 +23792,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -25351,7 +25338,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -26898,7 +26884,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -28445,7 +28430,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -32845,7 +32829,6 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
-                          - desk
                           - lifecycle
                           - capacity
                           - source_access
@@ -37761,7 +37744,7 @@ paths:
                           library:
                             description: >-
                               Up to 50 Live brand-folder items; search material by filter.brand for the rest in your
-                              account Library (Buyer search arrives with AI-19899).
+                              account Library.
                             type: object
                             properties:
                               items:
@@ -76875,12 +76858,12 @@ paths:
       operationId: save_prime_function
       summary: >-
         Propose, pause or resume a Prime function: a workspace .py file revision that runs on a schedule, an event or a
-        webhook, read-only. Only the account’s own agent proposes, in a turn a person started; an administrator reads
-        the code and approves it on our site.
+        webhook, read-only. The account’s own agent proposes, in a turn a person started; Apostra reviews the code
+        (findings on get), then an administrator approves it on our site.
       description: >-
         Propose, pause or resume a Prime function: a workspace .py file revision that runs on a schedule, an event or a
-        webhook, read-only. Only the account’s own agent proposes, in a turn a person started; an administrator reads
-        the code and approves it on our site.
+        webhook, read-only. The account’s own agent proposes, in a turn a person started; Apostra reviews the code
+        (findings on get), then an administrator approves it on our site.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -76926,7 +76909,8 @@ paths:
                 workspaceFileId:
                   description: >-
                     The workspace file (a .py file of at most 256 KB) the function runs: in its Project’s workspace, or
-                    the account’s when it has no Project. Required to propose.
+                    the account’s when it has no Project. One over 5,000 lines fails Apostra’s review. Required to
+                    propose.
                   type: string
                   pattern: ^wsf_[0-9a-f]{24}$
                 workspaceRevision:
@@ -84194,20 +84178,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -86366,20 +86336,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -89406,20 +89362,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -91568,20 +91510,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -93728,20 +93656,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -95887,20 +95801,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -98054,20 +97954,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -102000,20 +101886,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -105904,20 +105776,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -108954,20 +108812,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -111125,20 +110969,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -113293,20 +113123,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -115461,20 +115277,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -117630,20 +117432,6 @@ paths:
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
-                        deskKey:
-                          description: >-
-                            For kind project, Apostra staff only: keeps the Projects on this desk, by its product-map
-                            key. Not with noDesk. Lists and grouped counts both take it.
-                          type: string
-                          minLength: 1
-                          maxLength: 200
-                          pattern: ^[a-z0-9-]+(\/[a-z0-9-]+)*$
-                        noDesk:
-                          description: >-
-                            For kind project, Apostra staff only: true keeps the Projects on no desk. Not with deskKey.
-                            Lists and grouped counts both take it.
-                          type: boolean
-                          const: true
                         live:
                           description: >-
                             For kind session (RFP sessions): true for sessions seen live, false for those seen not live.
@@ -138459,17 +138247,6 @@ components:
                 - ui://agentic-api/developer-home/mcp-app.html
                 - ui://agentic-api/create-agent/mcp-app.html
                 - ui://agentic-api/claim-agent/mcp-app.html
-                - ui://agentic-api/buyer-account-admission/mcp-app.html
-                - ui://agentic-api/tars-org-supply-asks/mcp-app.html
-                - ui://agentic-api/tars-library-figure-review/mcp-app.html
-                - ui://agentic-api/tars-initiative-status/mcp-app.html
-                - ui://agentic-api/tars-run-rate/mcp-app.html
-                - ui://agentic-api/tars-meeting/mcp-app.html
-                - ui://agentic-api/tars-connections/mcp-app.html
-                - ui://agentic-api/tars-internal-library/mcp-app.html
-                - ui://agentic-api/tars-marketing-email-library/mcp-app.html
-                - ui://agentic-api/tars-approved-deck-modules/mcp-app.html
-                - ui://agentic-api/tars-marketing-email-operations/mcp-app.html
                 - ui://agentic-api/business-rules/mcp-app.html
                 - ui://agentic-api/demo-storefront/mcp-app.html
                 - ui://agentic-api/agent-source-credentials/mcp-app.html
@@ -159185,6 +158962,7 @@ components:
                 - script_unavailable
                 - script_changed
                 - declined
+                - review_failed
             - type: 'null'
         consecutiveFailures:
           type: integer
@@ -159218,6 +158996,10 @@ components:
           type: string
         updatedAt:
           type: string
+        review:
+          anyOf:
+            - $ref: '#/components/schemas/save_prime_function_success_PrimeFunctionReview'
+            - type: 'null'
       required:
         - id
         - accountId
@@ -159245,6 +159027,87 @@ components:
         - approvedAt
         - createdAt
         - updatedAt
+        - review
+      additionalProperties: false
+    save_prime_function_success_PrimeFunctionReview:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - pending
+            - passed
+            - failed
+        ruleSetVersion:
+          type: string
+        reviewedAt:
+          type:
+            - string
+            - 'null'
+        findings:
+          maxItems: 20
+          type: array
+          items:
+            $ref: '#/components/schemas/save_prime_function_success_PrimeFunctionReviewFinding'
+        usage:
+          $ref: '#/components/schemas/save_prime_function_success_PrimeFunctionReviewUsage'
+        ius:
+          anyOf:
+            - type: number
+              minimum: 0
+            - type: 'null'
+      required:
+        - status
+        - ruleSetVersion
+        - reviewedAt
+        - findings
+        - usage
+        - ius
+      additionalProperties: false
+    save_prime_function_success_PrimeFunctionReviewFinding:
+      type: object
+      properties:
+        severity:
+          type: string
+          enum:
+            - critical
+            - high
+            - medium
+            - low
+        category:
+          type: string
+          enum:
+            - security
+            - correctness
+            - operability
+            - privacy
+        line:
+          anyOf:
+            - type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+            - type: 'null'
+        message:
+          type: string
+      required:
+        - severity
+        - category
+        - line
+        - message
+      additionalProperties: false
+    save_prime_function_success_PrimeFunctionReviewUsage:
+      type: object
+      properties:
+        modelTokens:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        sandboxSeconds:
+          type: number
+          minimum: 0
+      required:
+        - modelTokens
+        - sandboxSeconds
       additionalProperties: false
     save_prime_function_success_AgentApproval:
       type: object

@@ -1255,14 +1255,14 @@ export class Apostra extends Transport {
   /** Write selling guidance. `active` turns Playbook prose and its optional seller note into proposed Lessons; the active Playbook is unchanged. `pricing` replaces facts. `discounts` sets or removes brand/operator rules. `limits` sets what your proposal agent may offer. Halves never roll back each other. Returns the data together with response headers and request ID. */
   savePlaybookWithResponse(input: SavePlaybookInput, options: WriteRequestOptions): Promise<ResponseDetails<SavePlaybookResult>> { return this.requestDetailed("save_playbook", input, options) }
   /**
-   * Propose, pause or resume a Prime function: a workspace .py file revision that runs on a schedule, an event or a webhook, read-only. Only the account’s own agent proposes, in a turn a person started; an administrator reads the code and approves it on our site.
+   * Propose, pause or resume a Prime function: a workspace .py file revision that runs on a schedule, an event or a webhook, read-only. The account’s own agent proposes, in a turn a person started; Apostra reviews the code (findings on get), then an administrator approves it on our site.
    *
    * @example
    * await client.savePrimeFunction(input, { idempotencyKey: 'stable-key' })
    */
   savePrimeFunction(input: SavePrimeFunctionInput, options: WriteRequestOptions): Promise<SavePrimeFunctionResult> { return this.request("save_prime_function", input, options) }
 
-  /** Propose, pause or resume a Prime function: a workspace .py file revision that runs on a schedule, an event or a webhook, read-only. Only the account’s own agent proposes, in a turn a person started; an administrator reads the code and approves it on our site. Returns the data together with response headers and request ID. */
+  /** Propose, pause or resume a Prime function: a workspace .py file revision that runs on a schedule, an event or a webhook, read-only. The account’s own agent proposes, in a turn a person started; Apostra reviews the code (findings on get), then an administrator approves it on our site. Returns the data together with response headers and request ID. */
   savePrimeFunctionWithResponse(input: SavePrimeFunctionInput, options: WriteRequestOptions): Promise<ResponseDetails<SavePrimeFunctionResult>> { return this.requestDetailed("save_prime_function", input, options) }
   /**
    * Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
