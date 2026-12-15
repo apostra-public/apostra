@@ -21418,6 +21418,8 @@ class SaveCreativeInput(TypedDict):
     '\n    AdCP industry IDs broadcast sellers require. Replaces the list.\n    '
     labels: NotRequired[list[SaveCreativeRequestLabelWriteEntry]]
     '\n    Replace labels per dimension; empty values clears.\n    '
+    provenance: NotRequired[SaveCreativeInputProvenanceValue | None]
+    '\n    How the creative was made: AdCP provenance. We forward your declaration; we do not verify it. Replaces any provenance from its Library assets. null clears it.\n    '
     labelSuggestions: NotRequired[SaveCreativeRequestLabelSuggestionChanges]
     '\n    Suggest theme tags; with creativeId and advertiserId, send alone.\n    '
     isArchived: NotRequired[bool]
@@ -21627,6 +21629,74 @@ class SaveCreativeInputPreviewBulkUpdateUpdateFormatOptionRefScopePublisher(Type
     format_option_id: str
     '\n    Canonical format option ID from the publisher catalog.\n    '
 
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaC2pa(TypedDict):
+    manifest_url: str
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaDisclosureJurisdictionsItem]]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveCreativeRequestProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveCreativeInputProvenanceValue(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaC2pa]
+    embedded_provenance: NotRequired[list[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaWatermarksItem]]
+    disclosure: NotRequired[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaDisclosure]
+    verification: NotRequired[list[SaveCreativeInputProvenanceDigitalSourceTypeDigitalCaptureAndDigitalCreationAndTrainedAlgorithmicMediaAndCompositeWithTrainedAlgorithmicMediaAndAlgorithmicMediaAndCompositeCaptureAndCompositeSyntheticAndHumanEditsAndDataDrivenMediaVerificationItem]]
+    ext: NotRequired[SaveCreativeRequestProvenanceExt]
+
 class SaveCreativeInputSocial(TypedDict):
     headline: NotRequired[str]
     '\n    Headline; slot headline.\n    '
@@ -21720,6 +21790,10 @@ SaveCreativeRequestPreviewBulkUpdateUpdateClickUrl: TypeAlias = str
 SaveCreativeRequestPreviewBulkUpdateUpdateFormatKind: TypeAlias = Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]
 
 SaveCreativeRequestPreviewBulkUpdateUpdateFormatParams: TypeAlias = dict[str, JsonValue]
+
+SaveCreativeRequestProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+SaveCreativeRequestProvenanceExt: TypeAlias = dict[str, JsonValue]
 
 class SaveCreativeRequestSaveCreativeAssetDraft(TypedDict):
     assetId: str
