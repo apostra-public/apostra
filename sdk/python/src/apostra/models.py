@@ -497,6 +497,8 @@ class GetDeliveryInput(TypedDict):
     '\n    Opaque nextCursor from the same query and limit.\n    '
     rollup: NotRequired[Literal["creative", "creative_name", "tag", "project", "seller", "format"]]
     '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, Project, seller or creative format, across all buys (answer.rollup).\n    '
+    over_time: NotRequired[GetDeliveryInputOverTime]
+    '\n    With rollup tag: answer one theme, each value’s creatives and spend by period (by_period).\n    '
     sort: NotRequired[GetDeliveryInputSort]
     '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).\n    '
     reporting_dimensions: NotRequired[GetDeliveryInputReportingDimensions]
@@ -529,6 +531,12 @@ class GetDeliveryInputFilters(TypedDict):
     '\n    With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.\n    '
     relaunch: NotRequired[Literal[True]]
     '\n    With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.\n    '
+
+class GetDeliveryInputOverTime(TypedDict):
+    theme: Literal["format", "people", "labels", "video_length", "shape", "call_to_action", "main_colour", "text_amount"]
+    '\n    The one theme to answer.\n    '
+    granularity: Literal["day", "week"]
+    '\n    day, or week (Monday first). At most 110 periods.\n    '
 
 class GetDeliveryInputRange(TypedDict):
     startDate: NotRequired[str]
@@ -1831,9 +1839,18 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem(Type
     clusters: float
     '\n    Distinct pictures: creatives that share a picture count once.\n    '
     spend: float
+    by_period: NotRequired[list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemByPeriodItem]]
+    '\n    With over_time: this value’s creatives and spend in each period it delivered in, oldest first. A period with none has no entry. Chart these as sent.\n    '
     figures: GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFigures
     '\n    Empty for a thin value; a figure with too few events is absent.\n    '
     thin: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemThin]
+
+class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemByPeriodItem(TypedDict):
+    period_start: str
+    '\n    YYYY-MM-DD: the day, or the Monday of the week, cut by the range.\n    '
+    creatives: float
+    '\n    Creatives of this value with stored spend above zero in the period.\n    '
+    spend: float
 
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFigures(TypedDict):
     roas: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas]
