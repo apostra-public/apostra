@@ -30792,9 +30792,9 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
          */
         question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | null;
         /**
-         * waiting, replied, accepted (bought from), closed, or not_sent (never sent the brief). Null if left out.
+         * waiting, replied, accepted (bought from), closed, not_sent (never sent the brief), or declined (the seller refused the RFP). Null if left out.
          */
-        stage: 'waiting' | 'replied' | 'accepted' | 'closed' | 'not_sent' | null;
+        stage: 'waiting' | 'replied' | 'accepted' | 'closed' | 'not_sent' | 'declined' | null;
         /**
          * When this seller last moved.
          */
@@ -30892,6 +30892,7 @@ export type SaveBuyerRfpSuccessBuyerRfpSellerCounts = {
     accepted: number;
     closed: number;
     notSent: number;
+    declined: number;
     notAsked: number;
 };
 

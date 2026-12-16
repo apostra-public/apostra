@@ -19236,6 +19236,7 @@ class SaveBuyerRfpSuccessBuyerRfpSellerCounts(TypedDict):
     accepted: int
     closed: int
     notSent: int
+    declined: int
     notAsked: int
 
 class SaveBuyerRfpSuccessBuyerRfpSellerQuestion(TypedDict):
@@ -19265,8 +19266,8 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     '\n    The round result; its status describes the seller’s answer, not the opportunity.\n    '
     question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | None
     '\n    Latest seller question; answer with save_buyer_rfp answer.\n    '
-    stage: Literal["waiting", "replied", "accepted", "closed", "not_sent"] | None
-    '\n    waiting, replied, accepted (bought from), closed, or not_sent (never sent the brief). Null if left out.\n    '
+    stage: Literal["waiting", "replied", "accepted", "closed", "not_sent", "declined"] | None
+    '\n    waiting, replied, accepted (bought from), closed, not_sent (never sent the brief), or declined (the seller refused the RFP). Null if left out.\n    '
     updatedAt: str
     '\n    When this seller last moved.\n    '
     closeNotice: SaveBuyerRfpSuccessBuyerRfpSellersItemCloseNoticeValue | None
