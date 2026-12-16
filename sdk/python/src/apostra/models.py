@@ -16861,7 +16861,7 @@ class SaveBillingInput(TypedDict):
     terms: NotRequired[SaveBillingInputTerms]
     '\n    Accept Terms.\n    '
     paymentTerms: NotRequired[Literal["net_15", "net_30", "net_45", "net_60", "net_90"]]
-    '\n    Terms to ask sellers for: net_15, net_30, net_45, net_60, or net_90. Recommend net_60, which sellers accept without review, and confirm with the buyer. Returns approval_required. Send alone.\n    '
+    '\n    Terms to ask sellers for: net_15, net_30, net_45, net_60, or net_90. By default sellers approve net_60 or shorter without review. Send only the term the buyer chose; never recommend one. Returns approval_required. Send alone.\n    '
     idempotencyKey: NotRequired[str]
     '\n    Key for paymentTerms (optional), paymentMethod and payNow (required); repeat it to read the outcome. A rejected, expired or failed approval needs a new key.\n    '
     plan: NotRequired[SaveBillingRequestSaveBillingPlan]
@@ -19277,6 +19277,8 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     '\n    This seller’s proposals on the RFP as one thread, oldest first.\n    '
     proposalsTruncated: bool
     '\n    True when the seller has more proposals than listed.\n    '
+    availableActions: list[Literal["revise"]]
+    '\n    What you can do with this seller now. revise: refine_proposals revise will try it; the seller may still decline.\n    '
 
 class SaveBuyerRfpSuccessBuyerRfpSellersItemCloseNoticeValue(TypedDict):
     status: Literal["sent", "not_told", "unconfirmed"]
