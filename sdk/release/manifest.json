@@ -2618,6 +2618,8 @@
       "SaveAccountResultActionPreviewBlockers": "object",
       "SaveAccountResultActionPreviewBlockersCampaignsItem": "object",
       "SaveAccountResultActionPreviewBlockersMediaBuysItem": "object",
+      "SaveAccountResultActionPreviewBlockersStorefrontsItem": "object",
+      "SaveAccountResultActionPreviewBlockersStorefrontsItemSourcesItem": "object",
       "SaveAccountResultActionSaved": "object",
       "SaveAccountResultActionUnchanged": "object",
       "SaveAccountResultObject": "other",

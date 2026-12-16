@@ -14622,11 +14622,13 @@ class SaveAccountResultActionPreview(TypedDict):
     blockerReason: NotRequired[str | None]
     campaignBlockers: NotRequired[int]
     mediaBuyBlockers: NotRequired[int]
+    storefrontBlockers: NotRequired[int]
     blockers: NotRequired[SaveAccountResultActionPreviewBlockers]
 
 class SaveAccountResultActionPreviewBlockers(TypedDict):
     campaigns: list[SaveAccountResultActionPreviewBlockersCampaignsItem]
     mediaBuys: list[SaveAccountResultActionPreviewBlockersMediaBuysItem]
+    storefronts: list[SaveAccountResultActionPreviewBlockersStorefrontsItem]
     truncated: bool
 
 class SaveAccountResultActionPreviewBlockersCampaignsItem(TypedDict):
@@ -14639,6 +14641,17 @@ class SaveAccountResultActionPreviewBlockersMediaBuysItem(TypedDict):
     name: str
     status: str
     campaignId: str | None
+
+class SaveAccountResultActionPreviewBlockersStorefrontsItem(TypedDict):
+    name: str
+    sources: list[SaveAccountResultActionPreviewBlockersStorefrontsItemSourcesItem]
+    sellerAccountId: NotRequired[int]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+
+class SaveAccountResultActionPreviewBlockersStorefrontsItemSourcesItem(TypedDict):
+    sourceId: str
+    name: str
+    status: str
 
 class SaveAccountResultActionSaved(TypedDict):
     action: Literal["saved"]
