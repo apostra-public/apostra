@@ -24100,6 +24100,32 @@ export type SaveAdvertiserData = {
             stated?: SaveAdvertiserRequestAdvertiserBrandProfileStated | null;
         };
         /**
+         * The advertiser's own groupings of its ads, each an AdCP creative feature: a closed question asked of every picture, a yes or no or a short list of answers; description is the question and what each answer means. Replaces the whole list; at most 8 being checked or ready. Each is checked automatically before its results show. Save in its own call with advertiserId. Needs creative tagging.
+         */
+        creativeFeatures?: Array<{
+            /**
+             * AdCP creative feature: feature_id, type, categories, description.
+             */
+            definition: {
+                /**
+                 * Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It cannot repeat a generic tag.
+                 */
+                feature_id: string;
+                /**
+                 * "binary" for a yes or no, "categorical" for one of a closed list.
+                 */
+                type: 'binary' | 'categorical';
+                /**
+                 * Categorical only: two to 32 answers, each once. Say what each means in description.
+                 */
+                categories?: Array<string>;
+                /**
+                 * The question asked of each picture, and what each answer means.
+                 */
+                description: string;
+            };
+        }>;
+        /**
          * Domain to resolve to a brand card preview. Set this alone — no other fields.
          */
         resolveBrand?: string;
@@ -25071,40 +25097,44 @@ export type SaveAdvertiserResponses = {
             };
         } | {
             advertiser: SaveAdvertiserSuccessAdvertiser;
+            creativeFeatures?: SaveAdvertiserSuccessCreativeFeatures;
             creativeResync?: SaveAdvertiserSuccessCreativeResync;
             currencyDefaulted?: SaveAdvertiserSuccessCurrencyDefaulted;
             timezoneDefaulted?: SaveAdvertiserSuccessTimezoneDefaulted;
             brandUnverified?: SaveAdvertiserSuccessBrandUnverified;
             receipt?: SaveAdvertiserSuccessReceipt;
             action: 'created';
-            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'created' | undefined;
+            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeFeatures | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'created' | undefined;
         } | {
             advertiser: SaveAdvertiserSuccessAdvertiser;
+            creativeFeatures?: SaveAdvertiserSuccessCreativeFeatures;
             creativeResync?: SaveAdvertiserSuccessCreativeResync;
             currencyDefaulted?: SaveAdvertiserSuccessCurrencyDefaulted;
             timezoneDefaulted?: SaveAdvertiserSuccessTimezoneDefaulted;
             brandUnverified?: SaveAdvertiserSuccessBrandUnverified;
             receipt?: SaveAdvertiserSuccessReceipt;
             action: 'updated';
-            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'updated' | undefined;
+            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeFeatures | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'updated' | undefined;
         } | {
             advertiser: SaveAdvertiserSuccessAdvertiser;
+            creativeFeatures?: SaveAdvertiserSuccessCreativeFeatures;
             creativeResync?: SaveAdvertiserSuccessCreativeResync;
             currencyDefaulted?: SaveAdvertiserSuccessCurrencyDefaulted;
             timezoneDefaulted?: SaveAdvertiserSuccessTimezoneDefaulted;
             brandUnverified?: SaveAdvertiserSuccessBrandUnverified;
             receipt?: SaveAdvertiserSuccessReceipt;
             action: 'unchanged';
-            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'unchanged' | undefined;
+            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeFeatures | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'unchanged' | undefined;
         } | {
             advertiser: SaveAdvertiserSuccessAdvertiser;
+            creativeFeatures?: SaveAdvertiserSuccessCreativeFeatures;
             creativeResync?: SaveAdvertiserSuccessCreativeResync;
             currencyDefaulted?: SaveAdvertiserSuccessCurrencyDefaulted;
             timezoneDefaulted?: SaveAdvertiserSuccessTimezoneDefaulted;
             brandUnverified?: SaveAdvertiserSuccessBrandUnverified;
             receipt?: SaveAdvertiserSuccessReceipt;
             action: 'restored';
-            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'restored' | undefined;
+            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeFeatures | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'restored' | undefined;
         } | {
             advertiserIds: SaveAdvertiserSuccessAdvertiserIds;
             results: SaveAdvertiserSuccessResults;
@@ -25309,6 +25339,29 @@ export type SaveAdvertiserSuccessAgentApprovalRequired = {
 };
 
 export type SaveAdvertiserSuccessBrandUnverified = boolean;
+
+export type SaveAdvertiserSuccessCreativeFeatures = Array<{
+    definition: {
+        /**
+         * Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It cannot repeat a generic tag.
+         */
+        feature_id: string;
+        /**
+         * "binary" for a yes or no, "categorical" for one of a closed list.
+         */
+        type: 'binary' | 'categorical';
+        /**
+         * Categorical only: two to 32 answers, each once. Say what each means in description.
+         */
+        categories?: Array<string>;
+        /**
+         * The question asked of each picture, and what each answer means.
+         */
+        description: string;
+    };
+    state: 'checking' | 'ready' | 'not_reliable';
+    stateReason: string | null;
+}>;
 
 export type SaveAdvertiserSuccessCreativeResync = {
     creativeCount: number;

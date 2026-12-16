@@ -14949,6 +14949,8 @@ class SaveAdvertiserInput(TypedDict):
     '\n    Sync the library to connected sellers that take creatives without a buy; false withdraws.\n    '
     brandProfile: NotRequired[SaveAdvertiserInputBrandProfile]
     '\n    Advertiser-stated brand kit, voice rules, banned terms, disclaimers and pages. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values; `stated.statedAbsence` records that the advertiser confirmed it has no kit, voice or disclaimers.\n    '
+    creativeFeatures: NotRequired[list[SaveAdvertiserInputCreativeFeaturesItem]]
+    '\n    The advertiser\'s own groupings of its ads, each an AdCP creative feature: a closed question asked of every picture, a yes or no or a short list of answers; description is the question and what each answer means. Replaces the whole list; at most 8 being checked or ready. Each is checked automatically before its results show. Save in its own call with advertiserId. Needs creative tagging.\n    '
     resolveBrand: NotRequired[str]
     '\n    Domain to resolve to a brand card preview. Set this alone — no other fields.\n    '
     assignAccount: NotRequired[SaveAdvertiserInputAssignAccount]
@@ -14991,6 +14993,20 @@ class SaveAdvertiserInputBrandProfilePendingDifferencesItem(TypedDict):
     '\n    Whether either value was shortened to fit the saved size limit.\n    '
     originalBytes: NotRequired[int]
     '\n    Combined byte size of the values before they were shortened.\n    '
+
+class SaveAdvertiserInputCreativeFeaturesItem(TypedDict):
+    definition: SaveAdvertiserInputCreativeFeaturesItemDefinition
+    '\n    AdCP creative feature: feature_id, type, categories, description.\n    '
+
+class SaveAdvertiserInputCreativeFeaturesItemDefinition(TypedDict):
+    feature_id: str
+    '\n    Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It cannot repeat a generic tag.\n    '
+    type: Literal["binary", "categorical"]
+    '\n    "binary" for a yes or no, "categorical" for one of a closed list.\n    '
+    categories: NotRequired[list[str]]
+    '\n    Categorical only: two to 32 answers, each once. Say what each means in description.\n    '
+    description: str
+    '\n    The question asked of each picture, and what each answer means.\n    '
 
 class SaveAdvertiserInputFootprintProposal(TypedDict):
     brandCountries: SaveAdvertiserRequestFootprintProposalBrandCountries
@@ -15492,6 +15508,7 @@ class SaveAdvertiserResultActionBulkRestored(TypedDict):
 
 class SaveAdvertiserResultActionCreated(TypedDict):
     advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
     creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
     currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
     timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
@@ -15552,6 +15569,7 @@ class SaveAdvertiserResultActionReportingBucketUpdated(TypedDict):
 
 class SaveAdvertiserResultActionRestored(TypedDict):
     advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
     creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
     currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
     timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
@@ -15561,6 +15579,7 @@ class SaveAdvertiserResultActionRestored(TypedDict):
 
 class SaveAdvertiserResultActionUnchanged(TypedDict):
     advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
     creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
     currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
     timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
@@ -15570,6 +15589,7 @@ class SaveAdvertiserResultActionUnchanged(TypedDict):
 
 class SaveAdvertiserResultActionUpdated(TypedDict):
     advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
     creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
     currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
     timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
@@ -15675,6 +15695,23 @@ class SaveAdvertiserSuccessAgentApprovalRequiredApproversItem(TypedDict):
     email: str | None
 
 SaveAdvertiserSuccessBrandUnverified: TypeAlias = bool
+
+class SaveAdvertiserSuccessCreativeFeaturesItem(TypedDict):
+    definition: SaveAdvertiserSuccessCreativeFeaturesItemDefinition
+    state: Literal["checking", "ready", "not_reliable"]
+    stateReason: str | None
+
+SaveAdvertiserSuccessCreativeFeatures: TypeAlias = "list[SaveAdvertiserSuccessCreativeFeaturesItem]"
+
+class SaveAdvertiserSuccessCreativeFeaturesItemDefinition(TypedDict):
+    feature_id: str
+    '\n    Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It cannot repeat a generic tag.\n    '
+    type: Literal["binary", "categorical"]
+    '\n    "binary" for a yes or no, "categorical" for one of a closed list.\n    '
+    categories: NotRequired[list[str]]
+    '\n    Categorical only: two to 32 answers, each once. Say what each means in description.\n    '
+    description: str
+    '\n    The question asked of each picture, and what each answer means.\n    '
 
 class SaveAdvertiserSuccessCreativeResync(TypedDict):
     creativeCount: int
