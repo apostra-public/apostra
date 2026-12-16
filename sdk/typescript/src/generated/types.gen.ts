@@ -24412,7 +24412,7 @@ export type SaveAdvertiserData = {
          */
         primaryCurrency?: string;
         /**
-         * ISO 3166-1 alpha-2 brand-market countries; empty = all countries for seller matching.
+         * ISO 3166-1 alpha-2 brand-market countries; [] = all countries. Required to create: a create without it is refused, never saved as all.
          */
         brandCountries?: SaveAdvertiserRequestBrandCountries;
         /**
@@ -24420,7 +24420,7 @@ export type SaveAdvertiserData = {
          */
         preferredTimezone?: string;
         /**
-         * Replacement AdCP channel preferences; empty = all channels for seller matching.
+         * AdCP channel preferences; [] = all channels. Required to create: a create without it is refused. On update, replaces them.
          */
         channels?: SaveAdvertiserRequestChannels;
         /**

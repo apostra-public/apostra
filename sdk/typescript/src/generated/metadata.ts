@@ -1060,7 +1060,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Save advertiser/mappings. privateNotes: owning Buyer only. Confirm markets/channels (footprintProposal); needs_input=ask; never recreate for currency. identityContract:confirmed-v1; preview resolveBrand; read advertiser.brandRef. Unknown brand: ask website, brandName; register unverified AAO entry."
+    "summary": "Save advertiser/mappings. privateNotes: owning Buyer only. Create needs brandCountries+channels ([]=all); needs_input=ask; never recreate for currency. identityContract:confirmed-v1; preview resolveBrand; read advertiser.brandRef. Unknown brand: ask website, brandName; register unverified AAO entry."
   },
   "save_advertiser_access": {
     "path": "/tools/save_advertiser_access",
