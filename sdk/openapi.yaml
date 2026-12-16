@@ -52524,11 +52524,11 @@ paths:
     post:
       operationId: save_advertiser
       summary: >-
-        Save advertiser/mappings. privateNotes: owning Buyer only. Confirm markets/channels (footprintProposal);
+        Save advertiser/mappings. privateNotes: owning Buyer only. Create needs brandCountries+channels ([]=all);
         needs_input=ask; never recreate for currency. identityContract:confirmed-v1; preview resolveBrand; read
         advertiser.brandRef. Unknown brand: ask website, brandName; register unverified AAO entry.
       description: >-
-        Save advertiser/mappings. privateNotes: owning Buyer only. Confirm markets/channels (footprintProposal);
+        Save advertiser/mappings. privateNotes: owning Buyer only. Create needs brandCountries+channels ([]=all);
         needs_input=ask; never recreate for currency. identityContract:confirmed-v1; preview resolveBrand; read
         advertiser.brandRef. Unknown brand: ask website, brandName; register unverified AAO entry.
       security:
@@ -52612,7 +52612,9 @@ paths:
                   maxLength: 3
                   pattern: ^[A-Za-z]{3}$
                 brandCountries:
-                  description: ISO 3166-1 alpha-2 brand-market countries; empty = all countries for seller matching.
+                  description: >-
+                    ISO 3166-1 alpha-2 brand-market countries; [] = all countries. Required to create: a create without
+                    it is refused, never saved as all.
                   $ref: '#/components/schemas/save_advertiser_request_BrandCountries'
                   type: array
                 preferredTimezone:
@@ -52622,7 +52624,9 @@ paths:
                   maxLength: 64
                   example: Europe/Amsterdam
                 channels:
-                  description: Replacement AdCP channel preferences; empty = all channels for seller matching.
+                  description: >-
+                    AdCP channel preferences; [] = all channels. Required to create: a create without it is refused. On
+                    update, replaces them.
                   $ref: '#/components/schemas/save_advertiser_request_Channels'
                   type: array
                 footprintProposal:

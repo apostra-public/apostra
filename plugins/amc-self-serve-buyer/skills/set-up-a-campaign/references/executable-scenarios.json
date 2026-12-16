@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "contract": "deterministic-v3-tool-v1",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.31.0",
+  "skillVersion": "1.32.0",
   "endpoint": "/mcp/v3",
   "modelPolicy": "deterministic-no-model",
   "analytics": {
@@ -46,13 +46,13 @@
         {
           "name": "advertiserName",
           "source": "server_template",
-          "template": "Interchange-skill-canary-{serverRunId}",
+          "template": "Apostra-skill-canary-{serverRunId}",
           "maxLength": 200
         },
         {
           "name": "createIdempotencyKey",
           "source": "server_template",
-          "template": "set-up-a-campaign-1.31.0-{serverRunId}",
+          "template": "set-up-a-campaign-1.32.0-{serverRunId}",
           "maxLength": 255
         },
         {
@@ -113,6 +113,14 @@
               "source": "run_input",
               "name": "primaryCurrency"
             },
+            "brandCountries": {
+              "source": "literal",
+              "value": []
+            },
+            "channels": {
+              "source": "literal",
+              "value": []
+            },
             "sandbox": {
               "source": "literal",
               "value": true
@@ -159,6 +167,8 @@
                 "name",
                 "brand",
                 "primaryCurrency",
+                "brandCountries",
+                "channels",
                 "sandbox",
                 "idempotencyKey"
               ],

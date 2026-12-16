@@ -15448,11 +15448,11 @@ class SaveAdvertiserInput(TypedDict):
     primaryCurrency: NotRequired[str]
     '\n    ISO 4217, e.g. "EUR". Optional on create; defaults to brandCountries currency, else "USD". Update to change.\n    '
     brandCountries: NotRequired[SaveAdvertiserRequestBrandCountries]
-    '\n    ISO 3166-1 alpha-2 brand-market countries; empty = all countries for seller matching.\n    '
+    '\n    ISO 3166-1 alpha-2 brand-market countries; [] = all countries. Required to create: a create without it is refused, never saved as all.\n    '
     preferredTimezone: NotRequired[str]
     '\n    IANA reporting timezone; defaults to brandCountries zone or UTC.\n    '
     channels: NotRequired[SaveAdvertiserRequestChannels]
-    '\n    Replacement AdCP channel preferences; empty = all channels for seller matching.\n    '
+    '\n    AdCP channel preferences; [] = all channels. Required to create: a create without it is refused. On update, replaces them.\n    '
     footprintProposal: NotRequired[SaveAdvertiserInputFootprintProposal]
     '\n    Before creating an advertiser, or setting markets/channels on one that has none, propose the countries and channels the brand likely needs from what you know of it, show them to the buyer, and wait for their answer (All countries / All channels is valid). Send the answer in brandCountries/channels and your proposal here; it is kept as evidence and never changes what is saved.\n    '
     sandbox: NotRequired[bool]
