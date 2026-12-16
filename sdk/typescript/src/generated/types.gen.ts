@@ -12129,6 +12129,29 @@ export type GetResponses = {
             outcome: 'object';
             kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'project' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
             object: {
+                /**
+                 * The seller’s AdCP insertion order, as returned at finalize; absent until one is returned.
+                 */
+                insertionOrder?: {
+                    io_id: string;
+                    terms?: {
+                        advertiser?: string;
+                        publisher?: string;
+                        total_budget?: {
+                            amount: number;
+                            currency: string;
+                            [key: string]: unknown;
+                        };
+                        flight_start?: string;
+                        flight_end?: string;
+                        payment_terms?: 'net_30' | 'net_60' | 'net_90' | 'prepaid' | 'due_on_receipt';
+                        [key: string]: unknown;
+                    };
+                    terms_url?: string;
+                    signing_url?: string;
+                    requires_signature: boolean;
+                    [key: string]: unknown;
+                };
                 advertiserId?: string;
                 options?: Array<{
                     optionId: string;
