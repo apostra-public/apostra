@@ -38360,6 +38360,32 @@ paths:
                     - project
                     - seller
                     - format
+                over_time:
+                  description: 'With rollup tag: answer one theme, each value’s creatives and spend by period (by_period).'
+                  type: object
+                  properties:
+                    theme:
+                      type: string
+                      enum:
+                        - format
+                        - people
+                        - labels
+                        - video_length
+                        - shape
+                        - call_to_action
+                        - main_colour
+                        - text_amount
+                      description: The one theme to answer.
+                    granularity:
+                      type: string
+                      enum:
+                        - day
+                        - week
+                      description: day, or week (Monday first). At most 110 periods.
+                  required:
+                    - theme
+                    - granularity
+                  additionalProperties: false
                 sort:
                   description: >-
                     With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and
@@ -136045,6 +136071,27 @@ components:
                             description: 'Distinct pictures: creatives that share a picture count once.'
                           spend:
                             type: number
+                          by_period:
+                            description: >-
+                              With over_time: this value’s creatives and spend in each period it delivered in, oldest
+                              first. A period with none has no entry. Chart these as sent.
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                period_start:
+                                  type: string
+                                  description: 'YYYY-MM-DD: the day, or the Monday of the week, cut by the range.'
+                                creatives:
+                                  type: number
+                                  description: Creatives of this value with stored spend above zero in the period.
+                                spend:
+                                  type: number
+                              required:
+                                - period_start
+                                - creatives
+                                - spend
+                              additionalProperties: false
                           figures:
                             type: object
                             properties:

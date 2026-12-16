@@ -7925,6 +7925,19 @@ export type GetDeliveryData = {
          */
         rollup?: 'creative' | 'creative_name' | 'tag' | 'project' | 'seller' | 'format';
         /**
+         * With rollup tag: answer one theme, each value’s creatives and spend by period (by_period).
+         */
+        over_time?: {
+            /**
+             * The one theme to answer.
+             */
+            theme: 'format' | 'people' | 'labels' | 'video_length' | 'shape' | 'call_to_action' | 'main_colour' | 'text_amount';
+            /**
+             * day, or week (Monday first). At most 110 periods.
+             */
+            granularity: 'day' | 'week';
+        };
+        /**
          * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).
          */
         sort?: {
@@ -9650,6 +9663,20 @@ export type GetDeliverySuccessCreativeTagRollup = {
                  */
                 clusters: number;
                 spend: number;
+                /**
+                 * With over_time: this value’s creatives and spend in each period it delivered in, oldest first. A period with none has no entry. Chart these as sent.
+                 */
+                by_period?: Array<{
+                    /**
+                     * YYYY-MM-DD: the day, or the Monday of the week, cut by the range.
+                     */
+                    period_start: string;
+                    /**
+                     * Creatives of this value with stored spend above zero in the period.
+                     */
+                    creatives: number;
+                    spend: number;
+                }>;
                 /**
                  * Empty for a thin value; a figure with too few events is absent.
                  */
