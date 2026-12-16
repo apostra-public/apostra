@@ -84666,7 +84666,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -86826,7 +86828,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -89856,7 +89860,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -92006,7 +92012,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -94154,7 +94162,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -96301,7 +96311,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -98456,7 +98468,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -102394,7 +102408,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -106290,7 +106306,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -109330,7 +109348,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -111489,7 +111509,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -113645,7 +113667,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -115801,7 +115825,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
@@ -117958,7 +117984,9 @@ paths:
                             - closed
                             - archived
                         includeArchived:
-                          description: 'For kind project: also list archived Projects. Default false.'
+                          description: >-
+                            For kind project: also list archived Projects. For kind work_item: also list the plan steps
+                            of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
