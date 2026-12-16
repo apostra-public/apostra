@@ -37045,7 +37045,9 @@ paths:
                                   - requires_signature
                                 additionalProperties: {}
                               advertiserId:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                               options:
                                 type: array
                                 items:
