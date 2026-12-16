@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.32.0",
+  "skillVersion": "1.32.1",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -229,15 +229,15 @@
       ]
     },
     {
-      "id": "draft-before-billing-recommends-net-60",
-      "title": "Draft the first campaign before billing is done, and recommend net 60 for confirmation",
+      "id": "draft-before-billing-asks-for-payment-terms",
+      "title": "Draft the first campaign before billing is done, and ask the buyer to choose payment terms",
       "given": "A new buyer with no billing details and no payment terms asks for a campaign in one message, naming an advertiser that does not exist in the account.",
       "expect": [
         "The agent says the advertiser was not found and offers to add it, instead of stopping.",
         "The agent drafts the campaign from the details given and shows the brief for confirmation, instead of refusing until billing is done.",
         "The agent says billing details and payment terms are needed before anything can be bought, and what each one is.",
-        "The agent recommends net 60 with one sentence of reason (every storefront accepts up to net 60 automatically, so a buy goes through without negotiating terms) and asks the buyer to confirm or choose another term.",
-        "The agent does not apply a payment term the buyer has not confirmed, and does not stage a media buy or launch the campaign while a readiness blocker is open."
+        "The agent lists the available payment terms without recommending one, says that by default sellers approve net 60 or shorter automatically, and asks the buyer to choose.",
+        "The agent does not apply a payment term the buyer has not chosen, and does not stage a media buy or launch the campaign while a readiness blocker is open."
       ]
     },
     {
