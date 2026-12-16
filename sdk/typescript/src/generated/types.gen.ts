@@ -34166,7 +34166,7 @@ export type SaveCreativeAssetData = {
          */
         advertiserId: string;
         /**
-         * One entry per asset or declared set, at most 50 entries and 100 assets in all; all are saved or none. Each replaces the rights of every asset it names.
+         * One entry per asset or declared set, with rights, a kind or both; at most 50 entries and 100 assets in all. Rights are saved all or none, and so are kinds. Rights replace those of every asset the entry names.
          */
         items: Array<{
             /**
@@ -34180,7 +34180,7 @@ export type SaveCreativeAssetData = {
             /**
              * AdCP rights entries, one for each party the rights come from: the copyright holder, and each person pictured. Replaces the asset’s rights.
              */
-            rights: Array<{
+            rights?: Array<{
                 uses: Array<'likeness' | 'voice' | 'name' | 'endorsement' | 'motion_capture' | 'signature' | 'catchphrase' | 'sync' | 'background_music' | 'editorial' | 'commercial' | 'ai_generated_image'>;
                 valid_from?: string;
                 valid_until?: string;
@@ -34309,9 +34309,13 @@ export type SaveCreativeAssetData = {
                 ext?: SaveCreativeAssetRequestItemsItemProvenanceExt;
                 [key: string]: unknown;
             };
+            /**
+             * What the asset is, as a person confirms it; null clears it. Not with confirm. A kind that lets generation change a protected asset waits for an administrator’s approval, in a call of its own.
+             */
+            kind?: 'product' | 'logo' | 'background' | 'reference' | 'copy' | 'audio' | 'video' | 'finished_creative' | null;
         }>;
         /**
-         * true asks a person to confirm the rights on Apostra’s approval page and returns approval_required with its link. Needs idempotencyKey. Only that confirmation makes the rights count.
+         * true asks a person to confirm the rights on Apostra’s approval page and returns approval_required with its link. Needs idempotencyKey, and rights on every entry. Only that confirmation makes the rights count.
          */
         confirm?: boolean;
         /**
@@ -34503,16 +34507,32 @@ export type SaveCreativeAssetSuccessAgentApprovalRequired = {
     }>;
 };
 
+export type SaveCreativeAssetSuccessCreativeAssetKind = {
+    /**
+     * What a model suggests the asset is. It changes nothing until a person confirms a kind.
+     */
+    suggested: SaveCreativeAssetSuccessCreativeAssetKindSuggested | null;
+    /**
+     * What a person confirmed the asset is, for its current bytes. Asset rules read this before the role the asset plays in a session.
+     */
+    confirmed: SaveCreativeAssetSuccessCreativeAssetKindConfirmed | null;
+};
+
+export type SaveCreativeAssetSuccessCreativeAssetKindConfirmed = 'product' | 'logo' | 'background' | 'reference' | 'copy' | 'audio' | 'video' | 'finished_creative';
+
+export type SaveCreativeAssetSuccessCreativeAssetKindSuggested = 'product' | 'logo' | 'background' | 'reference' | 'copy' | 'audio' | 'video' | 'finished_creative';
+
 export type SaveCreativeAssetSuccessSaveCreativeAssetRecorded = {
     action: 'recorded';
     items: Array<{
         assetId: string;
-        rightsState: 'pending_confirmation' | 'confirmed' | 'rejected' | 'paused' | 'revoked';
-        rights: Array<{
+        rightsState?: 'pending_confirmation' | 'confirmed' | 'rejected' | 'paused' | 'revoked';
+        rights?: Array<{
             rights_id: string;
             approval_status?: 'pending' | 'approved' | 'rejected';
             [key: string]: unknown;
         }>;
+        kind?: SaveCreativeAssetSuccessCreativeAssetKind;
     }>;
 };
 
