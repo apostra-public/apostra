@@ -9288,7 +9288,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
      */
     display_name?: string;
     /**
-     * A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own.
+     * A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own. A package row: the buyer’s reference, else the platform’s name for the ad set, else its id.
      */
     label?: string;
     /**

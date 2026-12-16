@@ -1545,7 +1545,7 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     display_name: NotRequired[str]
     '\n    The name to show for the ad: its first headline, otherwise creative_name with the platform’s date, hash, file extension and size left off. Name the ad by this, with creative_name in brackets so a person can find it in the platform.\n    '
     label: NotRequired[str]
-    '\n    A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own.\n    '
+    '\n    A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own. A package row: the buyer’s reference, else the platform’s name for the ad set, else its id.\n    '
     creative_ids: list[str]
     '\n    Distinct ids, at most 20; creative_count is exact, so two storefronts that use one id count twice.\n    '
     creative_count: float
