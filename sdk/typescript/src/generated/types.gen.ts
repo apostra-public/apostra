@@ -22074,17 +22074,111 @@ export type OpenVariantGallerySuccessGalleryVariants = Array<{
 export type RefineProposalsData = {
     body: unknown & {
         /**
-         * refine (default): record that you want to refine; never contacts the seller. finalize: ask the seller to commit a draft proposal and hold its inventory. extend_hold: ask the seller for a later end to a hold it placed. finalize and extend_hold take exactly one proposalId.
+         * refine (default): record that you want to refine without contact. revise: ask the seller for a fresh RFP proposal using the old proposal and ask as hints. finalize: ask the seller to commit a draft. extend_hold: ask for a later hold end.
          */
-        action?: 'refine' | 'finalize' | 'extend_hold';
+        action?: 'refine' | 'finalize' | 'extend_hold' | 'revise';
         /**
          * Public proposal IDs. At most 25 for refine; exactly one for finalize or extend_hold.
          */
-        proposalIds: Array<string>;
+        proposalIds?: Array<string>;
         /**
          * Buyer reason for refining, e.g. "need tighter targeting". Only with refine.
          */
         reason?: string;
+        /**
+         * The one RFP proposal to revise.
+         */
+        proposalId?: string;
+        /**
+         * Buyer-scoped retry key for revise.
+         */
+        idempotencyKey?: string;
+        /**
+         * Authored text asking the seller for changes.
+         */
+        ask?: string;
+        /**
+         * AdCP proposal-wide constraints.
+         */
+        constraints?: {
+            /**
+             * AdCP total budget constraint.
+             */
+            total_budget?: {
+                /**
+                 * Minimum total budget.
+                 */
+                min?: number;
+                /**
+                 * Maximum total budget.
+                 */
+                max?: number;
+                /**
+                 * ISO 4217 budget currency.
+                 */
+                currency: string;
+                [key: string]: unknown;
+            };
+            /**
+             * AdCP CPM constraint.
+             */
+            cpm?: {
+                /**
+                 * Maximum CPM.
+                 */
+                max: number;
+                /**
+                 * ISO 4217 CPM currency.
+                 */
+                currency: string;
+                [key: string]: unknown;
+            };
+            /**
+             * AdCP impressions constraint.
+             */
+            impressions?: {
+                /**
+                 * Minimum impressions.
+                 */
+                min: number;
+                [key: string]: unknown;
+            };
+            /**
+             * AdCP flight constraint.
+             */
+            flight?: {
+                [key: string]: unknown;
+            };
+        };
+        /**
+         * AdCP product changes keyed by product ID.
+         */
+        product_changes?: {
+            [key: string]: 'include' | 'omit';
+        };
+        /**
+         * Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.
+         */
+        priceTargets?: {
+            [key: string]: {
+                /**
+                 * AdCP pricing model.
+                 */
+                pricing_model: 'cpm' | 'vcpm' | 'cpc' | 'cpcv' | 'cpv' | 'cpp' | 'cpa' | 'revenue_share' | 'flat_rate' | 'time';
+                /**
+                 * Final price per unit.
+                 */
+                amount: number;
+                /**
+                 * ISO 4217 currency.
+                 */
+                currency: string;
+                /**
+                 * A target or hard cap.
+                 */
+                strength: 'target' | 'cap';
+            };
+        };
         /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
@@ -22176,7 +22270,7 @@ export type RefineProposalsResponses = {
      */
     200: {
         data: {
-            action: 'refine' | 'finalize' | 'extend_hold';
+            action: 'refine' | 'finalize' | 'extend_hold' | 'revise';
             outcomes: Array<{
                 proposalId: string;
                 result: 'updated' | 'skipped' | 'not-found';
@@ -22196,6 +22290,22 @@ export type RefineProposalsResponses = {
                 productsWithoutHold?: Array<string>;
             };
             replayed?: boolean;
+            revision?: {
+                outcome: 'revised' | 'partial' | 'unable';
+                proposal?: {
+                    proposalId: string;
+                    parentProposalId: string;
+                    version: number;
+                    state: string;
+                };
+                unsatisfiedConstraints?: Array<string> | null;
+                unsatisfiedProductChanges?: {
+                    [key: string]: 'include' | 'omit';
+                } | null;
+                reasonCode?: string;
+                reason?: string | null;
+                unsatisfiedPriceTargets?: Array<string>;
+            };
         };
         error: null;
     };
@@ -30700,6 +30810,21 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
          * Your exchange Session with this seller. Null if none you can read.
          */
         sessionId: string | null;
+        /**
+         * This seller’s proposals on the RFP as one thread, oldest first.
+         */
+        proposals: Array<{
+            proposalId: string;
+            /**
+             * The proposal a revise answered; null for an original.
+             */
+            parentProposalId: string | null;
+            createdAt: string;
+        }>;
+        /**
+         * True when the seller has more proposals than listed.
+         */
+        proposalsTruncated: boolean;
     }>;
     sellersNextAfter?: string;
     totalBudget: SaveBuyerRfpSuccessBuyerRfpTotalBudget | null;

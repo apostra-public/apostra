@@ -906,7 +906,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available yet. Book with save_media_buy fromProposalId; read holdState with get."
+    "summary": "Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an idempotencyKey; it can include constraints, product_changes or priceTargets."
   },
   "refresh_inventory_source_health": {
     "path": "/tools/refresh_inventory_source_health",
