@@ -461,7 +461,7 @@ class GenerateVariantsSuccessGalleryVariantsItemBriefMatch(TypedDict):
     detail: str
 
 class GenerateVariantsSuccessGalleryVariantsItemHeldBack(TypedDict):
-    reason: Literal["person_resembles_named_person", "product_text_changed", "check_unavailable"]
+    reason: Literal["person_resembles_named_person", "product_text_changed", "unrequested_text", "check_unavailable"]
     detail: str
 
 class GenerateVariantsSuccessGalleryVariantsItemLockedProduct(TypedDict):
@@ -13785,7 +13785,7 @@ class OpenVariantGallerySuccessGalleryVariantsItemBriefMatch(TypedDict):
     detail: str
 
 class OpenVariantGallerySuccessGalleryVariantsItemHeldBack(TypedDict):
-    reason: Literal["person_resembles_named_person", "product_text_changed", "check_unavailable"]
+    reason: Literal["person_resembles_named_person", "product_text_changed", "unrequested_text", "check_unavailable"]
     detail: str
 
 class OpenVariantGallerySuccessGalleryVariantsItemLockedProduct(TypedDict):
@@ -22888,7 +22888,7 @@ class SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemBriefMatch(Typ
     detail: str
 
 class SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemHeldBack(TypedDict):
-    reason: Literal["person_resembles_named_person", "product_text_changed", "check_unavailable"]
+    reason: Literal["person_resembles_named_person", "product_text_changed", "unrequested_text", "check_unavailable"]
     detail: str
 
 class SaveCreativeSessionSuccessCreativeSessionGalleryVariantsItemLockedProduct(TypedDict):

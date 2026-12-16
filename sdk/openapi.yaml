@@ -122655,6 +122655,7 @@ components:
                 enum:
                   - person_resembles_named_person
                   - product_text_changed
+                  - unrequested_text
                   - check_unavailable
               detail:
                 type: string
@@ -140513,6 +140514,7 @@ components:
                 enum:
                   - person_resembles_named_person
                   - product_text_changed
+                  - unrequested_text
                   - check_unavailable
               detail:
                 type: string
@@ -153570,6 +153572,7 @@ components:
                 enum:
                   - person_resembles_named_person
                   - product_text_changed
+                  - unrequested_text
                   - check_unavailable
               detail:
                 type: string
