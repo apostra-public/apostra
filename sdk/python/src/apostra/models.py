@@ -31070,6 +31070,8 @@ class SaveRfpTurnInputWithCancelRepresentationId(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: NotRequired[Literal[True]]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: NotRequired[SaveRfpTurnInputRepresentation]
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: str
@@ -31104,6 +31106,8 @@ class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithCommentary(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: NotRequired[Literal[True]]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: NotRequired[SaveRfpTurnInputRepresentation]
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: NotRequired[str]
@@ -31136,6 +31140,8 @@ class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: NotRequired[Literal[True]]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: NotRequired[SaveRfpTurnInputRepresentation]
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: NotRequired[str]
@@ -31178,6 +31184,8 @@ class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithGrade(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: NotRequired[Literal[True]]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: NotRequired[SaveRfpTurnInputRepresentation]
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: NotRequired[str]
@@ -31210,6 +31218,8 @@ class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithLedBy(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: NotRequired[Literal[True]]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: NotRequired[SaveRfpTurnInputRepresentation]
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: NotRequired[str]
@@ -31242,6 +31252,8 @@ class SaveRfpTurnInputWithOutcome(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: NotRequired[Literal[True]]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: NotRequired[SaveRfpTurnInputRepresentation]
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: NotRequired[str]
@@ -31276,6 +31288,8 @@ class SaveRfpTurnInputWithReleased(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: Literal[True]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: NotRequired[SaveRfpTurnInputRepresentation]
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: NotRequired[str]
@@ -31310,6 +31324,8 @@ class SaveRfpTurnInputWithRepresentation(TypedDict):
     '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
     released: NotRequired[Literal[True]]
     '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
     representation: SaveRfpTurnInputRepresentation
     '\n    Request a proposal file.\n    '
     cancelRepresentationId: NotRequired[str]
