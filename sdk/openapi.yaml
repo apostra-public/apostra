@@ -52434,6 +52434,57 @@ paths:
                         - $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStated'
                         - type: 'null'
                   additionalProperties: false
+                creativeFeatures:
+                  description: >-
+                    The advertiser's own groupings of its ads, each an AdCP creative feature: a closed question asked of
+                    every picture, a yes or no or a short list of answers; description is the question and what each
+                    answer means. Replaces the whole list; at most 8 being checked or ready. Each is checked
+                    automatically before its results show. Save in its own call with advertiserId. Needs creative
+                    tagging.
+                  maxItems: 32
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      definition:
+                        type: object
+                        properties:
+                          feature_id:
+                            type: string
+                            pattern: ^[a-z][a-z0-9_.]{0,127}$
+                            description: >-
+                              Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It
+                              cannot repeat a generic tag.
+                          type:
+                            type: string
+                            enum:
+                              - binary
+                              - categorical
+                            description: '"binary" for a yes or no, "categorical" for one of a closed list.'
+                          categories:
+                            description: 'Categorical only: two to 32 answers, each once. Say what each means in description.'
+                            uniqueItems: true
+                            minItems: 2
+                            maxItems: 32
+                            type: array
+                            items:
+                              type: string
+                              minLength: 1
+                              maxLength: 128
+                          description:
+                            type: string
+                            minLength: 1
+                            maxLength: 1024
+                            description: The question asked of each picture, and what each answer means.
+                        required:
+                          - feature_id
+                          - type
+                          - description
+                        additionalProperties: false
+                        description: 'AdCP creative feature: feature_id, type, categories, description.'
+                    required:
+                      - definition
+                    additionalProperties: false
                 resolveBrand:
                   description: Domain to resolve to a brand card preview. Set this alone — no other fields.
                   type: string
@@ -52689,6 +52740,8 @@ paths:
                         properties:
                           advertiser:
                             $ref: '#/components/schemas/save_advertiser_success_Advertiser'
+                          creativeFeatures:
+                            $ref: '#/components/schemas/save_advertiser_success_CreativeFeatures'
                           creativeResync:
                             $ref: '#/components/schemas/save_advertiser_success_CreativeResync'
                           currencyDefaulted:
@@ -52711,6 +52764,8 @@ paths:
                         properties:
                           advertiser:
                             $ref: '#/components/schemas/save_advertiser_success_Advertiser'
+                          creativeFeatures:
+                            $ref: '#/components/schemas/save_advertiser_success_CreativeFeatures'
                           creativeResync:
                             $ref: '#/components/schemas/save_advertiser_success_CreativeResync'
                           currencyDefaulted:
@@ -52733,6 +52788,8 @@ paths:
                         properties:
                           advertiser:
                             $ref: '#/components/schemas/save_advertiser_success_Advertiser'
+                          creativeFeatures:
+                            $ref: '#/components/schemas/save_advertiser_success_CreativeFeatures'
                           creativeResync:
                             $ref: '#/components/schemas/save_advertiser_success_CreativeResync'
                           currencyDefaulted:
@@ -52755,6 +52812,8 @@ paths:
                         properties:
                           advertiser:
                             $ref: '#/components/schemas/save_advertiser_success_Advertiser'
+                          creativeFeatures:
+                            $ref: '#/components/schemas/save_advertiser_success_CreativeFeatures'
                           creativeResync:
                             $ref: '#/components/schemas/save_advertiser_success_CreativeResync'
                           currencyDefaulted:
@@ -142894,6 +142953,61 @@ components:
         - currencyLocked
         - reportingTimezoneLocked
       additionalProperties: {}
+    save_advertiser_success_CreativeFeatures:
+      type: array
+      items:
+        type: object
+        properties:
+          definition:
+            type: object
+            properties:
+              feature_id:
+                type: string
+                pattern: ^[a-z][a-z0-9_.]{0,127}$
+                description: >-
+                  Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It cannot
+                  repeat a generic tag.
+              type:
+                type: string
+                enum:
+                  - binary
+                  - categorical
+                description: '"binary" for a yes or no, "categorical" for one of a closed list.'
+              categories:
+                description: 'Categorical only: two to 32 answers, each once. Say what each means in description.'
+                uniqueItems: true
+                minItems: 2
+                maxItems: 32
+                type: array
+                items:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+              description:
+                type: string
+                minLength: 1
+                maxLength: 1024
+                description: The question asked of each picture, and what each answer means.
+            required:
+              - feature_id
+              - type
+              - description
+            additionalProperties: false
+          state:
+            type: string
+            enum:
+              - checking
+              - ready
+              - not_reliable
+          stateReason:
+            type:
+              - string
+              - 'null'
+        required:
+          - definition
+          - state
+          - stateReason
+        additionalProperties: false
     save_advertiser_success_CreativeResync:
       type: object
       properties:
