@@ -65504,13 +65504,13 @@ paths:
     post:
       operationId: save_creative_asset
       summary: >-
-        Record the rights a person states for Library assets as AdCP rights entries. One statement can cover a declared
-        set (assetIds); anyone pictured is their own asset. A save replaces an asset’s rights and only proposes them.
-        confirm: true asks a person to confirm on Apostra’s approval page.
+        Record the rights a person states for Library assets as AdCP rights entries, and what each asset is (kind). One
+        statement can cover a declared set (assetIds); anyone pictured is their own asset. A save replaces an asset’s
+        rights and only proposes them; confirm: true asks a person to confirm them.
       description: >-
-        Record the rights a person states for Library assets as AdCP rights entries. One statement can cover a declared
-        set (assetIds); anyone pictured is their own asset. A save replaces an asset’s rights and only proposes them.
-        confirm: true asks a person to confirm on Apostra’s approval page.
+        Record the rights a person states for Library assets as AdCP rights entries, and what each asset is (kind). One
+        statement can cover a declared set (assetIds); anyone pictured is their own asset. A save replaces an asset’s
+        rights and only proposes them; confirm: true asks a person to confirm them.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -65974,16 +65974,33 @@ paths:
                           ext:
                             $ref: '#/components/schemas/save_creative_asset_request_ItemsItemProvenanceExt'
                         additionalProperties: {}
-                    required:
-                      - rights
+                      kind:
+                        description: >-
+                          What the asset is, as a person confirms it; null clears it. Not with confirm. A kind that lets
+                          generation change a protected asset waits for an administrator’s approval, in a call of its
+                          own.
+                        anyOf:
+                          - type: string
+                            enum:
+                              - product
+                              - logo
+                              - background
+                              - reference
+                              - copy
+                              - audio
+                              - video
+                              - finished_creative
+                          - type: 'null'
                     additionalProperties: false
                   description: >-
-                    One entry per asset or declared set, at most 50 entries and 100 assets in all; all are saved or
-                    none. Each replaces the rights of every asset it names.
+                    One entry per asset or declared set, with rights, a kind or both; at most 50 entries and 100 assets
+                    in all. Rights are saved all or none, and so are kinds. Rights replace those of every asset the
+                    entry names.
                 confirm:
                   description: >-
                     true asks a person to confirm the rights on Apostra’s approval page and returns approval_required
-                    with its link. Needs idempotencyKey. Only that confirmation makes the rights count.
+                    with its link. Needs idempotencyKey, and rights on every entry. Only that confirmation makes the
+                    rights count.
                   type: boolean
                 idempotencyKey:
                   description: 'With confirm: a stable key; repeat the call with it to read the approval’s outcome.'
@@ -152063,14 +152080,33 @@ components:
                   required:
                     - rights_id
                   additionalProperties: {}
+              kind:
+                $ref: '#/components/schemas/save_creative_asset_success_CreativeAssetKind'
             required:
               - assetId
-              - rightsState
-              - rights
             additionalProperties: false
       required:
         - action
         - items
+      additionalProperties: false
+    save_creative_asset_success_CreativeAssetKind:
+      type: object
+      properties:
+        suggested:
+          anyOf:
+            - $ref: '#/components/schemas/save_creative_asset_success_CreativeAssetKindSuggested'
+            - type: 'null'
+          description: What a model suggests the asset is. It changes nothing until a person confirms a kind.
+        confirmed:
+          anyOf:
+            - $ref: '#/components/schemas/save_creative_asset_success_CreativeAssetKindConfirmed'
+            - type: 'null'
+          description: >-
+            What a person confirmed the asset is, for its current bytes. Asset rules read this before the role the asset
+            plays in a session.
+      required:
+        - suggested
+        - confirmed
       additionalProperties: false
     save_creative_asset_success_AgentApprovalRequired:
       type: object
@@ -152212,6 +152248,28 @@ components:
         - resultReference
         - failureCode
       additionalProperties: false
+    save_creative_asset_success_CreativeAssetKindSuggested:
+      type: string
+      enum:
+        - product
+        - logo
+        - background
+        - reference
+        - copy
+        - audio
+        - video
+        - finished_creative
+    save_creative_asset_success_CreativeAssetKindConfirmed:
+      type: string
+      enum:
+        - product
+        - logo
+        - background
+        - reference
+        - copy
+        - audio
+        - video
+        - finished_creative
     save_creative_collection_success_Collection:
       type: object
       properties:

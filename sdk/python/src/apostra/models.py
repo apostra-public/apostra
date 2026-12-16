@@ -21109,9 +21109,9 @@ class SaveCreativeAssetInput(TypedDict):
     advertiserId: str
     '\n    The advertiser whose Library holds the assets.\n    '
     items: list[SaveCreativeAssetInputItemsItem]
-    '\n    One entry per asset or declared set, at most 50 entries and 100 assets in all; all are saved or none. Each replaces the rights of every asset it names.\n    '
+    '\n    One entry per asset or declared set, with rights, a kind or both; at most 50 entries and 100 assets in all. Rights are saved all or none, and so are kinds. Rights replace those of every asset the entry names.\n    '
     confirm: NotRequired[bool]
-    '\n    true asks a person to confirm the rights on Apostra’s approval page and returns approval_required with its link. Needs idempotencyKey. Only that confirmation makes the rights count.\n    '
+    '\n    true asks a person to confirm the rights on Apostra’s approval page and returns approval_required with its link. Needs idempotencyKey, and rights on every entry. Only that confirmation makes the rights count.\n    '
     idempotencyKey: NotRequired[str]
     '\n    With confirm: a stable key; repeat the call with it to read the approval’s outcome.\n    '
     expectedAccountId: NotRequired[int | str]
@@ -21124,10 +21124,12 @@ class SaveCreativeAssetInputItemsItem(TypedDict):
     '\n    Library asset id, from search or get on creative_asset. Send this or assetIds.\n    '
     assetIds: NotRequired[list[str]]
     '\n    A set the person declares shares these rights: one statement for up to 100 assets. Send this or assetId. A set shows no identifiable person: no likeness entry, and peoplePictured 0 on every entry.\n    '
-    rights: list[SaveCreativeAssetInputItemsItemRightsItem]
+    rights: NotRequired[list[SaveCreativeAssetInputItemsItemRightsItem]]
     '\n    AdCP rights entries, one for each party the rights come from: the copyright holder, and each person pictured. Replaces the asset’s rights.\n    '
     provenance: NotRequired[SaveCreativeAssetInputItemsItemProvenance]
     '\n    AdCP provenance, when AI was involved in making the asset. A photo a person made needs none.\n    '
+    kind: NotRequired[Literal["product", "logo", "background", "reference", "copy", "audio", "video", "finished_creative"] | None]
+    '\n    What the asset is, as a person confirms it; null clears it. Not with confirm. A kind that lets generation change a protected asset waits for an administrator’s approval, in a call of its own.\n    '
 
 class SaveCreativeAssetInputItemsItemProvenance(TypedDict):
     digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
@@ -21290,6 +21292,16 @@ class SaveCreativeAssetSuccessAgentApprovalRequiredApproversItem(TypedDict):
     name: str | None
     email: str | None
 
+class SaveCreativeAssetSuccessCreativeAssetKind(TypedDict):
+    suggested: SaveCreativeAssetSuccessCreativeAssetKindSuggested | None
+    '\n    What a model suggests the asset is. It changes nothing until a person confirms a kind.\n    '
+    confirmed: SaveCreativeAssetSuccessCreativeAssetKindConfirmed | None
+    '\n    What a person confirmed the asset is, for its current bytes. Asset rules read this before the role the asset plays in a session.\n    '
+
+SaveCreativeAssetSuccessCreativeAssetKindConfirmed: TypeAlias = Literal["product", "logo", "background", "reference", "copy", "audio", "video", "finished_creative"]
+
+SaveCreativeAssetSuccessCreativeAssetKindSuggested: TypeAlias = Literal["product", "logo", "background", "reference", "copy", "audio", "video", "finished_creative"]
+
 class SaveCreativeAssetSuccessSaveCreativeAssetRecorded(TypedDict):
     action: Literal["recorded"]
     items: list[SaveCreativeAssetSuccessSaveCreativeAssetRecordedItemsItem]
@@ -21298,8 +21310,9 @@ SaveCreativeAssetResult: TypeAlias = "SaveCreativeAssetSuccessSaveCreativeAssetR
 
 class SaveCreativeAssetSuccessSaveCreativeAssetRecordedItemsItem(TypedDict):
     assetId: str
-    rightsState: Literal["pending_confirmation", "confirmed", "rejected", "paused", "revoked"]
-    rights: list[SaveCreativeAssetSuccessSaveCreativeAssetRecordedItemsItemRightsItem]
+    rightsState: NotRequired[Literal["pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
+    rights: NotRequired[list[SaveCreativeAssetSuccessSaveCreativeAssetRecordedItemsItemRightsItem]]
+    kind: NotRequired[SaveCreativeAssetSuccessCreativeAssetKind]
 
 class SaveCreativeAssetSuccessSaveCreativeAssetRecordedItemsItemRightsItem(TypedDict):
     rights_id: str
