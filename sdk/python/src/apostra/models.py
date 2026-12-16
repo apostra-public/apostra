@@ -495,8 +495,10 @@ class GetDeliveryInput(TypedDict):
     '\n    Maximum rows in this page (1-100).\n    '
     cursor: NotRequired[str]
     '\n    Opaque nextCursor from the same query and limit.\n    '
-    rollup: NotRequired[Literal["creative", "creative_name", "tag", "project", "seller", "format"]]
-    '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, Project, seller or creative format, across all buys (answer.rollup).\n    '
+    rollup: NotRequired[Literal["creative", "creative_name", "package", "tag", "project", "seller", "format"]]
+    '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Project, seller or creative format, across all buys (answer.rollup).\n    '
+    assess: NotRequired[GetDeliveryInputAssess]
+    '\n    With rollup package: your thresholds (no defaults). Rows get assessment with a server-decided status.\n    '
     over_time: NotRequired[GetDeliveryInputOverTime]
     '\n    With rollup tag: answer one theme, each value’s creatives and spend by period (by_period).\n    '
     sort: NotRequired[GetDeliveryInputSort]
@@ -505,6 +507,42 @@ class GetDeliveryInput(TypedDict):
     '\n    live_campaign_delivery: AdCP\'s reporting_dimensions, forwarded to the platform unchanged; each package returns its breakdowns. An unsupported dimension or value is refused, never widened.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class GetDeliveryInputAssess(TypedDict):
+    target_cpa: NotRequired[GetDeliveryInputAssessTargetCpa]
+    '\n    Else the campaign’s CPA goal.\n    '
+    window_days: int
+    '\n    Last this many days of the range.\n    '
+    gates: list[GetDeliveryInputAssessGatesItem]
+    '\n    In increasing spend_multiple order.\n    '
+    winner: GetDeliveryInputAssessWinner
+    '\n    Bar for winner.\n    '
+    underspend: GetDeliveryInputAssessUnderspend
+    '\n    Bar for underspender.\n    '
+
+class GetDeliveryInputAssessGatesItem(TypedDict):
+    spend_multiple: float
+    '\n    Spend, as a multiple of the target.\n    '
+    max_cpa_multiple: float
+    '\n    Max CPA multiple, or off.\n    '
+
+class GetDeliveryInputAssessTargetCpa(TypedDict):
+    amount: float
+    '\n    Target cost per acquisition.\n    '
+    currency: str
+    '\n    ISO-4217.\n    '
+
+class GetDeliveryInputAssessUnderspend(TypedDict):
+    max_daily_spend_multiple: float
+    '\n    Daily spend, as a multiple of the target, under which a day is under the bar.\n    '
+    min_days: int
+    '\n    Days under the bar that make an underspender.\n    '
+
+class GetDeliveryInputAssessWinner(TypedDict):
+    max_cpa_multiple: float
+    '\n    Max CPA multiple.\n    '
+    min_results: int
+    '\n    Results needed in the window.\n    '
 
 class GetDeliveryInputFilters(TypedDict):
     inventorySourceId: NotRequired[str]
@@ -1422,7 +1460,7 @@ class GetDeliverySuccessCampaignCreativePackage(TypedDict):
     '\n    true when the seller cut this package creative list on a day in the range.\n    '
 
 class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
-    by: Literal["creative", "creative_name", "project", "seller", "format"]
+    by: Literal["creative", "creative_name", "package", "project", "seller", "format"]
     sorted_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
     sort_direction: Literal["asc", "desc"]
     objective: GetDeliverySuccessCampaignCreativeRollupObjectiveValue | None
@@ -1548,8 +1586,46 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     '\n    Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods (a count such as conversions or clicks per dollar of spend, so an ad whose events rose only with its budget is steady); null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, either period has fewer than 10 events, or a count’s period had no spend.\n    '
     relaunch: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRelaunch]
     '\n    On a rollup by creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: set by the server when the ad is at rest (no spend for 30 days in any media buy of the advertiser, over all stored history; a Library creative must also be assigned to no running buy) and worth another run. Absent otherwise. It describes what ran and does not say a relaunch will win; the figures it rests on are the row’s own. "Low spend" means at or below the average ad spend, not the typical ad.\n    '
+    package_id: NotRequired[str]
+    '\n    A rollup by package: the buyer-facing package (ad set) id. Not set on any other rollup.\n    '
+    media_buy_id: NotRequired[str]
+    '\n    A rollup by package: the media buy the ad set belongs to.\n    '
+    budget: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowBudget]
+    '\n    A rollup by package: the budget the provider holds, the block `provider_booking_detail.budget` has. level campaign is shared by the buy’s ad sets; ad_set is its own. Absent when none is stored.\n    '
+    assessment: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowAssessment]
+    '\n    A rollup by package with assess: where the ad set stands against the caller’s inputs. Absent in a currency other than the target’s. It describes what ran, not what comes next.\n    '
     actions: NotRequired[list[GetDeliverySuccessCampaignCreativeNextStep]]
     '\n    On a rollup by creative: the next steps the server suggests for this Library creative, from its goal verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal, scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool, with its normal checks.\n    '
+
+class GetDeliverySuccessCampaignCreativeRollupRowAssessment(TypedDict):
+    target_cpa: GetDeliverySuccessCampaignCreativeRollupRowAssessmentTargetCpa
+    spend_multiple: float
+    '\n    The ad set’s spend over the target CPA.\n    '
+    cpa_multiple: NotRequired[float]
+    '\n    The ad set’s cost per acquisition over the target. Absent with no results.\n    '
+    results_in_window: float
+    '\n    Conversions in the assess.window_days window ending on the range’s last day.\n    '
+    days_under_spend_bar: float
+    '\n    Days in the window with a stored row under the assess.underspend spend bar. A day with no row does not count.\n    '
+    status: Literal["winner", "keep_running", "off", "too_early", "underspender"]
+    '\n    Decided by the server from assess, first match wins: underspender, too_early, off, winner, keep_running. The rules are in the creative delivery docs.\n    '
+    sibling_winner_key: NotRequired[str]
+    '\n    underspender only: the key of the winning sibling that spent the most.\n    '
+
+class GetDeliverySuccessCampaignCreativeRollupRowAssessmentTargetCpa(TypedDict):
+    amount: float
+    currency: str
+    source: Literal["request", "campaign_goal"]
+    '\n    assess.target_cpa, or the one campaign’s cost per acquisition goal.\n    '
+
+class GetDeliverySuccessCampaignCreativeRollupRowBudget(TypedDict):
+    amount: float
+    '\n    The budget amount, in major units of `currency`.\n    '
+    currency: str
+    period: Literal["daily", "lifetime"]
+    '\n    Whether the provider budget is spent per day or over the whole flight.\n    '
+    level: Literal["campaign", "ad_set"]
+    '\n    Where the provider holds the budget: on the campaign, shared by all its packages, or on this ad set.\n    '
 
 GetDeliverySuccessCampaignCreativeRollupRowClicks: TypeAlias = float
 

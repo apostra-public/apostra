@@ -38350,16 +38350,104 @@ paths:
                   maxLength: 200
                 rollup:
                   description: >-
-                    campaign_creative_delivery: one ranked row per creative, exact ad name, Project, seller or creative
-                    format, across all buys (answer.rollup).
+                    campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Project,
+                    seller or creative format, across all buys (answer.rollup).
                   type: string
                   enum:
                     - creative
                     - creative_name
+                    - package
                     - tag
                     - project
                     - seller
                     - format
+                assess:
+                  description: >-
+                    With rollup package: your thresholds (no defaults). Rows get assessment with a server-decided
+                    status.
+                  type: object
+                  properties:
+                    target_cpa:
+                      description: Else the campaign’s CPA goal.
+                      type: object
+                      properties:
+                        amount:
+                          type: number
+                          exclusiveMinimum: 0
+                          description: Target cost per acquisition.
+                        currency:
+                          type: string
+                          pattern: ^[A-Z]{3}$
+                          description: ISO-4217.
+                      required:
+                        - amount
+                        - currency
+                      additionalProperties: false
+                    window_days:
+                      type: integer
+                      minimum: 1
+                      maximum: 90
+                      description: Last this many days of the range.
+                    gates:
+                      minItems: 1
+                      maxItems: 5
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          spend_multiple:
+                            type: number
+                            exclusiveMinimum: 0
+                            description: Spend, as a multiple of the target.
+                          max_cpa_multiple:
+                            type: number
+                            exclusiveMinimum: 0
+                            description: Max CPA multiple, or off.
+                        required:
+                          - spend_multiple
+                          - max_cpa_multiple
+                        additionalProperties: false
+                      description: In increasing spend_multiple order.
+                    winner:
+                      type: object
+                      properties:
+                        max_cpa_multiple:
+                          type: number
+                          exclusiveMinimum: 0
+                          description: Max CPA multiple.
+                        min_results:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                          description: Results needed in the window.
+                      required:
+                        - max_cpa_multiple
+                        - min_results
+                      additionalProperties: false
+                      description: Bar for winner.
+                    underspend:
+                      type: object
+                      properties:
+                        max_daily_spend_multiple:
+                          type: number
+                          exclusiveMinimum: 0
+                          description: Daily spend, as a multiple of the target, under which a day is under the bar.
+                        min_days:
+                          type: integer
+                          minimum: 1
+                          maximum: 9007199254740991
+                          description: Days under the bar that make an underspender.
+                      required:
+                        - max_daily_spend_multiple
+                        - min_days
+                      additionalProperties: false
+                      description: Bar for underspender.
+                  required:
+                    - window_days
+                    - gates
+                    - winner
+                    - underspend
+                  additionalProperties: false
                 over_time:
                   description: 'With rollup tag: answer one theme, each value’s creatives and spend by period (by_period).'
                   type: object
@@ -135273,6 +135361,7 @@ components:
           enum:
             - creative
             - creative_name
+            - package
             - project
             - seller
             - format
@@ -135885,6 +135974,102 @@ components:
           required:
             - reason
             - last_delivery_date
+          additionalProperties: false
+        package_id:
+          description: 'A rollup by package: the buyer-facing package (ad set) id. Not set on any other rollup.'
+          type: string
+        media_buy_id:
+          description: 'A rollup by package: the media buy the ad set belongs to.'
+          type: string
+        budget:
+          description: >-
+            A rollup by package: the budget the provider holds, the block `provider_booking_detail.budget` has. level
+            campaign is shared by the buy’s ad sets; ad_set is its own. Absent when none is stored.
+          type: object
+          properties:
+            amount:
+              type: number
+              minimum: 0
+              description: The budget amount, in major units of `currency`.
+            currency:
+              type: string
+              pattern: ^[A-Z]{3}$
+            period:
+              type: string
+              enum:
+                - daily
+                - lifetime
+              description: Whether the provider budget is spent per day or over the whole flight.
+            level:
+              type: string
+              enum:
+                - campaign
+                - ad_set
+              description: 'Where the provider holds the budget: on the campaign, shared by all its packages, or on this ad set.'
+          required:
+            - amount
+            - currency
+            - period
+            - level
+          additionalProperties: false
+        assessment:
+          description: >-
+            A rollup by package with assess: where the ad set stands against the caller’s inputs. Absent in a currency
+            other than the target’s. It describes what ran, not what comes next.
+          type: object
+          properties:
+            target_cpa:
+              type: object
+              properties:
+                amount:
+                  type: number
+                currency:
+                  type: string
+                source:
+                  type: string
+                  enum:
+                    - request
+                    - campaign_goal
+                  description: assess.target_cpa, or the one campaign’s cost per acquisition goal.
+              required:
+                - amount
+                - currency
+                - source
+              additionalProperties: false
+            spend_multiple:
+              type: number
+              description: The ad set’s spend over the target CPA.
+            cpa_multiple:
+              description: The ad set’s cost per acquisition over the target. Absent with no results.
+              type: number
+            results_in_window:
+              type: number
+              description: Conversions in the assess.window_days window ending on the range’s last day.
+            days_under_spend_bar:
+              type: number
+              description: >-
+                Days in the window with a stored row under the assess.underspend spend bar. A day with no row does not
+                count.
+            status:
+              type: string
+              enum:
+                - winner
+                - keep_running
+                - off
+                - too_early
+                - underspender
+              description: >-
+                Decided by the server from assess, first match wins: underspender, too_early, off, winner, keep_running.
+                The rules are in the creative delivery docs.
+            sibling_winner_key:
+              description: 'underspender only: the key of the winning sibling that spent the most.'
+              type: string
+          required:
+            - target_cpa
+            - spend_multiple
+            - results_in_window
+            - days_under_spend_bar
+            - status
           additionalProperties: false
         actions:
           description: >-
