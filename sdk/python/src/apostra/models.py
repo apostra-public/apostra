@@ -28136,7 +28136,7 @@ SaveMissionSuccessObjectAttachmentsItemPartners: TypeAlias = "list[SaveMissionSu
 SaveMissionSuccessObjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveMissionSuccessObjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "canvas_draft_waiting"]
     blocking: bool
     reason: str
     url: str | None
@@ -28852,7 +28852,7 @@ SaveMissionSuccessProjectAttachmentsItemPartners: TypeAlias = "list[SaveMissionS
 SaveMissionSuccessProjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveMissionSuccessProjectAttentionItem(TypedDict):
-    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "canvas_draft_waiting"]
+    kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "canvas_draft_waiting"]
     blocking: bool
     reason: str
     url: str | None

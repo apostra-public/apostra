@@ -46323,7 +46323,7 @@ export type SaveMissionSuccessObject = {
         };
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'canvas_draft_waiting';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;
@@ -47288,7 +47288,7 @@ export type SaveMissionSuccessProject = {
         };
     };
     attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'canvas_draft_waiting';
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;

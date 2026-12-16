@@ -161672,6 +161672,7 @@ components:
                   - iu_cap_reached
                   - write_unsettled
                   - routine_paused
+                  - plan_step_waiting
                   - canvas_draft_waiting
               blocking:
                 default: true
@@ -162778,6 +162779,7 @@ components:
                   - iu_cap_reached
                   - write_unsettled
                   - routine_paused
+                  - plan_step_waiting
                   - canvas_draft_waiting
               blocking:
                 default: true
