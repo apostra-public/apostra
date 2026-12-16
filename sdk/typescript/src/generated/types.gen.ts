@@ -9321,7 +9321,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
      */
     relaunch?: {
         /**
-         * good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much. The first that applies.
+         * good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much, and this ad’s spend there is at or below the median ad spend. The first that applies.
          */
         reason: 'good_results_low_spend' | 'underspent_beside_winner';
         /**
@@ -9366,7 +9366,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         verdict: 'improving' | 'slipping' | 'steady';
     } | null | {
         /**
-         * good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much. The first that applies.
+         * good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much, and this ad’s spend there is at or below the median ad spend. The first that applies.
          */
         reason: 'good_results_low_spend' | 'underspent_beside_winner';
         /**
