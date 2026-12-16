@@ -12591,7 +12591,133 @@ export type GetResponses = {
             };
             sourceId?: string;
             productQueryId?: string;
-            products?: Array<unknown>;
+            products?: Array<{
+                /**
+                 * The seller catalog's current AdCP card, not the card at proposal time.
+                 */
+                product_card?: {
+                    image?: GetSuccessProductsItemProductCardImage;
+                    title?: string;
+                    description?: string;
+                    price_label?: string;
+                    cta_label?: string;
+                    [key: string]: unknown;
+                };
+                /**
+                 * The seller catalog's current detailed AdCP card, not the card at proposal time.
+                 */
+                product_card_detailed?: {
+                    hero_image?: GetSuccessProductsItemProductCardDetailedHeroImage;
+                    carousel_images?: Array<GetSuccessProductsItemProductCardDetailedCarouselImagesItem>;
+                    title?: string;
+                    description?: string;
+                    specifications?: Array<{
+                        label: string;
+                        value: string;
+                        [key: string]: unknown;
+                    }>;
+                    price_label?: string;
+                    cta_label?: string;
+                    reference_assets?: Array<{
+                        role: 'coverage_map' | 'sample_render' | 'environment_photo' | 'media_kit' | 'logo' | 'sample_content' | 'other';
+                        role_label?: string;
+                        asset: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAsset | {
+                            asset_type: 'video';
+                            url: string;
+                            width: number;
+                            height: number;
+                            duration_ms?: number;
+                            file_size_bytes?: number;
+                            container_format?: string;
+                            video_codec?: string;
+                            video_bitrate_kbps?: number;
+                            frame_rate?: string;
+                            frame_rate_type?: 'constant' | 'variable';
+                            scan_type?: 'progressive' | 'interlaced';
+                            color_space?: 'rec709' | 'rec2020' | 'rec2100' | 'srgb' | 'dci_p3';
+                            hdr_format?: 'sdr' | 'hdr10' | 'hdr10_plus' | 'hlg' | 'dolby_vision';
+                            chroma_subsampling?: '4:2:0' | '4:2:2' | '4:4:4';
+                            video_bit_depth?: 8 | 10 | 12;
+                            gop_interval_seconds?: number;
+                            gop_type?: 'closed' | 'open';
+                            moov_atom_position?: 'start' | 'end';
+                            has_audio?: boolean;
+                            audio_codec?: string;
+                            audio_sampling_rate_hz?: number;
+                            audio_channels?: 'mono' | 'stereo' | '5.1' | '7.1';
+                            audio_bit_depth?: 16 | 24 | 32;
+                            audio_bitrate_kbps?: number;
+                            audio_loudness_lufs?: number;
+                            audio_true_peak_dbfs?: number;
+                            captions_url?: string;
+                            transcript_url?: string;
+                            audio_description_url?: string;
+                            provenance?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance;
+                            [key: string]: unknown;
+                        } | {
+                            asset_type: 'markdown';
+                            content: string;
+                            language?: string;
+                            markdown_flavor?: 'commonmark' | 'gfm';
+                            allow_raw_html?: boolean;
+                            [key: string]: unknown;
+                        } | {
+                            asset_type: 'url';
+                            url: string;
+                            url_type?: 'clickthrough' | 'ad_request' | 'tracker_pixel' | 'tracker_script';
+                            macro_declarations?: Array<{
+                                declaration_id: string;
+                                token: string;
+                                dialect: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemDialect;
+                                dialect_namespace?: string;
+                                dialect_revision?: string;
+                                dialect_semantic: string;
+                                mapping_status: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemMappingStatus;
+                                universal_semantic?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemUniversalSemantic;
+                                operation: 'translate_to_native' | 'resolve_value' | 'preserve';
+                                performed_by?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemPerformedBy;
+                                translation_target?: {
+                                    token: string;
+                                    dialect: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetDialect;
+                                    dialect_namespace?: string;
+                                    dialect_revision?: string;
+                                    dialect_semantic: string;
+                                    mapping_status: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetMappingStatus;
+                                    universal_semantic?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetUniversalSemantic;
+                                    next_operation: 'resolve_value';
+                                    performed_by: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetPerformedBy;
+                                    encoding: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetEncoding;
+                                    [key: string]: unknown;
+                                };
+                                location: {
+                                    field: ('url' | 'markup' | 'content' | 'ad_request_url' | 'clickthrough_url') & 'url';
+                                    occurrence: number;
+                                    context: 'url_query_value' | 'url_path_segment' | 'opaque';
+                                };
+                                encoding: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemEncoding;
+                                required: boolean;
+                                unavailable_behavior: 'preserve' | 'omit_parameter' | 'dialect_sentinel' | 'reject';
+                            }>;
+                            description?: string;
+                            state_id?: string;
+                            provenance?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance;
+                            [key: string]: unknown;
+                        };
+                        description?: string;
+                        [key: string]: unknown;
+                    }>;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            } | unknown>;
+            /**
+             * On a proposal products read, a widget swaps sourceUrl for the one-hour link; an agent keeps using sourceUrl.
+             */
+            imageLinks?: Array<{
+                sourceUrl: string;
+                link: string;
+                expiresAt: string;
+            }>;
             catalog?: unknown;
             history?: {
                 versions: {
@@ -14490,98 +14616,7 @@ export type GetSuccessCampaignGoalProgressOptimizationGoalVendor = {
         [key: string]: unknown;
     };
     brand_kit_override?: {
-        logo?: {
-            asset_type: 'image';
-            url: string;
-            width: number;
-            height: number;
-            file_size_bytes?: number;
-            pixel_ratio?: number;
-            state_id?: string;
-            breakpoint_id?: string;
-            focal_point?: [
-                number,
-                number,
-                never
-            ];
-            format?: string;
-            alt_text?: string;
-            provenance?: {
-                digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
-                synthetic_depiction?: boolean;
-                ai_tool?: {
-                    name: string;
-                    version?: string;
-                    provider?: string;
-                    [key: string]: unknown;
-                };
-                human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
-                declared_by?: {
-                    agent_url?: string;
-                    role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
-                    [key: string]: unknown;
-                };
-                declared_at?: string;
-                created_time?: string;
-                c2pa?: {
-                    manifest_url: string;
-                    [key: string]: unknown;
-                };
-                embedded_provenance?: Array<{
-                    method: 'manifest_wrapper' | 'provenance_markers';
-                    standard?: string;
-                    provider: string;
-                    verify_agent?: {
-                        agent_url: string;
-                        feature_id?: string;
-                        [key: string]: unknown;
-                    };
-                    embedded_at?: string;
-                    [key: string]: unknown;
-                }>;
-                watermarks?: Array<{
-                    media_type: 'audio' | 'image' | 'video' | 'text';
-                    provider: string;
-                    verify_agent?: {
-                        agent_url: string;
-                        feature_id?: string;
-                        [key: string]: unknown;
-                    };
-                    c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
-                    embedded_at?: string;
-                    [key: string]: unknown;
-                }>;
-                disclosure?: {
-                    required: boolean;
-                    jurisdictions?: Array<{
-                        country: string;
-                        region?: string;
-                        regulation: string;
-                        label_text?: string;
-                        render_guidance?: {
-                            persistence?: 'continuous' | 'initial' | 'flexible';
-                            min_duration_ms?: number;
-                            positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
-                            ext?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
-                            [key: string]: unknown;
-                        };
-                        [key: string]: unknown;
-                    }>;
-                    [key: string]: unknown;
-                };
-                verification?: Array<{
-                    verified_by: string;
-                    verified_time?: string;
-                    result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
-                    confidence?: number;
-                    details_url?: string;
-                    [key: string]: unknown;
-                }>;
-                ext?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceExt;
-                [key: string]: unknown;
-            };
-            [key: string]: unknown;
-        };
+        logo?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogo;
         colors?: {
             primary?: string;
             secondary?: string;
@@ -14595,98 +14630,7 @@ export type GetSuccessCampaignGoalProgressOptimizationGoalVendor = {
     [key: string]: GetSuccessCampaignGoalProgressOptimizationGoalVendorValue | GetSuccessCampaignGoalProgressOptimizationGoalVendorDomain | GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandId | Array<string> | Array<string> | {
         [key: string]: unknown;
     } | {
-        logo?: {
-            asset_type: 'image';
-            url: string;
-            width: number;
-            height: number;
-            file_size_bytes?: number;
-            pixel_ratio?: number;
-            state_id?: string;
-            breakpoint_id?: string;
-            focal_point?: [
-                number,
-                number,
-                never
-            ];
-            format?: string;
-            alt_text?: string;
-            provenance?: {
-                digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
-                synthetic_depiction?: boolean;
-                ai_tool?: {
-                    name: string;
-                    version?: string;
-                    provider?: string;
-                    [key: string]: unknown;
-                };
-                human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
-                declared_by?: {
-                    agent_url?: string;
-                    role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
-                    [key: string]: unknown;
-                };
-                declared_at?: string;
-                created_time?: string;
-                c2pa?: {
-                    manifest_url: string;
-                    [key: string]: unknown;
-                };
-                embedded_provenance?: Array<{
-                    method: 'manifest_wrapper' | 'provenance_markers';
-                    standard?: string;
-                    provider: string;
-                    verify_agent?: {
-                        agent_url: string;
-                        feature_id?: string;
-                        [key: string]: unknown;
-                    };
-                    embedded_at?: string;
-                    [key: string]: unknown;
-                }>;
-                watermarks?: Array<{
-                    media_type: 'audio' | 'image' | 'video' | 'text';
-                    provider: string;
-                    verify_agent?: {
-                        agent_url: string;
-                        feature_id?: string;
-                        [key: string]: unknown;
-                    };
-                    c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
-                    embedded_at?: string;
-                    [key: string]: unknown;
-                }>;
-                disclosure?: {
-                    required: boolean;
-                    jurisdictions?: Array<{
-                        country: string;
-                        region?: string;
-                        regulation: string;
-                        label_text?: string;
-                        render_guidance?: {
-                            persistence?: 'continuous' | 'initial' | 'flexible';
-                            min_duration_ms?: number;
-                            positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
-                            ext?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
-                            [key: string]: unknown;
-                        };
-                        [key: string]: unknown;
-                    }>;
-                    [key: string]: unknown;
-                };
-                verification?: Array<{
-                    verified_by: string;
-                    verified_time?: string;
-                    result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
-                    confidence?: number;
-                    details_url?: string;
-                    [key: string]: unknown;
-                }>;
-                ext?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceExt;
-                [key: string]: unknown;
-            };
-            [key: string]: unknown;
-        };
+        logo?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogo;
         colors?: {
             primary?: string;
             secondary?: string;
@@ -14700,6 +14644,101 @@ export type GetSuccessCampaignGoalProgressOptimizationGoalVendor = {
 };
 
 export type GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandId = string;
+
+export type GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogo = {
+    asset_type: 'image';
+    url: string;
+    width: number;
+    height: number;
+    file_size_bytes?: number;
+    pixel_ratio?: number;
+    state_id?: string;
+    breakpoint_id?: string;
+    focal_point?: [
+        number,
+        number,
+        never
+    ];
+    format?: string;
+    alt_text?: string;
+    provenance?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenance;
+    [key: string]: unknown;
+};
+
+export type GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceExt;
+    [key: string]: unknown;
+};
 
 export type GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
     [key: string]: unknown;
@@ -15933,6 +15972,450 @@ export type GetSuccessPricing = {
         unit: 'CPM' | 'RECORD' | 'FLAT_RATE' | null;
         currency: string | null;
     }>;
+};
+
+export type GetSuccessProductsItemProductCardDetailedCarouselImagesItem = {
+    asset_type: 'image';
+    url: string;
+    width: number;
+    height: number;
+    file_size_bytes?: number;
+    pixel_ratio?: number;
+    state_id?: string;
+    breakpoint_id?: string;
+    focal_point?: [
+        number,
+        number,
+        never
+    ];
+    format?: string;
+    alt_text?: string;
+    provenance?: GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenance;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedHeroImage = {
+    asset_type: 'image';
+    url: string;
+    width: number;
+    height: number;
+    file_size_bytes?: number;
+    pixel_ratio?: number;
+    state_id?: string;
+    breakpoint_id?: string;
+    focal_point?: [
+        number,
+        number,
+        never
+    ];
+    format?: string;
+    alt_text?: string;
+    provenance?: GetSuccessProductsItemProductCardDetailedHeroImageProvenance;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedHeroImageProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: GetSuccessProductsItemProductCardDetailedHeroImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: GetSuccessProductsItemProductCardDetailedHeroImageProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedHeroImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedHeroImageProvenanceExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAsset = {
+    asset_type: 'image';
+    url: string;
+    width: number;
+    height: number;
+    file_size_bytes?: number;
+    pixel_ratio?: number;
+    state_id?: string;
+    breakpoint_id?: string;
+    focal_point?: [
+        number,
+        number,
+        never
+    ];
+    format?: string;
+    alt_text?: string;
+    provenance?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemDialect = 'adcp' | 'iab_vast' | 'iab_daast' | 'vendor' | 'unknown';
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemEncoding = {
+    kind: 'none' | 'rfc3986' | 'iab_vast_uri';
+    depth: number;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemMappingStatus = 'verified_universal' | 'dialect_defined' | 'unresolved';
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemPerformedBy = 'buyer' | 'creative_agent' | 'seller' | 'request_executor' | 'source_ad_server';
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetDialect = 'adcp' | 'iab_vast' | 'iab_daast' | 'vendor' | 'unknown';
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetEncoding = {
+    kind: 'none' | 'rfc3986' | 'iab_vast_uri';
+    depth: number;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetMappingStatus = 'verified_universal' | 'dialect_defined' | 'unresolved';
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetPerformedBy = 'buyer' | 'creative_agent' | 'seller' | 'request_executor' | 'source_ad_server';
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetUniversalSemantic = ('MEDIA_BUY_ID' | 'PACKAGE_ID' | 'CREATIVE_ID' | 'CACHEBUSTER' | 'TIMESTAMP' | 'CLICK_URL' | 'GDPR' | 'GDPR_CONSENT' | 'ADDTL_CONSENT' | 'US_PRIVACY' | 'GPP_STRING' | 'GPP_SID' | 'IP_ADDRESS' | 'LIMIT_AD_TRACKING' | 'DEVICE_TYPE' | 'OS' | 'OS_VERSION' | 'DEVICE_MAKE' | 'DEVICE_MODEL' | 'USER_AGENT' | 'APP_BUNDLE' | 'APP_NAME' | 'COUNTRY' | 'REGION' | 'CITY' | 'ZIP' | 'DMA' | 'LAT' | 'LONG' | 'DEVICE_ID' | 'DEVICE_ID_TYPE' | 'DOMAIN' | 'PAGE_URL' | 'REFERRER' | 'KEYWORDS' | 'PLACEMENT_ID' | 'FOLD_POSITION' | 'AD_WIDTH' | 'AD_HEIGHT' | 'VIDEO_ID' | 'VIDEO_TITLE' | 'VIDEO_DURATION' | 'VIDEO_CATEGORY' | 'CONTENT_GENRE' | 'CONTENT_RATING' | 'PLAYER_WIDTH' | 'PLAYER_HEIGHT' | 'POD_POSITION' | 'POD_SIZE' | 'AD_BREAK_ID' | 'STATION_ID' | 'COLLECTION_NAME' | 'INSTALLMENT_ID' | 'AUDIO_DURATION' | 'TMPX' | 'IMPRESSION_ID' | 'AXEM' | 'CATALOG_ID' | 'SKU' | 'GTIN' | 'OFFERING_ID' | 'JOB_ID' | 'HOTEL_ID' | 'FLIGHT_ID' | 'VEHICLE_ID' | 'LISTING_ID' | 'STORE_ID' | 'PROGRAM_ID' | 'DESTINATION_ID' | 'CREATIVE_VARIANT_ID' | 'APP_ITEM_ID' | 'ITEM_NAME' | 'ITEM_DESCRIPTION' | 'ITEM_TAGLINE' | 'ITEM_PRICE' | 'ITEM_PRICE_CURRENCY' | {
+    [key: string]: unknown;
+}) & string;
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemUniversalSemantic = ('MEDIA_BUY_ID' | 'PACKAGE_ID' | 'CREATIVE_ID' | 'CACHEBUSTER' | 'TIMESTAMP' | 'CLICK_URL' | 'GDPR' | 'GDPR_CONSENT' | 'ADDTL_CONSENT' | 'US_PRIVACY' | 'GPP_STRING' | 'GPP_SID' | 'IP_ADDRESS' | 'LIMIT_AD_TRACKING' | 'DEVICE_TYPE' | 'OS' | 'OS_VERSION' | 'DEVICE_MAKE' | 'DEVICE_MODEL' | 'USER_AGENT' | 'APP_BUNDLE' | 'APP_NAME' | 'COUNTRY' | 'REGION' | 'CITY' | 'ZIP' | 'DMA' | 'LAT' | 'LONG' | 'DEVICE_ID' | 'DEVICE_ID_TYPE' | 'DOMAIN' | 'PAGE_URL' | 'REFERRER' | 'KEYWORDS' | 'PLACEMENT_ID' | 'FOLD_POSITION' | 'AD_WIDTH' | 'AD_HEIGHT' | 'VIDEO_ID' | 'VIDEO_TITLE' | 'VIDEO_DURATION' | 'VIDEO_CATEGORY' | 'CONTENT_GENRE' | 'CONTENT_RATING' | 'PLAYER_WIDTH' | 'PLAYER_HEIGHT' | 'POD_POSITION' | 'POD_SIZE' | 'AD_BREAK_ID' | 'STATION_ID' | 'COLLECTION_NAME' | 'INSTALLMENT_ID' | 'AUDIO_DURATION' | 'TMPX' | 'IMPRESSION_ID' | 'AXEM' | 'CATALOG_ID' | 'SKU' | 'GTIN' | 'OFFERING_ID' | 'JOB_ID' | 'HOTEL_ID' | 'FLIGHT_ID' | 'VEHICLE_ID' | 'LISTING_ID' | 'STORE_ID' | 'PROGRAM_ID' | 'DESTINATION_ID' | 'CREATIVE_VARIANT_ID' | 'APP_ITEM_ID' | 'ITEM_NAME' | 'ITEM_DESCRIPTION' | 'ITEM_TAGLINE' | 'ITEM_PRICE' | 'ITEM_PRICE_CURRENCY' | {
+    [key: string]: unknown;
+}) & string;
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardImage = {
+    asset_type: 'image';
+    url: string;
+    width: number;
+    height: number;
+    file_size_bytes?: number;
+    pixel_ratio?: number;
+    state_id?: string;
+    breakpoint_id?: string;
+    focal_point?: [
+        number,
+        number,
+        never
+    ];
+    format?: string;
+    alt_text?: string;
+    provenance?: GetSuccessProductsItemProductCardImageProvenance;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardImageProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: GetSuccessProductsItemProductCardImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: GetSuccessProductsItemProductCardImageProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type GetSuccessProductsItemProductCardImageProvenanceExt = {
+    [key: string]: unknown;
 };
 
 export type GetSuccessReportingStatusObligationsItemFeedPurpose = 'pacing' | 'analytics' | 'billing';

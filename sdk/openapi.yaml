@@ -37647,7 +37647,453 @@ paths:
                             type: string
                           products:
                             type: array
-                            items: {}
+                            items:
+                              anyOf:
+                                - type: object
+                                  properties:
+                                    product_card:
+                                      description: The seller catalog's current AdCP card, not the card at proposal time.
+                                      type: object
+                                      properties:
+                                        image:
+                                          $ref: '#/components/schemas/get_success_ProductsItemProductCardImage'
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                        price_label:
+                                          type: string
+                                        cta_label:
+                                          type: string
+                                      additionalProperties: {}
+                                    product_card_detailed:
+                                      description: The seller catalog's current detailed AdCP card, not the card at proposal time.
+                                      type: object
+                                      properties:
+                                        hero_image:
+                                          $ref: '#/components/schemas/get_success_ProductsItemProductCardDetailedHeroImage'
+                                        carousel_images:
+                                          type: array
+                                          items:
+                                            $ref: >-
+                                              #/components/schemas/get_success_ProductsItemProductCardDetailedCarouselImagesItem
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                        specifications:
+                                          type: array
+                                          items:
+                                            type: object
+                                            properties:
+                                              label:
+                                                type: string
+                                                maxLength: 60
+                                              value:
+                                                type: string
+                                                maxLength: 200
+                                            required:
+                                              - label
+                                              - value
+                                            additionalProperties: {}
+                                        price_label:
+                                          type: string
+                                        cta_label:
+                                          type: string
+                                        reference_assets:
+                                          type: array
+                                          items:
+                                            type: object
+                                            properties:
+                                              role:
+                                                anyOf:
+                                                  - type: string
+                                                    const: coverage_map
+                                                  - type: string
+                                                    const: sample_render
+                                                  - type: string
+                                                    const: environment_photo
+                                                  - type: string
+                                                    const: media_kit
+                                                  - type: string
+                                                    const: logo
+                                                  - type: string
+                                                    const: sample_content
+                                                  - type: string
+                                                    const: other
+                                              role_label:
+                                                type: string
+                                              asset:
+                                                anyOf:
+                                                  - $ref: >-
+                                                      #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAsset
+                                                  - type: object
+                                                    properties:
+                                                      asset_type:
+                                                        type: string
+                                                        const: video
+                                                      url:
+                                                        type: string
+                                                      width:
+                                                        type: integer
+                                                        minimum: 1
+                                                        maximum: 9007199254740991
+                                                      height:
+                                                        type: integer
+                                                        minimum: 1
+                                                        maximum: 9007199254740991
+                                                      duration_ms:
+                                                        type: integer
+                                                        minimum: 1
+                                                        maximum: 9007199254740991
+                                                      file_size_bytes:
+                                                        type: integer
+                                                        minimum: 1
+                                                        maximum: 9007199254740991
+                                                      container_format:
+                                                        type: string
+                                                      video_codec:
+                                                        type: string
+                                                      video_bitrate_kbps:
+                                                        type: integer
+                                                        minimum: 1
+                                                        maximum: 9007199254740991
+                                                      frame_rate:
+                                                        type: string
+                                                      frame_rate_type:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: constant
+                                                          - type: string
+                                                            const: variable
+                                                      scan_type:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: progressive
+                                                          - type: string
+                                                            const: interlaced
+                                                      color_space:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: rec709
+                                                          - type: string
+                                                            const: rec2020
+                                                          - type: string
+                                                            const: rec2100
+                                                          - type: string
+                                                            const: srgb
+                                                          - type: string
+                                                            const: dci_p3
+                                                      hdr_format:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: sdr
+                                                          - type: string
+                                                            const: hdr10
+                                                          - type: string
+                                                            const: hdr10_plus
+                                                          - type: string
+                                                            const: hlg
+                                                          - type: string
+                                                            const: dolby_vision
+                                                      chroma_subsampling:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: 4:2:0
+                                                          - type: string
+                                                            const: 4:2:2
+                                                          - type: string
+                                                            const: 4:4:4
+                                                      video_bit_depth:
+                                                        anyOf:
+                                                          - type: number
+                                                            const: 8
+                                                          - type: number
+                                                            const: 10
+                                                          - type: number
+                                                            const: 12
+                                                      gop_interval_seconds:
+                                                        type: number
+                                                      gop_type:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: closed
+                                                          - type: string
+                                                            const: open
+                                                      moov_atom_position:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: start
+                                                          - type: string
+                                                            const: end
+                                                      has_audio:
+                                                        type: boolean
+                                                      audio_codec:
+                                                        type: string
+                                                      audio_sampling_rate_hz:
+                                                        type: integer
+                                                        minimum: -9007199254740991
+                                                        maximum: 9007199254740991
+                                                      audio_channels:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: mono
+                                                          - type: string
+                                                            const: stereo
+                                                          - type: string
+                                                            const: '5.1'
+                                                          - type: string
+                                                            const: '7.1'
+                                                      audio_bit_depth:
+                                                        anyOf:
+                                                          - type: number
+                                                            const: 16
+                                                          - type: number
+                                                            const: 24
+                                                          - type: number
+                                                            const: 32
+                                                      audio_bitrate_kbps:
+                                                        type: integer
+                                                        minimum: 1
+                                                        maximum: 9007199254740991
+                                                      audio_loudness_lufs:
+                                                        type: number
+                                                      audio_true_peak_dbfs:
+                                                        type: number
+                                                      captions_url:
+                                                        type: string
+                                                      transcript_url:
+                                                        type: string
+                                                      audio_description_url:
+                                                        type: string
+                                                      provenance:
+                                                        $ref: >-
+                                                          #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance
+                                                    required:
+                                                      - asset_type
+                                                      - url
+                                                      - width
+                                                      - height
+                                                    additionalProperties: {}
+                                                  - type: object
+                                                    properties:
+                                                      asset_type:
+                                                        type: string
+                                                        const: markdown
+                                                      content:
+                                                        type: string
+                                                      language:
+                                                        type: string
+                                                      markdown_flavor:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: commonmark
+                                                          - type: string
+                                                            const: gfm
+                                                      allow_raw_html:
+                                                        type: boolean
+                                                    required:
+                                                      - asset_type
+                                                      - content
+                                                    additionalProperties: {}
+                                                  - type: object
+                                                    properties:
+                                                      asset_type:
+                                                        type: string
+                                                        const: url
+                                                      url:
+                                                        type: string
+                                                      url_type:
+                                                        anyOf:
+                                                          - type: string
+                                                            const: clickthrough
+                                                          - type: string
+                                                            const: ad_request
+                                                          - type: string
+                                                            const: tracker_pixel
+                                                          - type: string
+                                                            const: tracker_script
+                                                      macro_declarations:
+                                                        minItems: 1
+                                                        type: array
+                                                        items:
+                                                          type: object
+                                                          properties:
+                                                            declaration_id:
+                                                              type: string
+                                                              minLength: 1
+                                                              pattern: ^[A-Za-z0-9_-]+$
+                                                            token:
+                                                              type: string
+                                                              minLength: 1
+                                                            dialect:
+                                                              $ref: >-
+                                                                #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemDialect
+                                                            dialect_namespace:
+                                                              type: string
+                                                            dialect_revision:
+                                                              type: string
+                                                              minLength: 1
+                                                            dialect_semantic:
+                                                              type: string
+                                                            mapping_status:
+                                                              $ref: >-
+                                                                #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemMappingStatus
+                                                            universal_semantic:
+                                                              $ref: >-
+                                                                #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemUniversalSemantic
+                                                            operation:
+                                                              anyOf:
+                                                                - type: string
+                                                                  const: translate_to_native
+                                                                - type: string
+                                                                  const: resolve_value
+                                                                - type: string
+                                                                  const: preserve
+                                                            performed_by:
+                                                              $ref: >-
+                                                                #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemPerformedBy
+                                                            translation_target:
+                                                              type: object
+                                                              properties:
+                                                                token:
+                                                                  type: string
+                                                                  minLength: 1
+                                                                dialect:
+                                                                  $ref: >-
+                                                                    #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetDialect
+                                                                dialect_namespace:
+                                                                  type: string
+                                                                dialect_revision:
+                                                                  type: string
+                                                                  minLength: 1
+                                                                dialect_semantic:
+                                                                  type: string
+                                                                mapping_status:
+                                                                  $ref: >-
+                                                                    #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetMappingStatus
+                                                                universal_semantic:
+                                                                  $ref: >-
+                                                                    #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetUniversalSemantic
+                                                                next_operation:
+                                                                  type: string
+                                                                  const: resolve_value
+                                                                performed_by:
+                                                                  $ref: >-
+                                                                    #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetPerformedBy
+                                                                encoding:
+                                                                  $ref: >-
+                                                                    #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetEncoding
+                                                              required:
+                                                                - token
+                                                                - dialect
+                                                                - dialect_semantic
+                                                                - mapping_status
+                                                                - next_operation
+                                                                - performed_by
+                                                                - encoding
+                                                              additionalProperties: {}
+                                                            location:
+                                                              type: object
+                                                              properties:
+                                                                field:
+                                                                  allOf:
+                                                                    - anyOf:
+                                                                        - type: string
+                                                                          const: url
+                                                                        - type: string
+                                                                          const: markup
+                                                                        - type: string
+                                                                          const: content
+                                                                        - type: string
+                                                                          const: ad_request_url
+                                                                        - type: string
+                                                                          const: clickthrough_url
+                                                                    - type: string
+                                                                      const: url
+                                                                occurrence:
+                                                                  type: integer
+                                                                  minimum: 0
+                                                                  maximum: 9007199254740991
+                                                                context:
+                                                                  anyOf:
+                                                                    - type: string
+                                                                      const: url_query_value
+                                                                    - type: string
+                                                                      const: url_path_segment
+                                                                    - type: string
+                                                                      const: opaque
+                                                              required:
+                                                                - field
+                                                                - occurrence
+                                                                - context
+                                                              additionalProperties: false
+                                                            encoding:
+                                                              $ref: >-
+                                                                #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemEncoding
+                                                            required:
+                                                              type: boolean
+                                                            unavailable_behavior:
+                                                              anyOf:
+                                                                - type: string
+                                                                  const: preserve
+                                                                - type: string
+                                                                  const: omit_parameter
+                                                                - type: string
+                                                                  const: dialect_sentinel
+                                                                - type: string
+                                                                  const: reject
+                                                          required:
+                                                            - declaration_id
+                                                            - token
+                                                            - dialect
+                                                            - dialect_semantic
+                                                            - mapping_status
+                                                            - operation
+                                                            - location
+                                                            - encoding
+                                                            - required
+                                                            - unavailable_behavior
+                                                          additionalProperties: false
+                                                      description:
+                                                        type: string
+                                                      state_id:
+                                                        type: string
+                                                      provenance:
+                                                        $ref: >-
+                                                          #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance
+                                                    required:
+                                                      - asset_type
+                                                      - url
+                                                    additionalProperties: {}
+                                              description:
+                                                type: string
+                                            required:
+                                              - role
+                                              - asset
+                                            additionalProperties: {}
+                                      additionalProperties: {}
+                                  additionalProperties: {}
+                                - {}
+                          imageLinks:
+                            description: >-
+                              On a proposal products read, a widget swaps sourceUrl for the one-hour link; an agent
+                              keeps using sourceUrl.
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                sourceUrl:
+                                  type: string
+                                link:
+                                  type: string
+                                expiresAt:
+                                  type: string
+                              required:
+                                - sourceUrl
+                                - link
+                                - expiresAt
+                              additionalProperties: false
                           catalog: {}
                           history:
                             type: object
@@ -127912,6 +128358,870 @@ components:
         - unchanged
         - removed
       additionalProperties: false
+    get_success_ProductsItemProductCardImage:
+      type: object
+      properties:
+        asset_type:
+          type: string
+          const: image
+        url:
+          type: string
+        width:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        height:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        file_size_bytes:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        pixel_ratio:
+          type: number
+          exclusiveMinimum: 0
+        state_id:
+          type: string
+        breakpoint_id:
+          type: string
+        focal_point:
+          type: array
+          prefixItems:
+            - type: number
+            - type: number
+          items:
+            not: {}
+          minItems: 2
+          maxItems: 2
+        format:
+          type: string
+        alt_text:
+          type: string
+        provenance:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardImageProvenance'
+      required:
+        - asset_type
+        - url
+        - width
+        - height
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedHeroImage:
+      type: object
+      properties:
+        asset_type:
+          type: string
+          const: image
+        url:
+          type: string
+        width:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        height:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        file_size_bytes:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        pixel_ratio:
+          type: number
+          exclusiveMinimum: 0
+        state_id:
+          type: string
+        breakpoint_id:
+          type: string
+        focal_point:
+          type: array
+          prefixItems:
+            - type: number
+            - type: number
+          items:
+            not: {}
+          minItems: 2
+          maxItems: 2
+        format:
+          type: string
+        alt_text:
+          type: string
+        provenance:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardDetailedHeroImageProvenance'
+      required:
+        - asset_type
+        - url
+        - width
+        - height
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedCarouselImagesItem:
+      type: object
+      properties:
+        asset_type:
+          type: string
+          const: image
+        url:
+          type: string
+        width:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        height:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        file_size_bytes:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        pixel_ratio:
+          type: number
+          exclusiveMinimum: 0
+        state_id:
+          type: string
+        breakpoint_id:
+          type: string
+        focal_point:
+          type: array
+          prefixItems:
+            - type: number
+            - type: number
+          items:
+            not: {}
+          minItems: 2
+          maxItems: 2
+        format:
+          type: string
+        alt_text:
+          type: string
+        provenance:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardDetailedCarouselImagesItemProvenance'
+      required:
+        - asset_type
+        - url
+        - width
+        - height
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAsset:
+      type: object
+      properties:
+        asset_type:
+          type: string
+          const: image
+        url:
+          type: string
+        width:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        height:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        file_size_bytes:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        pixel_ratio:
+          type: number
+          exclusiveMinimum: 0
+        state_id:
+          type: string
+        breakpoint_id:
+          type: string
+        focal_point:
+          type: array
+          prefixItems:
+            - type: number
+            - type: number
+          items:
+            not: {}
+          minItems: 2
+          maxItems: 2
+        format:
+          type: string
+        alt_text:
+          type: string
+        provenance:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance'
+      required:
+        - asset_type
+        - url
+        - width
+        - height
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceExt'
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemDialect:
+      anyOf:
+        - type: string
+          const: adcp
+        - type: string
+          const: iab_vast
+        - type: string
+          const: iab_daast
+        - type: string
+          const: vendor
+        - type: string
+          const: unknown
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemMappingStatus:
+      anyOf:
+        - type: string
+          const: verified_universal
+        - type: string
+          const: dialect_defined
+        - type: string
+          const: unresolved
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemUniversalSemantic:
+      allOf:
+        - anyOf:
+            - anyOf:
+                - type: string
+                  const: MEDIA_BUY_ID
+                - type: string
+                  const: PACKAGE_ID
+                - type: string
+                  const: CREATIVE_ID
+                - type: string
+                  const: CACHEBUSTER
+                - type: string
+                  const: TIMESTAMP
+                - type: string
+                  const: CLICK_URL
+                - type: string
+                  const: GDPR
+                - type: string
+                  const: GDPR_CONSENT
+                - type: string
+                  const: ADDTL_CONSENT
+                - type: string
+                  const: US_PRIVACY
+                - type: string
+                  const: GPP_STRING
+                - type: string
+                  const: GPP_SID
+                - type: string
+                  const: IP_ADDRESS
+                - type: string
+                  const: LIMIT_AD_TRACKING
+                - type: string
+                  const: DEVICE_TYPE
+                - type: string
+                  const: OS
+                - type: string
+                  const: OS_VERSION
+                - type: string
+                  const: DEVICE_MAKE
+                - type: string
+                  const: DEVICE_MODEL
+                - type: string
+                  const: USER_AGENT
+                - type: string
+                  const: APP_BUNDLE
+                - type: string
+                  const: APP_NAME
+                - type: string
+                  const: COUNTRY
+                - type: string
+                  const: REGION
+                - type: string
+                  const: CITY
+                - type: string
+                  const: ZIP
+                - type: string
+                  const: DMA
+                - type: string
+                  const: LAT
+                - type: string
+                  const: LONG
+                - type: string
+                  const: DEVICE_ID
+                - type: string
+                  const: DEVICE_ID_TYPE
+                - type: string
+                  const: DOMAIN
+                - type: string
+                  const: PAGE_URL
+                - type: string
+                  const: REFERRER
+                - type: string
+                  const: KEYWORDS
+                - type: string
+                  const: PLACEMENT_ID
+                - type: string
+                  const: FOLD_POSITION
+                - type: string
+                  const: AD_WIDTH
+                - type: string
+                  const: AD_HEIGHT
+                - type: string
+                  const: VIDEO_ID
+                - type: string
+                  const: VIDEO_TITLE
+                - type: string
+                  const: VIDEO_DURATION
+                - type: string
+                  const: VIDEO_CATEGORY
+                - type: string
+                  const: CONTENT_GENRE
+                - type: string
+                  const: CONTENT_RATING
+                - type: string
+                  const: PLAYER_WIDTH
+                - type: string
+                  const: PLAYER_HEIGHT
+                - type: string
+                  const: POD_POSITION
+                - type: string
+                  const: POD_SIZE
+                - type: string
+                  const: AD_BREAK_ID
+                - type: string
+                  const: STATION_ID
+                - type: string
+                  const: COLLECTION_NAME
+                - type: string
+                  const: INSTALLMENT_ID
+                - type: string
+                  const: AUDIO_DURATION
+                - type: string
+                  const: TMPX
+                - type: string
+                  const: IMPRESSION_ID
+                - type: string
+                  const: AXEM
+                - type: string
+                  const: CATALOG_ID
+                - type: string
+                  const: SKU
+                - type: string
+                  const: GTIN
+                - type: string
+                  const: OFFERING_ID
+                - type: string
+                  const: JOB_ID
+                - type: string
+                  const: HOTEL_ID
+                - type: string
+                  const: FLIGHT_ID
+                - type: string
+                  const: VEHICLE_ID
+                - type: string
+                  const: LISTING_ID
+                - type: string
+                  const: STORE_ID
+                - type: string
+                  const: PROGRAM_ID
+                - type: string
+                  const: DESTINATION_ID
+                - type: string
+                  const: CREATIVE_VARIANT_ID
+                - type: string
+                  const: APP_ITEM_ID
+                - type: string
+                  const: ITEM_NAME
+                - type: string
+                  const: ITEM_DESCRIPTION
+                - type: string
+                  const: ITEM_TAGLINE
+                - type: string
+                  const: ITEM_PRICE
+                - type: string
+                  const: ITEM_PRICE_CURRENCY
+            - type: object
+              properties: {}
+              additionalProperties: {}
+          description: Must also satisfy at least one of these alternatives.
+        - type: string
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemPerformedBy:
+      anyOf:
+        - type: string
+          const: buyer
+        - type: string
+          const: creative_agent
+        - type: string
+          const: seller
+        - type: string
+          const: request_executor
+        - type: string
+          const: source_ad_server
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetDialect:
+      anyOf:
+        - type: string
+          const: adcp
+        - type: string
+          const: iab_vast
+        - type: string
+          const: iab_daast
+        - type: string
+          const: vendor
+        - type: string
+          const: unknown
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetMappingStatus:
+      anyOf:
+        - type: string
+          const: verified_universal
+        - type: string
+          const: dialect_defined
+        - type: string
+          const: unresolved
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetUniversalSemantic:
+      allOf:
+        - anyOf:
+            - anyOf:
+                - type: string
+                  const: MEDIA_BUY_ID
+                - type: string
+                  const: PACKAGE_ID
+                - type: string
+                  const: CREATIVE_ID
+                - type: string
+                  const: CACHEBUSTER
+                - type: string
+                  const: TIMESTAMP
+                - type: string
+                  const: CLICK_URL
+                - type: string
+                  const: GDPR
+                - type: string
+                  const: GDPR_CONSENT
+                - type: string
+                  const: ADDTL_CONSENT
+                - type: string
+                  const: US_PRIVACY
+                - type: string
+                  const: GPP_STRING
+                - type: string
+                  const: GPP_SID
+                - type: string
+                  const: IP_ADDRESS
+                - type: string
+                  const: LIMIT_AD_TRACKING
+                - type: string
+                  const: DEVICE_TYPE
+                - type: string
+                  const: OS
+                - type: string
+                  const: OS_VERSION
+                - type: string
+                  const: DEVICE_MAKE
+                - type: string
+                  const: DEVICE_MODEL
+                - type: string
+                  const: USER_AGENT
+                - type: string
+                  const: APP_BUNDLE
+                - type: string
+                  const: APP_NAME
+                - type: string
+                  const: COUNTRY
+                - type: string
+                  const: REGION
+                - type: string
+                  const: CITY
+                - type: string
+                  const: ZIP
+                - type: string
+                  const: DMA
+                - type: string
+                  const: LAT
+                - type: string
+                  const: LONG
+                - type: string
+                  const: DEVICE_ID
+                - type: string
+                  const: DEVICE_ID_TYPE
+                - type: string
+                  const: DOMAIN
+                - type: string
+                  const: PAGE_URL
+                - type: string
+                  const: REFERRER
+                - type: string
+                  const: KEYWORDS
+                - type: string
+                  const: PLACEMENT_ID
+                - type: string
+                  const: FOLD_POSITION
+                - type: string
+                  const: AD_WIDTH
+                - type: string
+                  const: AD_HEIGHT
+                - type: string
+                  const: VIDEO_ID
+                - type: string
+                  const: VIDEO_TITLE
+                - type: string
+                  const: VIDEO_DURATION
+                - type: string
+                  const: VIDEO_CATEGORY
+                - type: string
+                  const: CONTENT_GENRE
+                - type: string
+                  const: CONTENT_RATING
+                - type: string
+                  const: PLAYER_WIDTH
+                - type: string
+                  const: PLAYER_HEIGHT
+                - type: string
+                  const: POD_POSITION
+                - type: string
+                  const: POD_SIZE
+                - type: string
+                  const: AD_BREAK_ID
+                - type: string
+                  const: STATION_ID
+                - type: string
+                  const: COLLECTION_NAME
+                - type: string
+                  const: INSTALLMENT_ID
+                - type: string
+                  const: AUDIO_DURATION
+                - type: string
+                  const: TMPX
+                - type: string
+                  const: IMPRESSION_ID
+                - type: string
+                  const: AXEM
+                - type: string
+                  const: CATALOG_ID
+                - type: string
+                  const: SKU
+                - type: string
+                  const: GTIN
+                - type: string
+                  const: OFFERING_ID
+                - type: string
+                  const: JOB_ID
+                - type: string
+                  const: HOTEL_ID
+                - type: string
+                  const: FLIGHT_ID
+                - type: string
+                  const: VEHICLE_ID
+                - type: string
+                  const: LISTING_ID
+                - type: string
+                  const: STORE_ID
+                - type: string
+                  const: PROGRAM_ID
+                - type: string
+                  const: DESTINATION_ID
+                - type: string
+                  const: CREATIVE_VARIANT_ID
+                - type: string
+                  const: APP_ITEM_ID
+                - type: string
+                  const: ITEM_NAME
+                - type: string
+                  const: ITEM_DESCRIPTION
+                - type: string
+                  const: ITEM_TAGLINE
+                - type: string
+                  const: ITEM_PRICE
+                - type: string
+                  const: ITEM_PRICE_CURRENCY
+            - type: object
+              properties: {}
+              additionalProperties: {}
+          description: Must also satisfy at least one of these alternatives.
+        - type: string
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetPerformedBy:
+      anyOf:
+        - type: string
+          const: buyer
+        - type: string
+          const: creative_agent
+        - type: string
+          const: seller
+        - type: string
+          const: request_executor
+        - type: string
+          const: source_ad_server
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetEncoding:
+      type: object
+      properties:
+        kind:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: rfc3986
+            - type: string
+              const: iab_vast_uri
+        depth:
+          type: number
+      required:
+        - kind
+        - depth
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemEncoding:
+      type: object
+      properties:
+        kind:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: rfc3986
+            - type: string
+              const: iab_vast_uri
+        depth:
+          type: number
+      required:
+        - kind
+        - depth
+      additionalProperties: {}
     get_success_HistoryVersionsResultsItemChangeSummary:
       type: object
       properties:
@@ -128084,304 +129394,7 @@ components:
           type: object
           properties:
             logo:
-              type: object
-              properties:
-                asset_type:
-                  type: string
-                  const: image
-                url:
-                  type: string
-                width:
-                  type: integer
-                  minimum: 1
-                  maximum: 9007199254740991
-                height:
-                  type: integer
-                  minimum: 1
-                  maximum: 9007199254740991
-                file_size_bytes:
-                  type: integer
-                  minimum: 1
-                  maximum: 9007199254740991
-                pixel_ratio:
-                  type: number
-                  exclusiveMinimum: 0
-                state_id:
-                  type: string
-                breakpoint_id:
-                  type: string
-                focal_point:
-                  type: array
-                  prefixItems:
-                    - type: number
-                    - type: number
-                  items:
-                    not: {}
-                  minItems: 2
-                  maxItems: 2
-                format:
-                  type: string
-                alt_text:
-                  type: string
-                provenance:
-                  type: object
-                  properties:
-                    digital_source_type:
-                      anyOf:
-                        - type: string
-                          const: digital_capture
-                        - type: string
-                          const: digital_creation
-                        - type: string
-                          const: trained_algorithmic_media
-                        - type: string
-                          const: composite_with_trained_algorithmic_media
-                        - type: string
-                          const: algorithmic_media
-                        - type: string
-                          const: composite_capture
-                        - type: string
-                          const: composite_synthetic
-                        - type: string
-                          const: human_edits
-                        - type: string
-                          const: data_driven_media
-                    synthetic_depiction:
-                      type: boolean
-                    ai_tool:
-                      type: object
-                      properties:
-                        name:
-                          type: string
-                        version:
-                          type: string
-                        provider:
-                          type: string
-                      required:
-                        - name
-                      additionalProperties: {}
-                    human_oversight:
-                      anyOf:
-                        - type: string
-                          const: none
-                        - type: string
-                          const: prompt_only
-                        - type: string
-                          const: selected
-                        - type: string
-                          const: edited
-                        - type: string
-                          const: directed
-                    declared_by:
-                      type: object
-                      properties:
-                        agent_url:
-                          type: string
-                        role:
-                          anyOf:
-                            - type: string
-                              const: creator
-                            - type: string
-                              const: advertiser
-                            - type: string
-                              const: agency
-                            - type: string
-                              const: platform
-                            - type: string
-                              const: tool
-                      required:
-                        - role
-                      additionalProperties: {}
-                    declared_at:
-                      type: string
-                    created_time:
-                      type: string
-                    c2pa:
-                      type: object
-                      properties:
-                        manifest_url:
-                          type: string
-                      required:
-                        - manifest_url
-                      additionalProperties: {}
-                    embedded_provenance:
-                      minItems: 1
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          method:
-                            anyOf:
-                              - type: string
-                                const: manifest_wrapper
-                              - type: string
-                                const: provenance_markers
-                          standard:
-                            type: string
-                          provider:
-                            type: string
-                          verify_agent:
-                            type: object
-                            properties:
-                              agent_url:
-                                type: string
-                              feature_id:
-                                type: string
-                            required:
-                              - agent_url
-                            additionalProperties: {}
-                          embedded_at:
-                            type: string
-                        required:
-                          - method
-                          - provider
-                        additionalProperties: {}
-                    watermarks:
-                      minItems: 1
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          media_type:
-                            anyOf:
-                              - type: string
-                                const: audio
-                              - type: string
-                                const: image
-                              - type: string
-                                const: video
-                              - type: string
-                                const: text
-                          provider:
-                            type: string
-                          verify_agent:
-                            type: object
-                            properties:
-                              agent_url:
-                                type: string
-                              feature_id:
-                                type: string
-                            required:
-                              - agent_url
-                            additionalProperties: {}
-                          c2pa_action:
-                            anyOf:
-                              - type: string
-                                const: c2pa.watermarked.bound
-                              - type: string
-                                const: c2pa.watermarked.unbound
-                          embedded_at:
-                            type: string
-                        required:
-                          - media_type
-                          - provider
-                        additionalProperties: {}
-                    disclosure:
-                      type: object
-                      properties:
-                        required:
-                          type: boolean
-                        jurisdictions:
-                          minItems: 1
-                          type: array
-                          items:
-                            type: object
-                            properties:
-                              country:
-                                type: string
-                              region:
-                                type: string
-                              regulation:
-                                type: string
-                              label_text:
-                                type: string
-                              render_guidance:
-                                type: object
-                                properties:
-                                  persistence:
-                                    anyOf:
-                                      - type: string
-                                        const: continuous
-                                      - type: string
-                                        const: initial
-                                      - type: string
-                                        const: flexible
-                                  min_duration_ms:
-                                    type: integer
-                                    minimum: 1
-                                    maximum: 9007199254740991
-                                  positions:
-                                    minItems: 1
-                                    type: array
-                                    items:
-                                      anyOf:
-                                        - type: string
-                                          const: prominent
-                                        - type: string
-                                          const: footer
-                                        - type: string
-                                          const: audio
-                                        - type: string
-                                          const: subtitle
-                                        - type: string
-                                          const: overlay
-                                        - type: string
-                                          const: end_card
-                                        - type: string
-                                          const: pre_roll
-                                        - type: string
-                                          const: companion
-                                  ext:
-                                    $ref: >-
-                                      #/components/schemas/get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
-                                additionalProperties: {}
-                            required:
-                              - country
-                              - regulation
-                            additionalProperties: {}
-                      required:
-                        - required
-                      additionalProperties: {}
-                    verification:
-                      minItems: 1
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          verified_by:
-                            type: string
-                          verified_time:
-                            type: string
-                          result:
-                            anyOf:
-                              - type: string
-                                const: authentic
-                              - type: string
-                                const: ai_generated
-                              - type: string
-                                const: ai_modified
-                              - type: string
-                                const: inconclusive
-                          confidence:
-                            type: number
-                            minimum: 0
-                            maximum: 1
-                          details_url:
-                            type: string
-                        required:
-                          - verified_by
-                          - result
-                        additionalProperties: {}
-                    ext:
-                      $ref: >-
-                        #/components/schemas/get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceExt
-                  additionalProperties: {}
-              required:
-                - asset_type
-                - url
-                - width
-                - height
-              additionalProperties: {}
+              $ref: '#/components/schemas/get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogo'
             colors:
               type: object
               properties:
@@ -130631,21 +131644,825 @@ components:
         - createdAt
         - updatedAt
       additionalProperties: false
+    get_success_ProductsItemProductCardImageProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/get_success_ProductsItemProductCardImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardImageProvenanceExt'
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedHeroImageProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/get_success_ProductsItemProductCardDetailedHeroImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardDetailedHeroImageProvenanceExt'
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedCarouselImagesItemProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/get_success_ProductsItemProductCardDetailedCarouselImagesItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: '#/components/schemas/get_success_ProductsItemProductCardDetailedCarouselImagesItemProvenanceExt'
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
     get_success_CampaignGoalProgressOptimizationGoalVendorDomain:
       type: string
       pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$
     get_success_CampaignGoalProgressOptimizationGoalVendorBrandId:
       type: string
       pattern: ^[a-z0-9_]+$
-    get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+    get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogo:
       type: object
-      propertyNames:
-        type: string
-      additionalProperties: {}
-    get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceExt:
-      type: object
-      propertyNames:
-        type: string
+      properties:
+        asset_type:
+          type: string
+          const: image
+        url:
+          type: string
+        width:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        height:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        file_size_bytes:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        pixel_ratio:
+          type: number
+          exclusiveMinimum: 0
+        state_id:
+          type: string
+        breakpoint_id:
+          type: string
+        focal_point:
+          type: array
+          prefixItems:
+            - type: number
+            - type: number
+          items:
+            not: {}
+          minItems: 2
+          maxItems: 2
+        format:
+          type: string
+        alt_text:
+          type: string
+        provenance:
+          $ref: '#/components/schemas/get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenance'
+      required:
+        - asset_type
+        - url
+        - width
+        - height
       additionalProperties: {}
     get_success_CampaignGoalProgressOptimizationGoalVendorValue: {}
     get_success_DeliveryGoalProgressDeliveryProjectionExt:
@@ -131190,6 +133007,288 @@ components:
       type: string
       minLength: 3
       maxLength: 3
+    get_success_ProductsItemProductCardImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_ProductsItemProductCardImageProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedHeroImageProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedHeroImageProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedCarouselImagesItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_ProductsItemProductCardDetailedCarouselImagesItemProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenance:
+      type: object
+      properties:
+        digital_source_type:
+          anyOf:
+            - type: string
+              const: digital_capture
+            - type: string
+              const: digital_creation
+            - type: string
+              const: trained_algorithmic_media
+            - type: string
+              const: composite_with_trained_algorithmic_media
+            - type: string
+              const: algorithmic_media
+            - type: string
+              const: composite_capture
+            - type: string
+              const: composite_synthetic
+            - type: string
+              const: human_edits
+            - type: string
+              const: data_driven_media
+        synthetic_depiction:
+          type: boolean
+        ai_tool:
+          type: object
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+            provider:
+              type: string
+          required:
+            - name
+          additionalProperties: {}
+        human_oversight:
+          anyOf:
+            - type: string
+              const: none
+            - type: string
+              const: prompt_only
+            - type: string
+              const: selected
+            - type: string
+              const: edited
+            - type: string
+              const: directed
+        declared_by:
+          type: object
+          properties:
+            agent_url:
+              type: string
+            role:
+              anyOf:
+                - type: string
+                  const: creator
+                - type: string
+                  const: advertiser
+                - type: string
+                  const: agency
+                - type: string
+                  const: platform
+                - type: string
+                  const: tool
+          required:
+            - role
+          additionalProperties: {}
+        declared_at:
+          type: string
+        created_time:
+          type: string
+        c2pa:
+          type: object
+          properties:
+            manifest_url:
+              type: string
+          required:
+            - manifest_url
+          additionalProperties: {}
+        embedded_provenance:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                anyOf:
+                  - type: string
+                    const: manifest_wrapper
+                  - type: string
+                    const: provenance_markers
+              standard:
+                type: string
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              embedded_at:
+                type: string
+            required:
+              - method
+              - provider
+            additionalProperties: {}
+        watermarks:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              media_type:
+                anyOf:
+                  - type: string
+                    const: audio
+                  - type: string
+                    const: image
+                  - type: string
+                    const: video
+                  - type: string
+                    const: text
+              provider:
+                type: string
+              verify_agent:
+                type: object
+                properties:
+                  agent_url:
+                    type: string
+                  feature_id:
+                    type: string
+                required:
+                  - agent_url
+                additionalProperties: {}
+              c2pa_action:
+                anyOf:
+                  - type: string
+                    const: c2pa.watermarked.bound
+                  - type: string
+                    const: c2pa.watermarked.unbound
+              embedded_at:
+                type: string
+            required:
+              - media_type
+              - provider
+            additionalProperties: {}
+        disclosure:
+          type: object
+          properties:
+            required:
+              type: boolean
+            jurisdictions:
+              minItems: 1
+              type: array
+              items:
+                type: object
+                properties:
+                  country:
+                    type: string
+                  region:
+                    type: string
+                  regulation:
+                    type: string
+                  label_text:
+                    type: string
+                  render_guidance:
+                    type: object
+                    properties:
+                      persistence:
+                        anyOf:
+                          - type: string
+                            const: continuous
+                          - type: string
+                            const: initial
+                          - type: string
+                            const: flexible
+                      min_duration_ms:
+                        type: integer
+                        minimum: 1
+                        maximum: 9007199254740991
+                      positions:
+                        minItems: 1
+                        type: array
+                        items:
+                          anyOf:
+                            - type: string
+                              const: prominent
+                            - type: string
+                              const: footer
+                            - type: string
+                              const: audio
+                            - type: string
+                              const: subtitle
+                            - type: string
+                              const: overlay
+                            - type: string
+                              const: end_card
+                            - type: string
+                              const: pre_roll
+                            - type: string
+                              const: companion
+                      ext:
+                        $ref: >-
+                          #/components/schemas/get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                    additionalProperties: {}
+                required:
+                  - country
+                  - regulation
+                additionalProperties: {}
+          required:
+            - required
+          additionalProperties: {}
+        verification:
+          minItems: 1
+          type: array
+          items:
+            type: object
+            properties:
+              verified_by:
+                type: string
+              verified_time:
+                type: string
+              result:
+                anyOf:
+                  - type: string
+                    const: authentic
+                  - type: string
+                    const: ai_generated
+                  - type: string
+                    const: ai_modified
+                  - type: string
+                    const: inconclusive
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+              details_url:
+                type: string
+            required:
+              - verified_by
+              - result
+            additionalProperties: {}
+        ext:
+          $ref: '#/components/schemas/get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceExt'
+      additionalProperties: {}
     get_success_SellerAdcpReportingStatusRevisionsItemCoverageMediaBuyIdsItem:
       type: string
       minLength: 1
@@ -131278,6 +133377,16 @@ components:
       type: string
       minLength: 1
       maxLength: 500
+    get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
+    get_success_CampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceExt:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties: {}
     get_delivery_request_ReportingDimensionsCatalogItemSortBy:
       anyOf:
         - type: string
