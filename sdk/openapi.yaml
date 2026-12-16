@@ -45408,6 +45408,12 @@ paths:
                         type:
                           - string
                           - 'null'
+                      briefAsks:
+                        anyOf:
+                          - type: array
+                            items:
+                              type: string
+                          - type: 'null'
                       openInBrowserUrl:
                         type:
                           - string
@@ -45415,6 +45421,7 @@ paths:
                     required:
                       - subject
                       - advertiserName
+                      - briefAsks
                       - openInBrowserUrl
                     additionalProperties: false
                   error:
@@ -146948,6 +146955,16 @@ components:
           type:
             - string
             - 'null'
+        briefAsks:
+          anyOf:
+            - type: array
+              items:
+                type: string
+            - type: 'null'
+          description: >-
+            The specific asks quoted from the brief, in brief order, which each proposal is checked against. Empty when
+            the brief makes no specific asks; null until the RFP is open and the brief is read, and when the check is
+            off.
         createdAt:
           type: string
         updatedAt:
@@ -147384,6 +147401,7 @@ components:
         - targetingOverlay
         - window
         - duplicatedFromRfpId
+        - briefAsks
         - createdAt
         - updatedAt
         - totalBudget

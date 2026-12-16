@@ -13006,6 +13006,7 @@ class OpenBuyerRfpPageInput(TypedDict):
 class OpenBuyerRfpPageResult(TypedDict):
     subject: OpenBuyerRfpPageResultSubject
     advertiserName: str | None
+    briefAsks: list[str] | None
     openInBrowserUrl: str | None
 
 class OpenBuyerRfpPageResultSubject(TypedDict):
@@ -18427,6 +18428,8 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     '\n    AdCP targeting overlay as saved, with geo_value_labels. Null when none.\n    '
     window: SaveBuyerRfpSuccessBuyerRfpWindow | None
     duplicatedFromRfpId: str | None
+    briefAsks: list[str] | None
+    '\n    The specific asks quoted from the brief, in brief order, which each proposal is checked against. Empty when the brief makes no specific asks; null until the RFP is open and the brief is read, and when the check is off.\n    '
     createdAt: str
     updatedAt: str
     sellers: NotRequired[list[SaveBuyerRfpSuccessBuyerRfpSellersItem]]

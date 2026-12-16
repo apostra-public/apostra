@@ -18758,6 +18758,7 @@ export type OpenBuyerRfpPageResponses = {
                 name: string;
             };
             advertiserName: string | null;
+            briefAsks: Array<string> | null;
             openInBrowserUrl: string | null;
         };
         error: null;
@@ -29717,6 +29718,10 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
     } | null;
     window: SaveBuyerRfpSuccessBuyerRfpWindow | null;
     duplicatedFromRfpId: string | null;
+    /**
+     * The specific asks quoted from the brief, in brief order, which each proposal is checked against. Empty when the brief makes no specific asks; null until the RFP is open and the brief is read, and when the check is off.
+     */
+    briefAsks: Array<string> | null;
     createdAt: string;
     updatedAt: string;
     sellers?: Array<{
