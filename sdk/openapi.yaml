@@ -142376,7 +142376,6 @@ components:
             ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           description: The Library image (its creative_asset id).
         tags:
-          minItems: 1
           maxItems: 2
           type: array
           items:
@@ -142385,7 +142384,7 @@ components:
               - key_image
               - product
             description: 'Role: key_image or product.'
-          description: 'The roles a person states: key_image, product.'
+          description: 'The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.'
       required:
         - asset_id
         - tags
@@ -144328,7 +144327,6 @@ components:
             ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           description: The Library image (its creative_asset id).
         tags:
-          minItems: 1
           maxItems: 2
           type: array
           items:
@@ -144337,7 +144335,7 @@ components:
               - key_image
               - product
             description: 'Role: key_image or product.'
-          description: 'The roles a person states: key_image, product.'
+          description: 'The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.'
       required:
         - asset_id
         - tags
