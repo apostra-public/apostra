@@ -15216,7 +15216,7 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset(TypedDict):
     asset_id: str
     '\n    The Library image (its creative_asset id).\n    '
     tags: list[Literal["key_image", "product"]]
-    '\n    The roles a person states: key_image, product.\n    '
+    '\n    The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.\n    '
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKit(TypedDict):
     logo: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogo]
@@ -16739,7 +16739,7 @@ class SaveBrandRequestAdvertiserBrandProfileStatedAsset(TypedDict):
     asset_id: str
     '\n    The Library image (its creative_asset id).\n    '
     tags: list[Literal["key_image", "product"]]
-    '\n    The roles a person states: key_image, product.\n    '
+    '\n    The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.\n    '
 
 class SaveBrandRequestAdvertiserBrandProfileStatedBrandKit(TypedDict):
     logo: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitLogo]

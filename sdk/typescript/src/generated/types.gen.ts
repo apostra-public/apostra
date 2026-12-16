@@ -24922,7 +24922,7 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset = {
      */
     asset_id: string;
     /**
-     * The roles a person states: key_image, product.
+     * The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.
      */
     tags: Array<'key_image' | 'product'>;
 };
@@ -27537,7 +27537,7 @@ export type SaveBrandRequestAdvertiserBrandProfileStatedAsset = {
      */
     asset_id: string;
     /**
-     * The roles a person states: key_image, product.
+     * The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.
      */
     tags: Array<'key_image' | 'product'>;
 };
