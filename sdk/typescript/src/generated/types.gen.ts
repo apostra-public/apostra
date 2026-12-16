@@ -51004,6 +51004,10 @@ export type SaveRfpTurnData = {
          */
         released?: true;
         /**
+         * When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight's start.
+         */
+        expiresAt?: string;
+        /**
          * Request a proposal file.
          */
         representation?: {
