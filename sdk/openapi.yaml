@@ -126840,15 +126840,50 @@ components:
                       - date
                       - ius
                     additionalProperties: false
+                notCharged:
+                  anyOf:
+                    - type: array
+                      items:
+                        type: object
+                        properties:
+                          activityCode:
+                            type: string
+                          displayName:
+                            type: string
+                          units:
+                            type: integer
+                            exclusiveMinimum: 0
+                            maximum: 9007199254740991
+                            description: How many were used in the period.
+                          ius:
+                            type: number
+                            minimum: 0
+                            description: >-
+                              What those units come to at the size each was recorded at, exact to a thousandth of an IU.
+                              Not charged.
+                        required:
+                          - activityCode
+                          - displayName
+                          - units
+                          - ius
+                        additionalProperties: false
+                    - type: 'null'
+                  description: >-
+                    Activities used in the period that are not charged, such as the hosted agent’s completed tasks by
+                    size. Never added to `totalIus` or `byDay`; an activity is here or in `byActivity`, never both.
+                    Empty when nothing qualifies, and null when it could not be read; the charged usage still shows.
               required:
                 - periodStart
                 - periodEnd
                 - totalIus
                 - byActivity
                 - byDay
+                - notCharged
               additionalProperties: false
             - type: 'null'
-          description: IUs used this period by activity and by day, or null when the IU experience is unavailable.
+          description: >-
+            IUs used this period by activity and by day, or null when the IU experience is unavailable. An organization
+            with no accepted plan gets it with nothing charged when `notCharged` has rows or could not be read.
       required:
         - iu
         - activity

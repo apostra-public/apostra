@@ -16695,7 +16695,7 @@ export type GetSuccessUsageDetail = {
         };
     } | null;
     /**
-     * IUs used this period by activity and by day, or null when the IU experience is unavailable.
+     * IUs used this period by activity and by day, or null when the IU experience is unavailable. An organization with no accepted plan gets it with nothing charged when `notCharged` has rows or could not be read.
      */
     activity: {
         periodStart: GetSuccessUsageDetailActivityPeriodStart;
@@ -16713,6 +16713,21 @@ export type GetSuccessUsageDetail = {
             date: string;
             ius: number;
         }>;
+        /**
+         * Activities used in the period that are not charged, such as the hosted agent’s completed tasks by size. Never added to `totalIus` or `byDay`; an activity is here or in `byActivity`, never both. Empty when nothing qualifies, and null when it could not be read; the charged usage still shows.
+         */
+        notCharged: Array<{
+            activityCode: string;
+            displayName: string;
+            /**
+             * How many were used in the period.
+             */
+            units: number;
+            /**
+             * What those units come to at the size each was recorded at, exact to a thousandth of an IU. Not charged.
+             */
+            ius: number;
+        }> | null;
     } | null;
 };
 
