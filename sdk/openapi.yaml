@@ -52448,6 +52448,13 @@ paths:
                     - linkId
                     - bucket
                   additionalProperties: false
+                mediaBudgetCap:
+                  description: >-
+                    Cap on the committed media for this advertiser, per billing cycle. Administrators only. Needs
+                    advertiserId, alone in its call; not accepted on create.
+                  $ref: '#/components/schemas/save_advertiser_request_SaveAdvertiserMediaBudgetCap'
+                  type: object
+                  additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -142161,6 +142168,25 @@ components:
         - asset_id
         - tags
       additionalProperties: false
+    save_advertiser_request_SaveAdvertiserMediaBudgetCap:
+      type: object
+      properties:
+        monthlyAmount:
+          anyOf:
+            - type: number
+              minimum: 0
+              maximum: 9999999999999.99
+            - type: 'null'
+          description: Media budget per billing cycle, in major units of currency; 0 = none; null removes the cap.
+        currency:
+          description: Required with an amount; omit when removing the cap.
+          type: string
+          minLength: 3
+          maxLength: 3
+          pattern: ^[A-Z]{3}$
+      required:
+        - monthlyAmount
+      additionalProperties: false
     save_advertiser_request_BrandCountries:
       maxItems: 249
       type: array
@@ -142311,6 +142337,43 @@ components:
       type: string
       minLength: 1
       maxLength: 1000
+    save_advertiser_success_AdvertiserMediaBudgetCapFigures:
+      type: object
+      properties:
+        monthlyAmount:
+          anyOf:
+            - type: number
+            - type: 'null'
+          description: The cap in `currency` per billing cycle; null when none is set.
+        currency:
+          type:
+            - string
+            - 'null'
+        usedAmount:
+          type: number
+          description: Committed media counted against the cap this cycle, in `currency`.
+        reached:
+          type: boolean
+        cycleStart:
+          type: string
+        cycleEnd:
+          type: string
+      required:
+        - monthlyAmount
+        - currency
+        - usedAmount
+        - reached
+        - cycleStart
+        - cycleEnd
+      additionalProperties: false
+    save_advertiser_success_AdvertiserMediaBudgetCapReached:
+      type: object
+      properties:
+        reached:
+          type: boolean
+      required:
+        - reached
+      additionalProperties: false
     save_advertiser_success_AgentApprovalRequired:
       type: object
       properties:
@@ -142588,6 +142651,13 @@ components:
         tracking: {}
         sendCreativesToConnectedSellers:
           type: boolean
+        mediaBudgetCap:
+          anyOf:
+            - $ref: '#/components/schemas/save_advertiser_success_AdvertiserMediaBudgetCapFigures'
+            - $ref: '#/components/schemas/save_advertiser_success_AdvertiserMediaBudgetCapReached'
+          description: >-
+            The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone
+            else reads only reached.
       required:
         - advertiserId
         - name
