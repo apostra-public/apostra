@@ -12350,7 +12350,7 @@ export type GetResponses = {
                     requires_signature: boolean;
                     [key: string]: unknown;
                 };
-                advertiserId?: string;
+                advertiserId?: string | null;
                 options?: Array<{
                     optionId: string;
                     kind: 'ad_server' | 'partner_agent';
