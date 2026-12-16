@@ -150109,10 +150109,11 @@ components:
                       - accepted
                       - closed
                       - not_sent
+                      - declined
                   - type: 'null'
                 description: >-
-                  waiting, replied, accepted (bought from), closed, or not_sent (never sent the brief). Null if left
-                  out.
+                  waiting, replied, accepted (bought from), closed, not_sent (never sent the brief), or declined (the
+                  seller refused the RFP). Null if left out.
               updatedAt:
                 type: string
                 description: When this seller last moved.
@@ -150510,6 +150511,10 @@ components:
           type: integer
           minimum: -9007199254740991
           maximum: 9007199254740991
+        declined:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
         notAsked:
           type: integer
           minimum: -9007199254740991
@@ -150521,6 +150526,7 @@ components:
         - accepted
         - closed
         - notSent
+        - declined
         - notAsked
       additionalProperties: false
     save_buyer_rfp_success_BuyerRfpSellersItemSellerAccountId:
