@@ -80903,7 +80903,7 @@ paths:
                 useCases:
                   description: Send useCases in its own call; offered is derived and cannot be set; null clears.
                   minItems: 1
-                  maxItems: 8
+                  maxItems: 9
                   type: array
                   items:
                     type: object
@@ -80918,6 +80918,7 @@ paths:
                           - cpa_and_conversion_tracking
                           - audience_or_signal_targeting
                           - tmp
+                          - creator_sponsorship
                           - seller_reported_sandbox_buy
                         description: Use case ID from seller readiness.
                       stance:
