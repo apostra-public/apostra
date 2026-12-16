@@ -15743,8 +15743,8 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStated(TypedDict):
     '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
     pages: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
-    logos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo]]
-    '\n    The brand\'s logos, as Library images named by id. The first is the kit\'s logo.\n    '
+    logos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo | SaveAdvertiserRequestAdvertiserBrandProfileStatedMark]]
+    '\n    The brand\'s logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit\'s logo.\n    '
     assets: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset]]
     '\n    The brand\'s key images and products, as Library images named by asset_id.\n    '
     statedAbsence: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedStatedAbsence]
@@ -15905,14 +15905,42 @@ SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText: TypeAlias 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo(TypedDict):
     variant: NotRequired[Literal["primary", "secondary", "icon", "wordmark", "full-lockup"]]
     '\n    AdCP logo variant.\n    '
-    background: NotRequired[Literal["dark-bg", "light-bg", "transparent-bg"]]
+    background: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoBackground]
     '\n    Backgrounds the logo is made for.\n    '
     orientation: NotRequired[Literal["square", "horizontal", "vertical", "stacked"]]
     '\n    Logo orientation.\n    '
-    usage: NotRequired[str]
+    usage: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoUsage]
     '\n    When to use this logo.\n    '
     id: str
     '\n    The Library image (its creative_asset id).\n    '
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoBackground: TypeAlias = Literal["dark-bg", "light-bg", "transparent-bg"]
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoUsage: TypeAlias = str
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedMark(TypedDict):
+    url: str
+    '\n    The mark\'s https address.\n    '
+    width: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkWidth]
+    '\n    Width in pixels; Apostra saves the measured width.\n    '
+    height: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkHeight]
+    '\n    Height in pixels, equal to width.\n    '
+    variant: Literal["icon"]
+    '\n    Always icon.\n    '
+    orientation: NotRequired[Literal["square"]]
+    '\n    Always square.\n    '
+    background: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkBackground]
+    '\n    Backgrounds the mark is made for.\n    '
+    usage: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkUsage]
+    '\n    When to use this mark.\n    '
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkBackground: TypeAlias = Literal["dark-bg", "light-bg", "transparent-bg"]
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkHeight: TypeAlias = int
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkUsage: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkWidth: TypeAlias = int
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem(TypedDict):
     platform: str
@@ -17289,8 +17317,8 @@ class SaveBrandRequestAdvertiserBrandProfileStated(TypedDict):
     '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
     pages: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
-    logos: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedLogo]]
-    '\n    The brand\'s logos, as Library images named by id. The first is the kit\'s logo.\n    '
+    logos: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedLogo | SaveBrandRequestAdvertiserBrandProfileStatedMark]]
+    '\n    The brand\'s logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit\'s logo.\n    '
     assets: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedAsset]]
     '\n    The brand\'s key images and products, as Library images named by asset_id.\n    '
     statedAbsence: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedStatedAbsence]
@@ -17417,14 +17445,42 @@ SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItemText: TypeAlias = str
 class SaveBrandRequestAdvertiserBrandProfileStatedLogo(TypedDict):
     variant: NotRequired[Literal["primary", "secondary", "icon", "wordmark", "full-lockup"]]
     '\n    AdCP logo variant.\n    '
-    background: NotRequired[Literal["dark-bg", "light-bg", "transparent-bg"]]
+    background: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedLogoBackground]
     '\n    Backgrounds the logo is made for.\n    '
     orientation: NotRequired[Literal["square", "horizontal", "vertical", "stacked"]]
     '\n    Logo orientation.\n    '
-    usage: NotRequired[str]
+    usage: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedLogoUsage]
     '\n    When to use this logo.\n    '
     id: str
     '\n    The Library image (its creative_asset id).\n    '
+
+SaveBrandRequestAdvertiserBrandProfileStatedLogoBackground: TypeAlias = Literal["dark-bg", "light-bg", "transparent-bg"]
+
+SaveBrandRequestAdvertiserBrandProfileStatedLogoUsage: TypeAlias = str
+
+class SaveBrandRequestAdvertiserBrandProfileStatedMark(TypedDict):
+    url: str
+    '\n    The mark\'s https address.\n    '
+    width: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedMarkWidth]
+    '\n    Width in pixels; Apostra saves the measured width.\n    '
+    height: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedMarkHeight]
+    '\n    Height in pixels, equal to width.\n    '
+    variant: Literal["icon"]
+    '\n    Always icon.\n    '
+    orientation: NotRequired[Literal["square"]]
+    '\n    Always square.\n    '
+    background: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedMarkBackground]
+    '\n    Backgrounds the mark is made for.\n    '
+    usage: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedMarkUsage]
+    '\n    When to use this mark.\n    '
+
+SaveBrandRequestAdvertiserBrandProfileStatedMarkBackground: TypeAlias = Literal["dark-bg", "light-bg", "transparent-bg"]
+
+SaveBrandRequestAdvertiserBrandProfileStatedMarkHeight: TypeAlias = int
+
+SaveBrandRequestAdvertiserBrandProfileStatedMarkUsage: TypeAlias = str
+
+SaveBrandRequestAdvertiserBrandProfileStatedMarkWidth: TypeAlias = int
 
 class SaveBrandRequestAdvertiserBrandProfileStatedPagesItem(TypedDict):
     platform: str

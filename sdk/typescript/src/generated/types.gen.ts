@@ -25412,9 +25412,9 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStated = {
         name?: string;
     }>;
     /**
-     * The brand's logos, as Library images named by id. The first is the kit's logo.
+     * The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit's logo.
      */
-    logos?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo>;
+    logos?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo | SaveAdvertiserRequestAdvertiserBrandProfileStatedMark>;
     /**
      * The brand's key images and products, as Library images named by asset_id.
      */
@@ -25467,7 +25467,7 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo = {
     /**
      * Backgrounds the logo is made for.
      */
-    background?: 'dark-bg' | 'light-bg' | 'transparent-bg';
+    background?: SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoBackground;
     /**
      * Logo orientation.
      */
@@ -25475,12 +25475,55 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo = {
     /**
      * When to use this logo.
      */
-    usage?: string;
+    usage?: SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoUsage;
     /**
      * The Library image (its creative_asset id).
      */
     id: string;
 };
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoBackground = 'dark-bg' | 'light-bg' | 'transparent-bg';
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoUsage = string;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedMark = {
+    /**
+     * The mark's https address.
+     */
+    url: string;
+    /**
+     * Width in pixels; Apostra saves the measured width.
+     */
+    width?: SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkWidth;
+    /**
+     * Height in pixels, equal to width.
+     */
+    height?: SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkHeight;
+    /**
+     * Always icon.
+     */
+    variant: 'icon';
+    /**
+     * Always square.
+     */
+    orientation?: 'square';
+    /**
+     * Backgrounds the mark is made for.
+     */
+    background?: SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkBackground;
+    /**
+     * When to use this mark.
+     */
+    usage?: SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkUsage;
+};
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkBackground = 'dark-bg' | 'light-bg' | 'transparent-bg';
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkHeight = number;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkUsage = string;
+
+export type SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkWidth = number;
 
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem = string;
 
@@ -28054,9 +28097,9 @@ export type SaveBrandRequestAdvertiserBrandProfileStated = {
         name?: string;
     }>;
     /**
-     * The brand's logos, as Library images named by id. The first is the kit's logo.
+     * The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit's logo.
      */
-    logos?: Array<SaveBrandRequestAdvertiserBrandProfileStatedLogo>;
+    logos?: Array<SaveBrandRequestAdvertiserBrandProfileStatedLogo | SaveBrandRequestAdvertiserBrandProfileStatedMark>;
     /**
      * The brand's key images and products, as Library images named by asset_id.
      */
@@ -28109,7 +28152,7 @@ export type SaveBrandRequestAdvertiserBrandProfileStatedLogo = {
     /**
      * Backgrounds the logo is made for.
      */
-    background?: 'dark-bg' | 'light-bg' | 'transparent-bg';
+    background?: SaveBrandRequestAdvertiserBrandProfileStatedLogoBackground;
     /**
      * Logo orientation.
      */
@@ -28117,12 +28160,55 @@ export type SaveBrandRequestAdvertiserBrandProfileStatedLogo = {
     /**
      * When to use this logo.
      */
-    usage?: string;
+    usage?: SaveBrandRequestAdvertiserBrandProfileStatedLogoUsage;
     /**
      * The Library image (its creative_asset id).
      */
     id: string;
 };
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedLogoBackground = 'dark-bg' | 'light-bg' | 'transparent-bg';
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedLogoUsage = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedMark = {
+    /**
+     * The mark's https address.
+     */
+    url: string;
+    /**
+     * Width in pixels; Apostra saves the measured width.
+     */
+    width?: SaveBrandRequestAdvertiserBrandProfileStatedMarkWidth;
+    /**
+     * Height in pixels, equal to width.
+     */
+    height?: SaveBrandRequestAdvertiserBrandProfileStatedMarkHeight;
+    /**
+     * Always icon.
+     */
+    variant: 'icon';
+    /**
+     * Always square.
+     */
+    orientation?: 'square';
+    /**
+     * Backgrounds the mark is made for.
+     */
+    background?: SaveBrandRequestAdvertiserBrandProfileStatedMarkBackground;
+    /**
+     * When to use this mark.
+     */
+    usage?: SaveBrandRequestAdvertiserBrandProfileStatedMarkUsage;
+};
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedMarkBackground = 'dark-bg' | 'light-bg' | 'transparent-bg';
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedMarkHeight = number;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedMarkUsage = string;
+
+export type SaveBrandRequestAdvertiserBrandProfileStatedMarkWidth = number;
 
 export type SaveBrandRequestAdvertiserBrandProfileStatedRejectedAttributesItem = string;
 
