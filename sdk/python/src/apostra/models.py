@@ -32002,7 +32002,7 @@ class SaveSellerInputSourceDecisionDecisionRequestAgain(TypedDict):
     '\n    Send the refused request again.\n    '
 
 class SaveSellerInputUseCasesItem(TypedDict):
-    useCaseId: Literal["display_with_our_tag", "vast_video_or_audio_with_our_trackers", "format_with_our_trackers", "cost_per_completed_view_video", "cpa_and_conversion_tracking", "audience_or_signal_targeting", "tmp", "seller_reported_sandbox_buy"]
+    useCaseId: Literal["display_with_our_tag", "vast_video_or_audio_with_our_trackers", "format_with_our_trackers", "cost_per_completed_view_video", "cpa_and_conversion_tracking", "audience_or_signal_targeting", "tmp", "creator_sponsorship", "seller_reported_sandbox_buy"]
     '\n    Use case ID from seller readiness.\n    '
     stance: Literal["pursuing", "not_for_us"] | None
     '\n    Seller choice, or null to clear.\n    '
