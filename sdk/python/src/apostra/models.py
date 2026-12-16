@@ -12259,7 +12259,7 @@ class GetSuccessUsageDetail(TypedDict):
     iu: GetSuccessUsageDetailIuValue | None
     '\n    The IU account for the current cycle, or null when it cannot be read or the organization has none.\n    '
     activity: GetSuccessUsageDetailActivityValue | None
-    '\n    IUs used this period by activity and by day, or null when the IU experience is unavailable.\n    '
+    '\n    IUs used this period by activity and by day, or null when the IU experience is unavailable. An organization with no accepted plan gets it with nothing charged when `notCharged` has rows or could not be read.\n    '
 
 class GetSuccessUsageDetailActivityByActivityItem(TypedDict):
     activityCode: str
@@ -12271,6 +12271,14 @@ class GetSuccessUsageDetailActivityByDayItem(TypedDict):
     '\n    A UTC day, YYYY-MM-DD.\n    '
     ius: float
 
+class GetSuccessUsageDetailActivityNotChargedItem(TypedDict):
+    activityCode: str
+    displayName: str
+    units: int
+    '\n    How many were used in the period.\n    '
+    ius: float
+    '\n    What those units come to at the size each was recorded at, exact to a thousandth of an IU. Not charged.\n    '
+
 GetSuccessUsageDetailActivityPeriodEnd: TypeAlias = str
 
 GetSuccessUsageDetailActivityPeriodStart: TypeAlias = str
@@ -12281,6 +12289,8 @@ class GetSuccessUsageDetailActivityValue(TypedDict):
     totalIus: float
     byActivity: list[GetSuccessUsageDetailActivityByActivityItem]
     byDay: list[GetSuccessUsageDetailActivityByDayItem]
+    notCharged: list[GetSuccessUsageDetailActivityNotChargedItem] | None
+    '\n    Activities used in the period that are not charged, such as the hosted agent’s completed tasks by size. Never added to `totalIus` or `byDay`; an activity is here or in `byActivity`, never both. Empty when nothing qualifies, and null when it could not be read; the charged usage still shows.\n    '
 
 class GetSuccessUsageDetailIuAllowance(TypedDict):
     granted: float

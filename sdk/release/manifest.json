@@ -2236,6 +2236,7 @@
       "GetSuccessUsageDetail": "object",
       "GetSuccessUsageDetailActivityByActivityItem": "object",
       "GetSuccessUsageDetailActivityByDayItem": "object",
+      "GetSuccessUsageDetailActivityNotChargedItem": "object",
       "GetSuccessUsageDetailActivityPeriodEnd": "scalar",
       "GetSuccessUsageDetailActivityPeriodStart": "scalar",
       "GetSuccessUsageDetailActivityValue": "object",
