@@ -36985,6 +36985,65 @@ paths:
                           object:
                             type: object
                             properties:
+                              insertionOrder:
+                                description: >-
+                                  The seller’s AdCP insertion order, as returned at finalize; absent until one is
+                                  returned.
+                                type: object
+                                properties:
+                                  io_id:
+                                    type: string
+                                    maxLength: 255
+                                  terms:
+                                    type: object
+                                    properties:
+                                      advertiser:
+                                        type: string
+                                        maxLength: 500
+                                      publisher:
+                                        type: string
+                                        maxLength: 500
+                                      total_budget:
+                                        type: object
+                                        properties:
+                                          amount:
+                                            type: number
+                                            minimum: 0
+                                          currency:
+                                            type: string
+                                            minLength: 3
+                                            maxLength: 3
+                                        required:
+                                          - amount
+                                          - currency
+                                        additionalProperties: {}
+                                      flight_start:
+                                        type: string
+                                      flight_end:
+                                        type: string
+                                      payment_terms:
+                                        anyOf:
+                                          - type: string
+                                            const: net_30
+                                          - type: string
+                                            const: net_60
+                                          - type: string
+                                            const: net_90
+                                          - type: string
+                                            const: prepaid
+                                          - type: string
+                                            const: due_on_receipt
+                                    additionalProperties: {}
+                                  terms_url:
+                                    type: string
+                                  signing_url:
+                                    type: string
+                                  requires_signature:
+                                    type: boolean
+                                required:
+                                  - io_id
+                                  - requires_signature
+                                additionalProperties: {}
                               advertiserId:
                                 type: string
                               options:
