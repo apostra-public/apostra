@@ -14880,6 +14880,8 @@ class SaveAdvertiserInput(TypedDict):
     '\n    Remove a linked provider account. Requires advertiserId.\n    '
     updateReportingBucket: NotRequired[SaveAdvertiserInputUpdateReportingBucket]
     '\n    Change the reporting bucket for a linked account. Requires advertiserId.\n    '
+    mediaBudgetCap: NotRequired[SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap]
+    '\n    Cap on the committed media for this advertiser, per billing cycle. Administrators only. Needs advertiserId, alone in its call; not accepted on create.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -15365,6 +15367,12 @@ class SaveAdvertiserRequestLabelWriteEntry(TypedDict):
     values: list[str]
     '\n    Value slugs; [] clears.\n    '
 
+class SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap(TypedDict):
+    monthlyAmount: float | None
+    '\n    Media budget per billing cycle, in major units of currency; 0 = none; null removes the cap.\n    '
+    currency: NotRequired[str]
+    '\n    Required with an amount; omit when removing the cap.\n    '
+
 class SaveAdvertiserResultActionAccountAssigned(TypedDict):
     account: SaveAdvertiserSuccessAccount
     action: Literal["account_assigned"]
@@ -15516,6 +15524,8 @@ class SaveAdvertiserSuccessAdvertiser(TypedDict):
     identityChangeReceipt: NotRequired[SaveAdvertiserSuccessAdvertiserIdentityChangeReceipt]
     tracking: NotRequired[JsonValue]
     sendCreativesToConnectedSellers: NotRequired[bool]
+    mediaBudgetCap: NotRequired[SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures | SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached]
+    '\n    The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone else reads only reached.\n    '
 
 class SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseBrandRef(TypedDict):
     domain: str
@@ -15536,6 +15546,19 @@ class SaveAdvertiserSuccessAdvertiserIdentityChangeReceipt(TypedDict):
     brandLinkId: str
 
 SaveAdvertiserSuccessAdvertiserIds: TypeAlias = list[str]
+
+class SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures(TypedDict):
+    monthlyAmount: float | None
+    '\n    The cap in `currency` per billing cycle; null when none is set.\n    '
+    currency: str | None
+    usedAmount: float
+    '\n    Committed media counted against the cap this cycle, in `currency`.\n    '
+    reached: bool
+    cycleStart: str
+    cycleEnd: str
+
+class SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached(TypedDict):
+    reached: bool
 
 class SaveAdvertiserSuccessAgentApproval(TypedDict):
     id: str

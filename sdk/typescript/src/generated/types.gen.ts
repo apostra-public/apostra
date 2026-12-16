@@ -24004,6 +24004,10 @@ export type SaveAdvertiserData = {
             } | null;
         };
         /**
+         * Cap on the committed media for this advertiser, per billing cycle. Administrators only. Needs advertiserId, alone in its call; not accepted on create.
+         */
+        mediaBudgetCap?: SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap;
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -24833,6 +24837,17 @@ export type SaveAdvertiserRequestLabelWriteEntry = {
     values: Array<string>;
 };
 
+export type SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap = {
+    /**
+     * Media budget per billing cycle, in major units of currency; 0 = none; null removes the cap.
+     */
+    monthlyAmount: number | null;
+    /**
+     * Required with an amount; omit when removing the cap.
+     */
+    currency?: string;
+};
+
 export type SaveAdvertiserResponse = SaveAdvertiserResponses[keyof SaveAdvertiserResponses];
 
 export type SaveAdvertiserResponses = {
@@ -25035,10 +25050,33 @@ export type SaveAdvertiserSuccessAdvertiser = {
     };
     tracking?: unknown;
     sendCreativesToConnectedSellers?: boolean;
+    /**
+     * The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone else reads only reached.
+     */
+    mediaBudgetCap?: SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures | SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached;
     [key: string]: unknown;
 };
 
 export type SaveAdvertiserSuccessAdvertiserIds = Array<string>;
+
+export type SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures = {
+    /**
+     * The cap in `currency` per billing cycle; null when none is set.
+     */
+    monthlyAmount: number | null;
+    currency: string | null;
+    /**
+     * Committed media counted against the cap this cycle, in `currency`.
+     */
+    usedAmount: number;
+    reached: boolean;
+    cycleStart: string;
+    cycleEnd: string;
+};
+
+export type SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached = {
+    reached: boolean;
+};
 
 export type SaveAdvertiserSuccessAgentApproval = {
     /**
