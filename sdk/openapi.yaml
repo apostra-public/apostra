@@ -51907,6 +51907,10 @@ paths:
                             type: integer
                             minimum: 0
                             maximum: 9007199254740991
+                          storefrontBlockers:
+                            type: integer
+                            minimum: 0
+                            maximum: 9007199254740991
                           blockers:
                             type: object
                             properties:
@@ -51949,11 +51953,46 @@ paths:
                                     - status
                                     - campaignId
                                   additionalProperties: false
+                              storefronts:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    name:
+                                      type: string
+                                    sources:
+                                      type: array
+                                      items:
+                                        type: object
+                                        properties:
+                                          sourceId:
+                                            type: string
+                                          name:
+                                            type: string
+                                          status:
+                                            type: string
+                                        required:
+                                          - sourceId
+                                          - name
+                                          - status
+                                        additionalProperties: false
+                                    sellerAccountId:
+                                      description: >-
+                                        The seller Account id: the Account that owns this seller. Send it as
+                                        sellerAccountId.
+                                      type: integer
+                                      exclusiveMinimum: 0
+                                      maximum: 9007199254740991
+                                  required:
+                                    - name
+                                    - sources
+                                  additionalProperties: false
                               truncated:
                                 type: boolean
                             required:
                               - campaigns
                               - mediaBuys
+                              - storefronts
                               - truncated
                             additionalProperties: false
                         required:

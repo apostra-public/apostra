@@ -23456,6 +23456,7 @@ export type SaveAccountResponses = {
             blockerReason?: string | null;
             campaignBlockers?: number;
             mediaBuyBlockers?: number;
+            storefrontBlockers?: number;
             blockers?: {
                 campaigns: Array<{
                     campaignId: string;
@@ -23467,6 +23468,18 @@ export type SaveAccountResponses = {
                     name: string;
                     status: string;
                     campaignId: string | null;
+                }>;
+                storefronts: Array<{
+                    name: string;
+                    sources: Array<{
+                        sourceId: string;
+                        name: string;
+                        status: string;
+                    }>;
+                    /**
+                     * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
+                     */
+                    sellerAccountId?: number;
                 }>;
                 truncated: boolean;
             };
