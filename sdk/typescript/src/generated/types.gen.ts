@@ -55320,7 +55320,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -56012,7 +56012,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -56785,7 +56785,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -57473,7 +57473,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -58158,7 +58158,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -58846,7 +58846,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -59534,7 +59534,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -60378,7 +60378,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -61236,7 +61236,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -62013,7 +62013,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -62704,7 +62704,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -63396,7 +63396,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -64088,7 +64088,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -64780,7 +64780,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. Default false.
+             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**

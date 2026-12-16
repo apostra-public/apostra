@@ -33537,7 +33537,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -33925,7 +33925,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -34243,7 +34243,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(Type
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -34590,7 +34590,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDi
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -34984,7 +34984,7 @@ class SearchInputKindAdServerTargetingFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -35340,7 +35340,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -35708,7 +35708,7 @@ class SearchInputKindBuyerRfpFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -36098,7 +36098,7 @@ class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -36450,7 +36450,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -36802,7 +36802,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -37118,7 +37118,7 @@ class SearchInputKindCreativeFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -37556,7 +37556,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -38012,7 +38012,7 @@ class SearchInputKindProposalFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
@@ -38366,7 +38366,7 @@ class SearchInputKindSourceAccountFilter(TypedDict):
     lifecycle: NotRequired[Literal["active", "closed", "archived"]]
     '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
     includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. Default false.\n    '
+    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
     accountLevel: NotRequired[bool]
     '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
     parentProjectId: NotRequired[str]
