@@ -144469,11 +144469,15 @@ components:
               - platform
             additionalProperties: false
         logos:
-          description: The brand's logos, as Library images named by id. The first is the kit's logo.
+          description: >-
+            The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first
+            Library logo that is not a mark is the kit's logo.
           maxItems: 4
           type: array
           items:
-            $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedLogo'
+            anyOf:
+              - $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedLogo'
+              - $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedMark'
         assets:
           description: The brand's key images and products, as Library images named by asset_id.
           maxItems: 20
@@ -144547,13 +144551,7 @@ components:
               const: full-lockup
         background:
           description: Backgrounds the logo is made for.
-          anyOf:
-            - type: string
-              const: dark-bg
-            - type: string
-              const: light-bg
-            - type: string
-              const: transparent-bg
+          $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedLogoBackground'
         orientation:
           description: Logo orientation.
           anyOf:
@@ -144567,7 +144565,7 @@ components:
               const: stacked
         usage:
           description: When to use this logo.
-          type: string
+          $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedLogoUsage'
         id:
           type: string
           format: uuid
@@ -144576,6 +144574,38 @@ components:
           description: The Library image (its creative_asset id).
       required:
         - id
+      additionalProperties: false
+    save_advertiser_request_AdvertiserBrandProfileStatedMark:
+      type: object
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          format: uri
+          description: The mark's https address.
+        width:
+          description: Width in pixels; Apostra saves the measured width.
+          $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedMarkWidth'
+        height:
+          description: Height in pixels, equal to width.
+          $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedMarkHeight'
+        variant:
+          type: string
+          const: icon
+          description: Always icon.
+        orientation:
+          description: Always square.
+          type: string
+          const: square
+        background:
+          description: Backgrounds the mark is made for.
+          $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedMarkBackground'
+        usage:
+          description: When to use this mark.
+          $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStatedMarkUsage'
+      required:
+        - url
+        - variant
       additionalProperties: false
     save_advertiser_request_AdvertiserBrandProfileStatedAsset:
       type: object
@@ -144769,6 +144799,34 @@ components:
       type: string
       minLength: 1
       maxLength: 1000
+    save_advertiser_request_AdvertiserBrandProfileStatedLogoBackground:
+      anyOf:
+        - type: string
+          const: dark-bg
+        - type: string
+          const: light-bg
+        - type: string
+          const: transparent-bg
+    save_advertiser_request_AdvertiserBrandProfileStatedLogoUsage:
+      type: string
+    save_advertiser_request_AdvertiserBrandProfileStatedMarkWidth:
+      type: integer
+      minimum: 32
+      maximum: 4096
+    save_advertiser_request_AdvertiserBrandProfileStatedMarkHeight:
+      type: integer
+      minimum: 32
+      maximum: 4096
+    save_advertiser_request_AdvertiserBrandProfileStatedMarkBackground:
+      anyOf:
+        - type: string
+          const: dark-bg
+        - type: string
+          const: light-bg
+        - type: string
+          const: transparent-bg
+    save_advertiser_request_AdvertiserBrandProfileStatedMarkUsage:
+      type: string
     save_advertiser_success_AdvertiserMediaBudgetCapFigures:
       type: object
       properties:
@@ -146553,13 +146611,7 @@ components:
               const: full-lockup
         background:
           description: Backgrounds the logo is made for.
-          anyOf:
-            - type: string
-              const: dark-bg
-            - type: string
-              const: light-bg
-            - type: string
-              const: transparent-bg
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogoBackground'
         orientation:
           description: Logo orientation.
           anyOf:
@@ -146573,7 +146625,7 @@ components:
               const: stacked
         usage:
           description: When to use this logo.
-          type: string
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogoUsage'
         id:
           type: string
           format: uuid
@@ -146582,6 +146634,38 @@ components:
           description: The Library image (its creative_asset id).
       required:
         - id
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedMark:
+      type: object
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          format: uri
+          description: The mark's https address.
+        width:
+          description: Width in pixels; Apostra saves the measured width.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkWidth'
+        height:
+          description: Height in pixels, equal to width.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkHeight'
+        variant:
+          type: string
+          const: icon
+          description: Always icon.
+        orientation:
+          description: Always square.
+          type: string
+          const: square
+        background:
+          description: Backgrounds the mark is made for.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkBackground'
+        usage:
+          description: When to use this mark.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkUsage'
+      required:
+        - url
+        - variant
       additionalProperties: false
     save_brand_request_AdvertiserBrandProfileStatedAsset:
       type: object
@@ -147140,11 +147224,15 @@ components:
               - platform
             additionalProperties: false
         logos:
-          description: The brand's logos, as Library images named by id. The first is the kit's logo.
+          description: >-
+            The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first
+            Library logo that is not a mark is the kit's logo.
           maxItems: 4
           type: array
           items:
-            $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogo'
+            anyOf:
+              - $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogo'
+              - $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMark'
         assets:
           description: The brand's key images and products, as Library images named by asset_id.
           maxItems: 20
@@ -147166,6 +147254,34 @@ components:
               type: boolean
           additionalProperties: false
       additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedLogoBackground:
+      anyOf:
+        - type: string
+          const: dark-bg
+        - type: string
+          const: light-bg
+        - type: string
+          const: transparent-bg
+    save_brand_request_AdvertiserBrandProfileStatedLogoUsage:
+      type: string
+    save_brand_request_AdvertiserBrandProfileStatedMarkWidth:
+      type: integer
+      minimum: 32
+      maximum: 4096
+    save_brand_request_AdvertiserBrandProfileStatedMarkHeight:
+      type: integer
+      minimum: 32
+      maximum: 4096
+    save_brand_request_AdvertiserBrandProfileStatedMarkBackground:
+      anyOf:
+        - type: string
+          const: dark-bg
+        - type: string
+          const: light-bg
+        - type: string
+          const: transparent-bg
+    save_brand_request_AdvertiserBrandProfileStatedMarkUsage:
+      type: string
     save_brand_request_AdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
       type: object
       propertyNames:
