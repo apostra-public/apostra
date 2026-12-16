@@ -7921,9 +7921,70 @@ export type GetDeliveryData = {
          */
         cursor?: string;
         /**
-         * campaign_creative_delivery: one ranked row per creative, exact ad name, Project, seller or creative format, across all buys (answer.rollup).
+         * campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Project, seller or creative format, across all buys (answer.rollup).
          */
-        rollup?: 'creative' | 'creative_name' | 'tag' | 'project' | 'seller' | 'format';
+        rollup?: 'creative' | 'creative_name' | 'package' | 'tag' | 'project' | 'seller' | 'format';
+        /**
+         * With rollup package: your thresholds (no defaults). Rows get assessment with a server-decided status.
+         */
+        assess?: {
+            /**
+             * Else the campaign’s CPA goal.
+             */
+            target_cpa?: {
+                /**
+                 * Target cost per acquisition.
+                 */
+                amount: number;
+                /**
+                 * ISO-4217.
+                 */
+                currency: string;
+            };
+            /**
+             * Last this many days of the range.
+             */
+            window_days: number;
+            /**
+             * In increasing spend_multiple order.
+             */
+            gates: Array<{
+                /**
+                 * Spend, as a multiple of the target.
+                 */
+                spend_multiple: number;
+                /**
+                 * Max CPA multiple, or off.
+                 */
+                max_cpa_multiple: number;
+            }>;
+            /**
+             * Bar for winner.
+             */
+            winner: {
+                /**
+                 * Max CPA multiple.
+                 */
+                max_cpa_multiple: number;
+                /**
+                 * Results needed in the window.
+                 */
+                min_results: number;
+            };
+            /**
+             * Bar for underspender.
+             */
+            underspend: {
+                /**
+                 * Daily spend, as a multiple of the target, under which a day is under the bar.
+                 */
+                max_daily_spend_multiple: number;
+                /**
+                 * Days under the bar that make an underspender.
+                 */
+                min_days: number;
+            };
+        };
         /**
          * With rollup tag: answer one theme, each value’s creatives and spend by period (by_period).
          */
@@ -9128,7 +9189,7 @@ export type GetDeliverySuccessCampaignCreativePackage = {
 };
 
 export type GetDeliverySuccessCampaignCreativeRollup = {
-    by: 'creative' | 'creative_name' | 'project' | 'seller' | 'format';
+    by: 'creative' | 'creative_name' | 'package' | 'project' | 'seller' | 'format';
     sorted_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
     sort_direction: 'asc' | 'desc';
     /**
@@ -9347,6 +9408,69 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         winner_key?: string;
     };
     /**
+     * A rollup by package: the buyer-facing package (ad set) id. Not set on any other rollup.
+     */
+    package_id?: string;
+    /**
+     * A rollup by package: the media buy the ad set belongs to.
+     */
+    media_buy_id?: string;
+    /**
+     * A rollup by package: the budget the provider holds, the block `provider_booking_detail.budget` has. level campaign is shared by the buy’s ad sets; ad_set is its own. Absent when none is stored.
+     */
+    budget?: {
+        /**
+         * The budget amount, in major units of `currency`.
+         */
+        amount: number;
+        currency: string;
+        /**
+         * Whether the provider budget is spent per day or over the whole flight.
+         */
+        period: 'daily' | 'lifetime';
+        /**
+         * Where the provider holds the budget: on the campaign, shared by all its packages, or on this ad set.
+         */
+        level: 'campaign' | 'ad_set';
+    };
+    /**
+     * A rollup by package with assess: where the ad set stands against the caller’s inputs. Absent in a currency other than the target’s. It describes what ran, not what comes next.
+     */
+    assessment?: {
+        target_cpa: {
+            amount: number;
+            currency: string;
+            /**
+             * assess.target_cpa, or the one campaign’s cost per acquisition goal.
+             */
+            source: 'request' | 'campaign_goal';
+        };
+        /**
+         * The ad set’s spend over the target CPA.
+         */
+        spend_multiple: number;
+        /**
+         * The ad set’s cost per acquisition over the target. Absent with no results.
+         */
+        cpa_multiple?: number;
+        /**
+         * Conversions in the assess.window_days window ending on the range’s last day.
+         */
+        results_in_window: number;
+        /**
+         * Days in the window with a stored row under the assess.underspend spend bar. A day with no row does not count.
+         */
+        days_under_spend_bar: number;
+        /**
+         * Decided by the server from assess, first match wins: underspender, too_early, off, winner, keep_running. The rules are in the creative delivery docs.
+         */
+        status: 'winner' | 'keep_running' | 'off' | 'too_early' | 'underspender';
+        /**
+         * underspender only: the key of the winning sibling that spent the most.
+         */
+        sibling_winner_key?: string;
+    };
+    /**
      * On a rollup by creative: the next steps the server suggests for this Library creative, from its goal verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal, scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool, with its normal checks.
      */
     actions?: Array<GetDeliverySuccessCampaignCreativeNextStep>;
@@ -9390,6 +9514,53 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
          * underspent_beside_winner only: the key of the sibling row that beats the goal.
          */
         winner_key?: string;
+    } | {
+        /**
+         * The budget amount, in major units of `currency`.
+         */
+        amount: number;
+        currency: string;
+        /**
+         * Whether the provider budget is spent per day or over the whole flight.
+         */
+        period: 'daily' | 'lifetime';
+        /**
+         * Where the provider holds the budget: on the campaign, shared by all its packages, or on this ad set.
+         */
+        level: 'campaign' | 'ad_set';
+    } | {
+        target_cpa: {
+            amount: number;
+            currency: string;
+            /**
+             * assess.target_cpa, or the one campaign’s cost per acquisition goal.
+             */
+            source: 'request' | 'campaign_goal';
+        };
+        /**
+         * The ad set’s spend over the target CPA.
+         */
+        spend_multiple: number;
+        /**
+         * The ad set’s cost per acquisition over the target. Absent with no results.
+         */
+        cpa_multiple?: number;
+        /**
+         * Conversions in the assess.window_days window ending on the range’s last day.
+         */
+        results_in_window: number;
+        /**
+         * Days in the window with a stored row under the assess.underspend spend bar. A day with no row does not count.
+         */
+        days_under_spend_bar: number;
+        /**
+         * Decided by the server from assess, first match wins: underspender, too_early, off, winner, keep_running. The rules are in the creative delivery docs.
+         */
+        status: 'winner' | 'keep_running' | 'off' | 'too_early' | 'underspender';
+        /**
+         * underspender only: the key of the winning sibling that spent the most.
+         */
+        sibling_winner_key?: string;
     } | Array<GetDeliverySuccessCampaignCreativeNextStep> | undefined;
 };
 
