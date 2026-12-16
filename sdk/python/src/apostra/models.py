@@ -1670,7 +1670,7 @@ class GetDeliverySuccessCampaignCreativeRollupRowRange(TypedDict):
 
 class GetDeliverySuccessCampaignCreativeRollupRowRelaunch(TypedDict):
     reason: Literal["good_results_low_spend", "underspent_beside_winner"]
-    '\n    good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much, and this ad’s spend there is at or below the median ad spend. The first that applies.\n    '
+    '\n    good_results_low_spend: enough events, a chance of at least 0.5 of beating the goal, and spend at or below the mean ad spend of the ads the read covers. underspent_beside_winner: in a package it ran in, another ad that likely beats the goal spent at least 10 times as much, and this ad’s total spend is at or below the median ad spend. The first that applies.\n    '
     last_delivery_date: str
     '\n    The last day the ad reported spend, in any media buy of the advertiser and over all stored history (YYYY-MM-DD).\n    '
     winner_key: NotRequired[str]
