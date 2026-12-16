@@ -14310,24 +14310,78 @@ class OpenVariantGallerySuccessGalleryVariantsItemPreview(TypedDict):
     height: NotRequired[float]
 
 class RefineProposalsInput(TypedDict):
-    action: NotRequired[Literal["refine", "finalize", "extend_hold"]]
-    '\n    refine (default): record that you want to refine; never contacts the seller. finalize: ask the seller to commit a draft proposal and hold its inventory. extend_hold: ask the seller for a later end to a hold it placed. finalize and extend_hold take exactly one proposalId.\n    '
-    proposalIds: list[str]
+    action: NotRequired[Literal["refine", "finalize", "extend_hold", "revise"]]
+    '\n    refine (default): record that you want to refine without contact. revise: ask the seller for a fresh RFP proposal using the old proposal and ask as hints. finalize: ask the seller to commit a draft. extend_hold: ask for a later hold end.\n    '
+    proposalIds: NotRequired[list[str]]
     '\n    Public proposal IDs. At most 25 for refine; exactly one for finalize or extend_hold.\n    '
     reason: NotRequired[str]
     '\n    Buyer reason for refining, e.g. "need tighter targeting". Only with refine.\n    '
+    proposalId: NotRequired[str]
+    '\n    The one RFP proposal to revise.\n    '
+    idempotencyKey: NotRequired[str]
+    '\n    Buyer-scoped retry key for revise.\n    '
+    ask: NotRequired[str]
+    '\n    Authored text asking the seller for changes.\n    '
+    constraints: NotRequired[RefineProposalsInputConstraints]
+    '\n    AdCP proposal-wide constraints.\n    '
+    product_changes: NotRequired[dict[str, Literal["include", "omit"]]]
+    '\n    AdCP product changes keyed by product ID.\n    '
+    priceTargets: NotRequired[dict[str, RefineProposalsInputPriceTargetsValue]]
+    '\n    Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
+class RefineProposalsInputConstraints(TypedDict):
+    total_budget: NotRequired[RefineProposalsInputConstraintsTotalBudget]
+    '\n    AdCP total budget constraint.\n    '
+    cpm: NotRequired[RefineProposalsInputConstraintsCpm]
+    '\n    AdCP CPM constraint.\n    '
+    impressions: NotRequired[RefineProposalsInputConstraintsImpressions]
+    '\n    AdCP impressions constraint.\n    '
+    flight: NotRequired[RefineProposalsInputConstraintsFlight]
+    '\n    AdCP flight constraint.\n    '
+
+class RefineProposalsInputConstraintsCpm(TypedDict):
+    max: float
+    '\n    Maximum CPM.\n    '
+    currency: str
+    '\n    ISO 4217 CPM currency.\n    '
+
+class RefineProposalsInputConstraintsFlight(TypedDict):
+    pass
+
+class RefineProposalsInputConstraintsImpressions(TypedDict):
+    min: float
+    '\n    Minimum impressions.\n    '
+
+class RefineProposalsInputConstraintsTotalBudget(TypedDict):
+    min: NotRequired[float]
+    '\n    Minimum total budget.\n    '
+    max: NotRequired[float]
+    '\n    Maximum total budget.\n    '
+    currency: str
+    '\n    ISO 4217 budget currency.\n    '
+
+class RefineProposalsInputPriceTargetsValue(TypedDict):
+    pricing_model: Literal["cpm", "vcpm", "cpc", "cpcv", "cpv", "cpp", "cpa", "revenue_share", "flat_rate", "time"]
+    '\n    AdCP pricing model.\n    '
+    amount: float
+    '\n    Final price per unit.\n    '
+    currency: str
+    '\n    ISO 4217 currency.\n    '
+    strength: Literal["target", "cap"]
+    '\n    A target or hard cap.\n    '
+
 class RefineProposalsResult(TypedDict):
-    action: Literal["refine", "finalize", "extend_hold"]
+    action: Literal["refine", "finalize", "extend_hold", "revise"]
     outcomes: list[RefineProposalsResultOutcomesItem]
     updated: int
     disposition: NotRequired[Literal["refined"]]
     proposal: NotRequired[RefineProposalsResultProposal]
     replayed: NotRequired[bool]
+    revision: NotRequired[RefineProposalsResultRevision]
 
 class RefineProposalsResultOutcomesItem(TypedDict):
     proposalId: str
@@ -14342,6 +14396,21 @@ class RefineProposalsResultProposal(TypedDict):
     expiresAt: NotRequired[str]
     holdState: Literal["held", "released", "expired"] | None
     productsWithoutHold: NotRequired[list[str]]
+
+class RefineProposalsResultRevision(TypedDict):
+    outcome: Literal["revised", "partial", "unable"]
+    proposal: NotRequired[RefineProposalsResultRevisionProposal]
+    unsatisfiedConstraints: NotRequired[list[str] | None]
+    unsatisfiedProductChanges: NotRequired[dict[str, Literal["include", "omit"]] | None]
+    reasonCode: NotRequired[str]
+    reason: NotRequired[str | None]
+    unsatisfiedPriceTargets: NotRequired[list[str]]
+
+class RefineProposalsResultRevisionProposal(TypedDict):
+    proposalId: str
+    parentProposalId: str
+    version: int
+    state: str
 
 class RefreshInventorySourceHealthInput(TypedDict):
     sourceId: str
@@ -19204,6 +19273,10 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     '\n    Whether the seller was told the RFP closed. Null until then.\n    '
     sessionId: str | None
     '\n    Your exchange Session with this seller. Null if none you can read.\n    '
+    proposals: list[SaveBuyerRfpSuccessBuyerRfpSellersItemProposalsItem]
+    '\n    This seller’s proposals on the RFP as one thread, oldest first.\n    '
+    proposalsTruncated: bool
+    '\n    True when the seller has more proposals than listed.\n    '
 
 class SaveBuyerRfpSuccessBuyerRfpSellersItemCloseNoticeValue(TypedDict):
     status: Literal["sent", "not_told", "unconfirmed"]
@@ -19340,6 +19413,12 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue(TypedDict):
     filterResult: NotRequired[Literal["no_matching_products", "filtered_out", "partial"]]
     channelExcludedProductCount: NotRequired[int]
     inclusionPropertyList: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedInclusionPropertyList]
+
+class SaveBuyerRfpSuccessBuyerRfpSellersItemProposalsItem(TypedDict):
+    proposalId: str
+    parentProposalId: str | None
+    '\n    The proposal a revise answered; null for an original.\n    '
+    createdAt: str
 
 SaveBuyerRfpSuccessBuyerRfpSellersItemSellerAccountId: TypeAlias = int
 

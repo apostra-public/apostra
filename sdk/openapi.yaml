@@ -49640,13 +49640,13 @@ paths:
     post:
       operationId: refine_proposals
       summary: >-
-        action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the
-        seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available
-        yet. Book with save_media_buy fromProposalId; read holdState with get.
+        Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old
+        proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an
+        idempotencyKey; it can include constraints, product_changes or priceTargets.
       description: >-
-        action refine (default): record that you refined proposals; the seller is not contacted. finalize: ask the
-        seller to commit one draft and hold its inventory; hold_unavailable changes nothing. extend_hold: not available
-        yet. Book with save_media_buy fromProposalId; read holdState with get.
+        Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old
+        proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an
+        idempotencyKey; it can include constraints, product_changes or priceTargets.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -49672,27 +49672,161 @@ paths:
               properties:
                 action:
                   description: >-
-                    refine (default): record that you want to refine; never contacts the seller. finalize: ask the
-                    seller to commit a draft proposal and hold its inventory. extend_hold: ask the seller for a later
-                    end to a hold it placed. finalize and extend_hold take exactly one proposalId.
+                    refine (default): record that you want to refine without contact. revise: ask the seller for a fresh
+                    RFP proposal using the old proposal and ask as hints. finalize: ask the seller to commit a draft.
+                    extend_hold: ask for a later hold end.
                   type: string
                   enum:
                     - refine
                     - finalize
                     - extend_hold
+                    - revise
                 proposalIds:
+                  description: Public proposal IDs. At most 25 for refine; exactly one for finalize or extend_hold.
                   minItems: 1
                   maxItems: 25
                   type: array
                   items:
                     type: string
                     maxLength: 256
-                  description: Public proposal IDs. At most 25 for refine; exactly one for finalize or extend_hold.
                 reason:
                   description: Buyer reason for refining, e.g. "need tighter targeting". Only with refine.
                   type: string
                   minLength: 1
                   maxLength: 2000
+                proposalId:
+                  description: The one RFP proposal to revise.
+                  type: string
+                  minLength: 1
+                  maxLength: 256
+                idempotencyKey:
+                  description: Buyer-scoped retry key for revise.
+                  type: string
+                  pattern: ^[A-Za-z0-9_.:-]{16,255}$
+                ask:
+                  description: Authored text asking the seller for changes.
+                  type: string
+                  minLength: 1
+                  maxLength: 2000
+                constraints:
+                  description: AdCP proposal-wide constraints.
+                  type: object
+                  properties:
+                    total_budget:
+                      description: AdCP total budget constraint.
+                      type: object
+                      properties:
+                        min:
+                          description: Minimum total budget.
+                          type: number
+                          minimum: 0
+                        max:
+                          description: Maximum total budget.
+                          type: number
+                          minimum: 0
+                        currency:
+                          type: string
+                          pattern: ^[A-Z]{3}$
+                          description: ISO 4217 budget currency.
+                      required:
+                        - currency
+                      additionalProperties: {}
+                    cpm:
+                      description: AdCP CPM constraint.
+                      type: object
+                      properties:
+                        max:
+                          type: number
+                          exclusiveMinimum: 0
+                          description: Maximum CPM.
+                        currency:
+                          type: string
+                          pattern: ^[A-Z]{3}$
+                          description: ISO 4217 CPM currency.
+                      required:
+                        - max
+                        - currency
+                      additionalProperties: {}
+                    impressions:
+                      description: AdCP impressions constraint.
+                      type: object
+                      properties:
+                        min:
+                          type: number
+                          exclusiveMinimum: 0
+                          description: Minimum impressions.
+                      required:
+                        - min
+                      additionalProperties: {}
+                    flight:
+                      description: AdCP flight constraint.
+                      type: object
+                      properties: {}
+                      additionalProperties: {}
+                  additionalProperties: false
+                product_changes:
+                  description: AdCP product changes keyed by product ID.
+                  type: object
+                  propertyNames:
+                    type: string
+                  additionalProperties:
+                    anyOf:
+                      - type: string
+                        const: include
+                      - type: string
+                        const: omit
+                priceTargets:
+                  description: 'Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.'
+                  type: object
+                  propertyNames:
+                    type: string
+                    minLength: 1
+                  additionalProperties:
+                    type: object
+                    properties:
+                      pricing_model:
+                        anyOf:
+                          - type: string
+                            const: cpm
+                          - type: string
+                            const: vcpm
+                          - type: string
+                            const: cpc
+                          - type: string
+                            const: cpcv
+                          - type: string
+                            const: cpv
+                          - type: string
+                            const: cpp
+                          - type: string
+                            const: cpa
+                          - type: string
+                            const: revenue_share
+                          - type: string
+                            const: flat_rate
+                          - type: string
+                            const: time
+                        description: AdCP pricing model.
+                      amount:
+                        type: number
+                        minimum: 0
+                        description: Final price per unit.
+                      currency:
+                        type: string
+                        pattern: ^[A-Z]{3}$
+                        description: ISO 4217 currency.
+                      strength:
+                        type: string
+                        enum:
+                          - target
+                          - cap
+                        description: A target or hard cap.
+                    required:
+                      - pricing_model
+                      - amount
+                      - currency
+                      - strength
+                    additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -49707,8 +49841,6 @@ paths:
                       minimum: 1
                     - type: string
                       pattern: ^[1-9][0-9]*$
-              required:
-                - proposalIds
               additionalProperties: false
               allOf:
                 - if:
@@ -49747,6 +49879,7 @@ paths:
                           - refine
                           - finalize
                           - extend_hold
+                          - revise
                       outcomes:
                         type: array
                         items:
@@ -49816,6 +49949,65 @@ paths:
                         additionalProperties: false
                       replayed:
                         type: boolean
+                      revision:
+                        type: object
+                        properties:
+                          outcome:
+                            type: string
+                            enum:
+                              - revised
+                              - partial
+                              - unable
+                          proposal:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                              parentProposalId:
+                                type: string
+                              version:
+                                type: integer
+                                minimum: -9007199254740991
+                                maximum: 9007199254740991
+                              state:
+                                type: string
+                            required:
+                              - proposalId
+                              - parentProposalId
+                              - version
+                              - state
+                            additionalProperties: false
+                          unsatisfiedConstraints:
+                            anyOf:
+                              - type: array
+                                items:
+                                  type: string
+                              - type: 'null'
+                          unsatisfiedProductChanges:
+                            anyOf:
+                              - type: object
+                                propertyNames:
+                                  type: string
+                                additionalProperties:
+                                  anyOf:
+                                    - type: string
+                                      const: include
+                                    - type: string
+                                      const: omit
+                              - type: 'null'
+                          reasonCode:
+                            type: string
+                          reason:
+                            type:
+                              - string
+                              - 'null'
+                          unsatisfiedPriceTargets:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - outcome
+                        additionalProperties: false
                     required:
                       - action
                       - outcomes
@@ -149948,6 +150140,30 @@ components:
                   - type: string
                   - type: 'null'
                 description: Your exchange Session with this seller. Null if none you can read.
+              proposals:
+                maxItems: 50
+                type: array
+                items:
+                  type: object
+                  properties:
+                    proposalId:
+                      type: string
+                    parentProposalId:
+                      anyOf:
+                        - type: string
+                        - type: 'null'
+                      description: The proposal a revise answered; null for an original.
+                    createdAt:
+                      type: string
+                  required:
+                    - proposalId
+                    - parentProposalId
+                    - createdAt
+                  additionalProperties: false
+                description: This seller’s proposals on the RFP as one thread, oldest first.
+              proposalsTruncated:
+                type: boolean
+                description: True when the seller has more proposals than listed.
             required:
               - name
               - status
@@ -149960,6 +150176,8 @@ components:
               - updatedAt
               - closeNotice
               - sessionId
+              - proposals
+              - proposalsTruncated
             additionalProperties: false
         sellersNextAfter:
           type: string
