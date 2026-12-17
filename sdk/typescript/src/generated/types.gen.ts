@@ -9107,6 +9107,21 @@ export type GetDeliverySuccessCampaignCreativeDelivery = {
     cost_per_click?: GetDeliverySuccessCampaignCreativeDeliveryCostPerClick;
     cost_per_acquisition?: GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition;
     roas?: GetDeliverySuccessCampaignCreativeDeliveryRoas;
+    quartile_data?: {
+        q1_views?: number;
+        q2_views?: number;
+        q3_views?: number;
+        q4_views?: number;
+        [key: string]: unknown;
+    } | null;
+    time_based_views?: Array<{
+        threshold_seconds: number;
+        basis: 'play_time' | 'in_view';
+        views: number;
+        standard?: 'mrc' | 'groupm';
+        [key: string]: unknown;
+    }>;
+    hook_rate?: GetDeliverySuccessCreativeHookRate;
     /**
      * true for a creative in the advertiser's Library, false when Apostra or the seller assigned the id to a creative made in the platform's own tools. Absent when the seller did not say.
      */
@@ -9126,7 +9141,19 @@ export type GetDeliverySuccessCampaignCreativeDelivery = {
     daily_breakdown: Array<GetDeliverySuccessCreativeDailyDelivery>;
     daily_breakdown_truncated?: true;
     daily_breakdown_truncated_before?: string;
-    [key: string]: GetDeliverySuccessCampaignCreativeDeliveryValue | string | GetDeliverySuccessCampaignCreativeDeliveryImpressions | GetDeliverySuccessCampaignCreativeDeliverySpend | GetDeliverySuccessCampaignCreativeDeliveryClicks | GetDeliverySuccessCampaignCreativeDeliveryCtr | GetDeliverySuccessCampaignCreativeDeliveryConversions | GetDeliverySuccessCampaignCreativeDeliveryConversionValue | GetDeliverySuccessCampaignCreativeDeliveryViews | GetDeliverySuccessCampaignCreativeDeliveryCompletedViews | GetDeliverySuccessCampaignCreativeDeliveryCpm | GetDeliverySuccessCampaignCreativeDeliveryCostPerClick | GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition | GetDeliverySuccessCampaignCreativeDeliveryRoas | boolean | Array<{
+    [key: string]: GetDeliverySuccessCampaignCreativeDeliveryValue | string | GetDeliverySuccessCampaignCreativeDeliveryImpressions | GetDeliverySuccessCampaignCreativeDeliverySpend | GetDeliverySuccessCampaignCreativeDeliveryClicks | GetDeliverySuccessCampaignCreativeDeliveryCtr | GetDeliverySuccessCampaignCreativeDeliveryConversions | GetDeliverySuccessCampaignCreativeDeliveryConversionValue | GetDeliverySuccessCampaignCreativeDeliveryViews | GetDeliverySuccessCampaignCreativeDeliveryCompletedViews | GetDeliverySuccessCampaignCreativeDeliveryCpm | GetDeliverySuccessCampaignCreativeDeliveryCostPerClick | GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition | GetDeliverySuccessCampaignCreativeDeliveryRoas | {
+        q1_views?: number;
+        q2_views?: number;
+        q3_views?: number;
+        q4_views?: number;
+        [key: string]: unknown;
+    } | null | Array<{
+        threshold_seconds: number;
+        basis: 'play_time' | 'in_view';
+        views: number;
+        standard?: 'mrc' | 'groupm';
+        [key: string]: unknown;
+    }> | GetDeliverySuccessCreativeHookRate | boolean | Array<{
         platform_ad_id: string;
         platform_ad_name: string | null;
     }> | Array<GetDeliverySuccessCreativeDailyDelivery> | true | undefined;
@@ -9746,7 +9773,22 @@ export type GetDeliverySuccessCreativeDailyDelivery = {
         value?: number;
         [key: string]: unknown;
     }>;
+    quartile_data?: {
+        q1_views?: number;
+        q2_views?: number;
+        q3_views?: number;
+        q4_views?: number;
+        [key: string]: unknown;
+    } | null;
+    time_based_views?: Array<{
+        threshold_seconds: number;
+        basis: 'play_time' | 'in_view';
+        views: number;
+        standard?: 'mrc' | 'groupm';
+        [key: string]: unknown;
+    }>;
     date: string;
+    hook_rate?: GetDeliverySuccessCreativeHookRate;
     [key: string]: unknown;
 };
 
@@ -9768,6 +9810,32 @@ export type GetDeliverySuccessCreativeHistoryCoverage = {
         reason: string;
         message: string;
     };
+};
+
+/**
+ * Share of impressions that reached the platform's hook window (2, 3 or 5 seconds, named on the field), worked out by the server from AdCP's time_based_views; AdCP defines no rate. Absent when the days mix windows, when no early views were reported, or when impressions are zero.
+ */
+export type GetDeliverySuccessCreativeHookRate = {
+    /**
+     * The seconds of continuous play the early views counted, the platform's hook window.
+     */
+    threshold_seconds: number;
+    /**
+     * AdCP's view-threshold-basis: whether the clock ran on playback time or in-view time. Rates on different windows or bases are not comparable.
+     */
+    basis: 'play_time' | 'in_view';
+    /**
+     * Views that met the window, summed over the days that reported them.
+     */
+    views: number;
+    /**
+     * Impressions of those same days, the rate’s denominator.
+     */
+    impressions: number;
+    /**
+     * views divided by impressions.
+     */
+    rate: number;
 };
 
 export type GetDeliverySuccessCreativeTagRollup = {

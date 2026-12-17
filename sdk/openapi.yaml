@@ -137616,6 +137616,54 @@ components:
           $ref: '#/components/schemas/get_delivery_success_CampaignCreativeDeliveryCostPerAcquisition'
         roas:
           $ref: '#/components/schemas/get_delivery_success_CampaignCreativeDeliveryRoas'
+        quartile_data:
+          anyOf:
+            - type: object
+              properties:
+                q1_views:
+                  type: number
+                  minimum: 0
+                q2_views:
+                  type: number
+                  minimum: 0
+                q3_views:
+                  type: number
+                  minimum: 0
+                q4_views:
+                  type: number
+                  minimum: 0
+              additionalProperties: {}
+            - type: 'null'
+        time_based_views:
+          type: array
+          items:
+            type: object
+            properties:
+              threshold_seconds:
+                type: number
+                exclusiveMinimum: 0
+              basis:
+                anyOf:
+                  - type: string
+                    const: play_time
+                  - type: string
+                    const: in_view
+              views:
+                type: number
+                minimum: 0
+              standard:
+                anyOf:
+                  - type: string
+                    const: mrc
+                  - type: string
+                    const: groupm
+            required:
+              - threshold_seconds
+              - basis
+              - views
+            additionalProperties: {}
+        hook_rate:
+          $ref: '#/components/schemas/get_delivery_success_CreativeHookRate'
         creative_in_library:
           description: >-
             true for a creative in the advertiser's Library, false when Apostra or the seller assigned the id to a
@@ -137660,6 +137708,40 @@ components:
         - daily_breakdown
       additionalProperties:
         $ref: '#/components/schemas/get_delivery_success_CampaignCreativeDeliveryValue'
+    get_delivery_success_CreativeHookRate:
+      type: object
+      properties:
+        threshold_seconds:
+          type: number
+          description: The seconds of continuous play the early views counted, the platform's hook window.
+        basis:
+          type: string
+          enum:
+            - play_time
+            - in_view
+          description: >-
+            AdCP's view-threshold-basis: whether the clock ran on playback time or in-view time. Rates on different
+            windows or bases are not comparable.
+        views:
+          type: number
+          description: Views that met the window, summed over the days that reported them.
+        impressions:
+          type: number
+          description: Impressions of those same days, the rate’s denominator.
+        rate:
+          type: number
+          description: views divided by impressions.
+      required:
+        - threshold_seconds
+        - basis
+        - views
+        - impressions
+        - rate
+      additionalProperties: false
+      description: >-
+        Share of impressions that reached the platform's hook window (2, 3 or 5 seconds, named on the field), worked out
+        by the server from AdCP's time_based_views; AdCP defines no rate. Absent when the days mix windows, when no
+        early views were reported, or when impressions are zero.
     get_delivery_success_CreativeDailyDelivery:
       type: object
       properties:
@@ -137826,8 +137908,56 @@ components:
               - event_type
               - count
             additionalProperties: {}
+        quartile_data:
+          anyOf:
+            - type: object
+              properties:
+                q1_views:
+                  type: number
+                  minimum: 0
+                q2_views:
+                  type: number
+                  minimum: 0
+                q3_views:
+                  type: number
+                  minimum: 0
+                q4_views:
+                  type: number
+                  minimum: 0
+              additionalProperties: {}
+            - type: 'null'
+        time_based_views:
+          type: array
+          items:
+            type: object
+            properties:
+              threshold_seconds:
+                type: number
+                exclusiveMinimum: 0
+              basis:
+                anyOf:
+                  - type: string
+                    const: play_time
+                  - type: string
+                    const: in_view
+              views:
+                type: number
+                minimum: 0
+              standard:
+                anyOf:
+                  - type: string
+                    const: mrc
+                  - type: string
+                    const: groupm
+            required:
+              - threshold_seconds
+              - basis
+              - views
+            additionalProperties: {}
         date:
           type: string
+        hook_rate:
+          $ref: '#/components/schemas/get_delivery_success_CreativeHookRate'
       required:
         - date
       additionalProperties: {}

@@ -1397,6 +1397,9 @@ class GetDeliverySuccessCampaignCreativeDelivery(TypedDict):
     cost_per_click: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryCostPerClick]
     cost_per_acquisition: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition]
     roas: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryRoas]
+    quartile_data: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryQuartileDataValue | None]
+    time_based_views: NotRequired[list[GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViewsItem]]
+    hook_rate: NotRequired[GetDeliverySuccessCreativeHookRate]
     creative_in_library: NotRequired[bool]
     '\n    true for a creative in the advertiser\'s Library, false when Apostra or the seller assigned the id to a creative made in the platform\'s own tools. Absent when the seller did not say.\n    '
     platform_ads: NotRequired[list[GetDeliverySuccessCampaignCreativeDeliveryPlatformAdsItem]]
@@ -1430,9 +1433,21 @@ class GetDeliverySuccessCampaignCreativeDeliveryPlatformAdsItem(TypedDict):
     platform_ad_id: str
     platform_ad_name: str | None
 
+class GetDeliverySuccessCampaignCreativeDeliveryQuartileDataValue(TypedDict):
+    q1_views: NotRequired[float]
+    q2_views: NotRequired[float]
+    q3_views: NotRequired[float]
+    q4_views: NotRequired[float]
+
 GetDeliverySuccessCampaignCreativeDeliveryRoas: TypeAlias = float
 
 GetDeliverySuccessCampaignCreativeDeliverySpend: TypeAlias = float
+
+class GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViewsItem(TypedDict):
+    threshold_seconds: float
+    basis: Literal["play_time", "in_view"]
+    views: float
+    standard: NotRequired[Literal["mrc", "groupm"]]
 
 GetDeliverySuccessCampaignCreativeDeliveryViews: TypeAlias = float
 
@@ -1820,13 +1835,22 @@ class GetDeliverySuccessCreativeDailyDelivery(TypedDict):
     reach_window: NotRequired[GetDeliverySuccessCreativeDailyDeliveryReachWindow]
     frequency: NotRequired[float]
     by_event_type: NotRequired[list[GetDeliverySuccessCreativeDailyDeliveryByEventTypeItem]]
+    quartile_data: NotRequired[GetDeliverySuccessCreativeDailyDeliveryQuartileDataValue | None]
+    time_based_views: NotRequired[list[GetDeliverySuccessCreativeDailyDeliveryTimeBasedViewsItem]]
     date: str
+    hook_rate: NotRequired[GetDeliverySuccessCreativeHookRate]
 
 class GetDeliverySuccessCreativeDailyDeliveryByEventTypeItem(TypedDict):
     event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
     event_source_id: NotRequired[str]
     count: float
     value: NotRequired[float]
+
+class GetDeliverySuccessCreativeDailyDeliveryQuartileDataValue(TypedDict):
+    q1_views: NotRequired[float]
+    q2_views: NotRequired[float]
+    q3_views: NotRequired[float]
+    q4_views: NotRequired[float]
 
 class GetDeliverySuccessCreativeDailyDeliveryReachWindow(TypedDict):
     kind: Literal["cumulative", "period", "rolling"]
@@ -1835,6 +1859,12 @@ class GetDeliverySuccessCreativeDailyDeliveryReachWindow(TypedDict):
 class GetDeliverySuccessCreativeDailyDeliveryReachWindowPeriod(TypedDict):
     interval: int
     unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+
+class GetDeliverySuccessCreativeDailyDeliveryTimeBasedViewsItem(TypedDict):
+    threshold_seconds: float
+    basis: Literal["play_time", "in_view"]
+    views: float
+    standard: NotRequired[Literal["mrc", "groupm"]]
 
 class GetDeliverySuccessCreativeHistoryCoverage(TypedDict):
     connectionId: str
@@ -1853,6 +1883,18 @@ class GetDeliverySuccessCreativeHistoryCoverage(TypedDict):
 class GetDeliverySuccessCreativeHistoryCoverageFailure(TypedDict):
     reason: str
     message: str
+
+class GetDeliverySuccessCreativeHookRate(TypedDict):
+    threshold_seconds: float
+    '\n    The seconds of continuous play the early views counted, the platform\'s hook window.\n    '
+    basis: Literal["play_time", "in_view"]
+    '\n    AdCP\'s view-threshold-basis: whether the clock ran on playback time or in-view time. Rates on different windows or bases are not comparable.\n    '
+    views: float
+    '\n    Views that met the window, summed over the days that reported them.\n    '
+    impressions: float
+    '\n    Impressions of those same days, the rate’s denominator.\n    '
+    rate: float
+    '\n    views divided by impressions.\n    '
 
 class GetDeliverySuccessCreativeTagRollup(TypedDict):
     method: Literal["creative_resampling"]
