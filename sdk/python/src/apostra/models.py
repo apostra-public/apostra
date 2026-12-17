@@ -9587,7 +9587,7 @@ class GetStatusInput(TypedDict):
     cursor: NotRequired[str]
     '\n    accounts.nextCursor\n    '
     include: NotRequired[list[Literal["setup", "pendingOperations", "people"]]]
-    '\n    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone. people adds the People settings state: the domain and whether it is verified, and whether single sign-on is connected.\n    '
+    '\n    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist, a page of sellers and its own account rows (brand, partners, people, spend limits, plan), a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone. people adds the People settings state: the domain and whether it is verified, and whether single sign-on is connected.\n    '
     manualWorkTake: NotRequired[int]
     '\n    With include pendingOperations: manual source work items to return, 1 to 200. Default 200.\n    '
     manualWorkSkip: NotRequired[int]
@@ -10021,6 +10021,24 @@ class GetStatusResultUnavailableIncludesItem(TypedDict):
     include: str
     reason: str
 
+class GetStatusSuccessAccountRows(TypedDict):
+    rows: list[GetStatusSuccessAccountRowsRowsItem]
+    collapsed: bool
+    unread: NotRequired[list[Literal["brand", "partners", "people", "spend_limits", "plan"]]]
+
+class GetStatusSuccessAccountRowsRowsItem(TypedDict):
+    id: Literal["brand", "partners", "people", "spend_limits", "plan"]
+    name: str
+    description: str
+    status: Literal["complete", "missing"]
+    isBlocker: Literal[False]
+    action: GetStatusSuccessAccountRowsRowsItemAction
+    actionLabel: str
+
+class GetStatusSuccessAccountRowsRowsItemAction(TypedDict):
+    tool: str
+    arguments: dict[str, JsonValue]
+
 GetStatusSuccessAgentsResultsItemFinalStage: TypeAlias = Literal["built", "connected", "tested", "certified", "listed"]
 
 GetStatusSuccessAgentsResultsItemNextStage: TypeAlias = Literal["built", "connected", "tested", "certified", "listed"]
@@ -10043,6 +10061,7 @@ class GetStatusSuccessBuyerSetup(TypedDict):
     commercial: GetStatusSuccessBuyerSetupCommercial
     firstCampaign: GetStatusSuccessBuyerSetupFirstCampaignValue | None
     billingCompany: str
+    account: NotRequired[GetStatusSuccessAccountRows]
 
 GetStatusResultSetup: TypeAlias = GetStatusSuccessBuyerSetup
 
