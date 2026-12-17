@@ -8003,9 +8003,9 @@ export type GetDeliveryData = {
          */
         sort?: {
             /**
-             * AdCP metric to rank rows by.
+             * AdCP metric to rank rows by, or hook_rate (the share of impressions that reached the platform’s hook window): a hook_rate ranking is refused when the rows span more than one window.
              */
-            sort_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+            sort_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas' | 'hook_rate';
             /**
              * desc (default) is largest first.
              */
@@ -9107,20 +9107,8 @@ export type GetDeliverySuccessCampaignCreativeDelivery = {
     cost_per_click?: GetDeliverySuccessCampaignCreativeDeliveryCostPerClick;
     cost_per_acquisition?: GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition;
     roas?: GetDeliverySuccessCampaignCreativeDeliveryRoas;
-    quartile_data?: {
-        q1_views?: number;
-        q2_views?: number;
-        q3_views?: number;
-        q4_views?: number;
-        [key: string]: unknown;
-    } | null;
-    time_based_views?: Array<{
-        threshold_seconds: number;
-        basis: 'play_time' | 'in_view';
-        views: number;
-        standard?: 'mrc' | 'groupm';
-        [key: string]: unknown;
-    }>;
+    quartile_data?: GetDeliverySuccessCampaignCreativeDeliveryQuartileData;
+    time_based_views?: GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViews;
     hook_rate?: GetDeliverySuccessCreativeHookRate;
     /**
      * true for a creative in the advertiser's Library, false when Apostra or the seller assigned the id to a creative made in the platform's own tools. Absent when the seller did not say.
@@ -9141,19 +9129,7 @@ export type GetDeliverySuccessCampaignCreativeDelivery = {
     daily_breakdown: Array<GetDeliverySuccessCreativeDailyDelivery>;
     daily_breakdown_truncated?: true;
     daily_breakdown_truncated_before?: string;
-    [key: string]: GetDeliverySuccessCampaignCreativeDeliveryValue | string | GetDeliverySuccessCampaignCreativeDeliveryImpressions | GetDeliverySuccessCampaignCreativeDeliverySpend | GetDeliverySuccessCampaignCreativeDeliveryClicks | GetDeliverySuccessCampaignCreativeDeliveryCtr | GetDeliverySuccessCampaignCreativeDeliveryConversions | GetDeliverySuccessCampaignCreativeDeliveryConversionValue | GetDeliverySuccessCampaignCreativeDeliveryViews | GetDeliverySuccessCampaignCreativeDeliveryCompletedViews | GetDeliverySuccessCampaignCreativeDeliveryCpm | GetDeliverySuccessCampaignCreativeDeliveryCostPerClick | GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition | GetDeliverySuccessCampaignCreativeDeliveryRoas | {
-        q1_views?: number;
-        q2_views?: number;
-        q3_views?: number;
-        q4_views?: number;
-        [key: string]: unknown;
-    } | null | Array<{
-        threshold_seconds: number;
-        basis: 'play_time' | 'in_view';
-        views: number;
-        standard?: 'mrc' | 'groupm';
-        [key: string]: unknown;
-    }> | GetDeliverySuccessCreativeHookRate | boolean | Array<{
+    [key: string]: GetDeliverySuccessCampaignCreativeDeliveryValue | string | GetDeliverySuccessCampaignCreativeDeliveryImpressions | GetDeliverySuccessCampaignCreativeDeliverySpend | GetDeliverySuccessCampaignCreativeDeliveryClicks | GetDeliverySuccessCampaignCreativeDeliveryCtr | GetDeliverySuccessCampaignCreativeDeliveryConversions | GetDeliverySuccessCampaignCreativeDeliveryConversionValue | GetDeliverySuccessCampaignCreativeDeliveryViews | GetDeliverySuccessCampaignCreativeDeliveryCompletedViews | GetDeliverySuccessCampaignCreativeDeliveryCpm | GetDeliverySuccessCampaignCreativeDeliveryCostPerClick | GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition | GetDeliverySuccessCampaignCreativeDeliveryRoas | GetDeliverySuccessCampaignCreativeDeliveryQuartileData | GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViews | GetDeliverySuccessCreativeHookRate | boolean | Array<{
         platform_ad_id: string;
         platform_ad_name: string | null;
     }> | Array<GetDeliverySuccessCreativeDailyDelivery> | true | undefined;
@@ -9177,9 +9153,25 @@ export type GetDeliverySuccessCampaignCreativeDeliveryCtr = number;
 
 export type GetDeliverySuccessCampaignCreativeDeliveryImpressions = number;
 
+export type GetDeliverySuccessCampaignCreativeDeliveryQuartileData = {
+    q1_views?: number;
+    q2_views?: number;
+    q3_views?: number;
+    q4_views?: number;
+    [key: string]: unknown;
+} | null;
+
 export type GetDeliverySuccessCampaignCreativeDeliveryRoas = number;
 
 export type GetDeliverySuccessCampaignCreativeDeliverySpend = number;
+
+export type GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViews = Array<{
+    threshold_seconds: number;
+    basis: 'play_time' | 'in_view';
+    views: number;
+    standard?: 'mrc' | 'groupm';
+    [key: string]: unknown;
+}>;
 
 export type GetDeliverySuccessCampaignCreativeDeliveryValue = unknown;
 
@@ -9217,13 +9209,13 @@ export type GetDeliverySuccessCampaignCreativePackage = {
 
 export type GetDeliverySuccessCampaignCreativeRollup = {
     by: 'creative' | 'creative_name' | 'package' | 'project' | 'seller' | 'format';
-    sorted_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+    sorted_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas' | 'hook_rate';
     sort_direction: 'asc' | 'desc';
     /**
      * What the campaigns in scope are bought for: the ranked metric their stored optimization goal maps to (roas, cost_per_acquisition, cost_per_click, ctr, conversions, clicks and so on), the goal’s target in that metric’s own unit (null when the goal states none there), and whose goal it is. null when the scope has no single objective, such as an advertiser whose campaigns are bought for different things. When no sort is sent the report ranks on this metric, best first, and falls back to spend when it is null.
      */
     objective: {
-        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas' | 'hook_rate';
         target: number | null;
         source: 'campaign' | 'project';
     } | null;
@@ -9308,6 +9300,9 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
     cost_per_click?: GetDeliverySuccessCampaignCreativeRollupRowCostPerClick;
     cost_per_acquisition?: GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition;
     roas?: GetDeliverySuccessCampaignCreativeRollupRowRoas;
+    quartile_data?: GetDeliverySuccessCampaignCreativeRollupRowQuartileData;
+    time_based_views?: GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViews;
+    hook_rate?: GetDeliverySuccessCreativeHookRate;
     key: string;
     creative_name?: string;
     /**
@@ -9414,7 +9409,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
      * Present when compare is previous_period: whether the ad is improving, slipping or steady on the metric the report ranks on, judged by the server from the events of both periods (a count such as conversions or clicks per dollar of spend, so an ad whose events rose only with its budget is steady); null when the metric has no event evidence (spend, impressions, cpm and the like), the ad did not deliver in the previous period, either period has fewer than 10 events, or a count’s period had no spend.
      */
     trend?: {
-        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas' | 'hook_rate';
         verdict: 'improving' | 'slipping' | 'steady';
     } | null;
     /**
@@ -9501,7 +9496,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
      * On a rollup by creative: the next steps the server suggests for this Library creative, from its goal verdict, trend and share of spend, each with its reason. make_variants for an ad that is slipping, pause (take it out of the campaign the report is scoped to) for one that is slipping and likely below its goal, scale (use it in more campaigns) for a winner. Absent when none applies. Running one calls the named tool, with its normal checks.
      */
     actions?: Array<GetDeliverySuccessCampaignCreativeNextStep>;
-    [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | string | Array<string> | number | string | null | boolean | Array<{
+    [key: string]: GetDeliverySuccessCampaignCreativeRollupRowValue | GetDeliverySuccessCampaignCreativeRollupRowImpressions | GetDeliverySuccessCampaignCreativeRollupRowSpend | GetDeliverySuccessCampaignCreativeRollupRowClicks | GetDeliverySuccessCampaignCreativeRollupRowCtr | GetDeliverySuccessCampaignCreativeRollupRowConversions | GetDeliverySuccessCampaignCreativeRollupRowConversionValue | GetDeliverySuccessCampaignCreativeRollupRowViews | GetDeliverySuccessCampaignCreativeRollupRowCompletedViews | GetDeliverySuccessCampaignCreativeRollupRowCpm | GetDeliverySuccessCampaignCreativeRollupRowCostPerClick | GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition | GetDeliverySuccessCampaignCreativeRollupRowRoas | GetDeliverySuccessCampaignCreativeRollupRowQuartileData | GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViews | GetDeliverySuccessCreativeHookRate | string | Array<string> | number | string | null | boolean | Array<{
         publisher_domain?: string;
         placement_id: string;
         [key: string]: unknown;
@@ -9526,7 +9521,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
             changePercent: number | null;
         };
     } | {
-        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas';
+        metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas' | 'hook_rate';
         verdict: 'improving' | 'slipping' | 'steady';
     } | null | {
         /**
@@ -9609,9 +9604,25 @@ export type GetDeliverySuccessCampaignCreativeRollupRowCtr = number;
 
 export type GetDeliverySuccessCampaignCreativeRollupRowImpressions = number;
 
+export type GetDeliverySuccessCampaignCreativeRollupRowQuartileData = {
+    q1_views?: number;
+    q2_views?: number;
+    q3_views?: number;
+    q4_views?: number;
+    [key: string]: unknown;
+} | null;
+
 export type GetDeliverySuccessCampaignCreativeRollupRowRoas = number;
 
 export type GetDeliverySuccessCampaignCreativeRollupRowSpend = number;
+
+export type GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViews = Array<{
+    threshold_seconds: number;
+    basis: 'play_time' | 'in_view';
+    views: number;
+    standard?: 'mrc' | 'groupm';
+    [key: string]: unknown;
+}>;
 
 export type GetDeliverySuccessCampaignCreativeRollupRowValue = unknown;
 
