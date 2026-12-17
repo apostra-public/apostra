@@ -49640,13 +49640,13 @@ paths:
     post:
       operationId: refine_proposals
       summary: >-
-        Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old
-        proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an
-        idempotencyKey; it can include constraints, product_changes or priceTargets.
+        Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current
+        catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy
+        apostra proposal is rebuilt at once. Only finalize guarantees terms.
       description: >-
-        Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old
-        proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an
-        idempotencyKey; it can include constraints, product_changes or priceTargets.
+        Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current
+        catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy
+        apostra proposal is rebuilt at once. Only finalize guarantees terms.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -49775,6 +49775,47 @@ paths:
                         const: include
                       - type: string
                         const: omit
+                criteria:
+                  type: object
+                  properties:
+                    targeting_overlay:
+                      type: object
+                      propertyNames:
+                        type: string
+                      additionalProperties: {}
+                      description: >-
+                        AdCP targeting_overlay for every product in the proposal: the object a proposal line's
+                        targeting_overlay and save_media_buy's targetingOverlay carry. Checked against the pinned AdCP
+                        schema.
+                  required:
+                    - targeting_overlay
+                  additionalProperties: false
+                  description: AdCP criteria. targeting_overlay is the targeting for every product in the proposal.
+                allocations:
+                  description: >-
+                    Only for a proposal built from the seller's off-the-shelf products: its complete new set of lines.
+                    Not with product_changes.
+                  minItems: 1
+                  maxItems: 50
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: string
+                        minLength: 1
+                        description: The seller product to include, as search returned its id.
+                      pricing_option_id:
+                        description: One of the product's pricing options. Left out, the cheapest listed option is used.
+                        type: string
+                        minLength: 1
+                      budget:
+                        description: This product's share of the money, in the proposal's currency.
+                        type: number
+                        minimum: 0
+                    required:
+                      - product_id
+                    additionalProperties: false
                 priceTargets:
                   description: 'Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.'
                   type: object
