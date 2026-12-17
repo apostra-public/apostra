@@ -13271,6 +13271,14 @@
     "upload_creative_asset"
   ],
   "files": [
+    "packages/apostra-sdk-python/src/apostra/_models_01.py",
+    "packages/apostra-sdk-python/src/apostra/_models_02.py",
+    "packages/apostra-sdk-python/src/apostra/_models_03.py",
+    "packages/apostra-sdk-python/src/apostra/_models_04.py",
+    "packages/apostra-sdk-python/src/apostra/_models_05.py",
+    "packages/apostra-sdk-python/src/apostra/_models_06.py",
+    "packages/apostra-sdk-python/src/apostra/_models_07.py",
+    "packages/apostra-sdk-python/src/apostra/_models_08.py",
     "packages/apostra-sdk-python/src/apostra/_version.py",
     "packages/apostra-sdk-python/src/apostra/client.py",
     "packages/apostra-sdk-python/src/apostra/json_value.py",
