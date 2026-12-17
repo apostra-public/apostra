@@ -2,7 +2,7 @@
   "name": "buyer-reporting",
   "displayName": "Buyer Reporting",
   "description": "Inspect buyer campaign delivery and reporting in Interchange.",
-  "version": "1.0.0+a35bcf19b2f0",
+  "version": "1.0.0+09a2012d69ea",
   "author": {
     "name": "Scope3 PBC",
     "url": "https://interchange.io"

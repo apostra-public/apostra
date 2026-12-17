@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-an-event-source",
-  "skillVersion": "1.1.0",
+  "skillVersion": "1.1.1",
   "scenarios": [
     {
       "id": "reuse-native-social-source",

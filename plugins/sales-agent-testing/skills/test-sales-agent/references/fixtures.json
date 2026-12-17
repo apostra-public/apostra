@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "skillId": "test-sales-agent",
-  "skillVersion": "1.6.0",
+  "skillVersion": "1.6.1",
   "privacy": "fictional-synthetic-only",
   "fixtures": [
     {
