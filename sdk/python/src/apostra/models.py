@@ -670,8 +670,8 @@ class GetDeliveryInputReportingDimensionsSpot(TypedDict):
     limit: NotRequired[int]
 
 class GetDeliveryInputSort(TypedDict):
-    sort_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
-    '\n    AdCP metric to rank rows by.\n    '
+    sort_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas", "hook_rate"]
+    '\n    AdCP metric to rank rows by, or hook_rate (the share of impressions that reached the platform’s hook window): a hook_rate ranking is refused when the rows span more than one window.\n    '
     sort_direction: NotRequired[Literal["asc", "desc"]]
     '\n    desc (default) is largest first.\n    '
 
@@ -1397,8 +1397,8 @@ class GetDeliverySuccessCampaignCreativeDelivery(TypedDict):
     cost_per_click: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryCostPerClick]
     cost_per_acquisition: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryCostPerAcquisition]
     roas: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryRoas]
-    quartile_data: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryQuartileDataValue | None]
-    time_based_views: NotRequired[list[GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViewsItem]]
+    quartile_data: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryQuartileData]
+    time_based_views: NotRequired[GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViews]
     hook_rate: NotRequired[GetDeliverySuccessCreativeHookRate]
     creative_in_library: NotRequired[bool]
     '\n    true for a creative in the advertiser\'s Library, false when Apostra or the seller assigned the id to a creative made in the platform\'s own tools. Absent when the seller did not say.\n    '
@@ -1439,6 +1439,8 @@ class GetDeliverySuccessCampaignCreativeDeliveryQuartileDataValue(TypedDict):
     q3_views: NotRequired[float]
     q4_views: NotRequired[float]
 
+GetDeliverySuccessCampaignCreativeDeliveryQuartileData: TypeAlias = "GetDeliverySuccessCampaignCreativeDeliveryQuartileDataValue | None"
+
 GetDeliverySuccessCampaignCreativeDeliveryRoas: TypeAlias = float
 
 GetDeliverySuccessCampaignCreativeDeliverySpend: TypeAlias = float
@@ -1448,6 +1450,8 @@ class GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViewsItem(TypedDict):
     basis: Literal["play_time", "in_view"]
     views: float
     standard: NotRequired[Literal["mrc", "groupm"]]
+
+GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViews: TypeAlias = "list[GetDeliverySuccessCampaignCreativeDeliveryTimeBasedViewsItem]"
 
 GetDeliverySuccessCampaignCreativeDeliveryViews: TypeAlias = float
 
@@ -1476,7 +1480,7 @@ class GetDeliverySuccessCampaignCreativePackage(TypedDict):
 
 class GetDeliverySuccessCampaignCreativeRollup(TypedDict):
     by: Literal["creative", "creative_name", "package", "project", "seller", "format"]
-    sorted_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
+    sorted_by: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas", "hook_rate"]
     sort_direction: Literal["asc", "desc"]
     objective: GetDeliverySuccessCampaignCreativeRollupObjectiveValue | None
     '\n    What the campaigns in scope are bought for: the ranked metric their stored optimization goal maps to (roas, cost_per_acquisition, cost_per_click, ctr, conversions, clicks and so on), the goal’s target in that metric’s own unit (null when the goal states none there), and whose goal it is. null when the scope has no single objective, such as an advertiser whose campaigns are bought for different things. When no sort is sent the report ranks on this metric, best first, and falls back to spend when it is null.\n    '
@@ -1517,7 +1521,7 @@ class GetDeliverySuccessCampaignCreativeRollupNextStepsItem(TypedDict):
     action_id: Literal["make_variants", "pause", "scale"]
 
 class GetDeliverySuccessCampaignCreativeRollupObjectiveValue(TypedDict):
-    metric: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
+    metric: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas", "hook_rate"]
     target: float | None
     source: Literal["campaign", "project"]
 
@@ -1555,6 +1559,9 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     cost_per_click: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowCostPerClick]
     cost_per_acquisition: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowCostPerAcquisition]
     roas: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRoas]
+    quartile_data: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowQuartileData]
+    time_based_views: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViews]
+    hook_rate: NotRequired[GetDeliverySuccessCreativeHookRate]
     key: str
     creative_name: NotRequired[str]
     display_name: NotRequired[str]
@@ -1679,6 +1686,14 @@ class GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem(TypedDict):
     publisher_domain: NotRequired[str]
     placement_id: str
 
+class GetDeliverySuccessCampaignCreativeRollupRowQuartileDataValue(TypedDict):
+    q1_views: NotRequired[float]
+    q2_views: NotRequired[float]
+    q3_views: NotRequired[float]
+    q4_views: NotRequired[float]
+
+GetDeliverySuccessCampaignCreativeRollupRowQuartileData: TypeAlias = "GetDeliverySuccessCampaignCreativeRollupRowQuartileDataValue | None"
+
 class GetDeliverySuccessCampaignCreativeRollupRowRange(TypedDict):
     low: float
     high: float
@@ -1699,8 +1714,16 @@ class GetDeliverySuccessCampaignCreativeRollupRowShare(TypedDict):
 
 GetDeliverySuccessCampaignCreativeRollupRowSpend: TypeAlias = float
 
+class GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViewsItem(TypedDict):
+    threshold_seconds: float
+    basis: Literal["play_time", "in_view"]
+    views: float
+    standard: NotRequired[Literal["mrc", "groupm"]]
+
+GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViews: TypeAlias = "list[GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViewsItem]"
+
 class GetDeliverySuccessCampaignCreativeRollupRowTrendValue(TypedDict):
-    metric: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas"]
+    metric: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas", "hook_rate"]
     verdict: Literal["improving", "slipping", "steady"]
 
 GetDeliverySuccessCampaignCreativeRollupRowViews: TypeAlias = float

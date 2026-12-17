@@ -38944,7 +38944,10 @@ paths:
                         - cost_per_click
                         - cost_per_acquisition
                         - roas
-                      description: AdCP metric to rank rows by.
+                        - hook_rate
+                      description: >-
+                        AdCP metric to rank rows by, or hook_rate (the share of impressions that reached the platform’s
+                        hook window): a hook_rate ranking is refused when the rows span more than one window.
                     sort_direction:
                       description: desc (default) is largest first.
                       type: string
@@ -137735,51 +137738,9 @@ components:
         roas:
           $ref: '#/components/schemas/get_delivery_success_CampaignCreativeDeliveryRoas'
         quartile_data:
-          anyOf:
-            - type: object
-              properties:
-                q1_views:
-                  type: number
-                  minimum: 0
-                q2_views:
-                  type: number
-                  minimum: 0
-                q3_views:
-                  type: number
-                  minimum: 0
-                q4_views:
-                  type: number
-                  minimum: 0
-              additionalProperties: {}
-            - type: 'null'
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeDeliveryQuartileData'
         time_based_views:
-          type: array
-          items:
-            type: object
-            properties:
-              threshold_seconds:
-                type: number
-                exclusiveMinimum: 0
-              basis:
-                anyOf:
-                  - type: string
-                    const: play_time
-                  - type: string
-                    const: in_view
-              views:
-                type: number
-                minimum: 0
-              standard:
-                anyOf:
-                  - type: string
-                    const: mrc
-                  - type: string
-                    const: groupm
-            required:
-              - threshold_seconds
-              - basis
-              - views
-            additionalProperties: {}
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeDeliveryTimeBasedViews'
         hook_rate:
           $ref: '#/components/schemas/get_delivery_success_CreativeHookRate'
         creative_in_library:
@@ -138106,6 +138067,7 @@ components:
             - cost_per_click
             - cost_per_acquisition
             - roas
+            - hook_rate
         sort_direction:
           type: string
           enum:
@@ -138130,6 +138092,7 @@ components:
                     - cost_per_click
                     - cost_per_acquisition
                     - roas
+                    - hook_rate
                 target:
                   type:
                     - number
@@ -138394,6 +138357,12 @@ components:
           $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupRowCostPerAcquisition'
         roas:
           $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupRowRoas'
+        quartile_data:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupRowQuartileData'
+        time_based_views:
+          $ref: '#/components/schemas/get_delivery_success_CampaignCreativeRollupRowTimeBasedViews'
+        hook_rate:
+          $ref: '#/components/schemas/get_delivery_success_CreativeHookRate'
         key:
           type: string
         creative_name:
@@ -138660,6 +138629,7 @@ components:
                     - cost_per_click
                     - cost_per_acquisition
                     - roas
+                    - hook_rate
                 verdict:
                   type: string
                   enum:
@@ -141350,6 +141320,52 @@ components:
     get_delivery_success_CampaignCreativeDeliveryRoas:
       type: number
       minimum: 0
+    get_delivery_success_CampaignCreativeDeliveryQuartileData:
+      anyOf:
+        - type: object
+          properties:
+            q1_views:
+              type: number
+              minimum: 0
+            q2_views:
+              type: number
+              minimum: 0
+            q3_views:
+              type: number
+              minimum: 0
+            q4_views:
+              type: number
+              minimum: 0
+          additionalProperties: {}
+        - type: 'null'
+    get_delivery_success_CampaignCreativeDeliveryTimeBasedViews:
+      type: array
+      items:
+        type: object
+        properties:
+          threshold_seconds:
+            type: number
+            exclusiveMinimum: 0
+          basis:
+            anyOf:
+              - type: string
+                const: play_time
+              - type: string
+                const: in_view
+          views:
+            type: number
+            minimum: 0
+          standard:
+            anyOf:
+              - type: string
+                const: mrc
+              - type: string
+                const: groupm
+        required:
+          - threshold_seconds
+          - basis
+          - views
+        additionalProperties: {}
     get_delivery_success_CampaignCreativeDeliveryValue: {}
     get_delivery_success_CampaignCreativeRollupTotalImpressions:
       type: number
@@ -141426,6 +141442,52 @@ components:
     get_delivery_success_CampaignCreativeRollupRowRoas:
       type: number
       minimum: 0
+    get_delivery_success_CampaignCreativeRollupRowQuartileData:
+      anyOf:
+        - type: object
+          properties:
+            q1_views:
+              type: number
+              minimum: 0
+            q2_views:
+              type: number
+              minimum: 0
+            q3_views:
+              type: number
+              minimum: 0
+            q4_views:
+              type: number
+              minimum: 0
+          additionalProperties: {}
+        - type: 'null'
+    get_delivery_success_CampaignCreativeRollupRowTimeBasedViews:
+      type: array
+      items:
+        type: object
+        properties:
+          threshold_seconds:
+            type: number
+            exclusiveMinimum: 0
+          basis:
+            anyOf:
+              - type: string
+                const: play_time
+              - type: string
+                const: in_view
+          views:
+            type: number
+            minimum: 0
+          standard:
+            anyOf:
+              - type: string
+                const: mrc
+              - type: string
+                const: groupm
+        required:
+          - threshold_seconds
+          - basis
+          - views
+        additionalProperties: {}
     get_delivery_success_CampaignCreativeRollupRowValue: {}
     get_delivery_success_CreativeTagRollupCurrenciesItemThemesItemValuesItemFiguresRoas:
       type: object
