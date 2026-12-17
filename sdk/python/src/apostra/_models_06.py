@@ -2948,6 +2948,8 @@ class SavePropertyListInput(TypedDict):
     '\n    Filters. feature_requirements are judged against your saved scores; with them, a list may have no identifiers and resolves over every property you have scored. On update this replaces the list filters (null clears them); channels_any is fixed at creation.\n    '
     appliesToAllCampaigns: NotRequired[bool]
     '\n    Required on create. Ask the buyer: true applies to all campaigns; false saves for campaign use. Immutable.\n    '
+    webhookUrl: NotRequired[str]
+    '\n    HTTPS URL to notify when this list\'s resolved properties change. Empty string removes it.\n    '
     check: NotRequired[bool]
     '\n    true checks identifiers against AAO without saving a list.\n    '
     isArchived: NotRequired[bool]
@@ -3199,18 +3201,12 @@ class SavePropertyListSuccessPropertyListProjection(TypedDict):
     cascadeSummary: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummary]
     appliesToAllCampaigns: NotRequired[bool]
     replacedPropertyListIds: NotRequired[list[str]]
-
-class SavePropertyListResultActionCreated(TypedDict):
-    object: SavePropertyListSuccessPropertyListProjection
-    action: Literal["created"]
+    webhookUrl: NotRequired[str]
+    webhookStatus: NotRequired[Literal["pending_verification", "active", "suspended"]]
 
 class SavePropertyListResultActionRestored(TypedDict):
     action: Literal["restored"]
     propertyList: SavePropertyListSuccessPropertyListProjection
-
-class SavePropertyListResultActionUpdated(TypedDict):
-    object: SavePropertyListSuccessPropertyListProjection
-    action: Literal["updated"]
 
 SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired: TypeAlias = "list[SavePropertyListSuccessV3PropertyListPushActionRequired]"
 
@@ -3241,13 +3237,25 @@ class SavePropertyListResultActionArchived(TypedDict):
     propertyListId: str
     cascadeSummary: SavePropertyListSuccessV3PropertyListCascadeSummary
 
-SavePropertyListResult: TypeAlias = "SavePropertyListResultActionChecked | SavePropertyListResultActionCreated | SavePropertyListResultActionUpdated | SavePropertyListResultActionArchived | SavePropertyListResultActionRestored"
-
 SavePropertyListSuccessPropertyListCascadeSummary: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummary
 
 SavePropertyListSuccessPropertyListCascadeSummaryActionRequired: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired
 
 SavePropertyListSuccessPropertyListPushActionRequiredReason: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredReason
+
+SavePropertyListSuccessWarnings: TypeAlias = list[str]
+
+class SavePropertyListResultActionCreated(TypedDict):
+    object: SavePropertyListSuccessPropertyListProjection
+    warnings: NotRequired[SavePropertyListSuccessWarnings]
+    action: Literal["created"]
+
+class SavePropertyListResultActionUpdated(TypedDict):
+    object: SavePropertyListSuccessPropertyListProjection
+    warnings: NotRequired[SavePropertyListSuccessWarnings]
+    action: Literal["updated"]
+
+SavePropertyListResult: TypeAlias = "SavePropertyListResultActionChecked | SavePropertyListResultActionCreated | SavePropertyListResultActionUpdated | SavePropertyListResultActionArchived | SavePropertyListResultActionRestored"
 
 class SaveRfpInputOriginDetailsItem(TypedDict):
     key: str

@@ -51279,6 +51279,10 @@ export type SavePropertyListData = {
          */
         appliesToAllCampaigns?: boolean;
         /**
+         * HTTPS URL to notify when this list's resolved properties change. Empty string removes it.
+         */
+        webhookUrl?: string;
+        /**
          * true checks identifiers against AAO without saving a list.
          */
         check?: boolean;
@@ -51434,11 +51438,13 @@ export type SavePropertyListResponses = {
                 reportIds?: Array<string>;
             };
             object?: never;
+            warnings?: never;
             propertyListId?: never;
             cascadeSummary?: never;
             propertyList?: never;
         } | {
             object: SavePropertyListSuccessPropertyListProjection;
+            warnings?: SavePropertyListSuccessWarnings;
             action: 'created';
             check?: never;
             propertyListId?: never;
@@ -51446,6 +51452,7 @@ export type SavePropertyListResponses = {
             propertyList?: never;
         } | {
             object: SavePropertyListSuccessPropertyListProjection;
+            warnings?: SavePropertyListSuccessWarnings;
             action: 'updated';
             check?: never;
             propertyListId?: never;
@@ -51457,12 +51464,14 @@ export type SavePropertyListResponses = {
             cascadeSummary: SavePropertyListSuccessV3PropertyListCascadeSummary;
             check?: never;
             object?: never;
+            warnings?: never;
             propertyList?: never;
         } | {
             action: 'restored';
             propertyList: SavePropertyListSuccessPropertyListProjection;
             check?: never;
             object?: never;
+            warnings?: never;
             propertyListId?: never;
             cascadeSummary?: never;
         };
@@ -51625,6 +51634,8 @@ export type SavePropertyListSuccessPropertyListProjection = {
     cascadeSummary?: SavePropertyListSuccessPropertyListSaveCascadeSummary;
     appliesToAllCampaigns?: boolean;
     replacedPropertyListIds?: Array<string>;
+    webhookUrl?: string;
+    webhookStatus?: 'pending_verification' | 'active' | 'suspended';
 };
 
 export type SavePropertyListSuccessPropertyListPushActionRequired = SavePropertyListSuccessV3PropertyListPushActionRequired;
@@ -51865,6 +51876,8 @@ export type SavePropertyListSuccessV3PropertyListPushActionRequired = {
  * Why the buy needs action. `list_update_not_applied`: the seller did not take the list change. `list_not_enforceable`: after the change, no route enforces every property list that applies to the buy (its seller does not apply the list, and its products do not name only sites and apps the list allows).
  */
 export type SavePropertyListSuccessV3PropertyListPushActionRequiredReason = 'list_update_not_applied' | 'list_not_enforceable';
+
+export type SavePropertyListSuccessWarnings = Array<string>;
 
 export type SaveRfpData = {
     /**

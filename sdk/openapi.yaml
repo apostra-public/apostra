@@ -79591,6 +79591,10 @@ paths:
                     Required on create. Ask the buyer: true applies to all campaigns; false saves for campaign use.
                     Immutable.
                   type: boolean
+                webhookUrl:
+                  description: HTTPS URL to notify when this list's resolved properties change. Empty string removes it.
+                  type: string
+                  maxLength: 2048
                 check:
                   description: true checks identifiers against AAO without saving a list.
                   type: boolean
@@ -79695,6 +79699,8 @@ paths:
                         properties:
                           object:
                             $ref: '#/components/schemas/save_property_list_success_PropertyListProjection'
+                          warnings:
+                            $ref: '#/components/schemas/save_property_list_success_Warnings'
                           action:
                             type: string
                             const: created
@@ -79706,6 +79712,8 @@ paths:
                         properties:
                           object:
                             $ref: '#/components/schemas/save_property_list_success_PropertyListProjection'
+                          warnings:
+                            $ref: '#/components/schemas/save_property_list_success_Warnings'
                           action:
                             type: string
                             const: updated
@@ -170238,6 +170246,14 @@ components:
           type: array
           items:
             type: string
+        webhookUrl:
+          type: string
+        webhookStatus:
+          type: string
+          enum:
+            - pending_verification
+            - active
+            - suspended
       required:
         - id
         - name
@@ -170711,6 +170727,10 @@ components:
         - updatedCount
         - failedCount
       additionalProperties: false
+    save_property_list_success_Warnings:
+      type: array
+      items:
+        type: string
     save_property_list_success_PropertyListSaveCascadeSummaryTotalMediaBuys:
       type: integer
       minimum: 0
