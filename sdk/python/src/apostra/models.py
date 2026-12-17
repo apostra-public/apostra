@@ -15627,7 +15627,7 @@ class SaveAdvertiserInput(TypedDict):
     sendCreativesToConnectedSellers: NotRequired[bool]
     '\n    Sync the library to connected sellers that take creatives without a buy; false withdraws.\n    '
     brandProfile: NotRequired[SaveAdvertiserInputBrandProfile]
-    '\n    Advertiser-stated brand kit, voice rules, banned terms, disclaimers and pages. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values; `stated.statedAbsence` records that the advertiser confirmed it has no kit, voice or disclaimers.\n    '
+    '\n    The advertiser\'s stated brand profile, sent back whole as the read returns it. Its brand kit, voice rules, banned terms, disclaimers, rejected values and pages save to your organization\'s brand record for the advertiser\'s brand, shared by its advertisers on that brand; logos, key images, asset rules, industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values.\n    '
     creativeFeatures: NotRequired[list[SaveAdvertiserInputCreativeFeaturesItem]]
     '\n    The advertiser\'s own groupings of its ads, each an AdCP creative feature: a closed question asked of every picture, a yes or no or a short list of answers; description is the question and what each answer means. Replaces the whole list; at most 8 being checked or ready. Each is checked automatically before its results show. Save in its own call with advertiserId. Needs creative tagging.\n    '
     resolveBrand: NotRequired[str]
@@ -15656,10 +15656,10 @@ class SaveAdvertiserInputAssignAccount(TypedDict):
 class SaveAdvertiserInputBrandProfile(TypedDict):
     pendingDifferences: NotRequired[list[SaveAdvertiserInputBrandProfilePendingDifferencesItem]]
     '\n    Pending differences.\n    '
-    expectedRevision: NotRequired[int]
-    '\n    Expected revision.\n    '
     stated: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStated | None]
     '\n    Stated profile; null clears it.\n    '
+    expectedRevision: NotRequired[int]
+    '\n    The profile\'s `revision` from the read, sent back unchanged. The save is refused if the profile changed since.\n    '
 
 class SaveAdvertiserInputBrandProfilePendingDifferencesItem(TypedDict):
     field: str
@@ -17454,7 +17454,7 @@ class SaveBrandInput(TypedDict):
     chatAgent: NotRequired[SaveBrandInputChatAgent]
     '\n    Send alone. Turn the brand\'s own chat agent on in preview for your account, or off. Read it back with get include chatAgent.\n    '
     profile: NotRequired[SaveBrandInputProfile]
-    '\n    Send alone. State your organization\'s own brand profile, shown on your clients\' screens when the brand\'s domain has no published brand.json. Send it from your organization\'s own account, not a client account. Only the organization that proved the domain may state it; while nobody has, each organization states its own and it is marked not yet proved. Values you state for a domain your organization has proved apply to every advertiser on that brand, and any organization with such an advertiser can read them.\n    '
+    '\n    Send alone. Save your organization\'s brand record for this brand; the brand\'s published values win. Anyone who can edit an advertiser on the brand may save it, except with a service token. Your own domain\'s record is saved from your organization\'s own account, and only while no other organization has proved that domain. Values you state for a domain your organization has proved apply to every other organization\'s advertisers on that brand, except operators your brand.json names, which keep their own record. Every organization with such an advertiser can read them. Every other record is private to your organization.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -17477,10 +17477,24 @@ class SaveBrandInputChatAgent(TypedDict):
     '\n    With preview: your advertiser of this brand whose profile and catalogs ground the agent.\n    '
 
 class SaveBrandInputProfile(TypedDict):
-    stated: SaveBrandRequestAdvertiserBrandProfileStated
-    '\n    Your organization\'s own stated brand profile, the same one an advertiser\'s brandProfile.stated takes: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the profile you stated before.\n    '
+    stated: NotRequired[SaveBrandRequestAdvertiserBrandProfileStated | None]
+    '\n    The brand\'s stated profile: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the one stated before; null clears it.\n    '
+    pendingDifferences: NotRequired[list[SaveBrandInputProfilePendingDifferencesItem]]
+    '\n    Values waiting for a person to accept or dismiss: the whole list, after one is accepted or dismissed. Most differ from the brand\'s published values; others lost when two saved values for a field were merged, and then `published` is the value that lost.\n    '
     expectedRevision: NotRequired[int]
-    '\n    The revision you read. The save is refused if the profile changed since.\n    '
+    '\n    The revision you read. The save is refused if the record changed since.\n    '
+
+class SaveBrandInputProfilePendingDifferencesItem(TypedDict):
+    field: str
+    '\n    Different profile field.\n    '
+    stated: SaveBrandRequestAdvertiserBrandProfilePendingDifferenceValue
+    '\n    Advertiser value.\n    '
+    published: SaveBrandRequestAdvertiserBrandProfilePendingDifferenceValue
+    '\n    Published value.\n    '
+    truncated: NotRequired[bool]
+    '\n    Whether either value was shortened to fit the saved size limit.\n    '
+    originalBytes: NotRequired[int]
+    '\n    Combined byte size of the values before they were shortened.\n    '
 
 class SaveBrandRequestAdvertiserAssetRule(TypedDict):
     role: NotRequired[Literal["product", "logo", "background", "reference", "copy", "audio", "video"]]
@@ -17491,6 +17505,16 @@ class SaveBrandRequestAdvertiserAssetRule(TypedDict):
     '\n    unaltered: exactly as uploaded. adaptable: may be transformed.\n    '
     note: NotRequired[str]
     '\n    Why, for example "never cropped".\n    '
+
+class SaveBrandRequestAdvertiserBrandProfilePendingDifferenceObjectEntry(TypedDict):
+    key: str
+    '\n    Field name in a flat pending-difference value.\n    '
+    value: SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar
+    '\n    Scalar value for that field.\n    '
+
+SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar: TypeAlias = str | float | bool | None
+
+SaveBrandRequestAdvertiserBrandProfilePendingDifferenceValue: TypeAlias = "SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar | list[SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar] | list[SaveBrandRequestAdvertiserBrandProfilePendingDifferenceObjectEntry]"
 
 class SaveBrandRequestAdvertiserBrandProfileStated(TypedDict):
     brandKit: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKit]

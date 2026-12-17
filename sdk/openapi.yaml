@@ -53108,10 +53108,12 @@ paths:
                   type: boolean
                 brandProfile:
                   description: >-
-                    Advertiser-stated brand kit, voice rules, banned terms, disclaimers and pages. Save brandProfile in
-                    its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone,
-                    only stated.brandKit logo and colors. `stated: null` clears stated values; `stated.statedAbsence`
-                    records that the advertiser confirmed it has no kit, voice or disclaimers.
+                    The advertiser's stated brand profile, sent back whole as the read returns it. Its brand kit, voice
+                    rules, banned terms, disclaimers, rejected values and pages save to your organization's brand record
+                    for the advertiser's brand, shared by its advertisers on that brand; logos, key images, asset rules,
+                    industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser
+                    call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo
+                    and colors. `stated: null` clears stated values.
                   type: object
                   properties:
                     pendingDifferences:
@@ -53145,16 +53147,18 @@ paths:
                           - stated
                           - published
                         additionalProperties: false
-                    expectedRevision:
-                      description: Expected revision.
-                      type: integer
-                      exclusiveMinimum: 0
-                      maximum: 9007199254740991
                     stated:
                       description: Stated profile; null clears it.
                       anyOf:
                         - $ref: '#/components/schemas/save_advertiser_request_AdvertiserBrandProfileStated'
                         - type: 'null'
+                    expectedRevision:
+                      description: >-
+                        The profile's `revision` from the read, sent back unchanged. The save is refused if the profile
+                        changed since.
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 9007199254740991
                   additionalProperties: false
                 creativeFeatures:
                   description: >-
@@ -57379,11 +57383,11 @@ paths:
       summary: >-
         Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check
         its domain, or (not the owner) host a brand.json naming your organization as operator. profile: your
-        organization's own brand profile. chatAgent: your preview of the brand's chat agent.
+        organization's brand record. chatAgent: your preview of the brand's chat agent.
       description: >-
         Change a brand's own record, one change per call. authority: host the brand's AdCP brand.json and agent, check
         its domain, or (not the owner) host a brand.json naming your organization as operator. profile: your
-        organization's own brand profile. chatAgent: your preview of the brand's chat agent.
+        organization's brand record. chatAgent: your preview of the brand's chat agent.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -57462,27 +57466,61 @@ paths:
                   additionalProperties: false
                 profile:
                   description: >-
-                    Send alone. State your organization's own brand profile, shown on your clients' screens when the
-                    brand's domain has no published brand.json. Send it from your organization's own account, not a
-                    client account. Only the organization that proved the domain may state it; while nobody has, each
-                    organization states its own and it is marked not yet proved. Values you state for a domain your
-                    organization has proved apply to every advertiser on that brand, and any organization with such an
-                    advertiser can read them.
+                    Send alone. Save your organization's brand record for this brand; the brand's published values win.
+                    Anyone who can edit an advertiser on the brand may save it, except with a service token. Your own
+                    domain's record is saved from your organization's own account, and only while no other organization
+                    has proved that domain. Values you state for a domain your organization has proved apply to every
+                    other organization's advertisers on that brand, except operators your brand.json names, which keep
+                    their own record. Every organization with such an advertiser can read them. Every other record is
+                    private to your organization.
                   type: object
                   properties:
                     stated:
                       description: >-
-                        Your organization's own stated brand profile, the same one an advertiser's brandProfile.stated
-                        takes: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the profile you
-                        stated before.
-                      $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStated'
+                        The brand's stated profile: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces
+                        the one stated before; null clears it.
+                      anyOf:
+                        - $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStated'
+                        - type: 'null'
+                    pendingDifferences:
+                      description: >-
+                        Values waiting for a person to accept or dismiss: the whole list, after one is accepted or
+                        dismissed. Most differ from the brand's published values; others lost when two saved values for
+                        a field were merged, and then `published` is the value that lost.
+                      maxItems: 50
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          field:
+                            type: string
+                            minLength: 1
+                            maxLength: 100
+                            description: Different profile field.
+                          stated:
+                            description: Advertiser value.
+                            $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfilePendingDifferenceValue'
+                          published:
+                            description: Published value.
+                            $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfilePendingDifferenceValue'
+                          truncated:
+                            description: Whether either value was shortened to fit the saved size limit.
+                            type: boolean
+                          originalBytes:
+                            description: Combined byte size of the values before they were shortened.
+                            type: integer
+                            exclusiveMinimum: 0
+                            maximum: 9007199254740991
+                        required:
+                          - field
+                          - stated
+                          - published
+                        additionalProperties: false
                     expectedRevision:
-                      description: The revision you read. The save is refused if the profile changed since.
+                      description: The revision you read. The save is refused if the record changed since.
                       type: integer
                       exclusiveMinimum: 0
                       maximum: 9007199254740991
-                  required:
-                    - stated
                   additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
@@ -147123,246 +147161,6 @@ components:
         - net_45
         - net_60
         - net_90
-    save_brand_request_AdvertiserAssetRule:
-      type: object
-      properties:
-        role:
-          description: Asset role. Give this or assetId.
-          type: string
-          enum:
-            - product
-            - logo
-            - background
-            - reference
-            - copy
-            - audio
-            - video
-        assetId:
-          description: Library asset. Give this or role.
-          type: string
-          format: uuid
-          pattern: >-
-            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-        use:
-          type: string
-          enum:
-            - unaltered
-            - adaptable
-          description: 'unaltered: exactly as uploaded. adaptable: may be transformed.'
-        note:
-          description: Why, for example "never cropped".
-          type: string
-          minLength: 1
-          maxLength: 300
-      required:
-        - use
-      additionalProperties: false
-    save_brand_request_BrandAvatar:
-      type: object
-      properties:
-        provider:
-          type: string
-          const: apostra
-          description: Apostra holds it.
-        avatar_id:
-          type: string
-          pattern: ^[a-z0-9][a-z0-9-]{5,63}$
-          description: The avatar set, which fixes where its images are stored.
-        settings:
-          $ref: '#/components/schemas/save_brand_request_BrandAvatarSettings'
-      required:
-        - provider
-        - avatar_id
-        - settings
-      additionalProperties: false
-    save_brand_request_BrandAvatarSettings:
-      type: object
-      properties:
-        origin:
-          type: string
-          enum:
-            - generated
-            - uploaded
-          description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
-        expressions:
-          type: object
-          properties:
-            neutral:
-              description: The resting expression. Required.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-            thinking:
-              description: While a turn is running.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-            pleased:
-              description: When something lands well.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-            concerned:
-              description: When there is a problem to report.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-          required:
-            - neutral
-          additionalProperties: false
-          description: The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
-        voice:
-          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
-          type: object
-          properties:
-            provider:
-              type: string
-              const: google
-              description: Google Cloud Text-to-Speech.
-            voice_id:
-              type: string
-              enum:
-                - Achernar
-                - Achird
-                - Algenib
-                - Algieba
-                - Alnilam
-                - Aoede
-                - Autonoe
-                - Callirrhoe
-                - Charon
-                - Despina
-                - Enceladus
-                - Erinome
-                - Fenrir
-                - Gacrux
-                - Iapetus
-                - Kore
-                - Laomedeia
-                - Leda
-                - Orus
-                - Puck
-                - Pulcherrima
-                - Rasalgethi
-                - Sadachbia
-                - Sadaltager
-                - Schedar
-                - Sulafat
-                - Umbriel
-                - Vindemiatrix
-                - Zephyr
-                - Zubenelgenubi
-              description: A voice from the allowed list.
-              example: Laomedeia
-          required:
-            - provider
-            - voice_id
-          additionalProperties: false
-      required:
-        - origin
-        - expressions
-      additionalProperties: false
-      description: 'How the avatar is drawn and spoken: its origin, expressions and voice.'
-    save_brand_request_BrandAvatarImage:
-      type: object
-      properties:
-        url:
-          type: string
-          maxLength: 2048
-          format: uri
-          description: An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
-      required:
-        - url
-      additionalProperties: false
-    save_brand_request_AdvertiserBrandProfileStatedLogo:
-      type: object
-      properties:
-        variant:
-          description: AdCP logo variant.
-          anyOf:
-            - type: string
-              const: primary
-            - type: string
-              const: secondary
-            - type: string
-              const: icon
-            - type: string
-              const: wordmark
-            - type: string
-              const: full-lockup
-        background:
-          description: Backgrounds the logo is made for.
-          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogoBackground'
-        orientation:
-          description: Logo orientation.
-          anyOf:
-            - type: string
-              const: square
-            - type: string
-              const: horizontal
-            - type: string
-              const: vertical
-            - type: string
-              const: stacked
-        usage:
-          description: When to use this logo.
-          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogoUsage'
-        id:
-          type: string
-          format: uuid
-          pattern: >-
-            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-          description: The Library image (its creative_asset id).
-      required:
-        - id
-      additionalProperties: false
-    save_brand_request_AdvertiserBrandProfileStatedMark:
-      type: object
-      properties:
-        url:
-          type: string
-          maxLength: 2048
-          format: uri
-          description: The mark's https address.
-        width:
-          description: Width in pixels; Apostra saves the measured width.
-          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkWidth'
-        height:
-          description: Height in pixels, equal to width.
-          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkHeight'
-        variant:
-          type: string
-          const: icon
-          description: Always icon.
-        orientation:
-          description: Always square.
-          type: string
-          const: square
-        background:
-          description: Backgrounds the mark is made for.
-          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkBackground'
-        usage:
-          description: When to use this mark.
-          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkUsage'
-      required:
-        - url
-        - variant
-      additionalProperties: false
-    save_brand_request_AdvertiserBrandProfileStatedAsset:
-      type: object
-      properties:
-        asset_id:
-          type: string
-          format: uuid
-          pattern: >-
-            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-          description: The Library image (its creative_asset id).
-        tags:
-          maxItems: 2
-          type: array
-          items:
-            type: string
-            enum:
-              - key_image
-              - product
-            description: 'Role: key_image or product.'
-          description: 'The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.'
-      required:
-        - asset_id
-        - tags
-      additionalProperties: false
     save_brand_request_AdvertiserBrandProfileStated:
       type: object
       properties:
@@ -147932,34 +147730,279 @@ components:
               type: boolean
           additionalProperties: false
       additionalProperties: false
-    save_brand_request_AdvertiserBrandProfileStatedLogoBackground:
+    save_brand_request_AdvertiserAssetRule:
+      type: object
+      properties:
+        role:
+          description: Asset role. Give this or assetId.
+          type: string
+          enum:
+            - product
+            - logo
+            - background
+            - reference
+            - copy
+            - audio
+            - video
+        assetId:
+          description: Library asset. Give this or role.
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        use:
+          type: string
+          enum:
+            - unaltered
+            - adaptable
+          description: 'unaltered: exactly as uploaded. adaptable: may be transformed.'
+        note:
+          description: Why, for example "never cropped".
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+        - use
+      additionalProperties: false
+    save_brand_request_BrandAvatar:
+      type: object
+      properties:
+        provider:
+          type: string
+          const: apostra
+          description: Apostra holds it.
+        avatar_id:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9-]{5,63}$
+          description: The avatar set, which fixes where its images are stored.
+        settings:
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarSettings'
+      required:
+        - provider
+        - avatar_id
+        - settings
+      additionalProperties: false
+    save_brand_request_BrandAvatarSettings:
+      type: object
+      properties:
+        origin:
+          type: string
+          enum:
+            - generated
+            - uploaded
+          description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
+        expressions:
+          type: object
+          properties:
+            neutral:
+              description: The resting expression. Required.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+            thinking:
+              description: While a turn is running.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+            pleased:
+              description: When something lands well.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+            concerned:
+              description: When there is a problem to report.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+          required:
+            - neutral
+          additionalProperties: false
+          description: The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
+        voice:
+          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
+          type: object
+          properties:
+            provider:
+              type: string
+              const: google
+              description: Google Cloud Text-to-Speech.
+            voice_id:
+              type: string
+              enum:
+                - Achernar
+                - Achird
+                - Algenib
+                - Algieba
+                - Alnilam
+                - Aoede
+                - Autonoe
+                - Callirrhoe
+                - Charon
+                - Despina
+                - Enceladus
+                - Erinome
+                - Fenrir
+                - Gacrux
+                - Iapetus
+                - Kore
+                - Laomedeia
+                - Leda
+                - Orus
+                - Puck
+                - Pulcherrima
+                - Rasalgethi
+                - Sadachbia
+                - Sadaltager
+                - Schedar
+                - Sulafat
+                - Umbriel
+                - Vindemiatrix
+                - Zephyr
+                - Zubenelgenubi
+              description: A voice from the allowed list.
+              example: Laomedeia
+          required:
+            - provider
+            - voice_id
+          additionalProperties: false
+      required:
+        - origin
+        - expressions
+      additionalProperties: false
+      description: 'How the avatar is drawn and spoken: its origin, expressions and voice.'
+    save_brand_request_BrandAvatarImage:
+      type: object
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          format: uri
+          description: An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+      required:
+        - url
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedLogo:
+      type: object
+      properties:
+        variant:
+          description: AdCP logo variant.
+          anyOf:
+            - type: string
+              const: primary
+            - type: string
+              const: secondary
+            - type: string
+              const: icon
+            - type: string
+              const: wordmark
+            - type: string
+              const: full-lockup
+        background:
+          description: Backgrounds the logo is made for.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogoBackground'
+        orientation:
+          description: Logo orientation.
+          anyOf:
+            - type: string
+              const: square
+            - type: string
+              const: horizontal
+            - type: string
+              const: vertical
+            - type: string
+              const: stacked
+        usage:
+          description: When to use this logo.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedLogoUsage'
+        id:
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          description: The Library image (its creative_asset id).
+      required:
+        - id
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedMark:
+      type: object
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          format: uri
+          description: The mark's https address.
+        width:
+          description: Width in pixels; Apostra saves the measured width.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkWidth'
+        height:
+          description: Height in pixels, equal to width.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkHeight'
+        variant:
+          type: string
+          const: icon
+          description: Always icon.
+        orientation:
+          description: Always square.
+          type: string
+          const: square
+        background:
+          description: Backgrounds the mark is made for.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkBackground'
+        usage:
+          description: When to use this mark.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfileStatedMarkUsage'
+      required:
+        - url
+        - variant
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfileStatedAsset:
+      type: object
+      properties:
+        asset_id:
+          type: string
+          format: uuid
+          pattern: >-
+            ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          description: The Library image (its creative_asset id).
+        tags:
+          maxItems: 2
+          type: array
+          items:
+            type: string
+            enum:
+              - key_image
+              - product
+            description: 'Role: key_image or product.'
+          description: 'The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.'
+      required:
+        - asset_id
+        - tags
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfilePendingDifferenceScalar:
       anyOf:
         - type: string
-          const: dark-bg
-        - type: string
-          const: light-bg
-        - type: string
-          const: transparent-bg
-    save_brand_request_AdvertiserBrandProfileStatedLogoUsage:
-      type: string
-    save_brand_request_AdvertiserBrandProfileStatedMarkWidth:
-      type: integer
-      minimum: 32
-      maximum: 4096
-    save_brand_request_AdvertiserBrandProfileStatedMarkHeight:
-      type: integer
-      minimum: 32
-      maximum: 4096
-    save_brand_request_AdvertiserBrandProfileStatedMarkBackground:
+          maxLength: 2048
+        - type: number
+        - type: boolean
+        - type: 'null'
+    save_brand_request_AdvertiserBrandProfilePendingDifferenceObjectEntry:
+      type: object
+      properties:
+        key:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Field name in a flat pending-difference value.
+        value:
+          description: Scalar value for that field.
+          $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfilePendingDifferenceScalar'
+      required:
+        - key
+        - value
+      additionalProperties: false
+    save_brand_request_AdvertiserBrandProfilePendingDifferenceValue:
       anyOf:
-        - type: string
-          const: dark-bg
-        - type: string
-          const: light-bg
-        - type: string
-          const: transparent-bg
-    save_brand_request_AdvertiserBrandProfileStatedMarkUsage:
-      type: string
+        - $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfilePendingDifferenceScalar'
+        - maxItems: 50
+          type: array
+          items:
+            $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfilePendingDifferenceScalar'
+        - maxItems: 50
+          type: array
+          items:
+            $ref: '#/components/schemas/save_brand_request_AdvertiserBrandProfilePendingDifferenceObjectEntry'
     save_brand_request_AdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
       type: object
       propertyNames:
@@ -148002,6 +148045,34 @@ components:
       type: string
       minLength: 1
       maxLength: 1000
+    save_brand_request_AdvertiserBrandProfileStatedLogoBackground:
+      anyOf:
+        - type: string
+          const: dark-bg
+        - type: string
+          const: light-bg
+        - type: string
+          const: transparent-bg
+    save_brand_request_AdvertiserBrandProfileStatedLogoUsage:
+      type: string
+    save_brand_request_AdvertiserBrandProfileStatedMarkWidth:
+      type: integer
+      minimum: 32
+      maximum: 4096
+    save_brand_request_AdvertiserBrandProfileStatedMarkHeight:
+      type: integer
+      minimum: 32
+      maximum: 4096
+    save_brand_request_AdvertiserBrandProfileStatedMarkBackground:
+      anyOf:
+        - type: string
+          const: dark-bg
+        - type: string
+          const: light-bg
+        - type: string
+          const: transparent-bg
+    save_brand_request_AdvertiserBrandProfileStatedMarkUsage:
+      type: string
     save_brand_source_request_PeopleItemName:
       type: string
       minLength: 1
