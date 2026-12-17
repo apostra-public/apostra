@@ -126813,6 +126813,41 @@ components:
         custom:
           type: boolean
           description: True for a private contract rather than a public catalog plan.
+        retired:
+          type: boolean
+          description: >-
+            True when the plan is one the one-plan model retired. The organization keeps it until it moves to Standard,
+            and nothing offers it as a new choice.
+        canMoveToStandard:
+          type: boolean
+          description: >-
+            True when the plan is retired and its billed terms match Standard's: no commitment, no included IUs, no
+            private contract. Offer the move to Standard now only then; otherwise show the renewal line alone. Always
+            false for a plan that is not retired and for `plan.upcoming`.
+        atRenewal:
+          anyOf:
+            - type: object
+              properties:
+                on:
+                  description: When the current term ends and the renewal takes effect.
+                  $ref: '#/components/schemas/get_success_ObjectPlanCurrentAtRenewalOn'
+                becomes:
+                  type: string
+                  enum:
+                    - STANDARD
+                    - SAME_PLAN
+                    - ENDS
+                  description: >-
+                    `STANDARD` when the renewal onto Standard is recorded, `SAME_PLAN` when the term renews on this same
+                    retired plan, `ENDS` when the plan ends at term end.
+              required:
+                - on
+                - becomes
+              additionalProperties: false
+            - type: 'null'
+          description: >-
+            What happens to a retired plan when its term ends, decided by the server from the renewal facts, or null for
+            a plan that is not retired or when the renewal cannot be told yet.
       required:
         - planId
         - planName
@@ -126834,6 +126869,9 @@ components:
         - acceptedAt
         - paymentOption
         - custom
+        - retired
+        - canMoveToStandard
+        - atRenewal
       additionalProperties: false
     get_success_ObjectPlanUpcoming:
       type: object
@@ -127097,6 +127135,41 @@ components:
         custom:
           type: boolean
           description: True for a private contract rather than a public catalog plan.
+        retired:
+          type: boolean
+          description: >-
+            True when the plan is one the one-plan model retired. The organization keeps it until it moves to Standard,
+            and nothing offers it as a new choice.
+        canMoveToStandard:
+          type: boolean
+          description: >-
+            True when the plan is retired and its billed terms match Standard's: no commitment, no included IUs, no
+            private contract. Offer the move to Standard now only then; otherwise show the renewal line alone. Always
+            false for a plan that is not retired and for `plan.upcoming`.
+        atRenewal:
+          anyOf:
+            - type: object
+              properties:
+                on:
+                  description: When the current term ends and the renewal takes effect.
+                  $ref: '#/components/schemas/get_success_ObjectPlanUpcomingAtRenewalOn'
+                becomes:
+                  type: string
+                  enum:
+                    - STANDARD
+                    - SAME_PLAN
+                    - ENDS
+                  description: >-
+                    `STANDARD` when the renewal onto Standard is recorded, `SAME_PLAN` when the term renews on this same
+                    retired plan, `ENDS` when the plan ends at term end.
+              required:
+                - on
+                - becomes
+              additionalProperties: false
+            - type: 'null'
+          description: >-
+            What happens to a retired plan when its term ends, decided by the server from the renewal facts, or null for
+            a plan that is not retired or when the renewal cannot be told yet.
       required:
         - planId
         - planName
@@ -127118,6 +127191,9 @@ components:
         - acceptedAt
         - paymentOption
         - custom
+        - retired
+        - canMoveToStandard
+        - atRenewal
       additionalProperties: false
     get_success_ObjectPlanOfferGovernedByEffectiveRateCardAdjustmentSource:
       type: string
@@ -131290,6 +131366,8 @@ components:
         - paymentTermsDays
         - collectionMethods
       additionalProperties: false
+    get_success_ObjectPlanCurrentAtRenewalOn:
+      type: string
     get_success_ObjectPlanUpcomingPlanId:
       type: string
       description: >-
@@ -131433,6 +131511,8 @@ components:
         - paymentTermsDays
         - collectionMethods
       additionalProperties: false
+    get_success_ObjectPlanUpcomingAtRenewalOn:
+      type: string
     get_success_ObjectPlanOfferPlansItemPaymentOptionsItemCurrency:
       type: string
       minLength: 3
