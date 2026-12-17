@@ -1,6 +1,6 @@
 ---
 name: test-sales-agent
-description: Test an AdCP Sales Agent or Interchange Storefront through ordinary V3 buyer tools. Use when a seller asks to test its own supply, replay a brief, verify Product discovery, stage a no-spend sandbox media buy, exercise a creative handoff, or collect an evidence-oriented validation report without legacy test wrappers.
+description: Test an AdCP Sales Agent, including one Apostra hosts, through ordinary V3 buyer tools. Use when a seller asks to test its own supply, replay a brief, verify Product discovery, stage a no-spend sandbox media buy, exercise a creative handoff, or collect an evidence-oriented validation report without legacy test wrappers.
 ---
 
 # Test a Sales Agent
@@ -18,9 +18,9 @@ Read [references/scenarios.json](references/scenarios.json) before selecting a s
 - When the user names an Agent or Source, use only Products attributed to that exact returned identifier. Report `not_attributable` if the response cannot prove the target.
 - Never infer a pass from prose. Retain structured results and server-returned request, trace, activity, execution, and correlation identifiers.
 - Ask for explicit confirmation before `save_media_buy` and before `save_campaign` activates a Campaign. State that the action is sandbox/no-spend.
-- Never call a run certified. Report observed, failed, and unexercised assertions plus cleanup status. Interchange independently decides certification from trusted evidence.
+- Never call a run certified. Report observed, failed, and unexercised assertions plus cleanup status. Apostra independently decides certification from trusted evidence.
 - Use fictional synthetic fixtures only. Never persist customer creatives or confidential briefs as fixtures.
-- Give each run fresh `scope3/run-id` and `scope3/workflow-id` values. Attach them to every request with `scope3/skill-id: test-sales-agent@1.6.0`, the exact `scope3/scenario-id`, and current `scope3/step-id` in `_meta`. On `search` or `get` calls for `seller` or `connection`, also attach `scope3/sellers-activation-state-version: 2`; it negotiates the truthful activation-state response shape and grants no authority. Keep run and workflow values through cleanup. They are correlation hints, not authority or evidence by themselves.
+- Give each run fresh `scope3/run-id` and `scope3/workflow-id` values. Attach them to every request with `scope3/skill-id: test-sales-agent@1.6.1`, the exact `scope3/scenario-id`, and current `scope3/step-id` in `_meta`. On `search` or `get` calls for `seller` or `connection`, also attach `scope3/sellers-activation-state-version: 2`; it negotiates the truthful activation-state response shape and grants no authority. Keep run and workflow values through cleanup. They are correlation hints, not authority or evidence by themselves.
 - Apply each step's timeout, attempt ceiling, dependency, evidence allowlist, and cleanup declaration from the structured scenario. Always run cleanup in reverse mutation order, even after failure or cancellation.
 - In `brief-discovery`, use `save_connection` only to set `advertiserActivation` for the exact resolved Seller and run-owned sandbox Advertiser. Require its Seller control-plane readback to confirm that exact Advertiser, decision, and effective state; request intent alone is not evidence. Never change account selection. Restoring and rereading `DEFAULT` is mandatory cleanup.
 - Never stage a MediaBuy for an Advertiser whose readback carries a `requiredAction` or shows `state: "failed"`. An Advertiser without markets and channels reports `requiredAction: "complete_advertiser_setup"`. Any other state, such as `provisioning`, `deferred`, or `inactive` where activation is not applied, does not stop the run; if a managed Sales Agent Source still has no Seller account for the Advertiser at launch, it refuses the buy with `ACCOUNT_SETUP_REQUIRED` and names the step.

@@ -1,6 +1,6 @@
 {
   "name": "sales-agent-testing",
-  "version": "1.0.0+830a89c9cd89",
+  "version": "1.0.0+cb4958f666b4",
   "description": "Test a first-party or third-party AdCP sales agent with governed buyer workflows.",
   "author": {
     "name": "Scope3 PBC",

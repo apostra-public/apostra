@@ -19,7 +19,7 @@ Use this workflow when a buyer wants to measure a conversion, attach conversion 
 
 Use an ID returned by the connected platform, product, or account flow. Never invent a pixel, form, channel, profile, or dataset ID. If no authorized native source is returned, stop and ask the buyer to connect or select the provider account that owns it.
 
-Do not register a native platform source as if Interchange hosted it. Some products expose a built-in event-source sentinel in their execution template; copy that exact value only when the product declares it.
+Do not register a native platform source as if Apostra hosted it. Some products expose a built-in event-source sentinel in their execution template; copy that exact value only when the product declares it.
 
 ### Buyer or measurement-partner feed
 

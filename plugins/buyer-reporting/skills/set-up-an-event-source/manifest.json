@@ -2,7 +2,7 @@
   "schemaVersion": "3.0",
   "id": "set-up-an-event-source",
   "name": "Set Up an Event Source",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Set up or reuse advertiser conversion tracking for social platforms, direct event feeds, and measurement partners.",
   "steward": {
     "owner": "bokelley"
@@ -57,7 +57,7 @@
       ]
     },
     "telemetry": {
-      "correlationSkillId": "set-up-an-event-source@1.1.0",
+      "correlationSkillId": "set-up-an-event-source@1.1.1",
       "outcomeSignals": [
         "workflow_terminal_state",
         "event_source_action_receipt",

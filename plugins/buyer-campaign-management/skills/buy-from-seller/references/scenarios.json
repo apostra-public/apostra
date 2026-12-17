@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "buy-from-seller",
-  "skillVersion": "1.3.0",
+  "skillVersion": "1.3.1",
   "endpoint": "external-adcp-endpoint",
   "modelPolicy": "deterministic-no-model",
   "scenarios": [
@@ -9,7 +9,7 @@
       "id": "discover-and-verify-seller-endpoint",
       "title": "Discover a seller's verified AdCP endpoint from its public listing",
       "description": "Fetch the public seller page, follow the machine-readable listing link, confirm the card identity matches the named seller, and select the verified `adcp` action URL byte-for-byte.",
-      "mutationBoundary": "Read-only against the public listing and the seller's own AdCP endpoint. Never mutates Interchange state; any resulting media buy is a real transaction on the seller's endpoint, not a sandbox fixture.",
+      "mutationBoundary": "Read-only against the public listing and the seller's own AdCP endpoint. Never mutates Apostra state; any resulting media buy is a real transaction on the seller's endpoint, not a sandbox fixture.",
       "steps": [
         {
           "id": "fetch-public-seller-page",
