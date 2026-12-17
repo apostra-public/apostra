@@ -13900,6 +13900,30 @@ export type GetStatusResponses = {
                     primary?: GetStatusSuccessBrandIdentityColorsPrimary | Array<GetStatusSuccessBrandIdentityColorsPrimaryItem>;
                     secondary?: GetStatusSuccessBrandIdentityColorsSecondary | Array<GetStatusSuccessBrandIdentityColorsSecondaryItem>;
                 };
+                avatar?: {
+                    provider: 'apostra';
+                    avatar_id: string;
+                    settings: {
+                        /**
+                         * Drawn by Apostra from a description or an image, or the image uploaded as it is.
+                         */
+                        origin: 'generated' | 'uploaded';
+                        motion?: GetStatusSuccessBrandAvatarMotion;
+                        /**
+                         * The avatar's own spoken voice. With none, Talk mode's default voice is used.
+                         */
+                        voice?: {
+                            /**
+                             * Google Cloud Text-to-Speech.
+                             */
+                            provider: 'google';
+                            /**
+                             * A voice from the allowed list.
+                             */
+                            voice_id: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi';
+                        };
+                    };
+                };
             };
             presence?: Array<{
                 name: string;
@@ -14134,6 +14158,17 @@ export type GetStatusSuccessAgentsResultsItemStage = 'built' | 'connected' | 'te
 
 export type GetStatusSuccessAgentsResultsItemStuckOnNextActionArguments = {
     [key: string]: string | boolean | Array<string>;
+};
+
+export type GetStatusSuccessBrandAvatarMotion = {
+    /**
+     * A figure the app draws from loops it ships, one per state.
+     */
+    kind: 'figure_loops';
+    /**
+     * Which set of loops the app draws: lowercase letters, digits and hyphens.
+     */
+    set: string;
 };
 
 export type GetStatusSuccessBrandIdentityColorsPrimary = string;
@@ -25847,8 +25882,19 @@ export type SaveAdvertiserRequestBrandAvatarImage = {
     url: string;
 };
 
+export type SaveAdvertiserRequestBrandAvatarMotion = {
+    /**
+     * A figure the app draws from loops it ships, one per state.
+     */
+    kind: 'figure_loops';
+    /**
+     * Which set of loops the app draws: lowercase letters, digits and hyphens.
+     */
+    set: string;
+};
+
 /**
- * How the avatar is drawn and spoken: its origin, expressions and voice.
+ * How the avatar is drawn and spoken: its origin, motion, expressions and voice.
  */
 export type SaveAdvertiserRequestBrandAvatarSettings = {
     /**
@@ -25856,13 +25902,17 @@ export type SaveAdvertiserRequestBrandAvatarSettings = {
      */
     origin: 'generated' | 'uploaded';
     /**
-     * The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
+     * A moving figure the app draws in place of stills. With a motion, the stills are optional.
      */
-    expressions: {
+    motion?: SaveAdvertiserRequestBrandAvatarMotion;
+    /**
+     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone.
+     */
+    expressions?: {
         /**
-         * The resting expression. Required.
+         * The resting expression. Required unless the avatar has a motion.
          */
-        neutral: SaveAdvertiserRequestBrandAvatarImage;
+        neutral?: SaveAdvertiserRequestBrandAvatarImage;
         /**
          * While a turn is running.
          */
@@ -28656,8 +28706,19 @@ export type SaveBrandRequestBrandAvatarImage = {
     url: string;
 };
 
+export type SaveBrandRequestBrandAvatarMotion = {
+    /**
+     * A figure the app draws from loops it ships, one per state.
+     */
+    kind: 'figure_loops';
+    /**
+     * Which set of loops the app draws: lowercase letters, digits and hyphens.
+     */
+    set: string;
+};
+
 /**
- * How the avatar is drawn and spoken: its origin, expressions and voice.
+ * How the avatar is drawn and spoken: its origin, motion, expressions and voice.
  */
 export type SaveBrandRequestBrandAvatarSettings = {
     /**
@@ -28665,13 +28726,17 @@ export type SaveBrandRequestBrandAvatarSettings = {
      */
     origin: 'generated' | 'uploaded';
     /**
-     * The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
+     * A moving figure the app draws in place of stills. With a motion, the stills are optional.
      */
-    expressions: {
+    motion?: SaveBrandRequestBrandAvatarMotion;
+    /**
+     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone.
+     */
+    expressions?: {
         /**
-         * The resting expression. Required.
+         * The resting expression. Required unless the avatar has a motion.
          */
-        neutral: SaveBrandRequestBrandAvatarImage;
+        neutral?: SaveBrandRequestBrandAvatarImage;
         /**
          * While a turn is running.
          */

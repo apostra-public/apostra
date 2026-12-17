@@ -9781,6 +9781,25 @@ class GetStatusResultBrandIdentity(TypedDict):
     grantsAuthority: Literal[False]
     editingSupported: Literal[False]
     colors: NotRequired[GetStatusResultBrandIdentityColors]
+    avatar: NotRequired[GetStatusResultBrandIdentityAvatar]
+
+class GetStatusResultBrandIdentityAvatar(TypedDict):
+    provider: Literal["apostra"]
+    avatar_id: str
+    settings: GetStatusResultBrandIdentityAvatarSettings
+
+class GetStatusResultBrandIdentityAvatarSettings(TypedDict):
+    origin: Literal["generated", "uploaded"]
+    '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
+    motion: NotRequired[GetStatusSuccessBrandAvatarMotion]
+    voice: NotRequired[GetStatusResultBrandIdentityAvatarSettingsVoice]
+    '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
+
+class GetStatusResultBrandIdentityAvatarSettingsVoice(TypedDict):
+    provider: Literal["google"]
+    '\n    Google Cloud Text-to-Speech.\n    '
+    voice_id: Literal["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]
+    '\n    A voice from the allowed list.\n    '
 
 class GetStatusResultBrandIdentityBrandRef(TypedDict):
     domain: str
@@ -10046,6 +10065,12 @@ GetStatusSuccessAgentsResultsItemNextStage: TypeAlias = Literal["built", "connec
 GetStatusSuccessAgentsResultsItemStage: TypeAlias = Literal["built", "connected", "tested", "certified", "listed"]
 
 GetStatusSuccessAgentsResultsItemStuckOnNextActionArguments: TypeAlias = dict[str, str | bool | list[str]]
+
+class GetStatusSuccessBrandAvatarMotion(TypedDict):
+    kind: Literal["figure_loops"]
+    '\n    A figure the app draws from loops it ships, one per state.\n    '
+    set: str
+    '\n    Which set of loops the app draws: lowercase letters, digits and hyphens.\n    '
 
 GetStatusSuccessBrandIdentityColorsPrimary: TypeAlias = str
 
@@ -16208,17 +16233,25 @@ class SaveAdvertiserRequestBrandAvatarImage(TypedDict):
     url: str
     '\n    An image in Apostra\'s public brand image storage, under your own account\'s avatar path. The save checks it.\n    '
 
+class SaveAdvertiserRequestBrandAvatarMotion(TypedDict):
+    kind: Literal["figure_loops"]
+    '\n    A figure the app draws from loops it ships, one per state.\n    '
+    set: str
+    '\n    Which set of loops the app draws: lowercase letters, digits and hyphens.\n    '
+
 class SaveAdvertiserRequestBrandAvatarSettings(TypedDict):
     origin: Literal["generated", "uploaded"]
     '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
-    expressions: SaveAdvertiserRequestBrandAvatarSettingsExpressions
-    '\n    The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.\n    '
+    motion: NotRequired[SaveAdvertiserRequestBrandAvatarMotion]
+    '\n    A moving figure the app draws in place of stills. With a motion, the stills are optional.\n    '
+    expressions: NotRequired[SaveAdvertiserRequestBrandAvatarSettingsExpressions]
+    '\n    The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone.\n    '
     voice: NotRequired[SaveAdvertiserRequestBrandAvatarSettingsVoice]
     '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
 
 class SaveAdvertiserRequestBrandAvatarSettingsExpressions(TypedDict):
-    neutral: SaveAdvertiserRequestBrandAvatarImage
-    '\n    The resting expression. Required.\n    '
+    neutral: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    The resting expression. Required unless the avatar has a motion.\n    '
     thinking: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
     '\n    While a turn is running.\n    '
     pleased: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
@@ -17821,17 +17854,25 @@ class SaveBrandRequestBrandAvatarImage(TypedDict):
     url: str
     '\n    An image in Apostra\'s public brand image storage, under your own account\'s avatar path. The save checks it.\n    '
 
+class SaveBrandRequestBrandAvatarMotion(TypedDict):
+    kind: Literal["figure_loops"]
+    '\n    A figure the app draws from loops it ships, one per state.\n    '
+    set: str
+    '\n    Which set of loops the app draws: lowercase letters, digits and hyphens.\n    '
+
 class SaveBrandRequestBrandAvatarSettings(TypedDict):
     origin: Literal["generated", "uploaded"]
     '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
-    expressions: SaveBrandRequestBrandAvatarSettingsExpressions
-    '\n    The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.\n    '
+    motion: NotRequired[SaveBrandRequestBrandAvatarMotion]
+    '\n    A moving figure the app draws in place of stills. With a motion, the stills are optional.\n    '
+    expressions: NotRequired[SaveBrandRequestBrandAvatarSettingsExpressions]
+    '\n    The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone.\n    '
     voice: NotRequired[SaveBrandRequestBrandAvatarSettingsVoice]
     '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
 
 class SaveBrandRequestBrandAvatarSettingsExpressions(TypedDict):
-    neutral: SaveBrandRequestBrandAvatarImage
-    '\n    The resting expression. Required.\n    '
+    neutral: NotRequired[SaveBrandRequestBrandAvatarImage]
+    '\n    The resting expression. Required unless the avatar has a motion.\n    '
     thinking: NotRequired[SaveBrandRequestBrandAvatarImage]
     '\n    While a turn is running.\n    '
     pleased: NotRequired[SaveBrandRequestBrandAvatarImage]

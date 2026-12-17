@@ -43199,6 +43199,80 @@ paths:
                                     items:
                                       $ref: '#/components/schemas/get_status_success_BrandIdentityColorsSecondaryItem'
                             additionalProperties: false
+                          avatar:
+                            type: object
+                            properties:
+                              provider:
+                                type: string
+                                const: apostra
+                              avatar_id:
+                                type: string
+                              settings:
+                                type: object
+                                properties:
+                                  origin:
+                                    type: string
+                                    enum:
+                                      - generated
+                                      - uploaded
+                                    description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
+                                  motion:
+                                    $ref: '#/components/schemas/get_status_success_BrandAvatarMotion'
+                                  voice:
+                                    type: object
+                                    properties:
+                                      provider:
+                                        type: string
+                                        const: google
+                                        description: Google Cloud Text-to-Speech.
+                                      voice_id:
+                                        type: string
+                                        enum:
+                                          - Achernar
+                                          - Achird
+                                          - Algenib
+                                          - Algieba
+                                          - Alnilam
+                                          - Aoede
+                                          - Autonoe
+                                          - Callirrhoe
+                                          - Charon
+                                          - Despina
+                                          - Enceladus
+                                          - Erinome
+                                          - Fenrir
+                                          - Gacrux
+                                          - Iapetus
+                                          - Kore
+                                          - Laomedeia
+                                          - Leda
+                                          - Orus
+                                          - Puck
+                                          - Pulcherrima
+                                          - Rasalgethi
+                                          - Sadachbia
+                                          - Sadaltager
+                                          - Schedar
+                                          - Sulafat
+                                          - Umbriel
+                                          - Vindemiatrix
+                                          - Zephyr
+                                          - Zubenelgenubi
+                                        description: A voice from the allowed list.
+                                        example: Laomedeia
+                                    required:
+                                      - provider
+                                      - voice_id
+                                    additionalProperties: false
+                                    description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
+                                required:
+                                  - origin
+                                additionalProperties: false
+                            required:
+                              - provider
+                              - avatar_id
+                              - settings
+                            additionalProperties: false
                         required:
                           - brandRef
                           - name
@@ -142581,6 +142655,22 @@ components:
       required:
         - steps
       additionalProperties: {}
+    get_status_success_BrandAvatarMotion:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: figure_loops
+          description: A figure the app draws from loops it ships, one per state.
+        set:
+          type: string
+          pattern: ^[a-z][a-z0-9-]{1,31}$
+          description: 'Which set of loops the app draws: lowercase letters, digits and hyphens.'
+          example: goldie
+      required:
+        - kind
+        - set
+      additionalProperties: false
     get_status_success_DestinationsReadyDestinationsItemSellerAccountId:
       type: integer
       exclusiveMinimum: 0
@@ -145259,11 +145349,17 @@ components:
             - generated
             - uploaded
           description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
+        motion:
+          description: A moving figure the app draws in place of stills. With a motion, the stills are optional.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarMotion'
         expressions:
+          description: >-
+            The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as
+            it is carries neutral alone.
           type: object
           properties:
             neutral:
-              description: The resting expression. Required.
+              description: The resting expression. Required unless the avatar has a motion.
               $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
             thinking:
               description: While a turn is running.
@@ -145274,12 +145370,8 @@ components:
             concerned:
               description: When there is a problem to report.
               $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
-          required:
-            - neutral
           additionalProperties: false
-          description: The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
         voice:
-          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
           type: object
           properties:
             provider:
@@ -145325,11 +145417,27 @@ components:
             - provider
             - voice_id
           additionalProperties: false
+          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
       required:
         - origin
-        - expressions
       additionalProperties: false
-      description: 'How the avatar is drawn and spoken: its origin, expressions and voice.'
+      description: 'How the avatar is drawn and spoken: its origin, motion, expressions and voice.'
+    save_advertiser_request_BrandAvatarMotion:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: figure_loops
+          description: A figure the app draws from loops it ships, one per state.
+        set:
+          type: string
+          pattern: ^[a-z][a-z0-9-]{1,31}$
+          description: 'Which set of loops the app draws: lowercase letters, digits and hyphens.'
+          example: goldie
+      required:
+        - kind
+        - set
+      additionalProperties: false
     save_advertiser_request_BrandAvatarImage:
       type: object
       properties:
@@ -148040,11 +148148,17 @@ components:
             - generated
             - uploaded
           description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
+        motion:
+          description: A moving figure the app draws in place of stills. With a motion, the stills are optional.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarMotion'
         expressions:
+          description: >-
+            The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as
+            it is carries neutral alone.
           type: object
           properties:
             neutral:
-              description: The resting expression. Required.
+              description: The resting expression. Required unless the avatar has a motion.
               $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
             thinking:
               description: While a turn is running.
@@ -148055,12 +148169,8 @@ components:
             concerned:
               description: When there is a problem to report.
               $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-          required:
-            - neutral
           additionalProperties: false
-          description: The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
         voice:
-          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
           type: object
           properties:
             provider:
@@ -148106,11 +148216,27 @@ components:
             - provider
             - voice_id
           additionalProperties: false
+          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
       required:
         - origin
-        - expressions
       additionalProperties: false
-      description: 'How the avatar is drawn and spoken: its origin, expressions and voice.'
+      description: 'How the avatar is drawn and spoken: its origin, motion, expressions and voice.'
+    save_brand_request_BrandAvatarMotion:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: figure_loops
+          description: A figure the app draws from loops it ships, one per state.
+        set:
+          type: string
+          pattern: ^[a-z][a-z0-9-]{1,31}$
+          description: 'Which set of loops the app draws: lowercase letters, digits and hyphens.'
+          example: goldie
+      required:
+        - kind
+        - set
+      additionalProperties: false
     save_brand_request_BrandAvatarImage:
       type: object
       properties:
