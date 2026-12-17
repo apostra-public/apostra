@@ -16410,9 +16410,26 @@ class SaveAdvertiserSuccessAdvertiser(TypedDict):
     mediaBudgetCap: NotRequired[SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures | SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached]
     '\n    The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone else reads only reached.\n    '
 
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccent: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccentItem: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimary: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimaryItem: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondary: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondaryItem: TypeAlias = str
+
 class SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseBrandRef(TypedDict):
     domain: str
     brand_id: NotRequired[str]
+
+class SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseColors(TypedDict):
+    primary: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimary | list[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimaryItem]]
+    secondary: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondary | list[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondaryItem]]
+    accent: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccent | list[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccentItem]]
 
 class SaveAdvertiserSuccessAdvertiserBrandIdentityValue(TypedDict):
     brandRef: SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseBrandRef
@@ -16422,6 +16439,7 @@ class SaveAdvertiserSuccessAdvertiserBrandIdentityValue(TypedDict):
     source: Literal["saved_brand_link", "brand_json", "hosted"] | None
     grantsAuthority: Literal[False]
     editingSupported: Literal[False]
+    colors: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseColors]
 
 class SaveAdvertiserSuccessAdvertiserIdentityChangeReceipt(TypedDict):
     auditLogId: str
