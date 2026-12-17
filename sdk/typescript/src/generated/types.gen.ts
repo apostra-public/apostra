@@ -24810,7 +24810,7 @@ export type SaveAdvertiserData = {
          */
         sendCreativesToConnectedSellers?: boolean;
         /**
-         * Advertiser-stated brand kit, voice rules, banned terms, disclaimers and pages. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values; `stated.statedAbsence` records that the advertiser confirmed it has no kit, voice or disclaimers.
+         * The advertiser's stated brand profile, sent back whole as the read returns it. Its brand kit, voice rules, banned terms, disclaimers, rejected values and pages save to your organization's brand record for the advertiser's brand, shared by its advertisers on that brand; logos, key images, asset rules, industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values.
          */
         brandProfile?: {
             /**
@@ -24839,13 +24839,13 @@ export type SaveAdvertiserData = {
                 originalBytes?: number;
             }>;
             /**
-             * Expected revision.
-             */
-            expectedRevision?: number;
-            /**
              * Stated profile; null clears it.
              */
             stated?: SaveAdvertiserRequestAdvertiserBrandProfileStated | null;
+            /**
+             * The profile's `revision` from the read, sent back unchanged. The save is refused if the profile changed since.
+             */
+            expectedRevision?: number;
         };
         /**
          * The advertiser's own groupings of its ads, each an AdCP creative feature: a closed question asked of every picture, a yes or no or a short list of answers; description is the question and what each answer means. Replaces the whole list; at most 8 being checked or ready. Each is checked automatically before its results show. Save in its own call with advertiserId. Needs creative tagging.
@@ -28106,15 +28106,40 @@ export type SaveBrandData = {
             advertiserId?: string;
         };
         /**
-         * Send alone. State your organization's own brand profile, shown on your clients' screens when the brand's domain has no published brand.json. Send it from your organization's own account, not a client account. Only the organization that proved the domain may state it; while nobody has, each organization states its own and it is marked not yet proved. Values you state for a domain your organization has proved apply to every advertiser on that brand, and any organization with such an advertiser can read them.
+         * Send alone. Save your organization's brand record for this brand; the brand's published values win. Anyone who can edit an advertiser on the brand may save it, except with a service token. Your own domain's record is saved from your organization's own account, and only while no other organization has proved that domain. Values you state for a domain your organization has proved apply to every other organization's advertisers on that brand, except operators your brand.json names, which keep their own record. Every organization with such an advertiser can read them. Every other record is private to your organization.
          */
         profile?: {
             /**
-             * Your organization's own stated brand profile, the same one an advertiser's brandProfile.stated takes: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the profile you stated before.
+             * The brand's stated profile: brand kit, voice, banned terms, disclaimers, imagery rules. Replaces the one stated before; null clears it.
              */
-            stated: SaveBrandRequestAdvertiserBrandProfileStated;
+            stated?: SaveBrandRequestAdvertiserBrandProfileStated | null;
             /**
-             * The revision you read. The save is refused if the profile changed since.
+             * Values waiting for a person to accept or dismiss: the whole list, after one is accepted or dismissed. Most differ from the brand's published values; others lost when two saved values for a field were merged, and then `published` is the value that lost.
+             */
+            pendingDifferences?: Array<{
+                /**
+                 * Different profile field.
+                 */
+                field: string;
+                /**
+                 * Advertiser value.
+                 */
+                stated: SaveBrandRequestAdvertiserBrandProfilePendingDifferenceValue;
+                /**
+                 * Published value.
+                 */
+                published: SaveBrandRequestAdvertiserBrandProfilePendingDifferenceValue;
+                /**
+                 * Whether either value was shortened to fit the saved size limit.
+                 */
+                truncated?: boolean;
+                /**
+                 * Combined byte size of the values before they were shortened.
+                 */
+                originalBytes?: number;
+            }>;
+            /**
+             * The revision you read. The save is refused if the record changed since.
              */
             expectedRevision?: number;
         };
@@ -28219,6 +28244,21 @@ export type SaveBrandRequestAdvertiserAssetRule = {
      */
     note?: string;
 };
+
+export type SaveBrandRequestAdvertiserBrandProfilePendingDifferenceObjectEntry = {
+    /**
+     * Field name in a flat pending-difference value.
+     */
+    key: string;
+    /**
+     * Scalar value for that field.
+     */
+    value: SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar;
+};
+
+export type SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar = string | number | boolean | null;
+
+export type SaveBrandRequestAdvertiserBrandProfilePendingDifferenceValue = SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar | Array<SaveBrandRequestAdvertiserBrandProfilePendingDifferenceScalar> | Array<SaveBrandRequestAdvertiserBrandProfilePendingDifferenceObjectEntry>;
 
 export type SaveBrandRequestAdvertiserBrandProfileStated = {
     /**
