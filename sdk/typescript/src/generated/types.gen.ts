@@ -26135,6 +26135,11 @@ export type SaveAdvertiserSuccessAdvertiser = {
         source: 'saved_brand_link' | 'brand_json' | 'hosted' | null;
         grantsAuthority: false;
         editingSupported: false;
+        colors?: {
+            primary?: SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimary | Array<SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimaryItem>;
+            secondary?: SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondary | Array<SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondaryItem>;
+            accent?: SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccent | Array<SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccentItem>;
+        };
     } | null;
     identityChangeReceipt?: {
         auditLogId: string;
@@ -26149,6 +26154,18 @@ export type SaveAdvertiserSuccessAdvertiser = {
     mediaBudgetCap?: SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures | SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached;
     [key: string]: unknown;
 };
+
+export type SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccent = string;
+
+export type SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccentItem = string;
+
+export type SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimary = string;
+
+export type SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimaryItem = string;
+
+export type SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondary = string;
+
+export type SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondaryItem = string;
 
 export type SaveAdvertiserSuccessAdvertiserIds = Array<string>;
 

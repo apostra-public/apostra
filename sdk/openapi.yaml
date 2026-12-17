@@ -145850,6 +145850,31 @@ components:
                 editingSupported:
                   type: boolean
                   const: false
+                colors:
+                  type: object
+                  properties:
+                    primary:
+                      anyOf:
+                        - $ref: '#/components/schemas/save_advertiser_success_AdvertiserBrandIdentityColorsPrimary'
+                        - minItems: 1
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/save_advertiser_success_AdvertiserBrandIdentityColorsPrimaryItem'
+                    secondary:
+                      anyOf:
+                        - $ref: '#/components/schemas/save_advertiser_success_AdvertiserBrandIdentityColorsSecondary'
+                        - minItems: 1
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/save_advertiser_success_AdvertiserBrandIdentityColorsSecondaryItem'
+                    accent:
+                      anyOf:
+                        - $ref: '#/components/schemas/save_advertiser_success_AdvertiserBrandIdentityColorsAccent'
+                        - minItems: 1
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/save_advertiser_success_AdvertiserBrandIdentityColorsAccentItem'
+                  additionalProperties: false
               required:
                 - brandRef
                 - name
@@ -146024,6 +146049,24 @@ components:
         - linkId
         - advertiserId
       additionalProperties: {}
+    save_advertiser_success_AdvertiserBrandIdentityColorsPrimary:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    save_advertiser_success_AdvertiserBrandIdentityColorsPrimaryItem:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    save_advertiser_success_AdvertiserBrandIdentityColorsSecondary:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    save_advertiser_success_AdvertiserBrandIdentityColorsSecondaryItem:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    save_advertiser_success_AdvertiserBrandIdentityColorsAccent:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
+    save_advertiser_success_AdvertiserBrandIdentityColorsAccentItem:
+      type: string
+      pattern: ^#[0-9A-Fa-f]{6}$
     save_advertiser_access_request_InviteRole:
       type: string
       enum:
