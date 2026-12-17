@@ -15472,9 +15472,32 @@ export type GetSuccessObjectPlanCurrent = {
      * True for a private contract rather than a public catalog plan.
      */
     custom: boolean;
+    /**
+     * True when the plan is one the one-plan model retired. The organization keeps it until it moves to Standard, and nothing offers it as a new choice.
+     */
+    retired: boolean;
+    /**
+     * True when the plan is retired and its billed terms match Standard's: no commitment, no included IUs, no private contract. Offer the move to Standard now only then; otherwise show the renewal line alone. Always false for a plan that is not retired and for `plan.upcoming`.
+     */
+    canMoveToStandard: boolean;
+    /**
+     * What happens to a retired plan when its term ends, decided by the server from the renewal facts, or null for a plan that is not retired or when the renewal cannot be told yet.
+     */
+    atRenewal: {
+        /**
+         * When the current term ends and the renewal takes effect.
+         */
+        on: GetSuccessObjectPlanCurrentAtRenewalOn;
+        /**
+         * `STANDARD` when the renewal onto Standard is recorded, `SAME_PLAN` when the term renews on this same retired plan, `ENDS` when the plan ends at term end.
+         */
+        becomes: 'STANDARD' | 'SAME_PLAN' | 'ENDS';
+    } | null;
 };
 
 export type GetSuccessObjectPlanCurrentAcceptedAt = string;
+
+export type GetSuccessObjectPlanCurrentAtRenewalOn = string;
 
 /**
  * Net monthly commitment, minor units of `currency`.
@@ -15800,9 +15823,32 @@ export type GetSuccessObjectPlanUpcoming = {
      * True for a private contract rather than a public catalog plan.
      */
     custom: boolean;
+    /**
+     * True when the plan is one the one-plan model retired. The organization keeps it until it moves to Standard, and nothing offers it as a new choice.
+     */
+    retired: boolean;
+    /**
+     * True when the plan is retired and its billed terms match Standard's: no commitment, no included IUs, no private contract. Offer the move to Standard now only then; otherwise show the renewal line alone. Always false for a plan that is not retired and for `plan.upcoming`.
+     */
+    canMoveToStandard: boolean;
+    /**
+     * What happens to a retired plan when its term ends, decided by the server from the renewal facts, or null for a plan that is not retired or when the renewal cannot be told yet.
+     */
+    atRenewal: {
+        /**
+         * When the current term ends and the renewal takes effect.
+         */
+        on: GetSuccessObjectPlanUpcomingAtRenewalOn;
+        /**
+         * `STANDARD` when the renewal onto Standard is recorded, `SAME_PLAN` when the term renews on this same retired plan, `ENDS` when the plan ends at term end.
+         */
+        becomes: 'STANDARD' | 'SAME_PLAN' | 'ENDS';
+    } | null;
 };
 
 export type GetSuccessObjectPlanUpcomingAcceptedAt = string;
+
+export type GetSuccessObjectPlanUpcomingAtRenewalOn = string;
 
 /**
  * Net monthly commitment, minor units of `currency`.

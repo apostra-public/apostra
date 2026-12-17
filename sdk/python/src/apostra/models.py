@@ -11027,8 +11027,22 @@ class GetSuccessObjectPlanCurrent(TypedDict):
     '\n    The payment option chosen at acceptance, or null for a plan accepted without one. Null too when the read is redacted for a service token.\n    '
     custom: bool
     '\n    True for a private contract rather than a public catalog plan.\n    '
+    retired: bool
+    '\n    True when the plan is one the one-plan model retired. The organization keeps it until it moves to Standard, and nothing offers it as a new choice.\n    '
+    canMoveToStandard: bool
+    '\n    True when the plan is retired and its billed terms match Standard\'s: no commitment, no included IUs, no private contract. Offer the move to Standard now only then; otherwise show the renewal line alone. Always false for a plan that is not retired and for `plan.upcoming`.\n    '
+    atRenewal: GetSuccessObjectPlanCurrentAtRenewalValue | None
+    '\n    What happens to a retired plan when its term ends, decided by the server from the renewal facts, or null for a plan that is not retired or when the renewal cannot be told yet.\n    '
 
 GetSuccessObjectPlanCurrentAcceptedAt: TypeAlias = str
+
+GetSuccessObjectPlanCurrentAtRenewalOn: TypeAlias = str
+
+class GetSuccessObjectPlanCurrentAtRenewalValue(TypedDict):
+    on: GetSuccessObjectPlanCurrentAtRenewalOn
+    '\n    When the current term ends and the renewal takes effect.\n    '
+    becomes: Literal["STANDARD", "SAME_PLAN", "ENDS"]
+    '\n    `STANDARD` when the renewal onto Standard is recorded, `SAME_PLAN` when the term renews on this same retired plan, `ENDS` when the plan ends at term end.\n    '
 
 GetSuccessObjectPlanCurrentCommitmentMinor: TypeAlias = int
 
@@ -11276,8 +11290,22 @@ class GetSuccessObjectPlanUpcoming(TypedDict):
     '\n    The payment option chosen at acceptance, or null for a plan accepted without one. Null too when the read is redacted for a service token.\n    '
     custom: bool
     '\n    True for a private contract rather than a public catalog plan.\n    '
+    retired: bool
+    '\n    True when the plan is one the one-plan model retired. The organization keeps it until it moves to Standard, and nothing offers it as a new choice.\n    '
+    canMoveToStandard: bool
+    '\n    True when the plan is retired and its billed terms match Standard\'s: no commitment, no included IUs, no private contract. Offer the move to Standard now only then; otherwise show the renewal line alone. Always false for a plan that is not retired and for `plan.upcoming`.\n    '
+    atRenewal: GetSuccessObjectPlanUpcomingAtRenewalValue | None
+    '\n    What happens to a retired plan when its term ends, decided by the server from the renewal facts, or null for a plan that is not retired or when the renewal cannot be told yet.\n    '
 
 GetSuccessObjectPlanUpcomingAcceptedAt: TypeAlias = str
+
+GetSuccessObjectPlanUpcomingAtRenewalOn: TypeAlias = str
+
+class GetSuccessObjectPlanUpcomingAtRenewalValue(TypedDict):
+    on: GetSuccessObjectPlanUpcomingAtRenewalOn
+    '\n    When the current term ends and the renewal takes effect.\n    '
+    becomes: Literal["STANDARD", "SAME_PLAN", "ENDS"]
+    '\n    `STANDARD` when the renewal onto Standard is recorded, `SAME_PLAN` when the term renews on this same retired plan, `ENDS` when the plan ends at term end.\n    '
 
 GetSuccessObjectPlanUpcomingCommitmentMinor: TypeAlias = int
 
