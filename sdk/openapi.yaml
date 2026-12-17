@@ -42436,10 +42436,11 @@ paths:
                   type: string
                 include:
                   description: >-
-                    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a
-                    page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is
-                    waiting on someone. people adds the People settings state: the domain and whether it is verified,
-                    and whether single sign-on is connected.
+                    setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist, a
+                    page of sellers and its own account rows (brand, partners, people, spend limits, plan), a Listing
+                    seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone. people
+                    adds the People settings state: the domain and whether it is verified, and whether single sign-on is
+                    connected.
                   maxItems: 3
                   type: array
                   items:
@@ -142376,12 +142377,83 @@ components:
             - type: 'null'
         billingCompany:
           type: string
+        account:
+          $ref: '#/components/schemas/get_status_success_AccountRows'
       required:
         - checks
         - sellers
         - commercial
         - firstCampaign
         - billingCompany
+      additionalProperties: {}
+    get_status_success_AccountRows:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                enum:
+                  - brand
+                  - partners
+                  - people
+                  - spend_limits
+                  - plan
+              name:
+                type: string
+              description:
+                type: string
+              status:
+                type: string
+                enum:
+                  - complete
+                  - missing
+              isBlocker:
+                type: boolean
+                const: false
+              action:
+                type: object
+                properties:
+                  tool:
+                    type: string
+                  arguments:
+                    type: object
+                    propertyNames:
+                      type: string
+                    additionalProperties: {}
+                required:
+                  - tool
+                  - arguments
+                additionalProperties: false
+              actionLabel:
+                type: string
+            required:
+              - id
+              - name
+              - description
+              - status
+              - isBlocker
+              - action
+              - actionLabel
+            additionalProperties: {}
+        collapsed:
+          type: boolean
+        unread:
+          type: array
+          items:
+            type: string
+            enum:
+              - brand
+              - partners
+              - people
+              - spend_limits
+              - plan
+      required:
+        - rows
+        - collapsed
       additionalProperties: {}
     get_status_success_ListingSetup:
       type: object

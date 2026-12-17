@@ -13513,7 +13513,7 @@ export type GetStatusData = {
          */
         cursor?: string;
         /**
-         * setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist and a page of sellers, a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone. people adds the People settings state: the domain and whether it is verified, and whether single sign-on is connected.
+         * setup adds the setup steps, each with its next step as a tool call: a buyer gets its checklist, a page of sellers and its own account rows (brand, partners, people, spend limits, plan), a Listing seller its steps. pendingOperations (seller accounts only) adds what is waiting on someone. people adds the People settings state: the domain and whether it is verified, and whether single sign-on is connected.
          */
         include?: Array<'setup' | 'pendingOperations' | 'people'>;
         /**
@@ -14105,6 +14105,27 @@ export type GetStatusResponses = {
     };
 };
 
+export type GetStatusSuccessAccountRows = {
+    rows: Array<{
+        id: 'brand' | 'partners' | 'people' | 'spend_limits' | 'plan';
+        name: string;
+        description: string;
+        status: 'complete' | 'missing';
+        isBlocker: false;
+        action: {
+            tool: string;
+            arguments: {
+                [key: string]: unknown;
+            };
+        };
+        actionLabel: string;
+        [key: string]: unknown;
+    }>;
+    collapsed: boolean;
+    unread?: Array<'brand' | 'partners' | 'people' | 'spend_limits' | 'plan'>;
+    [key: string]: unknown;
+};
+
 export type GetStatusSuccessAgentsResultsItemFinalStage = 'built' | 'connected' | 'tested' | 'certified' | 'listed';
 
 export type GetStatusSuccessAgentsResultsItemNextStage = 'built' | 'connected' | 'tested' | 'certified' | 'listed';
@@ -14167,6 +14188,7 @@ export type GetStatusSuccessBuyerSetup = {
         [key: string]: unknown;
     } | null;
     billingCompany: string;
+    account?: GetStatusSuccessAccountRows;
     [key: string]: unknown;
 };
 
