@@ -1,7 +1,7 @@
 # Generated. Do not edit.
 from __future__ import annotations
 
-from typing import Literal, NotRequired, TypeAlias, TypedDict
+from typing import Literal, NotRequired, TypeAlias, TypedDict, Union
 from ._models_03 import (
     JsonValue,
 )
@@ -6163,7 +6163,7 @@ class SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoal(TypedDict):
     kind: Literal["metric", "event", "vendor_metric"]
     subject: str
     eventTypes: list[str]
-    target: SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTarget | None
+    target: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTarget, None]
     vendor: NotRequired[SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalVendor]
     '\n    The measurement vendor that counts a vendor metric goal. Absent for any other goal.\n    '
     metricId: NotRequired[str]
@@ -6211,7 +6211,7 @@ class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoal(TypedDic
     kind: Literal["metric", "event", "vendor_metric"]
     subject: str
     eventTypes: list[str]
-    target: SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTarget | None
+    target: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTarget, None]
     vendor: NotRequired[SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalVendor]
     '\n    The measurement vendor that counts a vendor metric goal. Absent for any other goal.\n    '
     metricId: NotRequired[str]
@@ -6229,7 +6229,7 @@ class SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItem(TypedDict):
     measurementTerms: JsonValue | None
     sellerOptimizationGoals: list[JsonValue] | None
     askedGoal: SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoal | None
-    answeredTarget: SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTarget | None
+    answeredTarget: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTarget, None]
     commitment: SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemCommitment
     goalCoverage: NotRequired[SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItemGoalCoverage]
     '\n    Whether this product\'s own optimization declaration covers the primary disclosed goal, and which goals it does not cover and why. Present when the brief disclosed goals and a declaration was captured with this answer; absent otherwise (not evidence the product declares nothing).\n    '
@@ -6245,7 +6245,7 @@ class SaveMediaBuyResultMediaBuyGoalCommitment(TypedDict):
     '\n    The accepted proposal version the buy was booked from, whenever there was one. Present even when source reads \'campaign\' because none of the buy\'s products matched that version\'s answers, so the booking\'s provenance is never lost.\n    '
     kind: SaveMediaBuySuccessMediaBuyGoalCommitmentKind
     askedGoal: SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoal | None
-    answeredTarget: SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTarget | None
+    answeredTarget: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTarget, None]
     '\n    The target the products\' terms commit or aim at for the asked goal, of the same kind as the ask when they answer it: the worst across products, meaning the highest cost_per, the lowest threshold_rate, or the lowest per_ad_spend. maximize_value carries no number.\n    '
     meetsAskedTarget: bool | None
     '\n    Whether every product answers the asked target, judged by kind: a cost_per is met at or under the ask, a threshold_rate or per_ad_spend at or above it. false when any product misses it or did not answer with the same kind. null when the goal carries no target or a maximize_value target, which has no number to meet.\n    '

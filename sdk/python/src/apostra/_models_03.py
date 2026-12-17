@@ -44,12 +44,14 @@ from ._models_01 import (
     GetDeliverySuccessCampaignCreativeRollupRowImpressions,
     GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem,
     GetDeliverySuccessCampaignCreativeRollupRowQuartileData,
+    GetDeliverySuccessCampaignCreativeRollupRowQuartileDataValue as GetDeliverySuccessCampaignCreativeRollupRowQuartileDataValue,
     GetDeliverySuccessCampaignCreativeRollupRowRange,
     GetDeliverySuccessCampaignCreativeRollupRowRelaunch,
     GetDeliverySuccessCampaignCreativeRollupRowRoas,
     GetDeliverySuccessCampaignCreativeRollupRowShare,
     GetDeliverySuccessCampaignCreativeRollupRowSpend,
     GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViews,
+    GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViewsItem as GetDeliverySuccessCampaignCreativeRollupRowTimeBasedViewsItem,
     GetDeliverySuccessCampaignCreativeRollupRowTrendValue,
     GetDeliverySuccessCampaignCreativeRollupRowViews,
     GetDeliverySuccessCampaignCreativeRollupTotal,
@@ -60,11 +62,14 @@ from ._models_01 import (
     GetDeliverySuccessCurrencyConversions,
     GetDeliverySuccessCurrencyConversionsOmitted,
     GetDeliverySuccessDeliveryConversion,
+    GetDeliverySuccessDeliveryCurrencyConversion as GetDeliverySuccessDeliveryCurrencyConversion,
     GetDeliverySuccessDeliveryFreshness,
     GetDeliverySuccessDeliveryGoalProgressProjectionRange,
     GetDeliverySuccessGetDeliveryComparison,
     GetDeliverySuccessGetDeliveryGoalConstraintValue,
     GetDeliverySuccessGetDeliveryGoalProgressMetricOptimizationTarget,
+    GetDeliverySuccessGetDeliveryGoalProgressMetricOptimizationTargetCostPerVariant as GetDeliverySuccessGetDeliveryGoalProgressMetricOptimizationTargetCostPerVariant,
+    GetDeliverySuccessGetDeliveryGoalProgressMetricOptimizationTargetThresholdRateVariant as GetDeliverySuccessGetDeliveryGoalProgressMetricOptimizationTargetThresholdRateVariant,
     GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalKindEvent,
     GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalMetricVendorBrandId,
     GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalMetricVendorBrandKitOverrideColors,
@@ -92,22 +97,34 @@ from ._models_01 import (
     GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalVendorMetricVendorDataSubjectContestation,
     GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalVendorMetricVendorIndustries,
     GetDeliverySuccessGetDeliveryGoalProgressVendorMetricOptimizationTarget,
+    GetDeliverySuccessGetDeliveryGoalProgressVendorMetricOptimizationTargetCostPerVariant as GetDeliverySuccessGetDeliveryGoalProgressVendorMetricOptimizationTargetCostPerVariant,
+    GetDeliverySuccessGetDeliveryGoalProgressVendorMetricOptimizationTargetThresholdRateVariant as GetDeliverySuccessGetDeliveryGoalProgressVendorMetricOptimizationTargetThresholdRateVariant,
     GetDeliverySuccessGetDeliveryGoalVerdict,
     GetDeliverySuccessGoalProgressActual,
+    GetDeliverySuccessGoalProgressAdvertiserMeasuredBasis as GetDeliverySuccessGoalProgressAdvertiserMeasuredBasis,
     GetDeliverySuccessGoalProgressBasis,
+    GetDeliverySuccessGoalProgressCostPerTarget as GetDeliverySuccessGoalProgressCostPerTarget,
     GetDeliverySuccessGoalProgressFreshness,
+    GetDeliverySuccessGoalProgressMaximiseValueTarget as GetDeliverySuccessGoalProgressMaximiseValueTarget,
+    GetDeliverySuccessGoalProgressReturnTarget as GetDeliverySuccessGoalProgressReturnTarget,
+    GetDeliverySuccessGoalProgressSellerAttestedBasis as GetDeliverySuccessGoalProgressSellerAttestedBasis,
     GetDeliverySuccessGoalProgressTarget,
+    GetDeliverySuccessGoalProgressThresholdRateTarget as GetDeliverySuccessGoalProgressThresholdRateTarget,
+    GetDeliverySuccessGoalProgressVendorAttestedBasis as GetDeliverySuccessGoalProgressVendorAttestedBasis,
     GetDeliverySuccessPage,
     GetDeliverySuccessPartialDays,
     GetDeliverySuccessPartialDaysOmitted,
+    GetDeliverySuccessPartialDeliveryDay as GetDeliverySuccessPartialDeliveryDay,
     GetDeliverySuccessPeriod,
     GetDeliverySuccessQuery,
     GetDeliverySuccessRows,
+    GetDeliverySuccessRowsItem as GetDeliverySuccessRowsItem,
     GetDeliverySuccessSemantics,
     GetDeliverySuccessSiteOutcomes,
     GetDeliverySuccessSynthetic,
     GetDeliverySuccessTotals,
     GetDeliverySuccessTotalsByFinality,
+    GetDeliverySuccessTotalsByFinalityItem as GetDeliverySuccessTotalsByFinalityItem,
     GetInputKindAdvertiserAccess,
     GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget,
     GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipDestination,
@@ -191,12 +208,19 @@ from ._models_02 import (
     GetStatusSuccessOperatorIdentityOperatorUnit,
     GetStatusSuccessOperatorIdentitySuggestedOperatorUnit,
     GetSuccessAccounts,
+    GetSuccessAccountsItem as GetSuccessAccountsItem,
     GetSuccessAccountsTotal,
     GetSuccessBillingPayable,
+    GetSuccessBrandLibraryMaterialBrandKey as GetSuccessBrandLibraryMaterialBrandKey,
     GetSuccessCampaignGoalProgressActual,
+    GetSuccessCampaignGoalProgressAdvertiserMeasuredBasis as GetSuccessCampaignGoalProgressAdvertiserMeasuredBasis,
     GetSuccessCampaignGoalProgressBasis,
+    GetSuccessCampaignGoalProgressCostPerTarget as GetSuccessCampaignGoalProgressCostPerTarget,
     GetSuccessCampaignGoalProgressFreshness,
+    GetSuccessCampaignGoalProgressMaximizeValueTarget as GetSuccessCampaignGoalProgressMaximizeValueTarget,
     GetSuccessCampaignGoalProgressMetricOptimizationTarget,
+    GetSuccessCampaignGoalProgressMetricOptimizationTargetCostPerVariant as GetSuccessCampaignGoalProgressMetricOptimizationTargetCostPerVariant,
+    GetSuccessCampaignGoalProgressMetricOptimizationTargetThresholdRateVariant as GetSuccessCampaignGoalProgressMetricOptimizationTargetThresholdRateVariant,
     GetSuccessCampaignGoalProgressOptimizationGoalKindEvent,
     GetSuccessCampaignGoalProgressOptimizationGoalKindMetricTargetFrequency,
     GetSuccessCampaignGoalProgressOptimizationGoalMetricId,
@@ -210,11 +234,20 @@ from ._models_02 import (
     GetSuccessCampaignGoalProgressOptimizationGoalVendorBrandKitOverrideLogoProvenanceWatermarksItem,
     GetSuccessCampaignGoalProgressOptimizationGoalVendorDataSubjectContestation,
     GetSuccessCampaignGoalProgressOptimizationGoalVendorDomain,
+    GetSuccessCampaignGoalProgressPerAdSpendTarget as GetSuccessCampaignGoalProgressPerAdSpendTarget,
     GetSuccessCampaignGoalProgressScope,
+    GetSuccessCampaignGoalProgressSellerAttestedBasis as GetSuccessCampaignGoalProgressSellerAttestedBasis,
     GetSuccessCampaignGoalProgressTarget,
+    GetSuccessCampaignGoalProgressThresholdRateTarget as GetSuccessCampaignGoalProgressThresholdRateTarget,
+    GetSuccessCampaignGoalProgressVendorAttestedBasis as GetSuccessCampaignGoalProgressVendorAttestedBasis,
     GetSuccessCampaignGoalProgressVendorMetricOptimizationTarget,
+    GetSuccessCampaignGoalProgressVendorMetricOptimizationTargetCostPerVariant as GetSuccessCampaignGoalProgressVendorMetricOptimizationTargetCostPerVariant,
+    GetSuccessCampaignGoalProgressVendorMetricOptimizationTargetThresholdRateVariant as GetSuccessCampaignGoalProgressVendorMetricOptimizationTargetThresholdRateVariant,
     GetSuccessCampaignPulse,
     GetSuccessCampaignStalledCancel,
+    GetSuccessCampaignStalledCancelStateNotDelivered as GetSuccessCampaignStalledCancelStateNotDelivered,
+    GetSuccessCampaignStalledCancelStateNotSent as GetSuccessCampaignStalledCancelStateNotSent,
+    GetSuccessCampaignStalledCancelStateRefused as GetSuccessCampaignStalledCancelStateRefused,
     GetSuccessCampaignTestability,
     GetSuccessCatalogRefreshProblem,
     GetSuccessContracts,
@@ -275,6 +308,7 @@ from ._models_02 import (
     GetSuccessSellerAdcpReportingStatusViewPeriodsPagination,
     GetSuccessSellerAdcpReportingStatusViewRevisionPagination,
     GetSuccessUnavailableIncludes,
+    GetSuccessUnavailableIncludesItem as GetSuccessUnavailableIncludesItem,
     GetSuccessUsageDetail,
 )
 
@@ -1314,16 +1348,16 @@ class GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalKindVendorMetric(
 GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoal: TypeAlias = "GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalKindMetric | GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalKindEvent | GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoalKindVendorMetric"
 
 class GetDeliverySuccessGoalProgress(TypedDict):
-    goal: GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoal | None
-    askedTarget: GetDeliverySuccessGoalProgressTarget | None
-    answeredTarget: GetDeliverySuccessGoalProgressTarget | None
+    goal: Union[GetDeliverySuccessGetDeliveryGoalProgressOptimizationGoal, None]
+    askedTarget: Union[GetDeliverySuccessGoalProgressTarget, None]
+    answeredTarget: Union[GetDeliverySuccessGoalProgressTarget, None]
     commitment: Literal["guaranteed", "best_effort", "report_only"] | None
     commitmentSource: Literal["proposal", "campaign"] | None
     actual: GetDeliverySuccessGoalProgressActual | None
     verdict: Literal["on_track", "behind", "beat"] | None
     judgedAgainst: Literal["asked", "answered"] | None
     verdictWithheld: Literal["no_goal", "no_target", "metric_unsupported", "metric_not_reported", "too_few_observations", "terms_unavailable"] | None
-    basis: GetDeliverySuccessGoalProgressBasis | None
+    basis: Union[GetDeliverySuccessGoalProgressBasis, None]
     freshness: GetDeliverySuccessGoalProgressFreshness
 
 class GetDeliverySuccessCampaignGoalProgressCampaign(TypedDict):
@@ -1585,13 +1619,13 @@ class GetSuccessCampaignGoalProgress(TypedDict):
     scope: GetSuccessCampaignGoalProgressScope
     goalKind: Literal["optimization", "delivery"]
     goalPriority: int | None
-    goal: GetSuccessCampaignGoalProgressOptimizationGoal | None
-    askedTarget: GetSuccessCampaignGoalProgressTarget | None
-    answeredTarget: GetSuccessCampaignGoalProgressTarget | None
+    goal: Union[GetSuccessCampaignGoalProgressOptimizationGoal, None]
+    askedTarget: Union[GetSuccessCampaignGoalProgressTarget, None]
+    answeredTarget: Union[GetSuccessCampaignGoalProgressTarget, None]
     commitment: Literal["guaranteed", "best_effort", "report_only"] | None
     commitmentSource: Literal["proposal", "campaign"] | None
     actual: GetSuccessCampaignGoalProgressActual | None
-    basis: GetSuccessCampaignGoalProgressBasis | None
+    basis: Union[GetSuccessCampaignGoalProgressBasis, None]
     freshness: GetSuccessCampaignGoalProgressFreshness
     verdict: str | None
     verdictWithheld: str | None

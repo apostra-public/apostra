@@ -1,7 +1,7 @@
 # Generated. Do not edit.
 from __future__ import annotations
 
-from typing import Literal, NotRequired, TypeAlias, TypedDict
+from typing import Literal, NotRequired, TypeAlias, TypedDict, Union
 from ._models_03 import (
     JsonValue,
 )
@@ -4165,7 +4165,7 @@ class SaveCampaignInput(TypedDict):
     '\n    Inventory execution groups. Use a preset or custom AdCP dimensions; null removes all groups.\n    '
     audienceConfig: NotRequired[SaveCampaignInputAudienceConfig]
     '\n    Audiences. deleteMissing: true replaces each list. A seller must take mapped audiences to launch.\n    '
-    testDesign: NotRequired[SaveCampaignRequestCampaignTestDesign | None]
+    testDesign: NotRequired[Union[SaveCampaignRequestCampaignTestDesign, None]]
     '\n    Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.\n    '
     preview: NotRequired[bool]
     '\n    With testDesign: show the exact change; saves nothing. Returns confirmationToken.\n    '
