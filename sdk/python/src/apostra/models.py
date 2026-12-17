@@ -28478,6 +28478,8 @@ class SaveMissionInput(TypedDict):
     '\n    What success is, in words, up to 2,000 characters (AdCP objectives).\n    '
     advertiserId: NotRequired[SaveMissionRequestAdvertiserId]
     '\n    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.\n    '
+    space: NotRequired[SaveMissionInputSpaceKindAdvertiser | SaveMissionInputSpaceKindDesk]
+    '\n    Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra\'s own accounts, by a staff member\'s approval, and only a person changes it afterwards.\n    '
     parentProjectId: NotRequired[str | None]
     '\n    The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.\n    '
     sessionId: NotRequired[SaveMissionRequestSessionId]
@@ -28639,6 +28641,18 @@ class SaveMissionInputPlanStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]
     '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
 
+class SaveMissionInputSpaceKindAdvertiser(TypedDict):
+    kind: Literal["advertiser"]
+    '\n    The Project is for an advertiser.\n    '
+    id: SaveMissionRequestSpaceId
+    '\n    The advertiser; the same as sending advertiserId.\n    '
+
+class SaveMissionInputSpaceKindDesk(TypedDict):
+    kind: Literal["desk"]
+    '\n    The Project works a desk of one of Apostra\'s own accounts.\n    '
+    key: str
+    '\n    The desk\'s product-map key, such as commercial/france. Only in one of Apostra\'s own accounts, and set by a staff member\'s approval.\n    '
+
 SaveMissionRequestAdvertiserId: TypeAlias = str
 
 class SaveMissionRequestAttach(TypedDict):
@@ -28680,6 +28694,8 @@ SaveMissionRequestDetachKind: TypeAlias = Literal["campaign", "media_buy", "rfp"
 SaveMissionRequestId: TypeAlias = str
 
 SaveMissionRequestSessionId: TypeAlias = str
+
+SaveMissionRequestSpaceId: TypeAlias = str
 
 class SaveMissionResultActionApprovalRequired(TypedDict):
     action: Literal["approval_required"]
@@ -28763,6 +28779,7 @@ class SaveMissionSuccessObject(TypedDict):
     createdBy: SaveMissionSuccessObjectCreatedByValue | None
     advertiserId: str | None
     advertiser: SaveMissionSuccessObjectAdvertiserValue | None
+    space: SaveMissionSuccessObjectSpaceKindAdvertiser | SaveMissionSuccessObjectSpaceKindDesk | None
     parentProject: SaveMissionSuccessObjectParentProjectValue | None
     sessionId: str
     sourceSessionId: str | None
@@ -29401,6 +29418,20 @@ class SaveMissionSuccessObjectProgressGoalValue(TypedDict):
     mediaBuysOmitted: int
     '\n    Media buys left out because you cannot read them.\n    '
 
+class SaveMissionSuccessObjectSpaceKindAdvertiser(TypedDict):
+    kind: Literal["advertiser"]
+    id: str
+    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    name: str | None
+    '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
+
+class SaveMissionSuccessObjectSpaceKindDesk(TypedDict):
+    kind: Literal["desk"]
+    key: str
+    '\n    The desk\'s product-map key, such as commercial/france.\n    '
+    name: str
+    '\n    The desk\'s name, read-only.\n    '
+
 class SaveMissionSuccessObjectSpendDataThrough(TypedDict):
     earliest: str | None
     latest: str | None
@@ -29479,6 +29510,7 @@ class SaveMissionSuccessProject(TypedDict):
     createdBy: SaveMissionSuccessProjectCreatedByValue | None
     advertiserId: str | None
     advertiser: SaveMissionSuccessProjectAdvertiserValue | None
+    space: SaveMissionSuccessProjectSpaceKindAdvertiser | SaveMissionSuccessProjectSpaceKindDesk | None
     parentProject: SaveMissionSuccessProjectParentProjectValue | None
     sessionId: str
     sourceSessionId: str | None
@@ -30116,6 +30148,20 @@ class SaveMissionSuccessProjectProgressGoalValue(TypedDict):
     '\n    Counted media buys: the same set `spend` counts.\n    '
     mediaBuysOmitted: int
     '\n    Media buys left out because you cannot read them.\n    '
+
+class SaveMissionSuccessProjectSpaceKindAdvertiser(TypedDict):
+    kind: Literal["advertiser"]
+    id: str
+    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    name: str | None
+    '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
+
+class SaveMissionSuccessProjectSpaceKindDesk(TypedDict):
+    kind: Literal["desk"]
+    key: str
+    '\n    The desk\'s product-map key, such as commercial/france.\n    '
+    name: str
+    '\n    The desk\'s name, read-only.\n    '
 
 class SaveMissionSuccessProjectSpendDataThrough(TypedDict):
     earliest: str | None
@@ -30887,6 +30933,18 @@ class SaveProjectInputPlanStepsItemRepeat(TypedDict):
 class SaveProjectInputPlanStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]
     '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
+
+class SaveProjectInputSpaceKindAdvertiser(TypedDict):
+    kind: Literal["advertiser"]
+    '\n    The Project is for an advertiser.\n    '
+    id: SaveMissionRequestSpaceId
+    '\n    The advertiser; the same as sending advertiserId.\n    '
+
+class SaveProjectInputSpaceKindDesk(TypedDict):
+    kind: Literal["desk"]
+    '\n    The Project works a desk of one of Apostra\'s own accounts.\n    '
+    key: str
+    '\n    The desk\'s product-map key, such as commercial/france. Only in one of Apostra\'s own accounts, and set by a staff member\'s approval.\n    '
 
 SaveProjectRequestAttach: TypeAlias = SaveMissionRequestAttach
 

@@ -46597,6 +46597,30 @@ export type SaveMissionData = {
          */
         advertiserId?: SaveMissionRequestAdvertiserId;
         /**
+         * Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
+         */
+        space?: {
+            /**
+             * The Project is for an advertiser.
+             */
+            kind: 'advertiser';
+            /**
+             * The advertiser; the same as sending advertiserId.
+             */
+            id: SaveMissionRequestSpaceId;
+            key?: never;
+        } | {
+            /**
+             * The Project works a desk of one of Apostra's own accounts.
+             */
+            kind: 'desk';
+            /**
+             * The desk's product-map key, such as commercial/france. Only in one of Apostra's own accounts, and set by a staff member's approval.
+             */
+            key: string;
+            id?: never;
+        };
+        /**
          * The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
          */
         parentProjectId?: string | null;
@@ -46978,6 +47002,8 @@ export type SaveMissionRequestId = string;
 
 export type SaveMissionRequestSessionId = string;
 
+export type SaveMissionRequestSpaceId = string;
+
 export type SaveMissionResponse = SaveMissionResponses[keyof SaveMissionResponses];
 
 export type SaveMissionResponses = {
@@ -47150,6 +47176,29 @@ export type SaveMissionSuccessObject = {
          * The advertiser's name, read-only. Null when you cannot read the advertiser.
          */
         name: string | null;
+    } | null;
+    space: {
+        kind: 'advertiser';
+        /**
+         * The advertiser id; equals the Project's advertiserId.
+         */
+        id: string;
+        /**
+         * The advertiser's name, read-only. Null when you cannot read the advertiser.
+         */
+        name: string | null;
+        key?: never;
+    } | {
+        kind: 'desk';
+        /**
+         * The desk's product-map key, such as commercial/france.
+         */
+        key: string;
+        /**
+         * The desk's name, read-only.
+         */
+        name: string;
+        id?: never;
     } | null;
     parentProject: {
         id: string;
@@ -48115,6 +48164,29 @@ export type SaveMissionSuccessProject = {
          * The advertiser's name, read-only. Null when you cannot read the advertiser.
          */
         name: string | null;
+    } | null;
+    space: {
+        kind: 'advertiser';
+        /**
+         * The advertiser id; equals the Project's advertiserId.
+         */
+        id: string;
+        /**
+         * The advertiser's name, read-only. Null when you cannot read the advertiser.
+         */
+        name: string | null;
+        key?: never;
+    } | {
+        kind: 'desk';
+        /**
+         * The desk's product-map key, such as commercial/france.
+         */
+        key: string;
+        /**
+         * The desk's name, read-only.
+         */
+        name: string;
+        id?: never;
     } | null;
     parentProject: {
         id: string;
@@ -50387,6 +50459,30 @@ export type SaveProjectData = {
          * The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.
          */
         advertiserId?: SaveMissionRequestAdvertiserId;
+        /**
+         * Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
+         */
+        space?: {
+            /**
+             * The Project is for an advertiser.
+             */
+            kind: 'advertiser';
+            /**
+             * The advertiser; the same as sending advertiserId.
+             */
+            id: SaveMissionRequestSpaceId;
+            key?: never;
+        } | {
+            /**
+             * The Project works a desk of one of Apostra's own accounts.
+             */
+            kind: 'desk';
+            /**
+             * The desk's product-map key, such as commercial/france. Only in one of Apostra's own accounts, and set by a staff member's approval.
+             */
+            key: string;
+            id?: never;
+        };
         /**
          * The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
          */

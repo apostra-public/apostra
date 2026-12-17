@@ -76811,6 +76811,42 @@ paths:
                     on an empty account-level Project. Then fixed.
                   $ref: '#/components/schemas/save_mission_request_AdvertiserId'
                   type: string
+                space:
+                  description: >-
+                    Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as
+                    advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of
+                    Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
+                  oneOf:
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: advertiser
+                          description: The Project is for an advertiser.
+                        id:
+                          description: The advertiser; the same as sending advertiserId.
+                          $ref: '#/components/schemas/save_mission_request_SpaceId'
+                      required:
+                        - kind
+                        - id
+                      additionalProperties: false
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: desk
+                          description: The Project works a desk of one of Apostra's own accounts.
+                        key:
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          description: >-
+                            The desk's product-map key, such as commercial/france. Only in one of Apostra's own
+                            accounts, and set by a staff member's approval.
+                      required:
+                        - kind
+                        - key
+                      additionalProperties: false
                 parentProjectId:
                   description: >-
                     The Project this one is part of: another Project of the same organisation that you can read, and not
@@ -121599,6 +121635,42 @@ paths:
                     on an empty account-level Project. Then fixed.
                   $ref: '#/components/schemas/save_mission_request_AdvertiserId'
                   type: string
+                space:
+                  description: >-
+                    Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as
+                    advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of
+                    Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
+                  oneOf:
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: advertiser
+                          description: The Project is for an advertiser.
+                        id:
+                          description: The advertiser; the same as sending advertiserId.
+                          $ref: '#/components/schemas/save_mission_request_SpaceId'
+                      required:
+                        - kind
+                        - id
+                      additionalProperties: false
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: desk
+                          description: The Project works a desk of one of Apostra's own accounts.
+                        key:
+                          type: string
+                          minLength: 1
+                          maxLength: 200
+                          description: >-
+                            The desk's product-map key, such as commercial/france. Only in one of Apostra's own
+                            accounts, and set by a staff member's approval.
+                      required:
+                        - kind
+                        - key
+                      additionalProperties: false
                 parentProjectId:
                   description: >-
                     The Project this one is part of: another Project of the same organisation that you can read, and not
@@ -163900,6 +163972,10 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_mission_request_SpaceId:
+      type: string
+      minLength: 1
+      maxLength: 512
     save_mission_request_SessionId:
       type: string
       minLength: 1
@@ -164259,6 +164335,45 @@ components:
                 - id
                 - name
               additionalProperties: false
+            - type: 'null'
+        space:
+          default: null
+          anyOf:
+            - oneOf:
+                - type: object
+                  properties:
+                    kind:
+                      type: string
+                      const: advertiser
+                    id:
+                      type: string
+                      description: The advertiser id; equals the Project's advertiserId.
+                    name:
+                      anyOf:
+                        - type: string
+                        - type: 'null'
+                      description: The advertiser's name, read-only. Null when you cannot read the advertiser.
+                  required:
+                    - kind
+                    - id
+                    - name
+                  additionalProperties: false
+                - type: object
+                  properties:
+                    kind:
+                      type: string
+                      const: desk
+                    key:
+                      type: string
+                      description: The desk's product-map key, such as commercial/france.
+                    name:
+                      type: string
+                      description: The desk's name, read-only.
+                  required:
+                    - kind
+                    - key
+                    - name
+                  additionalProperties: false
             - type: 'null'
         parentProject:
           default: null
@@ -165295,6 +165410,7 @@ components:
         - createdBy
         - advertiserId
         - advertiser
+        - space
         - parentProject
         - sessionId
         - sourceSessionId
@@ -165366,6 +165482,45 @@ components:
                 - id
                 - name
               additionalProperties: false
+            - type: 'null'
+        space:
+          default: null
+          anyOf:
+            - oneOf:
+                - type: object
+                  properties:
+                    kind:
+                      type: string
+                      const: advertiser
+                    id:
+                      type: string
+                      description: The advertiser id; equals the Project's advertiserId.
+                    name:
+                      anyOf:
+                        - type: string
+                        - type: 'null'
+                      description: The advertiser's name, read-only. Null when you cannot read the advertiser.
+                  required:
+                    - kind
+                    - id
+                    - name
+                  additionalProperties: false
+                - type: object
+                  properties:
+                    kind:
+                      type: string
+                      const: desk
+                    key:
+                      type: string
+                      description: The desk's product-map key, such as commercial/france.
+                    name:
+                      type: string
+                      description: The desk's name, read-only.
+                  required:
+                    - kind
+                    - key
+                    - name
+                  additionalProperties: false
             - type: 'null'
         parentProject:
           default: null
@@ -166402,6 +166557,7 @@ components:
         - createdBy
         - advertiserId
         - advertiser
+        - space
         - parentProject
         - sessionId
         - sourceSessionId
