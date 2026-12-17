@@ -1071,7 +1071,7 @@ export type GenerateVariantsSuccessGalleryVariants = Array<{
         detail?: string;
     };
     heldBack?: {
-        reason: 'person_resembles_named_person' | 'product_text_changed' | 'unrequested_text' | 'check_unavailable';
+        reason: 'person_resembles_named_person' | 'product_text_changed' | 'unrequested_text' | 'check_unavailable' | 'check_could_not_run';
         detail: string;
     };
 }>;
@@ -22066,7 +22066,7 @@ export type OpenVariantGallerySuccessGalleryVariants = Array<{
         detail?: string;
     };
     heldBack?: {
-        reason: 'person_resembles_named_person' | 'product_text_changed' | 'unrequested_text' | 'check_unavailable';
+        reason: 'person_resembles_named_person' | 'product_text_changed' | 'unrequested_text' | 'check_unavailable' | 'check_could_not_run';
         detail: string;
     };
 }>;
@@ -38214,7 +38214,7 @@ export type SaveCreativeSessionSuccessCreativeSessionGalleryVariants = Array<{
         detail?: string;
     };
     heldBack?: {
-        reason: 'person_resembles_named_person' | 'product_text_changed' | 'unrequested_text' | 'check_unavailable';
+        reason: 'person_resembles_named_person' | 'product_text_changed' | 'unrequested_text' | 'check_unavailable' | 'check_could_not_run';
         detail: string;
     };
 }>;
