@@ -47740,6 +47740,7 @@ export type SaveMissionSuccessObject = {
     };
     attention: Array<{
         kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'canvas_draft_waiting';
+        cause: 'bounds_approval_pending' | 'new_bounds_needed_dates_ended' | 'new_bounds_needed_restored' | 'new_bounds_needed_draft' | 'new_bounds_needed_draft_with_goal' | 'new_bounds_needed_draft_internal' | 'reapproval_needed' | 'resume_needed_stopped_by_person' | 'resume_needed_stopped_by_agent' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;
@@ -48728,6 +48729,7 @@ export type SaveMissionSuccessProject = {
     };
     attention: Array<{
         kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'canvas_draft_waiting';
+        cause: 'bounds_approval_pending' | 'new_bounds_needed_dates_ended' | 'new_bounds_needed_restored' | 'new_bounds_needed_draft' | 'new_bounds_needed_draft_with_goal' | 'new_bounds_needed_draft_internal' | 'reapproval_needed' | 'resume_needed_stopped_by_person' | 'resume_needed_stopped_by_agent' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'canvas_draft_waiting';
         blocking: boolean;
         reason: string;
         url: string | null;
