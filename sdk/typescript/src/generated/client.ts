@@ -843,14 +843,14 @@ export class Apostra extends Transport {
   /** Show a saved Creative Session’s variants (find via search/get kind creative_session). Not for generating new variants. Returns the data together with response headers and request ID. */
   openVariantGalleryWithResponse(input: OpenVariantGalleryInput, options?: RequestOptions): Promise<ResponseDetails<OpenVariantGalleryResult>> { return this.requestDetailed("open_variant_gallery", input, options) }
   /**
-   * Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an idempotencyKey; it can include constraints, product_changes or priceTargets.
+   * Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy apostra proposal is rebuilt at once. Only finalize guarantees terms.
    *
    * @example
    * await client.refineProposals(input, { idempotencyKey: 'stable-key' })
    */
   refineProposals(input: RefineProposalsInput, options: WriteRequestOptions): Promise<RefineProposalsResult> { return this.request("refine_proposals", input, options) }
 
-  /** Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an idempotencyKey; it can include constraints, product_changes or priceTargets. Returns the data together with response headers and request ID. */
+  /** Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy apostra proposal is rebuilt at once. Only finalize guarantees terms. Returns the data together with response headers and request ID. */
   refineProposalsWithResponse(input: RefineProposalsInput, options: WriteRequestOptions): Promise<ResponseDetails<RefineProposalsResult>> { return this.requestDetailed("refine_proposals", input, options) }
   /**
    * Rechecks a managed ad-server connection or an external agent with no-spend get_products and catalog refresh. Returns checks, open findings, evidence and readiness; changes no source configuration, creates no media buy. scope picks another probe.

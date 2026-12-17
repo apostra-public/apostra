@@ -349,11 +349,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.OpenVariantGalleryResult], self._request_with_response("open_variant_gallery", input, account_id=account_id, timeout=timeout))
 
     def refine_proposals(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefineProposalsResult:
-        "Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an idempotencyKey; it can include constraints, product_changes or priceTargets."
+        "Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy apostra proposal is rebuilt at once. Only finalize guarantees terms."
         return cast("models.RefineProposalsResult", self._request("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def refine_proposals_with_response(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.RefineProposalsResult]:
-        "Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an idempotencyKey; it can include constraints, product_changes or priceTargets. Returns the data together with response headers and request ID."
+        "Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy apostra proposal is rebuilt at once. Only finalize guarantees terms. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.RefineProposalsResult], self._request_with_response("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def refresh_inventory_source_health(self, input: models.RefreshInventorySourceHealthInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefreshInventorySourceHealthResult:
@@ -1166,11 +1166,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.OpenVariantGalleryResult], await self._request_with_response("open_variant_gallery", input, account_id=account_id, timeout=timeout))
 
     async def refine_proposals(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefineProposalsResult:
-        "Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an idempotencyKey; it can include constraints, product_changes or priceTargets."
+        "Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy apostra proposal is rebuilt at once. Only finalize guarantees terms."
         return cast("models.RefineProposalsResult", await self._request("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def refine_proposals_with_response(self, input: models.RefineProposalsInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.RefineProposalsResult]:
-        "Record a refinement, request a fresh RFP draft from the seller's current catalogue, or finalize. The old proposal and ask are hints; the old offer may be gone. Only finalize guarantees terms. Revise needs an idempotencyKey; it can include constraints, product_changes or priceTargets. Returns the data together with response headers and request ID."
+        "Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy apostra proposal is rebuilt at once. Only finalize guarantees terms. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.RefineProposalsResult], await self._request_with_response("refine_proposals", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def refresh_inventory_source_health(self, input: models.RefreshInventorySourceHealthInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.RefreshInventorySourceHealthResult:

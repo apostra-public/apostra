@@ -22157,6 +22157,34 @@ export type RefineProposalsData = {
             [key: string]: 'include' | 'omit';
         };
         /**
+         * AdCP criteria. targeting_overlay is the targeting for every product in the proposal.
+         */
+        criteria?: {
+            /**
+             * AdCP targeting_overlay for every product in the proposal: the object a proposal line's targeting_overlay and save_media_buy's targetingOverlay carry. Checked against the pinned AdCP schema.
+             */
+            targeting_overlay: {
+                [key: string]: unknown;
+            };
+        };
+        /**
+         * Only for a proposal built from the seller's off-the-shelf products: its complete new set of lines. Not with product_changes.
+         */
+        allocations?: Array<{
+            /**
+             * The seller product to include, as search returned its id.
+             */
+            product_id: string;
+            /**
+             * One of the product's pricing options. Left out, the cheapest listed option is used.
+             */
+            pricing_option_id?: string;
+            /**
+             * This product's share of the money, in the proposal's currency.
+             */
+            budget?: number;
+        }>;
+        /**
          * Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.
          */
         priceTargets?: {

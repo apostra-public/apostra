@@ -14326,12 +14326,24 @@ class RefineProposalsInput(TypedDict):
     '\n    AdCP proposal-wide constraints.\n    '
     product_changes: NotRequired[dict[str, Literal["include", "omit"]]]
     '\n    AdCP product changes keyed by product ID.\n    '
+    criteria: NotRequired[RefineProposalsInputCriteria]
+    '\n    AdCP criteria. targeting_overlay is the targeting for every product in the proposal.\n    '
+    allocations: NotRequired[list[RefineProposalsInputAllocationsItem]]
+    '\n    Only for a proposal built from the seller\'s off-the-shelf products: its complete new set of lines. Not with product_changes.\n    '
     priceTargets: NotRequired[dict[str, RefineProposalsInputPriceTargetsValue]]
     '\n    Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class RefineProposalsInputAllocationsItem(TypedDict):
+    product_id: str
+    '\n    The seller product to include, as search returned its id.\n    '
+    pricing_option_id: NotRequired[str]
+    '\n    One of the product\'s pricing options. Left out, the cheapest listed option is used.\n    '
+    budget: NotRequired[float]
+    '\n    This product\'s share of the money, in the proposal\'s currency.\n    '
 
 class RefineProposalsInputConstraints(TypedDict):
     total_budget: NotRequired[RefineProposalsInputConstraintsTotalBudget]
@@ -14363,6 +14375,10 @@ class RefineProposalsInputConstraintsTotalBudget(TypedDict):
     '\n    Maximum total budget.\n    '
     currency: str
     '\n    ISO 4217 budget currency.\n    '
+
+class RefineProposalsInputCriteria(TypedDict):
+    targeting_overlay: dict[str, JsonValue]
+    '\n    AdCP targeting_overlay for every product in the proposal: the object a proposal line\'s targeting_overlay and save_media_buy\'s targetingOverlay carry. Checked against the pinned AdCP schema.\n    '
 
 class RefineProposalsInputPriceTargetsValue(TypedDict):
     pricing_model: Literal["cpm", "vcpm", "cpc", "cpcv", "cpv", "cpp", "cpa", "revenue_share", "flat_rate", "time"]
