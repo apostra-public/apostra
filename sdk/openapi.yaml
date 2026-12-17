@@ -123341,6 +123341,7 @@ components:
                   - product_text_changed
                   - unrequested_text
                   - check_unavailable
+                  - check_could_not_run
               detail:
                 type: string
                 minLength: 1
@@ -142863,6 +142864,7 @@ components:
                   - product_text_changed
                   - unrequested_text
                   - check_unavailable
+                  - check_could_not_run
               detail:
                 type: string
                 minLength: 1
@@ -156307,6 +156309,7 @@ components:
                   - product_text_changed
                   - unrequested_text
                   - check_unavailable
+                  - check_could_not_run
               detail:
                 type: string
                 minLength: 1
