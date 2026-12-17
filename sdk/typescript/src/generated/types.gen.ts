@@ -25550,6 +25550,10 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStated = {
         name?: string;
     }>;
     /**
+     * The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with save_brand; null clears the whole stated layer.
+     */
+    avatar?: SaveAdvertiserRequestBrandAvatar;
+    /**
      * The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit's logo.
      */
     logos?: Array<SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo | SaveAdvertiserRequestAdvertiserBrandProfileStatedMark>;
@@ -25676,6 +25680,69 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceAttributesItem
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDontsItem = string;
 
 export type SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDosItem = string;
+
+export type SaveAdvertiserRequestBrandAvatar = {
+    /**
+     * Apostra holds it.
+     */
+    provider: 'apostra';
+    /**
+     * The avatar set, which fixes where its images are stored.
+     */
+    avatar_id: string;
+    settings: SaveAdvertiserRequestBrandAvatarSettings;
+};
+
+export type SaveAdvertiserRequestBrandAvatarImage = {
+    /**
+     * An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+     */
+    url: string;
+};
+
+/**
+ * How the avatar is drawn and spoken: its origin, expressions and voice.
+ */
+export type SaveAdvertiserRequestBrandAvatarSettings = {
+    /**
+     * Drawn by Apostra from a description or an image, or the image uploaded as it is.
+     */
+    origin: 'generated' | 'uploaded';
+    /**
+     * The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
+     */
+    expressions: {
+        /**
+         * The resting expression. Required.
+         */
+        neutral: SaveAdvertiserRequestBrandAvatarImage;
+        /**
+         * While a turn is running.
+         */
+        thinking?: SaveAdvertiserRequestBrandAvatarImage;
+        /**
+         * When something lands well.
+         */
+        pleased?: SaveAdvertiserRequestBrandAvatarImage;
+        /**
+         * When there is a problem to report.
+         */
+        concerned?: SaveAdvertiserRequestBrandAvatarImage;
+    };
+    /**
+     * The avatar's own spoken voice. With none, Talk mode's default voice is used.
+     */
+    voice?: {
+        /**
+         * Google Cloud Text-to-Speech.
+         */
+        provider: 'google';
+        /**
+         * A voice from the allowed list.
+         */
+        voice_id: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi';
+    };
+};
 
 export type SaveAdvertiserRequestBrandCountries = Array<string>;
 
@@ -28235,6 +28302,10 @@ export type SaveBrandRequestAdvertiserBrandProfileStated = {
         name?: string;
     }>;
     /**
+     * The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with save_brand; null clears the whole stated layer.
+     */
+    avatar?: SaveBrandRequestBrandAvatar;
+    /**
      * The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit's logo.
      */
     logos?: Array<SaveBrandRequestAdvertiserBrandProfileStatedLogo | SaveBrandRequestAdvertiserBrandProfileStatedMark>;
@@ -28361,6 +28432,69 @@ export type SaveBrandRequestAdvertiserBrandProfileStatedVoiceAttributesItem = st
 export type SaveBrandRequestAdvertiserBrandProfileStatedVoiceDontsItem = string;
 
 export type SaveBrandRequestAdvertiserBrandProfileStatedVoiceDosItem = string;
+
+export type SaveBrandRequestBrandAvatar = {
+    /**
+     * Apostra holds it.
+     */
+    provider: 'apostra';
+    /**
+     * The avatar set, which fixes where its images are stored.
+     */
+    avatar_id: string;
+    settings: SaveBrandRequestBrandAvatarSettings;
+};
+
+export type SaveBrandRequestBrandAvatarImage = {
+    /**
+     * An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+     */
+    url: string;
+};
+
+/**
+ * How the avatar is drawn and spoken: its origin, expressions and voice.
+ */
+export type SaveBrandRequestBrandAvatarSettings = {
+    /**
+     * Drawn by Apostra from a description or an image, or the image uploaded as it is.
+     */
+    origin: 'generated' | 'uploaded';
+    /**
+     * The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
+     */
+    expressions: {
+        /**
+         * The resting expression. Required.
+         */
+        neutral: SaveBrandRequestBrandAvatarImage;
+        /**
+         * While a turn is running.
+         */
+        thinking?: SaveBrandRequestBrandAvatarImage;
+        /**
+         * When something lands well.
+         */
+        pleased?: SaveBrandRequestBrandAvatarImage;
+        /**
+         * When there is a problem to report.
+         */
+        concerned?: SaveBrandRequestBrandAvatarImage;
+    };
+    /**
+     * The avatar's own spoken voice. With none, Talk mode's default voice is used.
+     */
+    voice?: {
+        /**
+         * Google Cloud Text-to-Speech.
+         */
+        provider: 'google';
+        /**
+         * A voice from the allowed list.
+         */
+        voice_id: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi';
+    };
+};
 
 export type SaveBrandResponse = SaveBrandResponses[keyof SaveBrandResponses];
 

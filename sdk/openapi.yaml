@@ -144706,6 +144706,11 @@ components:
             required:
               - platform
             additionalProperties: false
+        avatar:
+          description: >-
+            The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with
+            save_brand; null clears the whole stated layer.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatar'
         logos:
           description: >-
             The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first
@@ -144770,6 +144775,115 @@ components:
           maxLength: 300
       required:
         - use
+      additionalProperties: false
+    save_advertiser_request_BrandAvatar:
+      type: object
+      properties:
+        provider:
+          type: string
+          const: apostra
+          description: Apostra holds it.
+        avatar_id:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9-]{5,63}$
+          description: The avatar set, which fixes where its images are stored.
+        settings:
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarSettings'
+      required:
+        - provider
+        - avatar_id
+        - settings
+      additionalProperties: false
+    save_advertiser_request_BrandAvatarSettings:
+      type: object
+      properties:
+        origin:
+          type: string
+          enum:
+            - generated
+            - uploaded
+          description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
+        expressions:
+          type: object
+          properties:
+            neutral:
+              description: The resting expression. Required.
+              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
+            thinking:
+              description: While a turn is running.
+              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
+            pleased:
+              description: When something lands well.
+              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
+            concerned:
+              description: When there is a problem to report.
+              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
+          required:
+            - neutral
+          additionalProperties: false
+          description: The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
+        voice:
+          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
+          type: object
+          properties:
+            provider:
+              type: string
+              const: google
+              description: Google Cloud Text-to-Speech.
+            voice_id:
+              type: string
+              enum:
+                - Achernar
+                - Achird
+                - Algenib
+                - Algieba
+                - Alnilam
+                - Aoede
+                - Autonoe
+                - Callirrhoe
+                - Charon
+                - Despina
+                - Enceladus
+                - Erinome
+                - Fenrir
+                - Gacrux
+                - Iapetus
+                - Kore
+                - Laomedeia
+                - Leda
+                - Orus
+                - Puck
+                - Pulcherrima
+                - Rasalgethi
+                - Sadachbia
+                - Sadaltager
+                - Schedar
+                - Sulafat
+                - Umbriel
+                - Vindemiatrix
+                - Zephyr
+                - Zubenelgenubi
+              description: A voice from the allowed list.
+              example: Laomedeia
+          required:
+            - provider
+            - voice_id
+          additionalProperties: false
+      required:
+        - origin
+        - expressions
+      additionalProperties: false
+      description: 'How the avatar is drawn and spoken: its origin, expressions and voice.'
+    save_advertiser_request_BrandAvatarImage:
+      type: object
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          format: uri
+          description: An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+      required:
+        - url
       additionalProperties: false
     save_advertiser_request_AdvertiserBrandProfileStatedLogo:
       type: object
@@ -146831,6 +146945,115 @@ components:
       required:
         - use
       additionalProperties: false
+    save_brand_request_BrandAvatar:
+      type: object
+      properties:
+        provider:
+          type: string
+          const: apostra
+          description: Apostra holds it.
+        avatar_id:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9-]{5,63}$
+          description: The avatar set, which fixes where its images are stored.
+        settings:
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarSettings'
+      required:
+        - provider
+        - avatar_id
+        - settings
+      additionalProperties: false
+    save_brand_request_BrandAvatarSettings:
+      type: object
+      properties:
+        origin:
+          type: string
+          enum:
+            - generated
+            - uploaded
+          description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
+        expressions:
+          type: object
+          properties:
+            neutral:
+              description: The resting expression. Required.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+            thinking:
+              description: While a turn is running.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+            pleased:
+              description: When something lands well.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+            concerned:
+              description: When there is a problem to report.
+              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
+          required:
+            - neutral
+          additionalProperties: false
+          description: The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.
+        voice:
+          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
+          type: object
+          properties:
+            provider:
+              type: string
+              const: google
+              description: Google Cloud Text-to-Speech.
+            voice_id:
+              type: string
+              enum:
+                - Achernar
+                - Achird
+                - Algenib
+                - Algieba
+                - Alnilam
+                - Aoede
+                - Autonoe
+                - Callirrhoe
+                - Charon
+                - Despina
+                - Enceladus
+                - Erinome
+                - Fenrir
+                - Gacrux
+                - Iapetus
+                - Kore
+                - Laomedeia
+                - Leda
+                - Orus
+                - Puck
+                - Pulcherrima
+                - Rasalgethi
+                - Sadachbia
+                - Sadaltager
+                - Schedar
+                - Sulafat
+                - Umbriel
+                - Vindemiatrix
+                - Zephyr
+                - Zubenelgenubi
+              description: A voice from the allowed list.
+              example: Laomedeia
+          required:
+            - provider
+            - voice_id
+          additionalProperties: false
+      required:
+        - origin
+        - expressions
+      additionalProperties: false
+      description: 'How the avatar is drawn and spoken: its origin, expressions and voice.'
+    save_brand_request_BrandAvatarImage:
+      type: object
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          format: uri
+          description: An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+      required:
+        - url
+      additionalProperties: false
     save_brand_request_AdvertiserBrandProfileStatedLogo:
       type: object
       properties:
@@ -147461,6 +147684,11 @@ components:
             required:
               - platform
             additionalProperties: false
+        avatar:
+          description: >-
+            The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with
+            save_brand; null clears the whole stated layer.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatar'
         logos:
           description: >-
             The brand's logos: Library images by id, and at most one square mark by url with variant icon. The first
