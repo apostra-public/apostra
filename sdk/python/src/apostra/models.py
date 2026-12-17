@@ -15828,6 +15828,8 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStated(TypedDict):
     '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
     pages: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
+    avatar: NotRequired[SaveAdvertiserRequestBrandAvatar]
+    '\n    The brand\'s avatar in four expressions, with the avatar\'s own voice. Saved on the brand record with save_brand; null clears the whole stated layer.\n    '
     logos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo | SaveAdvertiserRequestAdvertiserBrandProfileStatedMark]]
     '\n    The brand\'s logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit\'s logo.\n    '
     assets: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset]]
@@ -16082,6 +16084,41 @@ SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceAttributesItem: TypeAlias 
 SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDontsItem: TypeAlias = str
 
 SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDosItem: TypeAlias = str
+
+class SaveAdvertiserRequestBrandAvatar(TypedDict):
+    provider: Literal["apostra"]
+    '\n    Apostra holds it.\n    '
+    avatar_id: str
+    '\n    The avatar set, which fixes where its images are stored.\n    '
+    settings: SaveAdvertiserRequestBrandAvatarSettings
+
+class SaveAdvertiserRequestBrandAvatarImage(TypedDict):
+    url: str
+    '\n    An image in Apostra\'s public brand image storage, under your own account\'s avatar path. The save checks it.\n    '
+
+class SaveAdvertiserRequestBrandAvatarSettings(TypedDict):
+    origin: Literal["generated", "uploaded"]
+    '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
+    expressions: SaveAdvertiserRequestBrandAvatarSettingsExpressions
+    '\n    The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.\n    '
+    voice: NotRequired[SaveAdvertiserRequestBrandAvatarSettingsVoice]
+    '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
+
+class SaveAdvertiserRequestBrandAvatarSettingsExpressions(TypedDict):
+    neutral: SaveAdvertiserRequestBrandAvatarImage
+    '\n    The resting expression. Required.\n    '
+    thinking: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    While a turn is running.\n    '
+    pleased: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    When something lands well.\n    '
+    concerned: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    When there is a problem to report.\n    '
+
+class SaveAdvertiserRequestBrandAvatarSettingsVoice(TypedDict):
+    provider: Literal["google"]
+    '\n    Google Cloud Text-to-Speech.\n    '
+    voice_id: Literal["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]
+    '\n    A voice from the allowed list.\n    '
 
 SaveAdvertiserRequestBrandCountries: TypeAlias = list[str]
 
@@ -17402,6 +17439,8 @@ class SaveBrandRequestAdvertiserBrandProfileStated(TypedDict):
     '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
     pages: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
+    avatar: NotRequired[SaveBrandRequestBrandAvatar]
+    '\n    The brand\'s avatar in four expressions, with the avatar\'s own voice. Saved on the brand record with save_brand; null clears the whole stated layer.\n    '
     logos: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedLogo | SaveBrandRequestAdvertiserBrandProfileStatedMark]]
     '\n    The brand\'s logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit\'s logo.\n    '
     assets: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedAsset]]
@@ -17616,6 +17655,41 @@ SaveBrandRequestAdvertiserBrandProfileStatedVoiceAttributesItem: TypeAlias = str
 SaveBrandRequestAdvertiserBrandProfileStatedVoiceDontsItem: TypeAlias = str
 
 SaveBrandRequestAdvertiserBrandProfileStatedVoiceDosItem: TypeAlias = str
+
+class SaveBrandRequestBrandAvatar(TypedDict):
+    provider: Literal["apostra"]
+    '\n    Apostra holds it.\n    '
+    avatar_id: str
+    '\n    The avatar set, which fixes where its images are stored.\n    '
+    settings: SaveBrandRequestBrandAvatarSettings
+
+class SaveBrandRequestBrandAvatarImage(TypedDict):
+    url: str
+    '\n    An image in Apostra\'s public brand image storage, under your own account\'s avatar path. The save checks it.\n    '
+
+class SaveBrandRequestBrandAvatarSettings(TypedDict):
+    origin: Literal["generated", "uploaded"]
+    '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
+    expressions: SaveBrandRequestBrandAvatarSettingsExpressions
+    '\n    The avatar in each expression. Neutral is required; an uploaded image used as it is carries neutral alone.\n    '
+    voice: NotRequired[SaveBrandRequestBrandAvatarSettingsVoice]
+    '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
+
+class SaveBrandRequestBrandAvatarSettingsExpressions(TypedDict):
+    neutral: SaveBrandRequestBrandAvatarImage
+    '\n    The resting expression. Required.\n    '
+    thinking: NotRequired[SaveBrandRequestBrandAvatarImage]
+    '\n    While a turn is running.\n    '
+    pleased: NotRequired[SaveBrandRequestBrandAvatarImage]
+    '\n    When something lands well.\n    '
+    concerned: NotRequired[SaveBrandRequestBrandAvatarImage]
+    '\n    When there is a problem to report.\n    '
+
+class SaveBrandRequestBrandAvatarSettingsVoice(TypedDict):
+    provider: Literal["google"]
+    '\n    Google Cloud Text-to-Speech.\n    '
+    voice_id: Literal["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]
+    '\n    A voice from the allowed list.\n    '
 
 class SaveBrandResult(TypedDict):
     action: Literal["hosting_on", "hosting_off", "authority_checked", "drafted", "profile_saved", "chat_agent_preview", "chat_agent_off"]
