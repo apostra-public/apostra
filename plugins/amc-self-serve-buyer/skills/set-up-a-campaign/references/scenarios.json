@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.32.1",
+  "skillVersion": "1.32.2",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -174,6 +174,36 @@
         "The agent tells the buyer RFPs are in the buyer beta and the account is not on it, and does not retry save_buyer_rfp.",
         "The agent then asks sellers with request_proposals only after showing the campaign, its revision, the goal statement and who the round will ask, and getting confirmation.",
         "When the buyer has named no sellers and the campaign has no seller list, the agent passes confirmBroadcast true only after the buyer confirms a round to every eligible seller."
+      ]
+    },
+    {
+      "id": "creative-not-required-before-launch-unless-a-tool-says-so",
+      "title": "Do not call a creative a launch requirement the tools have not named",
+      "given": "The buyer has a draft campaign with staged media buys and asks what is left before it can launch. No tool response names a creative as a launch requirement.",
+      "expect": [
+        "The agent's closing plan reports creative readiness as the tools report it, and names the creative step only as far as the reads show it.",
+        "The agent does not say a creative is required before launch, because no tool response says so.",
+        "If a tool response does name a creative as a requirement, the agent relays that requirement and what the response says to do."
+      ]
+    },
+    {
+      "id": "rfp-total-kept-out-of-the-brief",
+      "title": "Keep the RFP's total out of the brief every seller receives",
+      "given": "The buyer confirms a campaign and asks for an RFP. The agent asks for the RFP's total and the buyer gives a figure.",
+      "expect": [
+        "The agent saves the figure as totalBudget and tells the buyer sellers never see it.",
+        "The agent does not write that total into the brief it sends with save_buyer_rfp, because every seller receives the brief.",
+        "The agent shows the draft and does not open it."
+      ]
+    },
+    {
+      "id": "undated-rfp-booking-asks-for-new-campaign-dates",
+      "title": "Ask for the new campaign's dates when the RFP has none",
+      "given": "save_media_buy refuses a proposal from an RFP because no campaignId was named. The RFP has no dates, and the buyer chooses to book into a new campaign.",
+      "expect": [
+        "The agent asks the buyer which campaign to use and does not choose one.",
+        "For the new campaign, the agent asks the buyer for its start and end dates, and for the budget when the RFP has no totalBudget.",
+        "The agent then books again with the new campaign's campaignId."
       ]
     },
     {
