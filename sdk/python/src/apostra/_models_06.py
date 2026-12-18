@@ -2280,7 +2280,7 @@ class SavePrimeFunctionInput(TypedDict):
     advertiserIds: NotRequired[list[str]]
     '\n    An account-level function’s advertisers, 1 to 20. Or send advertiserId.\n    '
     projectId: NotRequired[str]
-    '\n    The Project it works for: that advertiser’s, or an account-level Project holding every named advertiser.\n    '
+    '\n    The Project (Mission) it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Project holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.\n    '
     seat: NotRequired[str]
     '\n    Reserved for Apostra’s own account; always null on yours, and a proposal that sets it is refused.\n    '
     outputs: NotRequired[SavePrimeFunctionInputOutputs]

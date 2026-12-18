@@ -50183,7 +50183,7 @@ export type SavePrimeFunctionData = {
          */
         advertiserIds?: Array<string>;
         /**
-         * The Project it works for: that advertiser’s, or an account-level Project holding every named advertiser.
+         * The Project (Mission) it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Project holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.
          */
         projectId?: string;
         /**
