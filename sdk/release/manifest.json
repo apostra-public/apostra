@@ -2604,7 +2604,6 @@
       "OpenVariantGallerySuccessGalleryVariantsItemPreview": "object",
       "RefineProposalsError": "other",
       "RefineProposalsInput": "object",
-      "RefineProposalsInputAllocationsItem": "object",
       "RefineProposalsInputConstraints": "object",
       "RefineProposalsInputConstraintsCpm": "object",
       "RefineProposalsInputConstraintsFlight": "closed-empty-object",

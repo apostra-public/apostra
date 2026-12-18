@@ -3300,14 +3300,6 @@ class OpenVariantGalleryResultGalleryKindCampaign(TypedDict):
 class OpenVariantGalleryResult(TypedDict):
     gallery: OpenVariantGalleryResultGalleryKindCampaign | OpenVariantGalleryResultGalleryKindAdvertiser
 
-class RefineProposalsInputAllocationsItem(TypedDict):
-    product_id: str
-    '\n    The seller product to include, as search returned its id.\n    '
-    pricing_option_id: NotRequired[str]
-    '\n    One of the product\'s pricing options. Left out, the cheapest listed option is used.\n    '
-    budget: NotRequired[float]
-    '\n    This product\'s share of the money, in the proposal\'s currency.\n    '
-
 class RefineProposalsInputConstraintsCpm(TypedDict):
     max: float
     '\n    Maximum CPM.\n    '
@@ -3372,8 +3364,6 @@ class RefineProposalsInput(TypedDict):
     '\n    AdCP product changes keyed by product ID.\n    '
     criteria: NotRequired[RefineProposalsInputCriteria]
     '\n    AdCP criteria. targeting_overlay is the targeting for every product in the proposal.\n    '
-    allocations: NotRequired[list[RefineProposalsInputAllocationsItem]]
-    '\n    Only for a proposal built from the seller\'s off-the-shelf products: its complete new set of lines. Not with product_changes.\n    '
     priceTargets: NotRequired[dict[str, RefineProposalsInputPriceTargetsValue]]
     '\n    Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.\n    '
     expectedAccountId: NotRequired[int | str]
