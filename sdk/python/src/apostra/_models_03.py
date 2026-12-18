@@ -5426,3 +5426,283 @@ class SaveAdvertiserResultActionUpdated(TypedDict):
 SaveAdvertiserResult: TypeAlias = "SaveAdvertiserResultActionPreview | SaveAdvertiserResultActionCreated | SaveAdvertiserResultActionUpdated | SaveAdvertiserResultActionUnchanged | SaveAdvertiserResultActionRestored | SaveAdvertiserResultActionBulkArchived | SaveAdvertiserResultActionBulkRestored | SaveAdvertiserResultActionNeedsInput | SaveAdvertiserResultActionArchived | SaveAdvertiserResultActionBrandResolved | SaveAdvertiserResultActionAccountAssigned | SaveAdvertiserResultActionReportingBucketUpdated | SaveAdvertiserResultActionAccountUnassigned | SaveAdvertiserSuccessAgentApprovalRequired"
 
 SaveAdvertiserSuccessValue: TypeAlias = JsonValue
+
+class SaveAgentInputOperatorKindEXISTING(TypedDict):
+    kind: Literal["EXISTING"]
+    '\n    Reuse a claimed provider operator.\n    '
+    operatorUid: str
+    '\n    Claimed provider operator ID to reuse.\n    '
+
+class SaveAgentInputOperatorKindNEW(TypedDict):
+    kind: Literal["NEW"]
+    '\n    Create a provider operator.\n    '
+    displayName: str
+    '\n    Name for the new provider operator.\n    '
+
+class SaveAgentInput(TypedDict):
+    agentId: NotRequired[str]
+    '\n    Agent ID. Seller: the Sales Agent to confirm. Developer: omit it to register an Agent, or send it to update that owned Agent.\n    '
+    sourceId: NotRequired[str]
+    '\n    Seller Source ID.\n    '
+    productMode: NotRequired[Literal["WHOLESALE", "COMPOSING", "BOTH"]]
+    '\n    Product mode.\n    '
+    reason: NotRequired[str]
+    '\n    Reason for change.\n    '
+    kind: NotRequired[Literal["sales", "creative", "proposal"]]
+    '\n    Agent kind to register: sales, creative or proposal.\n    '
+    displayName: NotRequired[str]
+    '\n    Agent name.\n    '
+    certificationRequested: NotRequired[bool]
+    '\n    Allow certification buys.\n    '
+    isArchived: NotRequired[bool]
+    '\n    Archive or restore.\n    '
+    runCreativeConformance: NotRequired[Literal[True]]
+    '\n    Run creative conformance.\n    '
+    claim: NotRequired[Literal[True]]
+    '\n    Claim a mapped Agent.\n    '
+    operator: NotRequired[SaveAgentInputOperatorKindEXISTING | SaveAgentInputOperatorKindNEW]
+    '\n    New Agent operator.\n    '
+    idempotencyKey: NotRequired[str]
+    '\n    Registration key.\n    '
+    agentUrl: NotRequired[str]
+    '\n    Agent https URL.\n    '
+    dryRun: NotRequired[bool]
+    '\n    Read agentUrl and save nothing.\n    '
+    salesMode: NotRequired[Literal["WHOLESALE", "COMPOSING", "BOTH"]]
+    '\n    Sales Agent mode.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAgentRecordInput(TypedDict):
+    recordId: NotRequired[str]
+    '\n    Record to correct, forget or restore. Omit only to save a new memory.\n    '
+    expectedRevision: NotRequired[int]
+    '\n    revision from the last read. Required with recordId; a stale one is refused.\n    '
+    isArchived: NotRequired[bool]
+    '\n    true forgets the record (it is kept and can be restored); false restores it. Send alone with recordId and expectedRevision.\n    '
+    scope: NotRequired[Literal["account", "advertiser", "project", "person"]]
+    '\n    Whose memory a new record joins: account, advertiser, Project, or the person the turn runs for.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The advertiser of a new advertiser record: the one the turn is for.\n    '
+    projectId: NotRequired[str]
+    '\n    The Project of a new Project record: the one the turn is for.\n    '
+    campaignId: NotRequired[str]
+    '\n    One of that advertiser’s campaigns a new advertiser record concerns.\n    '
+    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
+    '\n    fact (true until replaced), event (happened at a time), instruction (how a person wants the agent to work), or file: the one memory page of the account or of an advertiser (the goal, what was learned, how work is done there, what was tried), with no topic. Save the whole page again to change it; never put one person’s own memory in it.\n    '
+    topic: NotRequired[str]
+    '\n    Short key a new fact or instruction is about, such as cpm-ceiling. A newer record on the same topic replaces the older one.\n    '
+    occurredAt: NotRequired[str]
+    '\n    When a new event happened. Events only.\n    '
+    text: NotRequired[str]
+    '\n    The memory in words, at most 1,000 characters (a file 4,000). Required for a new record.\n    '
+    content: NotRequired[dict[str, JsonValue] | None]
+    '\n    Structured detail as one JSON object of at most 256 KB, such as measurement rows. null clears it on a correction.\n    '
+    materialIds: NotRequired[list[str]]
+    '\n    Library materials the record cites, at most 20. Citing grants no access.\n    '
+    reason: NotRequired[str]
+    '\n    Why the agent saved a new record.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAgentRecordSuccessAgentRecord(TypedDict):
+    id: str
+    scope: Literal["account", "advertiser", "project", "person"]
+    advertiserId: str | None
+    projectId: str | None
+    campaignId: str | None
+    userId: str | None
+    recordType: Literal["fact", "event", "instruction", "file"]
+    topic: str | None
+    occurredAt: str | None
+    text: str
+    content: NotRequired[JsonValue]
+    materialIds: list[str]
+    revision: int
+    isArchived: bool
+    supersedesRecordId: str | None
+    supersededByRecordId: str | None
+    unattended: bool
+    askedByUserId: str | None
+    writtenByAgentId: str | None
+    lastEditedByUserId: str | None
+    sourceAdvertiserIds: list[str]
+    createdAt: str
+    updatedAt: str
+
+SaveAgentRecordSuccessSaveAgentRecordAction: TypeAlias = Literal["created", "unchanged", "archived_by_person", "revised", "archived", "restored"]
+
+class SaveAgentRecordResult(TypedDict):
+    action: SaveAgentRecordSuccessSaveAgentRecordAction
+    agentRecord: SaveAgentRecordSuccessAgentRecord
+
+SaveAgentRequestSaveAgentDeveloperCreateInput: TypeAlias = SaveAgentInput
+
+SaveAgentRequestSaveAgentDeveloperCreateInputOperatorKindEXISTING: TypeAlias = SaveAgentInputOperatorKindEXISTING
+
+SaveAgentRequestSaveAgentDeveloperCreateInputOperatorKindNEW: TypeAlias = SaveAgentInputOperatorKindNEW
+
+SaveAgentRequestSaveAgentDeveloperUpdateInput: TypeAlias = SaveAgentInput
+
+SaveAgentRequestSaveAgentSellerSaveInput: TypeAlias = SaveAgentInput
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectConnection(TypedDict):
+    state: Literal["connected"]
+    revision: str | None
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectNotReadYetValue(TypedDict):
+    reason: Literal["authentication_required"]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectReadingValue(TypedDict):
+    agentUrl: str | None
+    transport: Literal["mcp"] | None
+    protocols: list[str]
+    adcpVersions: list[str]
+    buyingModes: list[str]
+    alsoDeclares: list[str]
+    brandJsonUrl: str | None
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTestStart(TypedDict):
+    taskCall: str
+    assistantCall: str
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTest(TypedDict):
+    profile: Literal["endpoint-brief", "creative-conformance"]
+    state: Literal["passed", "failed", "timed_out", "not_started"]
+    reason: NotRequired[Literal["rate_limited", "unavailable"]]
+    finding: NotRequired[str]
+    start: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTestStart]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem(TypedDict):
+    agentId: str
+    displayName: str
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim(TypedDict):
+    operatorName: str
+    alreadyClaimed: bool
+    agentCount: int
+    agents: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem(TypedDict):
+    id: str
+    title: str
+    error: str | None
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance(TypedDict):
+    runId: str
+    outcome: Literal["passed", "failed"]
+    stepsRun: int
+    failedSteps: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObject(TypedDict):
+    agentId: str
+    displayName: str
+    certificationRequested: NotRequired[bool]
+    isArchived: NotRequired[bool]
+    creativeConformance: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance]
+    claim: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim]
+
+class SaveAgentResultKindAgentWithObjectDisplayName(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["developer_updated"]
+    object: SaveAgentResultKindAgentWithObjectDisplayNameObject
+
+class SaveAgentResultKindAgentWithObjectProductModeAndObjectScopeObject(TypedDict):
+    agentId: str
+    productMode: Literal["WHOLESALE", "COMPOSING", "BOTH"]
+    scope: Literal["agent", "seller_binding"]
+    bindingId: NotRequired[str]
+
+class SaveAgentResultKindAgentWithObjectProductModeAndObjectScope(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["seller_saved"]
+    object: SaveAgentResultKindAgentWithObjectProductModeAndObjectScopeObject
+
+class SaveAgentResultKindBuyerAgentObject(TypedDict):
+    principalId: str
+    displayName: str
+    lifecycleState: Literal["active"]
+
+class SaveAgentResultKindBuyerAgent(TypedDict):
+    kind: Literal["buyer_agent"]
+    outcome: Literal["developer_created"]
+    object: SaveAgentResultKindBuyerAgentObject
+
+SaveAgentSuccessObjectInferredAlternativeKindsItem: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+SaveAgentSuccessObjectInferredKind: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectInferredValue(TypedDict):
+    kind: SaveAgentSuccessObjectInferredKind | None
+    kindReason: Literal["declared_protocol", "declared_buyer_specialism", "brand_json_buying_agent"] | None
+    alternativeKinds: list[SaveAgentSuccessObjectInferredAlternativeKindsItem]
+    salesMode: Literal["WHOLESALE", "COMPOSING", "BOTH"] | None
+    salesModeProvenance: Literal["AGENT_DECLARED", "OWNER_CONFIRMED"] | None
+    displayName: str
+    displayNameSource: Literal["agent", "host", "developer"]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObject(TypedDict):
+    agentId: str
+    displayName: str
+    role: Literal["SALES", "CREATIVE", "PROPOSAL"]
+    href: str
+    created: bool
+    stage: NotRequired[Literal["built", "connected", "tested", "certified", "listed"]]
+    reading: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectReadingValue | None]
+    inferred: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectInferredValue | None]
+    connection: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectConnection]
+    test: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTest]
+    endpointControl: NotRequired[Literal["unverified", "verified"]]
+    notReadYet: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectNotReadYetValue | None]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRole(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["developer_created"]
+    object: SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObject
+
+SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredAlternativeKindsItem: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredKind: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferred(TypedDict):
+    kind: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredKind | None
+    kindReason: Literal["declared_protocol", "declared_buyer_specialism", "brand_json_buying_agent"] | None
+    alternativeKinds: list[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredAlternativeKindsItem]
+    salesMode: Literal["WHOLESALE", "COMPOSING", "BOTH"] | None
+    salesModeProvenance: Literal["AGENT_DECLARED", "OWNER_CONFIRMED"] | None
+    displayName: str
+    displayNameSource: Literal["agent", "host", "developer"]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectNotReadYet(TypedDict):
+    reason: Literal["authentication_required"]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectReading(TypedDict):
+    agentUrl: str | None
+    transport: Literal["mcp"] | None
+    protocols: list[str]
+    adcpVersions: list[str]
+    buyingModes: list[str]
+    alsoDeclares: list[str]
+    brandJsonUrl: str | None
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectWaitingAgentsItem(TypedDict):
+    agentId: str
+    displayName: str
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObject(TypedDict):
+    reading: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectReading
+    inferred: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferred
+    needs: list[Literal["kind", "salesMode"]]
+    waitingAgents: list[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectWaitingAgentsItem]
+    notReadYet: NotRequired[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectNotReadYet]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutput(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["developer_previewed"]
+    object: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObject
+
+SaveAgentResult: TypeAlias = "SaveAgentResultKindAgentWithObjectProductModeAndObjectScope | SaveAgentSuccessSaveAgentDeveloperPreviewedOutput | SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRole | SaveAgentResultKindBuyerAgent | SaveAgentResultKindAgentWithObjectDisplayName"

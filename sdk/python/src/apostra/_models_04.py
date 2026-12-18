@@ -6,286 +6,6 @@ from ._models_03 import (
     JsonValue,
 )
 
-class SaveAgentInputOperatorKindEXISTING(TypedDict):
-    kind: Literal["EXISTING"]
-    '\n    Reuse a claimed provider operator.\n    '
-    operatorUid: str
-    '\n    Claimed provider operator ID to reuse.\n    '
-
-class SaveAgentInputOperatorKindNEW(TypedDict):
-    kind: Literal["NEW"]
-    '\n    Create a provider operator.\n    '
-    displayName: str
-    '\n    Name for the new provider operator.\n    '
-
-class SaveAgentInput(TypedDict):
-    agentId: NotRequired[str]
-    '\n    Agent ID. Seller: the Sales Agent to confirm. Developer: omit it to register an Agent, or send it to update that owned Agent.\n    '
-    sourceId: NotRequired[str]
-    '\n    Seller Source ID.\n    '
-    productMode: NotRequired[Literal["WHOLESALE", "COMPOSING", "BOTH"]]
-    '\n    Product mode.\n    '
-    reason: NotRequired[str]
-    '\n    Reason for change.\n    '
-    kind: NotRequired[Literal["sales", "creative", "proposal"]]
-    '\n    Agent kind to register: sales, creative or proposal.\n    '
-    displayName: NotRequired[str]
-    '\n    Agent name.\n    '
-    certificationRequested: NotRequired[bool]
-    '\n    Allow certification buys.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Archive or restore.\n    '
-    runCreativeConformance: NotRequired[Literal[True]]
-    '\n    Run creative conformance.\n    '
-    claim: NotRequired[Literal[True]]
-    '\n    Claim a mapped Agent.\n    '
-    operator: NotRequired[SaveAgentInputOperatorKindEXISTING | SaveAgentInputOperatorKindNEW]
-    '\n    New Agent operator.\n    '
-    idempotencyKey: NotRequired[str]
-    '\n    Registration key.\n    '
-    agentUrl: NotRequired[str]
-    '\n    Agent https URL.\n    '
-    dryRun: NotRequired[bool]
-    '\n    Read agentUrl and save nothing.\n    '
-    salesMode: NotRequired[Literal["WHOLESALE", "COMPOSING", "BOTH"]]
-    '\n    Sales Agent mode.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveAgentRecordInput(TypedDict):
-    recordId: NotRequired[str]
-    '\n    Record to correct, forget or restore. Omit only to save a new memory.\n    '
-    expectedRevision: NotRequired[int]
-    '\n    revision from the last read. Required with recordId; a stale one is refused.\n    '
-    isArchived: NotRequired[bool]
-    '\n    true forgets the record (it is kept and can be restored); false restores it. Send alone with recordId and expectedRevision.\n    '
-    scope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    Whose memory a new record joins: account, advertiser, Project, or the person the turn runs for.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The advertiser of a new advertiser record: the one the turn is for.\n    '
-    projectId: NotRequired[str]
-    '\n    The Project of a new Project record: the one the turn is for.\n    '
-    campaignId: NotRequired[str]
-    '\n    One of that advertiser’s campaigns a new advertiser record concerns.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    fact (true until replaced), event (happened at a time), instruction (how a person wants the agent to work), or file: the one memory page of the account or of an advertiser (the goal, what was learned, how work is done there, what was tried), with no topic. Save the whole page again to change it; never put one person’s own memory in it.\n    '
-    topic: NotRequired[str]
-    '\n    Short key a new fact or instruction is about, such as cpm-ceiling. A newer record on the same topic replaces the older one.\n    '
-    occurredAt: NotRequired[str]
-    '\n    When a new event happened. Events only.\n    '
-    text: NotRequired[str]
-    '\n    The memory in words, at most 1,000 characters (a file 4,000). Required for a new record.\n    '
-    content: NotRequired[dict[str, JsonValue] | None]
-    '\n    Structured detail as one JSON object of at most 256 KB, such as measurement rows. null clears it on a correction.\n    '
-    materialIds: NotRequired[list[str]]
-    '\n    Library materials the record cites, at most 20. Citing grants no access.\n    '
-    reason: NotRequired[str]
-    '\n    Why the agent saved a new record.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveAgentRecordSuccessAgentRecord(TypedDict):
-    id: str
-    scope: Literal["account", "advertiser", "project", "person"]
-    advertiserId: str | None
-    projectId: str | None
-    campaignId: str | None
-    userId: str | None
-    recordType: Literal["fact", "event", "instruction", "file"]
-    topic: str | None
-    occurredAt: str | None
-    text: str
-    content: NotRequired[JsonValue]
-    materialIds: list[str]
-    revision: int
-    isArchived: bool
-    supersedesRecordId: str | None
-    supersededByRecordId: str | None
-    unattended: bool
-    askedByUserId: str | None
-    writtenByAgentId: str | None
-    lastEditedByUserId: str | None
-    sourceAdvertiserIds: list[str]
-    createdAt: str
-    updatedAt: str
-
-SaveAgentRecordSuccessSaveAgentRecordAction: TypeAlias = Literal["created", "unchanged", "archived_by_person", "revised", "archived", "restored"]
-
-class SaveAgentRecordResult(TypedDict):
-    action: SaveAgentRecordSuccessSaveAgentRecordAction
-    agentRecord: SaveAgentRecordSuccessAgentRecord
-
-SaveAgentRequestSaveAgentDeveloperCreateInput: TypeAlias = SaveAgentInput
-
-SaveAgentRequestSaveAgentDeveloperCreateInputOperatorKindEXISTING: TypeAlias = SaveAgentInputOperatorKindEXISTING
-
-SaveAgentRequestSaveAgentDeveloperCreateInputOperatorKindNEW: TypeAlias = SaveAgentInputOperatorKindNEW
-
-SaveAgentRequestSaveAgentDeveloperUpdateInput: TypeAlias = SaveAgentInput
-
-SaveAgentRequestSaveAgentSellerSaveInput: TypeAlias = SaveAgentInput
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectConnection(TypedDict):
-    state: Literal["connected"]
-    revision: str | None
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectNotReadYetValue(TypedDict):
-    reason: Literal["authentication_required"]
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectReadingValue(TypedDict):
-    agentUrl: str | None
-    transport: Literal["mcp"] | None
-    protocols: list[str]
-    adcpVersions: list[str]
-    buyingModes: list[str]
-    alsoDeclares: list[str]
-    brandJsonUrl: str | None
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTestStart(TypedDict):
-    taskCall: str
-    assistantCall: str
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTest(TypedDict):
-    profile: Literal["endpoint-brief", "creative-conformance"]
-    state: Literal["passed", "failed", "timed_out", "not_started"]
-    reason: NotRequired[Literal["rate_limited", "unavailable"]]
-    finding: NotRequired[str]
-    start: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTestStart]
-
-class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem(TypedDict):
-    agentId: str
-    displayName: str
-
-class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim(TypedDict):
-    operatorName: str
-    alreadyClaimed: bool
-    agentCount: int
-    agents: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem]
-
-class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem(TypedDict):
-    id: str
-    title: str
-    error: str | None
-
-class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance(TypedDict):
-    runId: str
-    outcome: Literal["passed", "failed"]
-    stepsRun: int
-    failedSteps: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem]
-
-class SaveAgentResultKindAgentWithObjectDisplayNameObject(TypedDict):
-    agentId: str
-    displayName: str
-    certificationRequested: NotRequired[bool]
-    isArchived: NotRequired[bool]
-    creativeConformance: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance]
-    claim: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim]
-
-class SaveAgentResultKindAgentWithObjectDisplayName(TypedDict):
-    kind: Literal["agent"]
-    outcome: Literal["developer_updated"]
-    object: SaveAgentResultKindAgentWithObjectDisplayNameObject
-
-class SaveAgentResultKindAgentWithObjectProductModeAndObjectScopeObject(TypedDict):
-    agentId: str
-    productMode: Literal["WHOLESALE", "COMPOSING", "BOTH"]
-    scope: Literal["agent", "seller_binding"]
-    bindingId: NotRequired[str]
-
-class SaveAgentResultKindAgentWithObjectProductModeAndObjectScope(TypedDict):
-    kind: Literal["agent"]
-    outcome: Literal["seller_saved"]
-    object: SaveAgentResultKindAgentWithObjectProductModeAndObjectScopeObject
-
-class SaveAgentResultKindBuyerAgentObject(TypedDict):
-    principalId: str
-    displayName: str
-    lifecycleState: Literal["active"]
-
-class SaveAgentResultKindBuyerAgent(TypedDict):
-    kind: Literal["buyer_agent"]
-    outcome: Literal["developer_created"]
-    object: SaveAgentResultKindBuyerAgentObject
-
-SaveAgentSuccessObjectInferredAlternativeKindsItem: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
-
-SaveAgentSuccessObjectInferredKind: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectInferredValue(TypedDict):
-    kind: SaveAgentSuccessObjectInferredKind | None
-    kindReason: Literal["declared_protocol", "declared_buyer_specialism", "brand_json_buying_agent"] | None
-    alternativeKinds: list[SaveAgentSuccessObjectInferredAlternativeKindsItem]
-    salesMode: Literal["WHOLESALE", "COMPOSING", "BOTH"] | None
-    salesModeProvenance: Literal["AGENT_DECLARED", "OWNER_CONFIRMED"] | None
-    displayName: str
-    displayNameSource: Literal["agent", "host", "developer"]
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObject(TypedDict):
-    agentId: str
-    displayName: str
-    role: Literal["SALES", "CREATIVE", "PROPOSAL"]
-    href: str
-    created: bool
-    stage: NotRequired[Literal["built", "connected", "tested", "certified", "listed"]]
-    reading: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectReadingValue | None]
-    inferred: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectInferredValue | None]
-    connection: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectConnection]
-    test: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTest]
-    endpointControl: NotRequired[Literal["unverified", "verified"]]
-    notReadYet: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectNotReadYetValue | None]
-
-class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRole(TypedDict):
-    kind: Literal["agent"]
-    outcome: Literal["developer_created"]
-    object: SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObject
-
-SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredAlternativeKindsItem: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
-
-SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredKind: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
-
-class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferred(TypedDict):
-    kind: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredKind | None
-    kindReason: Literal["declared_protocol", "declared_buyer_specialism", "brand_json_buying_agent"] | None
-    alternativeKinds: list[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredAlternativeKindsItem]
-    salesMode: Literal["WHOLESALE", "COMPOSING", "BOTH"] | None
-    salesModeProvenance: Literal["AGENT_DECLARED", "OWNER_CONFIRMED"] | None
-    displayName: str
-    displayNameSource: Literal["agent", "host", "developer"]
-
-class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectNotReadYet(TypedDict):
-    reason: Literal["authentication_required"]
-
-class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectReading(TypedDict):
-    agentUrl: str | None
-    transport: Literal["mcp"] | None
-    protocols: list[str]
-    adcpVersions: list[str]
-    buyingModes: list[str]
-    alsoDeclares: list[str]
-    brandJsonUrl: str | None
-
-class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectWaitingAgentsItem(TypedDict):
-    agentId: str
-    displayName: str
-
-class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObject(TypedDict):
-    reading: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectReading
-    inferred: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferred
-    needs: list[Literal["kind", "salesMode"]]
-    waitingAgents: list[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectWaitingAgentsItem]
-    notReadYet: NotRequired[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectNotReadYet]
-
-class SaveAgentSuccessSaveAgentDeveloperPreviewedOutput(TypedDict):
-    kind: Literal["agent"]
-    outcome: Literal["developer_previewed"]
-    object: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObject
-
-SaveAgentResult: TypeAlias = "SaveAgentResultKindAgentWithObjectProductModeAndObjectScope | SaveAgentSuccessSaveAgentDeveloperPreviewedOutput | SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRole | SaveAgentResultKindBuyerAgent | SaveAgentResultKindAgentWithObjectDisplayName"
-
 class SaveAskInputKindCreate(TypedDict):
     expectedAccountId: NotRequired[int | str]
     accountId: NotRequired[int | str]
@@ -5541,3 +5261,123 @@ class SaveConnectionResultActionBulkUpdated(TypedDict):
     '\n    Account requests that will send for all sellers; none sent yet. Progress: activation.accountReadiness on each seller.\n    '
 
 SaveConnectionResult: TypeAlias = "SaveConnectionResultActionAuthorizationRequired | SaveConnectionResultActionSelectionUpdated | SaveConnectionResultActionAdvertiserActivationUpdated | SaveConnectionResultActionBillingUpdated | SaveConnectionResultActionDirectBillingAccepted | SaveConnectionResultActionFeaturePolicyUpdated | SaveConnectionResultActionEnhancedReportingUpdated | SaveConnectionResultActionIdentitySelectionUpdated | SaveConnectionResultActionAccountsRefreshed | SaveConnectionResultActionAccountSelected | SaveConnectionResultActionAdvertiserMapped | SaveConnectionResultActionAdvertiserUnmapped | SaveConnectionResultActionCampaignSyncOwnerUpdated | SaveConnectionResultActionCampaignSyncOwnerUnchanged | SaveConnectionResultActionCampaignSyncRoutingUpdated | SaveConnectionResultActionCampaignSyncRoutingPreview | SaveConnectionResultActionOwnedLinkUpdated | SaveConnectionResultActionRemoved | SaveConnectionResultActionBulkUpdated"
+
+class SaveCoverageInputDeclarePropertiesItemIdentifiersItem(TypedDict):
+    type: str
+    '\n    Identifier kind, e.g. `domain`, `bundle_id`.\n    '
+    value: str
+    '\n    The identifier itself.\n    '
+
+class SaveCoverageInputRemovePropertiesItem(TypedDict):
+    domain: str
+    '\n    The publisher domain the property sits under.\n    '
+    property_key: str
+    '\n    Read it from `get`; never guess.\n    '
+
+SaveCoverageRequestAdd: TypeAlias = list[str]
+
+SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemExternalId: TypeAlias = str
+
+SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemInventorySourceId: TypeAlias = str
+
+SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemKey: TypeAlias = str
+
+SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemValue: TypeAlias = str
+
+class SaveCoverageInputDeclarePropertiesItemInventoryMappingsItem(TypedDict):
+    inventorySourceId: SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemInventorySourceId
+    '\n    The inventory source the target is in.\n    '
+    targetKind: Literal["ad_unit", "placement", "key_value"]
+    '\n    `ad_unit` and `placement` take externalId; `key_value` takes key and value.\n    '
+    externalId: NotRequired[SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemExternalId]
+    '\n    The ad unit or placement id in the ad server.\n    '
+    key: NotRequired[SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemKey]
+    '\n    Custom targeting key.\n    '
+    value: NotRequired[SaveCoverageRequestDeclarePropertiesItemInventoryMappingsItemValue]
+    '\n    Custom targeting value.\n    '
+    includeDescendants: NotRequired[bool]
+    '\n    Ad units only: also cover child units.\n    '
+
+class SaveCoverageInputDeclarePropertiesItem(TypedDict):
+    publisher_domain: str
+    '\n    A publisher domain already declared here.\n    '
+    property_id: NotRequired[str]
+    '\n    The publisher\'s property id; the best identity.\n    '
+    property_type: NotRequired[Literal["website", "mobile_app", "ctv_app", "desktop_app", "dooh", "podcast", "radio", "streaming_audio"]]
+    '\n    What kind of inventory this is.\n    '
+    name: NotRequired[str]
+    '\n    The property as the seller names it, e.g. `The Verge`.\n    '
+    identifiers: NotRequired[list[SaveCoverageInputDeclarePropertiesItemIdentifiersItem]]
+    '\n    Typed identifiers: site domain, app bundle id, store id.\n    '
+    tags: NotRequired[list[str]]
+    '\n    The publisher\'s property tags, when known.\n    '
+    inventoryMappings: NotRequired[list[SaveCoverageInputDeclarePropertiesItemInventoryMappingsItem]]
+    '\n    Admin only. All ad units, placements or key-values this property runs on, checked against the source\'s synced catalog. Omit to keep them; `[]` clears.\n    '
+
+SaveCoverageRequestRefresh: TypeAlias = list[str]
+
+SaveCoverageRequestRemove: TypeAlias = list[str]
+
+class SaveCoverageInput(TypedDict):
+    domains: NotRequired[list[str]]
+    '\n    All declared domains, as the read\'s `domains[].domain`. Omitted ones are removed; small edits use `add`/`remove`.\n    '
+    add: NotRequired[SaveCoverageRequestAdd]
+    '\n    Domains to declare, leaving others untouched. Max 20 edits per call, all fields combined.\n    '
+    remove: NotRequired[SaveCoverageRequestRemove]
+    '\n    Domains to un-declare. One we crawled reports a conflict, not a removal.\n    '
+    declareProperties: NotRequired[list[SaveCoverageInputDeclarePropertiesItem]]
+    '\n    Property claims; the read nests them under `domains[].properties`.\n    '
+    removeProperties: NotRequired[list[SaveCoverageInputRemovePropertiesItem]]
+    '\n    Claims to retract. A publisher-origin property cannot be removed here.\n    '
+    refresh: NotRequired[SaveCoverageRequestRefresh]
+    '\n    Declared domains to re-check now: re-reads each publisher\'s adagents.json and format catalog, and returns the refreshed states.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveCoverageSuccessSaveCoverageSuccessDeclaredDeclared(TypedDict):
+    items: list[JsonValue]
+    count: int
+    truncated: bool
+
+class SaveCoverageSuccessSaveCoverageSuccessDeclaredFailures(TypedDict):
+    items: list[JsonValue]
+    count: int
+    truncated: bool
+
+class SaveCoverageSuccessSaveCoverageSuccessDeclaredRefreshed(TypedDict):
+    items: list[JsonValue]
+    count: int
+    truncated: bool
+
+class SaveCoverageSuccessSaveCoverageSuccessDeclaredRemoved(TypedDict):
+    items: list[JsonValue]
+    count: int
+    truncated: bool
+
+class SaveCoverageSuccessSaveCoverageSuccessDeclared(TypedDict):
+    outcome: Literal["declared"]
+    changed: bool
+    declared: SaveCoverageSuccessSaveCoverageSuccessDeclaredDeclared
+    removed: SaveCoverageSuccessSaveCoverageSuccessDeclaredRemoved
+    refreshed: SaveCoverageSuccessSaveCoverageSuccessDeclaredRefreshed
+    failures: SaveCoverageSuccessSaveCoverageSuccessDeclaredFailures
+
+class SaveCoverageSuccessSaveCoverageSuccessReconciledAdded(TypedDict):
+    items: list[JsonValue]
+    count: int
+    truncated: bool
+
+class SaveCoverageSuccessSaveCoverageSuccessReconciledRemoved(TypedDict):
+    items: list[JsonValue]
+    count: int
+    truncated: bool
+
+class SaveCoverageSuccessSaveCoverageSuccessReconciled(TypedDict):
+    outcome: Literal["reconciled"]
+    changed: bool
+    added: SaveCoverageSuccessSaveCoverageSuccessReconciledAdded
+    removed: SaveCoverageSuccessSaveCoverageSuccessReconciledRemoved
+
+SaveCoverageResult: TypeAlias = "SaveCoverageSuccessSaveCoverageSuccessReconciled | SaveCoverageSuccessSaveCoverageSuccessDeclared"
