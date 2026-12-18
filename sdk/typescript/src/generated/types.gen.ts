@@ -22442,23 +22442,6 @@ export type RefineProposalsData = {
             };
         };
         /**
-         * Only for a proposal built from the seller's off-the-shelf products: its complete new set of lines. Not with product_changes.
-         */
-        allocations?: Array<{
-            /**
-             * The seller product to include, as search returned its id.
-             */
-            product_id: string;
-            /**
-             * One of the product's pricing options. Left out, the cheapest listed option is used.
-             */
-            pricing_option_id?: string;
-            /**
-             * This product's share of the money, in the proposal's currency.
-             */
-            budget?: number;
-        }>;
-        /**
          * Apostra extension (ext.apostra.price_targets): per-product final unit price target or cap.
          */
         priceTargets?: {

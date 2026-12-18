@@ -902,7 +902,7 @@
         ]
       }
     ],
-    "summary": "Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. A builtBy apostra proposal is rebuilt at once. Only finalize guarantees terms."
+    "summary": "Record a refinement, revise a proposal, or finalize. A revise asks the seller for a fresh draft from its current catalogue (the old proposal and ask are hints; the old offer may be gone) and needs an idempotencyKey. Only finalize guarantees terms."
   },
   "refresh_inventory_source_health": {
     "path": "/tools/refresh_inventory_source_health",
