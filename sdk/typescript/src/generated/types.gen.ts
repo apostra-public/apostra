@@ -12941,6 +12941,10 @@ export type GetResponses = {
                     name: string;
                     brandRef: GetSuccessLibraryItemsItemBrandRef;
                     listing: {
+                        itemId: string;
+                        provider: 'website' | 'rss' | 'youtube_channel';
+                        showNotes: string | null;
+                        uses: Array<'agent_context' | 'creative_generation' | 'fact_proposals' | 'surface_publish'>;
                         brandSourceId: string | null;
                         itemUrl: string | null;
                         itemKind: 'page' | 'episode' | 'article' | 'post' | 'video' | null;
@@ -29162,8 +29166,16 @@ export type SaveBrandSourceResponses = {
                     accountId: number;
                     name: string;
                 };
-                sync: null;
-                transcription: null;
+                sync: {
+                    state: 'syncing' | 'synced' | 'failed';
+                    lastSyncedAt: string | null;
+                    failureCode: 'youtube_channel_id_required' | 'source_unreachable' | 'robots_unavailable' | 'robots_disallowed' | null;
+                    lastOutcome?: 'partial';
+                    attentionDetail?: string;
+                } | null;
+                transcription: {
+                    blockedReason: 'reconfirm_required' | null;
+                } | null;
                 links: Array<unknown>;
             };
         } | SaveBrandSourceSuccessAgentApprovalRequired;
@@ -67627,7 +67639,7 @@ export type SearchSuccessSearchBrandSourcePageOutputResults = Array<{
     evidence: Array<string>;
     state: 'suggested' | 'pending_confirmation' | 'active' | 'held' | 'paused' | 'archived';
     rights: {
-        uses: Array<'agent_context' | 'creative_generation' | 'fact_proposals' | 'surface_publish'>;
+        uses: Array<SearchSuccessSearchBrandSourcePageOutputResultsItemRightsUsesItem>;
         confirmedBy: SearchSuccessBrandSourceConfirmer | null;
         confirmedAt: string | null;
         people: Array<{
@@ -67646,8 +67658,16 @@ export type SearchSuccessSearchBrandSourcePageOutputResults = Array<{
         accountId: number;
         name: string;
     };
-    sync: null;
-    transcription: null;
+    sync: {
+        state: 'syncing' | 'synced' | 'failed';
+        lastSyncedAt: string | null;
+        failureCode: 'youtube_channel_id_required' | 'source_unreachable' | 'robots_unavailable' | 'robots_disallowed' | null;
+        lastOutcome?: 'partial';
+        attentionDetail?: string;
+    } | null;
+    transcription: {
+        blockedReason: 'reconfirm_required' | null;
+    } | null;
     links: Array<unknown>;
     [key: string]: unknown;
 }>;
@@ -67655,6 +67675,8 @@ export type SearchSuccessSearchBrandSourcePageOutputResults = Array<{
 export type SearchSuccessSearchBrandSourcePageOutputResultsItemRightsConfirmedBy = SearchSuccessBrandSourceConfirmer;
 
 export type SearchSuccessSearchBrandSourcePageOutputResultsItemRightsPersonAgreementsItemRecordedBy = SearchSuccessBrandSourceAgreementRecorder;
+
+export type SearchSuccessSearchBrandSourcePageOutputResultsItemRightsUsesItem = 'agent_context' | 'creative_generation' | 'fact_proposals' | 'surface_publish';
 
 export type SearchSuccessSearchBrandSourcePageOutputReturned = number;
 
@@ -69416,6 +69438,10 @@ export type SearchSuccessSearchMaterialPageOutputResults = Array<{
     sandbox?: boolean;
     brandRef?: SearchSuccessBrandLibrarySearchBrandKey | null;
     listing?: {
+        itemId: string;
+        provider: 'website' | 'rss' | 'youtube_channel';
+        showNotes: string | null;
+        uses: Array<SearchSuccessSearchMaterialPageOutputResultsItemListingUsesItem>;
         brandSourceId: string | null;
         itemUrl: string | null;
         itemKind: 'page' | 'episode' | 'article' | 'post' | 'video' | null;
@@ -69463,6 +69489,8 @@ export type SearchSuccessSearchMaterialPageOutputResults = Array<{
     };
     [key: string]: unknown;
 }>;
+
+export type SearchSuccessSearchMaterialPageOutputResultsItemListingUsesItem = 'agent_context' | 'creative_generation' | 'fact_proposals' | 'surface_publish';
 
 export type SearchSuccessSearchMaterialPageOutputReturned = number;
 

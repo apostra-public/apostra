@@ -4,7 +4,7 @@ import os
 import unittest
 from pathlib import Path
 from threading import Event
-from typing import Any, cast
+from typing import Any, Iterator, NotRequired, cast, get_args, get_origin, get_type_hints
 from unittest.mock import patch
 
 import httpx
@@ -28,7 +28,14 @@ from apostra import (
     verify_webhook,
 )
 from apostra._version import __version__
-from apostra.models import SaveCatalogInput, SaveMediaBuyInputKindUpdate
+from apostra.models import (
+    GetMaterialResult,
+    GetNonMaterialResult,
+    GetResultGetMaterialResultObject,
+    GetResultGetMaterialResultObjectListingValueValue,
+    SaveCatalogInput,
+    SaveMediaBuyInputKindUpdate,
+)
 from apostra.transport import OPERATIONS, WebhookHeaders, WebhookSecret
 
 
@@ -41,6 +48,72 @@ def sdk_manifest_path() -> Path:
 
 
 class TransportTests(unittest.TestCase):
+    def test_get_material_accepts_beta_off_and_brand_listing_responses(self) -> None:
+        listing: dict[str, object] = {
+            "itemId": "episode-1",
+            "provider": "rss",
+            "showNotes": None,
+            "uses": ["agent_context"],
+            "brandSourceId": None,
+            "itemUrl": None,
+            "itemKind": "episode",
+            "publishedAt": None,
+            "durationSeconds": None,
+            "listenLinks": [],
+            "transcript": None,
+        }
+        payloads: list[dict[str, object]] = [
+            {"outcome": "object", "kind": "material", "object": {}},
+            {
+                "outcome": "object",
+                "kind": "material",
+                "object": {
+                    "brandRef": {"domain": "example.test"},
+                    "listing": listing,
+                },
+            },
+        ]
+        responses: Iterator[dict[str, object]] = iter(payloads)
+
+        def handle(_request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, json={"data": next(responses), "error": None})
+
+        with httpx.Client(transport=httpx.MockTransport(handle)) as http:
+            api = Apostra(api_key="key", http_client=http)
+            off = api.get({"kind": "material", "id": "mat-1"})
+            brand = api.get({"kind": "material", "id": "mat-1"})
+        self.assertNotIn("brandRef", off["object"])
+        self.assertNotIn("listing", off["object"])
+        assert brand["kind"] == "material"
+        self.assertEqual(brand["object"].get("listing"), listing)
+
+    def test_material_listing_types_are_optional_outside_and_required_inside(
+        self,
+    ) -> None:
+        outer = get_type_hints(GetResultGetMaterialResultObject, include_extras=True)
+        for field in ("brandRef", "listing"):
+            self.assertIs(get_origin(outer[field]), NotRequired)
+            self.assertIn(type(None), get_args(get_args(outer[field])[0]))
+        inner = get_type_hints(
+            GetResultGetMaterialResultObjectListingValueValue, include_extras=True
+        )
+        for field in ("itemId", "provider", "uses", "showNotes"):
+            self.assertIsNot(get_origin(inner[field]), NotRequired)
+        self.assertIn(type(None), get_args(inner["showNotes"]))
+
+    def test_material_get_keeps_the_generic_get_fields(self) -> None:
+        material = GetMaterialResult.__annotations__
+        other = GetNonMaterialResult.__annotations__
+        self.assertLessEqual(other.keys(), material.keys())
+        generic_object = get_type_hints(GetNonMaterialResult)["object"]
+        generic_fields = get_type_hints(generic_object, include_extras=True)
+        material_fields = get_type_hints(
+            GetResultGetMaterialResultObject, include_extras=True
+        )
+        self.assertEqual(generic_fields.keys(), material_fields.keys())
+        for field in generic_fields.keys() - {"listing"}:
+            self.assertEqual(generic_fields[field], material_fields[field], field)
+
     def test_verify_webhook(self) -> None:
         fixture = cast(
             dict[str, Any],

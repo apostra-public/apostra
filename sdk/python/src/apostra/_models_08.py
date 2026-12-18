@@ -869,14 +869,26 @@ class SearchSuccessSearchBrandSourcePageOutputResultsItemRightsPersonAgreementsI
     date: str
     recordedBy: SearchSuccessBrandSourceAgreementRecorder
 
+SearchSuccessSearchBrandSourcePageOutputResultsItemRightsPersonAgreementsItemRecordedBy: TypeAlias = SearchSuccessBrandSourceAgreementRecorder
+
+SearchSuccessSearchBrandSourcePageOutputResultsItemRightsUsesItem: TypeAlias = Literal["agent_context", "creative_generation", "fact_proposals", "surface_publish"]
+
 class SearchSuccessSearchBrandSourcePageOutputResultsItemRights(TypedDict):
-    uses: list[Literal["agent_context", "creative_generation", "fact_proposals", "surface_publish"]]
+    uses: list[SearchSuccessSearchBrandSourcePageOutputResultsItemRightsUsesItem]
     confirmedBy: SearchSuccessBrandSourceConfirmer | None
     confirmedAt: str | None
     people: list[SearchSuccessSearchBrandSourcePageOutputResultsItemRightsPeopleItem]
     personAgreements: list[SearchSuccessSearchBrandSourcePageOutputResultsItemRightsPersonAgreementsItem]
 
-SearchSuccessSearchBrandSourcePageOutputResultsItemRightsPersonAgreementsItemRecordedBy: TypeAlias = SearchSuccessBrandSourceAgreementRecorder
+class SearchSuccessSearchBrandSourcePageOutputResultsItemSyncValue(TypedDict):
+    state: Literal["syncing", "synced", "failed"]
+    lastSyncedAt: str | None
+    failureCode: Literal["youtube_channel_id_required", "source_unreachable", "robots_unavailable", "robots_disallowed"] | None
+    lastOutcome: NotRequired[Literal["partial"]]
+    attentionDetail: NotRequired[str]
+
+class SearchSuccessSearchBrandSourcePageOutputResultsItemTranscriptionValue(TypedDict):
+    blockedReason: Literal["reconfirm_required"] | None
 
 class SearchSuccessSearchBrandSourcePageOutputResultsItemTransformValue(TypedDict):
     name: str
@@ -905,8 +917,8 @@ class SearchSuccessSearchBrandSourcePageOutputResultsItem(TypedDict):
     state: Literal["suggested", "pending_confirmation", "active", "held", "paused", "archived"]
     rights: SearchSuccessSearchBrandSourcePageOutputResultsItemRights
     libraryHeldBy: SearchSuccessSearchBrandSourcePageOutputResultsItemLibraryHeldBy
-    sync: None
-    transcription: None
+    sync: SearchSuccessSearchBrandSourcePageOutputResultsItemSyncValue | None
+    transcription: SearchSuccessSearchBrandSourcePageOutputResultsItemTranscriptionValue | None
     links: list[JsonValue]
 
 SearchSuccessSearchBrandSourcePageOutputResults: TypeAlias = "list[SearchSuccessSearchBrandSourcePageOutputResultsItem]"
@@ -2452,21 +2464,29 @@ class SearchSuccessSearchMaterialPageOutputResultsItemLastChangeSummaryValue(Typ
     unchanged: int
     removed: int
 
-class SearchSuccessSearchMaterialPageOutputResultsItemListingListenLinksItem(TypedDict):
+class SearchSuccessSearchMaterialPageOutputResultsItemListingProviderWebsiteAndRssAndYoutubeChannelListenLinksItem(TypedDict):
     platform: Literal["apple_podcasts", "spotify", "youtube", "web"]
     url: str
+
+SearchSuccessSearchMaterialPageOutputResultsItemListingListenLinksItem: TypeAlias = SearchSuccessSearchMaterialPageOutputResultsItemListingProviderWebsiteAndRssAndYoutubeChannelListenLinksItem
+
+SearchSuccessSearchMaterialPageOutputResultsItemListingUsesItem: TypeAlias = Literal["agent_context", "creative_generation", "fact_proposals", "surface_publish"]
 
 class SearchSuccessSearchMaterialPageOutputResultsItemListingValueTranscriptValue(TypedDict):
     source: Literal["publisher", "apostra"] | None
     state: Literal["available", "pending", "not_available"]
 
 class SearchSuccessSearchMaterialPageOutputResultsItemListingValue(TypedDict):
+    itemId: str
+    provider: Literal["website", "rss", "youtube_channel"]
+    showNotes: str | None
+    uses: list[SearchSuccessSearchMaterialPageOutputResultsItemListingUsesItem]
     brandSourceId: str | None
     itemUrl: str | None
     itemKind: Literal["page", "episode", "article", "post", "video"] | None
     publishedAt: str | None
     durationSeconds: float | None
-    listenLinks: list[SearchSuccessSearchMaterialPageOutputResultsItemListingListenLinksItem]
+    listenLinks: list[SearchSuccessSearchMaterialPageOutputResultsItemListingProviderWebsiteAndRssAndYoutubeChannelListenLinksItem]
     transcript: SearchSuccessSearchMaterialPageOutputResultsItemListingValueTranscriptValue | None
 
 class SearchSuccessSearchMaterialPageOutputResultsItemTransformValue(TypedDict):

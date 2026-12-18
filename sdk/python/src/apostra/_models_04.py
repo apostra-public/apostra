@@ -1450,6 +1450,16 @@ class SaveBrandSourceResultActionSavedSourceRightsPeopleItem(TypedDict):
     name: str
     role: str
 
+class SaveBrandSourceResultActionSavedSourceSyncValue(TypedDict):
+    state: Literal["syncing", "synced", "failed"]
+    lastSyncedAt: str | None
+    failureCode: Literal["youtube_channel_id_required", "source_unreachable", "robots_unavailable", "robots_disallowed"] | None
+    lastOutcome: NotRequired[Literal["partial"]]
+    attentionDetail: NotRequired[str]
+
+class SaveBrandSourceResultActionSavedSourceTranscriptionValue(TypedDict):
+    blockedReason: Literal["reconfirm_required"] | None
+
 class SaveBrandSourceSuccessAgentApproval(TypedDict):
     id: str
     '\n    Approval id.\n    '
@@ -1518,8 +1528,8 @@ class SaveBrandSourceResultActionSavedSource(TypedDict):
     state: Literal["suggested", "pending_confirmation", "active", "held", "paused", "archived"]
     rights: SaveBrandSourceResultActionSavedSourceRights
     libraryHeldBy: SaveBrandSourceResultActionSavedSourceLibraryHeldBy
-    sync: None
-    transcription: None
+    sync: SaveBrandSourceResultActionSavedSourceSyncValue | None
+    transcription: SaveBrandSourceResultActionSavedSourceTranscriptionValue | None
     links: list[JsonValue]
 
 class SaveBrandSourceResultValue(TypedDict):
