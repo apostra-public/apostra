@@ -77543,6 +77543,135 @@ paths:
                         - mediaBuyIds
                       additionalProperties: false
                       description: The media buys autonomous actions may change.
+                    lines:
+                      description: >-
+                        How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a
+                        new line without line_id and the answer returns the id it was given; send an existing line with
+                        its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to
+                        leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling
+                        or a changed match waits for an administrator's approval, as any wider limit does.
+                      maxItems: 50
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          line_id:
+                            description: Omit on a new line; the answer returns its id.
+                            type: string
+                            pattern: ^pln_[0-9a-f]{24}$
+                          name:
+                            type: string
+                            minLength: 1
+                            maxLength: 200
+                            description: The line's name.
+                          min_pct:
+                            description: At least this percentage of the plan's total.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMinPct'
+                          max_pct:
+                            description: At most this percentage of the plan's total.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMaxPct'
+                          min_amount:
+                            description: At least this amount, in the plan's currency.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMinAmount'
+                          max_amount:
+                            description: At most this amount, in the plan's currency.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMaxAmount'
+                          period_cap:
+                            description: At most this amount each day, week or month, in the plan's currency.
+                            type: object
+                            properties:
+                              max_amount:
+                                description: Most per period.
+                                $ref: '#/components/schemas/save_mission_request_BoundsLinesItemPeriodCapMaxAmount'
+                              period:
+                                type: string
+                                enum:
+                                  - day
+                                  - week
+                                  - month
+                                description: Calendar period.
+                            required:
+                              - max_amount
+                              - period
+                            additionalProperties: false
+                          match:
+                            description: >-
+                              What belongs in this line: channels, property types, device types, content, sellers, geo
+                              or audience, as AdCP plan lines define. See
+                              https://docs.apostra.com/v3/projects#plan-lines
+                            type: object
+                            properties:
+                              channels:
+                                description: Channels
+                                minItems: 1
+                                maxItems: 30
+                                type: array
+                                items:
+                                  $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMatchChannelsItem'
+                              property_types:
+                                description: Property types
+                                maxItems: 50
+                                type: array
+                                items:
+                                  type: string
+                                  minLength: 1
+                                  maxLength: 100
+                              device_types:
+                                description: Device types
+                                maxItems: 50
+                                type: array
+                                items:
+                                  type: string
+                                  minLength: 1
+                                  maxLength: 100
+                              content_categories:
+                                description: Content categories
+                                maxItems: 100
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    taxonomy:
+                                      type: string
+                                      minLength: 1
+                                      maxLength: 100
+                                      description: Taxonomy
+                                    id:
+                                      type: string
+                                      minLength: 1
+                                      maxLength: 100
+                                      description: Category id
+                                  required:
+                                    - taxonomy
+                                    - id
+                                  additionalProperties: false
+                              sellers:
+                                description: Seller agent URLs
+                                maxItems: 100
+                                type: array
+                                items:
+                                  type: string
+                                  minLength: 1
+                                  maxLength: 2048
+                              geo:
+                                description: Geo
+                                type: object
+                                propertyNames:
+                                  type: string
+                                additionalProperties: {}
+                              audience:
+                                description: Audience
+                                maxItems: 50
+                                type: array
+                                items:
+                                  type: object
+                                  propertyNames:
+                                    type: string
+                                  additionalProperties: {}
+                            additionalProperties: false
+                        required:
+                          - name
+                        additionalProperties: false
                     custom_policies:
                       description: 'Not available yet: refused with NOT_IMPLEMENTED. Use policy_ids and policy_categories.'
                       maxItems: 100
@@ -122376,6 +122505,135 @@ paths:
                         - mediaBuyIds
                       additionalProperties: false
                       description: The media buys autonomous actions may change.
+                    lines:
+                      description: >-
+                        How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a
+                        new line without line_id and the answer returns the id it was given; send an existing line with
+                        its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to
+                        leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling
+                        or a changed match waits for an administrator's approval, as any wider limit does.
+                      maxItems: 50
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          line_id:
+                            description: Omit on a new line; the answer returns its id.
+                            type: string
+                            pattern: ^pln_[0-9a-f]{24}$
+                          name:
+                            type: string
+                            minLength: 1
+                            maxLength: 200
+                            description: The line's name.
+                          min_pct:
+                            description: At least this percentage of the plan's total.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMinPct'
+                          max_pct:
+                            description: At most this percentage of the plan's total.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMaxPct'
+                          min_amount:
+                            description: At least this amount, in the plan's currency.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMinAmount'
+                          max_amount:
+                            description: At most this amount, in the plan's currency.
+                            $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMaxAmount'
+                          period_cap:
+                            description: At most this amount each day, week or month, in the plan's currency.
+                            type: object
+                            properties:
+                              max_amount:
+                                description: Most per period.
+                                $ref: '#/components/schemas/save_mission_request_BoundsLinesItemPeriodCapMaxAmount'
+                              period:
+                                type: string
+                                enum:
+                                  - day
+                                  - week
+                                  - month
+                                description: Calendar period.
+                            required:
+                              - max_amount
+                              - period
+                            additionalProperties: false
+                          match:
+                            description: >-
+                              What belongs in this line: channels, property types, device types, content, sellers, geo
+                              or audience, as AdCP plan lines define. See
+                              https://docs.apostra.com/v3/projects#plan-lines
+                            type: object
+                            properties:
+                              channels:
+                                description: Channels
+                                minItems: 1
+                                maxItems: 30
+                                type: array
+                                items:
+                                  $ref: '#/components/schemas/save_mission_request_BoundsLinesItemMatchChannelsItem'
+                              property_types:
+                                description: Property types
+                                maxItems: 50
+                                type: array
+                                items:
+                                  type: string
+                                  minLength: 1
+                                  maxLength: 100
+                              device_types:
+                                description: Device types
+                                maxItems: 50
+                                type: array
+                                items:
+                                  type: string
+                                  minLength: 1
+                                  maxLength: 100
+                              content_categories:
+                                description: Content categories
+                                maxItems: 100
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    taxonomy:
+                                      type: string
+                                      minLength: 1
+                                      maxLength: 100
+                                      description: Taxonomy
+                                    id:
+                                      type: string
+                                      minLength: 1
+                                      maxLength: 100
+                                      description: Category id
+                                  required:
+                                    - taxonomy
+                                    - id
+                                  additionalProperties: false
+                              sellers:
+                                description: Seller agent URLs
+                                maxItems: 100
+                                type: array
+                                items:
+                                  type: string
+                                  minLength: 1
+                                  maxLength: 2048
+                              geo:
+                                description: Geo
+                                type: object
+                                propertyNames:
+                                  type: string
+                                additionalProperties: {}
+                              audience:
+                                description: Audience
+                                maxItems: 50
+                                type: array
+                                items:
+                                  type: object
+                                  propertyNames:
+                                    type: string
+                                  additionalProperties: {}
+                            additionalProperties: false
+                        required:
+                          - name
+                        additionalProperties: false
                     custom_policies:
                       description: 'Not available yet: refused with NOT_IMPLEMENTED. Use policy_ids and policy_categories.'
                       maxItems: 100
@@ -164576,6 +164834,65 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_mission_request_BoundsLinesItemMinPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_request_BoundsLinesItemMaxPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_request_BoundsLinesItemMinAmount:
+      type: number
+      minimum: 0
+    save_mission_request_BoundsLinesItemMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_request_BoundsLinesItemPeriodCapMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_request_BoundsLinesItemMatchChannelsItem:
+      anyOf:
+        - type: string
+          const: display
+        - type: string
+          const: olv
+        - type: string
+          const: social
+        - type: string
+          const: search
+        - type: string
+          const: ctv
+        - type: string
+          const: linear_tv
+        - type: string
+          const: radio
+        - type: string
+          const: streaming_audio
+        - type: string
+          const: podcast
+        - type: string
+          const: dooh
+        - type: string
+          const: ooh
+        - type: string
+          const: print
+        - type: string
+          const: cinema
+        - type: string
+          const: email
+        - type: string
+          const: gaming
+        - type: string
+          const: retail_media
+        - type: string
+          const: influencer
+        - type: string
+          const: affiliate
+        - type: string
+          const: product_placement
+        - type: string
+          const: sponsored_intelligence
     save_mission_request_AttachmentsItemKind:
       type: string
       enum:
@@ -167910,6 +168227,134 @@ components:
             - mediaBuyIds
           additionalProperties: false
           description: The media buys autonomous actions may change.
+        lines:
+          description: >-
+            How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line
+            without line_id and the answer returns the id it was given; send an existing line with its line_id. A line
+            left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they
+            are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an
+            administrator's approval, as any wider limit does.
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              line_id:
+                description: Omit on a new line; the answer returns its id.
+                type: string
+                pattern: ^pln_[0-9a-f]{24}$
+              name:
+                type: string
+                minLength: 1
+                maxLength: 200
+                description: The line's name.
+              min_pct:
+                description: At least this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ObjectBoundsLinesItemMinPct'
+              max_pct:
+                description: At most this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ObjectBoundsLinesItemMaxPct'
+              min_amount:
+                description: At least this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ObjectBoundsLinesItemMinAmount'
+              max_amount:
+                description: At most this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ObjectBoundsLinesItemMaxAmount'
+              period_cap:
+                description: At most this amount each day, week or month, in the plan's currency.
+                type: object
+                properties:
+                  max_amount:
+                    description: Most per period.
+                    $ref: '#/components/schemas/save_mission_success_ObjectBoundsLinesItemPeriodCapMaxAmount'
+                  period:
+                    type: string
+                    enum:
+                      - day
+                      - week
+                      - month
+                    description: Calendar period.
+                required:
+                  - max_amount
+                  - period
+                additionalProperties: false
+              match:
+                description: >-
+                  What belongs in this line: channels, property types, device types, content, sellers, geo or audience,
+                  as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+                type: object
+                properties:
+                  channels:
+                    description: Channels
+                    minItems: 1
+                    maxItems: 30
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/save_mission_success_ObjectBoundsLinesItemMatchChannelsItem'
+                  property_types:
+                    description: Property types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  device_types:
+                    description: Device types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  content_categories:
+                    description: Content categories
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        taxonomy:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Taxonomy
+                        id:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Category id
+                      required:
+                        - taxonomy
+                        - id
+                      additionalProperties: false
+                  sellers:
+                    description: Seller agent URLs
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 2048
+                  geo:
+                    description: Geo
+                    type: object
+                    propertyNames:
+                      type: string
+                    additionalProperties: {}
+                  audience:
+                    description: Audience
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: object
+                      propertyNames:
+                        type: string
+                      additionalProperties: {}
+                additionalProperties: false
+            required:
+              - name
+            additionalProperties: false
         revision:
           type: integer
           minimum: 1
@@ -168136,6 +168581,134 @@ components:
             - mediaBuyIds
           additionalProperties: false
           description: The media buys autonomous actions may change.
+        lines:
+          description: >-
+            How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line
+            without line_id and the answer returns the id it was given; send an existing line with its line_id. A line
+            left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they
+            are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an
+            administrator's approval, as any wider limit does.
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              line_id:
+                description: Omit on a new line; the answer returns its id.
+                type: string
+                pattern: ^pln_[0-9a-f]{24}$
+              name:
+                type: string
+                minLength: 1
+                maxLength: 200
+                description: The line's name.
+              min_pct:
+                description: At least this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ObjectPendingBoundsLinesItemMinPct'
+              max_pct:
+                description: At most this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ObjectPendingBoundsLinesItemMaxPct'
+              min_amount:
+                description: At least this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ObjectPendingBoundsLinesItemMinAmount'
+              max_amount:
+                description: At most this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ObjectPendingBoundsLinesItemMaxAmount'
+              period_cap:
+                description: At most this amount each day, week or month, in the plan's currency.
+                type: object
+                properties:
+                  max_amount:
+                    description: Most per period.
+                    $ref: '#/components/schemas/save_mission_success_ObjectPendingBoundsLinesItemPeriodCapMaxAmount'
+                  period:
+                    type: string
+                    enum:
+                      - day
+                      - week
+                      - month
+                    description: Calendar period.
+                required:
+                  - max_amount
+                  - period
+                additionalProperties: false
+              match:
+                description: >-
+                  What belongs in this line: channels, property types, device types, content, sellers, geo or audience,
+                  as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+                type: object
+                properties:
+                  channels:
+                    description: Channels
+                    minItems: 1
+                    maxItems: 30
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/save_mission_success_ObjectPendingBoundsLinesItemMatchChannelsItem'
+                  property_types:
+                    description: Property types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  device_types:
+                    description: Device types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  content_categories:
+                    description: Content categories
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        taxonomy:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Taxonomy
+                        id:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Category id
+                      required:
+                        - taxonomy
+                        - id
+                      additionalProperties: false
+                  sellers:
+                    description: Seller agent URLs
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 2048
+                  geo:
+                    description: Geo
+                    type: object
+                    propertyNames:
+                      type: string
+                    additionalProperties: {}
+                  audience:
+                    description: Audience
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: object
+                      propertyNames:
+                        type: string
+                      additionalProperties: {}
+                additionalProperties: false
+            required:
+              - name
+            additionalProperties: false
         revision:
           type: integer
           minimum: 1
@@ -169024,6 +169597,134 @@ components:
             - mediaBuyIds
           additionalProperties: false
           description: The media buys autonomous actions may change.
+        lines:
+          description: >-
+            How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line
+            without line_id and the answer returns the id it was given; send an existing line with its line_id. A line
+            left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they
+            are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an
+            administrator's approval, as any wider limit does.
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              line_id:
+                description: Omit on a new line; the answer returns its id.
+                type: string
+                pattern: ^pln_[0-9a-f]{24}$
+              name:
+                type: string
+                minLength: 1
+                maxLength: 200
+                description: The line's name.
+              min_pct:
+                description: At least this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMinPct'
+              max_pct:
+                description: At most this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMaxPct'
+              min_amount:
+                description: At least this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMinAmount'
+              max_amount:
+                description: At most this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMaxAmount'
+              period_cap:
+                description: At most this amount each day, week or month, in the plan's currency.
+                type: object
+                properties:
+                  max_amount:
+                    description: Most per period.
+                    $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemPeriodCapMaxAmount'
+                  period:
+                    type: string
+                    enum:
+                      - day
+                      - week
+                      - month
+                    description: Calendar period.
+                required:
+                  - max_amount
+                  - period
+                additionalProperties: false
+              match:
+                description: >-
+                  What belongs in this line: channels, property types, device types, content, sellers, geo or audience,
+                  as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+                type: object
+                properties:
+                  channels:
+                    description: Channels
+                    minItems: 1
+                    maxItems: 30
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMatchChannelsItem'
+                  property_types:
+                    description: Property types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  device_types:
+                    description: Device types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  content_categories:
+                    description: Content categories
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        taxonomy:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Taxonomy
+                        id:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Category id
+                      required:
+                        - taxonomy
+                        - id
+                      additionalProperties: false
+                  sellers:
+                    description: Seller agent URLs
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 2048
+                  geo:
+                    description: Geo
+                    type: object
+                    propertyNames:
+                      type: string
+                    additionalProperties: {}
+                  audience:
+                    description: Audience
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: object
+                      propertyNames:
+                        type: string
+                      additionalProperties: {}
+                additionalProperties: false
+            required:
+              - name
+            additionalProperties: false
         revision:
           type: integer
           minimum: 1
@@ -169250,6 +169951,134 @@ components:
             - mediaBuyIds
           additionalProperties: false
           description: The media buys autonomous actions may change.
+        lines:
+          description: >-
+            How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line
+            without line_id and the answer returns the id it was given; send an existing line with its line_id. A line
+            left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they
+            are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an
+            administrator's approval, as any wider limit does.
+          maxItems: 50
+          type: array
+          items:
+            type: object
+            properties:
+              line_id:
+                description: Omit on a new line; the answer returns its id.
+                type: string
+                pattern: ^pln_[0-9a-f]{24}$
+              name:
+                type: string
+                minLength: 1
+                maxLength: 200
+                description: The line's name.
+              min_pct:
+                description: At least this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMinPct'
+              max_pct:
+                description: At most this percentage of the plan's total.
+                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMaxPct'
+              min_amount:
+                description: At least this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMinAmount'
+              max_amount:
+                description: At most this amount, in the plan's currency.
+                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMaxAmount'
+              period_cap:
+                description: At most this amount each day, week or month, in the plan's currency.
+                type: object
+                properties:
+                  max_amount:
+                    description: Most per period.
+                    $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemPeriodCapMaxAmount'
+                  period:
+                    type: string
+                    enum:
+                      - day
+                      - week
+                      - month
+                    description: Calendar period.
+                required:
+                  - max_amount
+                  - period
+                additionalProperties: false
+              match:
+                description: >-
+                  What belongs in this line: channels, property types, device types, content, sellers, geo or audience,
+                  as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+                type: object
+                properties:
+                  channels:
+                    description: Channels
+                    minItems: 1
+                    maxItems: 30
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMatchChannelsItem'
+                  property_types:
+                    description: Property types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  device_types:
+                    description: Device types
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 100
+                  content_categories:
+                    description: Content categories
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        taxonomy:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Taxonomy
+                        id:
+                          type: string
+                          minLength: 1
+                          maxLength: 100
+                          description: Category id
+                      required:
+                        - taxonomy
+                        - id
+                      additionalProperties: false
+                  sellers:
+                    description: Seller agent URLs
+                    maxItems: 100
+                    type: array
+                    items:
+                      type: string
+                      minLength: 1
+                      maxLength: 2048
+                  geo:
+                    description: Geo
+                    type: object
+                    propertyNames:
+                      type: string
+                    additionalProperties: {}
+                  audience:
+                    description: Audience
+                    maxItems: 50
+                    type: array
+                    items:
+                      type: object
+                      propertyNames:
+                        type: string
+                      additionalProperties: {}
+                additionalProperties: false
+            required:
+              - name
+            additionalProperties: false
         revision:
           type: integer
           minimum: 1
@@ -169406,6 +170235,65 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_mission_success_ObjectBoundsLinesItemMinPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ObjectBoundsLinesItemMaxPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ObjectBoundsLinesItemMinAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ObjectBoundsLinesItemMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ObjectBoundsLinesItemPeriodCapMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ObjectBoundsLinesItemMatchChannelsItem:
+      anyOf:
+        - type: string
+          const: display
+        - type: string
+          const: olv
+        - type: string
+          const: social
+        - type: string
+          const: search
+        - type: string
+          const: ctv
+        - type: string
+          const: linear_tv
+        - type: string
+          const: radio
+        - type: string
+          const: streaming_audio
+        - type: string
+          const: podcast
+        - type: string
+          const: dooh
+        - type: string
+          const: ooh
+        - type: string
+          const: print
+        - type: string
+          const: cinema
+        - type: string
+          const: email
+        - type: string
+          const: gaming
+        - type: string
+          const: retail_media
+        - type: string
+          const: influencer
+        - type: string
+          const: affiliate
+        - type: string
+          const: product_placement
+        - type: string
+          const: sponsored_intelligence
     save_mission_success_ObjectPendingBoundsChannelsRequiredItem:
       anyOf:
         - type: string
@@ -169494,6 +170382,65 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_mission_success_ObjectPendingBoundsLinesItemMinPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ObjectPendingBoundsLinesItemMaxPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ObjectPendingBoundsLinesItemMinAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ObjectPendingBoundsLinesItemMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ObjectPendingBoundsLinesItemPeriodCapMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ObjectPendingBoundsLinesItemMatchChannelsItem:
+      anyOf:
+        - type: string
+          const: display
+        - type: string
+          const: olv
+        - type: string
+          const: social
+        - type: string
+          const: search
+        - type: string
+          const: ctv
+        - type: string
+          const: linear_tv
+        - type: string
+          const: radio
+        - type: string
+          const: streaming_audio
+        - type: string
+          const: podcast
+        - type: string
+          const: dooh
+        - type: string
+          const: ooh
+        - type: string
+          const: print
+        - type: string
+          const: cinema
+        - type: string
+          const: email
+        - type: string
+          const: gaming
+        - type: string
+          const: retail_media
+        - type: string
+          const: influencer
+        - type: string
+          const: affiliate
+        - type: string
+          const: product_placement
+        - type: string
+          const: sponsored_intelligence
     save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
       type: object
       propertyNames:
@@ -169614,6 +170561,65 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_mission_success_ProjectBoundsLinesItemMinPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ProjectBoundsLinesItemMaxPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ProjectBoundsLinesItemMinAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ProjectBoundsLinesItemMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ProjectBoundsLinesItemPeriodCapMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ProjectBoundsLinesItemMatchChannelsItem:
+      anyOf:
+        - type: string
+          const: display
+        - type: string
+          const: olv
+        - type: string
+          const: social
+        - type: string
+          const: search
+        - type: string
+          const: ctv
+        - type: string
+          const: linear_tv
+        - type: string
+          const: radio
+        - type: string
+          const: streaming_audio
+        - type: string
+          const: podcast
+        - type: string
+          const: dooh
+        - type: string
+          const: ooh
+        - type: string
+          const: print
+        - type: string
+          const: cinema
+        - type: string
+          const: email
+        - type: string
+          const: gaming
+        - type: string
+          const: retail_media
+        - type: string
+          const: influencer
+        - type: string
+          const: affiliate
+        - type: string
+          const: product_placement
+        - type: string
+          const: sponsored_intelligence
     save_mission_success_ProjectPendingBoundsChannelsRequiredItem:
       anyOf:
         - type: string
@@ -169702,6 +170708,65 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_mission_success_ProjectPendingBoundsLinesItemMinPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ProjectPendingBoundsLinesItemMaxPct:
+      type: number
+      minimum: 0
+      maximum: 100
+    save_mission_success_ProjectPendingBoundsLinesItemMinAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ProjectPendingBoundsLinesItemMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ProjectPendingBoundsLinesItemPeriodCapMaxAmount:
+      type: number
+      minimum: 0
+    save_mission_success_ProjectPendingBoundsLinesItemMatchChannelsItem:
+      anyOf:
+        - type: string
+          const: display
+        - type: string
+          const: olv
+        - type: string
+          const: social
+        - type: string
+          const: search
+        - type: string
+          const: ctv
+        - type: string
+          const: linear_tv
+        - type: string
+          const: radio
+        - type: string
+          const: streaming_audio
+        - type: string
+          const: podcast
+        - type: string
+          const: dooh
+        - type: string
+          const: ooh
+        - type: string
+          const: print
+        - type: string
+          const: cinema
+        - type: string
+          const: email
+        - type: string
+          const: gaming
+        - type: string
+          const: retail_media
+        - type: string
+          const: influencer
+        - type: string
+          const: affiliate
+        - type: string
+          const: product_placement
+        - type: string
+          const: sponsored_intelligence
     save_notification_config_request_EventSubscriptionSubscriptionDelivery:
       type: object
       properties:

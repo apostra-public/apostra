@@ -46919,6 +46919,94 @@ export type SaveMissionData = {
                 mediaBuyIds: Array<SaveMissionRequestBoundsTargetsMediaBuyIdsItem>;
             };
             /**
+             * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+             */
+            lines?: Array<{
+                /**
+                 * Omit on a new line; the answer returns its id.
+                 */
+                line_id?: string;
+                /**
+                 * The line's name.
+                 */
+                name: string;
+                /**
+                 * At least this percentage of the plan's total.
+                 */
+                min_pct?: SaveMissionRequestBoundsLinesItemMinPct;
+                /**
+                 * At most this percentage of the plan's total.
+                 */
+                max_pct?: SaveMissionRequestBoundsLinesItemMaxPct;
+                /**
+                 * At least this amount, in the plan's currency.
+                 */
+                min_amount?: SaveMissionRequestBoundsLinesItemMinAmount;
+                /**
+                 * At most this amount, in the plan's currency.
+                 */
+                max_amount?: SaveMissionRequestBoundsLinesItemMaxAmount;
+                /**
+                 * At most this amount each day, week or month, in the plan's currency.
+                 */
+                period_cap?: {
+                    /**
+                     * Most per period.
+                     */
+                    max_amount: SaveMissionRequestBoundsLinesItemPeriodCapMaxAmount;
+                    /**
+                     * Calendar period.
+                     */
+                    period: 'day' | 'week' | 'month';
+                };
+                /**
+                 * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+                 */
+                match?: {
+                    /**
+                     * Channels
+                     */
+                    channels?: Array<SaveMissionRequestBoundsLinesItemMatchChannelsItem>;
+                    /**
+                     * Property types
+                     */
+                    property_types?: Array<string>;
+                    /**
+                     * Device types
+                     */
+                    device_types?: Array<string>;
+                    /**
+                     * Content categories
+                     */
+                    content_categories?: Array<{
+                        /**
+                         * Taxonomy
+                         */
+                        taxonomy: string;
+                        /**
+                         * Category id
+                         */
+                        id: string;
+                    }>;
+                    /**
+                     * Seller agent URLs
+                     */
+                    sellers?: Array<string>;
+                    /**
+                     * Geo
+                     */
+                    geo?: {
+                        [key: string]: unknown;
+                    };
+                    /**
+                     * Audience
+                     */
+                    audience?: Array<{
+                        [key: string]: unknown;
+                    }>;
+                };
+            }>;
+            /**
              * Not available yet: refused with NOT_IMPLEMENTED. Use policy_ids and policy_categories.
              */
             custom_policies?: Array<unknown>;
@@ -47137,6 +47225,18 @@ export type SaveMissionRequestAttachmentsItemKind = 'campaign' | 'media_buy' | '
 export type SaveMissionRequestBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
 export type SaveMissionRequestBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionRequestBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionRequestBoundsLinesItemMaxAmount = number;
+
+export type SaveMissionRequestBoundsLinesItemMaxPct = number;
+
+export type SaveMissionRequestBoundsLinesItemMinAmount = number;
+
+export type SaveMissionRequestBoundsLinesItemMinPct = number;
+
+export type SaveMissionRequestBoundsLinesItemPeriodCapMaxAmount = number;
 
 export type SaveMissionRequestBoundsTargetsMediaBuyIdsItem = string;
 
@@ -48118,6 +48218,94 @@ export type SaveMissionSuccessObjectBounds = {
          */
         mediaBuyIds: Array<SaveMissionSuccessObjectBoundsTargetsMediaBuyIdsItem>;
     };
+    /**
+     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+     */
+    lines?: Array<{
+        /**
+         * Omit on a new line; the answer returns its id.
+         */
+        line_id?: string;
+        /**
+         * The line's name.
+         */
+        name: string;
+        /**
+         * At least this percentage of the plan's total.
+         */
+        min_pct?: SaveMissionSuccessObjectBoundsLinesItemMinPct;
+        /**
+         * At most this percentage of the plan's total.
+         */
+        max_pct?: SaveMissionSuccessObjectBoundsLinesItemMaxPct;
+        /**
+         * At least this amount, in the plan's currency.
+         */
+        min_amount?: SaveMissionSuccessObjectBoundsLinesItemMinAmount;
+        /**
+         * At most this amount, in the plan's currency.
+         */
+        max_amount?: SaveMissionSuccessObjectBoundsLinesItemMaxAmount;
+        /**
+         * At most this amount each day, week or month, in the plan's currency.
+         */
+        period_cap?: {
+            /**
+             * Most per period.
+             */
+            max_amount: SaveMissionSuccessObjectBoundsLinesItemPeriodCapMaxAmount;
+            /**
+             * Calendar period.
+             */
+            period: 'day' | 'week' | 'month';
+        };
+        /**
+         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+         */
+        match?: {
+            /**
+             * Channels
+             */
+            channels?: Array<SaveMissionSuccessObjectBoundsLinesItemMatchChannelsItem>;
+            /**
+             * Property types
+             */
+            property_types?: Array<string>;
+            /**
+             * Device types
+             */
+            device_types?: Array<string>;
+            /**
+             * Content categories
+             */
+            content_categories?: Array<{
+                /**
+                 * Taxonomy
+                 */
+                taxonomy: string;
+                /**
+                 * Category id
+                 */
+                id: string;
+            }>;
+            /**
+             * Seller agent URLs
+             */
+            sellers?: Array<string>;
+            /**
+             * Geo
+             */
+            geo?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Audience
+             */
+            audience?: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+    }>;
     revision: number;
     approval: {
         approvedBy: string | null;
@@ -48129,6 +48317,18 @@ export type SaveMissionSuccessObjectBounds = {
 export type SaveMissionSuccessObjectBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
 export type SaveMissionSuccessObjectBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessObjectBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessObjectBoundsLinesItemMaxAmount = number;
+
+export type SaveMissionSuccessObjectBoundsLinesItemMaxPct = number;
+
+export type SaveMissionSuccessObjectBoundsLinesItemMinAmount = number;
+
+export type SaveMissionSuccessObjectBoundsLinesItemMinPct = number;
+
+export type SaveMissionSuccessObjectBoundsLinesItemPeriodCapMaxAmount = number;
 
 export type SaveMissionSuccessObjectBoundsTargetsMediaBuyIdsItem = string;
 
@@ -48209,6 +48409,94 @@ export type SaveMissionSuccessObjectPendingBounds = {
          */
         mediaBuyIds: Array<SaveMissionSuccessObjectPendingBoundsTargetsMediaBuyIdsItem>;
     };
+    /**
+     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+     */
+    lines?: Array<{
+        /**
+         * Omit on a new line; the answer returns its id.
+         */
+        line_id?: string;
+        /**
+         * The line's name.
+         */
+        name: string;
+        /**
+         * At least this percentage of the plan's total.
+         */
+        min_pct?: SaveMissionSuccessObjectPendingBoundsLinesItemMinPct;
+        /**
+         * At most this percentage of the plan's total.
+         */
+        max_pct?: SaveMissionSuccessObjectPendingBoundsLinesItemMaxPct;
+        /**
+         * At least this amount, in the plan's currency.
+         */
+        min_amount?: SaveMissionSuccessObjectPendingBoundsLinesItemMinAmount;
+        /**
+         * At most this amount, in the plan's currency.
+         */
+        max_amount?: SaveMissionSuccessObjectPendingBoundsLinesItemMaxAmount;
+        /**
+         * At most this amount each day, week or month, in the plan's currency.
+         */
+        period_cap?: {
+            /**
+             * Most per period.
+             */
+            max_amount: SaveMissionSuccessObjectPendingBoundsLinesItemPeriodCapMaxAmount;
+            /**
+             * Calendar period.
+             */
+            period: 'day' | 'week' | 'month';
+        };
+        /**
+         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+         */
+        match?: {
+            /**
+             * Channels
+             */
+            channels?: Array<SaveMissionSuccessObjectPendingBoundsLinesItemMatchChannelsItem>;
+            /**
+             * Property types
+             */
+            property_types?: Array<string>;
+            /**
+             * Device types
+             */
+            device_types?: Array<string>;
+            /**
+             * Content categories
+             */
+            content_categories?: Array<{
+                /**
+                 * Taxonomy
+                 */
+                taxonomy: string;
+                /**
+                 * Category id
+                 */
+                id: string;
+            }>;
+            /**
+             * Seller agent URLs
+             */
+            sellers?: Array<string>;
+            /**
+             * Geo
+             */
+            geo?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Audience
+             */
+            audience?: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+    }>;
     revision: number;
     approval: {
         approvedBy: string | null;
@@ -48220,6 +48508,18 @@ export type SaveMissionSuccessObjectPendingBounds = {
 export type SaveMissionSuccessObjectPendingBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
 export type SaveMissionSuccessObjectPendingBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessObjectPendingBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessObjectPendingBoundsLinesItemMaxAmount = number;
+
+export type SaveMissionSuccessObjectPendingBoundsLinesItemMaxPct = number;
+
+export type SaveMissionSuccessObjectPendingBoundsLinesItemMinAmount = number;
+
+export type SaveMissionSuccessObjectPendingBoundsLinesItemMinPct = number;
+
+export type SaveMissionSuccessObjectPendingBoundsLinesItemPeriodCapMaxAmount = number;
 
 export type SaveMissionSuccessObjectPendingBoundsTargetsMediaBuyIdsItem = string;
 
@@ -49107,6 +49407,94 @@ export type SaveMissionSuccessProjectBounds = {
          */
         mediaBuyIds: Array<SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem>;
     };
+    /**
+     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+     */
+    lines?: Array<{
+        /**
+         * Omit on a new line; the answer returns its id.
+         */
+        line_id?: string;
+        /**
+         * The line's name.
+         */
+        name: string;
+        /**
+         * At least this percentage of the plan's total.
+         */
+        min_pct?: SaveMissionSuccessProjectBoundsLinesItemMinPct;
+        /**
+         * At most this percentage of the plan's total.
+         */
+        max_pct?: SaveMissionSuccessProjectBoundsLinesItemMaxPct;
+        /**
+         * At least this amount, in the plan's currency.
+         */
+        min_amount?: SaveMissionSuccessProjectBoundsLinesItemMinAmount;
+        /**
+         * At most this amount, in the plan's currency.
+         */
+        max_amount?: SaveMissionSuccessProjectBoundsLinesItemMaxAmount;
+        /**
+         * At most this amount each day, week or month, in the plan's currency.
+         */
+        period_cap?: {
+            /**
+             * Most per period.
+             */
+            max_amount: SaveMissionSuccessProjectBoundsLinesItemPeriodCapMaxAmount;
+            /**
+             * Calendar period.
+             */
+            period: 'day' | 'week' | 'month';
+        };
+        /**
+         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+         */
+        match?: {
+            /**
+             * Channels
+             */
+            channels?: Array<SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem>;
+            /**
+             * Property types
+             */
+            property_types?: Array<string>;
+            /**
+             * Device types
+             */
+            device_types?: Array<string>;
+            /**
+             * Content categories
+             */
+            content_categories?: Array<{
+                /**
+                 * Taxonomy
+                 */
+                taxonomy: string;
+                /**
+                 * Category id
+                 */
+                id: string;
+            }>;
+            /**
+             * Seller agent URLs
+             */
+            sellers?: Array<string>;
+            /**
+             * Geo
+             */
+            geo?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Audience
+             */
+            audience?: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+    }>;
     revision: number;
     approval: {
         approvedBy: string | null;
@@ -49118,6 +49506,18 @@ export type SaveMissionSuccessProjectBounds = {
 export type SaveMissionSuccessProjectBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
 export type SaveMissionSuccessProjectBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessProjectBoundsLinesItemMaxAmount = number;
+
+export type SaveMissionSuccessProjectBoundsLinesItemMaxPct = number;
+
+export type SaveMissionSuccessProjectBoundsLinesItemMinAmount = number;
+
+export type SaveMissionSuccessProjectBoundsLinesItemMinPct = number;
+
+export type SaveMissionSuccessProjectBoundsLinesItemPeriodCapMaxAmount = number;
 
 export type SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem = string;
 
@@ -49198,6 +49598,94 @@ export type SaveMissionSuccessProjectPendingBounds = {
          */
         mediaBuyIds: Array<SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem>;
     };
+    /**
+     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+     */
+    lines?: Array<{
+        /**
+         * Omit on a new line; the answer returns its id.
+         */
+        line_id?: string;
+        /**
+         * The line's name.
+         */
+        name: string;
+        /**
+         * At least this percentage of the plan's total.
+         */
+        min_pct?: SaveMissionSuccessProjectPendingBoundsLinesItemMinPct;
+        /**
+         * At most this percentage of the plan's total.
+         */
+        max_pct?: SaveMissionSuccessProjectPendingBoundsLinesItemMaxPct;
+        /**
+         * At least this amount, in the plan's currency.
+         */
+        min_amount?: SaveMissionSuccessProjectPendingBoundsLinesItemMinAmount;
+        /**
+         * At most this amount, in the plan's currency.
+         */
+        max_amount?: SaveMissionSuccessProjectPendingBoundsLinesItemMaxAmount;
+        /**
+         * At most this amount each day, week or month, in the plan's currency.
+         */
+        period_cap?: {
+            /**
+             * Most per period.
+             */
+            max_amount: SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCapMaxAmount;
+            /**
+             * Calendar period.
+             */
+            period: 'day' | 'week' | 'month';
+        };
+        /**
+         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+         */
+        match?: {
+            /**
+             * Channels
+             */
+            channels?: Array<SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem>;
+            /**
+             * Property types
+             */
+            property_types?: Array<string>;
+            /**
+             * Device types
+             */
+            device_types?: Array<string>;
+            /**
+             * Content categories
+             */
+            content_categories?: Array<{
+                /**
+                 * Taxonomy
+                 */
+                taxonomy: string;
+                /**
+                 * Category id
+                 */
+                id: string;
+            }>;
+            /**
+             * Seller agent URLs
+             */
+            sellers?: Array<string>;
+            /**
+             * Geo
+             */
+            geo?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Audience
+             */
+            audience?: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+    }>;
     revision: number;
     approval: {
         approvedBy: string | null;
@@ -49209,6 +49697,18 @@ export type SaveMissionSuccessProjectPendingBounds = {
 export type SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
 export type SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMaxAmount = number;
+
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMaxPct = number;
+
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMinAmount = number;
+
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMinPct = number;
+
+export type SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCapMaxAmount = number;
 
 export type SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem = string;
 
@@ -50783,6 +51283,94 @@ export type SaveProjectData = {
                  */
                 mediaBuyIds: Array<SaveMissionRequestBoundsTargetsMediaBuyIdsItem>;
             };
+            /**
+             * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+             */
+            lines?: Array<{
+                /**
+                 * Omit on a new line; the answer returns its id.
+                 */
+                line_id?: string;
+                /**
+                 * The line's name.
+                 */
+                name: string;
+                /**
+                 * At least this percentage of the plan's total.
+                 */
+                min_pct?: SaveMissionRequestBoundsLinesItemMinPct;
+                /**
+                 * At most this percentage of the plan's total.
+                 */
+                max_pct?: SaveMissionRequestBoundsLinesItemMaxPct;
+                /**
+                 * At least this amount, in the plan's currency.
+                 */
+                min_amount?: SaveMissionRequestBoundsLinesItemMinAmount;
+                /**
+                 * At most this amount, in the plan's currency.
+                 */
+                max_amount?: SaveMissionRequestBoundsLinesItemMaxAmount;
+                /**
+                 * At most this amount each day, week or month, in the plan's currency.
+                 */
+                period_cap?: {
+                    /**
+                     * Most per period.
+                     */
+                    max_amount: SaveMissionRequestBoundsLinesItemPeriodCapMaxAmount;
+                    /**
+                     * Calendar period.
+                     */
+                    period: 'day' | 'week' | 'month';
+                };
+                /**
+                 * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+                 */
+                match?: {
+                    /**
+                     * Channels
+                     */
+                    channels?: Array<SaveMissionRequestBoundsLinesItemMatchChannelsItem>;
+                    /**
+                     * Property types
+                     */
+                    property_types?: Array<string>;
+                    /**
+                     * Device types
+                     */
+                    device_types?: Array<string>;
+                    /**
+                     * Content categories
+                     */
+                    content_categories?: Array<{
+                        /**
+                         * Taxonomy
+                         */
+                        taxonomy: string;
+                        /**
+                         * Category id
+                         */
+                        id: string;
+                    }>;
+                    /**
+                     * Seller agent URLs
+                     */
+                    sellers?: Array<string>;
+                    /**
+                     * Geo
+                     */
+                    geo?: {
+                        [key: string]: unknown;
+                    };
+                    /**
+                     * Audience
+                     */
+                    audience?: Array<{
+                        [key: string]: unknown;
+                    }>;
+                };
+            }>;
             /**
              * Not available yet: refused with NOT_IMPLEMENTED. Use policy_ids and policy_categories.
              */

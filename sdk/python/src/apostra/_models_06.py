@@ -41,6 +41,12 @@ class SaveMissionInputBoundsLimits(TypedDict):
     iuBudget: NotRequired[float | None]
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
 
+class SaveMissionInputBoundsLinesItemMatchContentCategoriesItem(TypedDict):
+    taxonomy: str
+    '\n    Taxonomy\n    '
+    id: str
+    '\n    Category id\n    '
+
 class SaveMissionInputCanvasDraft(TypedDict):
     version: int
     '\n    The draft\'s version.\n    '
@@ -136,6 +142,58 @@ class SaveMissionInputBoundsChannels(TypedDict):
     allowed: NotRequired[list[SaveMissionRequestBoundsChannelsAllowedItem]]
     mix_targets: NotRequired[dict[str, SaveMissionInputBoundsChannelsMixTargetsValue]]
 
+SaveMissionRequestBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionInputBoundsLinesItemMatch(TypedDict):
+    channels: NotRequired[list[SaveMissionRequestBoundsLinesItemMatchChannelsItem]]
+    '\n    Channels\n    '
+    property_types: NotRequired[list[str]]
+    '\n    Property types\n    '
+    device_types: NotRequired[list[str]]
+    '\n    Device types\n    '
+    content_categories: NotRequired[list[SaveMissionInputBoundsLinesItemMatchContentCategoriesItem]]
+    '\n    Content categories\n    '
+    sellers: NotRequired[list[str]]
+    '\n    Seller agent URLs\n    '
+    geo: NotRequired[dict[str, JsonValue]]
+    '\n    Geo\n    '
+    audience: NotRequired[list[dict[str, JsonValue]]]
+    '\n    Audience\n    '
+
+SaveMissionRequestBoundsLinesItemMaxAmount: TypeAlias = float
+
+SaveMissionRequestBoundsLinesItemMaxPct: TypeAlias = float
+
+SaveMissionRequestBoundsLinesItemMinAmount: TypeAlias = float
+
+SaveMissionRequestBoundsLinesItemMinPct: TypeAlias = float
+
+SaveMissionRequestBoundsLinesItemPeriodCapMaxAmount: TypeAlias = float
+
+class SaveMissionInputBoundsLinesItemPeriodCap(TypedDict):
+    max_amount: SaveMissionRequestBoundsLinesItemPeriodCapMaxAmount
+    '\n    Most per period.\n    '
+    period: Literal["day", "week", "month"]
+    '\n    Calendar period.\n    '
+
+class SaveMissionInputBoundsLinesItem(TypedDict):
+    line_id: NotRequired[str]
+    '\n    Omit on a new line; the answer returns its id.\n    '
+    name: str
+    '\n    The line\'s name.\n    '
+    min_pct: NotRequired[SaveMissionRequestBoundsLinesItemMinPct]
+    '\n    At least this percentage of the plan\'s total.\n    '
+    max_pct: NotRequired[SaveMissionRequestBoundsLinesItemMaxPct]
+    '\n    At most this percentage of the plan\'s total.\n    '
+    min_amount: NotRequired[SaveMissionRequestBoundsLinesItemMinAmount]
+    '\n    At least this amount, in the plan\'s currency.\n    '
+    max_amount: NotRequired[SaveMissionRequestBoundsLinesItemMaxAmount]
+    '\n    At most this amount, in the plan\'s currency.\n    '
+    period_cap: NotRequired[SaveMissionInputBoundsLinesItemPeriodCap]
+    '\n    At most this amount each day, week or month, in the plan\'s currency.\n    '
+    match: NotRequired[SaveMissionInputBoundsLinesItemMatch]
+    '\n    What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines\n    '
+
 SaveMissionRequestBoundsTargetsMediaBuyIdsItem: TypeAlias = str
 
 class SaveMissionInputBoundsTargets(TypedDict):
@@ -158,6 +216,8 @@ class SaveMissionInputBounds(TypedDict):
     '\n    Daily action count and IU cap.\n    '
     targets: SaveMissionInputBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
+    lines: NotRequired[list[SaveMissionInputBoundsLinesItem]]
+    '\n    How the plan splits its budget, in AdCP\'s plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan\'s lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator\'s approval, as any wider limit does.\n    '
     custom_policies: NotRequired[list[JsonValue]]
     '\n    Not available yet: refused with NOT_IMPLEMENTED. Use policy_ids and policy_categories.\n    '
 
@@ -715,6 +775,64 @@ class SaveMissionSuccessObjectBoundsLimits(TypedDict):
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
 
+SaveMissionSuccessObjectBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessObjectBoundsLinesItemMatchContentCategoriesItem(TypedDict):
+    taxonomy: str
+    '\n    Taxonomy\n    '
+    id: str
+    '\n    Category id\n    '
+
+class SaveMissionSuccessObjectBoundsLinesItemMatch(TypedDict):
+    channels: NotRequired[list[SaveMissionSuccessObjectBoundsLinesItemMatchChannelsItem]]
+    '\n    Channels\n    '
+    property_types: NotRequired[list[str]]
+    '\n    Property types\n    '
+    device_types: NotRequired[list[str]]
+    '\n    Device types\n    '
+    content_categories: NotRequired[list[SaveMissionSuccessObjectBoundsLinesItemMatchContentCategoriesItem]]
+    '\n    Content categories\n    '
+    sellers: NotRequired[list[str]]
+    '\n    Seller agent URLs\n    '
+    geo: NotRequired[dict[str, JsonValue]]
+    '\n    Geo\n    '
+    audience: NotRequired[list[dict[str, JsonValue]]]
+    '\n    Audience\n    '
+
+SaveMissionSuccessObjectBoundsLinesItemMaxAmount: TypeAlias = float
+
+SaveMissionSuccessObjectBoundsLinesItemMaxPct: TypeAlias = float
+
+SaveMissionSuccessObjectBoundsLinesItemMinAmount: TypeAlias = float
+
+SaveMissionSuccessObjectBoundsLinesItemMinPct: TypeAlias = float
+
+SaveMissionSuccessObjectBoundsLinesItemPeriodCapMaxAmount: TypeAlias = float
+
+class SaveMissionSuccessObjectBoundsLinesItemPeriodCap(TypedDict):
+    max_amount: SaveMissionSuccessObjectBoundsLinesItemPeriodCapMaxAmount
+    '\n    Most per period.\n    '
+    period: Literal["day", "week", "month"]
+    '\n    Calendar period.\n    '
+
+class SaveMissionSuccessObjectBoundsLinesItem(TypedDict):
+    line_id: NotRequired[str]
+    '\n    Omit on a new line; the answer returns its id.\n    '
+    name: str
+    '\n    The line\'s name.\n    '
+    min_pct: NotRequired[SaveMissionSuccessObjectBoundsLinesItemMinPct]
+    '\n    At least this percentage of the plan\'s total.\n    '
+    max_pct: NotRequired[SaveMissionSuccessObjectBoundsLinesItemMaxPct]
+    '\n    At most this percentage of the plan\'s total.\n    '
+    min_amount: NotRequired[SaveMissionSuccessObjectBoundsLinesItemMinAmount]
+    '\n    At least this amount, in the plan\'s currency.\n    '
+    max_amount: NotRequired[SaveMissionSuccessObjectBoundsLinesItemMaxAmount]
+    '\n    At most this amount, in the plan\'s currency.\n    '
+    period_cap: NotRequired[SaveMissionSuccessObjectBoundsLinesItemPeriodCap]
+    '\n    At most this amount each day, week or month, in the plan\'s currency.\n    '
+    match: NotRequired[SaveMissionSuccessObjectBoundsLinesItemMatch]
+    '\n    What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines\n    '
+
 SaveMissionSuccessObjectBoundsTargetsMediaBuyIdsItem: TypeAlias = str
 
 class SaveMissionSuccessObjectBoundsTargets(TypedDict):
@@ -737,6 +855,8 @@ class SaveMissionSuccessObjectBounds(TypedDict):
     '\n    Daily action count and IU cap.\n    '
     targets: SaveMissionSuccessObjectBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
+    lines: NotRequired[list[SaveMissionSuccessObjectBoundsLinesItem]]
+    '\n    How the plan splits its budget, in AdCP\'s plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan\'s lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator\'s approval, as any wider limit does.\n    '
     revision: int
     approval: SaveMissionSuccessObjectBoundsApprovalValue | None
 
@@ -814,6 +934,64 @@ class SaveMissionSuccessObjectPendingBoundsLimits(TypedDict):
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
 
+SaveMissionSuccessObjectPendingBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessObjectPendingBoundsLinesItemMatchContentCategoriesItem(TypedDict):
+    taxonomy: str
+    '\n    Taxonomy\n    '
+    id: str
+    '\n    Category id\n    '
+
+class SaveMissionSuccessObjectPendingBoundsLinesItemMatch(TypedDict):
+    channels: NotRequired[list[SaveMissionSuccessObjectPendingBoundsLinesItemMatchChannelsItem]]
+    '\n    Channels\n    '
+    property_types: NotRequired[list[str]]
+    '\n    Property types\n    '
+    device_types: NotRequired[list[str]]
+    '\n    Device types\n    '
+    content_categories: NotRequired[list[SaveMissionSuccessObjectPendingBoundsLinesItemMatchContentCategoriesItem]]
+    '\n    Content categories\n    '
+    sellers: NotRequired[list[str]]
+    '\n    Seller agent URLs\n    '
+    geo: NotRequired[dict[str, JsonValue]]
+    '\n    Geo\n    '
+    audience: NotRequired[list[dict[str, JsonValue]]]
+    '\n    Audience\n    '
+
+SaveMissionSuccessObjectPendingBoundsLinesItemMaxAmount: TypeAlias = float
+
+SaveMissionSuccessObjectPendingBoundsLinesItemMaxPct: TypeAlias = float
+
+SaveMissionSuccessObjectPendingBoundsLinesItemMinAmount: TypeAlias = float
+
+SaveMissionSuccessObjectPendingBoundsLinesItemMinPct: TypeAlias = float
+
+SaveMissionSuccessObjectPendingBoundsLinesItemPeriodCapMaxAmount: TypeAlias = float
+
+class SaveMissionSuccessObjectPendingBoundsLinesItemPeriodCap(TypedDict):
+    max_amount: SaveMissionSuccessObjectPendingBoundsLinesItemPeriodCapMaxAmount
+    '\n    Most per period.\n    '
+    period: Literal["day", "week", "month"]
+    '\n    Calendar period.\n    '
+
+class SaveMissionSuccessObjectPendingBoundsLinesItem(TypedDict):
+    line_id: NotRequired[str]
+    '\n    Omit on a new line; the answer returns its id.\n    '
+    name: str
+    '\n    The line\'s name.\n    '
+    min_pct: NotRequired[SaveMissionSuccessObjectPendingBoundsLinesItemMinPct]
+    '\n    At least this percentage of the plan\'s total.\n    '
+    max_pct: NotRequired[SaveMissionSuccessObjectPendingBoundsLinesItemMaxPct]
+    '\n    At most this percentage of the plan\'s total.\n    '
+    min_amount: NotRequired[SaveMissionSuccessObjectPendingBoundsLinesItemMinAmount]
+    '\n    At least this amount, in the plan\'s currency.\n    '
+    max_amount: NotRequired[SaveMissionSuccessObjectPendingBoundsLinesItemMaxAmount]
+    '\n    At most this amount, in the plan\'s currency.\n    '
+    period_cap: NotRequired[SaveMissionSuccessObjectPendingBoundsLinesItemPeriodCap]
+    '\n    At most this amount each day, week or month, in the plan\'s currency.\n    '
+    match: NotRequired[SaveMissionSuccessObjectPendingBoundsLinesItemMatch]
+    '\n    What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines\n    '
+
 SaveMissionSuccessObjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
 
 class SaveMissionSuccessObjectPendingBoundsTargets(TypedDict):
@@ -836,6 +1014,8 @@ class SaveMissionSuccessObjectPendingBounds(TypedDict):
     '\n    Daily action count and IU cap.\n    '
     targets: SaveMissionSuccessObjectPendingBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
+    lines: NotRequired[list[SaveMissionSuccessObjectPendingBoundsLinesItem]]
+    '\n    How the plan splits its budget, in AdCP\'s plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan\'s lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator\'s approval, as any wider limit does.\n    '
     revision: int
     approval: SaveMissionSuccessObjectPendingBoundsApprovalValue | None
 
@@ -1447,6 +1627,64 @@ class SaveMissionSuccessProjectBoundsLimits(TypedDict):
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
 
+SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessProjectBoundsLinesItemMatchContentCategoriesItem(TypedDict):
+    taxonomy: str
+    '\n    Taxonomy\n    '
+    id: str
+    '\n    Category id\n    '
+
+class SaveMissionSuccessProjectBoundsLinesItemMatch(TypedDict):
+    channels: NotRequired[list[SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem]]
+    '\n    Channels\n    '
+    property_types: NotRequired[list[str]]
+    '\n    Property types\n    '
+    device_types: NotRequired[list[str]]
+    '\n    Device types\n    '
+    content_categories: NotRequired[list[SaveMissionSuccessProjectBoundsLinesItemMatchContentCategoriesItem]]
+    '\n    Content categories\n    '
+    sellers: NotRequired[list[str]]
+    '\n    Seller agent URLs\n    '
+    geo: NotRequired[dict[str, JsonValue]]
+    '\n    Geo\n    '
+    audience: NotRequired[list[dict[str, JsonValue]]]
+    '\n    Audience\n    '
+
+SaveMissionSuccessProjectBoundsLinesItemMaxAmount: TypeAlias = float
+
+SaveMissionSuccessProjectBoundsLinesItemMaxPct: TypeAlias = float
+
+SaveMissionSuccessProjectBoundsLinesItemMinAmount: TypeAlias = float
+
+SaveMissionSuccessProjectBoundsLinesItemMinPct: TypeAlias = float
+
+SaveMissionSuccessProjectBoundsLinesItemPeriodCapMaxAmount: TypeAlias = float
+
+class SaveMissionSuccessProjectBoundsLinesItemPeriodCap(TypedDict):
+    max_amount: SaveMissionSuccessProjectBoundsLinesItemPeriodCapMaxAmount
+    '\n    Most per period.\n    '
+    period: Literal["day", "week", "month"]
+    '\n    Calendar period.\n    '
+
+class SaveMissionSuccessProjectBoundsLinesItem(TypedDict):
+    line_id: NotRequired[str]
+    '\n    Omit on a new line; the answer returns its id.\n    '
+    name: str
+    '\n    The line\'s name.\n    '
+    min_pct: NotRequired[SaveMissionSuccessProjectBoundsLinesItemMinPct]
+    '\n    At least this percentage of the plan\'s total.\n    '
+    max_pct: NotRequired[SaveMissionSuccessProjectBoundsLinesItemMaxPct]
+    '\n    At most this percentage of the plan\'s total.\n    '
+    min_amount: NotRequired[SaveMissionSuccessProjectBoundsLinesItemMinAmount]
+    '\n    At least this amount, in the plan\'s currency.\n    '
+    max_amount: NotRequired[SaveMissionSuccessProjectBoundsLinesItemMaxAmount]
+    '\n    At most this amount, in the plan\'s currency.\n    '
+    period_cap: NotRequired[SaveMissionSuccessProjectBoundsLinesItemPeriodCap]
+    '\n    At most this amount each day, week or month, in the plan\'s currency.\n    '
+    match: NotRequired[SaveMissionSuccessProjectBoundsLinesItemMatch]
+    '\n    What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines\n    '
+
 SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem: TypeAlias = str
 
 class SaveMissionSuccessProjectBoundsTargets(TypedDict):
@@ -1469,6 +1707,8 @@ class SaveMissionSuccessProjectBounds(TypedDict):
     '\n    Daily action count and IU cap.\n    '
     targets: SaveMissionSuccessProjectBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
+    lines: NotRequired[list[SaveMissionSuccessProjectBoundsLinesItem]]
+    '\n    How the plan splits its budget, in AdCP\'s plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan\'s lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator\'s approval, as any wider limit does.\n    '
     revision: int
     approval: SaveMissionSuccessProjectBoundsApprovalValue | None
 
@@ -1546,6 +1786,64 @@ class SaveMissionSuccessProjectPendingBoundsLimits(TypedDict):
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
 
+SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+class SaveMissionSuccessProjectPendingBoundsLinesItemMatchContentCategoriesItem(TypedDict):
+    taxonomy: str
+    '\n    Taxonomy\n    '
+    id: str
+    '\n    Category id\n    '
+
+class SaveMissionSuccessProjectPendingBoundsLinesItemMatch(TypedDict):
+    channels: NotRequired[list[SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem]]
+    '\n    Channels\n    '
+    property_types: NotRequired[list[str]]
+    '\n    Property types\n    '
+    device_types: NotRequired[list[str]]
+    '\n    Device types\n    '
+    content_categories: NotRequired[list[SaveMissionSuccessProjectPendingBoundsLinesItemMatchContentCategoriesItem]]
+    '\n    Content categories\n    '
+    sellers: NotRequired[list[str]]
+    '\n    Seller agent URLs\n    '
+    geo: NotRequired[dict[str, JsonValue]]
+    '\n    Geo\n    '
+    audience: NotRequired[list[dict[str, JsonValue]]]
+    '\n    Audience\n    '
+
+SaveMissionSuccessProjectPendingBoundsLinesItemMaxAmount: TypeAlias = float
+
+SaveMissionSuccessProjectPendingBoundsLinesItemMaxPct: TypeAlias = float
+
+SaveMissionSuccessProjectPendingBoundsLinesItemMinAmount: TypeAlias = float
+
+SaveMissionSuccessProjectPendingBoundsLinesItemMinPct: TypeAlias = float
+
+SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCapMaxAmount: TypeAlias = float
+
+class SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCap(TypedDict):
+    max_amount: SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCapMaxAmount
+    '\n    Most per period.\n    '
+    period: Literal["day", "week", "month"]
+    '\n    Calendar period.\n    '
+
+class SaveMissionSuccessProjectPendingBoundsLinesItem(TypedDict):
+    line_id: NotRequired[str]
+    '\n    Omit on a new line; the answer returns its id.\n    '
+    name: str
+    '\n    The line\'s name.\n    '
+    min_pct: NotRequired[SaveMissionSuccessProjectPendingBoundsLinesItemMinPct]
+    '\n    At least this percentage of the plan\'s total.\n    '
+    max_pct: NotRequired[SaveMissionSuccessProjectPendingBoundsLinesItemMaxPct]
+    '\n    At most this percentage of the plan\'s total.\n    '
+    min_amount: NotRequired[SaveMissionSuccessProjectPendingBoundsLinesItemMinAmount]
+    '\n    At least this amount, in the plan\'s currency.\n    '
+    max_amount: NotRequired[SaveMissionSuccessProjectPendingBoundsLinesItemMaxAmount]
+    '\n    At most this amount, in the plan\'s currency.\n    '
+    period_cap: NotRequired[SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCap]
+    '\n    At most this amount each day, week or month, in the plan\'s currency.\n    '
+    match: NotRequired[SaveMissionSuccessProjectPendingBoundsLinesItemMatch]
+    '\n    What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines\n    '
+
 SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem: TypeAlias = str
 
 class SaveMissionSuccessProjectPendingBoundsTargets(TypedDict):
@@ -1568,6 +1866,8 @@ class SaveMissionSuccessProjectPendingBounds(TypedDict):
     '\n    Daily action count and IU cap.\n    '
     targets: SaveMissionSuccessProjectPendingBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
+    lines: NotRequired[list[SaveMissionSuccessProjectPendingBoundsLinesItem]]
+    '\n    How the plan splits its budget, in AdCP\'s plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan\'s lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator\'s approval, as any wider limit does.\n    '
     revision: int
     approval: SaveMissionSuccessProjectPendingBoundsApprovalValue | None
 
@@ -2439,6 +2739,52 @@ SaveProjectInputBoundsChannelsMixTargetsValue: TypeAlias = SaveMissionInputBound
 SaveProjectInputBoundsFlight: TypeAlias = SaveMissionInputBoundsFlight
 
 SaveProjectInputBoundsLimits: TypeAlias = SaveMissionInputBoundsLimits
+
+class SaveProjectInputBoundsLinesItemMatchContentCategoriesItem(TypedDict):
+    taxonomy: str
+    '\n    Taxonomy\n    '
+    id: str
+    '\n    Category id\n    '
+
+class SaveProjectInputBoundsLinesItemMatch(TypedDict):
+    channels: NotRequired[list[SaveMissionRequestBoundsLinesItemMatchChannelsItem]]
+    '\n    Channels\n    '
+    property_types: NotRequired[list[str]]
+    '\n    Property types\n    '
+    device_types: NotRequired[list[str]]
+    '\n    Device types\n    '
+    content_categories: NotRequired[list[SaveProjectInputBoundsLinesItemMatchContentCategoriesItem]]
+    '\n    Content categories\n    '
+    sellers: NotRequired[list[str]]
+    '\n    Seller agent URLs\n    '
+    geo: NotRequired[dict[str, JsonValue]]
+    '\n    Geo\n    '
+    audience: NotRequired[list[dict[str, JsonValue]]]
+    '\n    Audience\n    '
+
+class SaveProjectInputBoundsLinesItemPeriodCap(TypedDict):
+    max_amount: SaveMissionRequestBoundsLinesItemPeriodCapMaxAmount
+    '\n    Most per period.\n    '
+    period: Literal["day", "week", "month"]
+    '\n    Calendar period.\n    '
+
+class SaveProjectInputBoundsLinesItem(TypedDict):
+    line_id: NotRequired[str]
+    '\n    Omit on a new line; the answer returns its id.\n    '
+    name: str
+    '\n    The line\'s name.\n    '
+    min_pct: NotRequired[SaveMissionRequestBoundsLinesItemMinPct]
+    '\n    At least this percentage of the plan\'s total.\n    '
+    max_pct: NotRequired[SaveMissionRequestBoundsLinesItemMaxPct]
+    '\n    At most this percentage of the plan\'s total.\n    '
+    min_amount: NotRequired[SaveMissionRequestBoundsLinesItemMinAmount]
+    '\n    At least this amount, in the plan\'s currency.\n    '
+    max_amount: NotRequired[SaveMissionRequestBoundsLinesItemMaxAmount]
+    '\n    At most this amount, in the plan\'s currency.\n    '
+    period_cap: NotRequired[SaveProjectInputBoundsLinesItemPeriodCap]
+    '\n    At most this amount each day, week or month, in the plan\'s currency.\n    '
+    match: NotRequired[SaveProjectInputBoundsLinesItemMatch]
+    '\n    What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines\n    '
 
 SaveProjectInputBoundsTargets: TypeAlias = SaveMissionInputBoundsTargets
 
