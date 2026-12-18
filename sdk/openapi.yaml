@@ -165620,6 +165620,7 @@ components:
                   - write_unsettled
                   - routine_paused
                   - plan_step_waiting
+                  - mission_check_failed
                   - canvas_draft_waiting
               cause:
                 type: string
@@ -165639,6 +165640,7 @@ components:
                   - routine_paused
                   - plan_step_waiting
                   - canvas_draft_waiting
+                  - mission_check_failed
               blocking:
                 default: true
                 type: boolean
@@ -166786,6 +166788,7 @@ components:
                   - write_unsettled
                   - routine_paused
                   - plan_step_waiting
+                  - mission_check_failed
                   - canvas_draft_waiting
               cause:
                 type: string
@@ -166805,6 +166808,7 @@ components:
                   - routine_paused
                   - plan_step_waiting
                   - canvas_draft_waiting
+                  - mission_check_failed
               blocking:
                 default: true
                 type: boolean
