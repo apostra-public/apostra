@@ -38418,6 +38418,29 @@ paths:
                                       anyOf:
                                         - type: object
                                           properties:
+                                            itemId:
+                                              type: string
+                                            provider:
+                                              type: string
+                                              enum:
+                                                - website
+                                                - rss
+                                                - youtube_channel
+                                            showNotes:
+                                              anyOf:
+                                                - type: string
+                                                  maxLength: 20000
+                                                  description: Show notes, limited to 20,000 Unicode code points.
+                                                - type: 'null'
+                                            uses:
+                                              type: array
+                                              items:
+                                                type: string
+                                                enum:
+                                                  - agent_context
+                                                  - creative_generation
+                                                  - fact_proposals
+                                                  - surface_publish
                                             brandSourceId:
                                               type:
                                                 - string
@@ -38486,6 +38509,10 @@ paths:
                                                   additionalProperties: false
                                                 - type: 'null'
                                           required:
+                                            - itemId
+                                            - provider
+                                            - showNotes
+                                            - uses
                                             - brandSourceId
                                             - itemUrl
                                             - itemKind
@@ -38628,6 +38655,127 @@ paths:
                           - kind
                           - object
                         additionalProperties: {}
+                        if:
+                          properties:
+                            kind:
+                              const: material
+                          required:
+                            - kind
+                        then:
+                          properties:
+                            object:
+                              properties:
+                                listing:
+                                  $schema: https://json-schema.org/draft/2020-12/schema
+                                  anyOf:
+                                    - anyOf:
+                                        - type: object
+                                          properties:
+                                            itemId:
+                                              type: string
+                                            provider:
+                                              type: string
+                                              enum:
+                                                - website
+                                                - rss
+                                                - youtube_channel
+                                            showNotes:
+                                              anyOf:
+                                                - type: string
+                                                  maxLength: 20000
+                                                  description: Show notes, limited to 20,000 Unicode code points.
+                                                - type: 'null'
+                                            uses:
+                                              type: array
+                                              items:
+                                                type: string
+                                                enum:
+                                                  - agent_context
+                                                  - creative_generation
+                                                  - fact_proposals
+                                                  - surface_publish
+                                            brandSourceId:
+                                              type:
+                                                - string
+                                                - 'null'
+                                            itemUrl:
+                                              type:
+                                                - string
+                                                - 'null'
+                                            itemKind:
+                                              anyOf:
+                                                - type: string
+                                                  enum:
+                                                    - page
+                                                    - episode
+                                                    - article
+                                                    - post
+                                                    - video
+                                                - type: 'null'
+                                            publishedAt:
+                                              type:
+                                                - string
+                                                - 'null'
+                                            durationSeconds:
+                                              type:
+                                                - number
+                                                - 'null'
+                                            listenLinks:
+                                              type: array
+                                              items:
+                                                type: object
+                                                properties:
+                                                  platform:
+                                                    type: string
+                                                    enum:
+                                                      - apple_podcasts
+                                                      - spotify
+                                                      - youtube
+                                                      - web
+                                                  url:
+                                                    type: string
+                                                    pattern: ^https:\/\/
+                                                required:
+                                                  - platform
+                                                  - url
+                                                additionalProperties: false
+                                            transcript:
+                                              anyOf:
+                                                - type: object
+                                                  properties:
+                                                    source:
+                                                      anyOf:
+                                                        - type: string
+                                                          enum:
+                                                            - publisher
+                                                            - apostra
+                                                        - type: 'null'
+                                                    state:
+                                                      type: string
+                                                      enum:
+                                                        - available
+                                                        - pending
+                                                        - not_available
+                                                  required:
+                                                    - source
+                                                    - state
+                                                  additionalProperties: false
+                                                - type: 'null'
+                                          required:
+                                            - itemId
+                                            - provider
+                                            - showNotes
+                                            - uses
+                                            - brandSourceId
+                                            - itemUrl
+                                            - itemKind
+                                            - publishedAt
+                                            - durationSeconds
+                                            - listenLinks
+                                            - transcript
+                                          additionalProperties: false
+                                        - type: 'null'
+                                    - type: 'null'
                   error:
                     type: 'null'
                 required:
@@ -58411,9 +58559,55 @@ paths:
                                   - name
                                 additionalProperties: false
                               sync:
-                                type: 'null'
+                                anyOf:
+                                  - type: object
+                                    properties:
+                                      state:
+                                        type: string
+                                        enum:
+                                          - syncing
+                                          - synced
+                                          - failed
+                                      lastSyncedAt:
+                                        anyOf:
+                                          - type: string
+                                            format: date-time
+                                            pattern: >-
+                                              ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                                          - type: 'null'
+                                      failureCode:
+                                        anyOf:
+                                          - type: string
+                                            enum:
+                                              - youtube_channel_id_required
+                                              - source_unreachable
+                                              - robots_unavailable
+                                              - robots_disallowed
+                                          - type: 'null'
+                                      lastOutcome:
+                                        type: string
+                                        const: partial
+                                      attentionDetail:
+                                        type: string
+                                    required:
+                                      - state
+                                      - lastSyncedAt
+                                      - failureCode
+                                    additionalProperties: false
+                                  - type: 'null'
                               transcription:
-                                type: 'null'
+                                anyOf:
+                                  - type: object
+                                    properties:
+                                      blockedReason:
+                                        anyOf:
+                                          - type: string
+                                            const: reconfirm_required
+                                          - type: 'null'
+                                    required:
+                                      - blockedReason
+                                    additionalProperties: false
+                                  - type: 'null'
                               links:
                                 maxItems: 0
                                 type: array
@@ -175675,6 +175869,24 @@ components:
             anyOf:
               - type: object
                 properties:
+                  itemId:
+                    type: string
+                  provider:
+                    type: string
+                    enum:
+                      - website
+                      - rss
+                      - youtube_channel
+                  showNotes:
+                    anyOf:
+                      - type: string
+                        maxLength: 20000
+                        description: Show notes, limited to 20,000 Unicode code points.
+                      - type: 'null'
+                  uses:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/search_success_SearchMaterialPageOutputResultsItemListingUsesItem'
                   brandSourceId:
                     type:
                       - string
@@ -175743,6 +175955,10 @@ components:
                         additionalProperties: false
                       - type: 'null'
                 required:
+                  - itemId
+                  - provider
+                  - showNotes
+                  - uses
                   - brandSourceId
                   - itemUrl
                   - itemKind
@@ -176356,12 +176572,7 @@ components:
               uses:
                 type: array
                 items:
-                  type: string
-                  enum:
-                    - agent_context
-                    - creative_generation
-                    - fact_proposals
-                    - surface_publish
+                  $ref: '#/components/schemas/search_success_SearchBrandSourcePageOutputResultsItemRightsUsesItem'
               confirmedBy:
                 anyOf:
                   - $ref: '#/components/schemas/search_success_BrandSourceConfirmer'
@@ -176435,9 +176646,55 @@ components:
               - name
             additionalProperties: false
           sync:
-            type: 'null'
+            anyOf:
+              - type: object
+                properties:
+                  state:
+                    type: string
+                    enum:
+                      - syncing
+                      - synced
+                      - failed
+                  lastSyncedAt:
+                    anyOf:
+                      - type: string
+                        format: date-time
+                        pattern: >-
+                          ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                      - type: 'null'
+                  failureCode:
+                    anyOf:
+                      - type: string
+                        enum:
+                          - youtube_channel_id_required
+                          - source_unreachable
+                          - robots_unavailable
+                          - robots_disallowed
+                      - type: 'null'
+                  lastOutcome:
+                    type: string
+                    const: partial
+                  attentionDetail:
+                    type: string
+                required:
+                  - state
+                  - lastSyncedAt
+                  - failureCode
+                additionalProperties: false
+              - type: 'null'
           transcription:
-            type: 'null'
+            anyOf:
+              - type: object
+                properties:
+                  blockedReason:
+                    anyOf:
+                      - type: string
+                        const: reconfirm_required
+                      - type: 'null'
+                required:
+                  - blockedReason
+                additionalProperties: false
+              - type: 'null'
           links:
             maxItems: 0
             type: array
@@ -179630,6 +179887,13 @@ components:
         - counts
       additionalProperties: false
     search_success_SearchMaterialPageOutputValue: {}
+    search_success_SearchMaterialPageOutputResultsItemListingUsesItem:
+      type: string
+      enum:
+        - agent_context
+        - creative_generation
+        - fact_proposals
+        - surface_publish
     search_success_SearchCoveragePageOutputTotal:
       type: number
     search_success_SearchCoveragePageOutputTotalLowerBound:
@@ -180927,6 +181191,13 @@ components:
     search_success_SearchBrandSourcePageOutputNextCursor:
       type: string
     search_success_SearchBrandSourcePageOutputValue: {}
+    search_success_SearchBrandSourcePageOutputResultsItemRightsUsesItem:
+      type: string
+      enum:
+        - agent_context
+        - creative_generation
+        - fact_proposals
+        - surface_publish
     search_success_SearchSignalPageOutputTotal:
       type: number
     search_success_SearchSignalPageOutputTotalLowerBound:

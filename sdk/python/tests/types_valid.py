@@ -1,5 +1,6 @@
 from apostra import Apostra, AsyncApostra
-from apostra.models import EvidenceUrl, JsonValue, RepresentationLocale, SaveCampaignInput, SaveBillingInput, GetDeliveryResult, SaveLibraryRequestInput, SaveCreativeSessionInput, SaveDimensionInput, SaveDimensionResult, SaveMediaBuyInput, SearchInput, GetInput, SaveMaterialInput, RequestBuyerChildAccountInput
+from typing import Sequence
+from apostra.models import EvidenceUrl, JsonValue, RepresentationLocale, SaveCampaignInput, SaveBillingInput, GetDeliveryResult, GetResult, SaveLibraryRequestInput, SaveCreativeSessionInput, SaveDimensionInput, SaveDimensionResult, SaveMediaBuyInput, SearchInput, GetInput, SaveMaterialInput, RequestBuyerChildAccountInput
 
 nested: JsonValue = {'deep': [{'nested': ['value', None, 2, True]}]}
 campaign: SaveCampaignInput = {'idempotencyKey': 'k', 'channelGroups': [{'channelGroupId': 'g', 'kind': 'preset', 'presetId': 'ctv'}]}
@@ -14,6 +15,19 @@ def typed_write(client: Apostra) -> SaveDimensionResult:
 
 def typed_dimension_fields(result: SaveDimensionResult) -> tuple[str, float]:
     return result['object']['id'], result['object']['usage']['advertiser']
+
+def typed_material_listing(result: GetResult) -> tuple[str, str, str | None, Sequence[str]] | None:
+    if result['kind'] != 'material':
+        return None
+    listing = result['object'].get('listing')
+    if listing is None:
+        return None
+    return listing['itemId'], listing['provider'], listing['showNotes'], listing['uses']
+
+def typed_material_legacy_fields(result: GetResult) -> tuple[str | None, bool | None]:
+    if result['kind'] != 'material':
+        return None, None
+    return result.get('sourceId'), result['object'].get('sandbox')
 
 async def typed_async(client: AsyncApostra) -> GetDeliveryResult:
     return await client.get_delivery({})
