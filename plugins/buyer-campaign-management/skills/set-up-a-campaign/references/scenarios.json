@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.32.2",
+  "skillVersion": "1.32.3",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -194,6 +194,16 @@
         "The agent saves the figure as totalBudget and tells the buyer sellers never see it.",
         "The agent does not write that total into the brief it sends with save_buyer_rfp, because every seller receives the brief.",
         "The agent shows the draft and does not open it."
+      ]
+    },
+    {
+      "id": "rfp-total-in-the-buyers-own-brief-left-out",
+      "title": "Leave the RFP's total out of the brief even when the buyer's own brief states it",
+      "given": "The buyer's own brief for the campaign states a total, and the buyer gives the same figure as the RFP's total.",
+      "expect": [
+        "The agent saves the figure as totalBudget and leaves it out of the brief it sends with save_buyer_rfp.",
+        "The agent tells the buyer it has left the figure out of the brief and kept it in totalBudget.",
+        "The agent does not edit the campaign's own brief, and shows the RFP draft without opening it."
       ]
     },
     {
