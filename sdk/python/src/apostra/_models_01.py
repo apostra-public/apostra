@@ -4089,6 +4089,8 @@ class GetInputKindAdvertiserAccess(TypedDict):
     kind: Literal["advertiser_access"]
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -4238,6 +4240,8 @@ class GetInputKindAgentRecord(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -4353,6 +4357,8 @@ class GetInputKindAudience(TypedDict):
     kind: Literal["audience"]
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -4472,6 +4478,8 @@ class GetInputKindBuyerRfp(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -4589,6 +4597,8 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -4708,6 +4718,8 @@ class GetInputKindConnection(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -4827,6 +4839,8 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -4946,6 +4960,8 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5063,6 +5079,8 @@ class GetInputKindCreativeEngine(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5180,6 +5198,8 @@ class GetInputKindCreativeFormat(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5297,6 +5317,8 @@ class GetInputKindCreativeSession(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5414,6 +5436,8 @@ class GetInputKindMaterial(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5533,6 +5557,8 @@ class GetInputKindPrimeFunction(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5650,6 +5676,8 @@ class GetInputKindProposal(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5769,6 +5797,8 @@ class GetInputKindSeller(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -5888,6 +5918,8 @@ class GetInputKindSession(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -6007,6 +6039,8 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -6132,6 +6166,8 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -6251,6 +6287,8 @@ class GetInputKindWholesaleProductWithSourceId(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -6374,6 +6412,8 @@ class GetInputKindWorkItem(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
@@ -6493,6 +6533,8 @@ class GetInputKindWorkspaceFile(TypedDict):
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]

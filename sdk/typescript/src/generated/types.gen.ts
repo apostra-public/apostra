@@ -1088,6 +1088,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -1423,6 +1427,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -1729,6 +1737,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -2030,6 +2042,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -2333,6 +2349,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -2641,6 +2661,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -2947,6 +2971,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -3246,6 +3274,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -3549,6 +3581,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -3853,6 +3889,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -4156,6 +4196,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -4458,6 +4502,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -4762,6 +4810,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -5064,6 +5116,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -5371,6 +5427,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -5676,6 +5736,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -5983,6 +6047,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -6288,6 +6356,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -6595,6 +6667,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -6898,6 +6974,10 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
         through?: string;
@@ -7200,6 +7280,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */
@@ -7506,6 +7590,10 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
         /**
          * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
          */

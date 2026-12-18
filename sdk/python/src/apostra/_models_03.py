@@ -766,6 +766,8 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
     '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
     limit: NotRequired[int]
