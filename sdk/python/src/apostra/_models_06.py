@@ -40,6 +40,8 @@ class SaveMissionInputBoundsLimits(TypedDict):
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: NotRequired[float | None]
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    monthlyIuBudget: NotRequired[float | None]
+    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 class SaveMissionInputBoundsLinesItemMatchContentCategoriesItem(TypedDict):
     taxonomy: str
@@ -213,7 +215,7 @@ class SaveMissionInputBounds(TypedDict):
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
     '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveMissionInputBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
+    '\n    Daily action count and IU caps.\n    '
     targets: SaveMissionInputBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
     lines: NotRequired[list[SaveMissionInputBoundsLinesItem]]
@@ -776,6 +778,8 @@ class SaveMissionSuccessObjectBoundsLimits(TypedDict):
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    monthlyIuBudget: float | None
+    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessObjectBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -854,7 +858,7 @@ class SaveMissionSuccessObjectBounds(TypedDict):
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
     '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveMissionSuccessObjectBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
+    '\n    Daily action count and IU caps.\n    '
     targets: SaveMissionSuccessObjectBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
     lines: NotRequired[list[SaveMissionSuccessObjectBoundsLinesItem]]
@@ -872,7 +876,15 @@ class SaveMissionSuccessObjectIuUseValue(TypedDict):
     usedIus: float
     '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
     capIus: float | None
-    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
+    '\n    The Project\'s cap over its whole life in IUs, or null when it has none.\n    '
+    monthlyUsedIus: float
+    '\n    IUs the Prime has caused to be charged for this Project in the current billing cycle.\n    '
+    monthlyCapIus: float | None
+    '\n    The Project\'s cap in IUs for each billing cycle, or null when it has none.\n    '
+    cycleStart: str
+    '\n    When the current billing cycle started, as an ISO timestamp.\n    '
+    cycleEnd: str
+    '\n    When the current billing cycle ends, as an ISO timestamp.\n    '
 
 SaveMissionSuccessObjectLeadPrincipalId: TypeAlias = str
 
@@ -935,6 +947,8 @@ class SaveMissionSuccessObjectPendingBoundsLimits(TypedDict):
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    monthlyIuBudget: float | None
+    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessObjectPendingBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -1013,7 +1027,7 @@ class SaveMissionSuccessObjectPendingBounds(TypedDict):
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
     '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveMissionSuccessObjectPendingBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
+    '\n    Daily action count and IU caps.\n    '
     targets: SaveMissionSuccessObjectPendingBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
     lines: NotRequired[list[SaveMissionSuccessObjectPendingBoundsLinesItem]]
@@ -1629,6 +1643,8 @@ class SaveMissionSuccessProjectBoundsLimits(TypedDict):
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    monthlyIuBudget: float | None
+    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -1707,7 +1723,7 @@ class SaveMissionSuccessProjectBounds(TypedDict):
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
     '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveMissionSuccessProjectBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
+    '\n    Daily action count and IU caps.\n    '
     targets: SaveMissionSuccessProjectBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
     lines: NotRequired[list[SaveMissionSuccessProjectBoundsLinesItem]]
@@ -1725,7 +1741,15 @@ class SaveMissionSuccessProjectIuUseValue(TypedDict):
     usedIus: float
     '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
     capIus: float | None
-    '\n    The Project\'s cap in IUs, or null when it has none.\n    '
+    '\n    The Project\'s cap over its whole life in IUs, or null when it has none.\n    '
+    monthlyUsedIus: float
+    '\n    IUs the Prime has caused to be charged for this Project in the current billing cycle.\n    '
+    monthlyCapIus: float | None
+    '\n    The Project\'s cap in IUs for each billing cycle, or null when it has none.\n    '
+    cycleStart: str
+    '\n    When the current billing cycle started, as an ISO timestamp.\n    '
+    cycleEnd: str
+    '\n    When the current billing cycle ends, as an ISO timestamp.\n    '
 
 SaveMissionSuccessProjectLeadPrincipalId: TypeAlias = str
 
@@ -1788,6 +1812,8 @@ class SaveMissionSuccessProjectPendingBoundsLimits(TypedDict):
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
     '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    monthlyIuBudget: float | None
+    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -1866,7 +1892,7 @@ class SaveMissionSuccessProjectPendingBounds(TypedDict):
     autonomousActions: list[Literal["move_budget", "change_pacing", "pause_or_resume_media_buy", "assign_approved_creative", "post_message", "save_memory", "save_library_draft", "open_draft_pull_request", "comment_on_issue", "post_in_team_channel"]]
     '\n    The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.\n    '
     limits: SaveMissionSuccessProjectPendingBoundsLimits
-    '\n    Daily action count and IU cap.\n    '
+    '\n    Daily action count and IU caps.\n    '
     targets: SaveMissionSuccessProjectPendingBoundsTargets
     '\n    The media buys autonomous actions may change.\n    '
     lines: NotRequired[list[SaveMissionSuccessProjectPendingBoundsLinesItem]]
