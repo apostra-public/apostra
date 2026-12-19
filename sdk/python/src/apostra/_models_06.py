@@ -712,7 +712,9 @@ class SaveMissionSuccessObjectAttachmentsItemKindRfp(TypedDict):
 
 class SaveMissionSuccessObjectAttentionItem(TypedDict):
     kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "mission_check_failed", "canvas_draft_waiting"]
-    cause: Literal["bounds_approval_pending", "new_bounds_needed_dates_ended", "new_bounds_needed_restored", "new_bounds_needed_draft", "new_bounds_needed_draft_with_goal", "new_bounds_needed_draft_internal", "reapproval_needed", "resume_needed_stopped_by_person", "resume_needed_stopped_by_agent", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "canvas_draft_waiting", "mission_check_failed"]
+    reasonCode: str
+    '\n    Which wording `reason` uses, one code for each sentence the server writes, so a page can say it in the reader\'s language. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: bounds_approval_pending, new_bounds_needed_dates_ended, new_bounds_needed_restored, new_bounds_needed_draft, new_bounds_needed_draft_with_goal, new_bounds_needed_draft_internal, reapproval_needed, resume_needed_stopped_by_person, resume_needed_stopped_by_agent, account_stop_on, iu_cap_reached, write_unsettled, routine_paused_project_stopped, routine_paused_failed_twice, plan_step_waiting, canvas_draft_waiting, mission_check_failed.\n    '
+    leadName: str | None
     blocking: bool
     reason: str
     url: str | None
@@ -728,6 +730,8 @@ class SaveMissionSuccessObjectAutonomy(TypedDict):
     '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
     reason: str | None
     '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
+    reasonCode: str | None
+    '\n    Which wording `reason` uses, so a page can say it in the reader\'s language. Null exactly when `reason` is null. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: no_limits_approved, review_required, no_action_approved.\n    '
     quality: SaveMissionSuccessObjectAutonomyQuality
     '\n    Read-only scores; they never gate the agent.\n    '
 
@@ -1577,7 +1581,9 @@ class SaveMissionSuccessProjectAttachmentsItemKindRfp(TypedDict):
 
 class SaveMissionSuccessProjectAttentionItem(TypedDict):
     kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "mission_check_failed", "canvas_draft_waiting"]
-    cause: Literal["bounds_approval_pending", "new_bounds_needed_dates_ended", "new_bounds_needed_restored", "new_bounds_needed_draft", "new_bounds_needed_draft_with_goal", "new_bounds_needed_draft_internal", "reapproval_needed", "resume_needed_stopped_by_person", "resume_needed_stopped_by_agent", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "canvas_draft_waiting", "mission_check_failed"]
+    reasonCode: str
+    '\n    Which wording `reason` uses, one code for each sentence the server writes, so a page can say it in the reader\'s language. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: bounds_approval_pending, new_bounds_needed_dates_ended, new_bounds_needed_restored, new_bounds_needed_draft, new_bounds_needed_draft_with_goal, new_bounds_needed_draft_internal, reapproval_needed, resume_needed_stopped_by_person, resume_needed_stopped_by_agent, account_stop_on, iu_cap_reached, write_unsettled, routine_paused_project_stopped, routine_paused_failed_twice, plan_step_waiting, canvas_draft_waiting, mission_check_failed.\n    '
+    leadName: str | None
     blocking: bool
     reason: str
     url: str | None
@@ -1593,6 +1599,8 @@ class SaveMissionSuccessProjectAutonomy(TypedDict):
     '\n    Whether the account\'s agent may act on its own inside the bounds. When false, a person approves each action.\n    '
     reason: str | None
     '\n    Why not, in plain words to pass on. Null when actsOnItsOwn is true.\n    '
+    reasonCode: str | None
+    '\n    Which wording `reason` uses, so a page can say it in the reader\'s language. Null exactly when `reason` is null. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: no_limits_approved, review_required, no_action_approved.\n    '
     quality: SaveMissionSuccessProjectAutonomyQuality
     '\n    Read-only scores; they never gate the agent.\n    '
 
