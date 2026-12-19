@@ -46901,7 +46901,7 @@ export type SaveMissionData = {
              */
             autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
             /**
-             * Daily action count and IU cap.
+             * Daily action count and IU caps.
              */
             limits: {
                 /**
@@ -46912,6 +46912,10 @@ export type SaveMissionData = {
                  * The Project's cap in IUs, or null for the account's spending cap alone.
                  */
                 iuBudget?: number | null;
+                /**
+                 * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+                 */
+                monthlyIuBudget?: number | null;
             };
             /**
              * The media buys autonomous actions may change.
@@ -47899,9 +47903,25 @@ export type SaveMissionSuccessObject = {
          */
         usedIus: number;
         /**
-         * The Project's cap in IUs, or null when it has none.
+         * The Project's cap over its whole life in IUs, or null when it has none.
          */
         capIus: number | null;
+        /**
+         * IUs the Prime has caused to be charged for this Project in the current billing cycle.
+         */
+        monthlyUsedIus: number;
+        /**
+         * The Project's cap in IUs for each billing cycle, or null when it has none.
+         */
+        monthlyCapIus: number | null;
+        /**
+         * When the current billing cycle started, as an ISO timestamp.
+         */
+        cycleStart: string;
+        /**
+         * When the current billing cycle ends, as an ISO timestamp.
+         */
+        cycleEnd: string;
     } | null;
     autonomy: {
         /**
@@ -48202,7 +48222,7 @@ export type SaveMissionSuccessObjectBounds = {
      */
     autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
-     * Daily action count and IU cap.
+     * Daily action count and IU caps.
      */
     limits: {
         /**
@@ -48213,6 +48233,10 @@ export type SaveMissionSuccessObjectBounds = {
          * The Project's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
+        /**
+         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         */
+        monthlyIuBudget: number | null;
     };
     /**
      * The media buys autonomous actions may change.
@@ -48393,7 +48417,7 @@ export type SaveMissionSuccessObjectPendingBounds = {
      */
     autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
-     * Daily action count and IU cap.
+     * Daily action count and IU caps.
      */
     limits: {
         /**
@@ -48404,6 +48428,10 @@ export type SaveMissionSuccessObjectPendingBounds = {
          * The Project's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
+        /**
+         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         */
+        monthlyIuBudget: number | null;
     };
     /**
      * The media buys autonomous actions may change.
@@ -49089,9 +49117,25 @@ export type SaveMissionSuccessProject = {
          */
         usedIus: number;
         /**
-         * The Project's cap in IUs, or null when it has none.
+         * The Project's cap over its whole life in IUs, or null when it has none.
          */
         capIus: number | null;
+        /**
+         * IUs the Prime has caused to be charged for this Project in the current billing cycle.
+         */
+        monthlyUsedIus: number;
+        /**
+         * The Project's cap in IUs for each billing cycle, or null when it has none.
+         */
+        monthlyCapIus: number | null;
+        /**
+         * When the current billing cycle started, as an ISO timestamp.
+         */
+        cycleStart: string;
+        /**
+         * When the current billing cycle ends, as an ISO timestamp.
+         */
+        cycleEnd: string;
     } | null;
     autonomy: {
         /**
@@ -49392,7 +49436,7 @@ export type SaveMissionSuccessProjectBounds = {
      */
     autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
-     * Daily action count and IU cap.
+     * Daily action count and IU caps.
      */
     limits: {
         /**
@@ -49403,6 +49447,10 @@ export type SaveMissionSuccessProjectBounds = {
          * The Project's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
+        /**
+         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         */
+        monthlyIuBudget: number | null;
     };
     /**
      * The media buys autonomous actions may change.
@@ -49583,7 +49631,7 @@ export type SaveMissionSuccessProjectPendingBounds = {
      */
     autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
     /**
-     * Daily action count and IU cap.
+     * Daily action count and IU caps.
      */
     limits: {
         /**
@@ -49594,6 +49642,10 @@ export type SaveMissionSuccessProjectPendingBounds = {
          * The Project's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
+        /**
+         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         */
+        monthlyIuBudget: number | null;
     };
     /**
      * The media buys autonomous actions may change.
@@ -51272,7 +51324,7 @@ export type SaveProjectData = {
              */
             autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
             /**
-             * Daily action count and IU cap.
+             * Daily action count and IU caps.
              */
             limits: {
                 /**
@@ -51283,6 +51335,10 @@ export type SaveProjectData = {
                  * The Project's cap in IUs, or null for the account's spending cap alone.
                  */
                 iuBudget?: number | null;
+                /**
+                 * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+                 */
+                monthlyIuBudget?: number | null;
             };
             /**
              * The media buys autonomous actions may change.

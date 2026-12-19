@@ -77552,8 +77552,17 @@ paths:
                             - type: number
                               exclusiveMinimum: 0
                             - type: 'null'
+                        monthlyIuBudget:
+                          default: null
+                          description: >-
+                            The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over
+                            its whole life. Null for no monthly limit.
+                          anyOf:
+                            - type: number
+                              exclusiveMinimum: 0
+                            - type: 'null'
                       additionalProperties: false
-                      description: Daily action count and IU cap.
+                      description: Daily action count and IU caps.
                     targets:
                       type: object
                       properties:
@@ -122538,8 +122547,17 @@ paths:
                             - type: number
                               exclusiveMinimum: 0
                             - type: 'null'
+                        monthlyIuBudget:
+                          default: null
+                          description: >-
+                            The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over
+                            its whole life. Null for no monthly limit.
+                          anyOf:
+                            - type: number
+                              exclusiveMinimum: 0
+                            - type: 'null'
                       additionalProperties: false
-                      description: Daily action count and IU cap.
+                      description: Daily action count and IU caps.
                     targets:
                       type: object
                       properties:
@@ -166112,10 +166130,30 @@ components:
                     - type: number
                       exclusiveMinimum: 0
                     - type: 'null'
-                  description: The Project's cap in IUs, or null when it has none.
+                  description: The Project's cap over its whole life in IUs, or null when it has none.
+                monthlyUsedIus:
+                  type: number
+                  minimum: 0
+                  description: IUs the Prime has caused to be charged for this Project in the current billing cycle.
+                monthlyCapIus:
+                  anyOf:
+                    - type: number
+                      exclusiveMinimum: 0
+                    - type: 'null'
+                  description: The Project's cap in IUs for each billing cycle, or null when it has none.
+                cycleStart:
+                  type: string
+                  description: When the current billing cycle started, as an ISO timestamp.
+                cycleEnd:
+                  type: string
+                  description: When the current billing cycle ends, as an ISO timestamp.
               required:
                 - usedIus
                 - capIus
+                - monthlyUsedIus
+                - monthlyCapIus
+                - cycleStart
+                - cycleEnd
               additionalProperties: false
             - type: 'null'
         autonomy:
@@ -167302,10 +167340,30 @@ components:
                     - type: number
                       exclusiveMinimum: 0
                     - type: 'null'
-                  description: The Project's cap in IUs, or null when it has none.
+                  description: The Project's cap over its whole life in IUs, or null when it has none.
+                monthlyUsedIus:
+                  type: number
+                  minimum: 0
+                  description: IUs the Prime has caused to be charged for this Project in the current billing cycle.
+                monthlyCapIus:
+                  anyOf:
+                    - type: number
+                      exclusiveMinimum: 0
+                    - type: 'null'
+                  description: The Project's cap in IUs for each billing cycle, or null when it has none.
+                cycleStart:
+                  type: string
+                  description: When the current billing cycle started, as an ISO timestamp.
+                cycleEnd:
+                  type: string
+                  description: When the current billing cycle ends, as an ISO timestamp.
               required:
                 - usedIus
                 - capIus
+                - monthlyUsedIus
+                - monthlyCapIus
+                - cycleStart
+                - cycleEnd
               additionalProperties: false
             - type: 'null'
         autonomy:
@@ -168301,11 +168359,21 @@ components:
                 - type: number
                   exclusiveMinimum: 0
                 - type: 'null'
+            monthlyIuBudget:
+              default: null
+              description: >-
+                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                life. Null for no monthly limit.
+              anyOf:
+                - type: number
+                  exclusiveMinimum: 0
+                - type: 'null'
           required:
             - maxActionsPerDay
             - iuBudget
+            - monthlyIuBudget
           additionalProperties: false
-          description: Daily action count and IU cap.
+          description: Daily action count and IU caps.
         targets:
           type: object
           properties:
@@ -168655,11 +168723,21 @@ components:
                 - type: number
                   exclusiveMinimum: 0
                 - type: 'null'
+            monthlyIuBudget:
+              default: null
+              description: >-
+                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                life. Null for no monthly limit.
+              anyOf:
+                - type: number
+                  exclusiveMinimum: 0
+                - type: 'null'
           required:
             - maxActionsPerDay
             - iuBudget
+            - monthlyIuBudget
           additionalProperties: false
-          description: Daily action count and IU cap.
+          description: Daily action count and IU caps.
         targets:
           type: object
           properties:
@@ -169671,11 +169749,21 @@ components:
                 - type: number
                   exclusiveMinimum: 0
                 - type: 'null'
+            monthlyIuBudget:
+              default: null
+              description: >-
+                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                life. Null for no monthly limit.
+              anyOf:
+                - type: number
+                  exclusiveMinimum: 0
+                - type: 'null'
           required:
             - maxActionsPerDay
             - iuBudget
+            - monthlyIuBudget
           additionalProperties: false
-          description: Daily action count and IU cap.
+          description: Daily action count and IU caps.
         targets:
           type: object
           properties:
@@ -170025,11 +170113,21 @@ components:
                 - type: number
                   exclusiveMinimum: 0
                 - type: 'null'
+            monthlyIuBudget:
+              default: null
+              description: >-
+                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                life. Null for no monthly limit.
+              anyOf:
+                - type: number
+                  exclusiveMinimum: 0
+                - type: 'null'
           required:
             - maxActionsPerDay
             - iuBudget
+            - monthlyIuBudget
           additionalProperties: false
-          description: Daily action count and IU cap.
+          description: Daily action count and IU caps.
         targets:
           type: object
           properties:
