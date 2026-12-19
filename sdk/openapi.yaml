@@ -77180,6 +77180,30 @@ paths:
                   description: What success is, in words, up to 2,000 characters (AdCP objectives).
                   type: string
                   maxLength: 2000
+                language:
+                  description: >-
+                    The language the Prime writes this Project in, not a targeting language. On a create it names the
+                    language; with an id it switches it, for text written from then on, and never rewrites what is
+                    saved. null clears it. Omit it on a create to take the language of the person who starts it.
+                  anyOf:
+                    - type: string
+                      enum:
+                        - en
+                        - de
+                        - fr
+                        - es
+                        - pt
+                        - it
+                        - nl
+                        - sv
+                        - pl
+                        - ja
+                        - ko
+                        - zh
+                        - ar
+                        - hi
+                        - tr
+                    - type: 'null'
                 advertiserId:
                   description: >-
                     The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once
@@ -122142,6 +122166,30 @@ paths:
                   description: What success is, in words, up to 2,000 characters (AdCP objectives).
                   type: string
                   maxLength: 2000
+                language:
+                  description: >-
+                    The language the Prime writes this Project in, not a targeting language. On a create it names the
+                    language; with an id it switches it, for text written from then on, and never rewrites what is
+                    saved. null clears it. Omit it on a create to take the language of the person who starts it.
+                  anyOf:
+                    - type: string
+                      enum:
+                        - en
+                        - de
+                        - fr
+                        - es
+                        - pt
+                        - it
+                        - nl
+                        - sv
+                        - pl
+                        - ja
+                        - ko
+                        - zh
+                        - ar
+                        - hi
+                        - tr
+                    - type: 'null'
                 advertiserId:
                   description: >-
                     The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once
@@ -165160,6 +165208,27 @@ components:
         objectives:
           type: string
           maxLength: 2000
+        language:
+          default: null
+          anyOf:
+            - type: string
+              enum:
+                - en
+                - de
+                - fr
+                - es
+                - pt
+                - it
+                - nl
+                - sv
+                - pl
+                - ja
+                - ko
+                - zh
+                - ar
+                - hi
+                - tr
+            - type: 'null'
         lead:
           type: object
           properties:
@@ -166189,6 +166258,7 @@ components:
         - sessionId
         - sourceSessionId
         - objectives
+        - language
         - lead
         - attachments
         - bounds
@@ -166328,6 +166398,27 @@ components:
         objectives:
           type: string
           maxLength: 2000
+        language:
+          default: null
+          anyOf:
+            - type: string
+              enum:
+                - en
+                - de
+                - fr
+                - es
+                - pt
+                - it
+                - nl
+                - sv
+                - pl
+                - ja
+                - ko
+                - zh
+                - ar
+                - hi
+                - tr
+            - type: 'null'
         lead:
           type: object
           properties:
@@ -167357,6 +167448,7 @@ components:
         - sessionId
         - sourceSessionId
         - objectives
+        - language
         - lead
         - attachments
         - bounds
