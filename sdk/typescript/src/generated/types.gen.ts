@@ -46741,6 +46741,10 @@ export type SaveMissionData = {
          */
         objectives?: string;
         /**
+         * The language the Prime writes this Project in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.
+         */
+        language?: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
+        /**
          * The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.
          */
         advertiserId?: SaveMissionRequestAdvertiserId;
@@ -47457,6 +47461,7 @@ export type SaveMissionSuccessObject = {
     sessionId: string;
     sourceSessionId: string | null;
     objectives: string;
+    language: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
     lead: {
         /**
          * The account's Prime, its own agent.
@@ -48646,6 +48651,7 @@ export type SaveMissionSuccessProject = {
     sessionId: string;
     sourceSessionId: string | null;
     objectives: string;
+    language: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
     lead: {
         /**
          * The account's Prime, its own agent.
@@ -51105,6 +51111,10 @@ export type SaveProjectData = {
          * What success is, in words, up to 2,000 characters (AdCP objectives).
          */
         objectives?: string;
+        /**
+         * The language the Prime writes this Project in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.
+         */
+        language?: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
         /**
          * The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.
          */

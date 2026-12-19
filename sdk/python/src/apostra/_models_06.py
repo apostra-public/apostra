@@ -254,6 +254,8 @@ class SaveMissionInput(TypedDict):
     '\n    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".\n    '
     objectives: NotRequired[str]
     '\n    What success is, in words, up to 2,000 characters (AdCP objectives).\n    '
+    language: NotRequired[Literal["en", "de", "fr", "es", "pt", "it", "nl", "sv", "pl", "ja", "ko", "zh", "ar", "hi", "tr"] | None]
+    '\n    The language the Prime writes this Project in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.\n    '
     advertiserId: NotRequired[SaveMissionRequestAdvertiserId]
     '\n    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.\n    '
     space: NotRequired[SaveMissionInputSpaceKindAdvertiser | SaveMissionInputSpaceKindDesk]
@@ -1171,6 +1173,7 @@ class SaveMissionSuccessObject(TypedDict):
     sessionId: str
     sourceSessionId: str | None
     objectives: str
+    language: Literal["en", "de", "fr", "es", "pt", "it", "nl", "sv", "pl", "ja", "ko", "zh", "ar", "hi", "tr"] | None
     lead: SaveMissionSuccessObjectLead
     attachments: list[SaveMissionSuccessObjectAttachmentsItemKindCampaign | SaveMissionSuccessObjectAttachmentsItemKindMediaBuy | SaveMissionSuccessObjectAttachmentsItemKindRfp | SaveMissionSuccessObjectAttachmentsItemKindMaterial | SaveMissionSuccessObjectAttachmentsItemKindConnection | SaveMissionSuccessObjectAttachmentsItemKindExchange | SaveMissionSuccessObjectAttachmentsItemKindCreative | SaveMissionSuccessObjectAttachmentsItemKindAudience | SaveMissionSuccessObjectAttachmentsItemKindCatalog]
     usedHere: NotRequired[SaveMissionSuccessObjectUsedHere]
@@ -2023,6 +2026,7 @@ class SaveMissionSuccessProject(TypedDict):
     sessionId: str
     sourceSessionId: str | None
     objectives: str
+    language: Literal["en", "de", "fr", "es", "pt", "it", "nl", "sv", "pl", "ja", "ko", "zh", "ar", "hi", "tr"] | None
     lead: SaveMissionSuccessProjectLead
     attachments: list[SaveMissionSuccessProjectAttachmentsItemKindCampaign | SaveMissionSuccessProjectAttachmentsItemKindMediaBuy | SaveMissionSuccessProjectAttachmentsItemKindRfp | SaveMissionSuccessProjectAttachmentsItemKindMaterial | SaveMissionSuccessProjectAttachmentsItemKindConnection | SaveMissionSuccessProjectAttachmentsItemKindExchange | SaveMissionSuccessProjectAttachmentsItemKindCreative | SaveMissionSuccessProjectAttachmentsItemKindAudience | SaveMissionSuccessProjectAttachmentsItemKindCatalog]
     usedHere: NotRequired[SaveMissionSuccessProjectUsedHere]
