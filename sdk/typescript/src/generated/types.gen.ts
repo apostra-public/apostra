@@ -26476,6 +26476,48 @@ export type SaveAgentData = {
          */
         claim?: true;
         /**
+         * Buyer agent: the complete list of advertisers it may reach, each READ or READ_WRITE. Send the accessRevision from the last read.
+         */
+        access?: {
+            /**
+             * Access revision returned by the most recent read.
+             */
+            expectedAccessRevision: number;
+            /**
+             * Complete replacement list of advertiser grants.
+             */
+            advertisers: Array<{
+                /**
+                 * Advertiser ID receiving this exact role.
+                 */
+                advertiserId: string;
+                /**
+                 * READ or READ_WRITE access for this advertiser.
+                 */
+                role: 'READ' | 'READ_WRITE';
+            }>;
+        };
+        /**
+         * Buyer agent: active resumes, suspended pauses, retired is permanent. Send expectedLifecycleState with it.
+         */
+        lifecycleState?: 'active' | 'suspended' | 'retired';
+        /**
+         * Buyer agent: the state this change expects it to be in now.
+         */
+        expectedLifecycleState?: 'active' | 'suspended';
+        /**
+         * Exact current display name; required to suspend or retire.
+         */
+        confirmationText?: string;
+        /**
+         * Buyer agent: true prepares a credential for a person to create on the agent’s page in the web app, where the secret is shown once. It returns a link. Send it alone.
+         */
+        credentialHandoff?: true;
+        /**
+         * Buyer agent: the credentialRef to retire, from the agent’s credentials. Send it alone.
+         */
+        retireCredentialRef?: string;
+        /**
          * New Agent operator.
          */
         operator?: {
@@ -26897,6 +26939,38 @@ export type SaveAgentResponses = {
                 displayName: string;
                 certificationRequested?: boolean;
                 isArchived?: boolean;
+                direction?: 'called_by_apostra' | 'calls_apostra';
+                principalId?: string;
+                lifecycleState?: 'active' | 'suspended' | 'retired';
+                registeredAt?: string;
+                accountId?: number | null;
+                hosting?: 'on_demand' | 'always_on' | null;
+                credentialHandoff?: {
+                    reference: string;
+                    principalId: string;
+                    expiresAt: string;
+                    verificationState: 'pending' | 'issuing' | 'credential_active' | 'invalidated' | 'expired' | 'reconciliation_required';
+                    ceremonyPath: string;
+                };
+                credentials?: Array<SaveAgentSuccessBuyerAgentCredential>;
+                credentialCount?: number;
+                credentialsTruncated?: boolean;
+                activeCredentialCount?: number;
+                access?: {
+                    accessRevision: number;
+                    advertisers: Array<SaveAgentSuccessBuyerAgentAdvertiser>;
+                    advertiserCount: number;
+                    advertisersTruncated: boolean;
+                };
+                notifications?: {
+                    subscriptions: Array<SaveAgentSuccessBuyerAgentNotificationSubscription>;
+                    subscriptionCount: number;
+                    subscriptionsTruncated: boolean;
+                    destinations: Array<SaveAgentSuccessBuyerAgentNotificationDestination>;
+                    destinationCount: number;
+                    destinationsTruncated: boolean;
+                    contextsTruncated?: boolean;
+                } | null;
                 creativeConformance?: {
                     runId: string;
                     outcome: 'passed' | 'failed';
@@ -26936,6 +27010,138 @@ export type SaveAgentResponses = {
         };
         error: null;
     };
+};
+
+export type SaveAgentSuccessBuyerAgentAdvertiser = {
+    advertiserId: string;
+    name: string;
+    role: 'READ' | 'READ_WRITE';
+    delegatedBy?: {
+        organizationName: string;
+    };
+};
+
+export type SaveAgentSuccessBuyerAgentCredential = {
+    credentialRef: string;
+    credentialType: 'workos_m2m' | 'api_key' | 'domain_rfc9421' | 'runtime_token';
+    bindingState: 'active' | 'retired';
+    administrationHandle: {
+        type: 'workos_m2m';
+        subject: string;
+        serviceTokenId?: never;
+    } | {
+        type: 'api_key';
+        serviceTokenId: string;
+        subject?: never;
+    } | null;
+    boundAt: string;
+    lastVerifiedAt: string;
+    retiredAt: string | null;
+};
+
+export type SaveAgentSuccessBuyerAgentNotificationDestination = {
+    destination_id: string;
+    destination_ref: string;
+    prior_destination_refs?: Array<string>;
+    state: 'validating' | 'ready' | 'action_required' | 'inactive' | 'rejected';
+    configuration: {
+        pattern: 'file_transfer';
+        destination_id: string;
+        operator_id?: string;
+        active: boolean;
+        provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider;
+        transport: string;
+        location: string;
+        accepted_formats: Array<'jsonl' | 'csv' | 'parquet' | 'avro' | 'orc'>;
+        accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles;
+        [key: string]: unknown;
+    } | {
+        pattern: 'warehouse_materialization';
+        destination_id: string;
+        operator_id?: string;
+        active: boolean;
+        provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider;
+        transport: string;
+        location: string;
+        accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles;
+        [key: string]: unknown;
+    } | {
+        pattern: 'dataset_share';
+        destination_id: string;
+        operator_id?: string;
+        active: boolean;
+        provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider;
+        transport: string;
+        access_mode: string;
+        recipient: {
+            identity: string;
+            cloud?: 'aws' | 'azure' | 'gcp';
+            region?: string;
+            [key: string]: unknown;
+        };
+        accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles;
+        [key: string]: unknown;
+    };
+    setup?: {
+        action: 'grant_access' | 'accept_share' | 'prove_control' | 'contact_support';
+        setup_url?: string;
+        expires_at?: string;
+        [key: string]: unknown;
+    };
+    issues?: Array<{
+        code: string;
+        message: string;
+        buyer_reason?: {
+            code: string;
+            message: string;
+            [key: string]: unknown;
+        };
+        field?: string;
+        suggestion?: string;
+        retry_after?: number;
+        issues?: Array<{
+            pointer: string;
+            message: string;
+            keyword: string;
+            schemaPath?: string;
+            schema_id?: string;
+            discriminator?: Array<{
+                property_name: string;
+                value: string | number | boolean | null;
+                [key: string]: unknown;
+            }>;
+            [key: string]: unknown;
+        }>;
+        details?: {
+            [key: string]: unknown;
+        };
+        recovery?: 'transient' | 'correctable' | 'terminal';
+        mutation_outcome?: string;
+        source?: 'producer' | 'sdk';
+        sdk_id?: string;
+        [key: string]: unknown;
+    }>;
+    storefront_id: number;
+    [key: string]: unknown;
+};
+
+export type SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles = Array<'native_commit' | 'manifest_checksums' | 'canonical_digest'>;
+
+export type SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider = {
+    domain: string;
+    [key: string]: unknown;
+};
+
+export type SaveAgentSuccessBuyerAgentNotificationSubscription = {
+    subscriber_id: string;
+    url: string;
+    event_types: Array<'scheduled' | 'final' | 'delayed' | 'adjusted' | 'window_update' | 'impairment' | 'creative.status_changed' | 'creative.assignment_changed' | 'indicators.changed' | 'creative.purged' | 'creative.staged_update_changed' | 'account.status_changed' | 'account.change_recorded' | 'product.created' | 'product.updated' | 'product.priced' | 'product.removed' | 'signal.created' | 'signal.updated' | 'signal.priced' | 'signal.removed' | 'wholesale_feed.bulk_change' | 'collection_card.updated' | 'collection_card.removed' | 'collection_catalog.bulk_change' | 'capabilities.changed' | 'reporting.delivery_ready' | 'reporting.status_changed' | 'reporting.ledger_changed' | 'principal.changed' | 'proposal.created' | 'account_request.changed' | 'proposal.offered'>;
+    all_authorized_accounts?: boolean;
+    include_future_event_types?: boolean;
+    active?: boolean;
+    storefront_id: number;
+    proof_state: 'pending' | 'verified' | 'failed' | 'stale';
+    [key: string]: unknown;
 };
 
 export type SaveAgentSuccessObjectInferredAlternativeKindsItem = 'sales' | 'creative' | 'proposal' | 'buyer';

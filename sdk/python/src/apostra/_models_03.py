@@ -5427,6 +5427,18 @@ SaveAdvertiserResult: TypeAlias = "SaveAdvertiserResultActionPreview | SaveAdver
 
 SaveAdvertiserSuccessValue: TypeAlias = JsonValue
 
+class SaveAgentInputAccessAdvertisersItem(TypedDict):
+    advertiserId: str
+    '\n    Advertiser ID receiving this exact role.\n    '
+    role: Literal["READ", "READ_WRITE"]
+    '\n    READ or READ_WRITE access for this advertiser.\n    '
+
+class SaveAgentInputAccess(TypedDict):
+    expectedAccessRevision: int
+    '\n    Access revision returned by the most recent read.\n    '
+    advertisers: list[SaveAgentInputAccessAdvertisersItem]
+    '\n    Complete replacement list of advertiser grants.\n    '
+
 class SaveAgentInputOperatorKindEXISTING(TypedDict):
     kind: Literal["EXISTING"]
     '\n    Reuse a claimed provider operator.\n    '
@@ -5460,6 +5472,18 @@ class SaveAgentInput(TypedDict):
     '\n    Run creative conformance.\n    '
     claim: NotRequired[Literal[True]]
     '\n    Claim a mapped Agent.\n    '
+    access: NotRequired[SaveAgentInputAccess]
+    '\n    Buyer agent: the complete list of advertisers it may reach, each READ or READ_WRITE. Send the accessRevision from the last read.\n    '
+    lifecycleState: NotRequired[Literal["active", "suspended", "retired"]]
+    '\n    Buyer agent: active resumes, suspended pauses, retired is permanent. Send expectedLifecycleState with it.\n    '
+    expectedLifecycleState: NotRequired[Literal["active", "suspended"]]
+    '\n    Buyer agent: the state this change expects it to be in now.\n    '
+    confirmationText: NotRequired[str]
+    '\n    Exact current display name; required to suspend or retire.\n    '
+    credentialHandoff: NotRequired[Literal[True]]
+    '\n    Buyer agent: true prepares a credential for a person to create on the agent’s page in the web app, where the secret is shown once. It returns a link. Send it alone.\n    '
+    retireCredentialRef: NotRequired[str]
+    '\n    Buyer agent: the credentialRef to retire, from the agent’s credentials. Send it alone.\n    '
     operator: NotRequired[SaveAgentInputOperatorKindEXISTING | SaveAgentInputOperatorKindNEW]
     '\n    New Agent operator.\n    '
     idempotencyKey: NotRequired[str]
@@ -5598,18 +5622,12 @@ class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance(Typ
     stepsRun: int
     failedSteps: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem]
 
-class SaveAgentResultKindAgentWithObjectDisplayNameObject(TypedDict):
-    agentId: str
-    displayName: str
-    certificationRequested: NotRequired[bool]
-    isArchived: NotRequired[bool]
-    creativeConformance: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance]
-    claim: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim]
-
-class SaveAgentResultKindAgentWithObjectDisplayName(TypedDict):
-    kind: Literal["agent"]
-    outcome: Literal["developer_updated"]
-    object: SaveAgentResultKindAgentWithObjectDisplayNameObject
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectCredentialHandoff(TypedDict):
+    reference: str
+    principalId: str
+    expiresAt: str
+    verificationState: Literal["pending", "issuing", "credential_active", "invalidated", "expired", "reconciliation_required"]
+    ceremonyPath: str
 
 class SaveAgentResultKindAgentWithObjectProductModeAndObjectScopeObject(TypedDict):
     agentId: str
@@ -5631,6 +5649,173 @@ class SaveAgentResultKindBuyerAgent(TypedDict):
     kind: Literal["buyer_agent"]
     outcome: Literal["developer_created"]
     object: SaveAgentResultKindBuyerAgentObject
+
+class SaveAgentSuccessBuyerAgentAdvertiserDelegatedBy(TypedDict):
+    organizationName: str
+
+class SaveAgentSuccessBuyerAgentAdvertiser(TypedDict):
+    advertiserId: str
+    name: str
+    role: Literal["READ", "READ_WRITE"]
+    delegatedBy: NotRequired[SaveAgentSuccessBuyerAgentAdvertiserDelegatedBy]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectAccess(TypedDict):
+    accessRevision: int
+    advertisers: list[SaveAgentSuccessBuyerAgentAdvertiser]
+    advertiserCount: int
+    advertisersTruncated: bool
+
+class SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeApiKey(TypedDict):
+    type: Literal["api_key"]
+    serviceTokenId: str
+
+class SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeWorkosM2m(TypedDict):
+    type: Literal["workos_m2m"]
+    subject: str
+
+class SaveAgentSuccessBuyerAgentCredential(TypedDict):
+    credentialRef: str
+    credentialType: Literal["workos_m2m", "api_key", "domain_rfc9421", "runtime_token"]
+    bindingState: Literal["active", "retired"]
+    administrationHandle: SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeWorkosM2m | SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeApiKey | None
+    boundAt: str
+    lastVerifiedAt: str
+    retiredAt: str | None
+
+SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles: TypeAlias = list[Literal["native_commit", "manifest_checksums", "canonical_digest"]]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShareRecipient(TypedDict):
+    identity: str
+    cloud: NotRequired[Literal["aws", "azure", "gcp"]]
+    region: NotRequired[str]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider(TypedDict):
+    domain: str
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShare(TypedDict):
+    pattern: Literal["dataset_share"]
+    destination_id: str
+    operator_id: NotRequired[str]
+    active: bool
+    provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider
+    transport: str
+    access_mode: str
+    recipient: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShareRecipient
+    accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternFileTransfer(TypedDict):
+    pattern: Literal["file_transfer"]
+    destination_id: str
+    operator_id: NotRequired[str]
+    active: bool
+    provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider
+    transport: str
+    location: str
+    accepted_formats: list[Literal["jsonl", "csv", "parquet", "avro", "orc"]]
+    accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternWarehouseMaterialization(TypedDict):
+    pattern: Literal["warehouse_materialization"]
+    destination_id: str
+    operator_id: NotRequired[str]
+    active: bool
+    provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider
+    transport: str
+    location: str
+    accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemBuyerReason(TypedDict):
+    code: str
+    message: str
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemDetails(TypedDict):
+    pass
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItemDiscriminatorItem(TypedDict):
+    property_name: str
+    value: str | float | bool | None
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItem(TypedDict):
+    pointer: str
+    message: str
+    keyword: str
+    schemaPath: NotRequired[str]
+    schema_id: NotRequired[str]
+    discriminator: NotRequired[list[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItemDiscriminatorItem]]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItem(TypedDict):
+    code: str
+    message: str
+    buyer_reason: NotRequired[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemBuyerReason]
+    field: NotRequired[str]
+    suggestion: NotRequired[str]
+    retry_after: NotRequired[float]
+    issues: NotRequired[list[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItem]]
+    details: NotRequired[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemDetails]
+    recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
+    mutation_outcome: NotRequired[str]
+    source: NotRequired[Literal["producer", "sdk"]]
+    sdk_id: NotRequired[str]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationSetup(TypedDict):
+    action: Literal["grant_access", "accept_share", "prove_control", "contact_support"]
+    setup_url: NotRequired[str]
+    expires_at: NotRequired[str]
+
+class SaveAgentSuccessBuyerAgentNotificationDestination(TypedDict):
+    destination_id: str
+    destination_ref: str
+    prior_destination_refs: NotRequired[list[str]]
+    state: Literal["validating", "ready", "action_required", "inactive", "rejected"]
+    configuration: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternFileTransfer | SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternWarehouseMaterialization | SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShare
+    setup: NotRequired[SaveAgentSuccessBuyerAgentNotificationDestinationSetup]
+    issues: NotRequired[list[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItem]]
+    storefront_id: int
+
+class SaveAgentSuccessBuyerAgentNotificationSubscription(TypedDict):
+    subscriber_id: str
+    url: str
+    event_types: list[Literal["scheduled", "final", "delayed", "adjusted", "window_update", "impairment", "creative.status_changed", "creative.assignment_changed", "indicators.changed", "creative.purged", "creative.staged_update_changed", "account.status_changed", "account.change_recorded", "product.created", "product.updated", "product.priced", "product.removed", "signal.created", "signal.updated", "signal.priced", "signal.removed", "wholesale_feed.bulk_change", "collection_card.updated", "collection_card.removed", "collection_catalog.bulk_change", "capabilities.changed", "reporting.delivery_ready", "reporting.status_changed", "reporting.ledger_changed", "principal.changed", "proposal.created", "account_request.changed", "proposal.offered"]]
+    all_authorized_accounts: NotRequired[bool]
+    include_future_event_types: NotRequired[bool]
+    active: NotRequired[bool]
+    storefront_id: int
+    proof_state: Literal["pending", "verified", "failed", "stale"]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectNotificationsValue(TypedDict):
+    subscriptions: list[SaveAgentSuccessBuyerAgentNotificationSubscription]
+    subscriptionCount: int
+    subscriptionsTruncated: bool
+    destinations: list[SaveAgentSuccessBuyerAgentNotificationDestination]
+    destinationCount: int
+    destinationsTruncated: bool
+    contextsTruncated: NotRequired[bool]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObject(TypedDict):
+    agentId: str
+    displayName: str
+    certificationRequested: NotRequired[bool]
+    isArchived: NotRequired[bool]
+    direction: NotRequired[Literal["called_by_apostra", "calls_apostra"]]
+    principalId: NotRequired[str]
+    lifecycleState: NotRequired[Literal["active", "suspended", "retired"]]
+    registeredAt: NotRequired[str]
+    accountId: NotRequired[int | None]
+    hosting: NotRequired[Literal["on_demand", "always_on"] | None]
+    credentialHandoff: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCredentialHandoff]
+    credentials: NotRequired[list[SaveAgentSuccessBuyerAgentCredential]]
+    credentialCount: NotRequired[int]
+    credentialsTruncated: NotRequired[bool]
+    activeCredentialCount: NotRequired[int]
+    access: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectAccess]
+    notifications: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectNotificationsValue | None]
+    creativeConformance: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance]
+    claim: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim]
+
+class SaveAgentResultKindAgentWithObjectDisplayName(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["developer_updated"]
+    object: SaveAgentResultKindAgentWithObjectDisplayNameObject
 
 SaveAgentSuccessObjectInferredAlternativeKindsItem: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
 
