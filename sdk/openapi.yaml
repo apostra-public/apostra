@@ -55339,6 +55339,73 @@ paths:
                   description: Claim a mapped Agent.
                   type: boolean
                   const: true
+                access:
+                  description: >-
+                    Buyer agent: the complete list of advertisers it may reach, each READ or READ_WRITE. Send the
+                    accessRevision from the last read.
+                  type: object
+                  properties:
+                    expectedAccessRevision:
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                      description: Access revision returned by the most recent read.
+                    advertisers:
+                      maxItems: 500
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          advertiserId:
+                            type: string
+                            pattern: ^[1-9][0-9]{0,18}$
+                            description: Advertiser ID receiving this exact role.
+                          role:
+                            type: string
+                            enum:
+                              - READ
+                              - READ_WRITE
+                            description: READ or READ_WRITE access for this advertiser.
+                        required:
+                          - advertiserId
+                          - role
+                        additionalProperties: false
+                      description: Complete replacement list of advertiser grants.
+                  required:
+                    - expectedAccessRevision
+                    - advertisers
+                  additionalProperties: false
+                lifecycleState:
+                  description: >-
+                    Buyer agent: active resumes, suspended pauses, retired is permanent. Send expectedLifecycleState
+                    with it.
+                  type: string
+                  enum:
+                    - active
+                    - suspended
+                    - retired
+                expectedLifecycleState:
+                  description: 'Buyer agent: the state this change expects it to be in now.'
+                  type: string
+                  enum:
+                    - active
+                    - suspended
+                confirmationText:
+                  type: string
+                  minLength: 1
+                  maxLength: 255
+                  description: Exact current display name; required to suspend or retire.
+                credentialHandoff:
+                  description: >-
+                    Buyer agent: true prepares a credential for a person to create on the agent’s page in the web app,
+                    where the secret is shown once. It returns a link. Send it alone.
+                  type: boolean
+                  const: true
+                retireCredentialRef:
+                  description: 'Buyer agent: the credentialRef to retire, from the agent’s credentials. Send it alone.'
+                  type: string
+                  minLength: 1
+                  maxLength: 255
                 operator:
                   description: New Agent operator.
                   oneOf:
@@ -55727,6 +55794,139 @@ paths:
                                 type: boolean
                               isArchived:
                                 type: boolean
+                              direction:
+                                type: string
+                                enum:
+                                  - called_by_apostra
+                                  - calls_apostra
+                              principalId:
+                                type: string
+                              lifecycleState:
+                                type: string
+                                enum:
+                                  - active
+                                  - suspended
+                                  - retired
+                              registeredAt:
+                                type: string
+                              accountId:
+                                anyOf:
+                                  - type: integer
+                                    exclusiveMinimum: 0
+                                    maximum: 9007199254740991
+                                  - type: 'null'
+                              hosting:
+                                anyOf:
+                                  - type: string
+                                    enum:
+                                      - on_demand
+                                      - always_on
+                                  - type: 'null'
+                              credentialHandoff:
+                                type: object
+                                properties:
+                                  reference:
+                                    type: string
+                                    format: uuid
+                                    pattern: >-
+                                      ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                                  principalId:
+                                    type: string
+                                  expiresAt:
+                                    type: string
+                                    format: date-time
+                                    pattern: >-
+                                      ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                                  verificationState:
+                                    type: string
+                                    enum:
+                                      - pending
+                                      - issuing
+                                      - credential_active
+                                      - invalidated
+                                      - expired
+                                      - reconciliation_required
+                                  ceremonyPath:
+                                    type: string
+                                required:
+                                  - reference
+                                  - principalId
+                                  - expiresAt
+                                  - verificationState
+                                  - ceremonyPath
+                                additionalProperties: false
+                              credentials:
+                                type: array
+                                items:
+                                  $ref: '#/components/schemas/save_agent_success_BuyerAgentCredential'
+                              credentialCount:
+                                type: integer
+                                minimum: 0
+                                maximum: 9007199254740991
+                              credentialsTruncated:
+                                type: boolean
+                              activeCredentialCount:
+                                type: integer
+                                minimum: 0
+                                maximum: 9007199254740991
+                              access:
+                                type: object
+                                properties:
+                                  accessRevision:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 9007199254740991
+                                  advertisers:
+                                    type: array
+                                    items:
+                                      $ref: '#/components/schemas/save_agent_success_BuyerAgentAdvertiser'
+                                  advertiserCount:
+                                    type: integer
+                                    minimum: 0
+                                    maximum: 9007199254740991
+                                  advertisersTruncated:
+                                    type: boolean
+                                required:
+                                  - accessRevision
+                                  - advertisers
+                                  - advertiserCount
+                                  - advertisersTruncated
+                                additionalProperties: false
+                              notifications:
+                                anyOf:
+                                  - type: object
+                                    properties:
+                                      subscriptions:
+                                        type: array
+                                        items:
+                                          $ref: '#/components/schemas/save_agent_success_BuyerAgentNotificationSubscription'
+                                      subscriptionCount:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                      subscriptionsTruncated:
+                                        type: boolean
+                                      destinations:
+                                        type: array
+                                        items:
+                                          $ref: '#/components/schemas/save_agent_success_BuyerAgentNotificationDestination'
+                                      destinationCount:
+                                        type: integer
+                                        minimum: 0
+                                        maximum: 9007199254740991
+                                      destinationsTruncated:
+                                        type: boolean
+                                      contextsTruncated:
+                                        type: boolean
+                                    required:
+                                      - subscriptions
+                                      - subscriptionCount
+                                      - subscriptionsTruncated
+                                      - destinations
+                                      - destinationCount
+                                      - destinationsTruncated
+                                    additionalProperties: false
+                                  - type: 'null'
                               creativeConformance:
                                 type: object
                                 properties:
@@ -147296,6 +147496,483 @@ components:
         - outcome
         - object
       additionalProperties: false
+    save_agent_success_BuyerAgentCredential:
+      type: object
+      properties:
+        credentialRef:
+          type: string
+        credentialType:
+          type: string
+          enum:
+            - workos_m2m
+            - api_key
+            - domain_rfc9421
+            - runtime_token
+        bindingState:
+          type: string
+          enum:
+            - active
+            - retired
+        administrationHandle:
+          anyOf:
+            - oneOf:
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      const: workos_m2m
+                    subject:
+                      type: string
+                  required:
+                    - type
+                    - subject
+                  additionalProperties: false
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      const: api_key
+                    serviceTokenId:
+                      type: string
+                  required:
+                    - type
+                    - serviceTokenId
+                  additionalProperties: false
+            - type: 'null'
+        boundAt:
+          type: string
+        lastVerifiedAt:
+          type: string
+        retiredAt:
+          type:
+            - string
+            - 'null'
+      required:
+        - credentialRef
+        - credentialType
+        - bindingState
+        - administrationHandle
+        - boundAt
+        - lastVerifiedAt
+        - retiredAt
+      additionalProperties: false
+    save_agent_success_BuyerAgentAdvertiser:
+      type: object
+      properties:
+        advertiserId:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+          enum:
+            - READ
+            - READ_WRITE
+        delegatedBy:
+          type: object
+          properties:
+            organizationName:
+              type: string
+          required:
+            - organizationName
+          additionalProperties: false
+      required:
+        - advertiserId
+        - name
+        - role
+      additionalProperties: false
+    save_agent_success_BuyerAgentNotificationSubscription:
+      type: object
+      properties:
+        subscriber_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9_.:-]{1,64}$
+        url:
+          type: string
+        event_types:
+          type: array
+          items:
+            anyOf:
+              - type: string
+                const: scheduled
+              - type: string
+                const: final
+              - type: string
+                const: delayed
+              - type: string
+                const: adjusted
+              - type: string
+                const: window_update
+              - type: string
+                const: impairment
+              - type: string
+                const: creative.status_changed
+              - type: string
+                const: creative.assignment_changed
+              - type: string
+                const: indicators.changed
+              - type: string
+                const: creative.purged
+              - type: string
+                const: creative.staged_update_changed
+              - type: string
+                const: account.status_changed
+              - type: string
+                const: account.change_recorded
+              - type: string
+                const: product.created
+              - type: string
+                const: product.updated
+              - type: string
+                const: product.priced
+              - type: string
+                const: product.removed
+              - type: string
+                const: signal.created
+              - type: string
+                const: signal.updated
+              - type: string
+                const: signal.priced
+              - type: string
+                const: signal.removed
+              - type: string
+                const: wholesale_feed.bulk_change
+              - type: string
+                const: collection_card.updated
+              - type: string
+                const: collection_card.removed
+              - type: string
+                const: collection_catalog.bulk_change
+              - type: string
+                const: capabilities.changed
+              - type: string
+                const: reporting.delivery_ready
+              - type: string
+                const: reporting.status_changed
+              - type: string
+                const: reporting.ledger_changed
+              - type: string
+                const: principal.changed
+              - type: string
+                const: proposal.created
+              - type: string
+                const: account_request.changed
+              - type: string
+                const: proposal.offered
+        all_authorized_accounts:
+          type: boolean
+        include_future_event_types:
+          type: boolean
+        active:
+          type: boolean
+        storefront_id:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        proof_state:
+          type: string
+          enum:
+            - pending
+            - verified
+            - failed
+            - stale
+      required:
+        - subscriber_id
+        - url
+        - event_types
+        - storefront_id
+        - proof_state
+      additionalProperties: {}
+    save_agent_success_BuyerAgentNotificationDestination:
+      type: object
+      properties:
+        destination_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9_.:-]{1,64}$
+        destination_ref:
+          type: string
+          minLength: 1
+          maxLength: 255
+        prior_destination_refs:
+          maxItems: 32
+          type: array
+          items:
+            type: string
+        state:
+          anyOf:
+            - type: string
+              const: validating
+            - type: string
+              const: ready
+            - type: string
+              const: action_required
+            - type: string
+              const: inactive
+            - type: string
+              const: rejected
+        configuration:
+          anyOf:
+            - type: object
+              properties:
+                pattern:
+                  type: string
+                  const: file_transfer
+                destination_id:
+                  type: string
+                operator_id:
+                  type: string
+                active:
+                  type: boolean
+                provider:
+                  $ref: '#/components/schemas/save_agent_success_BuyerAgentNotificationDestinationConfigurationProvider'
+                transport:
+                  type: string
+                location:
+                  type: string
+                accepted_formats:
+                  minItems: 1
+                  maxItems: 32
+                  type: array
+                  items:
+                    anyOf:
+                      - type: string
+                        const: jsonl
+                      - type: string
+                        const: csv
+                      - type: string
+                        const: parquet
+                      - type: string
+                        const: avro
+                      - type: string
+                        const: orc
+                accepted_verification_profiles:
+                  $ref: >-
+                    #/components/schemas/save_agent_success_BuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+              required:
+                - pattern
+                - destination_id
+                - active
+                - provider
+                - transport
+                - location
+                - accepted_formats
+                - accepted_verification_profiles
+              additionalProperties: {}
+            - type: object
+              properties:
+                pattern:
+                  type: string
+                  const: warehouse_materialization
+                destination_id:
+                  type: string
+                operator_id:
+                  type: string
+                active:
+                  type: boolean
+                provider:
+                  $ref: '#/components/schemas/save_agent_success_BuyerAgentNotificationDestinationConfigurationProvider'
+                transport:
+                  type: string
+                location:
+                  type: string
+                accepted_verification_profiles:
+                  $ref: >-
+                    #/components/schemas/save_agent_success_BuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+              required:
+                - pattern
+                - destination_id
+                - active
+                - provider
+                - transport
+                - location
+                - accepted_verification_profiles
+              additionalProperties: {}
+            - type: object
+              properties:
+                pattern:
+                  type: string
+                  const: dataset_share
+                destination_id:
+                  type: string
+                operator_id:
+                  type: string
+                active:
+                  type: boolean
+                provider:
+                  $ref: '#/components/schemas/save_agent_success_BuyerAgentNotificationDestinationConfigurationProvider'
+                transport:
+                  type: string
+                access_mode:
+                  type: string
+                recipient:
+                  type: object
+                  properties:
+                    identity:
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    cloud:
+                      anyOf:
+                        - type: string
+                          const: aws
+                        - type: string
+                          const: azure
+                        - type: string
+                          const: gcp
+                    region:
+                      type: string
+                      minLength: 1
+                      maxLength: 128
+                  required:
+                    - identity
+                  additionalProperties: {}
+                accepted_verification_profiles:
+                  $ref: >-
+                    #/components/schemas/save_agent_success_BuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+              required:
+                - pattern
+                - destination_id
+                - active
+                - provider
+                - transport
+                - access_mode
+                - recipient
+                - accepted_verification_profiles
+              additionalProperties: {}
+        setup:
+          type: object
+          properties:
+            action:
+              anyOf:
+                - type: string
+                  const: grant_access
+                - type: string
+                  const: accept_share
+                - type: string
+                  const: prove_control
+                - type: string
+                  const: contact_support
+            setup_url:
+              type: string
+              pattern: ^https:\/\/
+            expires_at:
+              type: string
+          required:
+            - action
+          additionalProperties: {}
+        issues:
+          maxItems: 16
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                minLength: 1
+                maxLength: 64
+              message:
+                type: string
+              buyer_reason:
+                type: object
+                properties:
+                  code:
+                    type: string
+                    minLength: 1
+                    maxLength: 64
+                  message:
+                    type: string
+                required:
+                  - code
+                  - message
+                additionalProperties: {}
+              field:
+                type: string
+              suggestion:
+                type: string
+              retry_after:
+                type: number
+                minimum: 1
+                maximum: 3600
+              issues:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    pointer:
+                      type: string
+                    message:
+                      type: string
+                    keyword:
+                      type: string
+                    schemaPath:
+                      type: string
+                    schema_id:
+                      type: string
+                    discriminator:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          property_name:
+                            type: string
+                          value:
+                            type:
+                              - string
+                              - number
+                              - boolean
+                              - 'null'
+                        required:
+                          - property_name
+                          - value
+                        additionalProperties: {}
+                  required:
+                    - pointer
+                    - message
+                    - keyword
+                  additionalProperties: {}
+              details:
+                type: object
+                properties: {}
+                additionalProperties: {}
+              recovery:
+                anyOf:
+                  - type: string
+                    const: transient
+                  - type: string
+                    const: correctable
+                  - type: string
+                    const: terminal
+              mutation_outcome:
+                type: string
+                minLength: 1
+                maxLength: 32
+              source:
+                anyOf:
+                  - type: string
+                    const: producer
+                  - type: string
+                    const: sdk
+              sdk_id:
+                type: string
+            required:
+              - code
+              - message
+            additionalProperties: {}
+        storefront_id:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+      required:
+        - destination_id
+        - destination_ref
+        - state
+        - configuration
+        - storefront_id
+      additionalProperties: {}
     save_agent_success_ObjectInferredKind:
       type: string
       enum:
@@ -147324,6 +148001,26 @@ components:
         - creative
         - proposal
         - buyer
+    save_agent_success_BuyerAgentNotificationDestinationConfigurationProvider:
+      type: object
+      properties:
+        domain:
+          type: string
+          pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$
+      required:
+        - domain
+      additionalProperties: {}
+    save_agent_success_BuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles:
+      minItems: 1
+      type: array
+      items:
+        anyOf:
+          - type: string
+            const: native_commit
+          - type: string
+            const: manifest_checksums
+          - type: string
+            const: canonical_digest
     save_agent_record_success_SaveAgentRecordAction:
       type: string
       enum:
