@@ -1,11 +1,2014 @@
 # Generated. Do not edit.
 from __future__ import annotations
 
-from typing import Literal, NotRequired, TypeAlias, TypedDict
+from typing import Literal, NotRequired, TypeAlias, TypedDict, Union
 from ._models_03 import (
     JsonValue,
-    RepresentationLocale,
 )
+
+class SaveMediaBuyInputKindCreateBudget(TypedDict):
+    total: float
+    '\n    Total budget amount.\n    '
+    currency: str
+    '\n    ISO 4217 currency code (e.g. USD).\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeFixed(TypedDict):
+    mode: Literal["fixed"]
+    '\n    Keep the stated per-package budgets.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventEventSourcesItem(TypedDict):
+    event_source_id: str
+    '\n    Identifier of the event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Tracked event type to optimize.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Custom event name when event_type is custom.\n    '
+    value_field: NotRequired[str]
+    '\n    Event property containing its value.\n    '
+    value_factor: NotRequired[float]
+    '\n    Multiplier applied to the event value.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindMaximizeValue(TypedDict):
+    kind: Literal["maximize_value"]
+    '\n    Maximize attributed event value.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetricVendor(TypedDict):
+    domain: str
+    '\n    Vendor domain that defines the metric.\n    '
+    brand_id: NotRequired[str]
+    '\n    Optional vendor brand identifier.\n    '
+
+class SaveMediaBuyInputKindCreateFlight(TypedDict):
+    startAt: str
+    '\n    ISO 8601 start date-time or "asap".\n    '
+    endAt: str
+    '\n    ISO 8601 end date-time.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemCreativeAssignmentsItemPlacementRefsItem(TypedDict):
+    publisher_domain: NotRequired[str]
+    placement_id: str
+
+class SaveMediaBuyInputKindCreateProductsItemCreativeAssignmentsItem(TypedDict):
+    creative_id: str
+    weight: NotRequired[float]
+    rotation_mode: NotRequired[Literal["weighted", "even", "sequential", "random"]]
+    group_id: NotRequired[str]
+    sequence_position: NotRequired[int]
+    placement_refs: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemCreativeAssignmentsItemPlacementRefsItem]]
+    placement_ids: NotRequired[list[str]]
+
+class SaveMediaBuyInputKindCreateProductsItemFlight(TypedDict):
+    startAt: NotRequired[str]
+    '\n    ISO 8601 start; not "asap".\n    '
+    endAt: NotRequired[str]
+    '\n    ISO 8601 end.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItemVendor(TypedDict):
+    domain: str
+    '\n    Vendor brand domain.\n    '
+    brand_id: NotRequired[str]
+    '\n    Optional vendor brand ID.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayAgeRestriction(TypedDict):
+    min: int
+    '\n    Minimum age required\n    '
+    verification_required: NotRequired[bool]
+    '\n    Whether verified age (not inferred) is required for compliance\n    '
+    accepted_methods: NotRequired[list[Literal["facial_age_estimation", "id_document", "digital_id", "credit_card", "world_id"]]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionList(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionListExclude(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionListsExcludeItem(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionListsItem(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDaypartTargetsItem(TypedDict):
+    days: list[Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]]
+    start_hour: NotRequired[int]
+    '\n    Start hour (inclusive), 0-23 in 24-hour format. 0 = midnight, 6 = 6:00am, 18 = 6:00pm. Whole-hour form: pair with end_hour; mutually exclusive with start_time and end_time.\n    '
+    end_hour: NotRequired[int]
+    '\n    End hour (exclusive), 1-24 in 24-hour format. 10 = 10:00am, 24 = midnight. Must be greater than start_hour; whole-hour windows never cross midnight. Whole-hour form: pair with start_hour; mutually exclusive with start_time and end_time.\n    '
+    start_time: NotRequired[str]
+    '\n    Experimental in AdCP 3.3. Start of the window (inclusive) as a 24-hour HH:MM civil clock time on the entry\'s timezone clock, such as \'19:30\'. Use for windows that do not fall on whole hours (linear TV programme junctions, quarter-hour schedules). Pair with end_time; mutually exclusive with start_hour and end_hour. A window whose end_time is earlier than its start_time crosses midnight and belongs to the day it starts on. A product accepts only the finest time granularity it declares in overlay_support.daypart_targets.time_granularity; sellers MUST reject, never round, a clock time the product does not honor.\n    '
+    end_time: NotRequired[str]
+    '\n    Experimental in AdCP 3.3. End of the window (exclusive) as a 24-hour HH:MM civil clock time, such as \'23:00\'. Pair with start_time; mutually exclusive with start_hour and end_hour. end_time earlier than start_time means the window crosses midnight and ends at end_time on the following civil day (for example, 22:00 to 02:00 runs from 22:00 on a listed day until 02:00 the next morning); \'00:00\' therefore ends the window at the midnight closing the start day. end_time MUST NOT equal start_time: a zero-length or full-day window is invalid, and a full day uses start_hour 0 with end_hour 24. Sellers MUST reject an equal pair with INVALID_REQUEST.\n    '
+    timezone: NotRequired[str]
+    label: NotRequired[str]
+    '\n    Optional human-readable name for this time window (e.g., \'Morning Drive\', \'Prime Time\')\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsGender(TypedDict):
+    values: list[Literal["female", "male", "non_binary"]]
+    include_unknown: bool
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayFrequencyCapSuppress(TypedDict):
+    interval: int
+    '\n    Number of time units. Must be 1 when unit is \'campaign\'.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Time unit. \'seconds\' for sub-minute precision. \'campaign\' spans the full campaign flight.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayFrequencyCapWindow(TypedDict):
+    interval: int
+    '\n    Number of time units. Must be 1 when unit is \'campaign\'.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Time unit. \'seconds\' for sub-minute precision. \'campaign\' spans the full campaign flight.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayFrequencyCap(TypedDict):
+    suppress: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayFrequencyCapSuppress]
+    suppress_minutes: NotRequired[float]
+    '\n    Deprecated — use suppress instead. Cooldown period in minutes between consecutive exposures to the same entity (e.g. 60 for a 1-hour cooldown).\n    '
+    max_impressions: NotRequired[int]
+    '\n    Maximum number of impressions per entity per window. For duration windows, implementations typically use a rolling window. campaign applies across the owning field\'s full flight: the package flight for a targeting overlay, or the MediaBuy flight for a root cap.\n    '
+    per: NotRequired[Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]]
+    '\n    Entity granularity for impression counting. Required when max_impressions is set.\n    '
+    window: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayFrequencyCapWindow]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoMetrosExcludeItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Metro area classification system (e.g., \'nielsen_dma\', \'uk_itl2\')\n    '
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Metro area classification system (e.g., \'nielsen_dma\', \'uk_itl2\')\n    '
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesExcludeItemWithSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesExcludeItemWithoutSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesItemWithSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesItemWithoutSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItemGeometry(TypedDict):
+    type: Literal["Polygon", "MultiPolygon"]
+    '\n    GeoJSON geometry type.\n    '
+    coordinates: list[JsonValue]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItemRadius(TypedDict):
+    value: float
+    '\n    Radius distance.\n    '
+    unit: Literal["km", "mi", "m"]
+    '\n    Distance unit.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItemTravelTime(TypedDict):
+    value: float
+    '\n    Travel time limit.\n    '
+    unit: Literal["min", "hr"]
+    '\n    Time unit for isochrone (travel-time catchment) calculations.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItem(TypedDict):
+    lat: NotRequired[float]
+    '\n    Latitude in decimal degrees (WGS 84). Required for travel_time and radius methods.\n    '
+    lng: NotRequired[float]
+    '\n    Longitude in decimal degrees (WGS 84). Required for travel_time and radius methods.\n    '
+    label: NotRequired[str]
+    '\n    Human-readable label for this entry (e.g., \'Düsseldorf\', \'Heathrow Airport\', \'Primary trade area\').\n    '
+    travel_time: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItemTravelTime]
+    transport_mode: NotRequired[Literal["walking", "cycling", "driving", "public_transport"]]
+    '\n    Transportation mode for isochrone calculation. Required when travel_time is provided.\n    '
+    radius: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItemRadius]
+    geometry: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItemGeometry]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayKeywordTargetsItem(TypedDict):
+    keyword: str
+    '\n    The keyword to target\n    '
+    match_type: Literal["broad", "phrase", "exact"]
+    '\n    Keyword targeting match type. broad: ads may serve on queries semantically related to the keyword. phrase: ads serve when the query contains the keyword phrase. exact: ads serve only when the query matches the keyword exactly.\n    '
+    bid_price: NotRequired[float]
+    '\n    Per-keyword bid price, denominated in the same currency as the package\'s pricing option. Overrides the package-level bid_price for this keyword. Inherits the max_bid interpretation from the pricing option: when max_bid is true, this is the keyword\'s bid ceiling; when false, this is the exact bid. If omitted, the package bid_price applies.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayNegativeKeywordsItem(TypedDict):
+    keyword: str
+    '\n    The keyword to exclude\n    '
+    match_type: Literal["broad", "phrase", "exact"]
+    '\n    Keyword targeting match type. broad: ads may serve on queries semantically related to the keyword. phrase: ads serve when the query contains the keyword phrase. exact: ads serve only when the query matches the keyword exactly.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayPropertyList(TypedDict):
+    agent_url: str
+    '\n    AdCP task endpoint of the agent exposing get_property_list. Receivers MUST support resolution over MCP; another advertised AdCP task transport MAY be used by agreement. This is not a base URL for an inferred /lists/{list_id} HTTP path.\n    '
+    list_id: str
+    '\n    Identifier for the property list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    Bearer credential authorizing read-only get_property_list access to this list_id, including every pagination request. When supplied, the managing agent MUST accept it instead of its normal credentials, without requiring the recipient to have an account. It MUST NOT grant access to other lists or mutations. Omit for a public list or independently authorized receiver. Deliver this credential to the intended receiver inside the reference, including in seller task arguments. When authenticating get_property_list requests to the managing agent, send it only in the Authorization header, never in those task arguments or a URL.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayPropertyListExclude(TypedDict):
+    agent_url: str
+    '\n    AdCP task endpoint of the agent exposing get_property_list. Receivers MUST support resolution over MCP; another advertised AdCP task transport MAY be used by agreement. This is not a base URL for an inferred /lists/{list_id} HTTP path.\n    '
+    list_id: str
+    '\n    Identifier for the property list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    Bearer credential authorizing read-only get_property_list access to this list_id, including every pagination request. When supplied, the managing agent MUST accept it instead of its normal credentials, without requiring the recipient to have an account. It MUST NOT grant access to other lists or mutations. Omit for a public list or independently authorized receiver. Deliver this credential to the intended receiver inside the reference, including in seller task arguments. When authenticating get_property_list requests to the managing agent, send it only in the Authorization header, never in those task arguments or a URL.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayStoreCatchmentsItem(TypedDict):
+    catalog_id: str
+    '\n    Synced store-type catalog ID from sync_catalogs.\n    '
+    store_ids: NotRequired[list[str]]
+    catchment_ids: NotRequired[list[str]]
+
+class SaveMediaBuyInputKindCreateTrackingTrackersItem(TypedDict):
+    trackerId: NotRequired[str]
+    '\n    Stable tracker ID returned by a prior read. Omit when creating.\n    '
+    name: str
+    '\n    Human-readable tracker name.\n    '
+    vendorName: NotRequired[str]
+    '\n    Measurement or tracking vendor name.\n    '
+    url: NotRequired[str]
+    '\n    Raw vendor URL. Required on create; omit with trackerId on update to keep the stored URL.\n    '
+    trackerType: Literal["impression", "click", "custom"]
+    '\n    Event that causes this tracker to fire.\n    '
+    customEventName: NotRequired[str]
+    '\n    Required when trackerType is custom.\n    '
+    enabled: NotRequired[bool]
+    '\n    Whether this tracker is enabled at its owning scope.\n    '
+    gvlVendorId: NotRequired[int]
+    '\n    IAB GVL vendor ID for TCF consent macro scoping (e.g. 550 for HappyDemics).\n    '
+    sourceDialect: NotRequired[Literal["adcp", "happydemics", "gam", "vast", "custom"]]
+    '\n    Declare only when trusted context identifies the dialect; otherwise omit for exact-origin detection.\n    '
+
+class SaveMediaBuyInputKindCreateTracking(TypedDict):
+    expectedRevision: NotRequired[int]
+    '\n    Last-read trackingRevision. Rejects concurrent tracking updates.\n    '
+    trackers: list[SaveMediaBuyInputKindCreateTrackingTrackersItem]
+    '\n    Complete list of this buy\'s own trackers.\n    '
+
+class SaveMediaBuyInputKindProposalBudget(TypedDict):
+    total: float
+    '\n    Total budget amount.\n    '
+    currency: str
+    '\n    ISO 4217 currency code (e.g. USD).\n    '
+
+class SaveMediaBuyInputKindProposalFlight(TypedDict):
+    startAt: str
+    '\n    ISO 8601 start date-time or "asap".\n    '
+    endAt: str
+    '\n    ISO 8601 end date-time.\n    '
+
+class SaveMediaBuyInputKindProposalProductsItem(TypedDict):
+    productId: str
+    '\n    A product ID of the proposal.\n    '
+    bidPrice: float
+    '\n    Bid in campaign currency.\n    '
+
+class SaveMediaBuyInputKindProposalTrackingTrackersItem(TypedDict):
+    trackerId: NotRequired[str]
+    '\n    Stable tracker ID returned by a prior read. Omit when creating.\n    '
+    name: str
+    '\n    Human-readable tracker name.\n    '
+    vendorName: NotRequired[str]
+    '\n    Measurement or tracking vendor name.\n    '
+    url: NotRequired[str]
+    '\n    Raw vendor URL. Required on create; omit with trackerId on update to keep the stored URL.\n    '
+    trackerType: Literal["impression", "click", "custom"]
+    '\n    Event that causes this tracker to fire.\n    '
+    customEventName: NotRequired[str]
+    '\n    Required when trackerType is custom.\n    '
+    enabled: NotRequired[bool]
+    '\n    Whether this tracker is enabled at its owning scope.\n    '
+    gvlVendorId: NotRequired[int]
+    '\n    IAB GVL vendor ID for TCF consent macro scoping (e.g. 550 for HappyDemics).\n    '
+    sourceDialect: NotRequired[Literal["adcp", "happydemics", "gam", "vast", "custom"]]
+    '\n    Declare only when trusted context identifies the dialect; otherwise omit for exact-origin detection.\n    '
+
+class SaveMediaBuyInputKindProposalTracking(TypedDict):
+    expectedRevision: NotRequired[int]
+    '\n    Last-read trackingRevision. Rejects concurrent tracking updates.\n    '
+    trackers: list[SaveMediaBuyInputKindProposalTrackingTrackersItem]
+    '\n    Complete list of this buy\'s own trackers.\n    '
+
+class SaveMediaBuyInputKindProposal(TypedDict):
+    expectedAccountId: NotRequired[int | str]
+    accountId: NotRequired[int | str]
+    kind: Literal["proposal"]
+    fromProposalId: str
+    '\n    sfp1: qualified Proposal ID from request_proposals to accept into a new DRAFT media buy.\n    '
+    campaignId: NotRequired[str]
+    '\n    Campaign to place the media buy under. Required for explicit creation.\n    '
+    channelGroupId: NotRequired[str]
+    '\n    channelGroupId for a new buy. Required when campaign has channelGroups; invalid on updates.\n    '
+    products: NotRequired[list[SaveMediaBuyInputKindProposalProductsItem]]
+    '\n    Bids for the proposal\'s auction products. Omit when none needs one.\n    '
+    budget: NotRequired[SaveMediaBuyInputKindProposalBudget]
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
+    daily_budget_cap: NotRequired[float]
+    '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
+    budget_cap_timezone: NotRequired[str]
+    '\n    Create only: IANA timezone of the cap\'s day. Needs daily_budget_cap; omit for the seller\'s default.\n    '
+    flight: NotRequired[SaveMediaBuyInputKindProposalFlight]
+    '\n    Specific starts must be 5+ minutes away; "asap" starts now. Running buy: resend its current startAt with the new endAt.\n    '
+    isArchived: NotRequired[bool]
+    '\n    Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.\n    '
+    isPaused: NotRequired[bool]
+    '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
+    isCanceled: NotRequired[bool]
+    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
+    tracking: NotRequired[SaveMediaBuyInputKindProposalTracking]
+    '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
+    idempotencyKey: str
+    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
+    productQueryId: NotRequired[str]
+    '\n    Create or draft add: the search id.\n    '
+
+class SaveMediaBuyInputKindUpdateBudget(TypedDict):
+    total: float
+    '\n    Total budget amount.\n    '
+    currency: str
+    '\n    ISO 4217 currency code (e.g. USD).\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeFixed(TypedDict):
+    mode: Literal["fixed"]
+    '\n    Keep the stated per-package budgets.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventEventSourcesItem(TypedDict):
+    event_source_id: str
+    '\n    Identifier of the event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Tracked event type to optimize.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Custom event name when event_type is custom.\n    '
+    value_field: NotRequired[str]
+    '\n    Event property containing its value.\n    '
+    value_factor: NotRequired[float]
+    '\n    Multiplier applied to the event value.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindMaximizeValue(TypedDict):
+    kind: Literal["maximize_value"]
+    '\n    Maximize attributed event value.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetricVendor(TypedDict):
+    domain: str
+    '\n    Vendor domain that defines the metric.\n    '
+    brand_id: NotRequired[str]
+    '\n    Optional vendor brand identifier.\n    '
+
+class SaveMediaBuyInputKindUpdateFlight(TypedDict):
+    startAt: str
+    '\n    ISO 8601 start date-time or "asap".\n    '
+    endAt: str
+    '\n    ISO 8601 end date-time.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemCreativeAssignmentsItemPlacementRefsItem(TypedDict):
+    publisher_domain: NotRequired[str]
+    placement_id: str
+
+class SaveMediaBuyInputKindUpdateProductsItemCreativeAssignmentsItem(TypedDict):
+    creative_id: str
+    weight: NotRequired[float]
+    rotation_mode: NotRequired[Literal["weighted", "even", "sequential", "random"]]
+    group_id: NotRequired[str]
+    sequence_position: NotRequired[int]
+    placement_refs: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemCreativeAssignmentsItemPlacementRefsItem]]
+    placement_ids: NotRequired[list[str]]
+
+class SaveMediaBuyInputKindUpdateProductsItemFlight(TypedDict):
+    startAt: NotRequired[str]
+    '\n    ISO 8601 start; not "asap".\n    '
+    endAt: NotRequired[str]
+    '\n    ISO 8601 end.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItemVendor(TypedDict):
+    domain: str
+    '\n    Vendor brand domain.\n    '
+    brand_id: NotRequired[str]
+    '\n    Optional vendor brand ID.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayAgeRestrictionValue(TypedDict):
+    min: int
+    '\n    Minimum age required\n    '
+    verification_required: NotRequired[bool]
+    '\n    Whether verified age (not inferred) is required for compliance\n    '
+    accepted_methods: NotRequired[list[Literal["facial_age_estimation", "id_document", "digital_id", "credit_card", "world_id"]]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListExcludeValue(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListValue(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListsExcludeItem(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListsItem(TypedDict):
+    agent_url: str
+    '\n    URL of the agent managing the collection list\n    '
+    list_id: str
+    '\n    Identifier for the collection list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    JWT or other authorization token for accessing the list. Optional if the list is public or caller has implicit access.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDaypartTargetsItem(TypedDict):
+    days: list[Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]]
+    start_hour: NotRequired[int]
+    '\n    Start hour (inclusive), 0-23 in 24-hour format. 0 = midnight, 6 = 6:00am, 18 = 6:00pm. Whole-hour form: pair with end_hour; mutually exclusive with start_time and end_time.\n    '
+    end_hour: NotRequired[int]
+    '\n    End hour (exclusive), 1-24 in 24-hour format. 10 = 10:00am, 24 = midnight. Must be greater than start_hour; whole-hour windows never cross midnight. Whole-hour form: pair with start_hour; mutually exclusive with start_time and end_time.\n    '
+    start_time: NotRequired[str]
+    '\n    Experimental in AdCP 3.3. Start of the window (inclusive) as a 24-hour HH:MM civil clock time on the entry\'s timezone clock, such as \'19:30\'. Use for windows that do not fall on whole hours (linear TV programme junctions, quarter-hour schedules). Pair with end_time; mutually exclusive with start_hour and end_hour. A window whose end_time is earlier than its start_time crosses midnight and belongs to the day it starts on. A product accepts only the finest time granularity it declares in overlay_support.daypart_targets.time_granularity; sellers MUST reject, never round, a clock time the product does not honor.\n    '
+    end_time: NotRequired[str]
+    '\n    Experimental in AdCP 3.3. End of the window (exclusive) as a 24-hour HH:MM civil clock time, such as \'23:00\'. Pair with start_time; mutually exclusive with start_hour and end_hour. end_time earlier than start_time means the window crosses midnight and ends at end_time on the following civil day (for example, 22:00 to 02:00 runs from 22:00 on a listed day until 02:00 the next morning); \'00:00\' therefore ends the window at the midnight closing the start day. end_time MUST NOT equal start_time: a zero-length or full-day window is invalid, and a full day uses start_hour 0 with end_hour 24. Sellers MUST reject an equal pair with INVALID_REQUEST.\n    '
+    timezone: NotRequired[str]
+    label: NotRequired[str]
+    '\n    Optional human-readable name for this time window (e.g., \'Morning Drive\', \'Prime Time\')\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsGender(TypedDict):
+    values: list[Literal["female", "male", "non_binary"]]
+    include_unknown: bool
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayFrequencyCapPerIndividualsAndHouseholdsAndDevicesAndAccountsAndCookiesAndCustomSuppress(TypedDict):
+    interval: int
+    '\n    Number of time units. Must be 1 when unit is \'campaign\'.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Time unit. \'seconds\' for sub-minute precision. \'campaign\' spans the full campaign flight.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayFrequencyCapPerIndividualsAndHouseholdsAndDevicesAndAccountsAndCookiesAndCustomWindow(TypedDict):
+    interval: int
+    '\n    Number of time units. Must be 1 when unit is \'campaign\'.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Time unit. \'seconds\' for sub-minute precision. \'campaign\' spans the full campaign flight.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayFrequencyCapValue(TypedDict):
+    suppress: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayFrequencyCapPerIndividualsAndHouseholdsAndDevicesAndAccountsAndCookiesAndCustomSuppress]
+    suppress_minutes: NotRequired[float]
+    '\n    Deprecated — use suppress instead. Cooldown period in minutes between consecutive exposures to the same entity (e.g. 60 for a 1-hour cooldown).\n    '
+    max_impressions: NotRequired[int]
+    '\n    Maximum number of impressions per entity per window. For duration windows, implementations typically use a rolling window. campaign applies across the owning field\'s full flight: the package flight for a targeting overlay, or the MediaBuy flight for a root cap.\n    '
+    per: NotRequired[Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]]
+    '\n    Entity granularity for impression counting. Required when max_impressions is set.\n    '
+    window: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayFrequencyCapPerIndividualsAndHouseholdsAndDevicesAndAccountsAndCookiesAndCustomWindow]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoMetrosExcludeItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Metro area classification system (e.g., \'nielsen_dma\', \'uk_itl2\')\n    '
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Metro area classification system (e.g., \'nielsen_dma\', \'uk_itl2\')\n    '
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesExcludeValueItemWithSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesExcludeValueItemWithoutSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesValueItemWithSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesValueItemWithoutSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    values: list[str]
+    value_labels: NotRequired[dict[str, str]]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItemGeometry(TypedDict):
+    type: Literal["Polygon", "MultiPolygon"]
+    '\n    GeoJSON geometry type.\n    '
+    coordinates: list[JsonValue]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItemRadius(TypedDict):
+    value: float
+    '\n    Radius distance.\n    '
+    unit: Literal["km", "mi", "m"]
+    '\n    Distance unit.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItemTravelTime(TypedDict):
+    value: float
+    '\n    Travel time limit.\n    '
+    unit: Literal["min", "hr"]
+    '\n    Time unit for isochrone (travel-time catchment) calculations.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItem(TypedDict):
+    lat: NotRequired[float]
+    '\n    Latitude in decimal degrees (WGS 84). Required for travel_time and radius methods.\n    '
+    lng: NotRequired[float]
+    '\n    Longitude in decimal degrees (WGS 84). Required for travel_time and radius methods.\n    '
+    label: NotRequired[str]
+    '\n    Human-readable label for this entry (e.g., \'Düsseldorf\', \'Heathrow Airport\', \'Primary trade area\').\n    '
+    travel_time: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItemTravelTime]
+    transport_mode: NotRequired[Literal["walking", "cycling", "driving", "public_transport"]]
+    '\n    Transportation mode for isochrone calculation. Required when travel_time is provided.\n    '
+    radius: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItemRadius]
+    geometry: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItemGeometry]
+    ext: NotRequired[dict[str, JsonValue]]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayKeywordTargetsItem(TypedDict):
+    keyword: str
+    '\n    The keyword to target\n    '
+    match_type: Literal["broad", "phrase", "exact"]
+    '\n    Keyword targeting match type. broad: ads may serve on queries semantically related to the keyword. phrase: ads serve when the query contains the keyword phrase. exact: ads serve only when the query matches the keyword exactly.\n    '
+    bid_price: NotRequired[float]
+    '\n    Per-keyword bid price, denominated in the same currency as the package\'s pricing option. Overrides the package-level bid_price for this keyword. Inherits the max_bid interpretation from the pricing option: when max_bid is true, this is the keyword\'s bid ceiling; when false, this is the exact bid. If omitted, the package bid_price applies.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayNegativeKeywordsItem(TypedDict):
+    keyword: str
+    '\n    The keyword to exclude\n    '
+    match_type: Literal["broad", "phrase", "exact"]
+    '\n    Keyword targeting match type. broad: ads may serve on queries semantically related to the keyword. phrase: ads serve when the query contains the keyword phrase. exact: ads serve only when the query matches the keyword exactly.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayPropertyListExcludeValue(TypedDict):
+    agent_url: str
+    '\n    AdCP task endpoint of the agent exposing get_property_list. Receivers MUST support resolution over MCP; another advertised AdCP task transport MAY be used by agreement. This is not a base URL for an inferred /lists/{list_id} HTTP path.\n    '
+    list_id: str
+    '\n    Identifier for the property list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    Bearer credential authorizing read-only get_property_list access to this list_id, including every pagination request. When supplied, the managing agent MUST accept it instead of its normal credentials, without requiring the recipient to have an account. It MUST NOT grant access to other lists or mutations. Omit for a public list or independently authorized receiver. Deliver this credential to the intended receiver inside the reference, including in seller task arguments. When authenticating get_property_list requests to the managing agent, send it only in the Authorization header, never in those task arguments or a URL.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayPropertyListValue(TypedDict):
+    agent_url: str
+    '\n    AdCP task endpoint of the agent exposing get_property_list. Receivers MUST support resolution over MCP; another advertised AdCP task transport MAY be used by agreement. This is not a base URL for an inferred /lists/{list_id} HTTP path.\n    '
+    list_id: str
+    '\n    Identifier for the property list within the agent\n    '
+    auth_token: NotRequired[str]
+    '\n    Bearer credential authorizing read-only get_property_list access to this list_id, including every pagination request. When supplied, the managing agent MUST accept it instead of its normal credentials, without requiring the recipient to have an account. It MUST NOT grant access to other lists or mutations. Omit for a public list or independently authorized receiver. Deliver this credential to the intended receiver inside the reference, including in seller task arguments. When authenticating get_property_list requests to the managing agent, send it only in the Authorization header, never in those task arguments or a URL.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayStoreCatchmentsItem(TypedDict):
+    catalog_id: str
+    '\n    Synced store-type catalog ID from sync_catalogs.\n    '
+    store_ids: NotRequired[list[str]]
+    catchment_ids: NotRequired[list[str]]
+
+class SaveMediaBuyInputKindUpdateTrackingTrackersItem(TypedDict):
+    trackerId: NotRequired[str]
+    '\n    Stable tracker ID returned by a prior read. Omit when creating.\n    '
+    name: str
+    '\n    Human-readable tracker name.\n    '
+    vendorName: NotRequired[str]
+    '\n    Measurement or tracking vendor name.\n    '
+    url: NotRequired[str]
+    '\n    Raw vendor URL. Required on create; omit with trackerId on update to keep the stored URL.\n    '
+    trackerType: Literal["impression", "click", "custom"]
+    '\n    Event that causes this tracker to fire.\n    '
+    customEventName: NotRequired[str]
+    '\n    Required when trackerType is custom.\n    '
+    enabled: NotRequired[bool]
+    '\n    Whether this tracker is enabled at its owning scope.\n    '
+    gvlVendorId: NotRequired[int]
+    '\n    IAB GVL vendor ID for TCF consent macro scoping (e.g. 550 for HappyDemics).\n    '
+    sourceDialect: NotRequired[Literal["adcp", "happydemics", "gam", "vast", "custom"]]
+    '\n    Declare only when trusted context identifies the dialect; otherwise omit for exact-origin detection.\n    '
+
+class SaveMediaBuyInputKindUpdateTracking(TypedDict):
+    expectedRevision: NotRequired[int]
+    '\n    Last-read trackingRevision. Rejects concurrent tracking updates.\n    '
+    trackers: list[SaveMediaBuyInputKindUpdateTrackingTrackersItem]
+    '\n    Complete list of this buy\'s own trackers.\n    '
+
+class SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick(TypedDict):
+    interval: int
+    '\n    Number of units in the window.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Unit for the optimization window.\n    '
+
+class SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemAttributionWindowPostView(TypedDict):
+    interval: int
+    '\n    Number of units in the window.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Unit for the optimization window.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventAttributionWindow(TypedDict):
+    post_click: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick]
+    '\n    Attribution window after a click.\n    '
+    post_view: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemAttributionWindowPostView]
+    '\n    Attribution window after a view.\n    '
+    model: NotRequired[Literal["last_touch", "first_touch", "linear", "time_decay", "data_driven"]]
+    '\n    Attribution model to apply.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventAttributionWindow(TypedDict):
+    post_click: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick]
+    '\n    Attribution window after a click.\n    '
+    post_view: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemAttributionWindowPostView]
+    '\n    Attribution window after a view.\n    '
+    model: NotRequired[Literal["last_touch", "first_touch", "linear", "time_decay", "data_driven"]]
+    '\n    Attribution model to apply.\n    '
+
+SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemPriority: TypeAlias = int
+
+SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPerValue: TypeAlias = float
+
+class SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPer(TypedDict):
+    kind: Literal["cost_per"]
+    '\n    Optimize toward a cost per result.\n    '
+    value: SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPerValue
+    '\n    Positive target cost per result.\n    '
+    strength: NotRequired[Literal["cap", "target"]]
+    '\n    Use a hard cap or a delivery target.\n    '
+
+class SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow(TypedDict):
+    interval: int
+    '\n    Number of units in the window.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Unit for the optimization window.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetricTargetFrequency(TypedDict):
+    min: NotRequired[int]
+    '\n    Minimum exposures in the window.\n    '
+    max: NotRequired[int]
+    '\n    Maximum exposures in the window.\n    '
+    window: SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetricTargetFrequency(TypedDict):
+    min: NotRequired[int]
+    '\n    Minimum exposures in the window.\n    '
+    max: NotRequired[int]
+    '\n    Maximum exposures in the window.\n    '
+    window: SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow
+
+SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue: TypeAlias = float
+
+class SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetThresholdRate(TypedDict):
+    kind: Literal["threshold_rate"]
+    '\n    Optimize toward a threshold rate.\n    '
+    value: SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue
+    '\n    Positive threshold rate.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetric(TypedDict):
+    kind: Literal["vendor_metric"]
+    '\n    Optimize a vendor-defined metric.\n    '
+    vendor: SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetricVendor
+    '\n    Vendor that owns the metric definition.\n    '
+    metric_id: str
+    '\n    Vendor-defined metric identifier.\n    '
+    target: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetThresholdRate]
+    '\n    Optional vendor-metric outcome target.\n    '
+    priority: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetric(TypedDict):
+    kind: Literal["vendor_metric"]
+    '\n    Optimize a vendor-defined metric.\n    '
+    vendor: SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetricVendor
+    '\n    Vendor that owns the metric definition.\n    '
+    metric_id: str
+    '\n    Vendor-defined metric identifier.\n    '
+    target: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetThresholdRate]
+    '\n    Optional vendor-metric outcome target.\n    '
+    priority: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetValue: TypeAlias = float
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindPerAdSpend(TypedDict):
+    kind: Literal["per_ad_spend"]
+    '\n    Optimize value relative to ad spend.\n    '
+    value: SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetValue
+    '\n    Positive value per ad-spend target.\n    '
+    strength: NotRequired[Literal["floor", "target"]]
+    '\n    Use a minimum floor or delivery target.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEvent(TypedDict):
+    kind: Literal["event"]
+    '\n    Optimize tracked conversion events.\n    '
+    event_sources: list[SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventEventSourcesItem]
+    '\n    Event sources for this conversion goal.\n    '
+    target: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindPerAdSpend | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindMaximizeValue]
+    '\n    Optional conversion outcome target.\n    '
+    attribution_window: NotRequired[SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventAttributionWindow]
+    '\n    Optional event attribution settings.\n    '
+    priority: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindPerAdSpend(TypedDict):
+    kind: Literal["per_ad_spend"]
+    '\n    Optimize value relative to ad spend.\n    '
+    value: SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetValue
+    '\n    Positive value per ad-spend target.\n    '
+    strength: NotRequired[Literal["floor", "target"]]
+    '\n    Use a minimum floor or delivery target.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEvent(TypedDict):
+    kind: Literal["event"]
+    '\n    Optimize tracked conversion events.\n    '
+    event_sources: list[SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventEventSourcesItem]
+    '\n    Event sources for this conversion goal.\n    '
+    target: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindPerAdSpend | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindMaximizeValue]
+    '\n    Optional conversion outcome target.\n    '
+    attribution_window: NotRequired[SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventAttributionWindow]
+    '\n    Optional event attribution settings.\n    '
+    priority: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemViewDurationSeconds: TypeAlias = float
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetric(TypedDict):
+    kind: Literal["metric"]
+    '\n    Optimize a delivery metric.\n    '
+    metric: Literal["clicks", "views", "completed_views", "viewed_seconds", "attention_seconds", "attention_score", "engagements", "follows", "saves", "profile_visits", "reach"]
+    '\n    Delivery metric to optimize.\n    '
+    reach_unit: NotRequired[Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]]
+    '\n    Reach unit; required for reach.\n    '
+    target_frequency: NotRequired[SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetricTargetFrequency]
+    '\n    Desired exposure frequency and window.\n    '
+    view_duration_seconds: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemViewDurationSeconds]
+    '\n    Minimum viewed seconds when optimizing views.\n    '
+    target: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetThresholdRate]
+    '\n    Optional delivery outcome target.\n    '
+    priority: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+class SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimized(TypedDict):
+    mode: Literal["seller_optimized"]
+    '\n    Let the seller distribute one campaign total.\n    '
+    optimization_goals: list[SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetric | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEvent | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetric]
+    '\n    Goals that guide the seller allocation.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetric(TypedDict):
+    kind: Literal["metric"]
+    '\n    Optimize a delivery metric.\n    '
+    metric: Literal["clicks", "views", "completed_views", "viewed_seconds", "attention_seconds", "attention_score", "engagements", "follows", "saves", "profile_visits", "reach"]
+    '\n    Delivery metric to optimize.\n    '
+    reach_unit: NotRequired[Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]]
+    '\n    Reach unit; required for reach.\n    '
+    target_frequency: NotRequired[SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetricTargetFrequency]
+    '\n    Desired exposure frequency and window.\n    '
+    view_duration_seconds: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemViewDurationSeconds]
+    '\n    Minimum viewed seconds when optimizing views.\n    '
+    target: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemTargetThresholdRate]
+    '\n    Optional delivery outcome target.\n    '
+    priority: NotRequired[SaveMediaBuyRequestBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+class SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimized(TypedDict):
+    mode: Literal["seller_optimized"]
+    '\n    Let the seller distribute one campaign total.\n    '
+    optimization_goals: list[SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetric | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEvent | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetric]
+    '\n    Goals that guide the seller allocation.\n    '
+
+class SaveMediaBuyRequestCampaignEventGoalCostPerTarget(TypedDict):
+    kind: Literal["cost_per"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveMediaBuyRequestCampaignEventGoalMaximizeValueTarget(TypedDict):
+    kind: Literal["maximize_value"]
+    '\n    Target kind.\n    '
+
+class SaveMediaBuyRequestCampaignEventGoalPerAdSpendTarget(TypedDict):
+    kind: Literal["per_ad_spend"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveMediaBuyRequestCampaignGoalDuration(TypedDict):
+    interval: int
+    '\n    Interval count.\n    '
+    unit: Literal["minutes", "hours", "days", "campaign"]
+    '\n    Interval unit.\n    '
+
+class SaveMediaBuyRequestCampaignGoalAttributionWindow(TypedDict):
+    post_click: SaveMediaBuyRequestCampaignGoalDuration
+    '\n    Click-through window.\n    '
+    post_view: NotRequired[SaveMediaBuyRequestCampaignGoalDuration]
+    '\n    View-through window.\n    '
+
+class SaveMediaBuyRequestCampaignGoalEventSource(TypedDict):
+    event_source_id: str
+    '\n    Configured event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Event to count.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Required when event_type is custom.\n    '
+    value_field: NotRequired[str]
+    '\n    custom_data field holding the value.\n    '
+    value_factor: NotRequired[float]
+    '\n    Multiplier for value_field.\n    '
+
+class SaveMediaBuyRequestCampaignEventGoal(TypedDict):
+    kind: Literal["event"]
+    '\n    Goal kind.\n    '
+    priority: NotRequired[int]
+    '\n    1 = highest; omitted uses array order.\n    '
+    event_sources: list[SaveMediaBuyRequestCampaignGoalEventSource]
+    '\n    Up to 10 event sources.\n    '
+    target: NotRequired[SaveMediaBuyRequestCampaignEventGoalCostPerTarget | SaveMediaBuyRequestCampaignEventGoalPerAdSpendTarget | SaveMediaBuyRequestCampaignEventGoalMaximizeValueTarget]
+    '\n    Omit to maximize conversions.\n    '
+    attribution_window: NotRequired[SaveMediaBuyRequestCampaignGoalAttributionWindow]
+    '\n    Omit for the seller default.\n    '
+
+class SaveMediaBuyRequestCampaignGoalVendor(TypedDict):
+    domain: str
+    '\n    Vendor\'s brand.json domain.\n    '
+    brand_id: NotRequired[str]
+    '\n    Brand within the domain.\n    '
+
+class SaveMediaBuyRequestCampaignMetricGoalCostPerTarget(TypedDict):
+    kind: Literal["cost_per"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveMediaBuyRequestCampaignMetricGoalThresholdRateTarget(TypedDict):
+    kind: Literal["threshold_rate"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveMediaBuyRequestCampaignMetricGoal(TypedDict):
+    kind: Literal["metric"]
+    '\n    Goal kind.\n    '
+    standard: NotRequired[Literal["mrc", "groupm"]]
+    '\n    Viewability standard for this goal.\n    '
+    view_duration_seconds: NotRequired[float]
+    '\n    Min seconds for completed_views.\n    '
+    priority: NotRequired[int]
+    '\n    1 = highest; omitted uses array order.\n    '
+    metric: Literal["clicks", "views", "completed_views", "viewed_seconds", "viewable_rate", "attention_seconds", "attention_score", "engagements", "follows", "saves", "profile_visits", "reach"]
+    '\n    Seller-tracked metric.\n    '
+    target: NotRequired[SaveMediaBuyRequestCampaignMetricGoalCostPerTarget | SaveMediaBuyRequestCampaignMetricGoalThresholdRateTarget]
+    '\n    Omit to maximize the metric.\n    '
+
+SaveMediaBuyRequestCampaignVendorMetricGoalMetricId: TypeAlias = str
+
+class SaveMediaBuyRequestCampaignVendorMetricGoal(TypedDict):
+    kind: Literal["vendor_metric"]
+    '\n    Goal kind.\n    '
+    metric_id: SaveMediaBuyRequestCampaignVendorMetricGoalMetricId
+    '\n    Vendor\'s metric id.\n    '
+    priority: NotRequired[int]
+    '\n    1 = highest; omitted uses array order.\n    '
+    vendor: SaveMediaBuyRequestCampaignGoalVendor
+    '\n    Measurement vendor that counts the metric.\n    '
+    target: NotRequired[SaveMediaBuyRequestCampaignMetricGoalThresholdRateTarget]
+    '\n    Minimum rate; omit to maximize. A cost goes in bidding.\n    '
+
+SaveMediaBuyRequestProductsItemPerformanceStandardsItemExtApostraMetricId: TypeAlias = str
+
+class SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItemExtApostra(TypedDict):
+    metric_id: SaveMediaBuyRequestProductsItemPerformanceStandardsItemExtApostraMetricId
+    '\n    The vendor\'s metric id, from the vendor\'s measurement catalog.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItemExt(TypedDict):
+    apostra: NotRequired[SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItemExtApostra]
+    '\n    Apostra extension fields.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItem(TypedDict):
+    metric: Literal["viewability", "ivt", "completion_rate", "brand_safety", "attention_score"]
+    '\n    Quality metric to commit.\n    '
+    threshold: float
+    '\n    Value from 0 to 1.\n    '
+    standard: NotRequired[Literal["MRC", "GroupM"]]
+    '\n    Required for viewability only.\n    '
+    vendor: NotRequired[SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItemVendor]
+    '\n    Optional measurement vendor.\n    '
+    ext: NotRequired[SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItemExt]
+    '\n    ext.apostra.metric_id names the vendor metric judged for an ivt, brand_safety or attention_score standard (needs vendor); never sent to the seller.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItemExtApostra(TypedDict):
+    metric_id: SaveMediaBuyRequestProductsItemPerformanceStandardsItemExtApostraMetricId
+    '\n    The vendor\'s metric id, from the vendor\'s measurement catalog.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItemExt(TypedDict):
+    apostra: NotRequired[SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItemExtApostra]
+    '\n    Apostra extension fields.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItem(TypedDict):
+    metric: Literal["viewability", "ivt", "completion_rate", "brand_safety", "attention_score"]
+    '\n    Quality metric to commit.\n    '
+    threshold: float
+    '\n    Value from 0 to 1.\n    '
+    standard: NotRequired[Literal["MRC", "GroupM"]]
+    '\n    Required for viewability only.\n    '
+    vendor: NotRequired[SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItemVendor]
+    '\n    Optional measurement vendor.\n    '
+    ext: NotRequired[SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItemExt]
+    '\n    ext.apostra.metric_id names the vendor metric judged for an ivt, brand_safety or attention_score standard (needs vendor); never sent to the seller.\n    '
+
+SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedBases: TypeAlias = list[Literal["verified", "declared", "inferred"]]
+
+SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedVerificationMethods: TypeAlias = list[Literal["facial_age_estimation", "id_document", "digital_id", "credit_card", "world_id"]]
+
+SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeIncludeUnknown: TypeAlias = bool
+
+SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMax: TypeAlias = int
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMaximum(TypedDict):
+    kind: Literal["maximum"]
+    max: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMax
+    include_unknown: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeIncludeUnknown
+    accepted_bases: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedBases]
+    accepted_verification_methods: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMaximum(TypedDict):
+    kind: Literal["maximum"]
+    max: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMax
+    include_unknown: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeIncludeUnknown
+    accepted_bases: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedBases]
+    accepted_verification_methods: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+
+SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMin: TypeAlias = int
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMinimum(TypedDict):
+    kind: Literal["minimum"]
+    min: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMin
+    include_unknown: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeIncludeUnknown
+    accepted_bases: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedBases]
+    accepted_verification_methods: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindRange(TypedDict):
+    kind: Literal["range"]
+    min: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMin
+    max: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMax
+    include_unknown: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeIncludeUnknown
+    accepted_bases: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedBases]
+    accepted_verification_methods: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographics(TypedDict):
+    age: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMinimum | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMaximum | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindRange]
+    gender: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsGender]
+
+SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeWithAcceptedVerificationMethodsAcceptedBases: TypeAlias = SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMinimum | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMaximum | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindRange
+
+SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeWithoutAcceptedVerificationMethodsAcceptedBases: TypeAlias = SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMinimum | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindMaximum | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographicsAgeKindRange
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMinimum(TypedDict):
+    kind: Literal["minimum"]
+    min: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMin
+    include_unknown: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeIncludeUnknown
+    accepted_bases: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedBases]
+    accepted_verification_methods: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindRange(TypedDict):
+    kind: Literal["range"]
+    min: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMin
+    max: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeMax
+    include_unknown: SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeIncludeUnknown
+    accepted_bases: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedBases]
+    accepted_verification_methods: NotRequired[SaveMediaBuyRequestProductsItemTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsValue(TypedDict):
+    age: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMinimum | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMaximum | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindRange]
+    gender: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsGender]
+
+SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsValueAgeWithAcceptedVerificationMethodsAcceptedBases: TypeAlias = SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMinimum | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMaximum | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindRange
+
+SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsValueAgeWithoutAcceptedVerificationMethodsAcceptedBases: TypeAlias = SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMinimum | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindMaximum | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsAgeKindRange
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postcode"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["cep"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["plz"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["pin"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItem: TypeAlias = "SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryUS | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryGB | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryCA | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryFR | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryAU | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryBR | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryIN | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemCountryZA | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom"
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postcode"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["cep"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["plz"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["pin"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Postal code system for this country.\n    '
+    values: list[str]
+    '\n    Postal codes in this system.\n    '
+
+SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItem: TypeAlias = "SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryUS | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryGB | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryCA | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryFR | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryAU | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryBR | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryIN | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemCountryZA | SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom"
+
+class SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRefScopeDataProvider(TypedDict):
+    scope: Literal["data_provider"]
+    '\n    Provider scope.\n    '
+    data_provider_domain: str
+    '\n    Provider domain.\n    '
+    signal_id: str
+    '\n    Provider Signal ID.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRefScopeProduct(TypedDict):
+    scope: Literal["product"]
+    '\n    Product scope.\n    '
+    signal_id: str
+    '\n    Product Signal ID.\n    '
+
+class SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRefScopeSignalSource(TypedDict):
+    scope: Literal["signal_source"]
+    '\n    Source Signal scope.\n    '
+    signal_source_url: str
+    '\n    Source URL.\n    '
+    signal_id: str
+    '\n    Source Signal ID.\n    '
+
+SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRef: TypeAlias = "SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRefScopeProduct | SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRefScopeDataProvider | SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRefScopeSignalSource"
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemValueTypeBinary(TypedDict):
+    signal_ref: SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRef
+    '\n    Returned Signal reference.\n    '
+    pricing_option_id: NotRequired[str]
+    '\n    Returned pricing option ID.\n    '
+    signal_agent_segment_id: NotRequired[str]
+    '\n    Returned execution handle.\n    '
+    activation_key: NotRequired[JsonValue]
+    '\n    Returned activation key.\n    '
+    value_type: Literal["binary"]
+    '\n    Binary Signal.\n    '
+    value: Literal[True]
+    '\n    True; use group operator to exclude.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemValueTypeCategorical(TypedDict):
+    signal_ref: SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRef
+    '\n    Returned Signal reference.\n    '
+    pricing_option_id: NotRequired[str]
+    '\n    Returned pricing option ID.\n    '
+    signal_agent_segment_id: NotRequired[str]
+    '\n    Returned execution handle.\n    '
+    activation_key: NotRequired[JsonValue]
+    '\n    Returned activation key.\n    '
+    value_type: Literal["categorical"]
+    '\n    Categorical Signal.\n    '
+    values: list[str]
+    '\n    Returned category values.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemValueTypeNumeric(TypedDict):
+    signal_ref: SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRef
+    '\n    Returned Signal reference.\n    '
+    pricing_option_id: NotRequired[str]
+    '\n    Returned pricing option ID.\n    '
+    signal_agent_segment_id: NotRequired[str]
+    '\n    Returned execution handle.\n    '
+    activation_key: NotRequired[JsonValue]
+    '\n    Returned activation key.\n    '
+    value_type: Literal["numeric"]
+    '\n    Numeric Signal.\n    '
+    min_value: NotRequired[float]
+    '\n    Returned lower bound.\n    '
+    max_value: NotRequired[float]
+    '\n    Returned upper bound.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItem(TypedDict):
+    operator: Literal["any", "none"]
+    '\n    Include any, or exclude all.\n    '
+    signals: list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemValueTypeBinary | SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemValueTypeCategorical | SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemValueTypeNumeric]
+    '\n    Signals in this group.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroups(TypedDict):
+    operator: Literal["all"]
+    '\n    All groups must match.\n    '
+    groups: list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroupsGroupsItem]
+    '\n    ANDed Signal groups.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItemTargetingOverlay(TypedDict):
+    geo_value_labels: NotRequired[dict[str, str]]
+    geo_metros: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoMetrosItem]]
+    geo_metros_exclude: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoMetrosExcludeItem]]
+    geo_places: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesItemWithoutSystem | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesItemWithSystem]]
+    geo_places_exclude: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesExcludeItemWithoutSystem | SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoPlacesExcludeItemWithSystem]]
+    daypart_targets: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDaypartTargetsItem]]
+    axe_include_segment: NotRequired[str]
+    '\n    Deprecated: Use TMP provider fields instead. AXE segment ID to include for targeting.\n    '
+    axe_exclude_segment: NotRequired[str]
+    '\n    Deprecated: Use TMP provider fields instead. AXE segment ID to exclude from targeting.\n    '
+    audience_include: NotRequired[list[str]]
+    audience_exclude: NotRequired[list[str]]
+    demographics: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayDemographics]
+    '\n    Audience age and gender targeting.\n    '
+    frequency_cap: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayFrequencyCap]
+    property_list: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayPropertyList]
+    property_list_exclude: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayPropertyListExclude]
+    collection_list: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionList]
+    collection_list_exclude: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionListExclude]
+    collection_lists: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionListsItem]]
+    collection_lists_exclude: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayCollectionListsExcludeItem]]
+    placement_selection: NotRequired[dict[str, JsonValue]]
+    collection_selection: NotRequired[dict[str, JsonValue]]
+    age_restriction: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayAgeRestriction]
+    device_platform: NotRequired[list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]]]
+    device_platform_exclude: NotRequired[list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]]]
+    device_type: NotRequired[list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]]]
+    device_type_exclude: NotRequired[list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]]]
+    browser: NotRequired[list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]]]
+    browser_exclude: NotRequired[list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]]]
+    store_catchments: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayStoreCatchmentsItem]]
+    geo_proximity: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayGeoProximityItem]]
+    language: NotRequired[list[str]]
+    keyword_targets: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayKeywordTargetsItem]]
+    negative_keywords: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemTargetingOverlayNegativeKeywordsItem]]
+    signal_targeting_groups: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlaySignalTargetingGroups]
+    '\n    Signal groups and their selection mode.\n    '
+    geo_countries: NotRequired[list[str]]
+    '\n    ISO country codes.\n    '
+    geo_countries_exclude: NotRequired[list[str]]
+    '\n    Excluded ISO country codes.\n    '
+    geo_regions: NotRequired[list[str]]
+    '\n    ISO subdivision codes.\n    '
+    geo_regions_exclude: NotRequired[list[str]]
+    '\n    Excluded ISO subdivision codes.\n    '
+    geo_postal_areas: NotRequired[list[SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItem]]
+    '\n    Country-aware postal areas to include.\n    '
+    geo_postal_areas_exclude: NotRequired[list[SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItem]]
+    '\n    Country-aware postal areas to exclude.\n    '
+
+class SaveMediaBuyInputKindCreateProductsItem(TypedDict):
+    productId: str
+    '\n    Qualified ID returned by discovery. Pass it unchanged.\n    '
+    selectionId: NotRequired[str]
+    '\n    Create only: give repeats of one productId distinct values to add separate line items.\n    '
+    inventorySourceId: NotRequired[str]
+    '\n    Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.\n    '
+    salesAgentId: NotRequired[str]
+    '\n    Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.\n    '
+    pricingOptionId: NotRequired[str]
+    '\n    Returned Product pricing option ID. Pass unchanged when present.\n    '
+    budget: NotRequired[float]
+    '\n    Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized. Not with the top-level budget on the same line item: send one or the other.\n    '
+    bidPrice: NotRequired[float]
+    '\n    Bid in campaign currency. Required for auction products; omit for fixed-price.\n    '
+    performanceStandards: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemPerformanceStandardsItem] | None]
+    '\n    Package standards. Viewability: MRC/GroupM. IVT ceiling; others floors. Update: null/[] clears.\n    '
+    pixelId: NotRequired[str]
+    '\n    Meta Pixel/Dataset ID for conversion tracking. Required for Meta Sales; no auto-select.\n    '
+    pageId: NotRequired[str]
+    '\n    Meta Page for ad placements. Required when the account has more than one authorized Page; auto-selected otherwise.\n    '
+    instagramActorId: NotRequired[str]
+    '\n    Meta Instagram Business Account ID for Instagram Direct destinations. Required when the account has more than one authorized Instagram account.\n    '
+    welcomeMessageFlowId: NotRequired[str]
+    '\n    Meta welcome-message flow ID for lead-to-message destinations (Messenger, Instagram Direct, WhatsApp). Required for these products; never auto-selected.\n    '
+    leadFormId: NotRequired[str]
+    '\n    Provider-native lead form ID. For Meta Instant Forms, must belong to the selected Page.\n    '
+    metaCallPhoneNumber: NotRequired[str]
+    '\n    Business phone number in international E.164 format. Required for Meta Leads — Calls.\n    '
+    metaEventId: NotRequired[str]
+    '\n    Provider-native Facebook Event ID. Required for Meta Facebook Event Responses; pass one of the upcoming Page-owned Event candidates from account resource readiness.\n    '
+    appId: NotRequired[str]
+    '\n    Provider-native mobile application ID. For TikTok App Promotion, one of the advertiser app IDs.\n    '
+    identityId: NotRequired[str]
+    '\n    TikTok ad identity to post this ad as. Required when the account has more than one linked identity; auto-selected otherwise.\n    '
+    optimizationGoals: NotRequired[list[SaveMediaBuyRequestCampaignEventGoal | SaveMediaBuyRequestCampaignMetricGoal | SaveMediaBuyRequestCampaignVendorMetricGoal]]
+    '\n    Create only. Per-product optimization goals, overriding the product default and the campaign\'s own optimizationGoals for this line item — e.g. Snap Sales\' conversion event (event_sources[].event_type purchase/add_to_cart/complete_registration) or which pixel/event source to attribute to. Field names INSIDE each goal are ADCP snake_case, not camelCase, the same shape save_campaign\'s optimizationGoals uses. Cost or return targets go in bidPrice/budget, not a goal.\n    '
+    startRequiresAllCreativesApproved: NotRequired[bool]
+    '\n    Create only. True: never starts before every creative is approved; the buy waits. Else books with approved creatives; the rest attach later.\n    '
+    impressions: NotRequired[float]
+    '\n    Create only: AdCP impression goal for this line item. A goal, not a billing guarantee unless the seller commits to it.\n    '
+    creativeAssignments: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemCreativeAssignmentsItem]]
+    '\n    Create only. AdCP creative_assignments: the only campaign creatives this line item runs. placement_refs route one to the product\'s placements.\n    '
+    daily_budget_cap: NotRequired[float]
+    '\n    Create only: this line item\'s hard daily spend ceiling, at most its budget.\n    '
+    flight: NotRequired[SaveMediaBuyInputKindCreateProductsItemFlight]
+    '\n    Create only: this line item\'s own flight, inside the buy\'s. Omitted ends inherit the buy\'s.\n    '
+    remove: NotRequired[bool]
+    '\n    Update only: true removes this line item.\n    '
+    pacing: NotRequired[Literal["even", "asap", "front_loaded"]]
+    '\n    Update only: delivery pacing of this line item. On a running buy the seller must take the change.\n    '
+    lineItemRef: NotRequired[str]
+    '\n    Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.\n    '
+    targetingOverlay: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlay]
+
+class SaveMediaBuyInputKindCreate(TypedDict):
+    expectedAccountId: NotRequired[int | str]
+    accountId: NotRequired[int | str]
+    kind: Literal["create"]
+    campaignId: NotRequired[str]
+    '\n    Campaign to place the media buy under. Required for explicit creation.\n    '
+    channelGroupId: NotRequired[str]
+    '\n    channelGroupId for a new buy. Required when campaign has channelGroups; invalid on updates.\n    '
+    sellerAccountId: int
+    '\n    The seller\'s Account id. Not the seller object\'s id, which is a different number. Required for explicit creation.\n    '
+    products: list[SaveMediaBuyInputKindCreateProductsItem]
+    budget: NotRequired[SaveMediaBuyInputKindCreateBudget]
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
+    budgetAllocation: NotRequired[SaveMediaBuyInputKindCreateBudgetAllocationModeFixed | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimized]
+    '\n    Meta: fixed = ad-set budgets; seller_optimized = shared budget. Ask if unclear; required when both modes are supported.\n    '
+    daily_budget_cap: NotRequired[float]
+    '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
+    budget_cap_timezone: NotRequired[str]
+    '\n    Create only: IANA timezone of the cap\'s day. Needs daily_budget_cap; omit for the seller\'s default.\n    '
+    flight: NotRequired[SaveMediaBuyInputKindCreateFlight]
+    '\n    Specific starts must be 5+ minutes away; "asap" starts now. Running buy: resend its current startAt with the new endAt.\n    '
+    isArchived: NotRequired[bool]
+    '\n    Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.\n    '
+    isPaused: NotRequired[bool]
+    '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
+    isCanceled: NotRequired[bool]
+    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
+    tracking: NotRequired[SaveMediaBuyInputKindCreateTracking]
+    '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
+    idempotencyKey: str
+    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
+    productQueryId: NotRequired[str]
+    '\n    Create or draft add: the search id.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItemSignalsItemValueTypeBinary(TypedDict):
+    signal_ref: SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRef
+    '\n    Returned Signal reference.\n    '
+    pricing_option_id: NotRequired[str]
+    '\n    Returned pricing option ID.\n    '
+    signal_agent_segment_id: NotRequired[str]
+    '\n    Returned execution handle.\n    '
+    activation_key: NotRequired[JsonValue]
+    '\n    Returned activation key.\n    '
+    value_type: Literal["binary"]
+    '\n    Binary Signal.\n    '
+    value: Literal[True]
+    '\n    True; use group operator to exclude.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItemSignalsItemValueTypeCategorical(TypedDict):
+    signal_ref: SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRef
+    '\n    Returned Signal reference.\n    '
+    pricing_option_id: NotRequired[str]
+    '\n    Returned pricing option ID.\n    '
+    signal_agent_segment_id: NotRequired[str]
+    '\n    Returned execution handle.\n    '
+    activation_key: NotRequired[JsonValue]
+    '\n    Returned activation key.\n    '
+    value_type: Literal["categorical"]
+    '\n    Categorical Signal.\n    '
+    values: list[str]
+    '\n    Returned category values.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItemSignalsItemValueTypeNumeric(TypedDict):
+    signal_ref: SaveMediaBuyRequestProductsItemTargetingOverlaySignalTargetingGroupsGroupsItemSignalsItemSignalRef
+    '\n    Returned Signal reference.\n    '
+    pricing_option_id: NotRequired[str]
+    '\n    Returned pricing option ID.\n    '
+    signal_agent_segment_id: NotRequired[str]
+    '\n    Returned execution handle.\n    '
+    activation_key: NotRequired[JsonValue]
+    '\n    Returned activation key.\n    '
+    value_type: Literal["numeric"]
+    '\n    Numeric Signal.\n    '
+    min_value: NotRequired[float]
+    '\n    Returned lower bound.\n    '
+    max_value: NotRequired[float]
+    '\n    Returned upper bound.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItem(TypedDict):
+    operator: Literal["any", "none"]
+    '\n    Include any, or exclude all.\n    '
+    signals: list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItemSignalsItemValueTypeBinary | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItemSignalsItemValueTypeCategorical | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItemSignalsItemValueTypeNumeric]
+    '\n    Signals in this group.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsValue(TypedDict):
+    operator: Literal["all"]
+    '\n    All groups must match.\n    '
+    groups: list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsOperatorAllGroupsItem]
+    '\n    ANDed Signal groups.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemTargetingOverlay(TypedDict):
+    geo_value_labels: NotRequired[dict[str, str] | None]
+    geo_metros: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoMetrosItem] | None]
+    geo_metros_exclude: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoMetrosExcludeItem] | None]
+    geo_places: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesValueItemWithoutSystem | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesValueItemWithSystem] | None]
+    geo_places_exclude: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesExcludeValueItemWithoutSystem | SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoPlacesExcludeValueItemWithSystem] | None]
+    daypart_targets: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDaypartTargetsItem] | None]
+    axe_include_segment: NotRequired[str | None]
+    axe_exclude_segment: NotRequired[str | None]
+    audience_include: NotRequired[list[str] | None]
+    audience_exclude: NotRequired[list[str] | None]
+    demographics: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayDemographicsValue | None]
+    frequency_cap: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayFrequencyCapValue | None]
+    property_list: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayPropertyListValue | None]
+    property_list_exclude: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayPropertyListExcludeValue | None]
+    collection_list: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListValue | None]
+    collection_list_exclude: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListExcludeValue | None]
+    collection_lists: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListsItem] | None]
+    collection_lists_exclude: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayCollectionListsExcludeItem] | None]
+    placement_selection: NotRequired[dict[str, JsonValue] | None]
+    collection_selection: NotRequired[dict[str, JsonValue] | None]
+    age_restriction: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayAgeRestrictionValue | None]
+    device_platform: NotRequired[list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]] | None]
+    device_platform_exclude: NotRequired[list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]] | None]
+    device_type: NotRequired[list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]] | None]
+    device_type_exclude: NotRequired[list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]] | None]
+    browser: NotRequired[list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]] | None]
+    browser_exclude: NotRequired[list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]] | None]
+    store_catchments: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayStoreCatchmentsItem] | None]
+    geo_proximity: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayGeoProximityItem] | None]
+    language: NotRequired[list[str] | None]
+    keyword_targets: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayKeywordTargetsItem] | None]
+    negative_keywords: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlayNegativeKeywordsItem] | None]
+    signal_targeting_groups: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlaySignalTargetingGroupsValue | None]
+    geo_countries: NotRequired[list[str] | None]
+    '\n    Included ISO 3166-1 alpha-2 country codes.\n    '
+    geo_countries_exclude: NotRequired[list[str] | None]
+    '\n    Excluded ISO 3166-1 alpha-2 country codes.\n    '
+    geo_regions: NotRequired[list[str] | None]
+    '\n    Included ISO 3166-2 subdivision codes.\n    '
+    geo_regions_exclude: NotRequired[list[str] | None]
+    '\n    Excluded ISO 3166-2 subdivision codes.\n    '
+    geo_postal_areas: NotRequired[list[SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasItem] | None]
+    geo_postal_areas_exclude: NotRequired[list[SaveMediaBuyRequestProductsItemTargetingOverlayGeoPostalAreasExcludeItem] | None]
+
+class SaveMediaBuyInputKindUpdateProductsItem(TypedDict):
+    productId: str
+    '\n    Qualified ID returned by discovery. Pass it unchanged.\n    '
+    selectionId: NotRequired[str]
+    '\n    Create only: give repeats of one productId distinct values to add separate line items.\n    '
+    inventorySourceId: NotRequired[str]
+    '\n    Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.\n    '
+    salesAgentId: NotRequired[str]
+    '\n    Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.\n    '
+    pricingOptionId: NotRequired[str]
+    '\n    Returned Product pricing option ID. Pass unchanged when present.\n    '
+    budget: NotRequired[float]
+    '\n    Per-product budget; 0 only on a fixed_price 0 option. Required with fixed allocation; refused with seller_optimized. Not with the top-level budget on the same line item: send one or the other.\n    '
+    bidPrice: NotRequired[float]
+    '\n    Bid in campaign currency. Required for auction products; omit for fixed-price.\n    '
+    performanceStandards: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemPerformanceStandardsItem] | None]
+    '\n    Package standards. Viewability: MRC/GroupM. IVT ceiling; others floors. Update: null/[] clears.\n    '
+    pixelId: NotRequired[str]
+    '\n    Meta Pixel/Dataset ID for conversion tracking. Required for Meta Sales; no auto-select.\n    '
+    pageId: NotRequired[str]
+    '\n    Meta Page for ad placements. Required when the account has more than one authorized Page; auto-selected otherwise.\n    '
+    instagramActorId: NotRequired[str]
+    '\n    Meta Instagram Business Account ID for Instagram Direct destinations. Required when the account has more than one authorized Instagram account.\n    '
+    welcomeMessageFlowId: NotRequired[str]
+    '\n    Meta welcome-message flow ID for lead-to-message destinations (Messenger, Instagram Direct, WhatsApp). Required for these products; never auto-selected.\n    '
+    leadFormId: NotRequired[str]
+    '\n    Provider-native lead form ID. For Meta Instant Forms, must belong to the selected Page.\n    '
+    metaCallPhoneNumber: NotRequired[str]
+    '\n    Business phone number in international E.164 format. Required for Meta Leads — Calls.\n    '
+    metaEventId: NotRequired[str]
+    '\n    Provider-native Facebook Event ID. Required for Meta Facebook Event Responses; pass one of the upcoming Page-owned Event candidates from account resource readiness.\n    '
+    appId: NotRequired[str]
+    '\n    Provider-native mobile application ID. For TikTok App Promotion, one of the advertiser app IDs.\n    '
+    identityId: NotRequired[str]
+    '\n    TikTok ad identity to post this ad as. Required when the account has more than one linked identity; auto-selected otherwise.\n    '
+    optimizationGoals: NotRequired[list[SaveMediaBuyRequestCampaignEventGoal | SaveMediaBuyRequestCampaignMetricGoal | SaveMediaBuyRequestCampaignVendorMetricGoal]]
+    '\n    Create only. Per-product optimization goals, overriding the product default and the campaign\'s own optimizationGoals for this line item — e.g. Snap Sales\' conversion event (event_sources[].event_type purchase/add_to_cart/complete_registration) or which pixel/event source to attribute to. Field names INSIDE each goal are ADCP snake_case, not camelCase, the same shape save_campaign\'s optimizationGoals uses. Cost or return targets go in bidPrice/budget, not a goal.\n    '
+    startRequiresAllCreativesApproved: NotRequired[bool]
+    '\n    Create only. True: never starts before every creative is approved; the buy waits. Else books with approved creatives; the rest attach later.\n    '
+    impressions: NotRequired[float]
+    '\n    Create only: AdCP impression goal for this line item. A goal, not a billing guarantee unless the seller commits to it.\n    '
+    creativeAssignments: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemCreativeAssignmentsItem]]
+    '\n    Create only. AdCP creative_assignments: the only campaign creatives this line item runs. placement_refs route one to the product\'s placements.\n    '
+    daily_budget_cap: NotRequired[float]
+    '\n    Create only: this line item\'s hard daily spend ceiling, at most its budget.\n    '
+    flight: NotRequired[SaveMediaBuyInputKindUpdateProductsItemFlight]
+    '\n    Create only: this line item\'s own flight, inside the buy\'s. Omitted ends inherit the buy\'s.\n    '
+    remove: NotRequired[bool]
+    '\n    Update only: true removes this line item.\n    '
+    pacing: NotRequired[Literal["even", "asap", "front_loaded"]]
+    '\n    Update only: delivery pacing of this line item. On a running buy the seller must take the change.\n    '
+    lineItemRef: NotRequired[str]
+    '\n    Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.\n    '
+    targetingOverlay: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlay]
+
+class SaveMediaBuyInputKindUpdate(TypedDict):
+    expectedAccountId: NotRequired[int | str]
+    accountId: NotRequired[int | str]
+    kind: Literal["update"]
+    mediaBuyId: str
+    '\n    ID of an existing media buy to update. Returns pending_approval when the change is staged but not live yet.\n    '
+    campaignId: NotRequired[str]
+    '\n    Campaign to place the media buy under. Required for explicit creation.\n    '
+    channelGroupId: NotRequired[str]
+    '\n    channelGroupId for a new buy. Required when campaign has channelGroups; invalid on updates.\n    '
+    products: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItem]]
+    budget: NotRequired[SaveMediaBuyInputKindUpdateBudget]
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
+    budgetAllocation: NotRequired[SaveMediaBuyInputKindUpdateBudgetAllocationModeFixed | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimized]
+    '\n    Meta: fixed = ad-set budgets; seller_optimized = shared budget. Ask if unclear; required when both modes are supported.\n    '
+    daily_budget_cap: NotRequired[float]
+    '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
+    budget_cap_timezone: NotRequired[str]
+    '\n    Create only: IANA timezone of the cap\'s day. Needs daily_budget_cap; omit for the seller\'s default.\n    '
+    flight: NotRequired[SaveMediaBuyInputKindUpdateFlight]
+    '\n    Specific starts must be 5+ minutes away; "asap" starts now. Running buy: resend its current startAt with the new endAt.\n    '
+    name: NotRequired[str]
+    '\n    Update only: new buy name. A live buy is renamed only after the seller confirms; otherwise an error and the name is unchanged.\n    '
+    isArchived: NotRequired[bool]
+    '\n    Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.\n    '
+    isPaused: NotRequired[bool]
+    '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
+    isCanceled: NotRequired[bool]
+    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
+    tracking: NotRequired[SaveMediaBuyInputKindUpdateTracking]
+    '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
+    idempotencyKey: str
+    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
+    productQueryId: NotRequired[str]
+    '\n    Create or draft add: the search id.\n    '
+
+SaveMediaBuyInput: TypeAlias = "SaveMediaBuyInputKindCreate | SaveMediaBuyInputKindUpdate | SaveMediaBuyInputKindProposal"
+
+class SaveMediaBuyResultApproval(TypedDict):
+    id: str
+    state: str
+    url: str
+    expiresAt: str
+
+class SaveMediaBuyResultErrorsItem(TypedDict):
+    mediaBuyId: str
+    salesAgentId: str
+    message: str
+    debug: NotRequired[JsonValue]
+
+class SaveMediaBuyResultMediaBuyChannelGroup(TypedDict):
+    channelGroupId: str
+    name: str
+
+class SaveMediaBuyResultMediaBuyEnding(TypedDict):
+    reason: Literal["canceled"]
+    since: str
+
+class SaveMediaBuyResultMediaBuyFlight(TypedDict):
+    startAt: str
+    endAt: str
+
+class SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItemGoalCoverageUncoveredItem(TypedDict):
+    priority: float
+    code: Literal["goal_kind_not_declared", "metric_not_declared", "target_kind_not_declared", "reach_unit_not_declared", "view_duration_not_declared", "viewability_standard_not_declared", "vendor_metric_not_declared", "over_max_optimization_goals"]
+
+class SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItemGoalCoverage(TypedDict):
+    coversPrimaryGoal: bool
+    '\n    Whether the product can optimize to the primary goal (the goal with the lowest priority, else the first), per its stored AdCP optimization declaration (metric_optimization, conversion_tracking, vendor_metric_optimization).\n    '
+    uncovered: list[SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItemGoalCoverageUncoveredItem]
+    '\n    Goals the product cannot optimize to, named by priority, with the reason execute withholds them from its package. Empty when the product can optimize to every disclosed goal.\n    '
+
+class SaveMediaBuyResultMediaBuyRefsItemChannelGroup(TypedDict):
+    channelGroupId: str
+    name: str
+
+class SaveMediaBuyResultMediaBuyRefsItemEnding(TypedDict):
+    reason: Literal["canceled"]
+    since: str
+
+class SaveMediaBuyResultProposalSource(TypedDict):
+    proposalId: str
+    proposalVersionId: str
+
+class SaveMediaBuyResultTracking(TypedDict):
+    trackers: list[dict[str, JsonValue]]
+    trackingRevision: int
+    updatedAt: NotRequired[str]
+
+class SaveMediaBuySuccessMediaBuyErrorMessage(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
+
+class SaveMediaBuySuccessMediaBuyFrequencyCapEffectiveWindow(TypedDict):
+    interval: int
+    '\n    Positive whole-number window length.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Window unit.\n    '
+
+class SaveMediaBuySuccessMediaBuyFrequencyCapEffective(TypedDict):
+    maxImpressions: int
+    '\n    Maximum impressions allowed in the window.\n    '
+    per: Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]
+    '\n    Reach unit counted by the seller.\n    '
+    window: SaveMediaBuySuccessMediaBuyFrequencyCapEffectiveWindow
+    '\n    Counting window for the cap.\n    '
+
+class SaveMediaBuySuccessMediaBuyFrequencyCapRequestedWindow(TypedDict):
+    interval: int
+    '\n    Positive whole-number window length.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Window unit.\n    '
+
+class SaveMediaBuySuccessMediaBuyFrequencyCapRequested(TypedDict):
+    maxImpressions: int
+    '\n    Maximum impressions allowed in the window.\n    '
+    per: Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]
+    '\n    Reach unit counted by the seller.\n    '
+    window: SaveMediaBuySuccessMediaBuyFrequencyCapRequestedWindow
+    '\n    Counting window for the cap.\n    '
+
+class SaveMediaBuyResultMediaBuyFrequencyCap(TypedDict):
+    level: Literal["mediaBuy"]
+    '\n    Counter scope.\n    '
+    requested: SaveMediaBuySuccessMediaBuyFrequencyCapRequested
+    effective: NotRequired[SaveMediaBuySuccessMediaBuyFrequencyCapEffective]
+    '\n    Exact cap echoed by the seller after acceptance.\n    '
+    status: Literal["requested", "confirmed"]
+    '\n    Requested until the seller returns the exact cap; confirmed afterwards.\n    '
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindCostPer(TypedDict):
+    kind: Literal["cost_per"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindMaximizeValue(TypedDict):
+    kind: Literal["maximize_value"]
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindPerAdSpend(TypedDict):
+    kind: Literal["per_ad_spend"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindThresholdRate(TypedDict):
+    kind: Literal["threshold_rate"]
+    value: float
+
+SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTarget: TypeAlias = "SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindCostPer | SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindThresholdRate | SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindPerAdSpend | SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTargetKindMaximizeValue"
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindCostPer(TypedDict):
+    kind: Literal["cost_per"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindMaximizeValue(TypedDict):
+    kind: Literal["maximize_value"]
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindPerAdSpend(TypedDict):
+    kind: Literal["per_ad_spend"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindThresholdRate(TypedDict):
+    kind: Literal["threshold_rate"]
+    value: float
+
+SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTarget: TypeAlias = "SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindCostPer | SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindThresholdRate | SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindPerAdSpend | SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTargetKindMaximizeValue"
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalVendor(TypedDict):
+    domain: str
+    brandId: NotRequired[str]
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoal(TypedDict):
+    kind: Literal["metric", "event", "vendor_metric"]
+    subject: str
+    eventTypes: list[str]
+    target: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalTarget, None]
+    vendor: NotRequired[SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoalVendor]
+    '\n    The measurement vendor that counts a vendor metric goal. Absent for any other goal.\n    '
+    metricId: NotRequired[str]
+    '\n    The vendor\'s metric id for a vendor metric goal. Absent for any other goal.\n    '
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindCostPer(TypedDict):
+    kind: Literal["cost_per"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindMaximizeValue(TypedDict):
+    kind: Literal["maximize_value"]
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindPerAdSpend(TypedDict):
+    kind: Literal["per_ad_spend"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindThresholdRate(TypedDict):
+    kind: Literal["threshold_rate"]
+    value: float
+
+SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTarget: TypeAlias = "SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindCostPer | SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindThresholdRate | SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindPerAdSpend | SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTargetKindMaximizeValue"
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindCostPer(TypedDict):
+    kind: Literal["cost_per"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindMaximizeValue(TypedDict):
+    kind: Literal["maximize_value"]
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindPerAdSpend(TypedDict):
+    kind: Literal["per_ad_spend"]
+    value: float
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindThresholdRate(TypedDict):
+    kind: Literal["threshold_rate"]
+    value: float
+
+SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTarget: TypeAlias = "SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindCostPer | SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindThresholdRate | SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindPerAdSpend | SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTargetKindMaximizeValue"
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalVendor(TypedDict):
+    domain: str
+    brandId: NotRequired[str]
+
+class SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoal(TypedDict):
+    kind: Literal["metric", "event", "vendor_metric"]
+    subject: str
+    eventTypes: list[str]
+    target: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalTarget, None]
+    vendor: NotRequired[SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoalVendor]
+    '\n    The measurement vendor that counts a vendor metric goal. Absent for any other goal.\n    '
+    metricId: NotRequired[str]
+    '\n    The vendor\'s metric id for a vendor metric goal. Absent for any other goal.\n    '
+
+SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemCommitment: TypeAlias = Literal["guaranteed", "best_effort", "report_only"]
+
+class SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItem(TypedDict):
+    productId: str
+    pricingOptionId: str | None
+    pricingModel: str | None
+    fixedPrice: float | None
+    currency: str | None
+    deliveryType: Literal["guaranteed", "non_guaranteed"] | None
+    measurementTerms: JsonValue | None
+    sellerOptimizationGoals: list[JsonValue] | None
+    askedGoal: SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAskedGoal | None
+    answeredTarget: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemAnsweredTarget, None]
+    commitment: SaveMediaBuySuccessMediaBuyGoalCommitmentGoalAnswersItemCommitment
+    goalCoverage: NotRequired[SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItemGoalCoverage]
+    '\n    Whether this product\'s own optimization declaration covers the primary disclosed goal, and which goals it does not cover and why. Present when the brief disclosed goals and a declaration was captured with this answer; absent otherwise (not evidence the product declares nothing).\n    '
+    sellerAccountId: NotRequired[int]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+
+SaveMediaBuySuccessMediaBuyGoalCommitmentKind: TypeAlias = Literal["guaranteed", "best_effort", "report_only"]
+
+class SaveMediaBuyResultMediaBuyGoalCommitment(TypedDict):
+    source: Literal["proposal", "campaign"]
+    '\n    Where the answers came from: \'proposal\' when at least one product on the buy keeps the accepted proposal version\'s answer, \'campaign\' when every answer was derived from the campaign\'s goals and the products\' own terms.\n    '
+    proposalVersionId: NotRequired[str]
+    '\n    The accepted proposal version the buy was booked from, whenever there was one. Present even when source reads \'campaign\' because none of the buy\'s products matched that version\'s answers, so the booking\'s provenance is never lost.\n    '
+    kind: SaveMediaBuySuccessMediaBuyGoalCommitmentKind
+    askedGoal: SaveMediaBuySuccessMediaBuyGoalCommitmentAskedGoal | None
+    answeredTarget: Union[SaveMediaBuySuccessMediaBuyGoalCommitmentAnsweredTarget, None]
+    '\n    The target the products\' terms commit or aim at for the asked goal, of the same kind as the ask when they answer it: the worst across products, meaning the highest cost_per, the lowest threshold_rate, or the lowest per_ad_spend. maximize_value carries no number.\n    '
+    meetsAskedTarget: bool | None
+    '\n    Whether every product answers the asked target, judged by kind: a cost_per is met at or under the ask, a threshold_rate or per_ad_spend at or above it. false when any product misses it or did not answer with the same kind. null when the goal carries no target or a maximize_value target, which has no number to meet.\n    '
+    goalAnswers: list[SaveMediaBuyResultMediaBuyGoalCommitmentGoalAnswersItem]
+    goalAnswersTruncated: NotRequired[Literal[True]]
+    '\n    Returned goalAnswers are truncated.\n    '
+
+SaveMediaBuySuccessMediaBuyPendingChangeDifferencesBudgetLive: TypeAlias = float
+
+SaveMediaBuySuccessMediaBuyPendingChangeDifferencesBudgetProposed: TypeAlias = float
+
+class SaveMediaBuyResultMediaBuyPendingChangeDifferencesBudget(TypedDict):
+    live: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangeDifferencesBudgetLive]
+    proposed: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangeDifferencesBudgetProposed]
+
+SaveMediaBuySuccessMediaBuyPendingChangeDifferencesCreativesLive: TypeAlias = list[str]
+
+SaveMediaBuySuccessMediaBuyPendingChangeDifferencesCreativesProposed: TypeAlias = list[str]
+
+class SaveMediaBuyResultMediaBuyPendingChangeDifferencesCreatives(TypedDict):
+    live: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangeDifferencesCreativesLive]
+    proposed: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangeDifferencesCreativesProposed]
+
+SaveMediaBuySuccessMediaBuyPendingChangeDifferencesEndTimeLive: TypeAlias = str
+
+SaveMediaBuySuccessMediaBuyPendingChangeDifferencesEndTimeProposed: TypeAlias = str
+
+class SaveMediaBuyResultMediaBuyPendingChangeDifferencesEndTime(TypedDict):
+    live: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangeDifferencesEndTimeLive]
+    proposed: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangeDifferencesEndTimeProposed]
+
+class SaveMediaBuyResultMediaBuyPendingChangeDifferences(TypedDict):
+    endTime: NotRequired[SaveMediaBuyResultMediaBuyPendingChangeDifferencesEndTime]
+    budget: NotRequired[SaveMediaBuyResultMediaBuyPendingChangeDifferencesBudget]
+    creatives: NotRequired[SaveMediaBuyResultMediaBuyPendingChangeDifferencesCreatives]
+
+SaveMediaBuySuccessMediaBuyPendingChangePendingAt: TypeAlias = Literal["storefront", "salesagent", "unknown"]
+
+class SaveMediaBuySuccessMediaBuyPendingChangeReason(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
+
+class SaveMediaBuyResultMediaBuyPendingChange(TypedDict):
+    status: str
+    pendingAt: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangePendingAt]
+    reason: NotRequired[SaveMediaBuySuccessMediaBuyPendingChangeReason]
+    proposalId: NotRequired[str]
+    differences: SaveMediaBuyResultMediaBuyPendingChangeDifferences
+
+SaveMediaBuySuccessMediaBuyPhase: TypeAlias = Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"]
+
+class SaveMediaBuyResultMediaBuy(TypedDict):
+    mediaBuyId: str
+    name: str
+    channelGroup: NotRequired[SaveMediaBuyResultMediaBuyChannelGroup]
+    optimizationGoals: NotRequired[JsonValue]
+    goalCommitment: NotRequired[SaveMediaBuyResultMediaBuyGoalCommitment]
+    frequencyCap: NotRequired[SaveMediaBuyResultMediaBuyFrequencyCap]
+    phase: SaveMediaBuySuccessMediaBuyPhase
+    isPaused: bool
+    isArchived: bool
+    ending: NotRequired[SaveMediaBuyResultMediaBuyEnding]
+    flight: NotRequired[SaveMediaBuyResultMediaBuyFlight]
+    pendingReason: NotRequired[str]
+    pendingSince: NotRequired[str]
+    pendingAt: NotRequired[Literal["storefront", "salesagent", "unknown"]]
+    errorCode: NotRequired[str]
+    errorOwner: NotRequired[str]
+    errorMessage: NotRequired[SaveMediaBuySuccessMediaBuyErrorMessage]
+    forwardedAt: NotRequired[str]
+    buyerReference: NotRequired[str]
+    pendingChange: NotRequired[SaveMediaBuyResultMediaBuyPendingChange]
+    createdAt: str
+    updatedAt: str
+
+SaveMediaBuySuccessMediaBuyRefsItemPendingAt: TypeAlias = Literal["storefront", "salesagent", "unknown"]
+
+SaveMediaBuySuccessMediaBuyRefsItemPendingChangePendingAt: TypeAlias = Literal["storefront", "salesagent", "unknown"]
+
+SaveMediaBuySuccessMediaBuyRefsItemPendingChangeStatus: TypeAlias = str
+
+class SaveMediaBuyResultMediaBuyRefsItemPendingChange(TypedDict):
+    status: SaveMediaBuySuccessMediaBuyRefsItemPendingChangeStatus
+    pendingAt: NotRequired[SaveMediaBuySuccessMediaBuyRefsItemPendingChangePendingAt]
+
+SaveMediaBuySuccessMediaBuyRefsItemPhase: TypeAlias = Literal["draft", "pendingApproval", "inputRequired", "active", "completed", "canceled", "failed", "rejected"]
+
+class SaveMediaBuyResultMediaBuyRefsItem(TypedDict):
+    mediaBuyId: str
+    channelGroup: NotRequired[SaveMediaBuyResultMediaBuyRefsItemChannelGroup]
+    pendingAt: NotRequired[SaveMediaBuySuccessMediaBuyRefsItemPendingAt]
+    pendingChange: NotRequired[SaveMediaBuyResultMediaBuyRefsItemPendingChange]
+    phase: SaveMediaBuySuccessMediaBuyRefsItemPhase
+    isPaused: NotRequired[bool]
+    ending: NotRequired[SaveMediaBuyResultMediaBuyRefsItemEnding]
+
+SaveMediaBuySuccessPendingChangePendingAt: TypeAlias = Literal["storefront", "salesagent", "unknown"]
+
+SaveMediaBuySuccessPendingChangeStatus: TypeAlias = str
+
+class SaveMediaBuyResultPendingChange(TypedDict):
+    status: SaveMediaBuySuccessPendingChangeStatus
+    pendingAt: NotRequired[SaveMediaBuySuccessPendingChangePendingAt]
+    pauseRequestedAt: NotRequired[str]
+
+class SaveMediaBuyResult(TypedDict):
+    serverTime: NotRequired[str]
+    replayed: NotRequired[Literal[True]]
+    takenOver: NotRequired[Literal[True]]
+    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
+    action: Literal["staged", "updated", "pending_approval", "paused", "resumed", "pause_requested", "resume_requested", "unchanged", "archived", "cancellation_requested", "canceled", "approval_required"]
+    message: NotRequired[str]
+    approval: NotRequired[SaveMediaBuyResultApproval]
+    campaignId: NotRequired[str]
+    mediaBuyId: NotRequired[str]
+    isPaused: NotRequired[bool]
+    previousStatus: NotRequired[str]
+    newStatus: NotRequired[str]
+    pendingChange: NotRequired[SaveMediaBuyResultPendingChange]
+    cancellationPending: NotRequired[bool]
+    mediaBuysStaged: NotRequired[float]
+    mediaBuyRefs: NotRequired[list[SaveMediaBuyResultMediaBuyRefsItem]]
+    proposalSource: NotRequired[SaveMediaBuyResultProposalSource]
+    mediaBuy: NotRequired[SaveMediaBuyResultMediaBuy]
+    tracking: NotRequired[SaveMediaBuyResultTracking]
+    warnings: NotRequired[list[str]]
+    errors: NotRequired[list[SaveMediaBuyResultErrorsItem]]
+
+class SaveMediaKitInput(TypedDict):
+    summary: NotRequired[str]
+    '\n    Deprecated legacy Business Profile summary; use save_seller\'s listing field for the description.\n    '
+    propertyCount: NotRequired[int]
+    '\n    Deprecated legacy Business Profile count of owned properties or domains.\n    '
+    channels: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]]]
+    '\n    Legacy channels; use save_seller\'s listing field for coverage.\n    '
+    regions: NotRequired[list[str]]
+    '\n    Legacy regions, saved as your countries; prefer save_seller\'s listing countries.\n    '
+    verticals: NotRequired[list[str]]
+    '\n    Deprecated legacy Business Profile topic or vertical focus areas.\n    '
+    evidenceUrls: NotRequired[list[str]]
+    '\n    Deprecated legacy Business Profile HTTP(S) media-kit or about-page evidence URLs.\n    '
+    notes: NotRequired[str]
+    '\n    Deprecated legacy Business Profile notes that do not fit its structured fields.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveMediaKitResultReplacement(TypedDict):
+    tool: Literal["save_seller"]
+    projection: Literal["listing"]
+
+class SaveMediaKitResult(TypedDict):
+    outcome: Literal["updated"]
+    mediaKit: dict[str, JsonValue]
+    deprecated: Literal[True]
+    replacement: SaveMediaKitResultReplacement
 
 class SaveMissionInputBoundsBudgetAllocationsValue(TypedDict):
     amount: NotRequired[float]
@@ -3263,1969 +5266,3 @@ SaveProjectSuccessProjectUsedHereCreatives: TypeAlias = SaveMissionSuccessProjec
 SaveProjectSuccessProjectUsedHereCreativesItemsItem: TypeAlias = SaveMissionSuccessProjectUsedHereCreativesItemsItem
 
 SaveProjectSuccessProjectViewerCan: TypeAlias = SaveMissionSuccessProjectViewerCan
-
-class SavePropertyListInputIdentifiersItemFeaturesValueDetails(TypedDict):
-    pass
-
-class SavePropertyListInputIdentifiersItemFeaturesValue(TypedDict):
-    value: bool | float | str
-    '\n    The score: a number, a string or a boolean.\n    '
-    unit: NotRequired[str]
-    '\n    Unit of a numeric value, for example "percentage".\n    '
-    confidence: NotRequired[float]
-    '\n    Confidence in the value, from 0 to 1.\n    '
-    measured_at: NotRequired[str]
-    '\n    ISO 8601 date-time the value was measured.\n    '
-    expires_at: NotRequired[str]
-    '\n    ISO 8601 date-time after which the value no longer counts; the property is then treated as not covered for this feature.\n    '
-    methodology_version: NotRequired[str]
-    '\n    Version of the method that produced the value.\n    '
-    details: NotRequired[SavePropertyListInputIdentifiersItemFeaturesValueDetails]
-    '\n    Vendor-specific detail about the measurement; stored, not applied.\n    '
-    ext: NotRequired[dict[str, JsonValue]]
-    '\n    AdCP extension values; stored, not applied.\n    '
-
-class SavePropertyListInputIdentifiersItem(TypedDict):
-    type: Literal["domain", "subdomain", "network_id", "ios_bundle", "android_package", "apple_app_store_id", "google_play_id", "roku_store_id", "fire_tv_asin", "samsung_app_id", "apple_tv_bundle", "bundle_id", "venue_id", "screen_id", "openooh_venue_type", "rss_url", "apple_podcast_id", "spotify_collection_id", "podcast_guid", "station_id", "facility_id"]
-    '\n    AdCP property identifier type, such as domain, app, CTV, DOOH, audio, radio, or network.\n    '
-    value: str
-    '\n    Identifier value for the selected AdCP property type.\n    '
-    features: NotRequired[dict[str, SavePropertyListInputIdentifiersItemFeaturesValue]]
-    '\n    Scores for this property: a map from your feature id to AdCP\'s property feature value, for example {spektre_aspi: {value: 94}}. Scores belong to the account, not the list; a later save replaces the value for that feature and keeps the earlier one as history.\n    '
-
-class SavePropertyListRequestPropertyListFiltersFeatureRequirementsItem(TypedDict):
-    feature_id: str
-    '\n    Feature to judge, as saved on the identifiers, for example spektre_aspi.\n    '
-    min_value: NotRequired[float | None]
-    '\n    Lowest numeric value that passes.\n    '
-    max_value: NotRequired[float | None]
-    '\n    Highest numeric value that passes.\n    '
-    allowed_values: NotRequired[list[JsonValue] | None]
-    '\n    Values that pass, for boolean or categorical features.\n    '
-    if_not_covered: NotRequired[Literal["exclude", "include"] | None]
-    '\n    exclude (default) removes a property with no live value for this feature; include keeps it.\n    '
-    policy_id: NotRequired[str]
-    '\n    Optional AdCP attribution to the policy that authorizes this threshold.\n    '
-
-class SavePropertyListRequestPropertyListFilters(TypedDict):
-    channels_any: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement"]] | None]
-    '\n    AdCP channel filter. Does not limit where the list applies.\n    '
-    countries_all: NotRequired[list[str] | None]
-    '\n    ISO 3166-1 alpha-2 country codes\n    '
-    property_types: NotRequired[list[Literal["website", "mobile_app", "ctv_app", "desktop_app", "dooh", "podcast", "radio", "streaming_audio"]] | None]
-    '\n    Property inventory types\n    '
-    feature_requirements: NotRequired[list[SavePropertyListRequestPropertyListFiltersFeatureRequirementsItem] | None]
-    '\n    AdCP feature requirements, all of which a property must meet, judged against the account\'s saved scores (e.g. spektre_aspi min_value 20).\n    '
-
-class SavePropertyListInput(TypedDict):
-    advertiserId: str
-    '\n    Advertiser that owns this property list.\n    '
-    propertyListId: NotRequired[str]
-    '\n    Existing property-list ID from search/get. Omit to create or check.\n    '
-    name: NotRequired[str]
-    '\n    List name. Required when creating.\n    '
-    purpose: NotRequired[Literal["include", "exclude"]]
-    '\n    include or exclude. Required when creating and immutable afterwards.\n    '
-    domains: NotRequired[list[str]]
-    '\n    Domain shorthand for typed identifiers.\n    '
-    identifiers: NotRequired[list[SavePropertyListInputIdentifiersItem]]
-    '\n    AdCP typed property identifiers. Each may carry `features`: your scores for that property, e.g. {spektre_aspi: {value: 94}}.\n    '
-    filters: NotRequired[SavePropertyListRequestPropertyListFilters | None]
-    '\n    Filters. feature_requirements are judged against your saved scores; with them, a list may have no identifiers and resolves over every property you have scored. On update this replaces the list filters (null clears them); channels_any is fixed at creation.\n    '
-    appliesToAllCampaigns: NotRequired[bool]
-    '\n    Required on create. Ask the buyer: true applies to all campaigns; false saves for campaign use. Immutable.\n    '
-    webhookUrl: NotRequired[str]
-    '\n    HTTPS URL to notify when this list\'s resolved properties change. Empty string removes it.\n    '
-    check: NotRequired[bool]
-    '\n    true checks identifiers against AAO without saving a list.\n    '
-    isArchived: NotRequired[bool]
-    '\n    true archives an existing list; false restores it.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-SavePropertyListRequestPropertyListIdentifier: TypeAlias = SavePropertyListInputIdentifiersItem
-
-class SavePropertyListResultActionCheckedCheckSummary(TypedDict):
-    total: int
-    remove: int
-    modify: int
-    assess: int
-    ok: int
-
-class SavePropertyListResultActionCheckedCheck(TypedDict):
-    summary: SavePropertyListResultActionCheckedCheckSummary
-    reportId: NotRequired[str]
-    reportIds: NotRequired[list[str]]
-
-class SavePropertyListResultActionChecked(TypedDict):
-    action: Literal["checked"]
-    check: SavePropertyListResultActionCheckedCheck
-
-class SavePropertyListSuccessPropertyListFiltersFeatureRequirementsItem(TypedDict):
-    feature_id: str
-    '\n    Feature to judge, as saved on the identifiers, for example spektre_aspi.\n    '
-    min_value: NotRequired[float | None]
-    '\n    Lowest numeric value that passes.\n    '
-    max_value: NotRequired[float | None]
-    '\n    Highest numeric value that passes.\n    '
-    allowed_values: NotRequired[list[JsonValue] | None]
-    '\n    Values that pass, for boolean or categorical features.\n    '
-    if_not_covered: NotRequired[Literal["exclude", "include"] | None]
-    '\n    exclude (default) removes a property with no live value for this feature; include keeps it.\n    '
-    policy_id: NotRequired[str]
-    '\n    Optional AdCP attribution to the policy that authorizes this threshold.\n    '
-
-class SavePropertyListSuccessPropertyListFilters(TypedDict):
-    channels_any: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement"]] | None]
-    '\n    AdCP channel filter. Does not limit where the list applies.\n    '
-    countries_all: NotRequired[list[str] | None]
-    '\n    ISO 3166-1 alpha-2 country codes\n    '
-    property_types: NotRequired[list[Literal["website", "mobile_app", "ctv_app", "desktop_app", "dooh", "podcast", "radio", "streaming_audio"]] | None]
-    '\n    Property inventory types\n    '
-    feature_requirements: NotRequired[list[SavePropertyListSuccessPropertyListFiltersFeatureRequirementsItem] | None]
-    '\n    AdCP feature requirements, all of which a property must meet, judged against the account\'s saved scores (e.g. spektre_aspi min_value 20).\n    '
-
-class SavePropertyListSuccessPropertyListIdentifierPageItemFeaturesValue(TypedDict):
-    value: bool | float | str
-    '\n    The score: a number, a string or a boolean.\n    '
-    unit: NotRequired[str]
-    '\n    Unit of a numeric value.\n    '
-    confidence: NotRequired[float]
-    '\n    Confidence in the value, from 0 to 1.\n    '
-    measured_at: NotRequired[str]
-    '\n    When the value was measured.\n    '
-    expires_at: NotRequired[str]
-    '\n    When the value stops counting.\n    '
-    methodology_version: NotRequired[str]
-    '\n    Version of the method that produced the value.\n    '
-
-class SavePropertyListSuccessPropertyListIdentifierPageItem(TypedDict):
-    type: Literal["domain", "subdomain", "network_id", "ios_bundle", "android_package", "apple_app_store_id", "google_play_id", "roku_store_id", "fire_tv_asin", "samsung_app_id", "apple_tv_bundle", "bundle_id", "venue_id", "screen_id", "openooh_venue_type", "rss_url", "apple_podcast_id", "spotify_collection_id", "podcast_guid", "station_id", "facility_id"]
-    value: str
-    value_truncated: NotRequired[Literal[True]]
-    '\n    True when value was cut to 512 bytes and ends with an ellipsis; it no longer matches a property.\n    '
-    features: NotRequired[dict[str, SavePropertyListSuccessPropertyListIdentifierPageItemFeaturesValue]]
-    '\n    Your current scores for this property, as saved: a map from feature id to AdCP\'s property feature value (without its free-form details and ext).\n    '
-
-class SavePropertyListSuccessPropertyListProjectionIdentifierPage(TypedDict):
-    category: Literal["all", "unresolved", "registered"]
-    offset: int
-    returned: int
-    total: int
-    items: list[SavePropertyListSuccessPropertyListIdentifierPageItem]
-    nextOffset: NotRequired[int]
-    valueTruncatedCount: NotRequired[int]
-
-class SavePropertyListSuccessPropertyListPushPending(TypedDict):
-    mediaBuyId: str
-    '\n    The media buy affected\n    '
-
-class SavePropertyListSuccessPropertyListResolutionSummary(TypedDict):
-    totalRequested: int
-    '\n    Number of unique identifiers the caller submitted (after per-type normalization and dedup)\n    '
-    resolvedCount: int
-    '\n    Identifiers successfully resolved to local Property records\n    '
-    registeredCount: int
-    '\n    Identifiers present in the AAO registry but with no local Property record yet (not yet targetable)\n    '
-    unresolvedCount: int
-    '\n    Identifiers not found anywhere; they will NOT participate in targeting\n    '
-    resolutionRate: float
-    '\n    resolvedCount / totalRequested as a fraction 0–1 (0 when totalRequested is 0)\n    '
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryEnforcedByAnotherRouteCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCampaignCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryPauseFailedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryPausedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingSellerApproval: TypeAlias = "list[SavePropertyListSuccessPropertyListPushPending]"
-
-SavePropertyListSuccessPropertyListSaveCascadeSummarySellerFailedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummarySellerUpdatedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryTotalMediaBuys: TypeAlias = int
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryUpdatedCount: TypeAlias = int
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryEnforcedByAnotherRouteCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryEnforcedByAnotherRouteCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryEnforcedByAnotherRouteCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCampaignCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryFailedCampaignCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCampaignCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryFailedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryPauseFailedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryPauseFailedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPauseFailedCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryPausedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryPausedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPausedCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryPendingCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryPendingCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPendingCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryPendingSellerApproval: TypeAlias = "list[SavePropertyListSuccessPropertyListPushPending]"
-
-SavePropertyListSuccessPropertyListCascadeSummaryPendingSellerApproval: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPendingSellerApproval
-
-SavePropertyListSuccessV3PropertyListCascadeSummarySellerFailedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummarySellerFailedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummarySellerFailedCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummarySellerUpdatedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummarySellerUpdatedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummarySellerUpdatedCount
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryTotalMediaBuys: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryTotalMediaBuys: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryTotalMediaBuys
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryUpdatedCount: TypeAlias = int
-
-SavePropertyListSuccessPropertyListCascadeSummaryUpdatedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryUpdatedCount
-
-class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError(TypedDict):
-    code: str
-    message: str
-
-SavePropertyListSuccessPropertyListPushActionRequiredOutcomePauseFailedPauseError: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError
-
-SavePropertyListSuccessV3PropertyListPushActionRequiredReason: TypeAlias = Literal["list_update_not_applied", "list_not_enforceable"]
-
-class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailed(TypedDict):
-    mediaBuyId: str
-    '\n    The media buy affected\n    '
-    outcome: Literal["pause_failed"]
-    '\n    The buy could not be paused. It may still be delivering without its property lists enforced.\n    '
-    reason: SavePropertyListSuccessV3PropertyListPushActionRequiredReason
-    pauseError: SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError
-    '\n    Why the pause failed\n    '
-
-SavePropertyListSuccessPropertyListPushActionRequiredOutcomePauseFailed: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailed
-
-class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseRequested(TypedDict):
-    mediaBuyId: str
-    outcome: Literal["pause_requested"]
-    '\n    The pause is unconfirmed; delivery may continue.\n    '
-    reason: SavePropertyListSuccessV3PropertyListPushActionRequiredReason
-
-class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePaused(TypedDict):
-    mediaBuyId: str
-    '\n    The media buy affected\n    '
-    outcome: Literal["paused"]
-    '\n    The buy was paused. It stays paused until the buyer resumes it.\n    '
-    reason: SavePropertyListSuccessV3PropertyListPushActionRequiredReason
-
-SavePropertyListSuccessPropertyListPushActionRequiredOutcomePaused: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePaused
-
-SavePropertyListSuccessV3PropertyListPushActionRequired: TypeAlias = "SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePaused | SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailed | SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseRequested"
-
-SavePropertyListSuccessPropertyListPushActionRequired: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequired
-
-SavePropertyListSuccessPropertyListSaveCascadeSummaryActionRequired: TypeAlias = "list[SavePropertyListSuccessV3PropertyListPushActionRequired]"
-
-class SavePropertyListSuccessPropertyListSaveCascadeSummary(TypedDict):
-    totalMediaBuys: SavePropertyListSuccessPropertyListSaveCascadeSummaryTotalMediaBuys
-    updatedCount: SavePropertyListSuccessPropertyListSaveCascadeSummaryUpdatedCount
-    failedCount: SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCount
-    sellerUpdatedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummarySellerUpdatedCount]
-    '\n    Active media buys whose seller confirmed an update_media_buy call. Present whenever at least one active media buy was checked.\n    '
-    sellerFailedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummarySellerFailedCount]
-    '\n    Active media buys whose update_media_buy call failed. Present whenever at least one active media buy was checked.\n    '
-    enforcedByAnotherRouteCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryEnforcedByAnotherRouteCount]
-    '\n    Active media buys proved enforceable by another route, so no update_media_buy call was needed. Present whenever at least one active media buy was checked for enforcement.\n    '
-    pausedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPausedCount]
-    '\n    Active media buys that were paused because they did not take the change or no route enforces their lists. Present whenever at least one active media buy was checked.\n    '
-    pauseFailedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPauseFailedCount]
-    '\n    Active media buys that needed pausing but could not be paused. Present whenever at least one active media buy was checked.\n    '
-    failedCampaignCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCampaignCount]
-    '\n    Present only when the push could not run for one or more campaigns at all. Their active media buys are not counted above and were neither updated nor paused; save the list again to retry.\n    '
-    pendingCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingCount]
-    '\n    Active media buys whose seller has not yet confirmed the change, either because it queued the change or because the shared cascade deadline elapsed before a push completed or started. They remain pending for the buyer to retry or follow up. Present whenever at least one active media buy was checked.\n    '
-    pendingSellerApproval: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingSellerApproval]
-    '\n    One entry per active media buy awaiting seller confirmation, including buys whose campaign had not started before the shared cascade deadline. Present whenever at least one active media buy was checked.\n    '
-    actionRequired: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryActionRequired]
-    errorMessage: NotRequired[str]
-    '\n    Active-buy updates could not be completed for part of the change, such as a restore or a score change whose affected lists could not be looked up. The counts cover only the pushes that completed.\n    '
-    pushedListIds: NotRequired[list[str]]
-    '\n    Property lists affected by a score change in this save whose push to active media buys finished inside the request.\n    '
-    leftToRecheckListIds: NotRequired[list[str]]
-    '\n    Property lists affected by a score change in this save whose push was cancelled or never started when the request ran out of time. Not a failure: the scheduled live-buy re-check catches their buys on its next run.\n    '
-
-class SavePropertyListSuccessPropertyListProjection(TypedDict):
-    id: str
-    name: str
-    purpose: Literal["include", "exclude"]
-    '\n    Whether properties in this list should be included or excluded\n    '
-    identifierCount: int
-    unresolvedIdentifierCount: int
-    registeredIdentifierCount: int
-    identifierPage: SavePropertyListSuccessPropertyListProjectionIdentifierPage
-    propertyCount: int
-    filters: SavePropertyListSuccessPropertyListFilters | None
-    createdAt: str
-    updatedAt: str
-    status: NotRequired[Literal["processing", "ready", "failed"]]
-    errorMessage: NotRequired[str]
-    resolutionSummary: NotRequired[SavePropertyListSuccessPropertyListResolutionSummary]
-    cascadeSummary: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummary]
-    appliesToAllCampaigns: NotRequired[bool]
-    replacedPropertyListIds: NotRequired[list[str]]
-    webhookUrl: NotRequired[str]
-    webhookStatus: NotRequired[Literal["pending_verification", "active", "suspended"]]
-
-class SavePropertyListResultActionRestored(TypedDict):
-    action: Literal["restored"]
-    propertyList: SavePropertyListSuccessPropertyListProjection
-
-SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired: TypeAlias = "list[SavePropertyListSuccessV3PropertyListPushActionRequired]"
-
-class SavePropertyListSuccessV3PropertyListCascadeSummary(TypedDict):
-    totalMediaBuys: SavePropertyListSuccessV3PropertyListCascadeSummaryTotalMediaBuys
-    updatedCount: SavePropertyListSuccessV3PropertyListCascadeSummaryUpdatedCount
-    failedCount: SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCount
-    sellerUpdatedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummarySellerUpdatedCount]
-    '\n    Active media buys whose seller confirmed an update_media_buy call. Present whenever at least one active media buy was checked.\n    '
-    sellerFailedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummarySellerFailedCount]
-    '\n    Active media buys whose update_media_buy call failed. Present whenever at least one active media buy was checked.\n    '
-    enforcedByAnotherRouteCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryEnforcedByAnotherRouteCount]
-    '\n    Active media buys proved enforceable by another route, so no update_media_buy call was needed. Present whenever at least one active media buy was checked for enforcement.\n    '
-    pausedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPausedCount]
-    '\n    Active media buys that were paused because they did not take the change or no route enforces their lists. Present whenever at least one active media buy was checked.\n    '
-    pauseFailedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPauseFailedCount]
-    '\n    Active media buys that needed pausing but could not be paused. Present whenever at least one active media buy was checked.\n    '
-    failedCampaignCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCampaignCount]
-    '\n    Present only when the push could not run for one or more campaigns at all. Their active media buys are not counted above and were neither updated nor paused; save the list again to retry.\n    '
-    pendingCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPendingCount]
-    '\n    Active media buys whose seller has not yet confirmed the change, either because it queued the change or because the shared cascade deadline elapsed before a push completed or started. They remain pending for the buyer to retry or follow up. Present whenever at least one active media buy was checked.\n    '
-    pendingSellerApproval: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPendingSellerApproval]
-    '\n    One entry per active media buy awaiting seller confirmation, including buys whose campaign had not started before the shared cascade deadline. Present whenever at least one active media buy was checked.\n    '
-    actionRequired: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired]
-
-class SavePropertyListResultActionArchived(TypedDict):
-    action: Literal["archived"]
-    propertyListId: str
-    cascadeSummary: SavePropertyListSuccessV3PropertyListCascadeSummary
-
-SavePropertyListSuccessPropertyListCascadeSummary: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummary
-
-SavePropertyListSuccessPropertyListCascadeSummaryActionRequired: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired
-
-SavePropertyListSuccessPropertyListPushActionRequiredReason: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredReason
-
-SavePropertyListSuccessWarnings: TypeAlias = list[str]
-
-class SavePropertyListResultActionCreated(TypedDict):
-    object: SavePropertyListSuccessPropertyListProjection
-    warnings: NotRequired[SavePropertyListSuccessWarnings]
-    action: Literal["created"]
-
-class SavePropertyListResultActionUpdated(TypedDict):
-    object: SavePropertyListSuccessPropertyListProjection
-    warnings: NotRequired[SavePropertyListSuccessWarnings]
-    action: Literal["updated"]
-
-SavePropertyListResult: TypeAlias = "SavePropertyListResultActionChecked | SavePropertyListResultActionCreated | SavePropertyListResultActionUpdated | SavePropertyListResultActionArchived | SavePropertyListResultActionRestored"
-
-class SaveRfpInputOriginDetailsItem(TypedDict):
-    key: str
-    '\n    Entry name.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    value: str | float | bool
-    '\n    Entry value: text, a number or true/false.\n    '
-
-class SaveRfpInputOriginPresetValue(TypedDict):
-    buyer: NotRequired[str]
-    '\n    Stable buyer segment or buyer name.\n    '
-    advertiser: NotRequired[str]
-    '\n    Stable advertiser or brand segment.\n    '
-    category: NotRequired[str]
-    '\n    Commercial category.\n    '
-    location: NotRequired[str]
-    '\n    Geographic location.\n    '
-    market: NotRequired[str]
-    '\n    Commercial market.\n    '
-    channels: NotRequired[list[str]]
-    '\n    Normalized media channels.\n    '
-    objective: NotRequired[str]
-    '\n    Campaign objective.\n    '
-    advertiserClass: NotRequired[Literal["brand", "agency", "marketplace", "other"]]
-    '\n    Advertiser business class.\n    '
-    budgetBand: NotRequired[Literal["under_10k", "10k_50k", "50k_250k", "250k_1m", "over_1m"]]
-    '\n    Stable planning budget band, never exact budget.\n    '
-
-class SaveRfpInputOriginPreset(TypedDict):
-    kind: Literal["typed"]
-    '\n    Current typed Quick preset.\n    '
-    value: SaveRfpInputOriginPresetValue
-    '\n    Quick preset data.\n    '
-
-SaveRfpInputActionCreateOriginPresetKindTyped: TypeAlias = SaveRfpInputOriginPreset
-
-SaveRfpInputOriginPresetKindLegacy: TypeAlias = SaveRfpInputOriginPreset
-
-SaveRfpInputOriginPresetKindTyped: TypeAlias = SaveRfpInputOriginPreset
-
-SaveRfpInputActionCreateOriginPresetKindTypedValue: TypeAlias = SaveRfpInputOriginPresetValue
-
-SaveRfpInputActionCreateOriginPresetValue: TypeAlias = SaveRfpInputOriginPresetValue
-
-SaveRfpInputOriginPresetKindTypedValue: TypeAlias = SaveRfpInputOriginPresetValue
-
-class SaveRfpInputRequestBudgetKindThreeDecimal(TypedDict):
-    kind: Literal["three_decimal"]
-    '\n    Currency with 3 minor-unit decimal places.\n    '
-    amount: float
-    '\n    Budget in a currency with 3 minor-unit decimal places.\n    '
-    currency: Literal["BHD", "JOD", "KWD", "LYD", "OMR", "TND"]
-    '\n    Supported ISO currencies with 3 minor-unit decimal places.\n    '
-
-SaveRfpInputActionAppendTurnRequestBudgetKindThreeDecimal: TypeAlias = SaveRfpInputRequestBudgetKindThreeDecimal
-
-SaveRfpInputActionCreateRequestBudgetKindThreeDecimal: TypeAlias = SaveRfpInputRequestBudgetKindThreeDecimal
-
-class SaveRfpInputRequestBudgetKindTwoDecimal(TypedDict):
-    kind: Literal["two_decimal"]
-    '\n    Currency with 2 minor-unit decimal places.\n    '
-    amount: float
-    '\n    Budget in a currency with 2 minor-unit decimal places.\n    '
-    currency: Literal["AED", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CNY", "CRC", "CUC", "CUP", "CVE", "CZK", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "ILS", "INR", "JMD", "KES", "KGS", "KHR", "KYD", "KZT", "LKR", "LRD", "LSL", "MAD", "MDL", "MKD", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "PAB", "PEN", "PGK", "PHP", "PLN", "QAR", "RON", "RSD", "RUB", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLE", "SRD", "SSP", "STN", "SVC", "SZL", "THB", "TJS", "TMT", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "USD", "UYU", "UZS", "VES", "WST", "XCD", "XCG", "XDR", "XSU", "ZAR", "ZMW", "ZWG", "ZWL"]
-    '\n    Supported ISO currencies with 2 minor-unit decimal places.\n    '
-
-SaveRfpInputActionAppendTurnRequestBudgetKindTwoDecimal: TypeAlias = SaveRfpInputRequestBudgetKindTwoDecimal
-
-SaveRfpInputActionCreateRequestBudgetKindTwoDecimal: TypeAlias = SaveRfpInputRequestBudgetKindTwoDecimal
-
-class SaveRfpInputRequestBudgetKindZeroDecimal(TypedDict):
-    kind: Literal["zero_decimal"]
-    '\n    Currency with 0 minor-unit decimal places.\n    '
-    amount: int
-    '\n    Budget in a currency with 0 minor-unit decimal places.\n    '
-    currency: Literal["AFN", "ALL", "BIF", "CLP", "COP", "DJF", "GNF", "HUF", "IDR", "IQD", "IRR", "ISK", "JPY", "KMF", "KPW", "KRW", "LAK", "LBP", "MGA", "MMK", "PKR", "PYG", "RWF", "SLL", "SOS", "SYP", "UGX", "VND", "VUV", "XAF", "XOF", "XPF", "YER"]
-    '\n    Supported ISO currencies with 0 minor-unit decimal places.\n    '
-
-SaveRfpInputActionAppendTurnRequestBudget: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal | SaveRfpInputRequestBudgetKindTwoDecimal | SaveRfpInputRequestBudgetKindThreeDecimal
-
-SaveRfpInputActionAppendTurnRequestBudgetKindZeroDecimal: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal
-
-SaveRfpInputActionCreateRequestBudget: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal | SaveRfpInputRequestBudgetKindTwoDecimal | SaveRfpInputRequestBudgetKindThreeDecimal
-
-SaveRfpInputActionCreateRequestBudgetKindZeroDecimal: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal
-
-class SaveRfpInputRequestFlight(TypedDict):
-    start: str
-    '\n    Start date (inclusive), ISO 8601 calendar date.\n    '
-    end: str
-    '\n    End date (inclusive), ISO 8601 calendar date.\n    '
-
-class SaveRfpInputRequiredLibraryUnitIdsItem(TypedDict):
-    materialId: str
-    '\n    Material id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    unitId: str
-    '\n    Unit id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    renditionRevision: int
-    '\n    Rendition revision.\n    '
-
-SaveRfpInputActionAppendTurnRequiredLibraryUnitIdsItem: TypeAlias = SaveRfpInputRequiredLibraryUnitIdsItem
-
-SaveRfpInputActionCreateRequiredLibraryUnitIdsItem: TypeAlias = SaveRfpInputRequiredLibraryUnitIdsItem
-
-SaveRfpRequestAdvertiser: TypeAlias = str
-
-SaveRfpRequestClientRequestId: TypeAlias = str
-
-SaveRfpRequestJ: TypeAlias = JsonValue
-
-SaveRfpRequestJsonValue: TypeAlias = JsonValue
-
-SaveRfpRequestOriginAdvertiser: TypeAlias = str
-
-SaveRfpRequestOriginBuyer: TypeAlias = str
-
-SaveRfpRequestOriginCategory: TypeAlias = str
-
-SaveRfpRequestOriginChannelsItem: TypeAlias = str
-
-SaveRfpRequestOriginChannels: TypeAlias = "list[SaveRfpRequestOriginChannelsItem]"
-
-SaveRfpRequestOriginMarket: TypeAlias = str
-
-class SaveRfpInputOrigin(TypedDict):
-    kind: Literal["quick", "uploaded", "inbound", "manual", "imported"]
-    '\n    Origin type.\n    '
-    presetId: NotRequired[str]
-    '\n    Preset id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    preset: NotRequired[SaveRfpInputOriginPreset]
-    '\n    Preset data.\n    '
-    sourceMaterialId: NotRequired[str]
-    '\n    Material id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    buyer: NotRequired[SaveRfpRequestOriginBuyer]
-    '\n    Buyer.\n    '
-    advertiser: NotRequired[SaveRfpRequestOriginAdvertiser]
-    '\n    Advertiser.\n    '
-    category: NotRequired[SaveRfpRequestOriginCategory]
-    '\n    Category.\n    '
-    market: NotRequired[SaveRfpRequestOriginMarket]
-    '\n    Market.\n    '
-    channels: NotRequired[SaveRfpRequestOriginChannels]
-    '\n    Channels.\n    '
-    details: NotRequired[list[SaveRfpInputOriginDetailsItem]]
-    '\n    Origin facts as name/value entries.\n    '
-
-SaveRfpInputActionCreateOrigin: TypeAlias = SaveRfpInputOrigin
-
-SaveRfpRequestRepresentationLocale: TypeAlias = RepresentationLocale
-
-SaveRfpRequestRequestConstraintsFormatKinds: TypeAlias = list[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]
-
-SaveRfpRequestRequestConstraintsMustIncludeItem: TypeAlias = str
-
-SaveRfpRequestRequestConstraintsPlanRoles: TypeAlias = list[str]
-
-SaveRfpRequestRequestConstraintsProductCount: TypeAlias = int
-
-SaveRfpRequestRequestConstraintsRequiredCreativeInputsItem: TypeAlias = str
-
-SaveRfpRequestRequestConstraintsRequiredCreativeInputs: TypeAlias = "list[SaveRfpRequestRequestConstraintsRequiredCreativeInputsItem]"
-
-class SaveRfpInputRequestConstraints(TypedDict):
-    format_kinds: NotRequired[SaveRfpRequestRequestConstraintsFormatKinds]
-    '\n    Formats.\n    '
-    productCount: NotRequired[SaveRfpRequestRequestConstraintsProductCount]
-    '\n    Products.\n    '
-    planRoles: NotRequired[SaveRfpRequestRequestConstraintsPlanRoles]
-    '\n    Roles.\n    '
-    measurementRequirements: NotRequired[list[Literal["brand_lift", "closed_loop_attribution", "sales_attribution"]]]
-    '\n    Measurements.\n    '
-    requiredInputs: NotRequired[list[Literal["flight", "audience"]]]
-    '\n    Required inputs.\n    '
-    requiredCreativeInputs: NotRequired[SaveRfpRequestRequestConstraintsRequiredCreativeInputs]
-    '\n    Creative inputs.\n    '
-    locale: NotRequired[str]
-    '\n    Locale.\n    '
-    mustInclude: NotRequired[list[SaveRfpRequestRequestConstraintsMustIncludeItem]]
-    '\n    Legacy inputs (1-16, 1-160 chars).\n    '
-
-SaveRfpInputActionAppendTurnRequestConstraints: TypeAlias = SaveRfpInputRequestConstraints
-
-SaveRfpInputActionCreateRequestConstraints: TypeAlias = SaveRfpInputRequestConstraints
-
-SaveRfpRequestRequestDimensionsAudience: TypeAlias = str
-
-SaveRfpRequestRequestDimensionsChannel: TypeAlias = str
-
-SaveRfpRequestRequestDimensionsChannelsItem: TypeAlias = str
-
-SaveRfpRequestRequestDimensionsChannels: TypeAlias = "list[SaveRfpRequestRequestDimensionsChannelsItem]"
-
-SaveRfpRequestRequestDimensionsCreativeInputsItem: TypeAlias = str
-
-SaveRfpRequestRequestDimensionsCreativeInputs: TypeAlias = "list[SaveRfpRequestRequestDimensionsCreativeInputsItem]"
-
-SaveRfpRequestRequestDimensionsFormatKinds: TypeAlias = list[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]
-
-SaveRfpRequestRequestDimensionsPlanRoles: TypeAlias = list[str]
-
-SaveRfpRequestRequestDimensionsProductCount: TypeAlias = int
-
-class SaveRfpInputRequestDimensions(TypedDict):
-    channels: NotRequired[SaveRfpRequestRequestDimensionsChannels]
-    '\n    Channels.\n    '
-    channel: NotRequired[SaveRfpRequestRequestDimensionsChannel]
-    '\n    Channel.\n    '
-    format_kinds: NotRequired[SaveRfpRequestRequestDimensionsFormatKinds]
-    '\n    Formats.\n    '
-    productCount: NotRequired[SaveRfpRequestRequestDimensionsProductCount]
-    '\n    Products.\n    '
-    planRoles: NotRequired[SaveRfpRequestRequestDimensionsPlanRoles]
-    '\n    Buyer requests; counter-pitch unsupported roles.\n    '
-    audience: NotRequired[SaveRfpRequestRequestDimensionsAudience]
-    '\n    Audience.\n    '
-    creativeInputs: NotRequired[SaveRfpRequestRequestDimensionsCreativeInputs]
-    '\n    Creative inputs.\n    '
-
-class SaveRfpInputRequest(TypedDict):
-    brief: str
-    '\n    Brief.\n    '
-    budget: NotRequired[SaveRfpInputRequestBudgetKindZeroDecimal | SaveRfpInputRequestBudgetKindTwoDecimal | SaveRfpInputRequestBudgetKindThreeDecimal]
-    '\n    Budget.\n    '
-    flight: NotRequired[SaveRfpInputRequestFlight]
-    '\n    Flight dates: start and end, as YYYY-MM-DD.\n    '
-    dimensions: NotRequired[SaveRfpInputRequestDimensions]
-    '\n    Intent.\n    '
-    constraints: NotRequired[SaveRfpInputRequestConstraints]
-    '\n    Constraints.\n    '
-
-SaveRfpInputActionAppendTurnRequest: TypeAlias = SaveRfpInputRequest
-
-SaveRfpInputActionCreateRequest: TypeAlias = SaveRfpInputRequest
-
-SaveRfpInputActionAppendTurnRequestDimensions: TypeAlias = SaveRfpInputRequestDimensions
-
-SaveRfpInputActionCreateRequestDimensions: TypeAlias = SaveRfpInputRequestDimensions
-
-SaveRfpRequestStrategyPosture: TypeAlias = str
-
-class SaveRfpInputStrategy(TypedDict):
-    posture: NotRequired[SaveRfpRequestStrategyPosture]
-    '\n    Posture.\n    '
-    passReason: NotRequired[str]
-    '\n    Pass reason.\n    '
-
-class SaveRfpInput(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: NotRequired[str]
-    '\n    RFP id. Omit it to create an RFP.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    parentTurnId: NotRequired[str]
-    '\n    Parent turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    origin: NotRequired[SaveRfpInputOrigin]
-    '\n    Origin.\n    '
-    purpose: NotRequired[Literal["live", "draft", "evaluation"]]
-    '\n    Purpose.\n    '
-    request: NotRequired[SaveRfpInputRequest]
-    '\n    Request.\n    '
-    strategy: NotRequired[SaveRfpInputStrategy]
-    '\n    Strategy.\n    '
-    requiredEndorsedPairId: NotRequired[str]
-    '\n    Exact currently endorsed seller response pair to require for this composed turn.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    requiredLibraryUnitIds: NotRequired[list[SaveRfpInputRequiredLibraryUnitIdsItem]]
-    '\n    Exact {materialId,unitId,renditionRevision} of reusable, price-free seller-offered Library units.\n    '
-    endorsed: NotRequired[bool]
-    '\n    true endorses the RFP response pair; false removes the endorsement.\n    '
-    endorsementCommentary: NotRequired[str]
-    '\n    Why it is endorsed. Only with endorsed true.\n    '
-    responseMaterialId: NotRequired[str]
-    '\n    Imported response material id to attach.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-SaveRfpInputActionAppendTurn: TypeAlias = SaveRfpInput
-
-SaveRfpInputActionAttachResponse: TypeAlias = SaveRfpInput
-
-SaveRfpInputActionCreate: TypeAlias = SaveRfpInput
-
-SaveRfpInputActionEndorse: TypeAlias = SaveRfpInput
-
-SaveRfpInputActionUnendorse: TypeAlias = SaveRfpInput
-
-SaveRfpInputActionAppendTurnStrategy: TypeAlias = SaveRfpInputStrategy
-
-SaveRfpInputActionCreateStrategy: TypeAlias = SaveRfpInputStrategy
-
-SaveRfpSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments(TypedDict):
-    kind: Literal["rfp_turn"]
-    id: str
-
-class SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments
-
-SaveRfpSuccessSaveRfpSuccessFeedbackSavedRfpId: TypeAlias = str
-
-SaveRfpSuccessSaveRfpSuccessFeedbackSavedTurnId: TypeAlias = str
-
-class SaveRfpSuccessSaveRfpSuccessFeedbackSaved(TypedDict):
-    outcome: Literal["feedback_saved"]
-    rfpId: SaveRfpSuccessSaveRfpSuccessFeedbackSavedRfpId
-    turnId: SaveRfpSuccessSaveRfpSuccessFeedbackSavedTurnId
-    idempotentReplay: SaveRfpSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay
-    clientRequestId: str
-    feedbackId: str
-    next: SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn
-
-SaveRfpSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments(TypedDict):
-    kind: Literal["rfp_turn"]
-    id: str
-
-class SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments
-
-SaveRfpSuccessSaveRfpSuccessOutcomeSavedRfpId: TypeAlias = str
-
-SaveRfpSuccessSaveRfpSuccessOutcomeSavedTurnId: TypeAlias = str
-
-class SaveRfpSuccessSaveRfpSuccessOutcomeSaved(TypedDict):
-    outcome: Literal["outcome_saved"]
-    rfpId: SaveRfpSuccessSaveRfpSuccessOutcomeSavedRfpId
-    turnId: SaveRfpSuccessSaveRfpSuccessOutcomeSavedTurnId
-    idempotentReplay: SaveRfpSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay
-    outcomeId: str
-    next: SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn
-
-SaveRfpSuccessSaveRfpSuccessPairedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpSuccessSaveRfpSuccessPairedNextRfpArguments(TypedDict):
-    kind: Literal["rfp"]
-    id: str
-
-class SaveRfpSuccessSaveRfpSuccessPairedNextRfp(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpSuccessSaveRfpSuccessPairedNextRfpArguments
-
-SaveRfpSuccessSaveRfpSuccessPairedRfpId: TypeAlias = str
-
-SaveRfpSuccessSaveRfpSuccessPairedTurnId: TypeAlias = str
-
-class SaveRfpSuccessSaveRfpSuccessPaired(TypedDict):
-    outcome: Literal["paired"]
-    rfpId: SaveRfpSuccessSaveRfpSuccessPairedRfpId
-    turnId: SaveRfpSuccessSaveRfpSuccessPairedTurnId
-    idempotentReplay: SaveRfpSuccessSaveRfpSuccessPairedIdempotentReplay
-    pairId: str
-    paired: Literal[True]
-    endorsed: bool
-    responseKind: Literal["turn", "material"]
-    clientRequestId: str
-    next: SaveRfpSuccessSaveRfpSuccessPairedNextRfp
-
-class SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting(TypedDict):
-    status: Literal["not_awaiting"]
-    reason: Literal["already_settled"]
-
-class SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusQueued(TypedDict):
-    status: Literal["queued"]
-
-SaveRfpSuccessSaveRfpSuccessReleasedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpSuccessSaveRfpSuccessReleasedNextRfpArguments(TypedDict):
-    kind: Literal["rfp"]
-    id: str
-
-class SaveRfpSuccessSaveRfpSuccessReleasedNextRfp(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpSuccessSaveRfpSuccessReleasedNextRfpArguments
-
-SaveRfpSuccessSaveRfpSuccessReleasedRfpId: TypeAlias = str
-
-SaveRfpSuccessSaveRfpSuccessReleasedTurnId: TypeAlias = str
-
-class SaveRfpSuccessSaveRfpSuccessReleased(TypedDict):
-    outcome: Literal["released"]
-    rfpId: SaveRfpSuccessSaveRfpSuccessReleasedRfpId
-    turnId: SaveRfpSuccessSaveRfpSuccessReleasedTurnId
-    idempotentReplay: SaveRfpSuccessSaveRfpSuccessReleasedIdempotentReplay
-    released: Literal[True]
-    delivery: NotRequired[SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusQueued | SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting]
-    next: SaveRfpSuccessSaveRfpSuccessReleasedNextRfp
-
-SaveRfpSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments(TypedDict):
-    kind: Literal["rfp_turn"]
-    id: str
-
-class SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments
-
-SaveRfpSuccessSaveRfpSuccessRepresentationSavedRfpId: TypeAlias = str
-
-SaveRfpSuccessSaveRfpSuccessRepresentationSavedTurnId: TypeAlias = str
-
-class SaveRfpSuccessSaveRfpSuccessRepresentationSaved(TypedDict):
-    outcome: Literal["representation_saved"]
-    rfpId: SaveRfpSuccessSaveRfpSuccessRepresentationSavedRfpId
-    turnId: SaveRfpSuccessSaveRfpSuccessRepresentationSavedTurnId
-    idempotentReplay: SaveRfpSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay
-    clientRequestId: str
-    representationId: str
-    representationState: Literal["queued", "processing", "ready", "failed", "canceled"]
-    next: SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn
-
-SaveRfpSuccessSaveRfpSuccessTurnSavedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurnArguments(TypedDict):
-    kind: Literal["rfp_turn"]
-    id: str
-
-class SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurn(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurnArguments
-
-SaveRfpSuccessSaveRfpSuccessTurnSavedRfpId: TypeAlias = str
-
-SaveRfpSuccessSaveRfpSuccessTurnSavedTurnId: TypeAlias = str
-
-class SaveRfpSuccessSaveRfpSuccessTurnSaved(TypedDict):
-    outcome: Literal["turn_saved"]
-    rfpId: SaveRfpSuccessSaveRfpSuccessTurnSavedRfpId
-    turnId: SaveRfpSuccessSaveRfpSuccessTurnSavedTurnId
-    idempotentReplay: SaveRfpSuccessSaveRfpSuccessTurnSavedIdempotentReplay
-    turnNumber: int
-    responseState: str
-    next: SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurn
-
-SaveRfpResult: TypeAlias = "SaveRfpSuccessSaveRfpSuccessTurnSaved | SaveRfpSuccessSaveRfpSuccessFeedbackSaved | SaveRfpSuccessSaveRfpSuccessPaired | SaveRfpSuccessSaveRfpSuccessReleased | SaveRfpSuccessSaveRfpSuccessRepresentationSaved | SaveRfpSuccessSaveRfpSuccessOutcomeSaved"
-
-class SaveRfpTurnInputRepresentation(TypedDict):
-    format: Literal["seller_response_json", "buyer_proposal_json", "semantic_document_json", "html", "pdf", "pptx"]
-    '\n    Format.\n    '
-    renderProfile: NotRequired[Literal["seller_proposal_v1"]]
-    '\n    Renderer profile.\n    '
-    locale: NotRequired[RepresentationLocale]
-    '\n    BCP-47 locale.\n    '
-    audience: NotRequired[Literal["seller_preview", "buyer_delivery"]]
-    '\n    Audience: buyer_delivery (default; no seller notes) or seller_preview.\n    '
-
-SaveRfpInputActionRequestRepresentationRepresentation: TypeAlias = SaveRfpTurnInputRepresentation
-
-SaveRfpTurnRequestCancelRepresentationId: TypeAlias = str
-
-SaveRfpTurnRequestCommentary: TypeAlias = str
-
-SaveRfpTurnRequestDetails: TypeAlias = JsonValue
-
-SaveRfpTurnRequestFeedbackItemKey: TypeAlias = str
-
-SaveRfpTurnRequestFeedbackItemValue: TypeAlias = str | float | bool
-
-class SaveRfpTurnInputFeedbackItem(TypedDict):
-    key: SaveRfpTurnRequestFeedbackItemKey
-    '\n    Entry name.\n    '
-    value: SaveRfpTurnRequestFeedbackItemValue
-    '\n    Entry value: text, a number or true/false.\n    '
-
-SaveRfpTurnRequestOutcomeDetailsItemKey: TypeAlias = str
-
-SaveRfpTurnRequestOutcomeDetailsItemValue: TypeAlias = str | float | bool
-
-class SaveRfpTurnInputOutcomeDetailsItem(TypedDict):
-    key: SaveRfpTurnRequestOutcomeDetailsItemKey
-    '\n    Entry name.\n    '
-    value: SaveRfpTurnRequestOutcomeDetailsItemValue
-    '\n    Entry value: text, a number or true/false.\n    '
-
-class SaveRfpTurnInputOutcome(TypedDict):
-    result: NotRequired[str]
-    '\n    Result.\n    '
-    finality: NotRequired[Literal["preliminary", "final", "mixed"]]
-    '\n    Finality.\n    '
-    details: NotRequired[list[SaveRfpTurnInputOutcomeDetailsItem]]
-    '\n    Details as name/value entries, such as bookedBudget (number) and currency.\n    '
-
-SaveRfpInputActionRecordOutcomeOutcome: TypeAlias = SaveRfpTurnInputOutcome
-
-class SaveRfpTurnInputWithCancelRepresentationId(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: NotRequired[Literal[True]]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: NotRequired[SaveRfpTurnInputRepresentation]
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: str
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
-    '\n    Feedback as name/value entries.\n    '
-    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
-    '\n    Seller grade.\n    '
-    ledBy: NotRequired[Literal["agent", "human"]]
-    '\n    Who led the response.\n    '
-    commentary: NotRequired[str]
-    '\n    Seller commentary.\n    '
-    outcome: NotRequired[SaveRfpTurnInputOutcome]
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-SaveRfpInputActionCancelRepresentation: TypeAlias = SaveRfpTurnInputWithCancelRepresentationId
-
-class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithCommentary(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: NotRequired[Literal[True]]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: NotRequired[SaveRfpTurnInputRepresentation]
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: NotRequired[str]
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
-    '\n    Feedback as name/value entries.\n    '
-    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
-    '\n    Seller grade.\n    '
-    ledBy: NotRequired[Literal["agent", "human"]]
-    '\n    Who led the response.\n    '
-    commentary: str
-    '\n    Seller commentary.\n    '
-    outcome: NotRequired[SaveRfpTurnInputOutcome]
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: NotRequired[Literal[True]]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: NotRequired[SaveRfpTurnInputRepresentation]
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: NotRequired[str]
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: list[SaveRfpTurnInputFeedbackItem]
-    '\n    Feedback as name/value entries.\n    '
-    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
-    '\n    Seller grade.\n    '
-    ledBy: NotRequired[Literal["agent", "human"]]
-    '\n    Who led the response.\n    '
-    commentary: NotRequired[str]
-    '\n    Seller commentary.\n    '
-    outcome: NotRequired[SaveRfpTurnInputOutcome]
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-SaveRfpInputActionRecordFeedback: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
-
-SaveRfpInputSaveRfpInputActionRecordFeedbackWithCommentary: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
-
-SaveRfpInputSaveRfpInputActionRecordFeedbackWithFeedback: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
-
-SaveRfpInputSaveRfpInputActionRecordFeedbackWithGrade: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
-
-SaveRfpInputSaveRfpInputActionRecordFeedbackWithLedBy: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
-
-class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithGrade(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: NotRequired[Literal[True]]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: NotRequired[SaveRfpTurnInputRepresentation]
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: NotRequired[str]
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
-    '\n    Feedback as name/value entries.\n    '
-    grade: Literal["A", "B", "C", "D", "F"]
-    '\n    Seller grade.\n    '
-    ledBy: NotRequired[Literal["agent", "human"]]
-    '\n    Who led the response.\n    '
-    commentary: NotRequired[str]
-    '\n    Seller commentary.\n    '
-    outcome: NotRequired[SaveRfpTurnInputOutcome]
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithLedBy(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: NotRequired[Literal[True]]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: NotRequired[SaveRfpTurnInputRepresentation]
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: NotRequired[str]
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
-    '\n    Feedback as name/value entries.\n    '
-    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
-    '\n    Seller grade.\n    '
-    ledBy: Literal["agent", "human"]
-    '\n    Who led the response.\n    '
-    commentary: NotRequired[str]
-    '\n    Seller commentary.\n    '
-    outcome: NotRequired[SaveRfpTurnInputOutcome]
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveRfpTurnInputWithOutcome(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: NotRequired[Literal[True]]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: NotRequired[SaveRfpTurnInputRepresentation]
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: NotRequired[str]
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
-    '\n    Feedback as name/value entries.\n    '
-    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
-    '\n    Seller grade.\n    '
-    ledBy: NotRequired[Literal["agent", "human"]]
-    '\n    Who led the response.\n    '
-    commentary: NotRequired[str]
-    '\n    Seller commentary.\n    '
-    outcome: SaveRfpTurnInputOutcome
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-SaveRfpInputActionRecordOutcome: TypeAlias = SaveRfpTurnInputWithOutcome
-
-class SaveRfpTurnInputWithReleased(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: Literal[True]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: NotRequired[SaveRfpTurnInputRepresentation]
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: NotRequired[str]
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
-    '\n    Feedback as name/value entries.\n    '
-    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
-    '\n    Seller grade.\n    '
-    ledBy: NotRequired[Literal["agent", "human"]]
-    '\n    Who led the response.\n    '
-    commentary: NotRequired[str]
-    '\n    Seller commentary.\n    '
-    outcome: NotRequired[SaveRfpTurnInputOutcome]
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-SaveRfpInputActionReleaseTurn: TypeAlias = SaveRfpTurnInputWithReleased
-
-class SaveRfpTurnInputWithRepresentation(TypedDict):
-    clientRequestId: NotRequired[str]
-    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    rfpId: str
-    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    turnId: str
-    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    released: NotRequired[Literal[True]]
-    '\n    true releases this ready turn.\n    '
-    expiresAt: NotRequired[str]
-    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
-    representation: SaveRfpTurnInputRepresentation
-    '\n    Request a proposal file.\n    '
-    cancelRepresentationId: NotRequired[str]
-    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
-    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
-    '\n    Feedback as name/value entries.\n    '
-    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
-    '\n    Seller grade.\n    '
-    ledBy: NotRequired[Literal["agent", "human"]]
-    '\n    Who led the response.\n    '
-    commentary: NotRequired[str]
-    '\n    Seller commentary.\n    '
-    outcome: NotRequired[SaveRfpTurnInputOutcome]
-    '\n    Outcome\n    '
-    declineReason: NotRequired[str]
-    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
-    retry: NotRequired[Literal[True]]
-    '\n    true has your proposal agent answer the unanswered request again.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-SaveRfpInputActionRequestRepresentation: TypeAlias = SaveRfpTurnInputWithRepresentation
-
-SaveRfpTurnInput: TypeAlias = "SaveRfpTurnInputWithReleased | SaveRfpTurnInputWithRepresentation | SaveRfpTurnInputWithCancelRepresentationId | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithGrade | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithLedBy | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithCommentary | SaveRfpTurnInputWithOutcome"
-
-class SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusNotAwaiting(TypedDict):
-    status: Literal["not_awaiting"]
-    reason: Literal["already_settled"]
-
-class SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusQueued(TypedDict):
-    status: Literal["queued"]
-
-SaveRfpTurnSuccessSaveRfpSuccessDeclinedDelivery: TypeAlias = "SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusQueued | SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusNotAwaiting"
-
-SaveRfpTurnSuccessSaveRfpSuccessDeclinedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItemArguments(TypedDict):
-    kind: Literal["work_item"]
-    workItemKind: Literal["rfp_response"]
-    id: str
-
-class SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItem(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItemArguments
-
-SaveRfpTurnSuccessSaveRfpSuccessDeclinedRfpId: TypeAlias = str
-
-SaveRfpTurnSuccessSaveRfpSuccessDeclinedTurnId: TypeAlias = str
-
-class SaveRfpTurnSuccessSaveRfpSuccessDeclined(TypedDict):
-    outcome: Literal["declined"]
-    rfpId: SaveRfpTurnSuccessSaveRfpSuccessDeclinedRfpId
-    turnId: SaveRfpTurnSuccessSaveRfpSuccessDeclinedTurnId
-    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessDeclinedIdempotentReplay
-    declined: Literal[True]
-    delivery: SaveRfpTurnSuccessSaveRfpSuccessDeclinedDelivery
-    next: SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItem
-
-SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments(TypedDict):
-    kind: Literal["rfp_turn"]
-    id: str
-
-class SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments
-
-SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedRfpId: TypeAlias = str
-
-SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedTurnId: TypeAlias = str
-
-class SaveRfpTurnSuccessSaveRfpSuccessFeedbackSaved(TypedDict):
-    outcome: Literal["feedback_saved"]
-    rfpId: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedRfpId
-    turnId: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedTurnId
-    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay
-    clientRequestId: str
-    feedbackId: str
-    next: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn
-
-SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments(TypedDict):
-    kind: Literal["rfp_turn"]
-    id: str
-
-class SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments
-
-SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedRfpId: TypeAlias = str
-
-SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedTurnId: TypeAlias = str
-
-class SaveRfpTurnSuccessSaveRfpSuccessOutcomeSaved(TypedDict):
-    outcome: Literal["outcome_saved"]
-    rfpId: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedRfpId
-    turnId: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedTurnId
-    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay
-    outcomeId: str
-    next: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn
-
-class SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting(TypedDict):
-    status: Literal["not_awaiting"]
-    reason: Literal["already_settled"]
-
-class SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusQueued(TypedDict):
-    status: Literal["queued"]
-
-SaveRfpTurnSuccessSaveRfpSuccessReleasedDelivery: TypeAlias = "SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusQueued | SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting"
-
-SaveRfpTurnSuccessSaveRfpSuccessReleasedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpTurnSuccessSaveRfpSuccessReleasedNextArguments(TypedDict):
-    kind: Literal["rfp"]
-    id: str
-
-class SaveRfpTurnSuccessSaveRfpSuccessReleasedNext(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpTurnSuccessSaveRfpSuccessReleasedNextArguments
-
-SaveRfpTurnSuccessSaveRfpSuccessReleasedRfpId: TypeAlias = str
-
-SaveRfpTurnSuccessSaveRfpSuccessReleasedTurnId: TypeAlias = str
-
-class SaveRfpTurnSuccessSaveRfpSuccessReleased(TypedDict):
-    outcome: Literal["released"]
-    rfpId: SaveRfpTurnSuccessSaveRfpSuccessReleasedRfpId
-    turnId: SaveRfpTurnSuccessSaveRfpSuccessReleasedTurnId
-    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessReleasedIdempotentReplay
-    released: Literal[True]
-    delivery: NotRequired[SaveRfpTurnSuccessSaveRfpSuccessReleasedDelivery]
-    next: SaveRfpTurnSuccessSaveRfpSuccessReleasedNext
-
-SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments(TypedDict):
-    kind: Literal["rfp_turn"]
-    id: str
-
-class SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments
-
-SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedRfpId: TypeAlias = str
-
-SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedTurnId: TypeAlias = str
-
-class SaveRfpTurnSuccessSaveRfpSuccessRepresentationSaved(TypedDict):
-    outcome: Literal["representation_saved"]
-    rfpId: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedRfpId
-    turnId: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedTurnId
-    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay
-    clientRequestId: str
-    representationId: str
-    representationState: Literal["queued", "processing", "ready", "failed", "canceled"]
-    next: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn
-
-class SaveRfpTurnSuccessSaveRfpSuccessRetriedDelivery(TypedDict):
-    status: Literal["queued"]
-
-SaveRfpTurnSuccessSaveRfpSuccessRetriedIdempotentReplay: TypeAlias = bool
-
-class SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItemArguments(TypedDict):
-    kind: Literal["work_item"]
-    workItemKind: Literal["rfp_response"]
-    id: str
-
-class SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItem(TypedDict):
-    tool: Literal["get"]
-    arguments: SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItemArguments
-
-SaveRfpTurnSuccessSaveRfpSuccessRetriedRfpId: TypeAlias = str
-
-SaveRfpTurnSuccessSaveRfpSuccessRetriedTurnId: TypeAlias = str
-
-class SaveRfpTurnSuccessSaveRfpSuccessRetried(TypedDict):
-    outcome: Literal["retried"]
-    rfpId: SaveRfpTurnSuccessSaveRfpSuccessRetriedRfpId
-    turnId: SaveRfpTurnSuccessSaveRfpSuccessRetriedTurnId
-    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessRetriedIdempotentReplay
-    retried: Literal[True]
-    delivery: SaveRfpTurnSuccessSaveRfpSuccessRetriedDelivery
-    next: SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItem
-
-SaveRfpTurnResult: TypeAlias = "SaveRfpTurnSuccessSaveRfpSuccessFeedbackSaved | SaveRfpTurnSuccessSaveRfpSuccessReleased | SaveRfpTurnSuccessSaveRfpSuccessRepresentationSaved | SaveRfpTurnSuccessSaveRfpSuccessOutcomeSaved | SaveRfpTurnSuccessSaveRfpSuccessDeclined | SaveRfpTurnSuccessSaveRfpSuccessRetried"
-
-class SaveSellerInputAdmissionDecisionDecline(TypedDict):
-    intakeId: str
-    '\n    Pending buyer-account intake ID from get(account_relationship).\n    '
-    expectedVersion: int
-    '\n    Current intake version from get(account_relationship).\n    '
-    decision: Literal["decline"]
-    '\n    Decline this pending buyer-account intake.\n    '
-    message: str
-    '\n    Reason recorded with the decision to decline this intake.\n    '
-
-class SaveSellerInputAdmissionDecisionReopen(TypedDict):
-    intakeId: str
-    '\n    Declined buyer-account intake ID from get(account_relationship).\n    '
-    expectedVersion: int
-    '\n    Current intake version from get(account_relationship).\n    '
-    decision: Literal["reopen"]
-    '\n    Return this declined intake to pending review.\n    '
-    message: NotRequired[str]
-    '\n    Optional note recorded with this decision.\n    '
-
-class SaveSellerInputConfiguredCapabilities(TypedDict):
-    offersCreativeReview: NotRequired[bool]
-    '\n    Advertise creative review to buyers.\n    '
-    offersCampaignApproval: NotRequired[bool]
-    '\n    Advertise campaign approval to buyers.\n    '
-
-class SaveSellerInputDemandContactValue(TypedDict):
-    name: str
-    '\n    Name of the buyer-facing demand contact.\n    '
-    email: str
-    '\n    Email address of the buyer-facing demand contact.\n    '
-
-class SaveSellerInputDemoLease(TypedDict):
-    action: Literal["reset", "delete"]
-    '\n    reset rebuilds the sample data; delete removes the demo and its data.\n    '
-    confirm: NotRequired[bool]
-    '\n    Send true after the person confirms; without it nothing changes.\n    '
-
-class SaveSellerInputDemoRehearsal(TypedDict):
-    action: Literal["prepare", "start"]
-    '\n    prepare loads the teaching sources. start opens the held-out evaluation once rehearsal.state is ready.\n    '
-    clientRequestId: NotRequired[str]
-    '\n    Required for start. The same key returns the same run.\n    '
-
-class SaveSellerInputDemo(TypedDict):
-    rehearsal: NotRequired[SaveSellerInputDemoRehearsal]
-    '\n    Demo rehearsal step. State: get(seller, include: ["demoEvaluation"]).\n    '
-    lease: NotRequired[SaveSellerInputDemoLease]
-    '\n    Reset or delete the demo, with confirm: true.\n    '
-    expiresAt: NotRequired[str]
-    '\n    New expiry: after the current one, at most 7 days past it.\n    '
-    sourceRecipeIds: NotRequired[list[Literal["sample-publisher-display", "sample-publisher-ctv", "sample-retail-media"]]]
-    '\n    The complete set of sample sources; keep sample-publisher-display.\n    '
-
-class SaveSellerInputDistributionChatgptApproveListing(TypedDict):
-    fingerprint: str
-    '\n    listingFingerprint you reviewed.\n    '
-    acknowledgeLegacyConflicts: NotRequired[Literal[True]]
-    '\n    Confirm the current value of a legacy conflict.\n    '
-
-class SaveSellerInputDistributionChatgptIconsSourceAutomatic(TypedDict):
-    source: Literal["automatic"]
-    '\n    Brand-identity icons.\n    '
-
-class SaveSellerInputDistributionChatgptIconsSourceManual(TypedDict):
-    source: Literal["manual"]
-    '\n    Your own icons.\n    '
-    directoryIconDataUrl: str
-    '\n    256 px PNG data URL.\n    '
-    composerIconDataUrl: str
-    '\n    48 px PNG data URL.\n    '
-
-class SaveSellerInputDistributionChatgpt(TypedDict):
-    icons: NotRequired[SaveSellerInputDistributionChatgptIconsSourceAutomatic | SaveSellerInputDistributionChatgptIconsSourceManual]
-    '\n    Icon choice. A change clears the listing approval.\n    '
-    approveListing: NotRequired[SaveSellerInputDistributionChatgptApproveListing]
-    '\n    Approve the reviewed ChatGPT listing: approval_required, an admin approves on the web.\n    '
-
-class SaveSellerInputDistributionRequestTextLine(TypedDict):
-    areaCode: str
-    '\n    US area code to buy the number in.\n    '
-    requestId: str
-    '\n    Idempotency UUID for this intended line. Sending it again returns the same approval.\n    '
-
-class SaveSellerInputDistribution(TypedDict):
-    openaiChallengeToken: NotRequired[str | None]
-    '\n    OpenAI domain-challenge token, or null to remove it.\n    '
-    confirmReplace: NotRequired[bool]
-    '\n    Confirm replacing the current OpenAI challenge token.\n    '
-    confirmRemove: NotRequired[bool]
-    '\n    Confirm removing the current OpenAI challenge token.\n    '
-    hostname: NotRequired[str]
-    '\n    Public listing domain. To replace a saved one, send preview: true, then confirmationToken.\n    '
-    activateHostname: NotRequired[Literal[True]]
-    '\n    Check DNS, TLS and ownership of the saved domain.\n    '
-    checkOpenaiChallenge: NotRequired[Literal[True]]
-    '\n    Re-check the OpenAI verification URL.\n    '
-    visibility: NotRequired[Literal["unlisted", "interchange", "public"]]
-    '\n    `unlisted` unlists now. `interchange` and `public` return approval_required: an admin approves on the web.\n    '
-    chatgpt: NotRequired[SaveSellerInputDistributionChatgpt]
-    '\n    ChatGPT app: icons, or approve the reviewed listing.\n    '
-    revokeReviewerSandbox: NotRequired[Literal[True]]
-    '\n    Revoke the ChatGPT reviewer sandbox now.\n    '
-    requestTextLine: NotRequired[SaveSellerInputDistributionRequestTextLine]
-    '\n    Buy the agent text line: approval_required, an admin approves on the web. It costs money.\n    '
-    requestReviewerSandbox: NotRequired[Literal[True]]
-    '\n    Request the ChatGPT reviewer sandbox: approval_required, an admin approves on the web. Needs a public listing.\n    '
-
-class SaveSellerInputInformationRequestActionConfirm(TypedDict):
-    action: Literal["confirm"]
-    '\n    Confirm the buyer provided what you asked for.\n    '
-    requestId: str
-    '\n    The information request id from get(account_relationship) case.informationRequest.\n    '
-
-class SaveSellerInputInformationRequestActionRequestSetup(TypedDict):
-    message: str
-    '\n    What you need from the buyer: plain text, 1-2000 characters, no markup.\n    '
-    url: NotRequired[str]
-    '\n    Your own HTTPS process link for the buyer (credit form, portal); no credentials.\n    '
-    expires_at: str
-    '\n    When the request lapses: in the future, within 365 days.\n    '
-
-class SaveSellerInputInformationRequestActionRequest(TypedDict):
-    action: Literal["request"]
-    '\n    Ask the buyer for information or an external action.\n    '
-    intakeId: str
-    '\n    Pending intake ID from get(account_relationship).\n    '
-    setup: SaveSellerInputInformationRequestActionRequestSetup
-    '\n    AdCP\'s account setup object: what you ask the buyer to do.\n    '
-
-class SaveSellerInputInformationRequestActionWithdraw(TypedDict):
-    action: Literal["withdraw"]
-    '\n    Drop your own pending request without deciding the intake.\n    '
-    requestId: str
-    '\n    The information request id from get(account_relationship) case.informationRequest.\n    '
-    reason: NotRequired[str]
-    '\n    Why you are withdrawing it.\n    '
-
-class SaveSellerInputMaterialCandidate(TypedDict):
-    sourceMaterialId: str
-    '\n    Source Material id returned by get(material).\n    '
-    sourceRevision: int
-    '\n    Exact immutable Material source revision reviewed.\n    '
-    candidateId: str
-    '\n    Stable candidate id returned by get(material).\n    '
-    advertiserRef: NotRequired[str]
-    '\n    Required exact advertiser scope for advertiser-confidential Material.\n    '
-
-class SaveSellerInputReadyToInvoiceActionAssertEvidence(TypedDict):
-    reference: NotRequired[str]
-    '\n    Reference in your finance system.\n    '
-    note: NotRequired[str]
-    '\n    Short note.\n    '
-
-class SaveSellerInputReadyToInvoiceActionAssertOperatorUnit(TypedDict):
-    id: str
-    '\n    Unit id.\n    '
-
-class SaveSellerInputReadyToInvoiceActionRevoke(TypedDict):
-    action: Literal["revoke"]
-    '\n    Revoke an assertion: grants billed to that party return to payment_required.\n    '
-    assertionId: str
-    '\n    From get(account_relationship) billingReadiness.\n    '
-    reason: str
-    '\n    Why billability is withdrawn.\n    '
-
-class SaveSellerInputUseCasesItem(TypedDict):
-    useCaseId: Literal["display_with_our_tag", "vast_video_or_audio_with_our_trackers", "format_with_our_trackers", "cost_per_completed_view_video", "cpa_and_conversion_tracking", "audience_or_signal_targeting", "tmp", "creator_sponsorship", "seller_reported_sandbox_buy"]
-    '\n    Use case ID from seller readiness.\n    '
-    stance: Literal["pursuing", "not_for_us"] | None
-    '\n    Seller choice, or null to clear.\n    '
-
-SaveSellerRequestAdmissionBillingEntityLegalName: TypeAlias = str
-
-SaveSellerRequestAdmissionBillingEntityRegistrationNumber: TypeAlias = str
-
-SaveSellerRequestAdmissionBillingEntityTaxId: TypeAlias = str
-
-SaveSellerRequestAdmissionBillingEntityVatId: TypeAlias = str
-
-class SaveSellerInputAdmissionDecisionAdmitBillingEntity(TypedDict):
-    legal_name: SaveSellerRequestAdmissionBillingEntityLegalName
-    '\n    Legal name of the invoiced entity.\n    '
-    vat_id: NotRequired[SaveSellerRequestAdmissionBillingEntityVatId]
-    '\n    VAT id of the invoiced entity.\n    '
-    tax_id: NotRequired[SaveSellerRequestAdmissionBillingEntityTaxId]
-    '\n    Tax id of the invoiced entity.\n    '
-    registration_number: NotRequired[SaveSellerRequestAdmissionBillingEntityRegistrationNumber]
-    '\n    Company registration number of the invoiced entity.\n    '
-
-class SaveSellerInputAdmissionDecisionAdmit(TypedDict):
-    intakeId: str
-    '\n    Pending buyer-account intake ID from get(account_relationship).\n    '
-    expectedVersion: int
-    '\n    Current intake version from get(account_relationship).\n    '
-    decision: Literal["admit"]
-    '\n    Record admission for this pending buyer-account intake.\n    '
-    billing: NotRequired[Literal["agent", "operator"]]
-    '\n    Who is invoiced. Omit to accept what the buyer asked for. operator only if the buyer asked for it.\n    '
-    billing_entity: NotRequired[SaveSellerInputAdmissionDecisionAdmitBillingEntity]
-    '\n    Needs billing operator. Omit to use the entity the buyer named.\n    '
-    message: NotRequired[str]
-    '\n    Optional note recorded with this admission decision.\n    '
-
-SaveSellerRequestChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-SaveSellerRequestCountriesItem: TypeAlias = str
-
-SaveSellerRequestDefaultCurrency: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR", "TRY"]
-
-SaveSellerRequestListingChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-SaveSellerRequestListingCountriesItem: TypeAlias = str
-
-SaveSellerRequestListingPrivacyUrl: TypeAlias = str
-
-SaveSellerRequestListingSupportUrl: TypeAlias = str
-
-SaveSellerRequestListingTermsUrl: TypeAlias = str
-
-SaveSellerRequestListingWebsite: TypeAlias = str
-
-class SaveSellerRequestListing(TypedDict):
-    description: NotRequired[str | None]
-    '\n    Short listing description, or null to clear.\n    '
-    channels: NotRequired[list[SaveSellerRequestListingChannelsItem]]
-    '\n    Buyer-visible channels.\n    '
-    countries: NotRequired[list[SaveSellerRequestListingCountriesItem] | None]
-    '\n    Buyer-visible ISO countries, or null to clear.\n    '
-    acceptsAllCountries: NotRequired[bool]
-    '\n    Accept briefs from every country.\n    '
-    subtitle: NotRequired[str | None]
-    '\n    Channel-listing tagline; ChatGPT shows 30 characters.\n    '
-    website: NotRequired[SaveSellerRequestListingWebsite | None]
-    '\n    Overrides brand.json.\n    '
-    supportUrl: NotRequired[SaveSellerRequestListingSupportUrl | None]
-    '\n    Support page.\n    '
-    privacyUrl: NotRequired[SaveSellerRequestListingPrivacyUrl | None]
-    '\n    Privacy policy.\n    '
-    termsUrl: NotRequired[SaveSellerRequestListingTermsUrl | None]
-    '\n    Terms of service.\n    '
-
-SaveSellerRequestMediaKitChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
-
-SaveSellerRequestMediaKitCountriesItem: TypeAlias = str
-
-SaveSellerRequestMediaKitPrivacyUrl: TypeAlias = str
-
-SaveSellerRequestMediaKitSupportUrl: TypeAlias = str
-
-SaveSellerRequestMediaKitTermsUrl: TypeAlias = str
-
-SaveSellerRequestMediaKitWebsite: TypeAlias = str
-
-class SaveSellerRequestMediaKit(TypedDict):
-    description: NotRequired[str | None]
-    '\n    Short listing description, or null to clear.\n    '
-    channels: NotRequired[list[SaveSellerRequestMediaKitChannelsItem]]
-    '\n    Buyer-visible channels.\n    '
-    countries: NotRequired[list[SaveSellerRequestMediaKitCountriesItem] | None]
-    '\n    Buyer-visible ISO countries, or null to clear.\n    '
-    acceptsAllCountries: NotRequired[bool]
-    '\n    Accept briefs from every country.\n    '
-    subtitle: NotRequired[str | None]
-    '\n    Channel-listing tagline; ChatGPT shows 30 characters.\n    '
-    website: NotRequired[SaveSellerRequestMediaKitWebsite | None]
-    '\n    Overrides brand.json.\n    '
-    supportUrl: NotRequired[SaveSellerRequestMediaKitSupportUrl | None]
-    '\n    Support page.\n    '
-    privacyUrl: NotRequired[SaveSellerRequestMediaKitPrivacyUrl | None]
-    '\n    Privacy policy.\n    '
-    termsUrl: NotRequired[SaveSellerRequestMediaKitTermsUrl | None]
-    '\n    Terms of service.\n    '
-
-SaveSellerRequestOperatorDomain: TypeAlias = str
-
-SaveSellerRequestPaymentCurrenciesItem: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR", "TRY"]
-
-SaveSellerRequestReadyToInvoiceBillingEntityLegalName: TypeAlias = str
-
-SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber: TypeAlias = str
-
-SaveSellerRequestReadyToInvoiceBillingEntityTaxId: TypeAlias = str
-
-SaveSellerRequestReadyToInvoiceBillingEntityVatId: TypeAlias = str
-
-class SaveSellerInputReadyToInvoiceActionAssertBillingEntity(TypedDict):
-    legal_name: SaveSellerRequestReadyToInvoiceBillingEntityLegalName
-    '\n    Legal name of the invoiced entity.\n    '
-    vat_id: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityVatId]
-    '\n    VAT id, if the gate shows one.\n    '
-    tax_id: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityTaxId]
-    '\n    Tax id, if the gate shows one.\n    '
-    registration_number: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber]
-    '\n    Company registration number, if the gate shows one.\n    '
-
-class SaveSellerInputReadyToInvoiceActionAssert(TypedDict):
-    action: Literal["assert"]
-    '\n    Assert that the billing party is billable, for one relationship or for an operator.\n    '
-    relationshipId: NotRequired[str]
-    '\n    From get(account_relationship). Send this or operator, not both.\n    '
-    operator: NotRequired[str]
-    '\n    Operator domain. Covers that operator\'s verified brands billed to it at this billing_entity. Needs billing operator.\n    '
-    operator_unit: NotRequired[SaveSellerInputReadyToInvoiceActionAssertOperatorUnit]
-    '\n    AdCP operator unit. Covers only that unit; without it, only brands with no unit.\n    '
-    billing: Literal["operator", "advertiser"]
-    '\n    Who you invoice: operator or advertiser.\n    '
-    billing_entity: SaveSellerInputReadyToInvoiceActionAssertBillingEntity
-    '\n    The legal entity invoiced. Repeat the gate billing_entity exactly, including every identifier it shows.\n    '
-    authority: Literal["crm", "erp", "finance_staff", "external_workflow"]
-    '\n    Where the confirmation comes from.\n    '
-    evidence: NotRequired[SaveSellerInputReadyToInvoiceActionAssertEvidence]
-    '\n    A short reference or note; never a document.\n    '
-    validUntil: NotRequired[str]
-    '\n    When the assertion stops counting; in the future.\n    '
-
-SaveSellerRequestResolveBrand: TypeAlias = str
-
-SaveSellerRequestSellerProposalAgentInputAnswering: TypeAlias = str
-
-SaveSellerRequestSellerProposalAgentInputShadow: TypeAlias = str
-
-class SaveSellerRequestSellerProposalAgentInput(TypedDict):
-    answering: SaveSellerRequestSellerProposalAgentInputAnswering
-    '\n    Who answers your buyers: prime (default) or own.\n    '
-    shadow: SaveSellerRequestSellerProposalAgentInputShadow | None
-    '\n    Also gets each request; proposals are recorded, never shown. null for none.\n    '
-    ownAgentId: str | None
-    '\n    Your proposal agent when own is used, else null.\n    '
-    expectedUpdatedAt: str | None
-    '\n    proposalAgent.updatedAt as read; null if never saved.\n    '
-
-SaveSellerRequestSourceDecisionExpectedVersion: TypeAlias = int
-
-SaveSellerRequestSourceDecisionInventorySourceKey: TypeAlias = str
-
-SaveSellerRequestSourceDecisionRelationshipId: TypeAlias = str
-
-class SaveSellerInputSourceDecisionDecisionBound(TypedDict):
-    relationshipId: SaveSellerRequestSourceDecisionRelationshipId
-    inventorySourceKey: SaveSellerRequestSourceDecisionInventorySourceKey
-    expectedVersion: SaveSellerRequestSourceDecisionExpectedVersion
-    decision: Literal["bound"]
-    '\n    Map an account.\n    '
-    bindingMode: NotRequired[Literal["dedicated", "shared_default", "operator_shared"]]
-    '\n    dedicated (the default) maps sourceExternalAccountId. shared_default binds the source default account instead and takes no account id; see the source interchangeDefault. operator_shared maps it as the operator\'s shared account.\n    '
-    sourceExternalAccountId: NotRequired[str]
-    '\n    Source account to map, usually a candidate. Required unless bindingMode is shared_default.\n    '
-
-class SaveSellerInputSourceDecisionDecisionNotRequired(TypedDict):
-    relationshipId: SaveSellerRequestSourceDecisionRelationshipId
-    inventorySourceKey: SaveSellerRequestSourceDecisionInventorySourceKey
-    expectedVersion: SaveSellerRequestSourceDecisionExpectedVersion
-    decision: Literal["not_required"]
-    '\n    No account needed.\n    '
-
-class SaveSellerInputSourceDecisionDecisionRequestAgain(TypedDict):
-    relationshipId: SaveSellerRequestSourceDecisionRelationshipId
-    inventorySourceKey: SaveSellerRequestSourceDecisionInventorySourceKey
-    expectedVersion: SaveSellerRequestSourceDecisionExpectedVersion
-    decision: Literal["request_again"]
-    '\n    Send the refused request again.\n    '
-
-class SaveSellerInput(TypedDict):
-    resolveBrand: NotRequired[SaveSellerRequestResolveBrand]
-    '\n    Look up public brand.json without saving. Send as the only field.\n    '
-    identityContract: NotRequired[Literal["confirmed-v1"]]
-    '\n    Opt in to identity preview and confirmation. Guide: /v3/identity-setup.\n    '
-    preview: NotRequired[bool]
-    '\n    Preview an operator-domain or Distribution hostname change.\n    '
-    confirmationToken: NotRequired[str]
-    '\n    Token from the identity or hostname preview, sent after the human confirms.\n    '
-    materialCandidate: NotRequired[SaveSellerInputMaterialCandidate]
-    '\n    Exact get(material) provenance; include only to confirm that candidate.\n    '
-    operatorDomain: NotRequired[SaveSellerRequestOperatorDomain]
-    '\n    Canonical brand domain. A change can clear prior identity fields only with explicit confirmation.\n    '
-    confirmOperatorDomainProfileReset: NotRequired[bool]
-    '\n    Allow a changed brand domain to clear identity fields curated for the previous operator.\n    '
-    configuredCapabilities: NotRequired[SaveSellerInputConfiguredCapabilities]
-    '\n    Flags to patch; any omitted flag stays unchanged.\n    '
-    setupIntent: NotRequired[Literal["third_party_connect", "sell_through_scope3"]]
-    '\n    Records selling intent. Composition derives from Source product paths and access.\n    '
-    apostraParticipation: NotRequired[Literal["PARTICIPATING", "OPTED_OUT"]]
-    '\n    Whether the Seller takes part in being bought through Apostra after review by Apostra, or has opted out of it. This is not the Listed on Apostra discovery setting, and participating never grants eligibility to transact.\n    '
-    marketplaceParticipation: NotRequired[Literal["PUBLISHED", "OPTED_OUT"]]
-    '\n    Deprecated: use apostraParticipation. PUBLISHED means PARTICIPATING and OPTED_OUT means OPTED_OUT.\n    '
-    demandContact: NotRequired[SaveSellerInputDemandContactValue | None]
-    '\n    Demand contact, or null to clear it.\n    '
-    description: NotRequired[str | None]
-    '\n    Short listing description, or null to clear it.\n    '
-    channels: NotRequired[list[SaveSellerRequestChannelsItem]]
-    '\n    Buyer-visible channels.\n    '
-    countries: NotRequired[list[SaveSellerRequestCountriesItem] | None]
-    '\n    Buyer-visible ISO countries, or null to clear; saving confirms these markets.\n    '
-    acceptsAllCountries: NotRequired[bool]
-    '\n    Explicitly accept briefs from every country.\n    '
-    listing: NotRequired[SaveSellerRequestListing]
-    '\n    Canonical grouped Listing write; alternative to the flat fields below.\n    '
-    mediaKit: NotRequired[SaveSellerRequestMediaKit]
-    '\n    Deprecated alias for `listing`.\n    '
-    defaultCurrency: NotRequired[SaveSellerRequestDefaultCurrency]
-    '\n    Primary seller-confirmed settlement currency.\n    '
-    paymentCurrencies: NotRequired[list[SaveSellerRequestPaymentCurrenciesItem]]
-    '\n    Currencies the Seller Account accepts for settlement; include the primary currency.\n    '
-    confirmCurrencyCatalogImpact: NotRequired[bool]
-    '\n    Allow a settlement-currency change even when it hides currently buyer-visible fixed prices.\n    '
-    distribution: NotRequired[SaveSellerInputDistribution]
-    '\n    Admin-only. One Distribution change per call, sent alone.\n    '
-    admission: NotRequired[SaveSellerInputAdmissionDecisionAdmit | SaveSellerInputAdmissionDecisionDecline | SaveSellerInputAdmissionDecisionReopen]
-    '\n    Seller-only pending buyer relationship decision; read its intake version immediately before saving.\n    '
-    sourceDecision: NotRequired[SaveSellerInputSourceDecisionDecisionBound | SaveSellerInputSourceDecisionDecisionNotRequired | SaveSellerInputSourceDecisionDecisionRequestAgain]
-    '\n    Which account serves an admitted buyer on one source, or send a refused source\'s account request again (see get(account_relationship) sources). Send alone.\n    '
-    demo: NotRequired[SaveSellerInputDemo]
-    '\n    Demo expiry and sample sources, a rehearsal step, or a confirmed reset or delete. Send alone, one kind per call. Create is on the demo Page.\n    '
-    informationRequest: NotRequired[SaveSellerInputInformationRequestActionRequest | SaveSellerInputInformationRequestActionConfirm | SaveSellerInputInformationRequestActionWithdraw]
-    '\n    Ask a buyer for information on a pending intake, confirm it, or withdraw it (see get(account_relationship) case). Send alone.\n    '
-    readyToInvoice: NotRequired[SaveSellerInputReadyToInvoiceActionAssert | SaveSellerInputReadyToInvoiceActionRevoke]
-    '\n    Assert or revoke that a direct-billed buyer is billable (see get(account_relationship) billingGate). Send alone.\n    '
-    isPaused: NotRequired[bool]
-    '\n    Hold (true) or resume (false) new business: buyers stop discovering the Seller and buying; existing delivery continues. Send alone.\n    '
-    expectedIsPaused: NotRequired[bool]
-    '\n    With isPaused: the hold you last read; a changed hold returns CONFLICT.\n    '
-    sellingMode: NotRequired[Literal["listing", "storefront"]]
-    '\n    Change the account type in place. Direct administrator only. `listing` is refused while Storefront work runs and closes Enhanced Reporting. Send alone.\n    '
-    proposalAgent: NotRequired[SaveSellerRequestSellerProposalAgentInput]
-    '\n    Choose the proposal agent that answers buyer requests. Direct administrator only. Send alone.\n    '
-    useCases: NotRequired[list[SaveSellerInputUseCasesItem]]
-    '\n    Send useCases in its own call; offered is derived and cannot be set; null clears.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveSellerSuccessSaveSellerSuccessAdmissionRecorded(TypedDict):
-    outcome: Literal["admission_recorded"]
-    action: Literal["admission_recorded"]
-    intakeId: str
-    decision: Literal["admit"]
-
-class SaveSellerSuccessSaveSellerSuccessApprovalRequiredApproval(TypedDict):
-    id: str
-    kind: str
-    state: str
-    url: str
-    expiresAt: str
-
-class SaveSellerSuccessSaveSellerSuccessApprovalRequired(TypedDict):
-    outcome: Literal["approval_required"]
-    action: Literal["approval_required"]
-    message: str
-    approval: SaveSellerSuccessSaveSellerSuccessApprovalRequiredApproval
-    idempotencyKey: NotRequired[str]
-
-SaveSellerSuccessSaveSellerSuccessBrandResolvedBrand: TypeAlias = dict[str, JsonValue]
-
-class SaveSellerSuccessSaveSellerSuccessBrandResolved(TypedDict):
-    outcome: Literal["brand_resolved"]
-    action: Literal["brand_resolved"]
-    brand: SaveSellerSuccessSaveSellerSuccessBrandResolvedBrand
-
-class SaveSellerSuccessSaveSellerSuccessDeclineRecorded(TypedDict):
-    outcome: Literal["decline_recorded"]
-    action: Literal["decline_recorded"]
-    intakeId: str
-    decision: Literal["decline"]
-
-class SaveSellerSuccessSaveSellerSuccessDemoDeletedDemoAccountValue(TypedDict):
-    outcome: str
-
-class SaveSellerSuccessSaveSellerSuccessDemoDeleted(TypedDict):
-    outcome: Literal["demo_deleted"]
-    action: Literal["demo_deleted"]
-    deleted: Literal[True]
-    demoAccount: SaveSellerSuccessSaveSellerSuccessDemoDeletedDemoAccountValue | None
-
-class SaveSellerSuccessSaveSellerSuccessInformationConfirmed(TypedDict):
-    outcome: Literal["information_confirmed"]
-    action: Literal["information_confirmed"]
-    requestId: str
-
-class SaveSellerSuccessSaveSellerSuccessInformationRequestedSetup(TypedDict):
-    message: str
-    url: NotRequired[str]
-    expires_at: str
-
-class SaveSellerSuccessSaveSellerSuccessInformationRequested(TypedDict):
-    outcome: Literal["information_requested"]
-    action: Literal["information_requested"]
-    intakeId: str
-    requestId: str | None
-    setup: SaveSellerSuccessSaveSellerSuccessInformationRequestedSetup
-    launchUrl: str | None
-
-class SaveSellerSuccessSaveSellerSuccessInformationWithdrawn(TypedDict):
-    outcome: Literal["information_withdrawn"]
-    action: Literal["information_withdrawn"]
-    requestId: str
-
-SaveSellerSuccessSaveSellerSuccessPreviewAfter: TypeAlias = dict[str, JsonValue]
-
-SaveSellerSuccessSaveSellerSuccessPreviewBefore: TypeAlias = dict[str, JsonValue]
-
-class SaveSellerSuccessSaveSellerSuccessPreview(TypedDict):
-    outcome: Literal["preview"]
-    action: Literal["preview"]
-    identityContract: Literal["confirmed-v1"]
-    requiresConfirmation: bool
-    confirmationToken: str
-    before: SaveSellerSuccessSaveSellerSuccessPreviewBefore
-    after: SaveSellerSuccessSaveSellerSuccessPreviewAfter
-    docs: str
-
-SaveSellerSuccessSaveSellerSuccessProposalAgentAction: TypeAlias = Literal["proposal_agent_saved", "proposal_agent_unchanged"]
-
-SaveSellerSuccessSaveSellerSuccessProposalAgentOutcome: TypeAlias = Literal["proposal_agent_saved", "proposal_agent_unchanged"]
-
-class SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgentOwnAgentValue(TypedDict):
-    id: str
-    name: str
-    endpointHost: str | None
-    state: Literal["verified", "unverified", "archived"]
-
-class SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgent(TypedDict):
-    answering: Literal["prime", "own"]
-    shadow: Literal["prime", "own"] | None
-    ownAgent: SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgentOwnAgentValue | None
-    updatedAt: str | None
-    updatedBy: str | None
-
-class SaveSellerSuccessSaveSellerSuccessProposalAgent(TypedDict):
-    outcome: SaveSellerSuccessSaveSellerSuccessProposalAgentOutcome
-    action: SaveSellerSuccessSaveSellerSuccessProposalAgentAction
-    proposalAgent: SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgent
-
-class SaveSellerSuccessSaveSellerSuccessReadbackUnavailable(TypedDict):
-    outcome: Literal["readback_unavailable"]
-    action: Literal["updated"]
-    warning: Literal["updated_but_readback_unavailable"]
-    readback: Literal["unavailable"]
-
-class SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAssertedOperatorUnit(TypedDict):
-    id: str
-
-class SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAsserted(TypedDict):
-    outcome: Literal["ready_to_invoice_asserted"]
-    action: Literal["ready_to_invoice_asserted"]
-    relationshipId: NotRequired[str]
-    operator: NotRequired[str]
-    operator_unit: NotRequired[SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAssertedOperatorUnit]
-    assertionId: str | None
-    billing: Literal["operator", "advertiser"]
-
-class SaveSellerSuccessSaveSellerSuccessReadyToInvoiceRevoked(TypedDict):
-    outcome: Literal["ready_to_invoice_revoked"]
-    action: Literal["ready_to_invoice_revoked"]
-    assertionId: str
-
-class SaveSellerSuccessSaveSellerSuccessReopenRecorded(TypedDict):
-    outcome: Literal["reopen_recorded"]
-    action: Literal["reopen_recorded"]
-    intakeId: str
-    decision: Literal["reopen"]
-
-class SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingModeActivitiesItem(TypedDict):
-    activityCode: str
-    name: str
-    ius: float
-    unit: str
-
-class SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingMode(TypedDict):
-    current: Literal["listing", "storefront"]
-    previous: Literal["listing", "storefront"]
-    closedEnhancedReportingAccounts: int
-    activitiesBecome: Literal["billable", "free"]
-    activities: list[SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingModeActivitiesItem]
-
-class SaveSellerSuccessSaveSellerSuccessSellingModeChanged(TypedDict):
-    outcome: Literal["selling_mode_changed"]
-    action: Literal["selling_mode_changed"]
-    sellingMode: SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingMode
-
-class SaveSellerSuccessSaveSellerSuccessSellingModeUnchanged(TypedDict):
-    outcome: Literal["selling_mode_unchanged"]
-    action: Literal["selling_mode_unchanged"]
-    sellingMode: Literal["listing", "storefront"]
-
-class SaveSellerSuccessSaveSellerSuccessSourceDecisionRecorded(TypedDict):
-    outcome: Literal["source_decision_recorded"]
-    action: Literal["source_decision_recorded"]
-    relationshipId: str
-    inventorySourceKey: str
-    decision: Literal["bound", "not_required"]
-    bindingMode: NotRequired[Literal["dedicated", "shared_default", "operator_shared"]]
-    sourceExternalAccountId: str | None
-    version: int | None
-    operatorBrandsBound: NotRequired[int]
-
-class SaveSellerSuccessSaveSellerSuccessSourceRequestQueued(TypedDict):
-    outcome: Literal["source_request_queued"]
-    action: Literal["source_request_queued"]
-    relationshipId: str
-    inventorySourceKey: str
-    decision: Literal["request_again"]
-    state: Literal["queued"]
-
-SaveSellerSuccessSaveSellerSuccessUnchangedObject: TypeAlias = dict[str, JsonValue]
-
-class SaveSellerSuccessSaveSellerSuccessUnchanged(TypedDict):
-    outcome: Literal["unchanged"]
-    action: Literal["unchanged"]
-    object: SaveSellerSuccessSaveSellerSuccessUnchangedObject
-
-SaveSellerSuccessSaveSellerSuccessUpdatedObject: TypeAlias = dict[str, JsonValue]
-
-class SaveSellerSuccessSaveSellerSuccessUpdated(TypedDict):
-    outcome: Literal["updated"]
-    action: Literal["updated"]
-    object: SaveSellerSuccessSaveSellerSuccessUpdatedObject
-
-class SaveSellerSuccessSaveSellerSuccessUseCasesSavedResultsItem(TypedDict):
-    useCaseId: str
-    changed: bool
-
-class SaveSellerSuccessSaveSellerSuccessUseCasesSaved(TypedDict):
-    outcome: Literal["use_cases_saved"]
-    action: Literal["use_cases_saved"]
-    results: list[SaveSellerSuccessSaveSellerSuccessUseCasesSavedResultsItem]
-
-SaveSellerSuccessSellerSaveCandidateReplayedMaterialReceipt: TypeAlias = dict[str, JsonValue]
-
-class SaveSellerSuccessSellerSaveCandidateReplayed(TypedDict):
-    outcome: Literal["candidate_replayed"]
-    action: Literal["unchanged"]
-    idempotentReplay: Literal[True]
-    materialReceipt: SaveSellerSuccessSellerSaveCandidateReplayedMaterialReceipt
-
-SaveSellerSuccessSellerSaveReplayedMaterialReceipt: TypeAlias = dict[str, JsonValue]
-
-class SaveSellerSuccessSellerSaveReplayed(TypedDict):
-    outcome: Literal["save_replayed"]
-    action: Literal["unchanged"]
-    destinationSaveReplayed: Literal[False]
-    materialReceipt: SaveSellerSuccessSellerSaveReplayedMaterialReceipt
-
-SaveSellerResult: TypeAlias = "SaveSellerSuccessSaveSellerSuccessUseCasesSaved | SaveSellerSuccessSaveSellerSuccessBrandResolved | SaveSellerSuccessSaveSellerSuccessAdmissionRecorded | SaveSellerSuccessSaveSellerSuccessDeclineRecorded | SaveSellerSuccessSaveSellerSuccessReopenRecorded | SaveSellerSuccessSaveSellerSuccessSourceDecisionRecorded | SaveSellerSuccessSaveSellerSuccessSourceRequestQueued | SaveSellerSuccessSaveSellerSuccessInformationRequested | SaveSellerSuccessSaveSellerSuccessInformationConfirmed | SaveSellerSuccessSaveSellerSuccessInformationWithdrawn | SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAsserted | SaveSellerSuccessSaveSellerSuccessReadyToInvoiceRevoked | SaveSellerSuccessSaveSellerSuccessSellingModeChanged | SaveSellerSuccessSaveSellerSuccessSellingModeUnchanged | SaveSellerSuccessSaveSellerSuccessApprovalRequired | SaveSellerSuccessSaveSellerSuccessProposalAgent | SaveSellerSuccessSaveSellerSuccessPreview | SaveSellerSuccessSaveSellerSuccessDemoDeleted | SaveSellerSuccessSaveSellerSuccessUpdated | SaveSellerSuccessSaveSellerSuccessUnchanged | SaveSellerSuccessSaveSellerSuccessReadbackUnavailable | SaveSellerSuccessSellerSaveCandidateReplayed | SaveSellerSuccessSellerSaveReplayed"

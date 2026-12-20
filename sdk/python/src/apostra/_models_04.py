@@ -6,6 +6,471 @@ from ._models_03 import (
     JsonValue,
 )
 
+class SaveAgentInputAccessAdvertisersItem(TypedDict):
+    advertiserId: str
+    '\n    Advertiser ID receiving this exact role.\n    '
+    role: Literal["READ", "READ_WRITE"]
+    '\n    READ or READ_WRITE access for this advertiser.\n    '
+
+class SaveAgentInputAccess(TypedDict):
+    expectedAccessRevision: int
+    '\n    Access revision returned by the most recent read.\n    '
+    advertisers: list[SaveAgentInputAccessAdvertisersItem]
+    '\n    Complete replacement list of advertiser grants.\n    '
+
+class SaveAgentInputOperatorKindEXISTING(TypedDict):
+    kind: Literal["EXISTING"]
+    '\n    Reuse a claimed provider operator.\n    '
+    operatorUid: str
+    '\n    Claimed provider operator ID to reuse.\n    '
+
+class SaveAgentInputOperatorKindNEW(TypedDict):
+    kind: Literal["NEW"]
+    '\n    Create a provider operator.\n    '
+    displayName: str
+    '\n    Name for the new provider operator.\n    '
+
+class SaveAgentInput(TypedDict):
+    agentId: NotRequired[str]
+    '\n    Agent ID. Seller: the Sales Agent to confirm. Developer: omit it to register an Agent, or send it to update that owned Agent.\n    '
+    sourceId: NotRequired[str]
+    '\n    Seller Source ID.\n    '
+    productMode: NotRequired[Literal["WHOLESALE", "COMPOSING", "BOTH"]]
+    '\n    Product mode.\n    '
+    reason: NotRequired[str]
+    '\n    Reason for change.\n    '
+    kind: NotRequired[Literal["sales", "creative", "proposal"]]
+    '\n    Agent kind to register: sales, creative or proposal.\n    '
+    displayName: NotRequired[str]
+    '\n    Agent name.\n    '
+    certificationRequested: NotRequired[bool]
+    '\n    Allow certification buys.\n    '
+    isArchived: NotRequired[bool]
+    '\n    Archive or restore.\n    '
+    runCreativeConformance: NotRequired[Literal[True]]
+    '\n    Run creative conformance.\n    '
+    claim: NotRequired[Literal[True]]
+    '\n    Claim a mapped Agent.\n    '
+    access: NotRequired[SaveAgentInputAccess]
+    '\n    Buyer agent: the complete list of advertisers it may reach, each READ or READ_WRITE. Send the accessRevision from the last read.\n    '
+    lifecycleState: NotRequired[Literal["active", "suspended", "retired"]]
+    '\n    Buyer agent: active resumes, suspended pauses, retired is permanent. Send expectedLifecycleState with it.\n    '
+    expectedLifecycleState: NotRequired[Literal["active", "suspended"]]
+    '\n    Buyer agent: the state this change expects it to be in now.\n    '
+    confirmationText: NotRequired[str]
+    '\n    Exact current display name; required to suspend or retire.\n    '
+    credentialHandoff: NotRequired[Literal[True]]
+    '\n    Buyer agent: true prepares a credential for a person to create on the agent’s page in the web app, where the secret is shown once. It returns a link. Send it alone.\n    '
+    retireCredentialRef: NotRequired[str]
+    '\n    Buyer agent: the credentialRef to retire, from the agent’s credentials. Send it alone.\n    '
+    operator: NotRequired[SaveAgentInputOperatorKindEXISTING | SaveAgentInputOperatorKindNEW]
+    '\n    New Agent operator.\n    '
+    idempotencyKey: NotRequired[str]
+    '\n    Registration key.\n    '
+    agentUrl: NotRequired[str]
+    '\n    Agent https URL.\n    '
+    dryRun: NotRequired[bool]
+    '\n    Read agentUrl and save nothing.\n    '
+    salesMode: NotRequired[Literal["WHOLESALE", "COMPOSING", "BOTH"]]
+    '\n    Sales Agent mode.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAgentRecordInput(TypedDict):
+    recordId: NotRequired[str]
+    '\n    Record to correct, forget or restore. Omit only to save a new memory.\n    '
+    expectedRevision: NotRequired[int]
+    '\n    revision from the last read. Required with recordId; a stale one is refused.\n    '
+    isArchived: NotRequired[bool]
+    '\n    true forgets the record (it is kept and can be restored); false restores it. Send alone with recordId and expectedRevision.\n    '
+    scope: NotRequired[Literal["account", "advertiser", "project", "person"]]
+    '\n    Whose memory a new record joins: account, advertiser, Project, or the person the turn runs for.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The advertiser of a new advertiser record: the one the turn is for.\n    '
+    projectId: NotRequired[str]
+    '\n    The Project of a new Project record: the one the turn is for.\n    '
+    campaignId: NotRequired[str]
+    '\n    One of that advertiser’s campaigns a new advertiser record concerns.\n    '
+    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
+    '\n    fact (true until replaced), event (happened at a time), instruction (how a person wants the agent to work), or file: the one memory page of the account or of an advertiser (the goal, what was learned, how work is done there, what was tried), with no topic. Save the whole page again to change it; never put one person’s own memory in it.\n    '
+    topic: NotRequired[str]
+    '\n    Short key a new fact or instruction is about, such as cpm-ceiling. A newer record on the same topic replaces the older one.\n    '
+    occurredAt: NotRequired[str]
+    '\n    When a new event happened. Events only.\n    '
+    text: NotRequired[str]
+    '\n    The memory in words, at most 1,000 characters (a file 4,000). Required for a new record.\n    '
+    content: NotRequired[dict[str, JsonValue] | None]
+    '\n    Structured detail as one JSON object of at most 256 KB, such as measurement rows. null clears it on a correction.\n    '
+    materialIds: NotRequired[list[str]]
+    '\n    Library materials the record cites, at most 20. Citing grants no access.\n    '
+    reason: NotRequired[str]
+    '\n    Why the agent saved a new record.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAgentRecordSuccessAgentRecord(TypedDict):
+    id: str
+    scope: Literal["account", "advertiser", "project", "person"]
+    advertiserId: str | None
+    projectId: str | None
+    campaignId: str | None
+    userId: str | None
+    recordType: Literal["fact", "event", "instruction", "file"]
+    topic: str | None
+    occurredAt: str | None
+    text: str
+    content: NotRequired[JsonValue]
+    materialIds: list[str]
+    revision: int
+    isArchived: bool
+    supersedesRecordId: str | None
+    supersededByRecordId: str | None
+    unattended: bool
+    askedByUserId: str | None
+    writtenByAgentId: str | None
+    lastEditedByUserId: str | None
+    sourceAdvertiserIds: list[str]
+    createdAt: str
+    updatedAt: str
+
+SaveAgentRecordSuccessSaveAgentRecordAction: TypeAlias = Literal["created", "unchanged", "archived_by_person", "revised", "archived", "restored"]
+
+class SaveAgentRecordResult(TypedDict):
+    action: SaveAgentRecordSuccessSaveAgentRecordAction
+    agentRecord: SaveAgentRecordSuccessAgentRecord
+
+SaveAgentRequestSaveAgentDeveloperCreateInput: TypeAlias = SaveAgentInput
+
+SaveAgentRequestSaveAgentDeveloperCreateInputOperatorKindEXISTING: TypeAlias = SaveAgentInputOperatorKindEXISTING
+
+SaveAgentRequestSaveAgentDeveloperCreateInputOperatorKindNEW: TypeAlias = SaveAgentInputOperatorKindNEW
+
+SaveAgentRequestSaveAgentDeveloperUpdateInput: TypeAlias = SaveAgentInput
+
+SaveAgentRequestSaveAgentSellerSaveInput: TypeAlias = SaveAgentInput
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectConnection(TypedDict):
+    state: Literal["connected"]
+    revision: str | None
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectNotReadYetValue(TypedDict):
+    reason: Literal["authentication_required"]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectReadingValue(TypedDict):
+    agentUrl: str | None
+    transport: Literal["mcp"] | None
+    protocols: list[str]
+    adcpVersions: list[str]
+    buyingModes: list[str]
+    alsoDeclares: list[str]
+    brandJsonUrl: str | None
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTestStart(TypedDict):
+    taskCall: str
+    assistantCall: str
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTest(TypedDict):
+    profile: Literal["endpoint-brief", "creative-conformance"]
+    state: Literal["passed", "failed", "timed_out", "not_started"]
+    reason: NotRequired[Literal["rate_limited", "unavailable"]]
+    finding: NotRequired[str]
+    start: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTestStart]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem(TypedDict):
+    agentId: str
+    displayName: str
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim(TypedDict):
+    operatorName: str
+    alreadyClaimed: bool
+    agentCount: int
+    agents: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaimAgentsItem]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem(TypedDict):
+    id: str
+    title: str
+    error: str | None
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance(TypedDict):
+    runId: str
+    outcome: Literal["passed", "failed"]
+    stepsRun: int
+    failedSteps: list[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformanceFailedStepsItem]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectCredentialHandoff(TypedDict):
+    reference: str
+    principalId: str
+    expiresAt: str
+    verificationState: Literal["pending", "issuing", "credential_active", "invalidated", "expired", "reconciliation_required"]
+    ceremonyPath: str
+
+class SaveAgentResultKindAgentWithObjectProductModeAndObjectScopeObject(TypedDict):
+    agentId: str
+    productMode: Literal["WHOLESALE", "COMPOSING", "BOTH"]
+    scope: Literal["agent", "seller_binding"]
+    bindingId: NotRequired[str]
+
+class SaveAgentResultKindAgentWithObjectProductModeAndObjectScope(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["seller_saved"]
+    object: SaveAgentResultKindAgentWithObjectProductModeAndObjectScopeObject
+
+class SaveAgentResultKindBuyerAgentObject(TypedDict):
+    principalId: str
+    displayName: str
+    lifecycleState: Literal["active"]
+
+class SaveAgentResultKindBuyerAgent(TypedDict):
+    kind: Literal["buyer_agent"]
+    outcome: Literal["developer_created"]
+    object: SaveAgentResultKindBuyerAgentObject
+
+class SaveAgentSuccessBuyerAgentAdvertiserDelegatedBy(TypedDict):
+    organizationName: str
+
+class SaveAgentSuccessBuyerAgentAdvertiser(TypedDict):
+    advertiserId: str
+    name: str
+    role: Literal["READ", "READ_WRITE"]
+    delegatedBy: NotRequired[SaveAgentSuccessBuyerAgentAdvertiserDelegatedBy]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectAccess(TypedDict):
+    accessRevision: int
+    advertisers: list[SaveAgentSuccessBuyerAgentAdvertiser]
+    advertiserCount: int
+    advertisersTruncated: bool
+
+class SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeApiKey(TypedDict):
+    type: Literal["api_key"]
+    serviceTokenId: str
+
+class SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeWorkosM2m(TypedDict):
+    type: Literal["workos_m2m"]
+    subject: str
+
+class SaveAgentSuccessBuyerAgentCredential(TypedDict):
+    credentialRef: str
+    credentialType: Literal["workos_m2m", "api_key", "domain_rfc9421", "runtime_token"]
+    bindingState: Literal["active", "retired"]
+    administrationHandle: SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeWorkosM2m | SaveAgentSuccessBuyerAgentCredentialAdministrationHandleTypeApiKey | None
+    boundAt: str
+    lastVerifiedAt: str
+    retiredAt: str | None
+
+SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles: TypeAlias = list[Literal["native_commit", "manifest_checksums", "canonical_digest"]]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShareRecipient(TypedDict):
+    identity: str
+    cloud: NotRequired[Literal["aws", "azure", "gcp"]]
+    region: NotRequired[str]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider(TypedDict):
+    domain: str
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShare(TypedDict):
+    pattern: Literal["dataset_share"]
+    destination_id: str
+    operator_id: NotRequired[str]
+    active: bool
+    provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider
+    transport: str
+    access_mode: str
+    recipient: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShareRecipient
+    accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternFileTransfer(TypedDict):
+    pattern: Literal["file_transfer"]
+    destination_id: str
+    operator_id: NotRequired[str]
+    active: bool
+    provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider
+    transport: str
+    location: str
+    accepted_formats: list[Literal["jsonl", "csv", "parquet", "avro", "orc"]]
+    accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternWarehouseMaterialization(TypedDict):
+    pattern: Literal["warehouse_materialization"]
+    destination_id: str
+    operator_id: NotRequired[str]
+    active: bool
+    provider: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationProvider
+    transport: str
+    location: str
+    accepted_verification_profiles: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationAcceptedVerificationProfiles
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemBuyerReason(TypedDict):
+    code: str
+    message: str
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemDetails(TypedDict):
+    pass
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItemDiscriminatorItem(TypedDict):
+    property_name: str
+    value: str | float | bool | None
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItem(TypedDict):
+    pointer: str
+    message: str
+    keyword: str
+    schemaPath: NotRequired[str]
+    schema_id: NotRequired[str]
+    discriminator: NotRequired[list[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItemDiscriminatorItem]]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItem(TypedDict):
+    code: str
+    message: str
+    buyer_reason: NotRequired[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemBuyerReason]
+    field: NotRequired[str]
+    suggestion: NotRequired[str]
+    retry_after: NotRequired[float]
+    issues: NotRequired[list[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemIssuesItem]]
+    details: NotRequired[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItemDetails]
+    recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
+    mutation_outcome: NotRequired[str]
+    source: NotRequired[Literal["producer", "sdk"]]
+    sdk_id: NotRequired[str]
+
+class SaveAgentSuccessBuyerAgentNotificationDestinationSetup(TypedDict):
+    action: Literal["grant_access", "accept_share", "prove_control", "contact_support"]
+    setup_url: NotRequired[str]
+    expires_at: NotRequired[str]
+
+class SaveAgentSuccessBuyerAgentNotificationDestination(TypedDict):
+    destination_id: str
+    destination_ref: str
+    prior_destination_refs: NotRequired[list[str]]
+    state: Literal["validating", "ready", "action_required", "inactive", "rejected"]
+    configuration: SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternFileTransfer | SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternWarehouseMaterialization | SaveAgentSuccessBuyerAgentNotificationDestinationConfigurationPatternDatasetShare
+    setup: NotRequired[SaveAgentSuccessBuyerAgentNotificationDestinationSetup]
+    issues: NotRequired[list[SaveAgentSuccessBuyerAgentNotificationDestinationIssuesItem]]
+    storefront_id: int
+
+class SaveAgentSuccessBuyerAgentNotificationSubscription(TypedDict):
+    subscriber_id: str
+    url: str
+    event_types: list[Literal["scheduled", "final", "delayed", "adjusted", "window_update", "impairment", "creative.status_changed", "creative.assignment_changed", "indicators.changed", "creative.purged", "creative.staged_update_changed", "account.status_changed", "account.change_recorded", "product.created", "product.updated", "product.priced", "product.removed", "signal.created", "signal.updated", "signal.priced", "signal.removed", "wholesale_feed.bulk_change", "collection_card.updated", "collection_card.removed", "collection_catalog.bulk_change", "capabilities.changed", "reporting.delivery_ready", "reporting.status_changed", "reporting.ledger_changed", "principal.changed", "proposal.created", "account_request.changed", "proposal.offered"]]
+    all_authorized_accounts: NotRequired[bool]
+    include_future_event_types: NotRequired[bool]
+    active: NotRequired[bool]
+    storefront_id: int
+    proof_state: Literal["pending", "verified", "failed", "stale"]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObjectNotificationsValue(TypedDict):
+    subscriptions: list[SaveAgentSuccessBuyerAgentNotificationSubscription]
+    subscriptionCount: int
+    subscriptionsTruncated: bool
+    destinations: list[SaveAgentSuccessBuyerAgentNotificationDestination]
+    destinationCount: int
+    destinationsTruncated: bool
+    contextsTruncated: NotRequired[bool]
+
+class SaveAgentResultKindAgentWithObjectDisplayNameObject(TypedDict):
+    agentId: str
+    displayName: str
+    certificationRequested: NotRequired[bool]
+    isArchived: NotRequired[bool]
+    direction: NotRequired[Literal["called_by_apostra", "calls_apostra"]]
+    principalId: NotRequired[str]
+    lifecycleState: NotRequired[Literal["active", "suspended", "retired"]]
+    registeredAt: NotRequired[str]
+    accountId: NotRequired[int | None]
+    hosting: NotRequired[Literal["on_demand", "always_on"] | None]
+    credentialHandoff: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCredentialHandoff]
+    credentials: NotRequired[list[SaveAgentSuccessBuyerAgentCredential]]
+    credentialCount: NotRequired[int]
+    credentialsTruncated: NotRequired[bool]
+    activeCredentialCount: NotRequired[int]
+    access: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectAccess]
+    notifications: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectNotificationsValue | None]
+    creativeConformance: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectCreativeConformance]
+    claim: NotRequired[SaveAgentResultKindAgentWithObjectDisplayNameObjectClaim]
+
+class SaveAgentResultKindAgentWithObjectDisplayName(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["developer_updated"]
+    object: SaveAgentResultKindAgentWithObjectDisplayNameObject
+
+SaveAgentSuccessObjectInferredAlternativeKindsItem: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+SaveAgentSuccessObjectInferredKind: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectInferredValue(TypedDict):
+    kind: SaveAgentSuccessObjectInferredKind | None
+    kindReason: Literal["declared_protocol", "declared_buyer_specialism", "brand_json_buying_agent"] | None
+    alternativeKinds: list[SaveAgentSuccessObjectInferredAlternativeKindsItem]
+    salesMode: Literal["WHOLESALE", "COMPOSING", "BOTH"] | None
+    salesModeProvenance: Literal["AGENT_DECLARED", "OWNER_CONFIRMED"] | None
+    displayName: str
+    displayNameSource: Literal["agent", "host", "developer"]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObject(TypedDict):
+    agentId: str
+    displayName: str
+    role: Literal["SALES", "CREATIVE", "PROPOSAL"]
+    href: str
+    created: bool
+    stage: NotRequired[Literal["built", "connected", "tested", "certified", "listed"]]
+    reading: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectReadingValue | None]
+    inferred: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectInferredValue | None]
+    connection: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectConnection]
+    test: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectTest]
+    endpointControl: NotRequired[Literal["unverified", "verified"]]
+    notReadYet: NotRequired[SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObjectNotReadYetValue | None]
+
+class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRole(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["developer_created"]
+    object: SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObject
+
+SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredAlternativeKindsItem: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredKind: TypeAlias = Literal["sales", "creative", "proposal", "buyer"]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferred(TypedDict):
+    kind: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredKind | None
+    kindReason: Literal["declared_protocol", "declared_buyer_specialism", "brand_json_buying_agent"] | None
+    alternativeKinds: list[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferredAlternativeKindsItem]
+    salesMode: Literal["WHOLESALE", "COMPOSING", "BOTH"] | None
+    salesModeProvenance: Literal["AGENT_DECLARED", "OWNER_CONFIRMED"] | None
+    displayName: str
+    displayNameSource: Literal["agent", "host", "developer"]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectNotReadYet(TypedDict):
+    reason: Literal["authentication_required"]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectReading(TypedDict):
+    agentUrl: str | None
+    transport: Literal["mcp"] | None
+    protocols: list[str]
+    adcpVersions: list[str]
+    buyingModes: list[str]
+    alsoDeclares: list[str]
+    brandJsonUrl: str | None
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectWaitingAgentsItem(TypedDict):
+    agentId: str
+    displayName: str
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObject(TypedDict):
+    reading: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectReading
+    inferred: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectInferred
+    needs: list[Literal["kind", "salesMode"]]
+    waitingAgents: list[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectWaitingAgentsItem]
+    notReadYet: NotRequired[SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObjectNotReadYet]
+
+class SaveAgentSuccessSaveAgentDeveloperPreviewedOutput(TypedDict):
+    kind: Literal["agent"]
+    outcome: Literal["developer_previewed"]
+    object: SaveAgentSuccessSaveAgentDeveloperPreviewedOutputObject
+
+SaveAgentResult: TypeAlias = "SaveAgentResultKindAgentWithObjectProductModeAndObjectScope | SaveAgentSuccessSaveAgentDeveloperPreviewedOutput | SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRole | SaveAgentResultKindBuyerAgent | SaveAgentResultKindAgentWithObjectDisplayName"
+
 class SaveAskInputKindCreate(TypedDict):
     expectedAccountId: NotRequired[int | str]
     accountId: NotRequired[int | str]
@@ -4735,529 +5200,3 @@ class SaveCampaignResultActionUpdated(TypedDict):
     action: Literal["updated"]
 
 SaveCampaignResult: TypeAlias = "SaveCampaignResultActionArchived | SaveCampaignResultActionCreatedReadbackRequired | SaveCampaignResultActionRestoredReadbackRequired | SaveCampaignResultActionCreated | SaveCampaignResultActionUpdated | SaveCampaignResultActionActivated | SaveCampaignResultActionRestored | SaveCampaignResultActionCanceled | SaveCampaignResultActionCancellationRequested | SaveCampaignResultActionPendingApproval | SaveCampaignResultActionPendingConfirmation | SaveCampaignResultActionApprovalRequired | SaveCampaignResultActionPauseRequested | SaveCampaignResultActionResumeRequested | SaveCampaignResultActionTestDesignPreview"
-
-class SaveCatalogInputFeedFieldMappingsItem(TypedDict):
-    feed_field: NotRequired[str]
-    '\n    Feed field.\n    '
-    catalog_field: NotRequired[str]
-    '\n    Item field path.\n    '
-    asset_group_id: NotRequired[str]
-    '\n    Asset pool.\n    '
-    value: NotRequired[JsonValue]
-    '\n    Static value.\n    '
-    transform: NotRequired[Literal["date", "divide", "boolean", "split"]]
-    '\n    Transform.\n    '
-    format: NotRequired[str]
-    '\n    Input date format.\n    '
-    timezone: NotRequired[str]
-    '\n    Input timezone.\n    '
-    by: NotRequired[float]
-    '\n    Divisor, above zero.\n    '
-    separator: NotRequired[str]
-    '\n    Split separator.\n    '
-    default: NotRequired[JsonValue]
-    '\n    Fallback value.\n    '
-
-class SaveCatalogInputFile(TypedDict):
-    sourceId: str
-    '\n    Connection ID from the Integrations page.\n    '
-    itemId: str
-    '\n    The provider\'s file ID in that connection.\n    '
-
-class SaveCatalogInputItemAdditionsItemAssetsItem(TypedDict):
-    assetId: str
-    '\n    Library asset ID.\n    '
-    role: NotRequired[Literal["main_image", "images_landscape", "images_vertical", "images_square", "video", "video_vertical", "video_horizontal", "finished_creative"]]
-    '\n    AdCP asset group, or finished_creative.\n    '
-
-class SaveCatalogInputItemAdditionsItem(TypedDict):
-    itemId: str
-    '\n    Catalog item key.\n    '
-    set: NotRequired[dict[str, JsonValue]]
-    '\n    Fields to add, each replacing the feed value.\n    '
-    clear: NotRequired[list[str]]
-    '\n    Added fields to stop adding.\n    '
-    assets: NotRequired[list[SaveCatalogInputItemAdditionsItemAssetsItem]]
-    '\n    All Library assets tied to the item.\n    '
-
-class SaveCatalogInput(TypedDict):
-    feedFieldMappings: NotRequired[list[SaveCatalogInputFeedFieldMappingsItem]]
-    '\n    Feed field mappings.\n    '
-    catalogId: str
-    '\n    Buyer-assigned catalog ID. Saving it again replaces this catalog.\n    '
-    advertiserId: str
-    '\n    Advertiser that owns this catalog.\n    '
-    name: NotRequired[str]
-    '\n    Name.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app"]]
-    '\n    Catalog type. Required when declaring a catalog.\n    '
-    url: NotRequired[str]
-    '\n    Public feed URL. A create/replace takes exactly one of url, items or file.\n    '
-    feedFormat: NotRequired[Literal["google_merchant_center", "facebook_catalog", "shopify", "linkedin_jobs", "tiktok_shop", "pinterest_catalog", "openai_product_feed", "custom"]]
-    '\n    Feed format.\n    '
-    updateFrequency: NotRequired[Literal["realtime", "hourly", "daily", "weekly"]]
-    '\n    Refresh cadence.\n    '
-    items: NotRequired[list[dict[str, JsonValue]]]
-    '\n    Non-empty AdCP items for the type. A create/replace takes exactly one of url, items or file.\n    '
-    file: NotRequired[SaveCatalogInputFile]
-    '\n    One CSV, JSON, XML, Excel or Google Sheets file in a Drive or SharePoint folder the account connected. A create/replace takes exactly one of url, items or file.\n    '
-    ids: NotRequired[list[str]]
-    '\n    Catalog item IDs.\n    '
-    gtins: NotRequired[list[str]]
-    '\n    Catalog item GTINs.\n    '
-    tags: NotRequired[list[str]]
-    '\n    Catalog item tags.\n    '
-    category: NotRequired[str]
-    '\n    Catalog item category.\n    '
-    query: NotRequired[str]
-    '\n    Catalog item search query.\n    '
-    conversionEvents: NotRequired[list[Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]]]
-    '\n    Conversion events.\n    '
-    contentIdType: NotRequired[Literal["sku", "gtin", "offering_id", "job_id", "hotel_id", "flight_id", "vehicle_id", "listing_id", "store_id", "program_id", "destination_id", "app_id"]]
-    '\n    Catalog item identifier.\n    '
-    itemAdditions: NotRequired[list[SaveCatalogInputItemAdditionsItem]]
-    '\n    Fields and Library assets to add to items; refreshes keep them. Send alone.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Set true to archive this catalog. Omit to create or replace its declaration.\n    '
-    isLive: NotRequired[Literal[True]]
-    '\n    Make a Draft Live. Identity only. Needs approval.\n    '
-    isDiscarded: NotRequired[Literal[True]]
-    '\n    Discard a Draft. Identity only. Needs approval.\n    '
-    idempotencyKey: NotRequired[str]
-    '\n    Unique key for this one catalog save; replays return the original result.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveCatalogResultActionApprovalRequired(TypedDict):
-    action: Literal["approval_required"]
-
-class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectFile(TypedDict):
-    sourceId: str
-    '\n    Connection ID from the Integrations page.\n    '
-    itemId: str
-    '\n    The provider\'s file ID in that connection.\n    '
-
-class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectLastChangeSummaryValue(TypedDict):
-    added: int
-    updated: int
-    unchanged: int
-    removed: int
-
-class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectTransformValue(TypedDict):
-    name: str
-    updatedAt: str
-
-class SaveCatalogSuccessCatalogRefreshProblem(TypedDict):
-    reason: Literal["file_source_needs_reconnect", "file_source_not_found", "file_not_found", "file_access_denied", "file_outside_source", "file_type_unsupported", "file_too_large", "items_invalid", "columns_missing", "feed_unreachable"]
-    '\n    What stops the refresh.\n    '
-    columns: NotRequired[list[str]]
-    '\n    Missing column names; columns_missing only.\n    '
-
-class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObject(TypedDict):
-    sourceType: Literal["inline", "url", "file"] | None
-    '\n    Where the items come from: url when url is set, file when file is set.\n    '
-    file: NotRequired[SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectFile]
-    fileName: str | None
-    '\n    The file\'s name at the last read; null for other sources.\n    '
-    lastChangeSummary: SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectLastChangeSummaryValue | None
-    '\n    Items in the latest version against the one before it.\n    '
-    transform: SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObjectTransformValue | None
-    '\n    The active transform, if any.\n    '
-    refreshProblem: SaveCatalogSuccessCatalogRefreshProblem | None
-    '\n    What stops the refresh; null if nothing does.\n    '
-
-class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeleted(TypedDict):
-    action: Literal["created", "updated", "unchanged", "deleted"]
-    object: SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeletedObject
-    replayed: bool
-
-SaveCatalogResult: TypeAlias = "SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeleted | SaveCatalogResultActionApprovalRequired"
-
-class SaveConnectionInputAuthorization(TypedDict):
-    mode: NotRequired[Literal["oauth", "bearer"]]
-    '\n    Authorization mode.\n    '
-
-class SaveConnectionInputBillingKindBillingParty(TypedDict):
-    kind: Literal["billing_party"]
-    '\n    Declare which party receives billing.\n    '
-    requestedParty: Literal["agent", "operator"]
-    '\n    Billing party.\n    '
-
-class SaveConnectionInputBillingKindDirectBilling(TypedDict):
-    kind: Literal["direct_billing"]
-    '\n    Accept direct billing.\n    '
-    directBillingAccepted: Literal[True]
-    '\n    Accept direct billing.\n    '
-
-class SaveConnectionInputFeaturePolicy(TypedDict):
-    buyEnabled: NotRequired[bool]
-    '\n    Whether this buyer account should buy through this integration.\n    '
-    eventsEnabled: NotRequired[bool]
-    '\n    Whether this integration should receive buyer event/CAPI signals.\n    '
-    feedsEnabled: NotRequired[bool]
-    '\n    Whether buyer audience and feed data should be shared with this integration.\n    '
-
-class SaveConnectionInputTarget(TypedDict):
-    kind: Literal["seller", "creative_engine"]
-    '\n    Whether the target is a seller or a creative engine.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kind seller: the seller\'s Account id. Not the seller object\'s id, which is a different number.\n    '
-    engineAccountId: NotRequired[int]
-    '\n    For kind creative_engine: the engine\'s Account id. Not the engine object\'s id, which is a different number.\n    '
-
-SaveConnectionRequestAdvertiserActivationAdvertiserId: TypeAlias = str
-
-SaveConnectionRequestAdvertiserActivationSellerAccountIdsItem: TypeAlias = int
-
-SaveConnectionRequestAdvertiserActivationSellerAccountIds: TypeAlias = "list[SaveConnectionRequestAdvertiserActivationSellerAccountIdsItem]"
-
-SaveConnectionRequestAdvertiserMappingAccountId: TypeAlias = str
-
-SaveConnectionRequestAdvertiserMappingAdvertiserId: TypeAlias = str
-
-SaveConnectionRequestAdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId: TypeAlias = str
-
-class SaveConnectionInputAdvertiserMappingCampaignSyncAssignmentsItem(TypedDict):
-    campaignId: str
-    '\n    Apostra campaign ID of a live mirrored campaign.\n    '
-    advertiserId: SaveConnectionRequestAdvertiserMappingCampaignSyncAssignmentsItemAdvertiserId | None
-    '\n    Advertiser with a live link to the account, or null to remove the assignment.\n    '
-
-class SaveConnectionInputAdvertiserMappingCampaignSync(TypedDict):
-    owner: NotRequired[bool]
-    '\n    true: this advertiser owns the account synced campaigns; they move from the current owner. false is refused.\n    '
-    claimPattern: NotRequired[str | None]
-    '\n    Claim campaign names ignoring case. Without *, matches anywhere; with *, a whole-name glob. Send null to remove.\n    '
-    namePrefix: NotRequired[str | None]
-    '\n    Text put once at the start of the name of campaigns Apostra creates for this advertiser on this ad account. Send null to remove.\n    '
-    assignments: NotRequired[list[SaveConnectionInputAdvertiserMappingCampaignSyncAssignmentsItem]]
-    '\n    Explicit campaign assignments override name patterns.\n    '
-    dryRun: NotRequired[bool]
-    '\n    Preview routing without writing; returns at most 500 campaigns and marks truncation.\n    '
-
-SaveConnectionRequestAdvertiserMappingLinkId: TypeAlias = str
-
-class SaveConnectionInputAdvertiserMapping(TypedDict):
-    accountId: NotRequired[SaveConnectionRequestAdvertiserMappingAccountId]
-    '\n    accounts[].id from get(kind:\'connection\').\n    '
-    advertiserId: SaveConnectionRequestAdvertiserMappingAdvertiserId
-    '\n    Advertiser ID.\n    '
-    state: Literal["mapped", "unmapped"]
-    '\n    Mapping state.\n    '
-    sourceId: NotRequired[str]
-    '\n    Source ID hint.\n    '
-    linkId: NotRequired[SaveConnectionRequestAdvertiserMappingLinkId]
-    '\n    Mapping link ID.\n    '
-    campaignSync: NotRequired[SaveConnectionInputAdvertiserMappingCampaignSync]
-    '\n    With state mapped: change the owner, claims or assignments for this account. Admins only; use dryRun to preview.\n    '
-
-SaveConnectionRequestBuyerAdvertiserStorefrontActivationPreferenceDecision: TypeAlias = Literal["DEFAULT", "ENABLED", "DISABLED"]
-
-class SaveConnectionInputAdvertiserActivation(TypedDict):
-    advertiserId: SaveConnectionRequestAdvertiserActivationAdvertiserId
-    '\n    Advertiser ID.\n    '
-    decision: SaveConnectionRequestBuyerAdvertiserStorefrontActivationPreferenceDecision
-    '\n    DEFAULT inherits account selection.\n    '
-    requestAccount: NotRequired[Literal[True]]
-    '\n    Deprecated compatibility field. Accepted only with decision=ENABLED; it does not request a seller account while partner-managed account requests are unavailable.\n    '
-    sellerAccountIds: NotRequired[SaveConnectionRequestAdvertiserActivationSellerAccountIds]
-    '\n    Up to 100 sellers by Account id, instead of sellerAccountId. Each is answered alone.\n    '
-
-SaveConnectionRequestBuyerStorefrontSelectionDecision: TypeAlias = Literal["DEFAULT", "ALWAYS_INCLUDE", "ALWAYS_EXCLUDE"]
-
-SaveConnectionRequestConnectionId: TypeAlias = str
-
-SaveConnectionRequestEnhancedReportingAccountId: TypeAlias = str
-
-class SaveConnectionInputEnhancedReporting(TypedDict):
-    accountId: SaveConnectionRequestEnhancedReportingAccountId
-    '\n    Exact active connected account ID.\n    '
-    enabled: bool
-    '\n    Desired Enhanced Reporting state.\n    '
-
-SaveConnectionRequestIdentitySelectionAccountId: TypeAlias = str
-
-class SaveConnectionInputIdentitySelection(TypedDict):
-    accountId: SaveConnectionRequestIdentitySelectionAccountId
-    identityId: str | None
-    '\n    TikTok identity to use, from list_storefront_connection_account_identities; null clears the selection.\n    '
-    onlyShowAsAds: NotRequired[bool]
-    '\n    Restrict the identity to ad use only; defaults to true.\n    '
-
-SaveConnectionRequestOwnedLinkAdvertiserId: TypeAlias = str
-
-class SaveConnectionInputOwnedLinkKindPageStateAbsent(TypedDict):
-    state: Literal["absent"]
-    '\n    Confirm that the advertiser has no Facebook Page.\n    '
-    platform: Literal["meta"]
-    '\n    The Meta provider.\n    '
-    kind: Literal["page"]
-    '\n    A Facebook Page.\n    '
-    advertiserId: SaveConnectionRequestOwnedLinkAdvertiserId
-    '\n    Mapped advertiser ID.\n    '
-
-class SaveConnectionInputOwnedLinkKindPageStateLinked(TypedDict):
-    state: Literal["linked"]
-    '\n    Link the Facebook Page this names, if it is one the advertiser\'s Meta ad account can promote.\n    '
-    platform: Literal["meta"]
-    '\n    The Meta provider.\n    '
-    kind: Literal["page"]
-    '\n    A Facebook Page.\n    '
-    advertiserId: SaveConnectionRequestOwnedLinkAdvertiserId
-    '\n    Mapped advertiser ID.\n    '
-    url: NotRequired[str]
-    '\n    facebook.com Page link; give url or handle.\n    '
-    handle: NotRequired[str]
-    '\n    Page username; give url or handle.\n    '
-
-class SaveConnectionInputOwnedLinkKindShowStateAbsent(TypedDict):
-    state: Literal["absent"]
-    '\n    Confirm that the advertiser has no Spotify show.\n    '
-    platform: Literal["spotify"]
-    '\n    The Spotify provider.\n    '
-    kind: Literal["show"]
-    '\n    A Spotify podcast show.\n    '
-    advertiserId: SaveConnectionRequestOwnedLinkAdvertiserId
-    '\n    Mapped advertiser ID.\n    '
-
-class SaveConnectionInputOwnedLinkKindShowWithUrl(TypedDict):
-    state: Literal["linked"]
-    '\n    Link the supplied Spotify show.\n    '
-    platform: Literal["spotify"]
-    '\n    The Spotify provider.\n    '
-    kind: Literal["show"]
-    '\n    A Spotify podcast show.\n    '
-    advertiserId: SaveConnectionRequestOwnedLinkAdvertiserId
-    '\n    Mapped advertiser ID.\n    '
-    url: str
-    '\n    Spotify show link from open.spotify.com/show.\n    '
-
-SaveConnectionRequestSelectedAccountId: TypeAlias = str
-
-SaveConnectionRequestSelectionSellerAccountIdsItem: TypeAlias = int
-
-SaveConnectionRequestSelectionSellerAccountIds: TypeAlias = "list[SaveConnectionRequestSelectionSellerAccountIdsItem]"
-
-class SaveConnectionInputSelection(TypedDict):
-    decision: SaveConnectionRequestBuyerStorefrontSelectionDecision | Literal["REMOVE"]
-    '\n    Account decision. ALWAYS_INCLUDE turns the seller on for every advertiser that fits its markets and channels, never one that does not; for one advertiser use advertiserActivation. REMOVE (sellerAccountIds only): a seller you added goes to DEFAULT, one Apostra added to ALWAYS_EXCLUDE.\n    '
-    sellerAccountIds: NotRequired[SaveConnectionRequestSelectionSellerAccountIds]
-    '\n    Up to 100 sellers by Account id, instead of sellerAccountId. Each is answered alone.\n    '
-
-SaveConnectionRequestSellerAccountId: TypeAlias = int
-
-class SaveConnectionInput(TypedDict):
-    target: NotRequired[SaveConnectionInputTarget]
-    '\n    Service to authorize. Existing connections cannot change target.\n    '
-    sellerAccountId: NotRequired[SaveConnectionRequestSellerAccountId]
-    '\n    The seller\'s Account id. Not the seller object\'s id, which is a different number.\n    '
-    connectionId: NotRequired[SaveConnectionRequestConnectionId]
-    '\n    Connection ID.\n    '
-    idempotencyKey: NotRequired[str]
-    '\n    With sellerAccountIds: the same key and change replays the first answer.\n    '
-    authorization: NotRequired[SaveConnectionInputAuthorization]
-    '\n    Authorize target, sellerAccountId, or an existing connectionId.\n    '
-    selection: NotRequired[SaveConnectionInputSelection]
-    '\n    Seller selection; requires seller target or sellerAccountId.\n    '
-    advertiserActivation: NotRequired[SaveConnectionInputAdvertiserActivation]
-    '\n    Seller advertiser activation (limited rollout); requires seller target or sellerAccountId.\n    '
-    billing: NotRequired[SaveConnectionInputBillingKindBillingParty | SaveConnectionInputBillingKindDirectBilling]
-    '\n    Seller billing; requires seller target or sellerAccountId.\n    '
-    featurePolicy: NotRequired[SaveConnectionInputFeaturePolicy]
-    '\n    Seller buy/events/feeds policy; requires seller target or sellerAccountId.\n    '
-    enhancedReporting: NotRequired[SaveConnectionInputEnhancedReporting]
-    '\n    Set Enhanced Reporting for one account; requires connectionId.\n    '
-    identitySelection: NotRequired[SaveConnectionInputIdentitySelection]
-    '\n    Set/clear TikTok identity; needs connectionId.\n    '
-    refreshAccounts: NotRequired[Literal[True]]
-    '\n    Refresh provider accounts; requires connectionId.\n    '
-    selectedAccountId: NotRequired[SaveConnectionRequestSelectedAccountId]
-    '\n    Select a provider account; requires connectionId.\n    '
-    advertiserMapping: NotRequired[SaveConnectionInputAdvertiserMapping]
-    '\n    Map or unmap an advertiser; requires connectionId.\n    '
-    ownedLink: NotRequired[SaveConnectionInputOwnedLinkKindShowWithUrl | SaveConnectionInputOwnedLinkKindShowStateAbsent | SaveConnectionInputOwnedLinkKindPageStateLinked | SaveConnectionInputOwnedLinkKindPageStateAbsent]
-    '\n    Confirm a mapped advertiser\'s Spotify show or Facebook Page, or confirm it has none; requires connectionId and Creative Engines access.\n    '
-    state: NotRequired[Literal["removed"]]
-    '\n    Remove the connection; requires connectionId.\n    '
-    expectedAccountId: NotRequired[int | str]
-    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
-    accountId: NotRequired[int | str]
-    '\n    Apostra accountId this call runs in, from get_status.\n    '
-
-class SaveConnectionResultActionAuthorizationRequiredAuthorization(TypedDict):
-    url: str
-    mode: Literal["oauth", "bearer"]
-    connectionId: str | None
-
-class SaveConnectionResultActionCampaignSyncRoutingPreviewCampaignsItem(TypedDict):
-    campaignId: str
-    name: str
-    currentAdvertiserId: str
-    advertiserId: str
-    reason: Literal["assignment", "claim_pattern", "owner"]
-    conflict: NotRequired[list[str]]
-    wouldMove: bool
-
-class SaveConnectionSuccessMutationReceiptStateCommitted(TypedDict):
-    state: Literal["committed"]
-    receiptId: str
-
-class SaveConnectionSuccessMutationReceiptStateConflict(TypedDict):
-    state: Literal["conflict"]
-    receiptId: str
-
-class SaveConnectionSuccessMutationReceiptStateExpired(TypedDict):
-    state: Literal["expired"]
-    receiptId: str
-
-class SaveConnectionSuccessMutationReceiptStateFailed(TypedDict):
-    state: Literal["failed"]
-    receiptId: str
-
-class SaveConnectionSuccessMutationReceiptStateInFlight(TypedDict):
-    state: Literal["in_flight"]
-    receiptId: str
-
-class SaveConnectionSuccessMutationReceiptStateMissing(TypedDict):
-    state: Literal["missing"]
-
-class SaveConnectionSuccessMutationReceiptStateReconcileRequired(TypedDict):
-    state: Literal["reconcile_required"]
-    receiptId: str
-
-class SaveConnectionSuccessMutationReceiptStateReplayed(TypedDict):
-    state: Literal["replayed"]
-    receiptId: str
-
-SaveConnectionSuccessMutationReceipt: TypeAlias = "SaveConnectionSuccessMutationReceiptStateCommitted | SaveConnectionSuccessMutationReceiptStateReplayed | SaveConnectionSuccessMutationReceiptStateFailed | SaveConnectionSuccessMutationReceiptStateMissing | SaveConnectionSuccessMutationReceiptStateInFlight | SaveConnectionSuccessMutationReceiptStateReconcileRequired | SaveConnectionSuccessMutationReceiptStateExpired | SaveConnectionSuccessMutationReceiptStateConflict"
-
-SaveConnectionSuccessObject: TypeAlias = dict[str, JsonValue] | None
-
-class SaveConnectionResultActionAccountSelected(TypedDict):
-    action: Literal["account_selected"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionAccountsRefreshed(TypedDict):
-    action: Literal["accounts_refreshed"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionAdvertiserActivationUpdated(TypedDict):
-    action: Literal["advertiser_activation_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionAdvertiserMapped(TypedDict):
-    action: Literal["advertiser_mapped"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionAdvertiserUnmapped(TypedDict):
-    action: Literal["advertiser_unmapped"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionAuthorizationRequired(TypedDict):
-    action: Literal["authorization_required"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-    authorization: SaveConnectionResultActionAuthorizationRequiredAuthorization
-
-class SaveConnectionResultActionBillingUpdated(TypedDict):
-    action: Literal["billing_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionCampaignSyncRoutingPreview(TypedDict):
-    action: Literal["campaign_sync_routing_preview"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-    campaigns: list[SaveConnectionResultActionCampaignSyncRoutingPreviewCampaignsItem]
-    total: int
-    wouldMoveCount: int
-    truncated: bool
-
-class SaveConnectionResultActionCampaignSyncRoutingUpdated(TypedDict):
-    action: Literal["campaign_sync_routing_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionDirectBillingAccepted(TypedDict):
-    action: Literal["direct_billing_accepted"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionEnhancedReportingUpdated(TypedDict):
-    action: Literal["enhanced_reporting_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionFeaturePolicyUpdated(TypedDict):
-    action: Literal["feature_policy_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionIdentitySelectionUpdated(TypedDict):
-    action: Literal["identity_selection_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionOwnedLinkUpdated(TypedDict):
-    action: Literal["owned_link_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionRemoved(TypedDict):
-    action: Literal["removed"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionResultActionSelectionUpdated(TypedDict):
-    action: Literal["selection_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-
-class SaveConnectionSuccessPreviousOwner(TypedDict):
-    advertiserId: str
-    advertiserName: str
-
-class SaveConnectionResultActionCampaignSyncOwnerUnchanged(TypedDict):
-    action: Literal["campaign_sync_owner_unchanged"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-    previousOwner: SaveConnectionSuccessPreviousOwner
-
-class SaveConnectionResultActionCampaignSyncOwnerUpdated(TypedDict):
-    action: Literal["campaign_sync_owner_updated"]
-    object: SaveConnectionSuccessObject
-    mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
-    previousOwner: SaveConnectionSuccessPreviousOwner
-
-class SaveConnectionSuccessSaveConnectionBulkEntryError(TypedDict):
-    code: str
-    message: str
-    recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
-
-class SaveConnectionSuccessSaveConnectionBulkEntry(TypedDict):
-    sellerAccountId: int
-    action: Literal["applied", "unchanged", "failed"]
-    '\n    unchanged: already in place, or REMOVE had nothing to remove.\n    '
-    decision: str | None
-    '\n    The decision now stored; for REMOVE, the one it resolved to. Null if failed.\n    '
-    accountRequestsQueued: int
-    '\n    Account requests that will send for this seller; none sent yet.\n    '
-    errors: NotRequired[list[SaveConnectionSuccessSaveConnectionBulkEntryError]]
-
-class SaveConnectionResultActionBulkUpdated(TypedDict):
-    action: Literal["bulk_updated"]
-    change: Literal["selection", "advertiserActivation"]
-    replayed: bool
-    sellers: list[SaveConnectionSuccessSaveConnectionBulkEntry]
-    '\n    One entry per requested seller, in request order.\n    '
-    accountRequestsQueued: int
-    '\n    Account requests that will send for all sellers; none sent yet. Progress: activation.accountReadiness on each seller.\n    '
-
-SaveConnectionResult: TypeAlias = "SaveConnectionResultActionAuthorizationRequired | SaveConnectionResultActionSelectionUpdated | SaveConnectionResultActionAdvertiserActivationUpdated | SaveConnectionResultActionBillingUpdated | SaveConnectionResultActionDirectBillingAccepted | SaveConnectionResultActionFeaturePolicyUpdated | SaveConnectionResultActionEnhancedReportingUpdated | SaveConnectionResultActionIdentitySelectionUpdated | SaveConnectionResultActionAccountsRefreshed | SaveConnectionResultActionAccountSelected | SaveConnectionResultActionAdvertiserMapped | SaveConnectionResultActionAdvertiserUnmapped | SaveConnectionResultActionCampaignSyncOwnerUpdated | SaveConnectionResultActionCampaignSyncOwnerUnchanged | SaveConnectionResultActionCampaignSyncRoutingUpdated | SaveConnectionResultActionCampaignSyncRoutingPreview | SaveConnectionResultActionOwnedLinkUpdated | SaveConnectionResultActionRemoved | SaveConnectionResultActionBulkUpdated"

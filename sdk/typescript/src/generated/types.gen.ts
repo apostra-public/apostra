@@ -1084,6 +1084,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -1423,6 +1444,27 @@ export type GetData = {
          */
         id?: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -1733,6 +1775,27 @@ export type GetData = {
          */
         id?: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -2038,6 +2101,27 @@ export type GetData = {
         reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'audience';
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -2345,6 +2429,27 @@ export type GetData = {
         reportingStatusRequest?: never;
     }) | (unknown & {
         kind: 'advertiser_access';
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -2657,6 +2762,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -2967,6 +3093,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -3270,6 +3417,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -3577,6 +3745,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -3885,6 +4074,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -4192,6 +4402,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -4498,6 +4729,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -4806,6 +5058,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -5112,6 +5385,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -5423,6 +5717,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -5732,6 +6047,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -6043,6 +6379,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -6352,6 +6709,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -6663,6 +7041,27 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -6970,6 +7369,355 @@ export type GetData = {
          */
         id: string;
         /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         */
+        after?: string;
+        /**
+         * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
+         */
+        sellersAsked?: boolean;
+        /**
+         * For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.
+         */
+        through?: string;
+        /**
+         * For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.
+         */
+        limit?: number;
+        /**
+         * For a Project conversation: keep only thread starts in these states.
+         */
+        threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
+        /**
+         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         */
+        threadGroups?: Array<'needs_you' | 'working' | 'done'>;
+        /**
+         * For a Project conversation: keep only open threads.
+         */
+        openThreads?: true;
+        /**
+         * For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.
+         */
+        eventKinds?: Array<'message' | 'request' | 'response' | 'action' | 'delivery' | 'note' | 'approval_decision' | 'evidence_capture' | 'amendment' | 'system' | 'turn_summary'>;
+        /**
+         * For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page, instead of events; page with after.
+         */
+        runsOf?: string;
+        /**
+         * For kind session: true returns every run across the Session's threads, 50 a page, instead of events; page with after. Not with runsOf.
+         */
+        allRuns?: boolean;
+        /**
+         * For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page, instead of events; page with after.
+         */
+        runId?: string;
+        /**
+         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         */
+        buyerAccountId?: number;
+        /**
+         * Required for kind member: the account the member belongs to, this account or a direct child.
+         */
+        memberAccountId?: number;
+        /**
+         * The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.
+         */
+        accountId?: number;
+        /**
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         */
+        advertiserId?: string;
+        /**
+         * creative_asset: where it would run. Each row then carries permission.
+         */
+        destination?: {
+            /**
+             * AdCP channel the asset would run on.
+             */
+            channel: 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+            /**
+             * ISO country codes. Omit for worldwide.
+             */
+            countries?: Array<string>;
+        };
+        /**
+         * For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.
+         */
+        reportId?: string;
+        /**
+         * For kind property_list: where to start the next page of identifiers, from the previous read.
+         */
+        identifierOffset?: number;
+        /**
+         * For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.
+         */
+        identifierCategory?: 'all' | 'unresolved' | 'registered';
+        /**
+         * For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.
+         */
+        productQueryId?: string;
+        /**
+         * For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.
+         */
+        productRevision?: number;
+        /**
+         * For kind agent with include diagnostics: one validation run id taken from validationRuns.
+         */
+        validationRunId?: string;
+        /**
+         * creative_session preview: a variants[].build_variant_id; omit for the saved draft.
+         */
+        variantId?: string;
+        /**
+         * Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.
+         */
+        placement?: 'facebook_feed' | 'instagram_feed' | 'facebook_stories' | 'instagram_stories' | 'facebook_reels' | 'instagram_reels';
+        /**
+         * creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.
+         */
+        pageId?: string;
+        /**
+         * Which scope holds the object. Required for wholesale_product and modular_source work_item: the inventory source id from search. signal: the ad-server source; omit for a seller-catalog signal. creative, creative_collection, creative_session: the campaign id. creative_asset: the advertiser id.
+         */
+        sourceId?: string;
+        /**
+         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         */
+        workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
+        /**
+         * For kind catalog with include items: which items to return and the cursor for the next page.
+         */
+        items?: {
+            /**
+             * Filters for the catalog items page; every filter given must match.
+             */
+            filter?: {
+                /**
+                 * Only catalog items with these exact AdCP item keys (e.g. hotel_id), up to 50.
+                 */
+                ids?: Array<string>;
+                /**
+                 * Only catalog items with these exact product GTINs, up to 50.
+                 */
+                gtins?: Array<string>;
+                /**
+                 * Only catalog items carrying any of these tags.
+                 */
+                tags?: Array<string>;
+                /**
+                 * Only catalog items in exactly this category.
+                 */
+                category?: string;
+                /**
+                 * Only catalog items whose text contains this phrase.
+                 */
+                text?: string;
+            };
+            /**
+             * The cursor from the previous catalog items page.
+             */
+            cursor?: string;
+        };
+        /**
+         * For kind material: which revision to read, paging for each collection, and selectors that narrow them.
+         */
+        options?: {
+            /**
+             * Read this exact past source revision instead of the current one.
+             */
+            sourceRevision?: number;
+            /**
+             * Read this rendition of the source revision; omit for the active rendition.
+             */
+            renditionRevision?: number;
+            /**
+             * Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.
+             */
+            pages?: {
+                /**
+                 * Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.
+                 */
+                candidates?: GetRequestOptionsPagesCandidates;
+                /**
+                 * Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.
+                 */
+                rendition_blocks?: GetRequestOptionsPagesRenditionBlocks;
+                /**
+                 * Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.
+                 */
+                visual_assets?: GetRequestOptionsPagesVisualAssets;
+                /**
+                 * Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.
+                 */
+                extraction_diagnostics?: GetRequestOptionsPagesExtractionDiagnostics;
+                /**
+                 * Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.
+                 */
+                composition_receipts?: GetRequestOptionsPagesCompositionReceipts;
+                /**
+                 * Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.
+                 */
+                usage?: GetRequestOptionsPagesUsage;
+                /**
+                 * Page through the rows of a product-sheet preview. Needs include product_sheet_preview.
+                 */
+                product_sheet?: GetRequestOptionsPagesProductSheet;
+            };
+            /**
+             * Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.
+             */
+            select?: {
+                /**
+                 * Keep only text blocks of these kinds, such as heading, table, or speaker_notes.
+                 */
+                blockKinds?: Array<'heading' | 'paragraph' | 'list' | 'table' | 'caption' | 'speaker_notes' | 'ocr' | 'accessibility_text' | 'other'>;
+                /**
+                 * Limit text blocks, images, and usage to one page, slide, or sheet by its unit ID.
+                 */
+                unitId?: string;
+                /**
+                 * Keep only images of these kinds, such as photo, logo, or chart.
+                 */
+                assetKinds?: Array<'photo' | 'illustration' | 'logo' | 'chart' | 'diagram' | 'screenshot' | 'background' | 'other'>;
+                /**
+                 * Keep only images whose reuse rights are any of these, for example allowed or requires_approval.
+                 */
+                reusePolicies?: Array<'allowed' | 'requires_approval' | 'prohibited' | 'unknown'>;
+                /**
+                 * Keep only images whose extraction finished as ready, degraded, or failed.
+                 */
+                assetStatuses?: Array<'ready' | 'degraded' | 'failed'>;
+            };
+        };
+        /**
+         * For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.
+         */
+        version?: number;
+        /**
+         * For kind workspace_file: the revision to read, not the current one.
+         */
+        revision?: number;
+        /**
+         * For kind business_rules with version: the policy that numbers it.
+         */
+        businessRulesPolicy?: 'brief_acceptance' | 'creative_policy';
+        /**
+         * For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.
+         */
+        subscriptionsOffset?: number;
+        /**
+         * For kind connection: where to start the next page of provider accounts found on the connection.
+         */
+        connectionAccountsOffset?: number;
+        /**
+         * For kind connection: where to start the next page of advertiser-to-account mappings.
+         */
+        connectionMappingsOffset?: number;
+        /**
+         * Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.
+         */
+        connectionAccountId?: string;
+        /**
+         * For kind connection with include inventory: where to start the next page, 50 per page.
+         */
+        connectionInventoryOffset?: number;
+        /**
+         * For kind connection with include inventory: limit the page to seller audiences or event sources.
+         */
+        connectionInventoryObjectType?: 'audience' | 'event_source';
+        /**
+         * For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.
+         */
+        connectionTarget?: {
+            /**
+             * Whether the target is a seller or a creative engine.
+             */
+            kind: 'seller' | 'creative_engine';
+            /**
+             * For kind seller: the seller's Account id. Not the seller object's id, which is a different number.
+             */
+            sellerAccountId?: number;
+            /**
+             * For kind creative_engine: the engine's Account id. Not the engine object's id, which is a different number.
+             */
+            engineAccountId?: number;
+        };
+        /**
+         * For kind rfp_turn: where to start the next page of feedback, 20 per page.
+         */
+        feedbackOffset?: number;
+        /**
+         * For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.
+         */
+        representationOffset?: number;
+        /**
+         * For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.
+         */
+        representationCursor?: string;
+        /**
+         * For kind audience: where to start the next page of audiences, 50 per page; default 0.
+         */
+        audienceOffset?: number;
+        /**
+         * For kind proposal with include products: the cursor from the previous products page of the same proposal.
+         */
+        proposalProductsCursor?: string;
+        /**
+         * For include canvas_source: the nextCursor from the previous page of the same canvas.
+         */
+        canvasSourceCursor?: string;
+        include?: never;
+        reportingStatusRequest?: never;
+    }) | (unknown & {
+        kind: 'session_event';
+        /**
+         * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
+         */
+        id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
+        /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
         after?: string;
@@ -7276,6 +8024,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -7586,6 +8355,27 @@ export type GetData = {
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
         id: string;
+        /**
+         * For kind session_event: how much of the hit’s Session to read around it.
+         */
+        window?: {
+            /**
+             * Events before the hit. Default 10.
+             */
+            before?: number;
+            /**
+             * Events after the hit. Default 10.
+             */
+            after?: number;
+        };
+        /**
+         * For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.
+         */
+        question?: string;
+        /**
+         * For kind session_event: a reading’s cursor, to read the events it left out.
+         */
+        cursor?: string;
         /**
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
          */
@@ -12492,7 +13282,7 @@ export type GetResponses = {
             [key: string]: unknown;
         } | {
             outcome: 'object';
-            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'project' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
+            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'project' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'session_event' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
             object: {
                 /**
                  * The seller’s AdCP insertion order, as returned at finalize; absent until one is returned.
@@ -57406,11 +58196,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -57586,7 +58388,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -57887,7 +58689,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -58098,11 +58904,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -58278,7 +59096,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -58579,7 +59397,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -58660,7 +59482,11 @@ export type SearchData = {
             advertiserId?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -58871,11 +59697,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -59051,7 +59889,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -59352,7 +60190,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -59559,11 +60401,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -59739,7 +60593,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -60040,7 +60894,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -60248,11 +61106,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -60424,7 +61294,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -60725,7 +61595,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -60932,11 +61806,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -61112,7 +61998,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -61413,7 +62299,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -61624,11 +62514,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -61800,7 +62702,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -62101,7 +63003,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -62174,7 +63080,11 @@ export type SearchData = {
             status?: 'PENDING' | 'ACTIVE' | 'DISABLED' | 'pending' | 'approved' | 'rejected' | 'revoked' | 'OPEN' | 'IN_PROGRESS' | 'BLOCKED' | 'COMPLETED' | 'CANCELLED' | 'ARCHIVED' | 'ALL' | 'open' | 'closed' | 'drafting' | 'refining' | 'evaluating' | 'finalized' | 'sent' | 'applied' | 'waiting_approval' | 'blocked';
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -62250,7 +63160,11 @@ export type SearchData = {
             status?: 'PENDING' | 'ACTIVE' | 'DISABLED' | 'pending' | 'approved' | 'rejected' | 'revoked' | 'OPEN' | 'IN_PROGRESS' | 'BLOCKED' | 'COMPLETED' | 'CANCELLED' | 'ARCHIVED' | 'ALL' | 'open' | 'closed' | 'drafting' | 'refining' | 'evaluating' | 'finalized' | 'sent' | 'applied' | 'waiting_approval' | 'blocked';
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -62464,11 +63378,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -62644,7 +63570,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -62945,7 +63871,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -63038,7 +63968,11 @@ export type SearchData = {
             environmentType?: 'BROWSER' | 'VIDEO_PLAYER';
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -63110,7 +64044,11 @@ export type SearchData = {
             countries?: Array<string>;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -63322,11 +64260,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -63502,7 +64452,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -63803,7 +64753,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -63888,7 +64842,11 @@ export type SearchData = {
             names?: Array<string>;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -64099,11 +65057,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -64279,7 +65249,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -64580,7 +65550,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -64790,11 +65764,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -64970,7 +65956,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -65271,7 +66257,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -65482,11 +66472,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -65662,7 +66664,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -65963,7 +66965,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -66174,11 +67180,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -66354,7 +67372,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -66655,7 +67673,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -66866,11 +67888,23 @@ export type SearchData = {
              */
             rfpStatus?: Array<'draft' | 'open' | 'closed'>;
             /**
+             * For kind session_event: events stored at or after this date or time. Default two years back.
+             */
+            from?: string;
+            /**
+             * For kind session_event: events stored at or before this date or time.
+             */
+            to?: string;
+            /**
+             * For kind session_event: only this Session.
+             */
+            sessionId?: string;
+            /**
              * For kind agent_record: only account, advertiser, Project or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -67046,7 +68080,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -67347,7 +68381,11 @@ export type SearchData = {
             conversationStartedBefore?: string;
         };
         /**
-         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.
+         * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
+         */
+        question?: string;
+        /**
+         * A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.
          */
         cursor?: string;
         /**
@@ -67468,7 +68506,7 @@ export type SearchResponses = {
     200: {
         data: {
             sources: Array<'objects' | 'docs' | 'specs'>;
-            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | {
+            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | {
                 kind: string;
                 groupBy: string;
                 total: number;
@@ -67504,7 +68542,7 @@ export type SearchResponses = {
             } | {
                 outcome: 'mixed';
                 kind: 'mixed';
-                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
+                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchSessionEventUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
                 [key: string]: unknown;
             };
             objectsUnavailable?: string;
@@ -71241,6 +72279,79 @@ export type SearchSuccessSearchSellerPageOutputValue = unknown;
 export type SearchSuccessSearchSellerUnavailableOutput = {
     outcome: 'unavailable_seller';
     kind: 'seller';
+    unavailable: string;
+    message: string;
+    [key: string]: unknown;
+};
+
+export type SearchSuccessSearchSessionEventPageOutput = {
+    total?: SearchSuccessSearchSessionEventPageOutputTotal;
+    totalLowerBound?: SearchSuccessSearchSessionEventPageOutputTotalLowerBound;
+    returned?: SearchSuccessSearchSessionEventPageOutputReturned;
+    hasMore?: SearchSuccessSearchSessionEventPageOutputHasMore;
+    truncated?: SearchSuccessSearchSessionEventPageOutputTruncated;
+    nextCursor?: SearchSuccessSearchSessionEventPageOutputNextCursor;
+    results: SearchSuccessSearchSessionEventPageOutputResults;
+    outcome: 'page_session_event';
+    kind: 'session_event';
+    [key: string]: SearchSuccessSearchSessionEventPageOutputValue | SearchSuccessSearchSessionEventPageOutputTotal | SearchSuccessSearchSessionEventPageOutputTotalLowerBound | SearchSuccessSearchSessionEventPageOutputReturned | SearchSuccessSearchSessionEventPageOutputHasMore | SearchSuccessSearchSessionEventPageOutputTruncated | SearchSuccessSearchSessionEventPageOutputNextCursor | SearchSuccessSearchSessionEventPageOutputResults | 'page_session_event' | 'session_event' | undefined;
+};
+
+export type SearchSuccessSearchSessionEventPageOutputHasMore = boolean;
+
+export type SearchSuccessSearchSessionEventPageOutputNextCursor = string;
+
+export type SearchSuccessSearchSessionEventPageOutputResults = Array<{
+    advertiserId?: string;
+    name?: string | null;
+    sandbox?: boolean;
+    /**
+     * Where the items come from: url when url is set, file when file is set.
+     */
+    sourceType?: 'inline' | 'url' | 'file' | null;
+    /**
+     * Items in the latest version against the one before it.
+     */
+    lastChangeSummary?: {
+        added: number;
+        updated: number;
+        unchanged: number;
+        removed: number;
+    } | null;
+    /**
+     * The active transform, if any.
+     */
+    transform?: {
+        name: string;
+        updatedAt: string;
+    } | null;
+    /**
+     * What stops the refresh; null if nothing does.
+     */
+    refreshProblem?: SearchSuccessCatalogRefreshProblem | null;
+    progressSummary?: SearchSuccessCampaignGoalProgressSummary;
+    creativeFit?: {
+        fits: boolean;
+        reasons: Array<string>;
+        requirements: Array<string>;
+        formatName?: string;
+    };
+    [key: string]: unknown;
+}>;
+
+export type SearchSuccessSearchSessionEventPageOutputReturned = number;
+
+export type SearchSuccessSearchSessionEventPageOutputTotal = number;
+
+export type SearchSuccessSearchSessionEventPageOutputTotalLowerBound = number;
+
+export type SearchSuccessSearchSessionEventPageOutputTruncated = boolean;
+
+export type SearchSuccessSearchSessionEventPageOutputValue = unknown;
+
+export type SearchSuccessSearchSessionEventUnavailableOutput = {
+    outcome: 'unavailable_session_event';
+    kind: 'session_event';
     unavailable: string;
     message: string;
     [key: string]: unknown;

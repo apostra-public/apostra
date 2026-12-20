@@ -3058,6 +3058,12 @@ class GetInputKindAdvertiserAccessOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindAdvertiserAccessWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3113,6 +3119,12 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     start: str
     end: str
 
+class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget
 
 GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems
@@ -3165,6 +3177,12 @@ class GetInputKindAgentRecordOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindAgentRecordWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindAudienceConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3208,6 +3226,12 @@ class GetInputKindAudienceOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindAudienceWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindBuyerRfpConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3253,6 +3277,12 @@ class GetInputKindBuyerRfpOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindBuyerRfpWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindCatalogAndEventSourceConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3296,6 +3326,12 @@ class GetInputKindCatalogAndEventSourceOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindCatalogAndEventSourceWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindConnectionConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3341,6 +3377,12 @@ class GetInputKindConnectionOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindConnectionWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3384,6 +3426,12 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdOptionsSelect(Typ
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindCreativeAndCreativeCollectionWithSourceIdConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3429,6 +3477,12 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceIdOptionsSelect(TypedDi
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindCreativeAndCreativeCollectionWithSourceIdWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindCreativeEngineConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3472,6 +3526,12 @@ class GetInputKindCreativeEngineOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindCreativeEngineWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindCreativeFormatConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3517,6 +3577,12 @@ class GetInputKindCreativeFormatOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindCreativeFormatWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindCreativeSessionConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3560,6 +3626,12 @@ class GetInputKindCreativeSessionOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindCreativeSessionWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindMaterialConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3605,6 +3677,12 @@ class GetInputKindMaterialOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindMaterialWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindPrimeFunctionConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3648,6 +3726,12 @@ class GetInputKindPrimeFunctionOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindPrimeFunctionWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindProposalConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3693,6 +3777,12 @@ class GetInputKindProposalOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindProposalWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindSellerConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3737,6 +3827,12 @@ class GetInputKindSellerOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindSellerWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindSessionConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3750,6 +3846,56 @@ class GetInputKindSessionDestination(TypedDict):
     '\n    AdCP channel the asset would run on.\n    '
     countries: NotRequired[list[str]]
     '\n    ISO country codes. Omit for worldwide.\n    '
+
+class GetInputKindSessionEventConnectionTarget(TypedDict):
+    kind: Literal["seller", "creative_engine"]
+    '\n    Whether the target is a seller or a creative engine.\n    '
+    sellerAccountId: NotRequired[int]
+    '\n    For kind seller: the seller\'s Account id. Not the seller object\'s id, which is a different number.\n    '
+    engineAccountId: NotRequired[int]
+    '\n    For kind creative_engine: the engine\'s Account id. Not the engine object\'s id, which is a different number.\n    '
+
+class GetInputKindSessionEventDestination(TypedDict):
+    channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+    '\n    AdCP channel the asset would run on.\n    '
+    countries: NotRequired[list[str]]
+    '\n    ISO country codes. Omit for worldwide.\n    '
+
+class GetInputKindSessionEventItemsFilter(TypedDict):
+    ids: NotRequired[list[str]]
+    '\n    Only catalog items with these exact AdCP item keys (e.g. hotel_id), up to 50.\n    '
+    gtins: NotRequired[list[str]]
+    '\n    Only catalog items with these exact product GTINs, up to 50.\n    '
+    tags: NotRequired[list[str]]
+    '\n    Only catalog items carrying any of these tags.\n    '
+    category: NotRequired[str]
+    '\n    Only catalog items in exactly this category.\n    '
+    text: NotRequired[str]
+    '\n    Only catalog items whose text contains this phrase.\n    '
+
+class GetInputKindSessionEventItems(TypedDict):
+    filter: NotRequired[GetInputKindSessionEventItemsFilter]
+    '\n    Filters for the catalog items page; every filter given must match.\n    '
+    cursor: NotRequired[str]
+    '\n    The cursor from the previous catalog items page.\n    '
+
+class GetInputKindSessionEventOptionsSelect(TypedDict):
+    blockKinds: NotRequired[list[Literal["heading", "paragraph", "list", "table", "caption", "speaker_notes", "ocr", "accessibility_text", "other"]]]
+    '\n    Keep only text blocks of these kinds, such as heading, table, or speaker_notes.\n    '
+    unitId: NotRequired[str]
+    '\n    Limit text blocks, images, and usage to one page, slide, or sheet by its unit ID.\n    '
+    assetKinds: NotRequired[list[Literal["photo", "illustration", "logo", "chart", "diagram", "screenshot", "background", "other"]]]
+    '\n    Keep only images of these kinds, such as photo, logo, or chart.\n    '
+    reusePolicies: NotRequired[list[Literal["allowed", "requires_approval", "prohibited", "unknown"]]]
+    '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
+    assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
+    '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindSessionEventWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindSessionItemsFilter(TypedDict):
     ids: NotRequired[list[str]]
@@ -3780,6 +3926,12 @@ class GetInputKindSessionOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindSessionWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3833,6 +3985,12 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
 
 GetInputKindListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsSelect: TypeAlias = GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsSelect
 
+class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindWholesaleProductWithAdvertiserIdConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3876,6 +4034,12 @@ class GetInputKindWholesaleProductWithAdvertiserIdOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindWholesaleProductWithAdvertiserIdWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetInputKindWholesaleProductWithSourceIdConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -3929,6 +4093,12 @@ class GetInputKindWholesaleProductWithSourceIdOptionsSelect(TypedDict):
 
 GetInputKindWholesaleProductOptionsSelect: TypeAlias = GetInputKindWholesaleProductWithSourceIdOptionsSelect
 
+class GetInputKindWholesaleProductWithSourceIdWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindWorkItemConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -3973,6 +4143,12 @@ class GetInputKindWorkItemOptionsSelect(TypedDict):
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
+class GetInputKindWorkItemWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindWorkspaceFileConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -4016,6 +4192,12 @@ class GetInputKindWorkspaceFileOptionsSelect(TypedDict):
     '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindWorkspaceFileWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
 
 class GetRequestOptionsPagesCandidates(TypedDict):
     cursor: NotRequired[str | None]
@@ -4087,6 +4269,12 @@ class GetInputKindAdvertiserAccessOptions(TypedDict):
 
 class GetInputKindAdvertiserAccess(TypedDict):
     kind: Literal["advertiser_access"]
+    window: NotRequired[GetInputKindAdvertiserAccessWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -4238,6 +4426,12 @@ class GetInputKindAgentRecord(TypedDict):
     kind: Literal["agent_record"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindAgentRecordWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -4355,6 +4549,12 @@ class GetInputKindAudienceOptions(TypedDict):
 
 class GetInputKindAudience(TypedDict):
     kind: Literal["audience"]
+    window: NotRequired[GetInputKindAudienceWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -4476,6 +4676,12 @@ class GetInputKindBuyerRfp(TypedDict):
     kind: Literal["buyer_rfp"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindBuyerRfpWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -4595,6 +4801,12 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     kind: Literal["catalog", "event_source"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCatalogAndEventSourceWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -4716,6 +4928,12 @@ class GetInputKindConnection(TypedDict):
     kind: Literal["connection"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindConnectionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -4837,6 +5055,12 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     kind: Literal["creative", "creative_collection"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -4958,6 +5182,12 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
     kind: Literal["creative", "creative_collection"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5077,6 +5307,12 @@ class GetInputKindCreativeEngine(TypedDict):
     kind: Literal["creative_engine"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeEngineWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5196,6 +5432,12 @@ class GetInputKindCreativeFormat(TypedDict):
     kind: Literal["creative_format"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeFormatWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5315,6 +5557,12 @@ class GetInputKindCreativeSession(TypedDict):
     kind: Literal["creative_session"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeSessionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5434,6 +5682,12 @@ class GetInputKindMaterial(TypedDict):
     kind: Literal["material"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindMaterialWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5555,6 +5809,12 @@ class GetInputKindPrimeFunction(TypedDict):
     kind: Literal["prime_function"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindPrimeFunctionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5674,6 +5934,12 @@ class GetInputKindProposal(TypedDict):
     kind: Literal["proposal"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindProposalWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5795,6 +6061,12 @@ class GetInputKindSeller(TypedDict):
     kind: Literal["seller"]
     id: NotRequired[str]
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSellerWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -5886,6 +6158,131 @@ class GetInputKindSeller(TypedDict):
     canvasSourceCursor: NotRequired[str]
     '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
 
+class GetInputKindSessionEventOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindSessionEventOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindSessionEventOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindSessionEventOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindSessionEvent(TypedDict):
+    kind: Literal["session_event"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSessionEventWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Project conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindSessionEventDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindSessionEventItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindSessionEventOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindSessionEventConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
 class GetInputKindSessionOptionsPages(TypedDict):
     candidates: NotRequired[GetRequestOptionsPagesCandidates]
     '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
@@ -5916,6 +6313,12 @@ class GetInputKindSession(TypedDict):
     kind: Literal["session"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSessionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -6037,6 +6440,12 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     kind: Literal["source_options", "listing", "media_kit", "playbook", "business_rules", "coverage", "distribution", "notification_config"]
     id: NotRequired[str]
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -6164,6 +6573,12 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     kind: Literal["wholesale_product"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -6285,6 +6700,12 @@ class GetInputKindWholesaleProductWithSourceId(TypedDict):
     kind: Literal["wholesale_product"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWholesaleProductWithSourceIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -6410,6 +6831,12 @@ class GetInputKindWorkItem(TypedDict):
     kind: Literal["work_item"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWorkItemWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]
@@ -6531,6 +6958,12 @@ class GetInputKindWorkspaceFile(TypedDict):
     kind: Literal["workspace_file"]
     id: str
     '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWorkspaceFileWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.\n    '
     sellersAsked: NotRequired[bool]

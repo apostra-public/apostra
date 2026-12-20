@@ -1,10 +1,1977 @@
 # Generated. Do not edit.
 from __future__ import annotations
 
-from typing import Literal, NotRequired, TypeAlias, TypedDict
+from typing import Literal, NotRequired, Required, TypeAlias, TypedDict
 from ._models_03 import (
     JsonValue,
+    RepresentationLocale,
 )
+
+class SavePropertyListInputIdentifiersItemFeaturesValueDetails(TypedDict):
+    pass
+
+class SavePropertyListInputIdentifiersItemFeaturesValue(TypedDict):
+    value: bool | float | str
+    '\n    The score: a number, a string or a boolean.\n    '
+    unit: NotRequired[str]
+    '\n    Unit of a numeric value, for example "percentage".\n    '
+    confidence: NotRequired[float]
+    '\n    Confidence in the value, from 0 to 1.\n    '
+    measured_at: NotRequired[str]
+    '\n    ISO 8601 date-time the value was measured.\n    '
+    expires_at: NotRequired[str]
+    '\n    ISO 8601 date-time after which the value no longer counts; the property is then treated as not covered for this feature.\n    '
+    methodology_version: NotRequired[str]
+    '\n    Version of the method that produced the value.\n    '
+    details: NotRequired[SavePropertyListInputIdentifiersItemFeaturesValueDetails]
+    '\n    Vendor-specific detail about the measurement; stored, not applied.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values; stored, not applied.\n    '
+
+class SavePropertyListInputIdentifiersItem(TypedDict):
+    type: Literal["domain", "subdomain", "network_id", "ios_bundle", "android_package", "apple_app_store_id", "google_play_id", "roku_store_id", "fire_tv_asin", "samsung_app_id", "apple_tv_bundle", "bundle_id", "venue_id", "screen_id", "openooh_venue_type", "rss_url", "apple_podcast_id", "spotify_collection_id", "podcast_guid", "station_id", "facility_id"]
+    '\n    AdCP property identifier type, such as domain, app, CTV, DOOH, audio, radio, or network.\n    '
+    value: str
+    '\n    Identifier value for the selected AdCP property type.\n    '
+    features: NotRequired[dict[str, SavePropertyListInputIdentifiersItemFeaturesValue]]
+    '\n    Scores for this property: a map from your feature id to AdCP\'s property feature value, for example {spektre_aspi: {value: 94}}. Scores belong to the account, not the list; a later save replaces the value for that feature and keeps the earlier one as history.\n    '
+
+class SavePropertyListRequestPropertyListFiltersFeatureRequirementsItem(TypedDict):
+    feature_id: str
+    '\n    Feature to judge, as saved on the identifiers, for example spektre_aspi.\n    '
+    min_value: NotRequired[float | None]
+    '\n    Lowest numeric value that passes.\n    '
+    max_value: NotRequired[float | None]
+    '\n    Highest numeric value that passes.\n    '
+    allowed_values: NotRequired[list[JsonValue] | None]
+    '\n    Values that pass, for boolean or categorical features.\n    '
+    if_not_covered: NotRequired[Literal["exclude", "include"] | None]
+    '\n    exclude (default) removes a property with no live value for this feature; include keeps it.\n    '
+    policy_id: NotRequired[str]
+    '\n    Optional AdCP attribution to the policy that authorizes this threshold.\n    '
+
+class SavePropertyListRequestPropertyListFilters(TypedDict):
+    channels_any: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement"]] | None]
+    '\n    AdCP channel filter. Does not limit where the list applies.\n    '
+    countries_all: NotRequired[list[str] | None]
+    '\n    ISO 3166-1 alpha-2 country codes\n    '
+    property_types: NotRequired[list[Literal["website", "mobile_app", "ctv_app", "desktop_app", "dooh", "podcast", "radio", "streaming_audio"]] | None]
+    '\n    Property inventory types\n    '
+    feature_requirements: NotRequired[list[SavePropertyListRequestPropertyListFiltersFeatureRequirementsItem] | None]
+    '\n    AdCP feature requirements, all of which a property must meet, judged against the account\'s saved scores (e.g. spektre_aspi min_value 20).\n    '
+
+class SavePropertyListInput(TypedDict):
+    advertiserId: str
+    '\n    Advertiser that owns this property list.\n    '
+    propertyListId: NotRequired[str]
+    '\n    Existing property-list ID from search/get. Omit to create or check.\n    '
+    name: NotRequired[str]
+    '\n    List name. Required when creating.\n    '
+    purpose: NotRequired[Literal["include", "exclude"]]
+    '\n    include or exclude. Required when creating and immutable afterwards.\n    '
+    domains: NotRequired[list[str]]
+    '\n    Domain shorthand for typed identifiers.\n    '
+    identifiers: NotRequired[list[SavePropertyListInputIdentifiersItem]]
+    '\n    AdCP typed property identifiers. Each may carry `features`: your scores for that property, e.g. {spektre_aspi: {value: 94}}.\n    '
+    filters: NotRequired[SavePropertyListRequestPropertyListFilters | None]
+    '\n    Filters. feature_requirements are judged against your saved scores; with them, a list may have no identifiers and resolves over every property you have scored. On update this replaces the list filters (null clears them); channels_any is fixed at creation.\n    '
+    appliesToAllCampaigns: NotRequired[bool]
+    '\n    Required on create. Ask the buyer: true applies to all campaigns; false saves for campaign use. Immutable.\n    '
+    webhookUrl: NotRequired[str]
+    '\n    HTTPS URL to notify when this list\'s resolved properties change. Empty string removes it.\n    '
+    check: NotRequired[bool]
+    '\n    true checks identifiers against AAO without saving a list.\n    '
+    isArchived: NotRequired[bool]
+    '\n    true archives an existing list; false restores it.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SavePropertyListRequestPropertyListIdentifier: TypeAlias = SavePropertyListInputIdentifiersItem
+
+class SavePropertyListResultActionCheckedCheckSummary(TypedDict):
+    total: int
+    remove: int
+    modify: int
+    assess: int
+    ok: int
+
+class SavePropertyListResultActionCheckedCheck(TypedDict):
+    summary: SavePropertyListResultActionCheckedCheckSummary
+    reportId: NotRequired[str]
+    reportIds: NotRequired[list[str]]
+
+class SavePropertyListResultActionChecked(TypedDict):
+    action: Literal["checked"]
+    check: SavePropertyListResultActionCheckedCheck
+
+class SavePropertyListSuccessPropertyListFiltersFeatureRequirementsItem(TypedDict):
+    feature_id: str
+    '\n    Feature to judge, as saved on the identifiers, for example spektre_aspi.\n    '
+    min_value: NotRequired[float | None]
+    '\n    Lowest numeric value that passes.\n    '
+    max_value: NotRequired[float | None]
+    '\n    Highest numeric value that passes.\n    '
+    allowed_values: NotRequired[list[JsonValue] | None]
+    '\n    Values that pass, for boolean or categorical features.\n    '
+    if_not_covered: NotRequired[Literal["exclude", "include"] | None]
+    '\n    exclude (default) removes a property with no live value for this feature; include keeps it.\n    '
+    policy_id: NotRequired[str]
+    '\n    Optional AdCP attribution to the policy that authorizes this threshold.\n    '
+
+class SavePropertyListSuccessPropertyListFilters(TypedDict):
+    channels_any: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement"]] | None]
+    '\n    AdCP channel filter. Does not limit where the list applies.\n    '
+    countries_all: NotRequired[list[str] | None]
+    '\n    ISO 3166-1 alpha-2 country codes\n    '
+    property_types: NotRequired[list[Literal["website", "mobile_app", "ctv_app", "desktop_app", "dooh", "podcast", "radio", "streaming_audio"]] | None]
+    '\n    Property inventory types\n    '
+    feature_requirements: NotRequired[list[SavePropertyListSuccessPropertyListFiltersFeatureRequirementsItem] | None]
+    '\n    AdCP feature requirements, all of which a property must meet, judged against the account\'s saved scores (e.g. spektre_aspi min_value 20).\n    '
+
+class SavePropertyListSuccessPropertyListIdentifierPageItemFeaturesValue(TypedDict):
+    value: bool | float | str
+    '\n    The score: a number, a string or a boolean.\n    '
+    unit: NotRequired[str]
+    '\n    Unit of a numeric value.\n    '
+    confidence: NotRequired[float]
+    '\n    Confidence in the value, from 0 to 1.\n    '
+    measured_at: NotRequired[str]
+    '\n    When the value was measured.\n    '
+    expires_at: NotRequired[str]
+    '\n    When the value stops counting.\n    '
+    methodology_version: NotRequired[str]
+    '\n    Version of the method that produced the value.\n    '
+
+class SavePropertyListSuccessPropertyListIdentifierPageItem(TypedDict):
+    type: Literal["domain", "subdomain", "network_id", "ios_bundle", "android_package", "apple_app_store_id", "google_play_id", "roku_store_id", "fire_tv_asin", "samsung_app_id", "apple_tv_bundle", "bundle_id", "venue_id", "screen_id", "openooh_venue_type", "rss_url", "apple_podcast_id", "spotify_collection_id", "podcast_guid", "station_id", "facility_id"]
+    value: str
+    value_truncated: NotRequired[Literal[True]]
+    '\n    True when value was cut to 512 bytes and ends with an ellipsis; it no longer matches a property.\n    '
+    features: NotRequired[dict[str, SavePropertyListSuccessPropertyListIdentifierPageItemFeaturesValue]]
+    '\n    Your current scores for this property, as saved: a map from feature id to AdCP\'s property feature value (without its free-form details and ext).\n    '
+
+class SavePropertyListSuccessPropertyListProjectionIdentifierPage(TypedDict):
+    category: Literal["all", "unresolved", "registered"]
+    offset: int
+    returned: int
+    total: int
+    items: list[SavePropertyListSuccessPropertyListIdentifierPageItem]
+    nextOffset: NotRequired[int]
+    valueTruncatedCount: NotRequired[int]
+
+class SavePropertyListSuccessPropertyListPushPending(TypedDict):
+    mediaBuyId: str
+    '\n    The media buy affected\n    '
+
+class SavePropertyListSuccessPropertyListResolutionSummary(TypedDict):
+    totalRequested: int
+    '\n    Number of unique identifiers the caller submitted (after per-type normalization and dedup)\n    '
+    resolvedCount: int
+    '\n    Identifiers successfully resolved to local Property records\n    '
+    registeredCount: int
+    '\n    Identifiers present in the AAO registry but with no local Property record yet (not yet targetable)\n    '
+    unresolvedCount: int
+    '\n    Identifiers not found anywhere; they will NOT participate in targeting\n    '
+    resolutionRate: float
+    '\n    resolvedCount / totalRequested as a fraction 0–1 (0 when totalRequested is 0)\n    '
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryEnforcedByAnotherRouteCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCampaignCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryPauseFailedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryPausedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingSellerApproval: TypeAlias = "list[SavePropertyListSuccessPropertyListPushPending]"
+
+SavePropertyListSuccessPropertyListSaveCascadeSummarySellerFailedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummarySellerUpdatedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryTotalMediaBuys: TypeAlias = int
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryUpdatedCount: TypeAlias = int
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryEnforcedByAnotherRouteCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryEnforcedByAnotherRouteCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryEnforcedByAnotherRouteCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCampaignCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryFailedCampaignCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCampaignCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryFailedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryPauseFailedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryPauseFailedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPauseFailedCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryPausedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryPausedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPausedCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryPendingCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryPendingCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPendingCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryPendingSellerApproval: TypeAlias = "list[SavePropertyListSuccessPropertyListPushPending]"
+
+SavePropertyListSuccessPropertyListCascadeSummaryPendingSellerApproval: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryPendingSellerApproval
+
+SavePropertyListSuccessV3PropertyListCascadeSummarySellerFailedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummarySellerFailedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummarySellerFailedCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummarySellerUpdatedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummarySellerUpdatedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummarySellerUpdatedCount
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryTotalMediaBuys: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryTotalMediaBuys: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryTotalMediaBuys
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryUpdatedCount: TypeAlias = int
+
+SavePropertyListSuccessPropertyListCascadeSummaryUpdatedCount: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryUpdatedCount
+
+class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError(TypedDict):
+    code: str
+    message: str
+
+SavePropertyListSuccessPropertyListPushActionRequiredOutcomePauseFailedPauseError: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError
+
+SavePropertyListSuccessV3PropertyListPushActionRequiredReason: TypeAlias = Literal["list_update_not_applied", "list_not_enforceable"]
+
+class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailed(TypedDict):
+    mediaBuyId: str
+    '\n    The media buy affected\n    '
+    outcome: Literal["pause_failed"]
+    '\n    The buy could not be paused. It may still be delivering without its property lists enforced.\n    '
+    reason: SavePropertyListSuccessV3PropertyListPushActionRequiredReason
+    pauseError: SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError
+    '\n    Why the pause failed\n    '
+
+SavePropertyListSuccessPropertyListPushActionRequiredOutcomePauseFailed: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailed
+
+class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseRequested(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["pause_requested"]
+    '\n    The pause is unconfirmed; delivery may continue.\n    '
+    reason: SavePropertyListSuccessV3PropertyListPushActionRequiredReason
+
+class SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePaused(TypedDict):
+    mediaBuyId: str
+    '\n    The media buy affected\n    '
+    outcome: Literal["paused"]
+    '\n    The buy was paused. It stays paused until the buyer resumes it.\n    '
+    reason: SavePropertyListSuccessV3PropertyListPushActionRequiredReason
+
+SavePropertyListSuccessPropertyListPushActionRequiredOutcomePaused: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePaused
+
+SavePropertyListSuccessV3PropertyListPushActionRequired: TypeAlias = "SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePaused | SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseFailed | SavePropertyListSuccessV3PropertyListPushActionRequiredOutcomePauseRequested"
+
+SavePropertyListSuccessPropertyListPushActionRequired: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequired
+
+SavePropertyListSuccessPropertyListSaveCascadeSummaryActionRequired: TypeAlias = "list[SavePropertyListSuccessV3PropertyListPushActionRequired]"
+
+class SavePropertyListSuccessPropertyListSaveCascadeSummary(TypedDict):
+    totalMediaBuys: SavePropertyListSuccessPropertyListSaveCascadeSummaryTotalMediaBuys
+    updatedCount: SavePropertyListSuccessPropertyListSaveCascadeSummaryUpdatedCount
+    failedCount: SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCount
+    sellerUpdatedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummarySellerUpdatedCount]
+    '\n    Active media buys whose seller confirmed an update_media_buy call. Present whenever at least one active media buy was checked.\n    '
+    sellerFailedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummarySellerFailedCount]
+    '\n    Active media buys whose update_media_buy call failed. Present whenever at least one active media buy was checked.\n    '
+    enforcedByAnotherRouteCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryEnforcedByAnotherRouteCount]
+    '\n    Active media buys proved enforceable by another route, so no update_media_buy call was needed. Present whenever at least one active media buy was checked for enforcement.\n    '
+    pausedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPausedCount]
+    '\n    Active media buys that were paused because they did not take the change or no route enforces their lists. Present whenever at least one active media buy was checked.\n    '
+    pauseFailedCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPauseFailedCount]
+    '\n    Active media buys that needed pausing but could not be paused. Present whenever at least one active media buy was checked.\n    '
+    failedCampaignCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryFailedCampaignCount]
+    '\n    Present only when the push could not run for one or more campaigns at all. Their active media buys are not counted above and were neither updated nor paused; save the list again to retry.\n    '
+    pendingCount: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingCount]
+    '\n    Active media buys whose seller has not yet confirmed the change, either because it queued the change or because the shared cascade deadline elapsed before a push completed or started. They remain pending for the buyer to retry or follow up. Present whenever at least one active media buy was checked.\n    '
+    pendingSellerApproval: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryPendingSellerApproval]
+    '\n    One entry per active media buy awaiting seller confirmation, including buys whose campaign had not started before the shared cascade deadline. Present whenever at least one active media buy was checked.\n    '
+    actionRequired: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummaryActionRequired]
+    errorMessage: NotRequired[str]
+    '\n    Active-buy updates could not be completed for part of the change, such as a restore or a score change whose affected lists could not be looked up. The counts cover only the pushes that completed.\n    '
+    pushedListIds: NotRequired[list[str]]
+    '\n    Property lists affected by a score change in this save whose push to active media buys finished inside the request.\n    '
+    leftToRecheckListIds: NotRequired[list[str]]
+    '\n    Property lists affected by a score change in this save whose push was cancelled or never started when the request ran out of time. Not a failure: the scheduled live-buy re-check catches their buys on its next run.\n    '
+
+class SavePropertyListSuccessPropertyListProjection(TypedDict):
+    id: str
+    name: str
+    purpose: Literal["include", "exclude"]
+    '\n    Whether properties in this list should be included or excluded\n    '
+    identifierCount: int
+    unresolvedIdentifierCount: int
+    registeredIdentifierCount: int
+    identifierPage: SavePropertyListSuccessPropertyListProjectionIdentifierPage
+    propertyCount: int
+    filters: SavePropertyListSuccessPropertyListFilters | None
+    createdAt: str
+    updatedAt: str
+    status: NotRequired[Literal["processing", "ready", "failed"]]
+    errorMessage: NotRequired[str]
+    resolutionSummary: NotRequired[SavePropertyListSuccessPropertyListResolutionSummary]
+    cascadeSummary: NotRequired[SavePropertyListSuccessPropertyListSaveCascadeSummary]
+    appliesToAllCampaigns: NotRequired[bool]
+    replacedPropertyListIds: NotRequired[list[str]]
+    webhookUrl: NotRequired[str]
+    webhookStatus: NotRequired[Literal["pending_verification", "active", "suspended"]]
+
+class SavePropertyListResultActionRestored(TypedDict):
+    action: Literal["restored"]
+    propertyList: SavePropertyListSuccessPropertyListProjection
+
+SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired: TypeAlias = "list[SavePropertyListSuccessV3PropertyListPushActionRequired]"
+
+class SavePropertyListSuccessV3PropertyListCascadeSummary(TypedDict):
+    totalMediaBuys: SavePropertyListSuccessV3PropertyListCascadeSummaryTotalMediaBuys
+    updatedCount: SavePropertyListSuccessV3PropertyListCascadeSummaryUpdatedCount
+    failedCount: SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCount
+    sellerUpdatedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummarySellerUpdatedCount]
+    '\n    Active media buys whose seller confirmed an update_media_buy call. Present whenever at least one active media buy was checked.\n    '
+    sellerFailedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummarySellerFailedCount]
+    '\n    Active media buys whose update_media_buy call failed. Present whenever at least one active media buy was checked.\n    '
+    enforcedByAnotherRouteCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryEnforcedByAnotherRouteCount]
+    '\n    Active media buys proved enforceable by another route, so no update_media_buy call was needed. Present whenever at least one active media buy was checked for enforcement.\n    '
+    pausedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPausedCount]
+    '\n    Active media buys that were paused because they did not take the change or no route enforces their lists. Present whenever at least one active media buy was checked.\n    '
+    pauseFailedCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPauseFailedCount]
+    '\n    Active media buys that needed pausing but could not be paused. Present whenever at least one active media buy was checked.\n    '
+    failedCampaignCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryFailedCampaignCount]
+    '\n    Present only when the push could not run for one or more campaigns at all. Their active media buys are not counted above and were neither updated nor paused; save the list again to retry.\n    '
+    pendingCount: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPendingCount]
+    '\n    Active media buys whose seller has not yet confirmed the change, either because it queued the change or because the shared cascade deadline elapsed before a push completed or started. They remain pending for the buyer to retry or follow up. Present whenever at least one active media buy was checked.\n    '
+    pendingSellerApproval: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryPendingSellerApproval]
+    '\n    One entry per active media buy awaiting seller confirmation, including buys whose campaign had not started before the shared cascade deadline. Present whenever at least one active media buy was checked.\n    '
+    actionRequired: NotRequired[SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired]
+
+class SavePropertyListResultActionArchived(TypedDict):
+    action: Literal["archived"]
+    propertyListId: str
+    cascadeSummary: SavePropertyListSuccessV3PropertyListCascadeSummary
+
+SavePropertyListSuccessPropertyListCascadeSummary: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummary
+
+SavePropertyListSuccessPropertyListCascadeSummaryActionRequired: TypeAlias = SavePropertyListSuccessV3PropertyListCascadeSummaryActionRequired
+
+SavePropertyListSuccessPropertyListPushActionRequiredReason: TypeAlias = SavePropertyListSuccessV3PropertyListPushActionRequiredReason
+
+SavePropertyListSuccessWarnings: TypeAlias = list[str]
+
+class SavePropertyListResultActionCreated(TypedDict):
+    object: SavePropertyListSuccessPropertyListProjection
+    warnings: NotRequired[SavePropertyListSuccessWarnings]
+    action: Literal["created"]
+
+class SavePropertyListResultActionUpdated(TypedDict):
+    object: SavePropertyListSuccessPropertyListProjection
+    warnings: NotRequired[SavePropertyListSuccessWarnings]
+    action: Literal["updated"]
+
+SavePropertyListResult: TypeAlias = "SavePropertyListResultActionChecked | SavePropertyListResultActionCreated | SavePropertyListResultActionUpdated | SavePropertyListResultActionArchived | SavePropertyListResultActionRestored"
+
+class SaveRfpInputOriginDetailsItem(TypedDict):
+    key: str
+    '\n    Entry name.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    value: str | float | bool
+    '\n    Entry value: text, a number or true/false.\n    '
+
+class SaveRfpInputOriginPresetValue(TypedDict):
+    buyer: NotRequired[str]
+    '\n    Stable buyer segment or buyer name.\n    '
+    advertiser: NotRequired[str]
+    '\n    Stable advertiser or brand segment.\n    '
+    category: NotRequired[str]
+    '\n    Commercial category.\n    '
+    location: NotRequired[str]
+    '\n    Geographic location.\n    '
+    market: NotRequired[str]
+    '\n    Commercial market.\n    '
+    channels: NotRequired[list[str]]
+    '\n    Normalized media channels.\n    '
+    objective: NotRequired[str]
+    '\n    Campaign objective.\n    '
+    advertiserClass: NotRequired[Literal["brand", "agency", "marketplace", "other"]]
+    '\n    Advertiser business class.\n    '
+    budgetBand: NotRequired[Literal["under_10k", "10k_50k", "50k_250k", "250k_1m", "over_1m"]]
+    '\n    Stable planning budget band, never exact budget.\n    '
+
+class SaveRfpInputOriginPreset(TypedDict):
+    kind: Literal["typed"]
+    '\n    Current typed Quick preset.\n    '
+    value: SaveRfpInputOriginPresetValue
+    '\n    Quick preset data.\n    '
+
+SaveRfpInputActionCreateOriginPresetKindTyped: TypeAlias = SaveRfpInputOriginPreset
+
+SaveRfpInputOriginPresetKindLegacy: TypeAlias = SaveRfpInputOriginPreset
+
+SaveRfpInputOriginPresetKindTyped: TypeAlias = SaveRfpInputOriginPreset
+
+SaveRfpInputActionCreateOriginPresetKindTypedValue: TypeAlias = SaveRfpInputOriginPresetValue
+
+SaveRfpInputActionCreateOriginPresetValue: TypeAlias = SaveRfpInputOriginPresetValue
+
+SaveRfpInputOriginPresetKindTypedValue: TypeAlias = SaveRfpInputOriginPresetValue
+
+class SaveRfpInputRequestBudgetKindThreeDecimal(TypedDict):
+    kind: Literal["three_decimal"]
+    '\n    Currency with 3 minor-unit decimal places.\n    '
+    amount: float
+    '\n    Budget in a currency with 3 minor-unit decimal places.\n    '
+    currency: Literal["BHD", "JOD", "KWD", "LYD", "OMR", "TND"]
+    '\n    Supported ISO currencies with 3 minor-unit decimal places.\n    '
+
+SaveRfpInputActionAppendTurnRequestBudgetKindThreeDecimal: TypeAlias = SaveRfpInputRequestBudgetKindThreeDecimal
+
+SaveRfpInputActionCreateRequestBudgetKindThreeDecimal: TypeAlias = SaveRfpInputRequestBudgetKindThreeDecimal
+
+class SaveRfpInputRequestBudgetKindTwoDecimal(TypedDict):
+    kind: Literal["two_decimal"]
+    '\n    Currency with 2 minor-unit decimal places.\n    '
+    amount: float
+    '\n    Budget in a currency with 2 minor-unit decimal places.\n    '
+    currency: Literal["AED", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CNY", "CRC", "CUC", "CUP", "CVE", "CZK", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "ILS", "INR", "JMD", "KES", "KGS", "KHR", "KYD", "KZT", "LKR", "LRD", "LSL", "MAD", "MDL", "MKD", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "PAB", "PEN", "PGK", "PHP", "PLN", "QAR", "RON", "RSD", "RUB", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLE", "SRD", "SSP", "STN", "SVC", "SZL", "THB", "TJS", "TMT", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "USD", "UYU", "UZS", "VES", "WST", "XCD", "XCG", "XDR", "XSU", "ZAR", "ZMW", "ZWG", "ZWL"]
+    '\n    Supported ISO currencies with 2 minor-unit decimal places.\n    '
+
+SaveRfpInputActionAppendTurnRequestBudgetKindTwoDecimal: TypeAlias = SaveRfpInputRequestBudgetKindTwoDecimal
+
+SaveRfpInputActionCreateRequestBudgetKindTwoDecimal: TypeAlias = SaveRfpInputRequestBudgetKindTwoDecimal
+
+class SaveRfpInputRequestBudgetKindZeroDecimal(TypedDict):
+    kind: Literal["zero_decimal"]
+    '\n    Currency with 0 minor-unit decimal places.\n    '
+    amount: int
+    '\n    Budget in a currency with 0 minor-unit decimal places.\n    '
+    currency: Literal["AFN", "ALL", "BIF", "CLP", "COP", "DJF", "GNF", "HUF", "IDR", "IQD", "IRR", "ISK", "JPY", "KMF", "KPW", "KRW", "LAK", "LBP", "MGA", "MMK", "PKR", "PYG", "RWF", "SLL", "SOS", "SYP", "UGX", "VND", "VUV", "XAF", "XOF", "XPF", "YER"]
+    '\n    Supported ISO currencies with 0 minor-unit decimal places.\n    '
+
+SaveRfpInputActionAppendTurnRequestBudget: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal | SaveRfpInputRequestBudgetKindTwoDecimal | SaveRfpInputRequestBudgetKindThreeDecimal
+
+SaveRfpInputActionAppendTurnRequestBudgetKindZeroDecimal: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal
+
+SaveRfpInputActionCreateRequestBudget: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal | SaveRfpInputRequestBudgetKindTwoDecimal | SaveRfpInputRequestBudgetKindThreeDecimal
+
+SaveRfpInputActionCreateRequestBudgetKindZeroDecimal: TypeAlias = SaveRfpInputRequestBudgetKindZeroDecimal
+
+class SaveRfpInputRequestFlight(TypedDict):
+    start: str
+    '\n    Start date (inclusive), ISO 8601 calendar date.\n    '
+    end: str
+    '\n    End date (inclusive), ISO 8601 calendar date.\n    '
+
+class SaveRfpInputRequiredLibraryUnitIdsItem(TypedDict):
+    materialId: str
+    '\n    Material id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    unitId: str
+    '\n    Unit id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    renditionRevision: int
+    '\n    Rendition revision.\n    '
+
+SaveRfpInputActionAppendTurnRequiredLibraryUnitIdsItem: TypeAlias = SaveRfpInputRequiredLibraryUnitIdsItem
+
+SaveRfpInputActionCreateRequiredLibraryUnitIdsItem: TypeAlias = SaveRfpInputRequiredLibraryUnitIdsItem
+
+SaveRfpRequestAdvertiser: TypeAlias = str
+
+SaveRfpRequestClientRequestId: TypeAlias = str
+
+SaveRfpRequestJ: TypeAlias = JsonValue
+
+SaveRfpRequestJsonValue: TypeAlias = JsonValue
+
+SaveRfpRequestOriginAdvertiser: TypeAlias = str
+
+SaveRfpRequestOriginBuyer: TypeAlias = str
+
+SaveRfpRequestOriginCategory: TypeAlias = str
+
+SaveRfpRequestOriginChannelsItem: TypeAlias = str
+
+SaveRfpRequestOriginChannels: TypeAlias = "list[SaveRfpRequestOriginChannelsItem]"
+
+SaveRfpRequestOriginMarket: TypeAlias = str
+
+class SaveRfpInputOrigin(TypedDict):
+    kind: Literal["quick", "uploaded", "inbound", "manual", "imported"]
+    '\n    Origin type.\n    '
+    presetId: NotRequired[str]
+    '\n    Preset id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    preset: NotRequired[SaveRfpInputOriginPreset]
+    '\n    Preset data.\n    '
+    sourceMaterialId: NotRequired[str]
+    '\n    Material id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    buyer: NotRequired[SaveRfpRequestOriginBuyer]
+    '\n    Buyer.\n    '
+    advertiser: NotRequired[SaveRfpRequestOriginAdvertiser]
+    '\n    Advertiser.\n    '
+    category: NotRequired[SaveRfpRequestOriginCategory]
+    '\n    Category.\n    '
+    market: NotRequired[SaveRfpRequestOriginMarket]
+    '\n    Market.\n    '
+    channels: NotRequired[SaveRfpRequestOriginChannels]
+    '\n    Channels.\n    '
+    details: NotRequired[list[SaveRfpInputOriginDetailsItem]]
+    '\n    Origin facts as name/value entries.\n    '
+
+SaveRfpInputActionCreateOrigin: TypeAlias = SaveRfpInputOrigin
+
+SaveRfpRequestRepresentationLocale: TypeAlias = RepresentationLocale
+
+SaveRfpRequestRequestConstraintsFormatKinds: TypeAlias = list[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]
+
+SaveRfpRequestRequestConstraintsMustIncludeItem: TypeAlias = str
+
+SaveRfpRequestRequestConstraintsPlanRoles: TypeAlias = list[str]
+
+SaveRfpRequestRequestConstraintsProductCount: TypeAlias = int
+
+SaveRfpRequestRequestConstraintsRequiredCreativeInputsItem: TypeAlias = str
+
+SaveRfpRequestRequestConstraintsRequiredCreativeInputs: TypeAlias = "list[SaveRfpRequestRequestConstraintsRequiredCreativeInputsItem]"
+
+class SaveRfpInputRequestConstraints(TypedDict):
+    format_kinds: NotRequired[SaveRfpRequestRequestConstraintsFormatKinds]
+    '\n    Formats.\n    '
+    productCount: NotRequired[SaveRfpRequestRequestConstraintsProductCount]
+    '\n    Products.\n    '
+    planRoles: NotRequired[SaveRfpRequestRequestConstraintsPlanRoles]
+    '\n    Roles.\n    '
+    measurementRequirements: NotRequired[list[Literal["brand_lift", "closed_loop_attribution", "sales_attribution"]]]
+    '\n    Measurements.\n    '
+    requiredInputs: NotRequired[list[Literal["flight", "audience"]]]
+    '\n    Required inputs.\n    '
+    requiredCreativeInputs: NotRequired[SaveRfpRequestRequestConstraintsRequiredCreativeInputs]
+    '\n    Creative inputs.\n    '
+    locale: NotRequired[str]
+    '\n    Locale.\n    '
+    mustInclude: NotRequired[list[SaveRfpRequestRequestConstraintsMustIncludeItem]]
+    '\n    Legacy inputs (1-16, 1-160 chars).\n    '
+
+SaveRfpInputActionAppendTurnRequestConstraints: TypeAlias = SaveRfpInputRequestConstraints
+
+SaveRfpInputActionCreateRequestConstraints: TypeAlias = SaveRfpInputRequestConstraints
+
+SaveRfpRequestRequestDimensionsAudience: TypeAlias = str
+
+SaveRfpRequestRequestDimensionsChannel: TypeAlias = str
+
+SaveRfpRequestRequestDimensionsChannelsItem: TypeAlias = str
+
+SaveRfpRequestRequestDimensionsChannels: TypeAlias = "list[SaveRfpRequestRequestDimensionsChannelsItem]"
+
+SaveRfpRequestRequestDimensionsCreativeInputsItem: TypeAlias = str
+
+SaveRfpRequestRequestDimensionsCreativeInputs: TypeAlias = "list[SaveRfpRequestRequestDimensionsCreativeInputsItem]"
+
+SaveRfpRequestRequestDimensionsFormatKinds: TypeAlias = list[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]
+
+SaveRfpRequestRequestDimensionsPlanRoles: TypeAlias = list[str]
+
+SaveRfpRequestRequestDimensionsProductCount: TypeAlias = int
+
+class SaveRfpInputRequestDimensions(TypedDict):
+    channels: NotRequired[SaveRfpRequestRequestDimensionsChannels]
+    '\n    Channels.\n    '
+    channel: NotRequired[SaveRfpRequestRequestDimensionsChannel]
+    '\n    Channel.\n    '
+    format_kinds: NotRequired[SaveRfpRequestRequestDimensionsFormatKinds]
+    '\n    Formats.\n    '
+    productCount: NotRequired[SaveRfpRequestRequestDimensionsProductCount]
+    '\n    Products.\n    '
+    planRoles: NotRequired[SaveRfpRequestRequestDimensionsPlanRoles]
+    '\n    Buyer requests; counter-pitch unsupported roles.\n    '
+    audience: NotRequired[SaveRfpRequestRequestDimensionsAudience]
+    '\n    Audience.\n    '
+    creativeInputs: NotRequired[SaveRfpRequestRequestDimensionsCreativeInputs]
+    '\n    Creative inputs.\n    '
+
+class SaveRfpInputRequest(TypedDict):
+    brief: str
+    '\n    Brief.\n    '
+    budget: NotRequired[SaveRfpInputRequestBudgetKindZeroDecimal | SaveRfpInputRequestBudgetKindTwoDecimal | SaveRfpInputRequestBudgetKindThreeDecimal]
+    '\n    Budget.\n    '
+    flight: NotRequired[SaveRfpInputRequestFlight]
+    '\n    Flight dates: start and end, as YYYY-MM-DD.\n    '
+    dimensions: NotRequired[SaveRfpInputRequestDimensions]
+    '\n    Intent.\n    '
+    constraints: NotRequired[SaveRfpInputRequestConstraints]
+    '\n    Constraints.\n    '
+
+SaveRfpInputActionAppendTurnRequest: TypeAlias = SaveRfpInputRequest
+
+SaveRfpInputActionCreateRequest: TypeAlias = SaveRfpInputRequest
+
+SaveRfpInputActionAppendTurnRequestDimensions: TypeAlias = SaveRfpInputRequestDimensions
+
+SaveRfpInputActionCreateRequestDimensions: TypeAlias = SaveRfpInputRequestDimensions
+
+SaveRfpRequestStrategyPosture: TypeAlias = str
+
+class SaveRfpInputStrategy(TypedDict):
+    posture: NotRequired[SaveRfpRequestStrategyPosture]
+    '\n    Posture.\n    '
+    passReason: NotRequired[str]
+    '\n    Pass reason.\n    '
+
+class SaveRfpInput(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: NotRequired[str]
+    '\n    RFP id. Omit it to create an RFP.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    parentTurnId: NotRequired[str]
+    '\n    Parent turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    origin: NotRequired[SaveRfpInputOrigin]
+    '\n    Origin.\n    '
+    purpose: NotRequired[Literal["live", "draft", "evaluation"]]
+    '\n    Purpose.\n    '
+    request: NotRequired[SaveRfpInputRequest]
+    '\n    Request.\n    '
+    strategy: NotRequired[SaveRfpInputStrategy]
+    '\n    Strategy.\n    '
+    requiredEndorsedPairId: NotRequired[str]
+    '\n    Exact currently endorsed seller response pair to require for this composed turn.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    requiredLibraryUnitIds: NotRequired[list[SaveRfpInputRequiredLibraryUnitIdsItem]]
+    '\n    Exact {materialId,unitId,renditionRevision} of reusable, price-free seller-offered Library units.\n    '
+    endorsed: NotRequired[bool]
+    '\n    true endorses the RFP response pair; false removes the endorsement.\n    '
+    endorsementCommentary: NotRequired[str]
+    '\n    Why it is endorsed. Only with endorsed true.\n    '
+    responseMaterialId: NotRequired[str]
+    '\n    Imported response material id to attach.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SaveRfpInputActionAppendTurn: TypeAlias = SaveRfpInput
+
+SaveRfpInputActionAttachResponse: TypeAlias = SaveRfpInput
+
+SaveRfpInputActionCreate: TypeAlias = SaveRfpInput
+
+SaveRfpInputActionEndorse: TypeAlias = SaveRfpInput
+
+SaveRfpInputActionUnendorse: TypeAlias = SaveRfpInput
+
+SaveRfpInputActionAppendTurnStrategy: TypeAlias = SaveRfpInputStrategy
+
+SaveRfpInputActionCreateStrategy: TypeAlias = SaveRfpInputStrategy
+
+SaveRfpSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments(TypedDict):
+    kind: Literal["rfp_turn"]
+    id: str
+
+class SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments
+
+SaveRfpSuccessSaveRfpSuccessFeedbackSavedRfpId: TypeAlias = str
+
+SaveRfpSuccessSaveRfpSuccessFeedbackSavedTurnId: TypeAlias = str
+
+class SaveRfpSuccessSaveRfpSuccessFeedbackSaved(TypedDict):
+    outcome: Literal["feedback_saved"]
+    rfpId: SaveRfpSuccessSaveRfpSuccessFeedbackSavedRfpId
+    turnId: SaveRfpSuccessSaveRfpSuccessFeedbackSavedTurnId
+    idempotentReplay: SaveRfpSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay
+    clientRequestId: str
+    feedbackId: str
+    next: SaveRfpSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn
+
+SaveRfpSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments(TypedDict):
+    kind: Literal["rfp_turn"]
+    id: str
+
+class SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments
+
+SaveRfpSuccessSaveRfpSuccessOutcomeSavedRfpId: TypeAlias = str
+
+SaveRfpSuccessSaveRfpSuccessOutcomeSavedTurnId: TypeAlias = str
+
+class SaveRfpSuccessSaveRfpSuccessOutcomeSaved(TypedDict):
+    outcome: Literal["outcome_saved"]
+    rfpId: SaveRfpSuccessSaveRfpSuccessOutcomeSavedRfpId
+    turnId: SaveRfpSuccessSaveRfpSuccessOutcomeSavedTurnId
+    idempotentReplay: SaveRfpSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay
+    outcomeId: str
+    next: SaveRfpSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn
+
+SaveRfpSuccessSaveRfpSuccessPairedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpSuccessSaveRfpSuccessPairedNextRfpArguments(TypedDict):
+    kind: Literal["rfp"]
+    id: str
+
+class SaveRfpSuccessSaveRfpSuccessPairedNextRfp(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpSuccessSaveRfpSuccessPairedNextRfpArguments
+
+SaveRfpSuccessSaveRfpSuccessPairedRfpId: TypeAlias = str
+
+SaveRfpSuccessSaveRfpSuccessPairedTurnId: TypeAlias = str
+
+class SaveRfpSuccessSaveRfpSuccessPaired(TypedDict):
+    outcome: Literal["paired"]
+    rfpId: SaveRfpSuccessSaveRfpSuccessPairedRfpId
+    turnId: SaveRfpSuccessSaveRfpSuccessPairedTurnId
+    idempotentReplay: SaveRfpSuccessSaveRfpSuccessPairedIdempotentReplay
+    pairId: str
+    paired: Literal[True]
+    endorsed: bool
+    responseKind: Literal["turn", "material"]
+    clientRequestId: str
+    next: SaveRfpSuccessSaveRfpSuccessPairedNextRfp
+
+class SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting(TypedDict):
+    status: Literal["not_awaiting"]
+    reason: Literal["already_settled"]
+
+class SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusQueued(TypedDict):
+    status: Literal["queued"]
+
+SaveRfpSuccessSaveRfpSuccessReleasedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpSuccessSaveRfpSuccessReleasedNextRfpArguments(TypedDict):
+    kind: Literal["rfp"]
+    id: str
+
+class SaveRfpSuccessSaveRfpSuccessReleasedNextRfp(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpSuccessSaveRfpSuccessReleasedNextRfpArguments
+
+SaveRfpSuccessSaveRfpSuccessReleasedRfpId: TypeAlias = str
+
+SaveRfpSuccessSaveRfpSuccessReleasedTurnId: TypeAlias = str
+
+class SaveRfpSuccessSaveRfpSuccessReleased(TypedDict):
+    outcome: Literal["released"]
+    rfpId: SaveRfpSuccessSaveRfpSuccessReleasedRfpId
+    turnId: SaveRfpSuccessSaveRfpSuccessReleasedTurnId
+    idempotentReplay: SaveRfpSuccessSaveRfpSuccessReleasedIdempotentReplay
+    released: Literal[True]
+    delivery: NotRequired[SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusQueued | SaveRfpSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting]
+    next: SaveRfpSuccessSaveRfpSuccessReleasedNextRfp
+
+SaveRfpSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments(TypedDict):
+    kind: Literal["rfp_turn"]
+    id: str
+
+class SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments
+
+SaveRfpSuccessSaveRfpSuccessRepresentationSavedRfpId: TypeAlias = str
+
+SaveRfpSuccessSaveRfpSuccessRepresentationSavedTurnId: TypeAlias = str
+
+class SaveRfpSuccessSaveRfpSuccessRepresentationSaved(TypedDict):
+    outcome: Literal["representation_saved"]
+    rfpId: SaveRfpSuccessSaveRfpSuccessRepresentationSavedRfpId
+    turnId: SaveRfpSuccessSaveRfpSuccessRepresentationSavedTurnId
+    idempotentReplay: SaveRfpSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay
+    clientRequestId: str
+    representationId: str
+    representationState: Literal["queued", "processing", "ready", "failed", "canceled"]
+    next: SaveRfpSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn
+
+SaveRfpSuccessSaveRfpSuccessTurnSavedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurnArguments(TypedDict):
+    kind: Literal["rfp_turn"]
+    id: str
+
+class SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurn(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurnArguments
+
+SaveRfpSuccessSaveRfpSuccessTurnSavedRfpId: TypeAlias = str
+
+SaveRfpSuccessSaveRfpSuccessTurnSavedTurnId: TypeAlias = str
+
+class SaveRfpSuccessSaveRfpSuccessTurnSaved(TypedDict):
+    outcome: Literal["turn_saved"]
+    rfpId: SaveRfpSuccessSaveRfpSuccessTurnSavedRfpId
+    turnId: SaveRfpSuccessSaveRfpSuccessTurnSavedTurnId
+    idempotentReplay: SaveRfpSuccessSaveRfpSuccessTurnSavedIdempotentReplay
+    turnNumber: int
+    responseState: str
+    next: SaveRfpSuccessSaveRfpSuccessTurnSavedNextRfpTurn
+
+SaveRfpResult: TypeAlias = "SaveRfpSuccessSaveRfpSuccessTurnSaved | SaveRfpSuccessSaveRfpSuccessFeedbackSaved | SaveRfpSuccessSaveRfpSuccessPaired | SaveRfpSuccessSaveRfpSuccessReleased | SaveRfpSuccessSaveRfpSuccessRepresentationSaved | SaveRfpSuccessSaveRfpSuccessOutcomeSaved"
+
+class SaveRfpTurnInputRepresentation(TypedDict):
+    format: Literal["seller_response_json", "buyer_proposal_json", "semantic_document_json", "html", "pdf", "pptx"]
+    '\n    Format.\n    '
+    renderProfile: NotRequired[Literal["seller_proposal_v1"]]
+    '\n    Renderer profile.\n    '
+    locale: NotRequired[RepresentationLocale]
+    '\n    BCP-47 locale.\n    '
+    audience: NotRequired[Literal["seller_preview", "buyer_delivery"]]
+    '\n    Audience: buyer_delivery (default; no seller notes) or seller_preview.\n    '
+
+SaveRfpInputActionRequestRepresentationRepresentation: TypeAlias = SaveRfpTurnInputRepresentation
+
+SaveRfpTurnRequestCancelRepresentationId: TypeAlias = str
+
+SaveRfpTurnRequestCommentary: TypeAlias = str
+
+SaveRfpTurnRequestDetails: TypeAlias = JsonValue
+
+SaveRfpTurnRequestFeedbackItemKey: TypeAlias = str
+
+SaveRfpTurnRequestFeedbackItemValue: TypeAlias = str | float | bool
+
+class SaveRfpTurnInputFeedbackItem(TypedDict):
+    key: SaveRfpTurnRequestFeedbackItemKey
+    '\n    Entry name.\n    '
+    value: SaveRfpTurnRequestFeedbackItemValue
+    '\n    Entry value: text, a number or true/false.\n    '
+
+SaveRfpTurnRequestOutcomeDetailsItemKey: TypeAlias = str
+
+SaveRfpTurnRequestOutcomeDetailsItemValue: TypeAlias = str | float | bool
+
+class SaveRfpTurnInputOutcomeDetailsItem(TypedDict):
+    key: SaveRfpTurnRequestOutcomeDetailsItemKey
+    '\n    Entry name.\n    '
+    value: SaveRfpTurnRequestOutcomeDetailsItemValue
+    '\n    Entry value: text, a number or true/false.\n    '
+
+class SaveRfpTurnInputOutcome(TypedDict):
+    result: NotRequired[str]
+    '\n    Result.\n    '
+    finality: NotRequired[Literal["preliminary", "final", "mixed"]]
+    '\n    Finality.\n    '
+    details: NotRequired[list[SaveRfpTurnInputOutcomeDetailsItem]]
+    '\n    Details as name/value entries, such as bookedBudget (number) and currency.\n    '
+
+SaveRfpInputActionRecordOutcomeOutcome: TypeAlias = SaveRfpTurnInputOutcome
+
+class SaveRfpTurnInputWithCancelRepresentationId(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: NotRequired[Literal[True]]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: NotRequired[SaveRfpTurnInputRepresentation]
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: str
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
+    '\n    Feedback as name/value entries.\n    '
+    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
+    '\n    Seller grade.\n    '
+    ledBy: NotRequired[Literal["agent", "human"]]
+    '\n    Who led the response.\n    '
+    commentary: NotRequired[str]
+    '\n    Seller commentary.\n    '
+    outcome: NotRequired[SaveRfpTurnInputOutcome]
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SaveRfpInputActionCancelRepresentation: TypeAlias = SaveRfpTurnInputWithCancelRepresentationId
+
+class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithCommentary(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: NotRequired[Literal[True]]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: NotRequired[SaveRfpTurnInputRepresentation]
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: NotRequired[str]
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
+    '\n    Feedback as name/value entries.\n    '
+    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
+    '\n    Seller grade.\n    '
+    ledBy: NotRequired[Literal["agent", "human"]]
+    '\n    Who led the response.\n    '
+    commentary: str
+    '\n    Seller commentary.\n    '
+    outcome: NotRequired[SaveRfpTurnInputOutcome]
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: NotRequired[Literal[True]]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: NotRequired[SaveRfpTurnInputRepresentation]
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: NotRequired[str]
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: list[SaveRfpTurnInputFeedbackItem]
+    '\n    Feedback as name/value entries.\n    '
+    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
+    '\n    Seller grade.\n    '
+    ledBy: NotRequired[Literal["agent", "human"]]
+    '\n    Who led the response.\n    '
+    commentary: NotRequired[str]
+    '\n    Seller commentary.\n    '
+    outcome: NotRequired[SaveRfpTurnInputOutcome]
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SaveRfpInputActionRecordFeedback: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
+
+SaveRfpInputSaveRfpInputActionRecordFeedbackWithCommentary: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
+
+SaveRfpInputSaveRfpInputActionRecordFeedbackWithFeedback: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
+
+SaveRfpInputSaveRfpInputActionRecordFeedbackWithGrade: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
+
+SaveRfpInputSaveRfpInputActionRecordFeedbackWithLedBy: TypeAlias = SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback
+
+class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithGrade(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: NotRequired[Literal[True]]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: NotRequired[SaveRfpTurnInputRepresentation]
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: NotRequired[str]
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
+    '\n    Feedback as name/value entries.\n    '
+    grade: Literal["A", "B", "C", "D", "F"]
+    '\n    Seller grade.\n    '
+    ledBy: NotRequired[Literal["agent", "human"]]
+    '\n    Who led the response.\n    '
+    commentary: NotRequired[str]
+    '\n    Seller commentary.\n    '
+    outcome: NotRequired[SaveRfpTurnInputOutcome]
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithLedBy(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: NotRequired[Literal[True]]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: NotRequired[SaveRfpTurnInputRepresentation]
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: NotRequired[str]
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
+    '\n    Feedback as name/value entries.\n    '
+    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
+    '\n    Seller grade.\n    '
+    ledBy: Literal["agent", "human"]
+    '\n    Who led the response.\n    '
+    commentary: NotRequired[str]
+    '\n    Seller commentary.\n    '
+    outcome: NotRequired[SaveRfpTurnInputOutcome]
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveRfpTurnInputWithOutcome(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: NotRequired[Literal[True]]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: NotRequired[SaveRfpTurnInputRepresentation]
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: NotRequired[str]
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
+    '\n    Feedback as name/value entries.\n    '
+    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
+    '\n    Seller grade.\n    '
+    ledBy: NotRequired[Literal["agent", "human"]]
+    '\n    Who led the response.\n    '
+    commentary: NotRequired[str]
+    '\n    Seller commentary.\n    '
+    outcome: SaveRfpTurnInputOutcome
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SaveRfpInputActionRecordOutcome: TypeAlias = SaveRfpTurnInputWithOutcome
+
+class SaveRfpTurnInputWithReleased(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: Literal[True]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: NotRequired[SaveRfpTurnInputRepresentation]
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: NotRequired[str]
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
+    '\n    Feedback as name/value entries.\n    '
+    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
+    '\n    Seller grade.\n    '
+    ledBy: NotRequired[Literal["agent", "human"]]
+    '\n    Who led the response.\n    '
+    commentary: NotRequired[str]
+    '\n    Seller commentary.\n    '
+    outcome: NotRequired[SaveRfpTurnInputOutcome]
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SaveRfpInputActionReleaseTurn: TypeAlias = SaveRfpTurnInputWithReleased
+
+class SaveRfpTurnInputWithRepresentation(TypedDict):
+    clientRequestId: NotRequired[str]
+    '\n    Idempotency key.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    rfpId: str
+    '\n    RFP id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    turnId: str
+    '\n    Turn id.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    released: NotRequired[Literal[True]]
+    '\n    true releases this ready turn.\n    '
+    expiresAt: NotRequired[str]
+    '\n    When you send a proposal your team wrote to a buyer, you can specify how long they have to accept it. The default is 24 hours, and you need to give them at least 1 hour, ending no later than the flight\'s start.\n    '
+    representation: SaveRfpTurnInputRepresentation
+    '\n    Request a proposal file.\n    '
+    cancelRepresentationId: NotRequired[str]
+    '\n    Cancel this requested proposal file.\n\nLeading/trailing whitespace is trimmed; the result must contain a visible character and no control, bidi, or line-separator characters.\n    '
+    feedback: NotRequired[list[SaveRfpTurnInputFeedbackItem]]
+    '\n    Feedback as name/value entries.\n    '
+    grade: NotRequired[Literal["A", "B", "C", "D", "F"]]
+    '\n    Seller grade.\n    '
+    ledBy: NotRequired[Literal["agent", "human"]]
+    '\n    Who led the response.\n    '
+    commentary: NotRequired[str]
+    '\n    Seller commentary.\n    '
+    outcome: NotRequired[SaveRfpTurnInputOutcome]
+    '\n    Outcome\n    '
+    declineReason: NotRequired[str]
+    '\n    Decline the unanswered request held for you. The buyer is told this reason as your decline, so write nothing private in it.\n    '
+    retry: NotRequired[Literal[True]]
+    '\n    true has your proposal agent answer the unanswered request again.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SaveRfpInputActionRequestRepresentation: TypeAlias = SaveRfpTurnInputWithRepresentation
+
+SaveRfpTurnInput: TypeAlias = "SaveRfpTurnInputWithReleased | SaveRfpTurnInputWithRepresentation | SaveRfpTurnInputWithCancelRepresentationId | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithFeedback | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithGrade | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithLedBy | SaveRfpTurnInputWithFeedbackGradeLedByCommentaryWithCommentary | SaveRfpTurnInputWithOutcome"
+
+class SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusNotAwaiting(TypedDict):
+    status: Literal["not_awaiting"]
+    reason: Literal["already_settled"]
+
+class SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusQueued(TypedDict):
+    status: Literal["queued"]
+
+SaveRfpTurnSuccessSaveRfpSuccessDeclinedDelivery: TypeAlias = "SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusQueued | SaveRfpTurnSuccessSaveRfpSuccessDeclinedDeliveryStatusNotAwaiting"
+
+SaveRfpTurnSuccessSaveRfpSuccessDeclinedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItemArguments(TypedDict):
+    kind: Literal["work_item"]
+    workItemKind: Literal["rfp_response"]
+    id: str
+
+class SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItem(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItemArguments
+
+SaveRfpTurnSuccessSaveRfpSuccessDeclinedRfpId: TypeAlias = str
+
+SaveRfpTurnSuccessSaveRfpSuccessDeclinedTurnId: TypeAlias = str
+
+class SaveRfpTurnSuccessSaveRfpSuccessDeclined(TypedDict):
+    outcome: Literal["declined"]
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessDeclinedRfpId
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessDeclinedTurnId
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessDeclinedIdempotentReplay
+    declined: Literal[True]
+    delivery: SaveRfpTurnSuccessSaveRfpSuccessDeclinedDelivery
+    next: SaveRfpTurnSuccessSaveRfpSuccessDeclinedNextWorkItem
+
+SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments(TypedDict):
+    kind: Literal["rfp_turn"]
+    id: str
+
+class SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurnArguments
+
+SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedRfpId: TypeAlias = str
+
+SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedTurnId: TypeAlias = str
+
+class SaveRfpTurnSuccessSaveRfpSuccessFeedbackSaved(TypedDict):
+    outcome: Literal["feedback_saved"]
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedRfpId
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedTurnId
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedIdempotentReplay
+    clientRequestId: str
+    feedbackId: str
+    next: SaveRfpTurnSuccessSaveRfpSuccessFeedbackSavedNextRfpTurn
+
+SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments(TypedDict):
+    kind: Literal["rfp_turn"]
+    id: str
+
+class SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurnArguments
+
+SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedRfpId: TypeAlias = str
+
+SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedTurnId: TypeAlias = str
+
+class SaveRfpTurnSuccessSaveRfpSuccessOutcomeSaved(TypedDict):
+    outcome: Literal["outcome_saved"]
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedRfpId
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedTurnId
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedIdempotentReplay
+    outcomeId: str
+    next: SaveRfpTurnSuccessSaveRfpSuccessOutcomeSavedNextRfpTurn
+
+class SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting(TypedDict):
+    status: Literal["not_awaiting"]
+    reason: Literal["already_settled"]
+
+class SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusQueued(TypedDict):
+    status: Literal["queued"]
+
+SaveRfpTurnSuccessSaveRfpSuccessReleasedDelivery: TypeAlias = "SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusQueued | SaveRfpTurnSuccessSaveRfpSuccessReleasedDeliveryStatusNotAwaiting"
+
+SaveRfpTurnSuccessSaveRfpSuccessReleasedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpTurnSuccessSaveRfpSuccessReleasedNextArguments(TypedDict):
+    kind: Literal["rfp"]
+    id: str
+
+class SaveRfpTurnSuccessSaveRfpSuccessReleasedNext(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpTurnSuccessSaveRfpSuccessReleasedNextArguments
+
+SaveRfpTurnSuccessSaveRfpSuccessReleasedRfpId: TypeAlias = str
+
+SaveRfpTurnSuccessSaveRfpSuccessReleasedTurnId: TypeAlias = str
+
+class SaveRfpTurnSuccessSaveRfpSuccessReleased(TypedDict):
+    outcome: Literal["released"]
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessReleasedRfpId
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessReleasedTurnId
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessReleasedIdempotentReplay
+    released: Literal[True]
+    delivery: NotRequired[SaveRfpTurnSuccessSaveRfpSuccessReleasedDelivery]
+    next: SaveRfpTurnSuccessSaveRfpSuccessReleasedNext
+
+SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments(TypedDict):
+    kind: Literal["rfp_turn"]
+    id: str
+
+class SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurnArguments
+
+SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedRfpId: TypeAlias = str
+
+SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedTurnId: TypeAlias = str
+
+class SaveRfpTurnSuccessSaveRfpSuccessRepresentationSaved(TypedDict):
+    outcome: Literal["representation_saved"]
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedRfpId
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedTurnId
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedIdempotentReplay
+    clientRequestId: str
+    representationId: str
+    representationState: Literal["queued", "processing", "ready", "failed", "canceled"]
+    next: SaveRfpTurnSuccessSaveRfpSuccessRepresentationSavedNextRfpTurn
+
+class SaveRfpTurnSuccessSaveRfpSuccessRetriedDelivery(TypedDict):
+    status: Literal["queued"]
+
+SaveRfpTurnSuccessSaveRfpSuccessRetriedIdempotentReplay: TypeAlias = bool
+
+class SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItemArguments(TypedDict):
+    kind: Literal["work_item"]
+    workItemKind: Literal["rfp_response"]
+    id: str
+
+class SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItem(TypedDict):
+    tool: Literal["get"]
+    arguments: SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItemArguments
+
+SaveRfpTurnSuccessSaveRfpSuccessRetriedRfpId: TypeAlias = str
+
+SaveRfpTurnSuccessSaveRfpSuccessRetriedTurnId: TypeAlias = str
+
+class SaveRfpTurnSuccessSaveRfpSuccessRetried(TypedDict):
+    outcome: Literal["retried"]
+    rfpId: SaveRfpTurnSuccessSaveRfpSuccessRetriedRfpId
+    turnId: SaveRfpTurnSuccessSaveRfpSuccessRetriedTurnId
+    idempotentReplay: SaveRfpTurnSuccessSaveRfpSuccessRetriedIdempotentReplay
+    retried: Literal[True]
+    delivery: SaveRfpTurnSuccessSaveRfpSuccessRetriedDelivery
+    next: SaveRfpTurnSuccessSaveRfpSuccessRetriedNextWorkItem
+
+SaveRfpTurnResult: TypeAlias = "SaveRfpTurnSuccessSaveRfpSuccessFeedbackSaved | SaveRfpTurnSuccessSaveRfpSuccessReleased | SaveRfpTurnSuccessSaveRfpSuccessRepresentationSaved | SaveRfpTurnSuccessSaveRfpSuccessOutcomeSaved | SaveRfpTurnSuccessSaveRfpSuccessDeclined | SaveRfpTurnSuccessSaveRfpSuccessRetried"
+
+class SaveSellerInputAdmissionDecisionDecline(TypedDict):
+    intakeId: str
+    '\n    Pending buyer-account intake ID from get(account_relationship).\n    '
+    expectedVersion: int
+    '\n    Current intake version from get(account_relationship).\n    '
+    decision: Literal["decline"]
+    '\n    Decline this pending buyer-account intake.\n    '
+    message: str
+    '\n    Reason recorded with the decision to decline this intake.\n    '
+
+class SaveSellerInputAdmissionDecisionReopen(TypedDict):
+    intakeId: str
+    '\n    Declined buyer-account intake ID from get(account_relationship).\n    '
+    expectedVersion: int
+    '\n    Current intake version from get(account_relationship).\n    '
+    decision: Literal["reopen"]
+    '\n    Return this declined intake to pending review.\n    '
+    message: NotRequired[str]
+    '\n    Optional note recorded with this decision.\n    '
+
+class SaveSellerInputConfiguredCapabilities(TypedDict):
+    offersCreativeReview: NotRequired[bool]
+    '\n    Advertise creative review to buyers.\n    '
+    offersCampaignApproval: NotRequired[bool]
+    '\n    Advertise campaign approval to buyers.\n    '
+
+class SaveSellerInputDemandContactValue(TypedDict):
+    name: str
+    '\n    Name of the buyer-facing demand contact.\n    '
+    email: str
+    '\n    Email address of the buyer-facing demand contact.\n    '
+
+class SaveSellerInputDemoLease(TypedDict):
+    action: Literal["reset", "delete"]
+    '\n    reset rebuilds the sample data; delete removes the demo and its data.\n    '
+    confirm: NotRequired[bool]
+    '\n    Send true after the person confirms; without it nothing changes.\n    '
+
+class SaveSellerInputDemoRehearsal(TypedDict):
+    action: Literal["prepare", "start"]
+    '\n    prepare loads the teaching sources. start opens the held-out evaluation once rehearsal.state is ready.\n    '
+    clientRequestId: NotRequired[str]
+    '\n    Required for start. The same key returns the same run.\n    '
+
+class SaveSellerInputDemo(TypedDict):
+    rehearsal: NotRequired[SaveSellerInputDemoRehearsal]
+    '\n    Demo rehearsal step. State: get(seller, include: ["demoEvaluation"]).\n    '
+    lease: NotRequired[SaveSellerInputDemoLease]
+    '\n    Reset or delete the demo, with confirm: true.\n    '
+    expiresAt: NotRequired[str]
+    '\n    New expiry: after the current one, at most 7 days past it.\n    '
+    sourceRecipeIds: NotRequired[list[Literal["sample-publisher-display", "sample-publisher-ctv", "sample-retail-media"]]]
+    '\n    The complete set of sample sources; keep sample-publisher-display.\n    '
+
+class SaveSellerInputDistributionChatgptApproveListing(TypedDict):
+    fingerprint: str
+    '\n    listingFingerprint you reviewed.\n    '
+    acknowledgeLegacyConflicts: NotRequired[Literal[True]]
+    '\n    Confirm the current value of a legacy conflict.\n    '
+
+class SaveSellerInputDistributionChatgptIconsSourceAutomatic(TypedDict):
+    source: Literal["automatic"]
+    '\n    Brand-identity icons.\n    '
+
+class SaveSellerInputDistributionChatgptIconsSourceManual(TypedDict):
+    source: Literal["manual"]
+    '\n    Your own icons.\n    '
+    directoryIconDataUrl: str
+    '\n    256 px PNG data URL.\n    '
+    composerIconDataUrl: str
+    '\n    48 px PNG data URL.\n    '
+
+class SaveSellerInputDistributionChatgpt(TypedDict):
+    icons: NotRequired[SaveSellerInputDistributionChatgptIconsSourceAutomatic | SaveSellerInputDistributionChatgptIconsSourceManual]
+    '\n    Icon choice. A change clears the listing approval.\n    '
+    approveListing: NotRequired[SaveSellerInputDistributionChatgptApproveListing]
+    '\n    Approve the reviewed ChatGPT listing: approval_required, an admin approves on the web.\n    '
+
+class SaveSellerInputDistributionRequestTextLine(TypedDict):
+    areaCode: str
+    '\n    US area code to buy the number in.\n    '
+    requestId: str
+    '\n    Idempotency UUID for this intended line. Sending it again returns the same approval.\n    '
+
+class SaveSellerInputDistribution(TypedDict):
+    openaiChallengeToken: NotRequired[str | None]
+    '\n    OpenAI domain-challenge token, or null to remove it.\n    '
+    confirmReplace: NotRequired[bool]
+    '\n    Confirm replacing the current OpenAI challenge token.\n    '
+    confirmRemove: NotRequired[bool]
+    '\n    Confirm removing the current OpenAI challenge token.\n    '
+    hostname: NotRequired[str]
+    '\n    Public listing domain. To replace a saved one, send preview: true, then confirmationToken.\n    '
+    activateHostname: NotRequired[Literal[True]]
+    '\n    Check DNS, TLS and ownership of the saved domain.\n    '
+    checkOpenaiChallenge: NotRequired[Literal[True]]
+    '\n    Re-check the OpenAI verification URL.\n    '
+    visibility: NotRequired[Literal["unlisted", "interchange", "public"]]
+    '\n    `unlisted` unlists now. `interchange` and `public` return approval_required: an admin approves on the web.\n    '
+    chatgpt: NotRequired[SaveSellerInputDistributionChatgpt]
+    '\n    ChatGPT app: icons, or approve the reviewed listing.\n    '
+    revokeReviewerSandbox: NotRequired[Literal[True]]
+    '\n    Revoke the ChatGPT reviewer sandbox now.\n    '
+    requestTextLine: NotRequired[SaveSellerInputDistributionRequestTextLine]
+    '\n    Buy the agent text line: approval_required, an admin approves on the web. It costs money.\n    '
+    requestReviewerSandbox: NotRequired[Literal[True]]
+    '\n    Request the ChatGPT reviewer sandbox: approval_required, an admin approves on the web. Needs a public listing.\n    '
+
+class SaveSellerInputInformationRequestActionConfirm(TypedDict):
+    action: Literal["confirm"]
+    '\n    Confirm the buyer provided what you asked for.\n    '
+    requestId: str
+    '\n    The information request id from get(account_relationship) case.informationRequest.\n    '
+
+class SaveSellerInputInformationRequestActionRequestSetup(TypedDict):
+    message: str
+    '\n    What you need from the buyer: plain text, 1-2000 characters, no markup.\n    '
+    url: NotRequired[str]
+    '\n    Your own HTTPS process link for the buyer (credit form, portal); no credentials.\n    '
+    expires_at: str
+    '\n    When the request lapses: in the future, within 365 days.\n    '
+
+class SaveSellerInputInformationRequestActionRequest(TypedDict):
+    action: Literal["request"]
+    '\n    Ask the buyer for information or an external action.\n    '
+    intakeId: str
+    '\n    Pending intake ID from get(account_relationship).\n    '
+    setup: SaveSellerInputInformationRequestActionRequestSetup
+    '\n    AdCP\'s account setup object: what you ask the buyer to do.\n    '
+
+class SaveSellerInputInformationRequestActionWithdraw(TypedDict):
+    action: Literal["withdraw"]
+    '\n    Drop your own pending request without deciding the intake.\n    '
+    requestId: str
+    '\n    The information request id from get(account_relationship) case.informationRequest.\n    '
+    reason: NotRequired[str]
+    '\n    Why you are withdrawing it.\n    '
+
+class SaveSellerInputMaterialCandidate(TypedDict):
+    sourceMaterialId: str
+    '\n    Source Material id returned by get(material).\n    '
+    sourceRevision: int
+    '\n    Exact immutable Material source revision reviewed.\n    '
+    candidateId: str
+    '\n    Stable candidate id returned by get(material).\n    '
+    advertiserRef: NotRequired[str]
+    '\n    Required exact advertiser scope for advertiser-confidential Material.\n    '
+
+class SaveSellerInputReadyToInvoiceActionAssertEvidence(TypedDict):
+    reference: NotRequired[str]
+    '\n    Reference in your finance system.\n    '
+    note: NotRequired[str]
+    '\n    Short note.\n    '
+
+class SaveSellerInputReadyToInvoiceActionAssertOperatorUnit(TypedDict):
+    id: str
+    '\n    Unit id.\n    '
+
+class SaveSellerInputReadyToInvoiceActionRevoke(TypedDict):
+    action: Literal["revoke"]
+    '\n    Revoke an assertion: grants billed to that party return to payment_required.\n    '
+    assertionId: str
+    '\n    From get(account_relationship) billingReadiness.\n    '
+    reason: str
+    '\n    Why billability is withdrawn.\n    '
+
+class SaveSellerInputUseCasesItem(TypedDict):
+    useCaseId: Literal["display_with_our_tag", "vast_video_or_audio_with_our_trackers", "format_with_our_trackers", "cost_per_completed_view_video", "cpa_and_conversion_tracking", "audience_or_signal_targeting", "tmp", "creator_sponsorship", "seller_reported_sandbox_buy"]
+    '\n    Use case ID from seller readiness.\n    '
+    stance: Literal["pursuing", "not_for_us"] | None
+    '\n    Seller choice, or null to clear.\n    '
+
+SaveSellerRequestAdmissionBillingEntityLegalName: TypeAlias = str
+
+SaveSellerRequestAdmissionBillingEntityRegistrationNumber: TypeAlias = str
+
+SaveSellerRequestAdmissionBillingEntityTaxId: TypeAlias = str
+
+SaveSellerRequestAdmissionBillingEntityVatId: TypeAlias = str
+
+class SaveSellerInputAdmissionDecisionAdmitBillingEntity(TypedDict):
+    legal_name: SaveSellerRequestAdmissionBillingEntityLegalName
+    '\n    Legal name of the invoiced entity.\n    '
+    vat_id: NotRequired[SaveSellerRequestAdmissionBillingEntityVatId]
+    '\n    VAT id of the invoiced entity.\n    '
+    tax_id: NotRequired[SaveSellerRequestAdmissionBillingEntityTaxId]
+    '\n    Tax id of the invoiced entity.\n    '
+    registration_number: NotRequired[SaveSellerRequestAdmissionBillingEntityRegistrationNumber]
+    '\n    Company registration number of the invoiced entity.\n    '
+
+class SaveSellerInputAdmissionDecisionAdmit(TypedDict):
+    intakeId: str
+    '\n    Pending buyer-account intake ID from get(account_relationship).\n    '
+    expectedVersion: int
+    '\n    Current intake version from get(account_relationship).\n    '
+    decision: Literal["admit"]
+    '\n    Record admission for this pending buyer-account intake.\n    '
+    billing: NotRequired[Literal["agent", "operator"]]
+    '\n    Who is invoiced. Omit to accept what the buyer asked for. operator only if the buyer asked for it.\n    '
+    billing_entity: NotRequired[SaveSellerInputAdmissionDecisionAdmitBillingEntity]
+    '\n    Needs billing operator. Omit to use the entity the buyer named.\n    '
+    message: NotRequired[str]
+    '\n    Optional note recorded with this admission decision.\n    '
+
+SaveSellerRequestChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+SaveSellerRequestCountriesItem: TypeAlias = str
+
+SaveSellerRequestDefaultCurrency: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR", "TRY"]
+
+SaveSellerRequestListingChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+SaveSellerRequestListingCountriesItem: TypeAlias = str
+
+SaveSellerRequestListingPrivacyUrl: TypeAlias = str
+
+SaveSellerRequestListingSupportUrl: TypeAlias = str
+
+SaveSellerRequestListingTermsUrl: TypeAlias = str
+
+SaveSellerRequestListingWebsite: TypeAlias = str
+
+class SaveSellerRequestListing(TypedDict):
+    description: NotRequired[str | None]
+    '\n    Short listing description, or null to clear.\n    '
+    channels: NotRequired[list[SaveSellerRequestListingChannelsItem]]
+    '\n    Buyer-visible channels.\n    '
+    countries: NotRequired[list[SaveSellerRequestListingCountriesItem] | None]
+    '\n    Buyer-visible ISO countries, or null to clear.\n    '
+    acceptsAllCountries: NotRequired[bool]
+    '\n    Accept briefs from every country.\n    '
+    subtitle: NotRequired[str | None]
+    '\n    Channel-listing tagline; ChatGPT shows 30 characters.\n    '
+    website: NotRequired[SaveSellerRequestListingWebsite | None]
+    '\n    Overrides brand.json.\n    '
+    supportUrl: NotRequired[SaveSellerRequestListingSupportUrl | None]
+    '\n    Support page.\n    '
+    privacyUrl: NotRequired[SaveSellerRequestListingPrivacyUrl | None]
+    '\n    Privacy policy.\n    '
+    termsUrl: NotRequired[SaveSellerRequestListingTermsUrl | None]
+    '\n    Terms of service.\n    '
+
+SaveSellerRequestMediaKitChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+
+SaveSellerRequestMediaKitCountriesItem: TypeAlias = str
+
+SaveSellerRequestMediaKitPrivacyUrl: TypeAlias = str
+
+SaveSellerRequestMediaKitSupportUrl: TypeAlias = str
+
+SaveSellerRequestMediaKitTermsUrl: TypeAlias = str
+
+SaveSellerRequestMediaKitWebsite: TypeAlias = str
+
+class SaveSellerRequestMediaKit(TypedDict):
+    description: NotRequired[str | None]
+    '\n    Short listing description, or null to clear.\n    '
+    channels: NotRequired[list[SaveSellerRequestMediaKitChannelsItem]]
+    '\n    Buyer-visible channels.\n    '
+    countries: NotRequired[list[SaveSellerRequestMediaKitCountriesItem] | None]
+    '\n    Buyer-visible ISO countries, or null to clear.\n    '
+    acceptsAllCountries: NotRequired[bool]
+    '\n    Accept briefs from every country.\n    '
+    subtitle: NotRequired[str | None]
+    '\n    Channel-listing tagline; ChatGPT shows 30 characters.\n    '
+    website: NotRequired[SaveSellerRequestMediaKitWebsite | None]
+    '\n    Overrides brand.json.\n    '
+    supportUrl: NotRequired[SaveSellerRequestMediaKitSupportUrl | None]
+    '\n    Support page.\n    '
+    privacyUrl: NotRequired[SaveSellerRequestMediaKitPrivacyUrl | None]
+    '\n    Privacy policy.\n    '
+    termsUrl: NotRequired[SaveSellerRequestMediaKitTermsUrl | None]
+    '\n    Terms of service.\n    '
+
+SaveSellerRequestOperatorDomain: TypeAlias = str
+
+SaveSellerRequestPaymentCurrenciesItem: TypeAlias = Literal["USD", "EUR", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "HKD", "SGD", "SEK", "NOK", "DKK", "PLN", "KRW", "INR", "MXN", "BRL", "ZAR", "TRY"]
+
+SaveSellerRequestReadyToInvoiceBillingEntityLegalName: TypeAlias = str
+
+SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber: TypeAlias = str
+
+SaveSellerRequestReadyToInvoiceBillingEntityTaxId: TypeAlias = str
+
+SaveSellerRequestReadyToInvoiceBillingEntityVatId: TypeAlias = str
+
+class SaveSellerInputReadyToInvoiceActionAssertBillingEntity(TypedDict):
+    legal_name: SaveSellerRequestReadyToInvoiceBillingEntityLegalName
+    '\n    Legal name of the invoiced entity.\n    '
+    vat_id: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityVatId]
+    '\n    VAT id, if the gate shows one.\n    '
+    tax_id: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityTaxId]
+    '\n    Tax id, if the gate shows one.\n    '
+    registration_number: NotRequired[SaveSellerRequestReadyToInvoiceBillingEntityRegistrationNumber]
+    '\n    Company registration number, if the gate shows one.\n    '
+
+class SaveSellerInputReadyToInvoiceActionAssert(TypedDict):
+    action: Literal["assert"]
+    '\n    Assert that the billing party is billable, for one relationship or for an operator.\n    '
+    relationshipId: NotRequired[str]
+    '\n    From get(account_relationship). Send this or operator, not both.\n    '
+    operator: NotRequired[str]
+    '\n    Operator domain. Covers that operator\'s verified brands billed to it at this billing_entity. Needs billing operator.\n    '
+    operator_unit: NotRequired[SaveSellerInputReadyToInvoiceActionAssertOperatorUnit]
+    '\n    AdCP operator unit. Covers only that unit; without it, only brands with no unit.\n    '
+    billing: Literal["operator", "advertiser"]
+    '\n    Who you invoice: operator or advertiser.\n    '
+    billing_entity: SaveSellerInputReadyToInvoiceActionAssertBillingEntity
+    '\n    The legal entity invoiced. Repeat the gate billing_entity exactly, including every identifier it shows.\n    '
+    authority: Literal["crm", "erp", "finance_staff", "external_workflow"]
+    '\n    Where the confirmation comes from.\n    '
+    evidence: NotRequired[SaveSellerInputReadyToInvoiceActionAssertEvidence]
+    '\n    A short reference or note; never a document.\n    '
+    validUntil: NotRequired[str]
+    '\n    When the assertion stops counting; in the future.\n    '
+
+SaveSellerRequestResolveBrand: TypeAlias = str
+
+SaveSellerRequestSellerProposalAgentInputAnswering: TypeAlias = str
+
+SaveSellerRequestSellerProposalAgentInputShadow: TypeAlias = str
+
+class SaveSellerRequestSellerProposalAgentInput(TypedDict):
+    answering: SaveSellerRequestSellerProposalAgentInputAnswering
+    '\n    Who answers your buyers: prime (default) or own.\n    '
+    shadow: SaveSellerRequestSellerProposalAgentInputShadow | None
+    '\n    Also gets each request; proposals are recorded, never shown. null for none.\n    '
+    ownAgentId: str | None
+    '\n    Your proposal agent when own is used, else null.\n    '
+    expectedUpdatedAt: str | None
+    '\n    proposalAgent.updatedAt as read; null if never saved.\n    '
+
+SaveSellerRequestSourceDecisionExpectedVersion: TypeAlias = int
+
+SaveSellerRequestSourceDecisionInventorySourceKey: TypeAlias = str
+
+SaveSellerRequestSourceDecisionRelationshipId: TypeAlias = str
+
+class SaveSellerInputSourceDecisionDecisionBound(TypedDict):
+    relationshipId: SaveSellerRequestSourceDecisionRelationshipId
+    inventorySourceKey: SaveSellerRequestSourceDecisionInventorySourceKey
+    expectedVersion: SaveSellerRequestSourceDecisionExpectedVersion
+    decision: Literal["bound"]
+    '\n    Map an account.\n    '
+    bindingMode: NotRequired[Literal["dedicated", "shared_default", "operator_shared"]]
+    '\n    dedicated (the default) maps sourceExternalAccountId. shared_default binds the source default account instead and takes no account id; see the source interchangeDefault. operator_shared maps it as the operator\'s shared account.\n    '
+    sourceExternalAccountId: NotRequired[str]
+    '\n    Source account to map, usually a candidate. Required unless bindingMode is shared_default.\n    '
+
+class SaveSellerInputSourceDecisionDecisionNotRequired(TypedDict):
+    relationshipId: SaveSellerRequestSourceDecisionRelationshipId
+    inventorySourceKey: SaveSellerRequestSourceDecisionInventorySourceKey
+    expectedVersion: SaveSellerRequestSourceDecisionExpectedVersion
+    decision: Literal["not_required"]
+    '\n    No account needed.\n    '
+
+class SaveSellerInputSourceDecisionDecisionRequestAgain(TypedDict):
+    relationshipId: SaveSellerRequestSourceDecisionRelationshipId
+    inventorySourceKey: SaveSellerRequestSourceDecisionInventorySourceKey
+    expectedVersion: SaveSellerRequestSourceDecisionExpectedVersion
+    decision: Literal["request_again"]
+    '\n    Send the refused request again.\n    '
+
+class SaveSellerInput(TypedDict):
+    resolveBrand: NotRequired[SaveSellerRequestResolveBrand]
+    '\n    Look up public brand.json without saving. Send as the only field.\n    '
+    identityContract: NotRequired[Literal["confirmed-v1"]]
+    '\n    Opt in to identity preview and confirmation. Guide: /v3/identity-setup.\n    '
+    preview: NotRequired[bool]
+    '\n    Preview an operator-domain or Distribution hostname change.\n    '
+    confirmationToken: NotRequired[str]
+    '\n    Token from the identity or hostname preview, sent after the human confirms.\n    '
+    materialCandidate: NotRequired[SaveSellerInputMaterialCandidate]
+    '\n    Exact get(material) provenance; include only to confirm that candidate.\n    '
+    operatorDomain: NotRequired[SaveSellerRequestOperatorDomain]
+    '\n    Canonical brand domain. A change can clear prior identity fields only with explicit confirmation.\n    '
+    confirmOperatorDomainProfileReset: NotRequired[bool]
+    '\n    Allow a changed brand domain to clear identity fields curated for the previous operator.\n    '
+    configuredCapabilities: NotRequired[SaveSellerInputConfiguredCapabilities]
+    '\n    Flags to patch; any omitted flag stays unchanged.\n    '
+    setupIntent: NotRequired[Literal["third_party_connect", "sell_through_scope3"]]
+    '\n    Records selling intent. Composition derives from Source product paths and access.\n    '
+    apostraParticipation: NotRequired[Literal["PARTICIPATING", "OPTED_OUT"]]
+    '\n    Whether the Seller takes part in being bought through Apostra after review by Apostra, or has opted out of it. This is not the Listed on Apostra discovery setting, and participating never grants eligibility to transact.\n    '
+    marketplaceParticipation: NotRequired[Literal["PUBLISHED", "OPTED_OUT"]]
+    '\n    Deprecated: use apostraParticipation. PUBLISHED means PARTICIPATING and OPTED_OUT means OPTED_OUT.\n    '
+    demandContact: NotRequired[SaveSellerInputDemandContactValue | None]
+    '\n    Demand contact, or null to clear it.\n    '
+    description: NotRequired[str | None]
+    '\n    Short listing description, or null to clear it.\n    '
+    channels: NotRequired[list[SaveSellerRequestChannelsItem]]
+    '\n    Buyer-visible channels.\n    '
+    countries: NotRequired[list[SaveSellerRequestCountriesItem] | None]
+    '\n    Buyer-visible ISO countries, or null to clear; saving confirms these markets.\n    '
+    acceptsAllCountries: NotRequired[bool]
+    '\n    Explicitly accept briefs from every country.\n    '
+    listing: NotRequired[SaveSellerRequestListing]
+    '\n    Canonical grouped Listing write; alternative to the flat fields below.\n    '
+    mediaKit: NotRequired[SaveSellerRequestMediaKit]
+    '\n    Deprecated alias for `listing`.\n    '
+    defaultCurrency: NotRequired[SaveSellerRequestDefaultCurrency]
+    '\n    Primary seller-confirmed settlement currency.\n    '
+    paymentCurrencies: NotRequired[list[SaveSellerRequestPaymentCurrenciesItem]]
+    '\n    Currencies the Seller Account accepts for settlement; include the primary currency.\n    '
+    confirmCurrencyCatalogImpact: NotRequired[bool]
+    '\n    Allow a settlement-currency change even when it hides currently buyer-visible fixed prices.\n    '
+    distribution: NotRequired[SaveSellerInputDistribution]
+    '\n    Admin-only. One Distribution change per call, sent alone.\n    '
+    admission: NotRequired[SaveSellerInputAdmissionDecisionAdmit | SaveSellerInputAdmissionDecisionDecline | SaveSellerInputAdmissionDecisionReopen]
+    '\n    Seller-only pending buyer relationship decision; read its intake version immediately before saving.\n    '
+    sourceDecision: NotRequired[SaveSellerInputSourceDecisionDecisionBound | SaveSellerInputSourceDecisionDecisionNotRequired | SaveSellerInputSourceDecisionDecisionRequestAgain]
+    '\n    Which account serves an admitted buyer on one source, or send a refused source\'s account request again (see get(account_relationship) sources). Send alone.\n    '
+    demo: NotRequired[SaveSellerInputDemo]
+    '\n    Demo expiry and sample sources, a rehearsal step, or a confirmed reset or delete. Send alone, one kind per call. Create is on the demo Page.\n    '
+    informationRequest: NotRequired[SaveSellerInputInformationRequestActionRequest | SaveSellerInputInformationRequestActionConfirm | SaveSellerInputInformationRequestActionWithdraw]
+    '\n    Ask a buyer for information on a pending intake, confirm it, or withdraw it (see get(account_relationship) case). Send alone.\n    '
+    readyToInvoice: NotRequired[SaveSellerInputReadyToInvoiceActionAssert | SaveSellerInputReadyToInvoiceActionRevoke]
+    '\n    Assert or revoke that a direct-billed buyer is billable (see get(account_relationship) billingGate). Send alone.\n    '
+    isPaused: NotRequired[bool]
+    '\n    Hold (true) or resume (false) new business: buyers stop discovering the Seller and buying; existing delivery continues. Send alone.\n    '
+    expectedIsPaused: NotRequired[bool]
+    '\n    With isPaused: the hold you last read; a changed hold returns CONFLICT.\n    '
+    sellingMode: NotRequired[Literal["listing", "storefront"]]
+    '\n    Change the account type in place. Direct administrator only. `listing` is refused while Storefront work runs and closes Enhanced Reporting. Send alone.\n    '
+    proposalAgent: NotRequired[SaveSellerRequestSellerProposalAgentInput]
+    '\n    Choose the proposal agent that answers buyer requests. Direct administrator only. Send alone.\n    '
+    useCases: NotRequired[list[SaveSellerInputUseCasesItem]]
+    '\n    Send useCases in its own call; offered is derived and cannot be set; null clears.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveSellerSuccessSaveSellerSuccessAdmissionRecorded(TypedDict):
+    outcome: Literal["admission_recorded"]
+    action: Literal["admission_recorded"]
+    intakeId: str
+    decision: Literal["admit"]
+
+class SaveSellerSuccessSaveSellerSuccessApprovalRequiredApproval(TypedDict):
+    id: str
+    kind: str
+    state: str
+    url: str
+    expiresAt: str
+
+class SaveSellerSuccessSaveSellerSuccessApprovalRequired(TypedDict):
+    outcome: Literal["approval_required"]
+    action: Literal["approval_required"]
+    message: str
+    approval: SaveSellerSuccessSaveSellerSuccessApprovalRequiredApproval
+    idempotencyKey: NotRequired[str]
+
+SaveSellerSuccessSaveSellerSuccessBrandResolvedBrand: TypeAlias = dict[str, JsonValue]
+
+class SaveSellerSuccessSaveSellerSuccessBrandResolved(TypedDict):
+    outcome: Literal["brand_resolved"]
+    action: Literal["brand_resolved"]
+    brand: SaveSellerSuccessSaveSellerSuccessBrandResolvedBrand
+
+class SaveSellerSuccessSaveSellerSuccessDeclineRecorded(TypedDict):
+    outcome: Literal["decline_recorded"]
+    action: Literal["decline_recorded"]
+    intakeId: str
+    decision: Literal["decline"]
+
+class SaveSellerSuccessSaveSellerSuccessDemoDeletedDemoAccountValue(TypedDict):
+    outcome: str
+
+class SaveSellerSuccessSaveSellerSuccessDemoDeleted(TypedDict):
+    outcome: Literal["demo_deleted"]
+    action: Literal["demo_deleted"]
+    deleted: Literal[True]
+    demoAccount: SaveSellerSuccessSaveSellerSuccessDemoDeletedDemoAccountValue | None
+
+class SaveSellerSuccessSaveSellerSuccessInformationConfirmed(TypedDict):
+    outcome: Literal["information_confirmed"]
+    action: Literal["information_confirmed"]
+    requestId: str
+
+class SaveSellerSuccessSaveSellerSuccessInformationRequestedSetup(TypedDict):
+    message: str
+    url: NotRequired[str]
+    expires_at: str
+
+class SaveSellerSuccessSaveSellerSuccessInformationRequested(TypedDict):
+    outcome: Literal["information_requested"]
+    action: Literal["information_requested"]
+    intakeId: str
+    requestId: str | None
+    setup: SaveSellerSuccessSaveSellerSuccessInformationRequestedSetup
+    launchUrl: str | None
+
+class SaveSellerSuccessSaveSellerSuccessInformationWithdrawn(TypedDict):
+    outcome: Literal["information_withdrawn"]
+    action: Literal["information_withdrawn"]
+    requestId: str
+
+SaveSellerSuccessSaveSellerSuccessPreviewAfter: TypeAlias = dict[str, JsonValue]
+
+SaveSellerSuccessSaveSellerSuccessPreviewBefore: TypeAlias = dict[str, JsonValue]
+
+class SaveSellerSuccessSaveSellerSuccessPreview(TypedDict):
+    outcome: Literal["preview"]
+    action: Literal["preview"]
+    identityContract: Literal["confirmed-v1"]
+    requiresConfirmation: bool
+    confirmationToken: str
+    before: SaveSellerSuccessSaveSellerSuccessPreviewBefore
+    after: SaveSellerSuccessSaveSellerSuccessPreviewAfter
+    docs: str
+
+SaveSellerSuccessSaveSellerSuccessProposalAgentAction: TypeAlias = Literal["proposal_agent_saved", "proposal_agent_unchanged"]
+
+SaveSellerSuccessSaveSellerSuccessProposalAgentOutcome: TypeAlias = Literal["proposal_agent_saved", "proposal_agent_unchanged"]
+
+class SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgentOwnAgentValue(TypedDict):
+    id: str
+    name: str
+    endpointHost: str | None
+    state: Literal["verified", "unverified", "archived"]
+
+class SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgent(TypedDict):
+    answering: Literal["prime", "own"]
+    shadow: Literal["prime", "own"] | None
+    ownAgent: SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgentOwnAgentValue | None
+    updatedAt: str | None
+    updatedBy: str | None
+
+class SaveSellerSuccessSaveSellerSuccessProposalAgent(TypedDict):
+    outcome: SaveSellerSuccessSaveSellerSuccessProposalAgentOutcome
+    action: SaveSellerSuccessSaveSellerSuccessProposalAgentAction
+    proposalAgent: SaveSellerSuccessSaveSellerSuccessProposalAgentProposalAgent
+
+class SaveSellerSuccessSaveSellerSuccessReadbackUnavailable(TypedDict):
+    outcome: Literal["readback_unavailable"]
+    action: Literal["updated"]
+    warning: Literal["updated_but_readback_unavailable"]
+    readback: Literal["unavailable"]
+
+class SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAssertedOperatorUnit(TypedDict):
+    id: str
+
+class SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAsserted(TypedDict):
+    outcome: Literal["ready_to_invoice_asserted"]
+    action: Literal["ready_to_invoice_asserted"]
+    relationshipId: NotRequired[str]
+    operator: NotRequired[str]
+    operator_unit: NotRequired[SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAssertedOperatorUnit]
+    assertionId: str | None
+    billing: Literal["operator", "advertiser"]
+
+class SaveSellerSuccessSaveSellerSuccessReadyToInvoiceRevoked(TypedDict):
+    outcome: Literal["ready_to_invoice_revoked"]
+    action: Literal["ready_to_invoice_revoked"]
+    assertionId: str
+
+class SaveSellerSuccessSaveSellerSuccessReopenRecorded(TypedDict):
+    outcome: Literal["reopen_recorded"]
+    action: Literal["reopen_recorded"]
+    intakeId: str
+    decision: Literal["reopen"]
+
+class SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingModeActivitiesItem(TypedDict):
+    activityCode: str
+    name: str
+    ius: float
+    unit: str
+
+class SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingMode(TypedDict):
+    current: Literal["listing", "storefront"]
+    previous: Literal["listing", "storefront"]
+    closedEnhancedReportingAccounts: int
+    activitiesBecome: Literal["billable", "free"]
+    activities: list[SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingModeActivitiesItem]
+
+class SaveSellerSuccessSaveSellerSuccessSellingModeChanged(TypedDict):
+    outcome: Literal["selling_mode_changed"]
+    action: Literal["selling_mode_changed"]
+    sellingMode: SaveSellerSuccessSaveSellerSuccessSellingModeChangedSellingMode
+
+class SaveSellerSuccessSaveSellerSuccessSellingModeUnchanged(TypedDict):
+    outcome: Literal["selling_mode_unchanged"]
+    action: Literal["selling_mode_unchanged"]
+    sellingMode: Literal["listing", "storefront"]
+
+class SaveSellerSuccessSaveSellerSuccessSourceDecisionRecorded(TypedDict):
+    outcome: Literal["source_decision_recorded"]
+    action: Literal["source_decision_recorded"]
+    relationshipId: str
+    inventorySourceKey: str
+    decision: Literal["bound", "not_required"]
+    bindingMode: NotRequired[Literal["dedicated", "shared_default", "operator_shared"]]
+    sourceExternalAccountId: str | None
+    version: int | None
+    operatorBrandsBound: NotRequired[int]
+
+class SaveSellerSuccessSaveSellerSuccessSourceRequestQueued(TypedDict):
+    outcome: Literal["source_request_queued"]
+    action: Literal["source_request_queued"]
+    relationshipId: str
+    inventorySourceKey: str
+    decision: Literal["request_again"]
+    state: Literal["queued"]
+
+SaveSellerSuccessSaveSellerSuccessUnchangedObject: TypeAlias = dict[str, JsonValue]
+
+class SaveSellerSuccessSaveSellerSuccessUnchanged(TypedDict):
+    outcome: Literal["unchanged"]
+    action: Literal["unchanged"]
+    object: SaveSellerSuccessSaveSellerSuccessUnchangedObject
+
+SaveSellerSuccessSaveSellerSuccessUpdatedObject: TypeAlias = dict[str, JsonValue]
+
+class SaveSellerSuccessSaveSellerSuccessUpdated(TypedDict):
+    outcome: Literal["updated"]
+    action: Literal["updated"]
+    object: SaveSellerSuccessSaveSellerSuccessUpdatedObject
+
+class SaveSellerSuccessSaveSellerSuccessUseCasesSavedResultsItem(TypedDict):
+    useCaseId: str
+    changed: bool
+
+class SaveSellerSuccessSaveSellerSuccessUseCasesSaved(TypedDict):
+    outcome: Literal["use_cases_saved"]
+    action: Literal["use_cases_saved"]
+    results: list[SaveSellerSuccessSaveSellerSuccessUseCasesSavedResultsItem]
+
+SaveSellerSuccessSellerSaveCandidateReplayedMaterialReceipt: TypeAlias = dict[str, JsonValue]
+
+class SaveSellerSuccessSellerSaveCandidateReplayed(TypedDict):
+    outcome: Literal["candidate_replayed"]
+    action: Literal["unchanged"]
+    idempotentReplay: Literal[True]
+    materialReceipt: SaveSellerSuccessSellerSaveCandidateReplayedMaterialReceipt
+
+SaveSellerSuccessSellerSaveReplayedMaterialReceipt: TypeAlias = dict[str, JsonValue]
+
+class SaveSellerSuccessSellerSaveReplayed(TypedDict):
+    outcome: Literal["save_replayed"]
+    action: Literal["unchanged"]
+    destinationSaveReplayed: Literal[False]
+    materialReceipt: SaveSellerSuccessSellerSaveReplayedMaterialReceipt
+
+SaveSellerResult: TypeAlias = "SaveSellerSuccessSaveSellerSuccessUseCasesSaved | SaveSellerSuccessSaveSellerSuccessBrandResolved | SaveSellerSuccessSaveSellerSuccessAdmissionRecorded | SaveSellerSuccessSaveSellerSuccessDeclineRecorded | SaveSellerSuccessSaveSellerSuccessReopenRecorded | SaveSellerSuccessSaveSellerSuccessSourceDecisionRecorded | SaveSellerSuccessSaveSellerSuccessSourceRequestQueued | SaveSellerSuccessSaveSellerSuccessInformationRequested | SaveSellerSuccessSaveSellerSuccessInformationConfirmed | SaveSellerSuccessSaveSellerSuccessInformationWithdrawn | SaveSellerSuccessSaveSellerSuccessReadyToInvoiceAsserted | SaveSellerSuccessSaveSellerSuccessReadyToInvoiceRevoked | SaveSellerSuccessSaveSellerSuccessSellingModeChanged | SaveSellerSuccessSaveSellerSuccessSellingModeUnchanged | SaveSellerSuccessSaveSellerSuccessApprovalRequired | SaveSellerSuccessSaveSellerSuccessProposalAgent | SaveSellerSuccessSaveSellerSuccessPreview | SaveSellerSuccessSaveSellerSuccessDemoDeleted | SaveSellerSuccessSaveSellerSuccessUpdated | SaveSellerSuccessSaveSellerSuccessUnchanged | SaveSellerSuccessSaveSellerSuccessReadbackUnavailable | SaveSellerSuccessSellerSaveCandidateReplayed | SaveSellerSuccessSellerSaveReplayed"
 
 class SaveSessionInputReportStepsItem(TypedDict):
     label: str
@@ -1122,8 +3089,10 @@ class SearchInputKindAdServerAdvertiser(TypedDict):
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindAdServerAdvertiserDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -1238,8 +3207,10 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserId(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeSessionWithFilterAdvertiserIdFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -1280,8 +3251,10 @@ class SearchInputKindCreativeSessionWithFilterCampaignId(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeSessionWithFilterCampaignIdFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -1336,8 +3309,10 @@ class SearchInputKindEventSource(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputKindEventSourceFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -1388,8 +3363,10 @@ class SearchInputKindInventorySourceItem(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindInventorySourceItemFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -1456,8 +3433,10 @@ class SearchInputKindTargetingValue(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindTargetingValueFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -1475,313 +3454,168 @@ class SearchRequestLabelFilterEntry(TypedDict):
     values: list[str]
     '\n    Value slugs; ["unlabeled"] alone matches items with none.\n    '
 
-class SearchInputDocsScopeCallerRelevantAndPublicResearchFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputDocsScopeCallerRelevantAndPublicResearchFilter = TypedDict(
+    "SearchInputDocsScopeCallerRelevantAndPublicResearchFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputDocsScopeCallerRelevantAndPublicResearchFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     accountId: NotRequired[int | str]
@@ -1811,320 +3645,177 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter = TypedDict(
+    "SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision(TypedDict):
     accountId: NotRequired[int | str]
@@ -2154,320 +3845,177 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDict(
+    "SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict):
     accountId: NotRequired[int | str]
@@ -2497,320 +4045,177 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict)
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
+    "SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     accountId: NotRequired[int | str]
@@ -2834,320 +4239,177 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputKindAdServerTargetingFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindAdServerTargetingFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindAdServerTargetingFilter = TypedDict(
+    "SearchInputKindAdServerTargetingFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindAdServerTargetingFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindAdServerTargeting(TypedDict):
     accountId: NotRequired[int | str]
@@ -3178,320 +4440,177 @@ class SearchInputKindAdServerTargeting(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputKindAdServerTargetingFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter = TypedDict(
+    "SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession(TypedDict):
     accountId: NotRequired[int | str]
@@ -3522,8 +4641,10 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -3541,313 +4662,168 @@ SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesale
 
 SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter
 
-class SearchInputKindBuyerRfpFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindBuyerRfpFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindBuyerRfpFilter = TypedDict(
+    "SearchInputKindBuyerRfpFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindBuyerRfpFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": Required["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindBuyerRfp(TypedDict):
     accountId: NotRequired[int | str]
@@ -3878,320 +4854,177 @@ class SearchInputKindBuyerRfp(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindBuyerRfpFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputKindCreativeAssetAndCatalogFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindCreativeAssetAndCatalogFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
+    "SearchInputKindCreativeAssetAndCatalogFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindCreativeAssetAndCatalogFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": Required["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     accountId: NotRequired[int | str]
@@ -4222,318 +5055,176 @@ class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeAssetAndCatalogFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
+    "SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": Required["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     accountId: NotRequired[int | str]
@@ -4564,318 +5255,176 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputKindCreativeCollectionWithFilterCampaignIdFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindCreativeCollectionWithFilterCampaignIdFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: str
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
+    "SearchInputKindCreativeCollectionWithFilterCampaignIdFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindCreativeCollectionWithFilterCampaignIdFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": Required["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     accountId: NotRequired[int | str]
@@ -4906,318 +5455,176 @@ class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeCollectionWithFilterCampaignIdFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputKindCreativeFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindCreativeFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindCreativeFilter = TypedDict(
+    "SearchInputKindCreativeFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindCreativeFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindCreative(TypedDict):
     accountId: NotRequired[int | str]
@@ -5248,8 +5655,10 @@ class SearchInputKindCreative(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputKindCreativeFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
@@ -5259,311 +5668,167 @@ SearchInputKindCreativeWithFilterAdvertiserId: TypeAlias = SearchInputKindCreati
 
 SearchInputKindCreativeWithFilterAdvertiserIdFilter: TypeAlias = SearchInputKindCreativeFilter
 
-class SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindCreativeWithFilterAndFilterCampaignIdFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: str
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter = TypedDict(
+    "SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindCreativeWithFilterAndFilterCampaignIdFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": Required["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindCreativeWithFilterAndFilterCampaignId(TypedDict):
     accountId: NotRequired[int | str]
@@ -5594,8 +5859,10 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignId(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
 
@@ -5603,313 +5870,168 @@ SearchInputKindCreativeWithFilterCampaignId: TypeAlias = SearchInputKindCreative
 
 SearchInputKindCreativeWithFilterCampaignIdFilter: TypeAlias = SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter
 
-class SearchInputKindProposalFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindProposalFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: str
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindProposalFilter = TypedDict(
+    "SearchInputKindProposalFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindProposalFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": Required["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindProposal(TypedDict):
     accountId: NotRequired[int | str]
@@ -5940,320 +6062,177 @@ class SearchInputKindProposal(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindProposalFilter
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
     '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-class SearchInputKindSourceAccountFilter(TypedDict):
-    targetKind: NotRequired[Literal["seller", "creative_engine"]]
-    '\n    For kind connection: list connections to sellers (the default) or to creative engines.\n    '
-    ids: NotRequired[list[str]]
-    '\n    For kinds connection, creative_engine and creative: up to 50 exact ids. Ids not found come back in missingIds. Not used for kind seller: send sellerAccountIds.\n    '
-    sellerAccountIds: NotRequired[list[int]]
-    '\n    For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.\n    '
-    memberOf: NotRequired[int]
-    '\n    For kind seller (buyer account): the sellers that belong to this network, by the network\'s seller Account id. Membership comes from properties\' own adagents.json files. Not with sellerAccountIds.\n    '
-    property: NotRequired[SearchInputKindSourceAccountFilterProperty]
-    '\n    For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property\'s own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.\n    '
-    country: NotRequired[str]
-    '\n    For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.\n    '
-    status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
-    '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
-    originRfpTurnId: NotRequired[str]
-    '\n    For kind library_request: only gaps opened from this RFP turn, by its id.\n    '
-    authorization: NotRequired[str]
-    '\n    For kind coverage: domains with exactly this adagents.json authorization verdict, such as authorized.\n    '
-    productStatus: NotRequired[Literal["draft", "active", "archived"]]
-    '\n    For kind wholesale_product in a seller account: products in this lifecycle status. Read buyerVisibility on each result to know whether buyers can find it.\n    '
-    askType: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
-    '\n    For kind ask: requests routed as this type, such as support or supply.\n    '
-    askState: NotRequired[Literal["open", "closed"]]
-    '\n    For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).\n    '
-    filedBy: NotRequired[Literal["me"]]
-    '\n    For kind ask: only requests you filed. Needs a signed-in person.\n    '
-    candidateType: NotRequired[str]
-    '\n    For kind ad_server_targeting: which of the source\'s targeting taxonomies to browse, as named by the source.\n    '
-    parentId: NotRequired[str]
-    '\n    For kind ad_server_targeting or inventory_source_item: list the children of this candidate or selector.\n    '
-    selectorType: NotRequired[str]
-    '\n    For kind inventory_source_item, required: which of the source\'s selector types to browse, as get include capabilities lists them.\n    '
-    mediaType: NotRequired[str]
-    '\n    inventory_source_item: display or video. workspace_file: a file type, such as text/x-python.\n    '
-    environmentType: NotRequired[Literal["BROWSER", "VIDEO_PLAYER"]]
-    '\n    For kind inventory_source_item: narrow to an environment.\n    '
-    system: NotRequired[Literal["nielsen_dma", "iso_3166_1", "iso_3166_2"]]
-    '\n    For kind targeting_value, required: nielsen_dma (DMA), iso_3166_1 (country) or iso_3166_2 (region).\n    '
-    names: NotRequired[list[str]]
-    '\n    For kind targeting_value: names to turn into the codes saves take, such as DMA names. Omit names and query to list every value.\n    '
-    startTime: NotRequired[str]
-    '\n    For kind audit_event: events at or after this time.\n    '
-    endTime: NotRequired[str]
-    '\n    For kind audit_event: events at or before this time.\n    '
-    resourceTypes: NotRequired[list[Literal["ADVERTISER", "CAMPAIGN", "CREATIVE", "MEDIA_BUY", "PRODUCT", "PACKAGE", "REPORTING_PIPELINE"]]]
-    '\n    For kind audit_event: only these resource types.\n    '
-    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    For kind work_item: one queue. creative_review and media_buy_approval are approval decisions; contract_conflict is a spend conflict to overrule; gam_cleanup is a failed GAM order to archive or record as cleaned up; rfp_response is a buyer request your agent could not answer, held for you (answer, decline or retry it with save_rfp_turn); modular_source is follow-up work on a source and accepts the top-level sourceId.\n    '
-    group: NotRequired[Literal["needs_you", "working", "done"]]
-    '\n    For plan steps: needs_you, working or done.\n    '
-    queue: NotRequired[Literal["overdue", "unowned"]]
-    '\n    For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.\n    '
-    buyerDomain: NotRequired[str]
-    '\n    For kind house_discount: preview which discount rule applies to this buyer domain, resolved up its corporate parents.\n    '
-    campaignStatus: NotRequired[list[Literal["needs_attention", "active", "draft", "completed", "paused", "canceled", "archived"]]]
-    '\n    For kind campaign: campaigns in any of these statuses. archived returns archived campaigns; every other value returns campaigns that are not archived.\n    '
-    campaignMode: NotRequired[Literal["managed", "tracked"]]
-    '\n    For kind campaign: managed campaigns are built on this platform; tracked campaigns mirror a provider account.\n    '
-    campaignName: NotRequired[str]
-    '\n    For kind campaign: campaigns whose name contains this text, ignoring case. Used instead of query.\n    '
-    advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
-    type: NotRequired[Literal["offering", "product", "inventory", "store", "promotion", "hotel", "flight", "job", "vehicle", "real_estate", "education", "destination", "app", "tool_server"]]
-    '\n    For kind catalog: catalogs of exactly this AdCP catalog type. For kind integration: tool_server.\n    '
-    rfpStatus: NotRequired[list[Literal["draft", "open", "closed"]]]
-    '\n    For kind buyer_rfp: RFPs in any of these statuses.\n    '
-    recordScope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    For kind agent_record: only account, advertiser, Project or your own (person) memory.\n    '
-    projectId: NotRequired[str | None]
-    '\n    For kind agent_record, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.\n    '
-    recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]
-    '\n    For kind agent_record: only facts, events or instructions.\n    '
-    topic: NotRequired[str]
-    '\n    For kind agent_record: only records on this topic, such as cpm-ceiling.\n    '
-    unattended: NotRequired[bool]
-    '\n    For kind agent_record: true keeps records a schedule or an event saved with nobody watching.\n    '
-    includeSuperseded: NotRequired[bool]
-    '\n    For kind agent_record: true also returns records a newer one on the same topic replaced.\n    '
-    pathPrefix: NotRequired[str]
-    '\n    For kind workspace_file: a path prefix, such as reports/.\n    '
-    propertyListPurpose: NotRequired[Literal["include", "exclude"]]
-    '\n    For kind property_list: only include lists or only exclude lists.\n    '
-    phase: NotRequired[list[Literal["draft", "active", "completed", "canceled", "pendingApproval", "inputRequired", "failed", "rejected"]]]
-    '\n    For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.\n    '
-    handling: NotRequired[list[Literal["tracking", "managing"]]]
-    '\n    For kind campaign: tracking keeps campaigns that mirror a provider account; managing keeps campaigns built on this platform. Both or neither means no filter.\n    '
-    isPaused: NotRequired[bool]
-    '\n    For kinds campaign and media_buy (buyer): true keeps paused items, false keeps items that are not paused. For campaign it applies only with phase active.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Campaign, creative, buyer media_buy, agent_record, workspace_file: true archived (forgotten); false active.\n    '
-    sort: NotRequired[Literal["updatedDesc", "flightStart", "name", "spendDesc", "followers", "attention"]]
-    '\n    Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign\'s formats.\n    '
-    needsSorting: NotRequired[bool]
-    '\n    For Buyer material or library_request: whether the assignment needs sorting.\n    '
-    createdByBuyerAgentId: NotRequired[str]
-    '\n    For Buyer material: the creating buyer agent principal id.\n    '
-    formatKind: NotRequired[str]
-    '\n    Exact format identifier for creative results.\n    '
-    statuses: NotRequired[list[SearchRequestAdcpCreativeStatus]]
-    '\n    Lifecycle statuses used to select creative results.\n    '
-    productId: NotRequired[str]
-    '\n    For kind creative_format: narrow formats to this exact product. With include executionResources: the product to read resource options for. For kind decision: decisions about this product.\n    '
-    resourceKind: NotRequired[Literal["application", "catalog", "conversion_event", "destination", "event_source", "lead_form", "native_asset", "platform_identity", "product_set", "published_post", "welcome_message"]]
-    '\n    Required with include executionResources, and only there: which kind of resource the product needs, such as lead_form or application, or published_post for existing posts a buyer can run.\n    '
-    assetId: NotRequired[str]
-    '\n    Required with include creativeFit, and only there: the asset_id of an active Creative Library asset of filter.advertiserId.\n    '
-    assetType: NotRequired[Literal["IMAGE", "VIDEO", "AUDIO", "HTML", "JAVASCRIPT", "CSS", "TEXT", "URL", "VAST", "DAAST", "ZIP", "FONT", "LOGO", "DOCUMENT"]]
-    '\n    Creative and creative_format: has asset type. creative_asset: IMAGE, VIDEO, or AUDIO.\n    '
-    tags: NotRequired[list[str]]
-    '\n    creative_asset: assets carrying every tag.\n    '
-    collectionIds: NotRequired[list[str]]
-    '\n    creative and creative_asset: items in these advertiser collections.\n    '
-    assetState: NotRequired[Literal["active", "draft"]]
-    '\n    creative_asset: active (default) or draft. Drafts expose only name, kind, and remaining review work.\n    '
-    rightsState: NotRequired[Literal["none", "pending_confirmation", "confirmed", "rejected", "paused", "revoked"]]
-    '\n    creative_asset: assets with this rights state, or none for assets with no rights record.\n    '
-    permission: NotRequired[Literal["usable"]]
-    '\n    creative_asset: only assets usable for destination.\n    '
-    usesAssetWithoutPermission: NotRequired[Literal[True]]
-    '\n    creative: only creatives built from an asset that needs permission. Needs filter.advertiserId. Rows name the assets and the running buys.\n    '
-    catalogState: NotRequired[Literal["active", "draft"]]
-    '\n    For kind catalog only. Omit for active catalogs; use draft explicitly to list person-reviewed uploads.\n    '
-    labels: NotRequired[list[SearchRequestLabelFilterEntry]]
-    '\n    For advertiser, campaign, material, creative, creative_asset: label filters. Every entry must match; any listed value matches within one.\n    '
-    appliesTo: NotRequired[Literal["advertiser", "campaign", "material", "creative_asset", "creative"]]
-    '\n    For kind dimension: only label dimensions that can tag this kind of object.\n    '
-    role: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: evergreen or reference, the creative\'s role in the advertiser\'s creative library. Not the seller Library.\n    '
-    libraryRole: NotRequired[SearchRequestCreativeRole]
-    '\n    For kind creative: durable advertiser Library role. Same stored value as role; use evergreen for delivery-eligible reuse or reference for delivery-ineligible reference material.\n    '
-    source: NotRequired[SearchRequestCreativeSource]
-    '\n    For kind creative: where the creative came from: uploaded, generated, or connected.\n    '
-    promoted: NotRequired[bool]
-    '\n    For kind creative: true keeps creatives on the promoted shelf, false keeps the rest; omit for all.\n    '
-    listState: NotRequired[Literal["running", "not_running", "not_in_library"]]
-    '\n    For kind creative with include delivery: running, not_running (in the Library and not running) or not_in_library (a Meta creative not in the Library, running or not). Omit for all.\n    '
-    deliveryDays: NotRequired[int]
-    '\n    For kind creative with include delivery: the last 1 to 30 complete days of Meta delivery, in each ad account timezone. Default 7.\n    '
-    state: NotRequired[list[Literal["quoted", "bound", "expired", "withdrawn", "open", "released", "closed", "draft", "active", "paused", "archived", "pending_approval", "disabled"]]]
-    '\n    Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.\n    '
-    triggerKind: NotRequired[Literal["schedule", "event", "webhook"]]
-    '\n    For kind prime_function: only functions started by a schedule, an event or a webhook.\n    '
-    workspaceFileId: NotRequired[str]
-    '\n    For kind prime_function: only functions that pin this workspace file.\n    '
-    sellerAccountId: NotRequired[int]
-    '\n    For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.\n    '
-    dataProvider: NotRequired[list[str]]
-    '\n    For buyer kind signal: exact provider names copied from a result, not a text search; partial names go in query.\n    '
-    origin: NotRequired[list[Literal["quick", "uploaded", "inbound", "manual", "imported"]]]
-    '\n    For kinds rfp and rfp_turn: how the RFP arrived, such as quick, uploaded, inbound, manual, or imported.\n    '
-    purpose: NotRequired[list[Literal["live", "draft", "evaluation"]] | Literal["live", "draft", "evaluation"]]
-    '\n    For kinds rfp and rfp_turn: a list of RFP purposes to match. For kind session: one value, live, draft, or evaluation (RFP sessions only).\n    '
-    lifecycle: NotRequired[Literal["active", "closed", "archived"]]
-    '\n    For kind session: active, closed, or archived. archived reads only Murph chat sessions.\n    '
-    includeArchived: NotRequired[bool]
-    '\n    For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.\n    '
-    accountLevel: NotRequired[bool]
-    '\n    For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.\n    '
-    parentProjectId: NotRequired[str]
-    '\n    For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.\n    '
-    live: NotRequired[bool]
-    '\n    For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.\n    '
-    attention: NotRequired[Literal["approval_needed"]]
-    '\n    For kind session (RFP sessions): approval_needed keeps sessions waiting on an approval.\n    '
-    operatorDomain: NotRequired[str]
-    '\n    For kind session (RFP sessions): the exact operator domain recorded on the session.\n    '
-    actorKind: NotRequired[Literal["human", "agent"]]
-    '\n    For kind session: keep sessions run by a human or by an agent, as recorded by their source.\n    '
-    advertiserIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact advertiser ids. Use ids from search, never names.\n    '
-    buyerAccountIds: NotRequired[list[str]]
-    '\n    For kind session: up to 50 exact buyer account ids. Use ids from search, never names.\n    '
-    transport: NotRequired[Literal["chat", "mcp", "adcp", "email", "slack", "sms", "discord", "fax"]]
-    '\n    For kind session (RFP sessions): the channel the session ran over, such as chat, mcp, or email.\n    '
-    updatedAfter: NotRequired[str]
-    '\n    For kinds session and workspace_file: updated strictly after this instant.\n    '
-    sessionSource: NotRequired[Literal["murph_conversation_v1", "storefront_rfp_v1", "storefront_media_buy_v1", "storefront_compose_run_v1", "live_certification_run_v1", "agent_activity_v1", "storefront_proposal_round_v1"]]
-    '\n    For kind session: read one source only. Omitted, sessions come from every source you can read. Filters marked (RFP sessions) need the RFP source; a source you cannot read is refused.\n    '
-    agentId: NotRequired[str]
-    '\n    For kind session in an Agents account: only this agent’s certification runs.\n    '
-    buyer: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact buyer names recorded on the RFP. A label, not an account id.\n    '
-    advertiser: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and session (RFP sessions): exact advertiser names recorded on the RFP. A label, not an advertiser id.\n    '
-    category: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: RFPs whose recorded category matches any of these exactly.\n    '
-    market: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items whose recorded market matches any of these.\n    '
-    channel: NotRequired[list[str]]
-    '\n    For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.\n    '
-    countries: NotRequired[list[str]]
-    '\n    For buyer wholesale_product browse: asks each seller for products sold in any of these countries, as ISO 3166-1 alpha-2 codes such as US or GB.\n    '
-    selectedPosture: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: turns that chose any of these response postures. For rfp, its latest turn is checked.\n    '
-    playbookVersion: NotRequired[list[int]]
-    '\n    For kinds rfp and rfp_turn: turns composed with any of these playbook versions. For rfp, its latest turn is checked.\n    '
-    cacheMode: NotRequired[list[Literal["miss_full_compose", "hit_hydrated", "hit_customized", "bypassed"]]]
-    '\n    For kinds rfp and rfp_turn: turns whose response came from any of these cache paths. For rfp, its latest turn is checked.\n    '
-    outcome: NotRequired[list[str]]
-    '\n    For kinds rfp and rfp_turn: items with a recorded outcome result matching any of these.\n    '
-    rfpId: NotRequired[str]
-    '\n    For kind rfp_turn: turns of this RFP. For kind proposal: proposals of this buyer RFP.\n    '
-    responseState: NotRequired[list[Literal["queued", "processing", "ready", "passed", "needs_clarification", "failed"]]]
-    '\n    For kind rfp_turn: turns whose response is in any of these states, from queued and processing to a finished state.\n    '
-    evaluationState: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns whose evaluation is in any of these states.\n    '
-    responseRecipeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns built with any of these response recipe versions.\n    '
-    modelVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns written by any of these composer model versions.\n    '
-    judgeVersion: NotRequired[list[str]]
-    '\n    For kind rfp_turn: turns checked by any of these judge (truth gate) versions.\n    '
-    feedbackStatus: NotRequired[list[Literal["unreviewed", "reviewed"]]]
-    '\n    For kind rfp_turn: unreviewed keeps turns with no seller feedback; reviewed keeps turns with some.\n    '
-    sellerStatus: NotRequired[Literal["pending_approval", "forwarding", "forward_failed", "awaiting_source", "rejected", "canceled", "booked", "delivering", "paused", "completed"]]
-    '\n    For kind media_buy in a seller account: buys in this state of review, forwarding, and delivery.\n    '
-    buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy or decision in a seller account: those for this buyer Account id.\n    '
-    activeOnly: NotRequired[bool]
-    '\n    For kind media_buy in a seller account: true leaves out finished buys.\n    '
-    accountRelationshipId: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys under this account_relationship id.\n    '
-    action: NotRequired[Literal["propose", "decline_brief", "refine_terms", "accept_terms", "change_price", "change_product"]]
-    '\n    For kind decision: what the agent did.\n    '
-    brain: NotRequired[str]
-    '\n    For kind decision: prime or own (your own agent).\n    '
-    shadow: NotRequired[bool]
-    '\n    For kind decision: true for the shadow agent.\n    '
-    after: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or after this date-time.\n    '
-    through: NotRequired[str]
-    '\n    For kinds decision and intelligence_run: at or before this date-time.\n    '
-    buyingMode: NotRequired[Literal["brief", "wholesale", "refine"]]
-    '\n    For kind intelligence_run: runs of this mode; brief is the buyer briefs the Briefs page lists.\n    '
-    unreadOnly: NotRequired[bool]
-    '\n    For kind notification: only the notifications you have not read.\n    '
-    kind: NotRequired[Literal["situation", "notice"]]
-    '\n    For notification: situations or notices only.\n    '
-    releaseView: NotRequired[Literal["for_you", "explore", "all", "board"]]
-    '\n    For release_update: for_you (default), explore, all, or board (features by stage).\n    '
-    tier: NotRequired[list[Literal["fix", "improvement", "feature", "headline"]]]
-    '\n    For release_update updates: only these tiers. feature and improvement are what changes a customer’s work; fix is a bug fix. Omit for every tier.\n    '
-    accountId: NotRequired[int]
-    '\n    For kind member: whose members to list. Omit for the selected account; an organization may name one direct child account.\n    '
-    sandbox: NotRequired[bool]
-    '\n    For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both. In a seller account it needs own-supply campaigns.\n    '
-    linkedAccountPartnerId: NotRequired[str]
-    '\n    For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record\'s agent_id. Not a seller id.\n    '
-    grantStatus: NotRequired[list[Literal["invited", "active", "expired", "rejected", "revoked"]]]
-    '\n    For kind advertiser_grant: grants in any of these states, from invited and active to expired, rejected, or revoked.\n    '
-    flightStartFrom: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or after this full ISO date-time.\n    '
-    flightStartTo: NotRequired[str]
-    '\n    For kind media_buy in a seller account: buys whose flight starts at or before this full ISO date-time.\n    '
-    sellerType: NotRequired[Literal["global_market_maker", "regional_market_maker", "critical_supply", "apostra_seller"]]
-    '\n    For kind seller in a buyer account: sellers of this type.\n    '
-    classification: NotRequired[Literal["global_market_maker", "regional_market_maker", "marketplace_seller", "apostra_seller"]]
-    '\n    Deprecated: use sellerType. This reads critical supply as a market maker, and marketplace_seller means apostra_seller.\n    '
-    transactable: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.\n    '
-    marketplaceReady: NotRequired[bool]
-    '\n    Deprecated: use transactable, which takes the same true or false value.\n    '
-    partnerStatus: NotRequired[list[Literal["ACTIVE", "NEEDS_CONNECTION", "AVAILABLE"]]]
-    '\n    For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.\n    '
-    partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
-    selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
-    marketplace: NotRequired[bool]
-    '\n    Deprecated: use partnerStatus. true is partnerStatus with all three values. Not with partnerStatus, sellerType, classification, transactable, marketplaceReady, or ids.\n    '
-    region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
-    brand: NotRequired[str]
-    '\n    For kind material or brand_source: the brand noun id (domain or domain/brand_id). Required for brand_source. Not combinable with unit scope or browse.\n    '
-    brandSourceId: NotRequired[str]
-    '\n    For kind material: the brand source id. Not combinable with unit scope or browse.\n    '
-    processingState: NotRequired[list[Literal["needs_upload", "queued", "processing", "ready", "partial", "failed"]]]
-    '\n    For kind material: documents whose extraction state is any of these. needs_upload has no file yet; queued and processing are waiting or running; partial kept only some content.\n    '
-    materialKind: NotRequired[Literal["document", "response"]]
-    '\n    For kind material: response returns RFP responses and imported past proposals; document returns everything else.\n    '
-    sourceKind: NotRequired[list[Literal["url", "site", "upload", "crawl_manifest", "inline", "history"]]]
-    '\n    For kind material: documents that came from any of these sources: a web page (url), a site crawl, an upload, a crawl manifest, pasted text (inline), or an imported record (history).\n    '
-    visibility: NotRequired[list[Literal["public", "seller_private", "advertiser_confidential"]]]
-    '\n    For kind material: documents with any of these visibility settings. New documents default to seller_private.\n    '
-    sourceExtension: NotRequired[str]
-    '\n    For kind material: one file extension such as pdf or pptx, matched case-insensitively against the file name, URL path, or content type.\n    '
-    documentPurpose: NotRequired[Literal["sales_deck", "one_sheet", "case_study", "specification_sheet", "media_kit", "script", "skill", "scenarios", "uncategorized"]]
-    '\n    For kind material: one document category. uncategorized also matches documents with none.\n    '
-    vertical: NotRequired[list[str]]
-    '\n    For kind material: documents tagged with any of these industry verticals, case-insensitive.\n    '
-    effectiveOn: NotRequired[str]
-    '\n    For kind material: documents in effect at this instant. A missing start or end date counts as open-ended.\n    '
-    expiresAfter: NotRequired[str]
-    '\n    For kind material: documents with no expiry date or one at or after this instant.\n    '
-    hasUnits: NotRequired[bool]
-    '\n    For kind material with include ["browse"]: true keeps documents with at least one page or slide, false keeps documents with none.\n    '
-    documentStatus: NotRequired[list[Literal["processing", "incomplete", "ready"]]]
-    '\n    For kind material: live documents whose status is any of these. processing is waiting on its file or on extraction, incomplete is failed or only partly extracted, ready is usable. Not with materialState draft or archived.\n    '
-    materialState: NotRequired[Literal["live", "draft", "archived"]]
-    '\n    For kind material: live (the default), draft, or archived. Drafts return review details and gaps, never content.\n    '
-    conversationStartedAfter: NotRequired[str]
-    '\n    For kind conversation: chats started at or after this UTC time.\n    '
-    conversationStartedBefore: NotRequired[str]
-    '\n    For kind conversation: chats started at or before this UTC time.\n    '
+SearchInputKindSourceAccountFilter = TypedDict(
+    "SearchInputKindSourceAccountFilter",
+    {
+        "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
+        "ids": NotRequired["list[str]"],
+        "sellerAccountIds": NotRequired["list[int]"],
+        "memberOf": NotRequired["int"],
+        "property": NotRequired["SearchInputKindSourceAccountFilterProperty"],
+        "country": NotRequired["str"],
+        "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
+        "originRfpTurnId": NotRequired["str"],
+        "authorization": NotRequired["str"],
+        "productStatus": NotRequired["Literal[\"draft\", \"active\", \"archived\"]"],
+        "askType": NotRequired["Literal[\"support\", \"product\", \"supply\", \"integration\", \"commercial\"]"],
+        "askState": NotRequired["Literal[\"open\", \"closed\"]"],
+        "filedBy": NotRequired["Literal[\"me\"]"],
+        "candidateType": NotRequired["str"],
+        "parentId": NotRequired["str"],
+        "selectorType": NotRequired["str"],
+        "mediaType": NotRequired["str"],
+        "environmentType": NotRequired["Literal[\"BROWSER\", \"VIDEO_PLAYER\"]"],
+        "system": NotRequired["Literal[\"nielsen_dma\", \"iso_3166_1\", \"iso_3166_2\"]"],
+        "names": NotRequired["list[str]"],
+        "startTime": NotRequired["str"],
+        "endTime": NotRequired["str"],
+        "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
+        "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
+        "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
+        "buyerDomain": NotRequired["str"],
+        "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
+        "campaignMode": NotRequired["Literal[\"managed\", \"tracked\"]"],
+        "campaignName": NotRequired["str"],
+        "advertiserId": NotRequired["str"],
+        "type": NotRequired["Literal[\"offering\", \"product\", \"inventory\", \"store\", \"promotion\", \"hotel\", \"flight\", \"job\", \"vehicle\", \"real_estate\", \"education\", \"destination\", \"app\", \"tool_server\"]"],
+        "rfpStatus": NotRequired["list[Literal[\"draft\", \"open\", \"closed\"]]"],
+        "from": NotRequired["str"],
+        "to": NotRequired["str"],
+        "sessionId": NotRequired["str"],
+        "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
+        "projectId": NotRequired["str | None"],
+        "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
+        "topic": NotRequired["str"],
+        "unattended": NotRequired["bool"],
+        "includeSuperseded": NotRequired["bool"],
+        "pathPrefix": NotRequired["str"],
+        "propertyListPurpose": NotRequired["Literal[\"include\", \"exclude\"]"],
+        "phase": NotRequired["list[Literal[\"draft\", \"active\", \"completed\", \"canceled\", \"pendingApproval\", \"inputRequired\", \"failed\", \"rejected\"]]"],
+        "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
+        "isPaused": NotRequired["bool"],
+        "isArchived": NotRequired["bool"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "campaignId": NotRequired["str"],
+        "needsSorting": NotRequired["bool"],
+        "createdByBuyerAgentId": NotRequired["str"],
+        "formatKind": NotRequired["str"],
+        "statuses": NotRequired["list[SearchRequestAdcpCreativeStatus]"],
+        "productId": NotRequired["str"],
+        "resourceKind": NotRequired["Literal[\"application\", \"catalog\", \"conversion_event\", \"destination\", \"event_source\", \"lead_form\", \"native_asset\", \"platform_identity\", \"product_set\", \"published_post\", \"welcome_message\"]"],
+        "assetId": NotRequired["str"],
+        "assetType": NotRequired["Literal[\"IMAGE\", \"VIDEO\", \"AUDIO\", \"HTML\", \"JAVASCRIPT\", \"CSS\", \"TEXT\", \"URL\", \"VAST\", \"DAAST\", \"ZIP\", \"FONT\", \"LOGO\", \"DOCUMENT\"]"],
+        "tags": NotRequired["list[str]"],
+        "collectionIds": NotRequired["list[str]"],
+        "assetState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "rightsState": NotRequired["Literal[\"none\", \"pending_confirmation\", \"confirmed\", \"rejected\", \"paused\", \"revoked\"]"],
+        "permission": NotRequired["Literal[\"usable\"]"],
+        "usesAssetWithoutPermission": NotRequired["Literal[True]"],
+        "catalogState": NotRequired["Literal[\"active\", \"draft\"]"],
+        "labels": NotRequired["list[SearchRequestLabelFilterEntry]"],
+        "appliesTo": NotRequired["Literal[\"advertiser\", \"campaign\", \"material\", \"creative_asset\", \"creative\"]"],
+        "role": NotRequired["SearchRequestCreativeRole"],
+        "libraryRole": NotRequired["SearchRequestCreativeRole"],
+        "source": NotRequired["SearchRequestCreativeSource"],
+        "promoted": NotRequired["bool"],
+        "listState": NotRequired["Literal[\"running\", \"not_running\", \"not_in_library\"]"],
+        "deliveryDays": NotRequired["int"],
+        "state": NotRequired["list[Literal[\"quoted\", \"bound\", \"expired\", \"withdrawn\", \"open\", \"released\", \"closed\", \"draft\", \"active\", \"paused\", \"archived\", \"pending_approval\", \"disabled\"]]"],
+        "triggerKind": NotRequired["Literal[\"schedule\", \"event\", \"webhook\"]"],
+        "workspaceFileId": NotRequired["str"],
+        "sellerAccountId": NotRequired["int"],
+        "dataProvider": NotRequired["list[str]"],
+        "origin": NotRequired["list[Literal[\"quick\", \"uploaded\", \"inbound\", \"manual\", \"imported\"]]"],
+        "purpose": NotRequired["list[Literal[\"live\", \"draft\", \"evaluation\"]] | Literal[\"live\", \"draft\", \"evaluation\"]"],
+        "lifecycle": NotRequired["Literal[\"active\", \"closed\", \"archived\"]"],
+        "includeArchived": NotRequired["bool"],
+        "accountLevel": NotRequired["bool"],
+        "parentProjectId": NotRequired["str"],
+        "live": NotRequired["bool"],
+        "attention": NotRequired["Literal[\"approval_needed\"]"],
+        "operatorDomain": NotRequired["str"],
+        "actorKind": NotRequired["Literal[\"human\", \"agent\"]"],
+        "advertiserIds": NotRequired["list[str]"],
+        "buyerAccountIds": NotRequired["list[str]"],
+        "transport": NotRequired["Literal[\"chat\", \"mcp\", \"adcp\", \"email\", \"slack\", \"sms\", \"discord\", \"fax\"]"],
+        "updatedAfter": NotRequired["str"],
+        "sessionSource": NotRequired["Literal[\"murph_conversation_v1\", \"storefront_rfp_v1\", \"storefront_media_buy_v1\", \"storefront_compose_run_v1\", \"live_certification_run_v1\", \"agent_activity_v1\", \"storefront_proposal_round_v1\"]"],
+        "agentId": NotRequired["str"],
+        "buyer": NotRequired["list[str]"],
+        "advertiser": NotRequired["list[str]"],
+        "category": NotRequired["list[str]"],
+        "market": NotRequired["list[str]"],
+        "channel": NotRequired["list[str]"],
+        "countries": NotRequired["list[str]"],
+        "selectedPosture": NotRequired["list[str]"],
+        "playbookVersion": NotRequired["list[int]"],
+        "cacheMode": NotRequired["list[Literal[\"miss_full_compose\", \"hit_hydrated\", \"hit_customized\", \"bypassed\"]]"],
+        "outcome": NotRequired["list[str]"],
+        "rfpId": NotRequired["str"],
+        "responseState": NotRequired["list[Literal[\"queued\", \"processing\", \"ready\", \"passed\", \"needs_clarification\", \"failed\"]]"],
+        "evaluationState": NotRequired["list[str]"],
+        "responseRecipeVersion": NotRequired["list[str]"],
+        "modelVersion": NotRequired["list[str]"],
+        "judgeVersion": NotRequired["list[str]"],
+        "feedbackStatus": NotRequired["list[Literal[\"unreviewed\", \"reviewed\"]]"],
+        "sellerStatus": NotRequired["Literal[\"pending_approval\", \"forwarding\", \"forward_failed\", \"awaiting_source\", \"rejected\", \"canceled\", \"booked\", \"delivering\", \"paused\", \"completed\"]"],
+        "buyerAccountId": NotRequired["int"],
+        "activeOnly": NotRequired["bool"],
+        "accountRelationshipId": NotRequired["str"],
+        "action": NotRequired["Literal[\"propose\", \"decline_brief\", \"refine_terms\", \"accept_terms\", \"change_price\", \"change_product\"]"],
+        "brain": NotRequired["str"],
+        "shadow": NotRequired["bool"],
+        "after": NotRequired["str"],
+        "through": NotRequired["str"],
+        "buyingMode": NotRequired["Literal[\"brief\", \"wholesale\", \"refine\"]"],
+        "unreadOnly": NotRequired["bool"],
+        "kind": NotRequired["Literal[\"situation\", \"notice\"]"],
+        "releaseView": NotRequired["Literal[\"for_you\", \"explore\", \"all\", \"board\"]"],
+        "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
+        "accountId": NotRequired["int"],
+        "sandbox": NotRequired["bool"],
+        "linkedAccountPartnerId": NotRequired["str"],
+        "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
+        "flightStartFrom": NotRequired["str"],
+        "flightStartTo": NotRequired["str"],
+        "sellerType": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"critical_supply\", \"apostra_seller\"]"],
+        "classification": NotRequired["Literal[\"global_market_maker\", \"regional_market_maker\", \"marketplace_seller\", \"apostra_seller\"]"],
+        "transactable": NotRequired["bool"],
+        "marketplaceReady": NotRequired["bool"],
+        "partnerStatus": NotRequired["list[Literal[\"ACTIVE\", \"NEEDS_CONNECTION\", \"AVAILABLE\"]]"],
+        "partnerKind": NotRequired["list[Literal[\"platform\", \"media\"] | None]"],
+        "selected": NotRequired["bool"],
+        "marketplace": NotRequired["bool"],
+        "region": NotRequired["str"],
+        "brand": NotRequired["str"],
+        "brandSourceId": NotRequired["str"],
+        "processingState": NotRequired["list[Literal[\"needs_upload\", \"queued\", \"processing\", \"ready\", \"partial\", \"failed\"]]"],
+        "materialKind": NotRequired["Literal[\"document\", \"response\"]"],
+        "sourceKind": NotRequired["list[Literal[\"url\", \"site\", \"upload\", \"crawl_manifest\", \"inline\", \"history\"]]"],
+        "visibility": NotRequired["list[Literal[\"public\", \"seller_private\", \"advertiser_confidential\"]]"],
+        "sourceExtension": NotRequired["str"],
+        "documentPurpose": NotRequired["Literal[\"sales_deck\", \"one_sheet\", \"case_study\", \"specification_sheet\", \"media_kit\", \"script\", \"skill\", \"scenarios\", \"uncategorized\"]"],
+        "vertical": NotRequired["list[str]"],
+        "effectiveOn": NotRequired["str"],
+        "expiresAfter": NotRequired["str"],
+        "hasUnits": NotRequired["bool"],
+        "documentStatus": NotRequired["list[Literal[\"processing\", \"incomplete\", \"ready\"]]"],
+        "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
+        "conversationStartedAfter": NotRequired["str"],
+        "conversationStartedBefore": NotRequired["str"],
+    },
+    total=False,
+)
 
 class SearchInputKindSourceAccount(TypedDict):
     accountId: NotRequired[int | str]
@@ -6284,8 +6263,10 @@ class SearchInputKindSourceAccount(TypedDict):
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: NotRequired[SearchInputKindSourceAccountFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
     cursor: NotRequired[str]
-    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account.\n    '
+    '\n    A nextCursor, or for kind seller a previousCursor, from the same search. Not accepted for kind account. For kind session_event, a reading’s cursor reads the hits it left out.\n    '
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
