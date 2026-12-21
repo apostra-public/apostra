@@ -25945,6 +25945,10 @@ export type SaveAdvertiserData = {
          */
         mediaBudgetCap?: SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap;
         /**
+         * Cap on the Prime’s charged work for this advertiser. Administrators only. Needs advertiserId, alone in its call; not accepted on create.
+         */
+        primeSpendingCap?: SaveAdvertiserRequestSaveAdvertiserPrimeSpendingCap;
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -26910,6 +26914,13 @@ export type SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap = {
     currency?: string;
 };
 
+export type SaveAdvertiserRequestSaveAdvertiserPrimeSpendingCap = {
+    /**
+     * IUs per billing cycle; 0 = none; null removes the cap.
+     */
+    monthlyIus: number | null;
+};
+
 export type SaveAdvertiserResponse = SaveAdvertiserResponses[keyof SaveAdvertiserResponses];
 
 export type SaveAdvertiserResponses = {
@@ -27125,6 +27136,10 @@ export type SaveAdvertiserSuccessAdvertiser = {
      * The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone else reads only reached.
      */
     mediaBudgetCap?: SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures | SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached;
+    /**
+     * The advertiser’s IU cap. An administrator reads the cap, the use and the cycle; anyone else reads only reached.
+     */
+    primeSpendingCap?: SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures | SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached;
     [key: string]: unknown;
 };
 
@@ -27158,6 +27173,24 @@ export type SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures = {
 };
 
 export type SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached = {
+    reached: boolean;
+};
+
+export type SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures = {
+    /**
+     * The cap in IUs per billing cycle; null when none is set.
+     */
+    monthlyIus: number | null;
+    /**
+     * IUs the Prime has caused to be charged for the advertiser this cycle.
+     */
+    usedIus: number;
+    reached: boolean;
+    cycleStart: string;
+    cycleEnd: string;
+};
+
+export type SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached = {
     reached: boolean;
 };
 

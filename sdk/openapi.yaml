@@ -55750,6 +55750,13 @@ paths:
                   $ref: '#/components/schemas/save_advertiser_request_SaveAdvertiserMediaBudgetCap'
                   type: object
                   additionalProperties: false
+                primeSpendingCap:
+                  description: >-
+                    Cap on the Prime’s charged work for this advertiser. Administrators only. Needs advertiserId, alone
+                    in its call; not accepted on create.
+                  $ref: '#/components/schemas/save_advertiser_request_SaveAdvertiserPrimeSpendingCap'
+                  type: object
+                  additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -148872,6 +148879,19 @@ components:
       required:
         - monthlyAmount
       additionalProperties: false
+    save_advertiser_request_SaveAdvertiserPrimeSpendingCap:
+      type: object
+      properties:
+        monthlyIus:
+          anyOf:
+            - type: integer
+              minimum: 0
+              maximum: 1000000
+            - type: 'null'
+          description: IUs per billing cycle; 0 = none; null removes the cap.
+      required:
+        - monthlyIus
+      additionalProperties: false
     save_advertiser_request_BrandCountries:
       maxItems: 249
       type: array
@@ -149080,6 +149100,40 @@ components:
         - cycleEnd
       additionalProperties: false
     save_advertiser_success_AdvertiserMediaBudgetCapReached:
+      type: object
+      properties:
+        reached:
+          type: boolean
+      required:
+        - reached
+      additionalProperties: false
+    save_advertiser_success_AdvertiserPrimeSpendingCapFigures:
+      type: object
+      properties:
+        monthlyIus:
+          anyOf:
+            - type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+            - type: 'null'
+          description: The cap in IUs per billing cycle; null when none is set.
+        usedIus:
+          type: number
+          description: IUs the Prime has caused to be charged for the advertiser this cycle.
+        reached:
+          type: boolean
+        cycleStart:
+          type: string
+        cycleEnd:
+          type: string
+      required:
+        - monthlyIus
+        - usedIus
+        - reached
+        - cycleStart
+        - cycleEnd
+      additionalProperties: false
+    save_advertiser_success_AdvertiserPrimeSpendingCapReached:
       type: object
       properties:
         reached:
@@ -149396,6 +149450,13 @@ components:
           description: >-
             The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone
             else reads only reached.
+        primeSpendingCap:
+          anyOf:
+            - $ref: '#/components/schemas/save_advertiser_success_AdvertiserPrimeSpendingCapFigures'
+            - $ref: '#/components/schemas/save_advertiser_success_AdvertiserPrimeSpendingCapReached'
+          description: >-
+            The advertiser’s IU cap. An administrator reads the cap, the use and the cycle; anyone else reads only
+            reached.
       required:
         - advertiserId
         - name
