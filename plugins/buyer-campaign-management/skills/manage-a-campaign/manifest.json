@@ -2,7 +2,7 @@
   "schemaVersion": "3.0",
   "id": "manage-a-campaign",
   "name": "Manage a Campaign",
-  "version": "1.6.12",
+  "version": "1.6.13",
   "description": "Review delivery and safely update, launch, pause, or archive an existing buyer campaign.",
   "steward": {
     "owner": "bokelley"
@@ -55,6 +55,7 @@
     "optional": [
       "save_creative",
       "save_creative_collection",
+      "save_creative_session",
       "upload_creative_asset",
       "test_creative_macros",
       "save_ask",
@@ -75,6 +76,7 @@
     "mintlify/v3/per-ad-delivery.mdx",
     "mintlify/v3/creative-delivery-by-day.mdx",
     "mintlify/v3/creative-results-by-theme.mdx",
+    "mintlify/v3/creative-engines.mdx",
     "mintlify/v3/glossary.mdx"
   ],
   "evaluation": {
@@ -93,7 +95,8 @@
         "campaign-question-opens-the-campaigns-page",
         "what-winners-share-with-by-theme",
         "what-winners-share-names-a-pending-history",
-        "what-winners-share-without-by-theme"
+        "what-winners-share-without-by-theme",
+        "generated-ad-runs-beside-the-best-ad"
       ]
     },
     "executableAcceptance": {
@@ -102,7 +105,7 @@
       "scenarioContract": "deterministic-v3-tool-v1"
     },
     "telemetry": {
-      "correlationSkillId": "manage-a-campaign@1.6.12",
+      "correlationSkillId": "manage-a-campaign@1.6.13",
       "outcomeSignals": [
         "workflow_terminal_state",
         "scenario_assertion_results",

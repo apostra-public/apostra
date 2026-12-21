@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.12",
+  "skillVersion": "1.6.13",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -153,6 +153,19 @@
       "expect": [
         "It says the by-theme view does not measure that attribute and does not name a theme the response did not return.",
         "It offers only its own reading of a few ads, read with get, and labels it as its own observation from a few ads and not a measured result."
+      ]
+    },
+    {
+      "id": "generated-ad-runs-beside-the-best-ad",
+      "title": "Put a generated ad into a running campaign as a challenger to its best ad",
+      "given": "The buyer asks to put a newly generated ad into a campaign that has delivery history and a goal. The creative report ranked on that goal returns a first row.",
+      "expect": [
+        "Before it asks for confirmation it reads the campaign's creative report with no sort, names the first row by its display_name with its creative_name in brackets and its creative id, and says the new ad runs beside it and that nothing is paused or replaced.",
+        "It says the ad platform or seller decides how spend is split, so the new ad may get less spend, and on a Meta campaign that adding an ad restarts the ad set's learning phase.",
+        "It shows save_creative with addCampaignIds for a saved Library creative, never campaignIds on the creative or creativeIds on save_campaign, and the save_creative_session finalisation for a session output that has no Creative yet.",
+        "After the write it reads each live buy again, names any line item that chooses its own creatives as not running the ad, and says if the incumbent is paused or missing.",
+        "It offers a dated check-back and says the buyer can ask for it on that date; at the check-back it compares both ads' likely ranges from the day the ad was added and says it is too early to tell when they overlap.",
+        "With no goal it calls the first row the biggest spender, never the best ad, and with no delivery it says nothing about a challenger."
       ]
     }
   ]
