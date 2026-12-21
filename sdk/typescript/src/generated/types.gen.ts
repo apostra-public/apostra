@@ -16021,7 +16021,7 @@ export type GetSuccessContracts = {
             additionalHourIus: number | null;
         } | null;
         /**
-         * `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.
+         * `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.
          */
         lifecycle: GetSuccessContractsPlanHistoryItemLifecycle | null;
         termStart: GetSuccessContractsPlanHistoryItemTermStart;
@@ -16407,7 +16407,7 @@ export type GetSuccessObjectPlanCurrent = {
         additionalHourIus: number | null;
     } | null;
     /**
-     * `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.
+     * `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.
      */
     lifecycle: GetSuccessObjectPlanCurrentLifecycle | null;
     /**
@@ -16758,7 +16758,7 @@ export type GetSuccessObjectPlanUpcoming = {
         additionalHourIus: number | null;
     } | null;
     /**
-     * `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.
+     * `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.
      */
     lifecycle: GetSuccessObjectPlanUpcomingLifecycle | null;
     /**

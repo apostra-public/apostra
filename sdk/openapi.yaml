@@ -130235,9 +130235,9 @@ components:
             - type: 'null'
           description: >-
             `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force,
-            `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED`
-            once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no
-            contract package. Null when none applies.
+            `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the
+            contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and
+            `PAID` for a paid plan that has no contract package. Null when none applies.
         scopeIncluded:
           type: array
           items:
@@ -130557,9 +130557,9 @@ components:
             - type: 'null'
           description: >-
             `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force,
-            `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED`
-            once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no
-            contract package. Null when none applies.
+            `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the
+            contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and
+            `PAID` for a paid plan that has no contract package. Null when none applies.
         scopeIncluded:
           type: array
           items:
@@ -131673,9 +131673,10 @@ components:
                   - type: 'null'
                 description: >-
                   `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in
-                  force, `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in
-                  force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a
-                  paid plan that has no contract package. Null when none applies.
+                  force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today),
+                  `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a
+                  successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none
+                  applies.
               termStart:
                 $ref: '#/components/schemas/get_success_ContractsPlanHistoryItemTermStart'
               termEnd:
