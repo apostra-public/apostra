@@ -2426,6 +2426,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -4145,6 +4146,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -5731,6 +5733,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -7304,6 +7307,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -8878,6 +8882,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -10459,6 +10464,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -13488,6 +13494,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -15064,6 +15071,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -19554,6 +19562,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -21128,6 +21137,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -22708,6 +22718,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -24287,6 +24298,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -25866,6 +25878,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -27445,6 +27458,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -29024,6 +29038,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -34978,6 +34993,7 @@ paths:
                           - canvas_versions
                           - lifecycle
                           - capacity
+                          - roster
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -87605,6 +87621,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -88732,6 +88749,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -89788,6 +89815,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -90915,6 +90943,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -91972,6 +92010,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -92847,6 +92886,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -93974,6 +94014,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -95031,6 +95081,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -96147,6 +96198,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -97197,6 +97258,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -98319,6 +98381,16 @@ paths:
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
                           type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
+                          type: boolean
                         linkedAccountPartnerId:
                           description: >-
                             For kind advertiser in a buyer account: advertisers linked through this sales agent, by the
@@ -99372,6 +99444,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -100489,6 +100562,16 @@ paths:
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
                           type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
+                          type: boolean
                         linkedAccountPartnerId:
                           description: >-
                             For kind advertiser in a buyer account: advertisers linked through this sales agent, by the
@@ -101545,6 +101628,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -102666,6 +102750,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -103716,6 +103810,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -104608,6 +104703,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -105512,6 +105608,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -106639,6 +106736,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -107694,6 +107801,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -108583,6 +108691,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -109443,6 +109552,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -110570,6 +110680,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -111625,6 +111745,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -112512,6 +112633,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -113639,6 +113761,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -114694,6 +114826,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -115821,6 +115954,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -116873,6 +117016,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -118000,6 +118144,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -119052,6 +119206,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -120179,6 +120334,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
@@ -121232,6 +121397,7 @@ paths:
                           - deliverySummary
                           - attention
                           - sources
+                          - roster
                           - progress
                           - outcome
                           - delivery
@@ -122359,6 +122525,16 @@ paths:
                           description: >-
                             For kind advertiser: true keeps sandbox advertisers, false keeps live ones; omit for both.
                             In a seller account it needs own-supply campaigns.
+                          type: boolean
+                        management:
+                          description: 'Seller advertiser, with include roster: house, self_serve or system.'
+                          type: string
+                          enum:
+                            - house
+                            - self_serve
+                            - system
+                        needsSetup:
+                          description: 'Seller advertiser, with include roster: true keeps those waiting on you.'
                           type: boolean
                         linkedAccountPartnerId:
                           description: >-
