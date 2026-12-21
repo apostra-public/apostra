@@ -1041,7 +1041,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused and pacingBands (paceVerdict bands) save at once."
+    "summary": "Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company, autonomyPaused, pacingBands and mediaPartnerLimit save at once."
   },
   "save_advertiser": {
     "path": "/tools/save_advertiser",

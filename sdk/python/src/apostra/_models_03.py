@@ -4645,11 +4645,19 @@ class RefreshInventorySourceHealthSuccessRefreshInventorySourceHealthInventoryRe
 
 RepresentationLocale: TypeAlias = str
 
+class RequestBuyerChildAccountInputMediaPartnerLimit(TypedDict):
+    ownStorefronts: NotRequired[bool]
+    '\n    true limits the account to the Organization\'s own Storefronts, as a rule that follows them as they come and go.\n    '
+    sellerAccountIds: NotRequired[list[int]]
+    '\n    Seller Account ids the account may use, named as save_connection names sellers. At most 100.\n    '
+
 class RequestBuyerChildAccountInput(TypedDict):
     parentId: float | str
     '\n    Exact selected Organization parent Account id.\n    '
     name: str
     '\n    Name of the proposed Buyer child Account.\n    '
+    mediaPartnerLimit: NotRequired[RequestBuyerChildAccountInputMediaPartnerLimit]
+    '\n    Optional: the media partners the new account may use, set by you as an Organization administrator and shown on the approval page. Omit it for an account with no limit. Its own administrators cannot widen it.\n    '
     idempotencyKey: NotRequired[str]
     '\n    Stable UUID for this creation. Repeat with the same key and name to get the outcome.\n    '
     expectedAccountId: NotRequired[int | str]
@@ -5215,6 +5223,12 @@ class ReviewBuyerChildAccountResult(TypedDict):
     canRequest: bool
     blockers: list[str]
 
+class SaveAccountInputMediaPartnerLimitValue(TypedDict):
+    ownStorefronts: NotRequired[bool]
+    '\n    true limits the account to the Organization\'s own Storefronts, as a rule that follows them as they come and go.\n    '
+    sellerAccountIds: NotRequired[list[int]]
+    '\n    Seller Account ids the account may use, named as save_connection names sellers. At most 100.\n    '
+
 class SaveAccountInputPacingBandsValue(TypedDict):
     farBehindBelow: float
     '\n    Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.\n    '
@@ -5256,6 +5270,8 @@ class SaveAccountInput(TypedDict):
     '\n    With id of a buyer account: true stops every Project\'s lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Project. Send it alone, with only reason and dryRun.\n    '
     pacingBands: NotRequired[SaveAccountInputPacingBandsValue | None]
     '\n    With id of a buyer account: the bands, in percent of the pacing index, that a buy\'s paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.\n    '
+    mediaPartnerLimit: NotRequired[SaveAccountInputMediaPartnerLimitValue | None]
+    '\n    With id of a buyer account: the media partners it may use, set by an administrator of its Organization, never by the account\'s own administrators. { ownStorefronts, sellerAccountIds } sets or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.\n    '
     reason: NotRequired[str]
     '\n    Why this change is needed, shown to the approver. Required to create, rename, archive, restore or turn spend approval off. Optional with autonomyPaused, kept with the stop.\n    '
     dryRun: NotRequired[bool]
@@ -5295,7 +5311,7 @@ class SaveAccountResultActionPreviewBlockers(TypedDict):
 
 class SaveAccountResultActionPreview(TypedDict):
     action: Literal["preview"]
-    change: Literal["create", "rename", "archive", "restore", "disable_spend_approval", "enable_spend_approval", "stop_autonomy", "clear_autonomy_stop", "set_pacing_bands", "clear_pacing_bands"]
+    change: Literal["create", "rename", "archive", "restore", "disable_spend_approval", "enable_spend_approval", "stop_autonomy", "clear_autonomy_stop", "set_pacing_bands", "clear_pacing_bands", "set_media_partner_limit", "clear_media_partner_limit"]
     canRequest: bool
     '\n    Whether the same call without dryRun would be recorded.\n    '
     name: str
@@ -5353,6 +5369,22 @@ SaveAccountSuccessAutonomyPaused: TypeAlias = bool
 
 SaveAccountSuccessProjectsPaused: TypeAlias = int
 
+class SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValueSetByValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValue(TypedDict):
+    ownStorefronts: bool
+    '\n    true limits the account to the Organization\'s own Storefronts, as a rule that follows them as they come and go.\n    '
+    sellerAccountIds: list[int]
+    '\n    The sellers the limit names, by seller Account id.\n    '
+    partnerCount: int
+    '\n    How many Storefronts the limit allows now: the named sellers plus the Organization’s own Storefronts when ownStorefronts is true.\n    '
+    setAt: str
+    '\n    When the limit was last set.\n    '
+    setBy: SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValueSetByValue | None
+    '\n    The Organization administrator who set it. null unless you administer the Organization.\n    '
+
 class SaveAccountSuccessSaveAccountObjectPacingBandsValue(TypedDict):
     farBehindBelow: float
     '\n    Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.\n    '
@@ -5379,6 +5411,8 @@ class SaveAccountSuccessSaveAccountObject(TypedDict):
     '\n    Whether new spend waits for website approval: a boolean on a buyer account, null otherwise.\n    '
     pacingBands: SaveAccountSuccessSaveAccountObjectPacingBandsValue | None
     '\n    The bands, in percent of the pacing index, that paceVerdict is judged against. null means the defaults, 85, 95 and 110.\n    '
+    mediaPartnerLimit: SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValue | None
+    '\n    The Organization limit on the media partners this account may use. null when it has none.\n    '
 
 class SaveAccountResultActionSaved(TypedDict):
     action: Literal["saved"]

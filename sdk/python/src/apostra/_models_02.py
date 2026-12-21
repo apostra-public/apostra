@@ -1493,6 +1493,8 @@ class GetStatusResultAccount(TypedDict):
     kind: Literal["buyer", "seller", "org", "developer"] | None
     requireSpendApproval: NotRequired[bool]
     '\n    Buyer accounts only: true when a launch, a product added to a live media buy or a live budget increase waits for an administrator to approve it on our site.\n    '
+    mediaPartnerLimited: NotRequired[Literal[True]]
+    '\n    Buyer accounts only: true when your Organization limits the media partners this account may use. Absent when it does not. The limit itself is on the account read.\n    '
     agentAutonomy: NotRequired[GetStatusResultAccountAgentAutonomy]
     '\n    Buyer accounts only: whether the account\'s agent acts on its own in Projects, and whether its stop is on.\n    '
 
