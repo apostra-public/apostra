@@ -57370,12 +57370,12 @@ paths:
       operationId: save_agent
       summary: >-
         Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys,
-        archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun. A
-        connected agent is unverified as theirs.
+        archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun
+        (an owned agentId is never previewed). A connected agent is unverified as theirs.
       description: >-
         Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys,
-        archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun. A
-        connected agent is unverified as theirs.
+        archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun
+        (an owned agentId is never previewed). A connected agent is unverified as theirs.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
