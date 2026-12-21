@@ -1551,6 +1551,7 @@ class SaveBrandResultChatAgentPreviewValue(TypedDict):
     state: Literal["preview"]
     address: str
     advertiserId: str
+    advertiserName: str
     grounding: SaveBrandResultChatAgentPreviewStatePreviewGrounding
     paused: None
 

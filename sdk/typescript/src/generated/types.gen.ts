@@ -29982,6 +29982,7 @@ export type SaveBrandResponses = {
                     state: 'preview';
                     address: string;
                     advertiserId: string;
+                    advertiserName: string;
                     grounding: {
                         revision: number;
                         digest: string | null;
