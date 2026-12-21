@@ -2903,6 +2903,8 @@ class SaveWorkItemInput(TypedDict):
     '\n    Move an open creative_review or media_buy_approval to another person, with no status. Waits for an administrator to approve on our site.\n    '
     reviewerNotes: NotRequired[str]
     '\n    Note preserved with the decision. Required for `contract_conflict`: your reason for the overrule.\n    '
+    rejectionCode: NotRequired[Literal["price", "inventory", "notice_period", "contract_terms", "creative", "policy", "account", "other"]]
+    '\n    Only when rejecting a new buy (`media_buy_approval`, status rejected): why, as a code the buyer agent can act on (price, inventory, notice_period, contract_terms, creative, policy, account, other). Omitted, it records `other`. Put your words in reviewerNotes.\n    '
     expectedContentDigest: NotRequired[str]
     '\n    Required for `creative_review`; copy contentDigest from the exact search or get result.\n    '
     gamCleanup: NotRequired[SaveWorkItemInputGamCleanup]

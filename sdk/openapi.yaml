@@ -86904,6 +86904,21 @@ paths:
                   description: 'Note preserved with the decision. Required for `contract_conflict`: your reason for the overrule.'
                   type: string
                   maxLength: 2000
+                rejectionCode:
+                  description: >-
+                    Only when rejecting a new buy (`media_buy_approval`, status rejected): why, as a code the buyer
+                    agent can act on (price, inventory, notice_period, contract_terms, creative, policy, account,
+                    other). Omitted, it records `other`. Put your words in reviewerNotes.
+                  type: string
+                  enum:
+                    - price
+                    - inventory
+                    - notice_period
+                    - contract_terms
+                    - creative
+                    - policy
+                    - account
+                    - other
                 expectedContentDigest:
                   description: Required for `creative_review`; copy contentDigest from the exact search or get result.
                   type: string
