@@ -3067,7 +3067,7 @@ class SearchInputKindAdServerAdvertiserDestination(TypedDict):
 class SearchInputKindAdServerAdvertiser(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -3182,7 +3182,7 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserIdDestination(TypedDict)
 
 class SearchInputKindCreativeSessionWithFilterAdvertiserIdFilter(TypedDict):
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
     status: NotRequired[Literal["PENDING", "ACTIVE", "DISABLED", "pending", "approved", "rejected", "revoked", "OPEN", "IN_PROGRESS", "BLOCKED", "COMPLETED", "CANCELLED", "ARCHIVED", "ALL", "open", "closed", "drafting", "refining", "evaluating", "finalized", "sent", "applied", "waiting_approval", "blocked"]]
     '\n    Status vocabulary depends on kind. inventory_source: PENDING, ACTIVE, DISABLED. work_item: pending (default), approved, rejected, revoked; modular_source uses OPEN, IN_PROGRESS, BLOCKED, COMPLETED, CANCELLED. Buyer advertiser: ACTIVE (default), ARCHIVED, ALL. library_request: open, closed. creative_session: drafting, refining, evaluating, finalized. decision: sent, applied, waiting_approval, blocked. Other kinds refuse it.\n    '
 
@@ -3280,12 +3280,12 @@ class SearchInputKindEventSourceDestination(TypedDict):
 
 class SearchInputKindEventSourceFilter(TypedDict):
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.\n    '
 
 class SearchInputKindEventSource(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -3339,7 +3339,7 @@ class SearchInputKindInventorySourceItemFilter(TypedDict):
 class SearchInputKindInventorySourceItem(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -3409,7 +3409,7 @@ class SearchInputKindTargetingValueFilter(TypedDict):
 class SearchInputKindTargetingValue(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -3624,7 +3624,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchFilter = TypedDict(
 class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -3826,7 +3826,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter
 class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: str
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: str
@@ -4028,7 +4028,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDic
 class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: str
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -4230,7 +4230,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
 class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     accountId: NotRequired[int | str]
     query: str
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -4426,7 +4426,7 @@ SearchInputKindAdServerTargetingFilter = TypedDict(
 class SearchInputKindAdServerTargeting(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -4629,7 +4629,7 @@ SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesale
 class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -4844,7 +4844,7 @@ SearchInputKindBuyerRfpFilter = TypedDict(
 class SearchInputKindBuyerRfp(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -5047,7 +5047,7 @@ SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
 class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -5249,7 +5249,7 @@ SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
 class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -5451,7 +5451,7 @@ SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
 class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -5653,7 +5653,7 @@ SearchInputKindCreativeFilter = TypedDict(
 class SearchInputKindCreative(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -5859,7 +5859,7 @@ SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter = TypedDict(
 class SearchInputKindCreativeWithFilterAndFilterCampaignId(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -6064,7 +6064,7 @@ SearchInputKindProposalFilter = TypedDict(
 class SearchInputKindProposal(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
@@ -6267,7 +6267,7 @@ SearchInputKindSourceAccountFilter = TypedDict(
 class SearchInputKindSourceAccount(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
-    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
+    '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
     document: NotRequired[str]
     '\n    The document of an earlier docs hit, to read it in full; send the same query to rank its sections. Docs only: no kind, filter, or objects source.\n    '
     revision: NotRequired[str]
