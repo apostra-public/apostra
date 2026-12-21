@@ -2460,7 +2460,7 @@ class GetSuccessContractsPlanHistoryItem(TypedDict):
     supportPackage: GetSuccessContractsPlanHistoryItemSupportPackageValue | None
     '\n    The named support the plan included, or null.\n    '
     lifecycle: GetSuccessContractsPlanHistoryItemLifecycle | None
-    '\n    `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.\n    '
+    '\n    `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.\n    '
     termStart: GetSuccessContractsPlanHistoryItemTermStart
     termEnd: GetSuccessContractsPlanHistoryItemTermEnd
     rateCardVersion: str
@@ -3074,7 +3074,7 @@ class GetSuccessObjectPlanCurrent(TypedDict):
     supportPackage: GetSuccessObjectPlanCurrentSupportPackageValue | None
     '\n    The named support the plan includes, or null.\n    '
     lifecycle: GetSuccessObjectPlanCurrentLifecycle | None
-    '\n    `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.\n    '
+    '\n    `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.\n    '
     scopeIncluded: list[str]
     '\n    What the plan covers, as short statements, when the rate card revision it was accepted on still lists them. Empty otherwise.\n    '
     offerVersion: str
@@ -3574,7 +3574,7 @@ class GetSuccessObjectPlanUpcoming(TypedDict):
     supportPackage: GetSuccessObjectPlanUpcomingSupportPackageValue | None
     '\n    The named support the plan includes, or null.\n    '
     lifecycle: GetSuccessObjectPlanUpcomingLifecycle | None
-    '\n    `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold limits spend, `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.\n    '
+    '\n    `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.\n    '
     scopeIncluded: list[str]
     '\n    What the plan covers, as short statements, when the rate card revision it was accepted on still lists them. Empty otherwise.\n    '
     offerVersion: str
