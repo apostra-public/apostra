@@ -58125,7 +58125,7 @@ export type SaveWorkspaceFileSuccessWorkspaceFileAuthor = {
 export type SearchData = {
     body: ((unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -58310,7 +58310,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -58398,7 +58398,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -58841,7 +58841,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -59026,7 +59026,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -59114,7 +59114,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -59557,7 +59557,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -59619,7 +59619,7 @@ export type SearchData = {
          */
         filter?: {
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
         };
@@ -59642,7 +59642,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -59827,7 +59827,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -59915,7 +59915,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -60358,7 +60358,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -60627,7 +60627,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -61067,7 +61067,7 @@ export type SearchData = {
         groupBy?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -61252,7 +61252,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -61336,7 +61336,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -61779,7 +61779,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -62048,7 +62048,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -62491,7 +62491,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -62676,7 +62676,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -62760,7 +62760,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -63333,7 +63333,7 @@ export type SearchData = {
          */
         filter: {
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -63363,7 +63363,7 @@ export type SearchData = {
         sourceId?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -63548,7 +63548,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -63636,7 +63636,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -64079,7 +64079,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -64176,7 +64176,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -64253,7 +64253,7 @@ export type SearchData = {
         filter?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -64438,7 +64438,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -64526,7 +64526,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -64969,7 +64969,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -65058,7 +65058,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -65243,7 +65243,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -65331,7 +65331,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -65774,7 +65774,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query: string;
         /**
@@ -65958,7 +65958,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -66046,7 +66046,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -66490,7 +66490,7 @@ export type SearchData = {
         kind?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -66674,7 +66674,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -66762,7 +66762,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -67206,7 +67206,7 @@ export type SearchData = {
         kind?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -67390,7 +67390,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -67478,7 +67478,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
@@ -67922,7 +67922,7 @@ export type SearchData = {
         kind?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -68106,7 +68106,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, cursor and limit; the seller status and source filters are not available to a buyer. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -68194,7 +68194,7 @@ export type SearchData = {
              */
             createdByBuyerAgentId?: string;
             /**
-             * Exact format identifier for creative results.
+             * Exact format identifier for creative results. For a buyer wholesale_product browse: a canonical format_kind the product declares, such as video_hosted. A legacy format id never matches.
              */
             formatKind?: string;
             /**
