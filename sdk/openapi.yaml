@@ -60382,6 +60382,8 @@ paths:
                                     type: string
                                   advertiserId:
                                     type: string
+                                  advertiserName:
+                                    type: string
                                   grounding:
                                     type: object
                                     properties:
@@ -60457,6 +60459,7 @@ paths:
                                   - state
                                   - address
                                   - advertiserId
+                                  - advertiserName
                                   - grounding
                                   - paused
                                 additionalProperties: false
