@@ -1811,6 +1811,7 @@
       "GetStatusResultAccounts": "object",
       "GetStatusResultAccountsResultsItem": "object",
       "GetStatusResultAgentValue": "object",
+      "GetStatusResultAgentValueLogoValue": "object",
       "GetStatusResultAgents": "object",
       "GetStatusResultAgentsResultsItem": "object",
       "GetStatusResultAgentsResultsItemFindingCounts": "object",

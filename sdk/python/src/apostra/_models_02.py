@@ -1511,11 +1511,22 @@ class GetStatusResultAccounts(TypedDict):
     nextCursor: NotRequired[str]
     results: list[GetStatusResultAccountsResultsItem]
 
+class GetStatusResultAgentValueLogoValue(TypedDict):
+    url: str
+    source: Literal["agent", "brand"]
+    '\n    `agent` is a logo the account uploaded for its Prime; `brand` is the account brand logo it wears until it uploads one.\n    '
+
 class GetStatusResultAgentValue(TypedDict):
     principalId: str
     displayName: str
     hosting: Literal["on_demand", "always_on"]
     lifecycleState: Literal["active", "suspended", "retired"]
+    shortName: str | None
+    '\n    The short name the Prime goes by in running text and its avatar ("DD"): the one the account set, else its initials. Null when the name has no letters. Running text says it with no apostrophe: "DD Prime".\n    '
+    shortNameIsDefault: bool
+    '\n    True while the short name is the default from the account name, so a screen offers no reset.\n    '
+    logo: GetStatusResultAgentValueLogoValue | None
+    '\n    The Prime logo, or null when the avatar is drawn from the short name.\n    '
 
 class GetStatusResultAgentsResultsItemFindingCounts(TypedDict):
     blocking: int

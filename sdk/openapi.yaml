@@ -45325,11 +45325,47 @@ paths:
                                   - active
                                   - suspended
                                   - retired
+                              shortName:
+                                anyOf:
+                                  - type: string
+                                  - type: 'null'
+                                description: >-
+                                  The short name the Prime goes by in running text and its avatar ("DD"): the one the
+                                  account set, else its initials. Null when the name has no letters. Running text says
+                                  it with no apostrophe: "DD Prime".
+                              shortNameIsDefault:
+                                type: boolean
+                                description: >-
+                                  True while the short name is the default from the account name, so a screen offers no
+                                  reset.
+                              logo:
+                                anyOf:
+                                  - type: object
+                                    properties:
+                                      url:
+                                        type: string
+                                      source:
+                                        type: string
+                                        enum:
+                                          - agent
+                                          - brand
+                                        description: >-
+                                          `agent` is a logo the account uploaded for its Prime; `brand` is the account
+                                          brand logo it wears until it uploads one.
+                                    required:
+                                      - url
+                                      - source
+                                    additionalProperties: false
+                                  - type: 'null'
+                                description: The Prime logo, or null when the avatar is drawn from the short name.
                             required:
                               - principalId
                               - displayName
                               - hosting
                               - lifecycleState
+                              - shortName
+                              - shortNameIsDefault
+                              - logo
                             additionalProperties: false
                           - type: 'null'
                       creativeHistory:
@@ -61570,6 +61606,20 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 255
+                shortName:
+                  description: >-
+                    Short name the agent goes by, up to 4 characters ("DD"); null goes back to the default, the account
+                    initials.
+                  anyOf:
+                    - type: string
+                      minLength: 1
+                      maxLength: 4
+                    - type: 'null'
+                logo:
+                  description: >-
+                    null removes the logo the account uploaded; the account brand logo, else a drawn avatar, applies
+                    instead.
+                  type: 'null'
                 kind:
                   type: string
                   enum:
