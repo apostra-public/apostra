@@ -44867,6 +44867,12 @@ paths:
                               Buyer accounts only: true when a launch, a product added to a live media buy or a live
                               budget increase waits for an administrator to approve it on our site.
                             type: boolean
+                          mediaPartnerLimited:
+                            description: >-
+                              Buyer accounts only: true when your Organization limits the media partners this account
+                              may use. Absent when it does not. The limit itself is on the account read.
+                            type: boolean
+                            const: true
                           agentAutonomy:
                             description: >-
                               Buyer accounts only: whether the account's agent acts on its own in Projects, and whether
@@ -52747,6 +52753,27 @@ paths:
                   minLength: 1
                   maxLength: 255
                   description: Name of the proposed Buyer child Account.
+                mediaPartnerLimit:
+                  description: >-
+                    Optional: the media partners the new account may use, set by you as an Organization administrator
+                    and shown on the approval page. Omit it for an account with no limit. Its own administrators cannot
+                    widen it.
+                  type: object
+                  properties:
+                    ownStorefronts:
+                      description: >-
+                        true limits the account to the Organization's own Storefronts, as a rule that follows them as
+                        they come and go.
+                      type: boolean
+                    sellerAccountIds:
+                      description: Seller Account ids the account may use, named as save_connection names sellers. At most 100.
+                      maxItems: 100
+                      type: array
+                      items:
+                        type: integer
+                        exclusiveMinimum: 0
+                        maximum: 2147483647
+                  additionalProperties: false
                 idempotencyKey:
                   type: string
                   format: uuid
@@ -54602,11 +54629,11 @@ paths:
       summary: >-
         Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by
         an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company,
-        autonomyPaused and pacingBands (paceVerdict bands) save at once.
+        autonomyPaused, pacingBands and mediaPartnerLimit save at once.
       description: >-
         Create a child Account (omit id), rename, archive or restore it (isArchived): recorded for website approval by
         an Organization administrator; repeat the idempotencyKey for the outcome. dryRun previews. settings.company,
-        autonomyPaused and pacingBands (paceVerdict bands) save at once.
+        autonomyPaused, pacingBands and mediaPartnerLimit save at once.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -54757,6 +54784,33 @@ paths:
                         - aheadFrom
                       additionalProperties: false
                     - type: 'null'
+                mediaPartnerLimit:
+                  description: >-
+                    With id of a buyer account: the media partners it may use, set by an administrator of its
+                    Organization, never by the account's own administrators. { ownStorefronts, sellerAccountIds } sets
+                    or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.
+                  anyOf:
+                    - type: object
+                      properties:
+                        ownStorefronts:
+                          description: >-
+                            true limits the account to the Organization's own Storefronts, as a rule that follows them
+                            as they come and go.
+                          type: boolean
+                        sellerAccountIds:
+                          description: Seller Account ids the account may use, named as save_connection names sellers. At most 100.
+                          maxItems: 100
+                          type: array
+                          items:
+                            type: integer
+                            exclusiveMinimum: 0
+                            maximum: 2147483647
+                      additionalProperties: false
+                      description: >-
+                        The media partners the account may use: the Organization's own Storefronts, named sellers, or
+                        both. Only an Organization administrator can set it, and the account's own administrators cannot
+                        widen it.
+                    - type: 'null'
                 reason:
                   description: >-
                     Why this change is needed, shown to the approver. Required to create, rename, archive, restore or
@@ -54898,6 +54952,8 @@ paths:
                               - clear_autonomy_stop
                               - set_pacing_bands
                               - clear_pacing_bands
+                              - set_media_partner_limit
+                              - clear_media_partner_limit
                           canRequest:
                             type: boolean
                             description: Whether the same call without dryRun would be recorded.
@@ -147707,6 +147763,57 @@ components:
           description: >-
             The bands, in percent of the pacing index, that paceVerdict is judged against. null means the defaults, 85,
             95 and 110.
+        mediaPartnerLimit:
+          anyOf:
+            - type: object
+              properties:
+                ownStorefronts:
+                  type: boolean
+                  description: >-
+                    true limits the account to the Organization's own Storefronts, as a rule that follows them as they
+                    come and go.
+                sellerAccountIds:
+                  type: array
+                  items:
+                    type: integer
+                    exclusiveMinimum: 0
+                    maximum: 9007199254740991
+                  description: The sellers the limit names, by seller Account id.
+                partnerCount:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                  description: >-
+                    How many Storefronts the limit allows now: the named sellers plus the Organization’s own Storefronts
+                    when ownStorefronts is true.
+                setAt:
+                  type: string
+                  description: When the limit was last set.
+                setBy:
+                  anyOf:
+                    - type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type:
+                            - string
+                            - 'null'
+                      required:
+                        - id
+                        - name
+                      additionalProperties: false
+                    - type: 'null'
+                  description: The Organization administrator who set it. null unless you administer the Organization.
+              required:
+                - ownStorefronts
+                - sellerAccountIds
+                - partnerCount
+                - setAt
+                - setBy
+              additionalProperties: false
+            - type: 'null'
+          description: The Organization limit on the media partners this account may use. null when it has none.
       required:
         - id
         - name
@@ -147719,6 +147826,7 @@ components:
         - settings
         - requireSpendApproval
         - pacingBands
+        - mediaPartnerLimit
       additionalProperties: false
     save_account_success_AgentApprovalRequired:
       type: object

@@ -14529,6 +14529,10 @@ export type GetStatusResponses = {
                  */
                 requireSpendApproval?: boolean;
                 /**
+                 * Buyer accounts only: true when your Organization limits the media partners this account may use. Absent when it does not. The limit itself is on the account read.
+                 */
+                mediaPartnerLimited?: true;
+                /**
                  * Buyer accounts only: whether the account's agent acts on its own in Projects, and whether its stop is on.
                  */
                 agentAutonomy?: {
@@ -23682,6 +23686,19 @@ export type RequestBuyerChildAccountData = {
          */
         name: string;
         /**
+         * Optional: the media partners the new account may use, set by you as an Organization administrator and shown on the approval page. Omit it for an account with no limit. Its own administrators cannot widen it.
+         */
+        mediaPartnerLimit?: {
+            /**
+             * true limits the account to the Organization's own Storefronts, as a rule that follows them as they come and go.
+             */
+            ownStorefronts?: boolean;
+            /**
+             * Seller Account ids the account may use, named as save_connection names sellers. At most 100.
+             */
+            sellerAccountIds?: Array<number>;
+        };
+        /**
          * Stable UUID for this creation. Repeat with the same key and name to get the outcome.
          */
         idempotencyKey: string;
@@ -24977,6 +24994,19 @@ export type SaveAccountData = {
             aheadFrom: number;
         } | null;
         /**
+         * With id of a buyer account: the media partners it may use, set by an administrator of its Organization, never by the account's own administrators. { ownStorefronts, sellerAccountIds } sets or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.
+         */
+        mediaPartnerLimit?: {
+            /**
+             * true limits the account to the Organization's own Storefronts, as a rule that follows them as they come and go.
+             */
+            ownStorefronts?: boolean;
+            /**
+             * Seller Account ids the account may use, named as save_connection names sellers. At most 100.
+             */
+            sellerAccountIds?: Array<number>;
+        } | null;
+        /**
          * Why this change is needed, shown to the approver. Required to create, rename, archive, restore or turn spend approval off. Optional with autonomyPaused, kept with the stop.
          */
         reason?: string;
@@ -25102,7 +25132,7 @@ export type SaveAccountResponses = {
             projectsPaused?: SaveAccountSuccessProjectsPaused;
         } | {
             action: 'preview';
-            change: 'create' | 'rename' | 'archive' | 'restore' | 'disable_spend_approval' | 'enable_spend_approval' | 'stop_autonomy' | 'clear_autonomy_stop' | 'set_pacing_bands' | 'clear_pacing_bands';
+            change: 'create' | 'rename' | 'archive' | 'restore' | 'disable_spend_approval' | 'enable_spend_approval' | 'stop_autonomy' | 'clear_autonomy_stop' | 'set_pacing_bands' | 'clear_pacing_bands' | 'set_media_partner_limit' | 'clear_media_partner_limit';
             /**
              * Whether the same call without dryRun would be recorded.
              */
@@ -25269,6 +25299,34 @@ export type SaveAccountSuccessSaveAccountObject = {
          * Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is on_pace.
          */
         aheadFrom: number;
+    } | null;
+    /**
+     * The Organization limit on the media partners this account may use. null when it has none.
+     */
+    mediaPartnerLimit: {
+        /**
+         * true limits the account to the Organization's own Storefronts, as a rule that follows them as they come and go.
+         */
+        ownStorefronts: boolean;
+        /**
+         * The sellers the limit names, by seller Account id.
+         */
+        sellerAccountIds: Array<number>;
+        /**
+         * How many Storefronts the limit allows now: the named sellers plus the Organization’s own Storefronts when ownStorefronts is true.
+         */
+        partnerCount: number;
+        /**
+         * When the limit was last set.
+         */
+        setAt: string;
+        /**
+         * The Organization administrator who set it. null unless you administer the Organization.
+         */
+        setBy: {
+            id: string;
+            name: string | null;
+        } | null;
     } | null;
 };
 
