@@ -2145,6 +2145,10 @@ class SaveBuyerAgentInput(TypedDict):
     '\n    Existing agent ID.\n    '
     displayName: NotRequired[str]
     '\n    Name for creation or rename.\n    '
+    shortName: NotRequired[str | None]
+    '\n    Short name the agent goes by, up to 4 characters ("DD"); null goes back to the default, the account initials.\n    '
+    logo: NotRequired[None]
+    '\n    null removes the logo the account uploaded; the account brand logo, else a drawn avatar, applies instead.\n    '
     kind: NotRequired[Literal["external", "hosted"]]
     '\n    external (default), or hosted: an orchestrator Apostra runs. hosted needs idempotencyKey.\n    '
     idempotencyKey: NotRequired[str]

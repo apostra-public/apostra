@@ -14706,6 +14706,24 @@ export type GetStatusResponses = {
                 displayName: string;
                 hosting: 'on_demand' | 'always_on';
                 lifecycleState: 'active' | 'suspended' | 'retired';
+                /**
+                 * The short name the Prime goes by in running text and its avatar ("DD"): the one the account set, else its initials. Null when the name has no letters. Running text says it with no apostrophe: "DD Prime".
+                 */
+                shortName: string | null;
+                /**
+                 * True while the short name is the default from the account name, so a screen offers no reset.
+                 */
+                shortNameIsDefault: boolean;
+                /**
+                 * The Prime logo, or null when the avatar is drawn from the short name.
+                 */
+                logo: {
+                    url: string;
+                    /**
+                     * `agent` is a logo the account uploaded for its Prime; `brand` is the account brand logo it wears until it uploads one.
+                     */
+                    source: 'agent' | 'brand';
+                } | null;
             } | null;
             /**
              * Summary of the account's creative history; absent when the switch is off or there is none.
@@ -30716,6 +30734,14 @@ export type SaveBuyerAgentData = {
          * Name for creation or rename.
          */
         displayName?: string;
+        /**
+         * Short name the agent goes by, up to 4 characters ("DD"); null goes back to the default, the account initials.
+         */
+        shortName?: string | null;
+        /**
+         * null removes the logo the account uploaded; the account brand logo, else a drawn avatar, applies instead.
+         */
+        logo?: null;
         /**
          * external (default), or hosted: an orchestrator Apostra runs. hosted needs idempotencyKey.
          */
