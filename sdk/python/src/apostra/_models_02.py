@@ -1519,6 +1519,8 @@ class GetStatusResultAgentValueLogoValue(TypedDict):
 class GetStatusResultAgentValue(TypedDict):
     principalId: str
     displayName: str
+    runningName: str
+    '\n    What a sentence calls the Prime, as opposed to a header or an avatar, which carry displayName: "DD Prime" while the Prime keeps its default name, and the name the account gave it once it renamed it. Customer text inside an untrusted-text fence.\n    '
     hosting: Literal["on_demand", "always_on"]
     lifecycleState: Literal["active", "suspended", "retired"]
     shortName: str | None

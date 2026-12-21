@@ -14704,6 +14704,10 @@ export type GetStatusResponses = {
             agent?: {
                 principalId: string;
                 displayName: string;
+                /**
+                 * What a sentence calls the Prime, as opposed to a header or an avatar, which carry displayName: "DD Prime" while the Prime keeps its default name, and the name the account gave it once it renamed it. Customer text inside an untrusted-text fence.
+                 */
+                runningName: string;
                 hosting: 'on_demand' | 'always_on';
                 lifecycleState: 'active' | 'suspended' | 'retired';
                 /**
