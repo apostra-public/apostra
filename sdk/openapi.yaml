@@ -45314,6 +45314,12 @@ paths:
                                 type: string
                               displayName:
                                 type: string
+                              runningName:
+                                type: string
+                                description: >-
+                                  What a sentence calls the Prime, as opposed to a header or an avatar, which carry
+                                  displayName: "DD Prime" while the Prime keeps its default name, and the name the
+                                  account gave it once it renamed it. Customer text inside an untrusted-text fence.
                               hosting:
                                 type: string
                                 enum:
@@ -45361,6 +45367,7 @@ paths:
                             required:
                               - principalId
                               - displayName
+                              - runningName
                               - hosting
                               - lifecycleState
                               - shortName
