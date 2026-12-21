@@ -57688,6 +57688,10 @@ export type SaveWorkItemData = {
          */
         reviewerNotes?: string;
         /**
+         * Only when rejecting a new buy (`media_buy_approval`, status rejected): why, as a code the buyer agent can act on (price, inventory, notice_period, contract_terms, creative, policy, account, other). Omitted, it records `other`. Put your words in reviewerNotes.
+         */
+        rejectionCode?: 'price' | 'inventory' | 'notice_period' | 'contract_terms' | 'creative' | 'policy' | 'account' | 'other';
+        /**
          * Required for `creative_review`; copy contentDigest from the exact search or get result.
          */
         expectedContentDigest?: string;
