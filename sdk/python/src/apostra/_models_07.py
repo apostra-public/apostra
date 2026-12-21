@@ -3085,7 +3085,7 @@ class SearchInputKindAdServerAdvertiser(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -3303,7 +3303,7 @@ class SearchInputKindEventSource(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -3357,7 +3357,7 @@ class SearchInputKindInventorySourceItem(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -3427,7 +3427,7 @@ class SearchInputKindTargetingValue(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -3586,6 +3586,8 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -3639,7 +3641,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -3786,6 +3788,8 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -3839,7 +3843,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -3986,6 +3990,8 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDic
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -4039,7 +4045,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict)
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -4186,6 +4192,8 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -4233,7 +4241,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -4380,6 +4388,8 @@ SearchInputKindAdServerTargetingFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -4434,7 +4444,7 @@ class SearchInputKindAdServerTargeting(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -4581,6 +4591,8 @@ SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesale
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -4635,7 +4647,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -4794,6 +4806,8 @@ SearchInputKindBuyerRfpFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -4848,7 +4862,7 @@ class SearchInputKindBuyerRfp(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -4995,6 +5009,8 @@ SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -5049,7 +5065,7 @@ class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -5195,6 +5211,8 @@ SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -5249,7 +5267,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -5395,6 +5413,8 @@ SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -5449,7 +5469,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -5595,6 +5615,8 @@ SearchInputKindCreativeFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -5649,7 +5671,7 @@ class SearchInputKindCreative(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -5799,6 +5821,8 @@ SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -5853,7 +5877,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignId(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -6002,6 +6026,8 @@ SearchInputKindProposalFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -6056,7 +6082,7 @@ class SearchInputKindProposal(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
@@ -6203,6 +6229,8 @@ SearchInputKindSourceAccountFilter = TypedDict(
         "tier": NotRequired["list[Literal[\"fix\", \"improvement\", \"feature\", \"headline\"]]"],
         "accountId": NotRequired["int"],
         "sandbox": NotRequired["bool"],
+        "management": NotRequired["Literal[\"house\", \"self_serve\", \"system\"]"],
+        "needsSetup": NotRequired["bool"],
         "linkedAccountPartnerId": NotRequired["str"],
         "grantStatus": NotRequired["list[Literal[\"invited\", \"active\", \"expired\", \"rejected\", \"revoked\"]]"],
         "flightStartFrom": NotRequired["str"],
@@ -6257,7 +6285,7 @@ class SearchInputKindSourceAccount(TypedDict):
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
-    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
+    include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
