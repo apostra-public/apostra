@@ -6179,6 +6179,10 @@ class SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap(TypedDict):
     currency: NotRequired[str]
     '\n    Required with an amount; omit when removing the cap.\n    '
 
+class SaveAdvertiserRequestSaveAdvertiserPrimeSpendingCap(TypedDict):
+    monthlyIus: int | None
+    '\n    IUs per billing cycle; 0 = none; null removes the cap.\n    '
+
 class SaveAdvertiserInput(TypedDict):
     privateNotes: NotRequired[str | None]
     '\n    Private buyer notes on this advertiser. Omit to preserve; null clears. Guide: /v3/manage-ads#private-advertiser-notes.\n    '
@@ -6242,6 +6246,8 @@ class SaveAdvertiserInput(TypedDict):
     '\n    Change the reporting bucket for a linked account. Requires advertiserId.\n    '
     mediaBudgetCap: NotRequired[SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap]
     '\n    Cap on the committed media for this advertiser, per billing cycle. Administrators only. Needs advertiserId, alone in its call; not accepted on create.\n    '
+    primeSpendingCap: NotRequired[SaveAdvertiserRequestSaveAdvertiserPrimeSpendingCap]
+    '\n    Cap on the Prime’s charged work for this advertiser. Administrators only. Needs advertiserId, alone in its call; not accepted on create.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -6363,6 +6369,18 @@ class SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures(TypedDict):
 class SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached(TypedDict):
     reached: bool
 
+class SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures(TypedDict):
+    monthlyIus: int | None
+    '\n    The cap in IUs per billing cycle; null when none is set.\n    '
+    usedIus: float
+    '\n    IUs the Prime has caused to be charged for the advertiser this cycle.\n    '
+    reached: bool
+    cycleStart: str
+    cycleEnd: str
+
+class SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached(TypedDict):
+    reached: bool
+
 class SaveAdvertiserSuccessAdvertiser(TypedDict):
     advertiserId: str
     privateNotes: NotRequired[str | None]
@@ -6385,6 +6403,8 @@ class SaveAdvertiserSuccessAdvertiser(TypedDict):
     sendCreativesToConnectedSellers: NotRequired[bool]
     mediaBudgetCap: NotRequired[SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures | SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached]
     '\n    The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone else reads only reached.\n    '
+    primeSpendingCap: NotRequired[SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures | SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached]
+    '\n    The advertiser’s IU cap. An administrator reads the cap, the use and the cycle; anyone else reads only reached.\n    '
 
 class SaveAdvertiserSuccessAgentApproval(TypedDict):
     id: str
