@@ -74182,11 +74182,11 @@ paths:
     post:
       operationId: save_media_buy
       summary: >-
-        Create DRAFT buy; no spend until confirmed. Meta: shared campaign=seller_optimized; ad sets=fixed; ask if
+        Create DRAFT buy; no spend until confirmed. seller_optimized=declared shared budget; fixed=per-package; ask if
         unclear. Shared: omit product budgets. Pause/resume: mediaBuyId + isPaused. Proposal: flight + total budget;
         omit products. channelGroupId: required if grouped; invalid ungrouped/updates.
       description: >-
-        Create DRAFT buy; no spend until confirmed. Meta: shared campaign=seller_optimized; ad sets=fixed; ask if
+        Create DRAFT buy; no spend until confirmed. seller_optimized=declared shared budget; fixed=per-package; ask if
         unclear. Shared: omit product budgets. Pause/resume: mediaBuyId + isPaused. Proposal: flight + total budget;
         omit products. channelGroupId: required if grouped; invalid ungrouped/updates.
       security:
@@ -75800,8 +75800,8 @@ paths:
                       additionalProperties: false
                     budgetAllocation:
                       description: >-
-                        Meta: fixed = ad-set budgets; seller_optimized = shared budget. Ask if unclear; required when
-                        both modes are supported.
+                        fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that
+                        declares seller_optimized_budget. Ask if unclear; required when both modes are supported.
                       oneOf:
                         - type: object
                           properties:
@@ -77898,8 +77898,8 @@ paths:
                       additionalProperties: false
                     budgetAllocation:
                       description: >-
-                        Meta: fixed = ad-set budgets; seller_optimized = shared budget. Ask if unclear; required when
-                        both modes are supported.
+                        fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that
+                        declares seller_optimized_budget. Ask if unclear; required when both modes are supported.
                       oneOf:
                         - type: object
                           properties:
