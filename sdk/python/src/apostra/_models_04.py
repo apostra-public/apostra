@@ -3057,13 +3057,13 @@ class SaveBuyerRfpInput(TypedDict):
     name: NotRequired[str]
     '\n    RFP name. Required to create; names a copy.\n    '
     brief: NotRequired[str | None]
-    '\n    What the buyer wants. null clears it on an update.\n    '
+    '\n    What the buyer wants, sent to every seller: never put a private total in it. null clears it on an update.\n    '
     flight: NotRequired[SaveBuyerRfpRequestBuyerRfpFlight | None]
     '\n    When to run (AdCP date range), not how long the RFP stays open. null clears.\n    '
     budgetRange: NotRequired[SaveBuyerRfpRequestBuyerRfpBudgetRange | None]
     '\n    Size of proposal wanted back (AdCP budget range), not a pot. null clears.\n    '
     totalBudget: NotRequired[SaveBuyerRfpRequestBuyerRfpTotalBudget | None]
-    '\n    Your private total, never sent to sellers. Without budgetRange, opening sends the band suggested from it. null clears.\n    '
+    '\n    Your private total, never sent to sellers; keep it out of the brief. Without budgetRange, opening sends the band suggested from it. null clears.\n    '
     channels: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]] | None]
     '\n    AdCP media channels. null clears.\n    '
     geo: NotRequired[SaveBuyerRfpRequestBuyerRfpGeo | None]
