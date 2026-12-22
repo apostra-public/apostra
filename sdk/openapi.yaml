@@ -41255,6 +41255,27 @@ paths:
                     - theme
                     - granularity
                   additionalProperties: false
+                cross:
+                  description: >-
+                    With rollup tag: cross one ready grouping with format. Each value is one cell, a grouping value in a
+                    format such as "worn / video", compared with every other creative in scope. A grouping that is not
+                    ready is refused with its reason.
+                  type: object
+                  properties:
+                    theme:
+                      type: string
+                      minLength: 1
+                      maxLength: 128
+                      description: 'The feature_id of one ready grouping of the advertiser: its values are crossed with format.'
+                    with:
+                      type: string
+                      enum:
+                        - format
+                      description: 'What to cross it with. format: video or still.'
+                  required:
+                    - theme
+                    - with
+                  additionalProperties: false
                 sort:
                   description: >-
                     With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and
@@ -142780,15 +142801,12 @@ components:
                   properties:
                     theme:
                       type: string
-                      enum:
-                        - format
-                        - people
-                        - labels
-                        - video_length
-                        - shape
-                        - call_to_action
-                        - main_colour
-                        - text_amount
+                      description: >-
+                        format, people, labels, video_length, shape, call_to_action, main_colour or text_amount; or, for
+                        the one advertiser in scope, the feature_id of a grouping of its own that is ready. A grouping’s
+                        values are its own categories (yes and no for a binary one), each compared with the rest of the
+                        grouping. With cross, each value is a grouping value in a format, compared with every other
+                        creative in scope, with or without an answer or a format.
                     creatives_in_theme:
                       type: number
                     left_out_review_band:
@@ -142896,8 +142914,8 @@ components:
                         additionalProperties: false
                     values_not_shown:
                       description: >-
-                        labels and call_to_action only: values left out because over 12 are in use. The 12 on the most
-                        creatives are shown.
+                        labels, call_to_action, an advertiser grouping and a crossed grouping: values left out because
+                        over 12 are in use. The 12 on the most creatives are shown.
                       type: number
                     comparisons:
                       type: array
@@ -142909,8 +142927,8 @@ components:
                           second:
                             type: string
                             description: >-
-                              The opposite value, or rest: the theme’s other values, or every other creative for a
-                              label.
+                              The opposite value, or rest: the theme’s other values, or every other creative in scope
+                              for a label or a crossed cell.
                           metric:
                             type: string
                             enum:
