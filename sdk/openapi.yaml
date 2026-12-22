@@ -53722,7 +53722,9 @@ paths:
                               maxItems: 32
                               type: array
                               items:
-                                $ref: '#/components/schemas/request_proposals_success_GetProductsLimitation'
+                                oneOf:
+                                  - $ref: '#/components/schemas/request_proposals_success_GetProductsLimitation'
+                                  - $ref: '#/components/schemas/request_proposals_success_AllocationInfeasibleLimitation'
                             inclusionPropertyList:
                               type: object
                               properties:
@@ -148103,6 +148105,45 @@ components:
         - excluded_ranges
       additionalProperties: false
       description: A seller limitation that counter-pitches an unsupported requirement while retaining the available proposal.
+    request_proposals_success_AllocationInfeasibleLimitation:
+      type: object
+      properties:
+        code:
+          type: string
+          const: allocation_infeasible
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        required_shares:
+          description: >-
+            The share of the budget the brief required for each named product. They do not total 100, which is why no
+            plan was returned. Absent when the brief's shares could not be tied to the products returned.
+          minItems: 2
+          maxItems: 10
+          type: array
+          items:
+            type: object
+            properties:
+              product_id:
+                type: string
+                minLength: 1
+                maxLength: 512
+              share_percent:
+                type: number
+                exclusiveMinimum: 0
+                maximum: 100
+            required:
+              - product_id
+              - share_percent
+            additionalProperties: false
+      required:
+        - code
+        - message
+      additionalProperties: false
+      description: >-
+        The brief required named products at shares that cannot total 100 and forbade changing them, so no plan was
+        returned. The matching products are still returned.
     request_proposals_success_InclusionPropertyListMissingPublisher:
       type: object
       properties:
@@ -155408,7 +155449,9 @@ components:
                         maxItems: 32
                         type: array
                         items:
-                          $ref: '#/components/schemas/save_buyer_rfp_success_GetProductsLimitation'
+                          oneOf:
+                            - $ref: '#/components/schemas/save_buyer_rfp_success_GetProductsLimitation'
+                            - $ref: '#/components/schemas/save_buyer_rfp_success_AllocationInfeasibleLimitation'
                       inclusionPropertyList:
                         type: object
                         properties:
@@ -155840,6 +155883,45 @@ components:
         - excluded_ranges
       additionalProperties: false
       description: A seller limitation that counter-pitches an unsupported requirement while retaining the available proposal.
+    save_buyer_rfp_success_AllocationInfeasibleLimitation:
+      type: object
+      properties:
+        code:
+          type: string
+          const: allocation_infeasible
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        required_shares:
+          description: >-
+            The share of the budget the brief required for each named product. They do not total 100, which is why no
+            plan was returned. Absent when the brief's shares could not be tied to the products returned.
+          minItems: 2
+          maxItems: 10
+          type: array
+          items:
+            type: object
+            properties:
+              product_id:
+                type: string
+                minLength: 1
+                maxLength: 512
+              share_percent:
+                type: number
+                exclusiveMinimum: 0
+                maximum: 100
+            required:
+              - product_id
+              - share_percent
+            additionalProperties: false
+      required:
+        - code
+        - message
+      additionalProperties: false
+      description: >-
+        The brief required named products at shares that cannot total 100 and forbade changing them, so no plan was
+        returned. The matching products are still returned.
     save_buyer_rfp_success_BuyerRfpSellerQuestion:
       type: object
       properties:

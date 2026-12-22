@@ -3077,6 +3077,16 @@ class SaveBuyerRfpInput(TypedDict):
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
+class SaveBuyerRfpSuccessAllocationInfeasibleLimitationRequiredSharesItem(TypedDict):
+    product_id: str
+    share_percent: float
+
+class SaveBuyerRfpSuccessAllocationInfeasibleLimitation(TypedDict):
+    code: Literal["allocation_infeasible"]
+    message: str
+    required_shares: NotRequired[list[SaveBuyerRfpSuccessAllocationInfeasibleLimitationRequiredSharesItem]]
+    '\n    The share of the budget the brief required for each named product. They do not total 100, which is why no plan was returned. Absent when the brief\'s shares could not be tied to the products returned.\n    '
+
 SaveBuyerRfpSuccessBuyerRfpBudgetRangeMax: TypeAlias = float
 
 SaveBuyerRfpSuccessBuyerRfpBudgetRangeMin: TypeAlias = float
@@ -3349,7 +3359,7 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue(TypedDict):
     propertyCoverageTruncated: NotRequired[bool]
     filterResult: NotRequired[Literal["no_matching_products", "filtered_out", "partial"]]
     channelExcludedProductCount: NotRequired[int]
-    limitations: NotRequired[list[SaveBuyerRfpSuccessGetProductsLimitation]]
+    limitations: NotRequired[list[SaveBuyerRfpSuccessGetProductsLimitation | SaveBuyerRfpSuccessAllocationInfeasibleLimitation]]
     inclusionPropertyList: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedInclusionPropertyList]
 
 class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):

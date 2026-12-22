@@ -24411,7 +24411,7 @@ export type RequestProposalsResponses = {
                 propertyCoverageTruncated?: boolean;
                 filterResult?: 'no_matching_products' | 'filtered_out' | 'partial';
                 channelExcludedProductCount?: number;
-                limitations?: Array<RequestProposalsSuccessGetProductsLimitation>;
+                limitations?: Array<RequestProposalsSuccessGetProductsLimitation | RequestProposalsSuccessAllocationInfeasibleLimitation>;
                 inclusionPropertyList?: {
                     filterSupported: boolean;
                     receiptMatchedCount?: number;
@@ -24583,6 +24583,21 @@ export type RequestProposalsResponses = {
         };
         error: null;
     };
+};
+
+/**
+ * The brief required named products at shares that cannot total 100 and forbade changing them, so no plan was returned. The matching products are still returned.
+ */
+export type RequestProposalsSuccessAllocationInfeasibleLimitation = {
+    code: 'allocation_infeasible';
+    message: string;
+    /**
+     * The share of the budget the brief required for each named product. They do not total 100, which is why no plan was returned. Absent when the brief's shares could not be tied to the products returned.
+     */
+    required_shares?: Array<{
+        product_id: string;
+        share_percent: number;
+    }>;
 };
 
 export type RequestProposalsSuccessCapabilityDescriptorPageSellerAccountId = number;
@@ -32307,6 +32322,21 @@ export type SaveBuyerRfpResponses = {
     };
 };
 
+/**
+ * The brief required named products at shares that cannot total 100 and forbade changing them, so no plan was returned. The matching products are still returned.
+ */
+export type SaveBuyerRfpSuccessAllocationInfeasibleLimitation = {
+    code: 'allocation_infeasible';
+    message: string;
+    /**
+     * The share of the budget the brief required for each named product. They do not total 100, which is why no plan was returned. Absent when the brief's shares could not be tied to the products returned.
+     */
+    required_shares?: Array<{
+        product_id: string;
+        share_percent: number;
+    }>;
+};
+
 export type SaveBuyerRfpSuccessBuyerRfp = {
     rfpId: string;
     planId: string;
@@ -32484,7 +32514,7 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
             propertyCoverageTruncated?: boolean;
             filterResult?: 'no_matching_products' | 'filtered_out' | 'partial';
             channelExcludedProductCount?: number;
-            limitations?: Array<SaveBuyerRfpSuccessGetProductsLimitation>;
+            limitations?: Array<SaveBuyerRfpSuccessGetProductsLimitation | SaveBuyerRfpSuccessAllocationInfeasibleLimitation>;
             inclusionPropertyList?: {
                 filterSupported: boolean;
                 receiptMatchedCount?: number;
