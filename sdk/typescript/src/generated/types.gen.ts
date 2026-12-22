@@ -51972,7 +51972,7 @@ export type SavePrimeFunctionData = {
             /**
              * One to 10 exact event names. No wildcards, no repeats.
              */
-            eventTypes: Array<'creative.rejected' | 'creative.changes_requested' | 'media_buy.source_rejected' | 'media_buy.stuck' | 'proposals.received'>;
+            eventTypes: Array<'creative.rejected' | 'creative.changes_requested' | 'creative.sync_failed' | 'media_buy.stuck' | 'media_buy.forward_failed' | 'media_buy.source_rejected' | 'media_buy.spend_conflict_paused' | 'campaign.unhealthy' | 'proposals.received' | 'pull_request.changed' | 'media_buy.delivery_stale'>;
             schedule?: never;
         } | {
             /**
@@ -52261,7 +52261,7 @@ export type SavePrimeFunctionSuccessPrimeFunction = {
         /**
          * One to 10 exact event names. No wildcards, no repeats.
          */
-        eventTypes: Array<'creative.rejected' | 'creative.changes_requested' | 'media_buy.source_rejected' | 'media_buy.stuck' | 'proposals.received'>;
+        eventTypes: Array<'creative.rejected' | 'creative.changes_requested' | 'creative.sync_failed' | 'media_buy.stuck' | 'media_buy.forward_failed' | 'media_buy.source_rejected' | 'media_buy.spend_conflict_paused' | 'campaign.unhealthy' | 'proposals.received' | 'pull_request.changed' | 'media_buy.delivery_stale'>;
         schedule?: never;
     } | {
         /**
