@@ -4901,6 +4901,16 @@ class RequestProposalsResultSummary(TypedDict):
     sellersFailed: float
     sellersPending: float
 
+class RequestProposalsSuccessAllocationInfeasibleLimitationRequiredSharesItem(TypedDict):
+    product_id: str
+    share_percent: float
+
+class RequestProposalsSuccessAllocationInfeasibleLimitation(TypedDict):
+    code: Literal["allocation_infeasible"]
+    message: str
+    required_shares: NotRequired[list[RequestProposalsSuccessAllocationInfeasibleLimitationRequiredSharesItem]]
+    '\n    The share of the budget the brief required for each named product. They do not total 100, which is why no plan was returned. Absent when the brief\'s shares could not be tied to the products returned.\n    '
+
 RequestProposalsSuccessCapabilityDescriptorPageSellerAccountId: TypeAlias = int
 
 class RequestProposalsResultCapabilityDescriptorPage(TypedDict):
@@ -5123,7 +5133,7 @@ class RequestProposalsResultPerSellerItem(TypedDict):
     propertyCoverageTruncated: NotRequired[bool]
     filterResult: NotRequired[Literal["no_matching_products", "filtered_out", "partial"]]
     channelExcludedProductCount: NotRequired[int]
-    limitations: NotRequired[list[RequestProposalsSuccessGetProductsLimitation]]
+    limitations: NotRequired[list[RequestProposalsSuccessGetProductsLimitation | RequestProposalsSuccessAllocationInfeasibleLimitation]]
     inclusionPropertyList: NotRequired[RequestProposalsResultPerSellerItemInclusionPropertyList]
 
 RequestProposalsSuccessSkippedSellersSellersItemSellerAccountId: TypeAlias = int
