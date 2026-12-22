@@ -4964,6 +4964,28 @@ class RequestProposalsResultFailedSellers(TypedDict):
     total: int
     truncated: bool
 
+class RequestProposalsSuccessGetProductsLimitationExcludedRangesItem(TypedDict):
+    min: int
+    max: int
+    include_unknown: bool
+
+class RequestProposalsSuccessGetProductsLimitationRequested(TypedDict):
+    min: int
+    max: int
+    include_unknown: bool
+
+class RequestProposalsSuccessGetProductsLimitationSupportedRangesItem(TypedDict):
+    min: int
+    max: int
+    include_unknown: bool
+
+class RequestProposalsSuccessGetProductsLimitation(TypedDict):
+    code: Literal["age_targeting_unavailable"]
+    message: str
+    requested: RequestProposalsSuccessGetProductsLimitationRequested
+    supported_ranges: list[RequestProposalsSuccessGetProductsLimitationSupportedRangesItem]
+    excluded_ranges: list[RequestProposalsSuccessGetProductsLimitationExcludedRangesItem]
+
 RequestProposalsSuccessInclusionPropertyListIncompletePropertiesItemSellerAccountId: TypeAlias = int
 
 class RequestProposalsResultInclusionPropertyListIncompletePropertiesItem(TypedDict):
@@ -5101,6 +5123,7 @@ class RequestProposalsResultPerSellerItem(TypedDict):
     propertyCoverageTruncated: NotRequired[bool]
     filterResult: NotRequired[Literal["no_matching_products", "filtered_out", "partial"]]
     channelExcludedProductCount: NotRequired[int]
+    limitations: NotRequired[list[RequestProposalsSuccessGetProductsLimitation]]
     inclusionPropertyList: NotRequired[RequestProposalsResultPerSellerItemInclusionPropertyList]
 
 RequestProposalsSuccessSkippedSellersSellersItemSellerAccountId: TypeAlias = int
