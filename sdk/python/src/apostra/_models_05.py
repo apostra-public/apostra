@@ -1422,7 +1422,7 @@ class SaveCreativeInput(TypedDict):
     sourceAssetRef: NotRequired[str]
     '\n    Write-only private JPEG/PNG; create-only with advertiserId/campaignId, not with assets/sourceAssets.\n    '
     sourceAssets: NotRequired[list[SaveCreativeInputSourceAssetsItemKindAssetRef | SaveCreativeInputSourceAssetsItemKindAssetId]]
-    '\n    Uploaded JPEG/PNG/MP4 for format slots; a draft may omit it.\n    '
+    '\n    Uploaded JPEG/PNG/MP4 for format slots; a draft may omit it. Alone with creativeId and advertiserId, one backup_image binding adds that image to an uploaded HTML5 ZIP creative.\n    '
     fromCreativeSessionOutput: NotRequired[SaveCreativeInputFromCreativeSessionOutput]
     '\n    Save one approved session output to the advertiserId Library; campaignId only for campaign sessions. Needs idempotencyKey; send alone.\n    '
     fromPlatformAd: NotRequired[SaveCreativeInputFromPlatformAd]

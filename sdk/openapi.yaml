@@ -67925,7 +67925,9 @@ paths:
                   type: string
                   pattern: ^scope3-asset:\/\/v1\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
                 sourceAssets:
-                  description: Uploaded JPEG/PNG/MP4 for format slots; a draft may omit it.
+                  description: >-
+                    Uploaded JPEG/PNG/MP4 for format slots; a draft may omit it. Alone with creativeId and advertiserId,
+                    one backup_image binding adds that image to an uploaded HTML5 ZIP creative.
                   maxItems: 10
                   type: array
                   items:

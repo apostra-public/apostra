@@ -38131,7 +38131,7 @@ export type SaveCreativeData = {
          */
         sourceAssetRef?: string;
         /**
-         * Uploaded JPEG/PNG/MP4 for format slots; a draft may omit it.
+         * Uploaded JPEG/PNG/MP4 for format slots; a draft may omit it. Alone with creativeId and advertiserId, one backup_image binding adds that image to an uploaded HTML5 ZIP creative.
          */
         sourceAssets?: Array<{
             /**
