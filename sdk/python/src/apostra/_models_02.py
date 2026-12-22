@@ -1854,6 +1854,7 @@ class GetStatusResultBrandIdentity(TypedDict):
     grantsAuthority: Literal[False]
     editingSupported: Literal[False]
     colors: NotRequired[GetStatusResultBrandIdentityColors]
+    iconUrl: NotRequired[str]
     avatar: NotRequired[GetStatusResultBrandIdentityAvatar]
 
 class GetStatusSuccessBuyerSetupCommercial(TypedDict):

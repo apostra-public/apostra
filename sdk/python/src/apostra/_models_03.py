@@ -2248,7 +2248,7 @@ class GetStatusResult(TypedDict):
     primeFirstMessage: NotRequired[GetStatusResultPrimeFirstMessage]
     '\n    The Prime\'s first message for this person\'s home, present only while the account has had no Project approved. The web app and the home widget draw it; its reply box starts a Prime conversation.\n    '
     brandIdentity: NotRequired[GetStatusResultBrandIdentity]
-    '\n    The name, logo and primary and secondary colours of the account\'s organisation, read from its verified domain\'s brand.json (`source` brand_json), or else the brand it stated in Brand Studio (`source` stated). Present only when it has a name; the colours only when the file holds them as six-digit hex values. The Prime shows it.\n    '
+    '\n    The name, logo, square mark (`iconUrl`) and primary and secondary colours of the account\'s organisation, read from its verified domain\'s brand.json (`source` brand_json), or else the brand it stated in Brand Studio (`source` stated). Present only when it has a name; the mark only when the brand.json declares one for a favicon or app icon, or the brand record in Brand Studio holds one; the colours only when the file holds them as six-digit hex values. The Prime shows it.\n    '
     presence: NotRequired[list[GetStatusResultPresenceItem]]
     phase: NotRequired[str]
     '\n    Use goLive and checks from the seller readiness include. Removed on or after 14 December 2026.\n    '
