@@ -31411,7 +31411,7 @@ export type SaveBuyerRfpData = {
          */
         name?: string;
         /**
-         * What the buyer wants. null clears it on an update.
+         * What the buyer wants, sent to every seller: never put a private total in it. null clears it on an update.
          */
         brief?: string | null;
         /**
@@ -31423,7 +31423,7 @@ export type SaveBuyerRfpData = {
          */
         budgetRange?: SaveBuyerRfpRequestBuyerRfpBudgetRange | null;
         /**
-         * Your private total, never sent to sellers. Without budgetRange, opening sends the band suggested from it. null clears.
+         * Your private total, never sent to sellers; keep it out of the brief. Without budgetRange, opening sends the band suggested from it. null clears.
          */
         totalBudget?: SaveBuyerRfpRequestBuyerRfpTotalBudget | null;
         /**

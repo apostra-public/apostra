@@ -62391,7 +62391,9 @@ paths:
                   minLength: 1
                   maxLength: 200
                 brief:
-                  description: What the buyer wants. null clears it on an update.
+                  description: >-
+                    What the buyer wants, sent to every seller: never put a private total in it. null clears it on an
+                    update.
                   anyOf:
                     - type: string
                       minLength: 1
@@ -62409,8 +62411,8 @@ paths:
                     - type: 'null'
                 totalBudget:
                   description: >-
-                    Your private total, never sent to sellers. Without budgetRange, opening sends the band suggested
-                    from it. null clears.
+                    Your private total, never sent to sellers; keep it out of the brief. Without budgetRange, opening
+                    sends the band suggested from it. null clears.
                   anyOf:
                     - $ref: '#/components/schemas/save_buyer_rfp_request_BuyerRfpTotalBudget'
                     - type: 'null'
