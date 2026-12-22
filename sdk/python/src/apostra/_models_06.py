@@ -1354,7 +1354,7 @@ class SaveMediaBuyInputKindCreateProductsItem(TypedDict):
     productId: str
     '\n    Qualified ID returned by discovery. Pass it unchanged.\n    '
     selectionId: NotRequired[str]
-    '\n    Create only: give repeats of one productId distinct values to add separate line items.\n    '
+    '\n    Names a new line item: give each repeat of one productId its own value. On an update it adds a line, even of a product the buy holds, and never picks out an existing one; use lineItemRef for that. Not with lineItemRef or remove.\n    '
     inventorySourceId: NotRequired[str]
     '\n    Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.\n    '
     salesAgentId: NotRequired[str]
@@ -1544,7 +1544,7 @@ class SaveMediaBuyInputKindUpdateProductsItem(TypedDict):
     productId: str
     '\n    Qualified ID returned by discovery. Pass it unchanged.\n    '
     selectionId: NotRequired[str]
-    '\n    Create only: give repeats of one productId distinct values to add separate line items.\n    '
+    '\n    Names a new line item: give each repeat of one productId its own value. On an update it adds a line, even of a product the buy holds, and never picks out an existing one; use lineItemRef for that. Not with lineItemRef or remove.\n    '
     inventorySourceId: NotRequired[str]
     '\n    Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.\n    '
     salesAgentId: NotRequired[str]
