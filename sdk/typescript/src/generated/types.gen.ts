@@ -44693,7 +44693,7 @@ export type SaveMediaBuyData = {
              */
             productId: string;
             /**
-             * Create only: give repeats of one productId distinct values to add separate line items.
+             * Names a new line item: give each repeat of one productId its own value. On an update it adds a line, even of a product the buy holds, and never picks out an existing one; use lineItemRef for that. Not with lineItemRef or remove.
              */
             selectionId?: string;
             /**
@@ -45650,7 +45650,7 @@ export type SaveMediaBuyData = {
              */
             productId: string;
             /**
-             * Create only: give repeats of one productId distinct values to add separate line items.
+             * Names a new line item: give each repeat of one productId its own value. On an update it adds a line, even of a product the buy holds, and never picks out an existing one; use lineItemRef for that. Not with lineItemRef or remove.
              */
             selectionId?: string;
             /**
