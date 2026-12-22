@@ -2863,6 +2863,8 @@ class SaveWorkItemInputStepsItem(TypedDict):
     '\n    A new step: its type, when it has one.\n    '
     doneWhen: NotRequired[str | None]
     '\n    What ends the step, one line of up to 200 characters. null clears it on an existing step.\n    '
+    size: NotRequired[Literal["micro", "small", "medium", "large"] | None]
+    '\n    The size of the task the step is: micro, small, medium or large. The Mission shows an estimated IUs from the sizes of its open steps; a step with no size is left out of it. null clears it on an existing step. Not for a repeating step.\n    '
     assignedTo: NotRequired[str | None]
     '\n    A Project person\'s user id; null clears the assignment.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]

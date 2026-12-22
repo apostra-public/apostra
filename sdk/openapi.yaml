@@ -79808,6 +79808,16 @@ paths:
                         minLength: 1
                         maxLength: 200
                         pattern: ^[^\r\n]+$
+                      size:
+                        description: >-
+                          The size of the task the step is, set by whoever proposes the plan, so the Mission can show
+                          its estimated IUs. A step with no size is left out of the estimate and counted as unsized.
+                        type: string
+                        enum:
+                          - micro
+                          - small
+                          - medium
+                          - large
                       repeat:
                         description: 'Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.'
                         type: object
@@ -87014,6 +87024,19 @@ paths:
                             minLength: 1
                             maxLength: 200
                             pattern: ^[^\r\n]+$
+                          - type: 'null'
+                      size:
+                        description: >-
+                          The size of the task the step is: micro, small, medium or large. The Mission shows an
+                          estimated IUs from the sizes of its open steps; a step with no size is left out of it. null
+                          clears it on an existing step. Not for a repeating step.
+                        anyOf:
+                          - type: string
+                            enum:
+                              - micro
+                              - small
+                              - medium
+                              - large
                           - type: 'null'
                       assignedTo:
                         description: A Project person's user id; null clears the assignment.
@@ -125377,6 +125400,16 @@ paths:
                         minLength: 1
                         maxLength: 200
                         pattern: ^[^\r\n]+$
+                      size:
+                        description: >-
+                          The size of the task the step is, set by whoever proposes the plan, so the Mission can show
+                          its estimated IUs. A step with no size is left out of the estimate and counted as unsized.
+                        type: string
+                        enum:
+                          - micro
+                          - small
+                          - medium
+                          - large
                       repeat:
                         description: 'Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.'
                         type: object
@@ -168948,6 +168981,160 @@ components:
       type: string
       minLength: 1
       maxLength: 512
+    save_mission_success_MissionEstimate:
+      type: object
+      properties:
+        agentTasks:
+          type: object
+          properties:
+            ius:
+              type: number
+              minimum: 0
+              description: The agent's tasks, each at its size.
+            lines:
+              type: array
+              items:
+                type: object
+                properties:
+                  title:
+                    type: string
+                    description: The step's title, written by a person or the Prime.
+                  size:
+                    type: string
+                    enum:
+                      - micro
+                      - small
+                      - medium
+                      - large
+                  count:
+                    type: integer
+                    minimum: 1
+                    maximum: 9007199254740991
+                  ius:
+                    type: number
+                    minimum: 0
+                required:
+                  - title
+                  - size
+                  - count
+                  - ius
+                additionalProperties: false
+              description: One line for each open sized plan step.
+          required:
+            - ius
+            - lines
+          additionalProperties: false
+          description: 'The agent''s own work: each open sized plan step at its size.'
+        gateway:
+          type: object
+          properties:
+            mediaBuys:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+              description: Media buys attached to the Mission and still running.
+            ius:
+              type: number
+              minimum: 0
+          required:
+            - mediaBuys
+            - ius
+          additionalProperties: false
+          description: >-
+            The Gateway charge for one billing period: 1 IU for each media buy still to run. A buy active in more than
+            one period is charged again in each later one, which this estimate does not forecast.
+        platform:
+          type: object
+          properties:
+            reportingAccounts:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+              description: Connected accounts of the Mission’s advertiser with Enhanced Reporting on.
+            ius:
+              type: number
+              minimum: 0
+          required:
+            - reportingAccounts
+            - ius
+          additionalProperties: false
+          description: >-
+            The platform charge for one billing period, for what the plan leaves behind: Enhanced Reporting, the only
+            one at launch. It is charged again in each later period, which this estimate does not forecast.
+        totalIus:
+          type: number
+          minimum: 0
+          description: 'The estimated IUs: the sum of the three groups.'
+        unsizedSteps:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: Open plan steps that carry no size, left out of the estimate.
+        unpricedSizes:
+          type: array
+          items:
+            type: string
+            enum:
+              - micro
+              - small
+              - medium
+              - large
+          description: Sizes in the plan that the account’s plan does not price yet. They count for 0 and are never charged.
+        notice:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: A line to show beside the estimate, or null. Set while the plan prices no size the Mission uses.
+        spent:
+          anyOf:
+            - type: object
+              properties:
+                turns:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+                  description: Turns of chat in the chat the Mission was made in.
+                settings:
+                  minItems: 1
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - balanced
+                      - deep_think
+                  description: The chat settings those turns ran on, Balanced first.
+                ius:
+                  type: number
+                  minimum: 0
+                  description: What those turns count for under the account’s plan; 0 while the plan prices none of their sizes.
+              required:
+                - turns
+                - settings
+                - ius
+              additionalProperties: false
+            - type: 'null'
+          description: >-
+            Chat already spent setting the Mission up, shown beside the estimate and not inside it. Null when the
+            Mission was not made in a chat or no turn ran there before it was made.
+        changeIus:
+          anyOf:
+            - type: number
+            - type: 'null'
+          description: >-
+            By how much the last change to the plan moved the agent’s tasks, in IUs (negative when it came down). Null
+            when the last change is more than an hour old, the plan has not changed since the Mission was made, or the
+            change moved nothing.
+      required:
+        - agentTasks
+        - gateway
+        - platform
+        - totalIus
+        - unsizedSteps
+        - unpricedSizes
+        - notice
+        - spent
+        - changeIus
+      additionalProperties: false
     save_mission_success_AgentApproval:
       type: object
       properties:
@@ -169851,6 +170038,10 @@ components:
                 - stepsTotal
                 - next
               additionalProperties: false
+            - type: 'null'
+        estimate:
+          anyOf:
+            - $ref: '#/components/schemas/save_mission_success_MissionEstimate'
             - type: 'null'
         bounds:
           anyOf:
@@ -171068,6 +171259,10 @@ components:
                 - stepsTotal
                 - next
               additionalProperties: false
+            - type: 'null'
+        estimate:
+          anyOf:
+            - $ref: '#/components/schemas/save_mission_success_MissionEstimate'
             - type: 'null'
         bounds:
           anyOf:

@@ -48071,6 +48071,10 @@ export type SaveMissionData = {
              */
             doneWhen?: string;
             /**
+             * The size of the task the step is, set by whoever proposes the plan, so the Mission can show its estimated IUs. A step with no size is left out of the estimate and counted as unsized.
+             */
+            size?: 'micro' | 'small' | 'medium' | 'large';
+            /**
              * Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.
              */
             repeat?: {
@@ -48665,6 +48669,87 @@ export type SaveMissionSuccessAgentApproval = {
 
 export type SaveMissionSuccessDeprecated = true;
 
+export type SaveMissionSuccessMissionEstimate = {
+    /**
+     * The agent's own work: each open sized plan step at its size.
+     */
+    agentTasks: {
+        /**
+         * The agent's tasks, each at its size.
+         */
+        ius: number;
+        /**
+         * One line for each open sized plan step.
+         */
+        lines: Array<{
+            /**
+             * The step's title, written by a person or the Prime.
+             */
+            title: string;
+            size: 'micro' | 'small' | 'medium' | 'large';
+            count: number;
+            ius: number;
+        }>;
+    };
+    /**
+     * The Gateway charge for one billing period: 1 IU for each media buy still to run. A buy active in more than one period is charged again in each later one, which this estimate does not forecast.
+     */
+    gateway: {
+        /**
+         * Media buys attached to the Mission and still running.
+         */
+        mediaBuys: number;
+        ius: number;
+    };
+    /**
+     * The platform charge for one billing period, for what the plan leaves behind: Enhanced Reporting, the only one at launch. It is charged again in each later period, which this estimate does not forecast.
+     */
+    platform: {
+        /**
+         * Connected accounts of the Mission’s advertiser with Enhanced Reporting on.
+         */
+        reportingAccounts: number;
+        ius: number;
+    };
+    /**
+     * The estimated IUs: the sum of the three groups.
+     */
+    totalIus: number;
+    /**
+     * Open plan steps that carry no size, left out of the estimate.
+     */
+    unsizedSteps: number;
+    /**
+     * Sizes in the plan that the account’s plan does not price yet. They count for 0 and are never charged.
+     */
+    unpricedSizes: Array<'micro' | 'small' | 'medium' | 'large'>;
+    /**
+     * A line to show beside the estimate, or null. Set while the plan prices no size the Mission uses.
+     */
+    notice: string | null;
+    /**
+     * Chat already spent setting the Mission up, shown beside the estimate and not inside it. Null when the Mission was not made in a chat or no turn ran there before it was made.
+     */
+    spent: {
+        /**
+         * Turns of chat in the chat the Mission was made in.
+         */
+        turns: number;
+        /**
+         * The chat settings those turns ran on, Balanced first.
+         */
+        settings: Array<'balanced' | 'deep_think'>;
+        /**
+         * What those turns count for under the account’s plan; 0 while the plan prices none of their sizes.
+         */
+        ius: number;
+    } | null;
+    /**
+     * By how much the last change to the plan moved the agent’s tasks, in IUs (negative when it came down). Null when the last change is more than an hour old, the plan has not changed since the Mission was made, or the change moved nothing.
+     */
+    changeIus: number | null;
+};
+
 export type SaveMissionSuccessObject = {
     id: string;
     name: string;
@@ -49047,6 +49132,7 @@ export type SaveMissionSuccessObject = {
             isOverdue: boolean;
         } | null;
     } | null;
+    estimate?: SaveMissionSuccessMissionEstimate | null;
     bounds: SaveMissionSuccessObjectBounds | null;
     pendingBounds: SaveMissionSuccessObjectPendingBounds | null;
     state: 'draft' | 'active' | 'paused' | 'archived';
@@ -50269,6 +50355,7 @@ export type SaveMissionSuccessProject = {
             isOverdue: boolean;
         } | null;
     } | null;
+    estimate?: SaveMissionSuccessMissionEstimate | null;
     bounds: SaveMissionSuccessProjectBounds | null;
     pendingBounds: SaveMissionSuccessProjectPendingBounds | null;
     state: 'draft' | 'active' | 'paused' | 'archived';
@@ -52509,6 +52596,10 @@ export type SaveProjectData = {
              * What ends the step, one line.
              */
             doneWhen?: string;
+            /**
+             * The size of the task the step is, set by whoever proposes the plan, so the Mission can show its estimated IUs. A step with no size is left out of the estimate and counted as unsized.
+             */
+            size?: 'micro' | 'small' | 'medium' | 'large';
             /**
              * Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.
              */
@@ -57806,6 +57897,10 @@ export type SaveWorkItemData = {
              * What ends the step, one line of up to 200 characters. null clears it on an existing step.
              */
             doneWhen?: string | null;
+            /**
+             * The size of the task the step is: micro, small, medium or large. The Mission shows an estimated IUs from the sizes of its open steps; a step with no size is left out of it. null clears it on an existing step. Not for a repeating step.
+             */
+            size?: 'micro' | 'small' | 'medium' | 'large' | null;
             /**
              * A Project person's user id; null clears the assignment.
              */

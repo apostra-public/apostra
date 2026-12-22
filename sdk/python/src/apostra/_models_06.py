@@ -2103,6 +2103,8 @@ class SaveMissionInputPlanStepsItem(TypedDict):
     '\n    Its type, when it has one.\n    '
     doneWhen: NotRequired[str]
     '\n    What ends the step, one line.\n    '
+    size: NotRequired[Literal["micro", "small", "medium", "large"]]
+    '\n    The size of the task the step is, set by whoever proposes the plan, so the Mission can show its estimated IUs. A step with no size is left out of the estimate and counted as unsized.\n    '
     repeat: NotRequired[SaveMissionInputPlanStepsItemRepeat]
     '\n    Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.\n    '
 
@@ -2345,6 +2347,57 @@ class SaveMissionSuccessAgentApproval(TypedDict):
     '\n    Reason code when the action failed.\n    '
 
 SaveMissionSuccessDeprecated: TypeAlias = Literal[True]
+
+class SaveMissionSuccessMissionEstimateAgentTasksLinesItem(TypedDict):
+    title: str
+    '\n    The step\'s title, written by a person or the Prime.\n    '
+    size: Literal["micro", "small", "medium", "large"]
+    count: int
+    ius: float
+
+class SaveMissionSuccessMissionEstimateAgentTasks(TypedDict):
+    ius: float
+    '\n    The agent\'s tasks, each at its size.\n    '
+    lines: list[SaveMissionSuccessMissionEstimateAgentTasksLinesItem]
+    '\n    One line for each open sized plan step.\n    '
+
+class SaveMissionSuccessMissionEstimateGateway(TypedDict):
+    mediaBuys: int
+    '\n    Media buys attached to the Mission and still running.\n    '
+    ius: float
+
+class SaveMissionSuccessMissionEstimatePlatform(TypedDict):
+    reportingAccounts: int
+    '\n    Connected accounts of the Mission’s advertiser with Enhanced Reporting on.\n    '
+    ius: float
+
+class SaveMissionSuccessMissionEstimateSpentValue(TypedDict):
+    turns: int
+    '\n    Turns of chat in the chat the Mission was made in.\n    '
+    settings: list[Literal["balanced", "deep_think"]]
+    '\n    The chat settings those turns ran on, Balanced first.\n    '
+    ius: float
+    '\n    What those turns count for under the account’s plan; 0 while the plan prices none of their sizes.\n    '
+
+class SaveMissionSuccessMissionEstimate(TypedDict):
+    agentTasks: SaveMissionSuccessMissionEstimateAgentTasks
+    '\n    The agent\'s own work: each open sized plan step at its size.\n    '
+    gateway: SaveMissionSuccessMissionEstimateGateway
+    '\n    The Gateway charge for one billing period: 1 IU for each media buy still to run. A buy active in more than one period is charged again in each later one, which this estimate does not forecast.\n    '
+    platform: SaveMissionSuccessMissionEstimatePlatform
+    '\n    The platform charge for one billing period, for what the plan leaves behind: Enhanced Reporting, the only one at launch. It is charged again in each later period, which this estimate does not forecast.\n    '
+    totalIus: float
+    '\n    The estimated IUs: the sum of the three groups.\n    '
+    unsizedSteps: int
+    '\n    Open plan steps that carry no size, left out of the estimate.\n    '
+    unpricedSizes: list[Literal["micro", "small", "medium", "large"]]
+    '\n    Sizes in the plan that the account’s plan does not price yet. They count for 0 and are never charged.\n    '
+    notice: str | None
+    '\n    A line to show beside the estimate, or null. Set while the plan prices no size the Mission uses.\n    '
+    spent: SaveMissionSuccessMissionEstimateSpentValue | None
+    '\n    Chat already spent setting the Mission up, shown beside the estimate and not inside it. Null when the Mission was not made in a chat or no turn ran there before it was made.\n    '
+    changeIus: float | None
+    '\n    By how much the last change to the plan moved the agent’s tasks, in IUs (negative when it came down). Null when the last change is more than an hour old, the plan has not changed since the Mission was made, or the change moved nothing.\n    '
 
 class SaveMissionSuccessObjectAdvertiserValue(TypedDict):
     id: str
@@ -3199,6 +3252,7 @@ class SaveMissionSuccessObject(TypedDict):
     attachments: list[SaveMissionSuccessObjectAttachmentsItemKindCampaign | SaveMissionSuccessObjectAttachmentsItemKindMediaBuy | SaveMissionSuccessObjectAttachmentsItemKindRfp | SaveMissionSuccessObjectAttachmentsItemKindMaterial | SaveMissionSuccessObjectAttachmentsItemKindConnection | SaveMissionSuccessObjectAttachmentsItemKindExchange | SaveMissionSuccessObjectAttachmentsItemKindCreative | SaveMissionSuccessObjectAttachmentsItemKindAudience | SaveMissionSuccessObjectAttachmentsItemKindCatalog]
     usedHere: NotRequired[SaveMissionSuccessObjectUsedHere]
     plan: NotRequired[SaveMissionSuccessObjectPlanValue | None]
+    estimate: NotRequired[SaveMissionSuccessMissionEstimate | None]
     bounds: SaveMissionSuccessObjectBounds | None
     pendingBounds: SaveMissionSuccessObjectPendingBounds | None
     state: Literal["draft", "active", "paused", "archived"]
@@ -4068,6 +4122,7 @@ class SaveMissionSuccessProject(TypedDict):
     attachments: list[SaveMissionSuccessProjectAttachmentsItemKindCampaign | SaveMissionSuccessProjectAttachmentsItemKindMediaBuy | SaveMissionSuccessProjectAttachmentsItemKindRfp | SaveMissionSuccessProjectAttachmentsItemKindMaterial | SaveMissionSuccessProjectAttachmentsItemKindConnection | SaveMissionSuccessProjectAttachmentsItemKindExchange | SaveMissionSuccessProjectAttachmentsItemKindCreative | SaveMissionSuccessProjectAttachmentsItemKindAudience | SaveMissionSuccessProjectAttachmentsItemKindCatalog]
     usedHere: NotRequired[SaveMissionSuccessProjectUsedHere]
     plan: NotRequired[SaveMissionSuccessProjectPlanValue | None]
+    estimate: NotRequired[SaveMissionSuccessMissionEstimate | None]
     bounds: SaveMissionSuccessProjectBounds | None
     pendingBounds: SaveMissionSuccessProjectPendingBounds | None
     state: Literal["draft", "active", "paused", "archived"]
@@ -4860,6 +4915,8 @@ class SaveProjectInputPlanStepsItem(TypedDict):
     '\n    Its type, when it has one.\n    '
     doneWhen: NotRequired[str]
     '\n    What ends the step, one line.\n    '
+    size: NotRequired[Literal["micro", "small", "medium", "large"]]
+    '\n    The size of the task the step is, set by whoever proposes the plan, so the Mission can show its estimated IUs. A step with no size is left out of the estimate and counted as unsized.\n    '
     repeat: NotRequired[SaveProjectInputPlanStepsItemRepeat]
     '\n    Makes the step a weekly routine: it comes back on these weekdays, starting on dueAt.\n    '
 
