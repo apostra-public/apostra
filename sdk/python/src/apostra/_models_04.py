@@ -476,7 +476,7 @@ class SaveAskInputKindCreate(TypedDict):
     accountId: NotRequired[int | str]
     kind: Literal["create"]
     '\n    File a new ask.\n    '
-    type: NotRequired[Literal["support", "product", "supply", "integration", "commercial"]]
+    type: NotRequired[Literal["support", "product", "supply", "integration", "commercial", "organization_admin"]]
     '\n    Omit if unsure; we route it.\n    '
     title: NotRequired[str]
     '\n    What is needed or blocked.\n    '
@@ -537,14 +537,16 @@ SaveAskInputWithIdAndRequesterAndRequesterState: TypeAlias = SaveAskInputKindUpd
 
 SaveAskInputWithIdAndRequesterAndRequesterStateRequester: TypeAlias = SaveAskInputKindUpdateRequester
 
-class SaveAskResultTypeSupportAndProductAndSupplyAndIntegrationAndCommercial(TypedDict):
+class SaveAskResultTypeSupportAndProductAndSupplyAndIntegrationAndCommercialAndOrganizationAdmin(TypedDict):
     askId: str
     outcome: Literal["requester_updated"]
-    type: Literal["support", "product", "supply", "integration", "commercial"]
+    type: Literal["support", "product", "supply", "integration", "commercial", "organization_admin"]
     filed: Literal[False]
     updated: Literal[True]
     requesterState: NotRequired[Literal["confirmed_resolved", "accepted", "still_blocked", "withdrawn"]]
     requesterPriority: NotRequired[Literal["low", "medium", "high", "urgent"]]
+
+SaveAskResultTypeSupportAndProductAndSupplyAndIntegrationAndCommercial: TypeAlias = SaveAskResultTypeSupportAndProductAndSupplyAndIntegrationAndCommercialAndOrganizationAdmin
 
 class SaveAskResultValue(TypedDict):
     outcome: Literal["filing_refused"]
@@ -558,6 +560,14 @@ class SaveAskResultTypeIntegration(TypedDict):
     outcome: Literal["integration_filed"]
     type: Literal["integration"]
     filed: Literal[True]
+
+class SaveAskResultTypeOrganizationAdmin(TypedDict):
+    askId: NotRequired[SaveAskSuccessAskId]
+    outcome: Literal["organization_admin_filed"]
+    type: Literal["organization_admin"]
+    filed: Literal[True]
+    created: bool
+    status: Literal["pending", "approved"]
 
 class SaveAskResultTypeProduct(TypedDict):
     askId: NotRequired[SaveAskSuccessAskId]
@@ -589,7 +599,7 @@ class SaveAskResultTypeSupportAndCommercialWithWarning(TypedDict):
     filed: Literal[False]
     warning: Literal["suppressed in test mode"]
 
-SaveAskResult: TypeAlias = "SaveAskResultTypeSupportAndCommercialWithEscalationUid | SaveAskResultTypeSupportAndCommercialWithWarning | SaveAskResultTypeProduct | SaveAskResultTypeSupply | SaveAskResultTypeIntegration | SaveAskResultTypeSupportAndProductAndSupplyAndIntegrationAndCommercial | SaveAskResultValue"
+SaveAskResult: TypeAlias = "SaveAskResultTypeSupportAndCommercialWithEscalationUid | SaveAskResultTypeSupportAndCommercialWithWarning | SaveAskResultTypeProduct | SaveAskResultTypeSupply | SaveAskResultTypeIntegration | SaveAskResultTypeOrganizationAdmin | SaveAskResultTypeSupportAndProductAndSupplyAndIntegrationAndCommercialAndOrganizationAdmin | SaveAskResultValue"
 
 class SaveAudienceRequestAudienceSourceVendor(TypedDict):
     domain: str

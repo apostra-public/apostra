@@ -58625,6 +58625,7 @@ paths:
                         - supply
                         - integration
                         - commercial
+                        - organization_admin
                     title:
                       description: What is needed or blocked.
                       type: string
@@ -58892,6 +58893,33 @@ paths:
                           - type: object
                             properties:
                               askId:
+                                $ref: '#/components/schemas/save_ask_success_AskId'
+                              outcome:
+                                type: string
+                                const: organization_admin_filed
+                              type:
+                                type: string
+                                const: organization_admin
+                              filed:
+                                type: boolean
+                                const: true
+                              created:
+                                type: boolean
+                              status:
+                                type: string
+                                enum:
+                                  - pending
+                                  - approved
+                            required:
+                              - outcome
+                              - type
+                              - filed
+                              - created
+                              - status
+                            additionalProperties: {}
+                          - type: object
+                            properties:
+                              askId:
                                 type: string
                               outcome:
                                 type: string
@@ -58904,6 +58932,7 @@ paths:
                                   - supply
                                   - integration
                                   - commercial
+                                  - organization_admin
                               filed:
                                 type: boolean
                                 const: false
@@ -88061,6 +88090,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -90259,6 +90289,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -93335,6 +93366,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -95534,6 +95566,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -97715,6 +97748,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -99905,6 +99939,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -102093,6 +102128,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -106077,6 +106113,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -110027,6 +110064,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -113113,6 +113151,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -115310,6 +115349,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -117504,6 +117544,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -119698,6 +119739,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester
@@ -121893,6 +121935,7 @@ paths:
                             - supply
                             - integration
                             - commercial
+                            - organization_admin
                         askState:
                           description: >-
                             For kind ask: open requests, or closed ones (closed includes requests the requester

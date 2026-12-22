@@ -28190,7 +28190,7 @@ export type SaveAskData = {
         /**
          * Omit if unsure; we route it.
          */
-        type?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+        type?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
         /**
          * What is needed or blocked.
          */
@@ -28402,9 +28402,17 @@ export type SaveAskResponses = {
             filed: true;
             [key: string]: unknown;
         } | {
+            askId?: SaveAskSuccessAskId;
+            outcome: 'organization_admin_filed';
+            type: 'organization_admin';
+            filed: true;
+            created: boolean;
+            status: 'pending' | 'approved';
+            [key: string]: unknown;
+        } | {
             askId: string;
             outcome: 'requester_updated';
-            type: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            type: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             filed: false;
             updated: true;
             requesterState?: 'confirmed_resolved' | 'accepted' | 'still_blocked' | 'withdrawn';
@@ -58482,7 +58490,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -59198,7 +59206,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -59999,7 +60007,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -60715,7 +60723,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -61424,7 +61432,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -62136,7 +62144,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -62848,7 +62856,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -63720,7 +63728,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -64610,7 +64618,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -65415,7 +65423,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -66130,7 +66138,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -66846,7 +66854,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -67562,7 +67570,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
@@ -68278,7 +68286,7 @@ export type SearchData = {
             /**
              * For kind ask: requests routed as this type, such as support or supply.
              */
-            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial';
+            askType?: 'support' | 'product' | 'supply' | 'integration' | 'commercial' | 'organization_admin';
             /**
              * For kind ask: open requests, or closed ones (closed includes requests the requester withdrew).
              */
