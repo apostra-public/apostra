@@ -14837,6 +14837,26 @@ export type GetStatusResponses = {
                         };
                     };
                 };
+                fonts?: {
+                    primary: {
+                        /**
+                         * CSS font-family name (e.g., 'Brand Sans')
+                         */
+                        family: string;
+                        files: Array<{
+                            /**
+                             * HTTPS URL to the font file (WOFF2, TTF, or OTF)
+                             */
+                            url: string;
+                            /**
+                             * CSS numeric font-weight for static fonts (100-900)
+                             */
+                            weight: number;
+                            [key: string]: unknown;
+                        }>;
+                        [key: string]: unknown;
+                    };
+                };
             };
             presence?: Array<{
                 name: string;
