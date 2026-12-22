@@ -24263,7 +24263,11 @@ export type RequestProposalsResponses = {
                 products?: Array<{
                     productId: string;
                     name: string;
-                    description?: string;
+                    description?: {
+                        untrusted: true;
+                        source: 'seller';
+                        text: string;
+                    };
                     /**
                      * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
                      */
@@ -32300,7 +32304,11 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
             products?: Array<{
                 productId: string;
                 name: string;
-                description?: string;
+                description?: {
+                    untrusted: true;
+                    source: 'seller';
+                    text: string;
+                };
                 /**
                  * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
                  */

@@ -4865,6 +4865,11 @@ class RequestProposalsResultPerSellerItemProductsItemDemographicTargetingCursors
     cursor: str
     itemsTotal: NotRequired[float]
 
+class RequestProposalsResultPerSellerItemProductsItemDescription(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
+
 class RequestProposalsResultPerSellerItemProductsItemOverlaySupportCursorsItem(TypedDict):
     pagePath: list[str]
     cursor: str
@@ -5026,7 +5031,7 @@ class RequestProposalsSuccessProposalGoalCoverage(TypedDict):
 class RequestProposalsResultPerSellerItemProductsItem(TypedDict):
     productId: str
     name: str
-    description: NotRequired[str]
+    description: NotRequired[RequestProposalsResultPerSellerItemProductsItemDescription]
     sellerAccountId: NotRequired[RequestProposalsSuccessPerSellerItemProductsItemSellerAccountId]
     '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
     salesAgentId: str

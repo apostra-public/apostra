@@ -3174,6 +3174,11 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFai
     cursor: str
     itemsTotal: NotRequired[float]
 
+class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemDescription(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
+
 class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemOverlaySupportCursorsItem(TypedDict):
     pagePath: list[str]
     cursor: str
@@ -3254,7 +3259,7 @@ class SaveBuyerRfpSuccessProposalGoalCoverage(TypedDict):
 class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItem(TypedDict):
     productId: str
     name: str
-    description: NotRequired[str]
+    description: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedProductsItemDescription]
     sellerAccountId: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeProductsItemSellerAccountId]
     '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
     salesAgentId: str
