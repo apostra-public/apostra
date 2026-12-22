@@ -130,6 +130,7 @@
       "GetDeliveryInputAssessTargetCpa": "object",
       "GetDeliveryInputAssessUnderspend": "object",
       "GetDeliveryInputAssessWinner": "object",
+      "GetDeliveryInputCross": "object",
       "GetDeliveryInputFilters": "object",
       "GetDeliveryInputOverTime": "object",
       "GetDeliveryInputRange": "object",

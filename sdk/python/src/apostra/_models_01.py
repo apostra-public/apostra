@@ -487,6 +487,15 @@ class GetDeliveryInputAssess(TypedDict):
     underspend: GetDeliveryInputAssessUnderspend
     '\n    Bar for underspender.\n    '
 
+GetDeliveryInputCross = TypedDict(
+    "GetDeliveryInputCross",
+    {
+        "theme": Required["str"],
+        "with": Required["Literal[\"format\"]"],
+    },
+    total=False,
+)
+
 class GetDeliveryInputFilters(TypedDict):
     inventorySourceId: NotRequired[str]
     '\n    Filter to one seller inventory source.\n    '
@@ -739,6 +748,8 @@ class GetDeliveryInput(TypedDict):
     '\n    With rollup package: your thresholds (no defaults). Rows get assessment with a server-decided status.\n    '
     over_time: NotRequired[GetDeliveryInputOverTime]
     '\n    With rollup tag: answer one theme, each value’s creatives and spend by period (by_period).\n    '
+    cross: NotRequired[GetDeliveryInputCross]
+    '\n    With rollup tag: cross one ready grouping with format. Each value is one cell, a grouping value in a format such as "worn / video", compared with every other creative in scope. A grouping that is not ready is refused with its reason.\n    '
     sort: NotRequired[GetDeliveryInputSort]
     '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).\n    '
     reporting_dimensions: NotRequired[GetDeliveryInputReportingDimensions]
@@ -1428,7 +1439,7 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem(TypedDict):
     first: str
     second: str
-    '\n    The opposite value, or rest: the theme’s other values, or every other creative for a label.\n    '
+    '\n    The opposite value, or rest: the theme’s other values, or every other creative in scope for a label or a crossed cell.\n    '
     metric: Literal["roas", "cost_per_acquisition", "ctr", "cost_per_click"]
     ratio: float
     '\n    first’s figure over second’s.\n    '
@@ -1527,13 +1538,14 @@ class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem(Type
     thin: NotRequired[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItemThin]
 
 class GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItem(TypedDict):
-    theme: Literal["format", "people", "labels", "video_length", "shape", "call_to_action", "main_colour", "text_amount"]
+    theme: str
+    '\n    format, people, labels, video_length, shape, call_to_action, main_colour or text_amount; or, for the one advertiser in scope, the feature_id of a grouping of its own that is ready. A grouping’s values are its own categories (yes and no for a binary one), each compared with the rest of the grouping. With cross, each value is a grouping value in a format, compared with every other creative in scope, with or without an answer or a format.\n    '
     creatives_in_theme: float
     left_out_review_band: float
     '\n    Creatives left out of this theme as not sure of.\n    '
     values: list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemValuesItem]
     values_not_shown: NotRequired[float]
-    '\n    labels and call_to_action only: values left out because over 12 are in use. The 12 on the most creatives are shown.\n    '
+    '\n    labels, call_to_action, an advertiser grouping and a crossed grouping: values left out because over 12 are in use. The 12 on the most creatives are shown.\n    '
     comparisons: list[GetDeliverySuccessCreativeTagRollupCurrenciesItemThemesItemComparisonsItem]
 
 class GetDeliverySuccessCreativeTagRollupCurrenciesItem(TypedDict):
