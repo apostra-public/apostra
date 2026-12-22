@@ -4362,6 +4362,8 @@ class SaveCampaignInput(TypedDict):
     '\n    Advertiser catalog to bind to this campaign. Null clears the binding; omit to leave it unchanged.\n    '
     idempotencyKey: NotRequired[str]
     '\n    Required. Dedupes creates only; updates rely on expectedRevision.\n    '
+    planLineId: NotRequired[str]
+    '\n    Plan line of a Mission of this advertiser to put the new campaign on. A line holds one campaign. Set at create; an update can\'t change it.\n    '
     tracking: NotRequired[SaveCampaignInputTracking]
     '\n    Campaign trackers, advertiser overrides, and creative URL parameters.\n    '
     targetingOverlay: NotRequired[SaveCampaignInputTargetingOverlayValue | None]
