@@ -82080,9 +82080,15 @@ paths:
                             enum:
                               - creative.rejected
                               - creative.changes_requested
-                              - media_buy.source_rejected
+                              - creative.sync_failed
                               - media_buy.stuck
+                              - media_buy.forward_failed
+                              - media_buy.source_rejected
+                              - media_buy.spend_conflict_paused
+                              - campaign.unhealthy
                               - proposals.received
+                              - pull_request.changed
+                              - media_buy.delivery_stale
                           description: One to 10 exact event names. No wildcards, no repeats.
                       required:
                         - kind
@@ -174991,9 +174997,15 @@ components:
                     enum:
                       - creative.rejected
                       - creative.changes_requested
-                      - media_buy.source_rejected
+                      - creative.sync_failed
                       - media_buy.stuck
+                      - media_buy.forward_failed
+                      - media_buy.source_rejected
+                      - media_buy.spend_conflict_paused
+                      - campaign.unhealthy
                       - proposals.received
+                      - pull_request.changed
+                      - media_buy.delivery_stale
                   description: One to 10 exact event names. No wildcards, no repeats.
               required:
                 - kind

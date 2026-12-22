@@ -4570,7 +4570,7 @@ class SavePrimeFunctionInputOutputs(TypedDict):
 class SavePrimeFunctionInputTriggerKindEvent(TypedDict):
     kind: Literal["event"]
     '\n    Runs when a platform event happens.\n    '
-    eventTypes: list[Literal["creative.rejected", "creative.changes_requested", "media_buy.source_rejected", "media_buy.stuck", "proposals.received"]]
+    eventTypes: list[Literal["creative.rejected", "creative.changes_requested", "creative.sync_failed", "media_buy.stuck", "media_buy.forward_failed", "media_buy.source_rejected", "media_buy.spend_conflict_paused", "campaign.unhealthy", "proposals.received", "pull_request.changed", "media_buy.delivery_stale"]]
     '\n    One to 10 exact event names. No wildcards, no repeats.\n    '
 
 class SavePrimeFunctionInputTriggerKindScheduleScheduleKindAt(TypedDict):
@@ -4687,7 +4687,7 @@ class SavePrimeFunctionSuccessPrimeFunctionReview(TypedDict):
 class SavePrimeFunctionSuccessPrimeFunctionTriggerKindEvent(TypedDict):
     kind: Literal["event"]
     '\n    Runs when a platform event happens.\n    '
-    eventTypes: list[Literal["creative.rejected", "creative.changes_requested", "media_buy.source_rejected", "media_buy.stuck", "proposals.received"]]
+    eventTypes: list[Literal["creative.rejected", "creative.changes_requested", "creative.sync_failed", "media_buy.stuck", "media_buy.forward_failed", "media_buy.source_rejected", "media_buy.spend_conflict_paused", "campaign.unhealthy", "proposals.received", "pull_request.changed", "media_buy.delivery_stale"]]
     '\n    One to 10 exact event names. No wildcards, no repeats.\n    '
 
 class SavePrimeFunctionSuccessPrimeFunctionTriggerKindScheduleScheduleKindAt(TypedDict):
