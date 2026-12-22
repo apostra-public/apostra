@@ -21110,6 +21110,7 @@ export type OpenCanvasPageResponses = {
             } | null;
             summary: null;
             openInBrowserUrl: string | null;
+            metricTracing?: true;
         };
         error: null;
     };

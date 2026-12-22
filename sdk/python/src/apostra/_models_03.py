@@ -3901,6 +3901,7 @@ class OpenCanvasPageResult(TypedDict):
     canvas: OpenCanvasPageResultCanvasValue | None
     summary: None
     openInBrowserUrl: str | None
+    metricTracing: NotRequired[Literal[True]]
 
 class OpenCatalogFilePickerInput(TypedDict):
     advertiserId: str
