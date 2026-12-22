@@ -39506,6 +39506,11 @@ paths:
                                 type: array
                                 items:
                                   $ref: '#/components/schemas/get_success_CampaignStalledCancel'
+                              planLineId:
+                                description: On a campaign, the plan line it is on (pln_…), or null while it is on none.
+                                type:
+                                  - string
+                                  - 'null'
                               sourceType:
                                 anyOf:
                                   - type: string
@@ -63271,6 +63276,12 @@ paths:
                 idempotencyKey:
                   type: string
                   description: Required. Dedupes creates only; updates rely on expectedRevision.
+                planLineId:
+                  description: >-
+                    Plan line of a Mission of this advertiser to put the new campaign on. A line holds one campaign. Set
+                    at create; an update can't change it.
+                  type: string
+                  minLength: 1
                 tracking:
                   description: Campaign trackers, advertiser overrides, and creative URL parameters.
                   type: object

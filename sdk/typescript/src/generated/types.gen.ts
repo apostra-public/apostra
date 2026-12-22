@@ -13400,6 +13400,10 @@ export type GetResponses = {
                 };
                 stalledCancels?: Array<GetSuccessCampaignStalledCancel>;
                 /**
+                 * On a campaign, the plan line it is on (pln_…), or null while it is on none.
+                 */
+                planLineId?: string | null;
+                /**
                  * Where the items come from: url when url is set, file when file is set.
                  */
                 sourceType?: 'inline' | 'url' | 'file' | null;
@@ -32856,6 +32860,10 @@ export type SaveCampaignData = {
          * Required. Dedupes creates only; updates rely on expectedRevision.
          */
         idempotencyKey: string;
+        /**
+         * Plan line of a Mission of this advertiser to put the new campaign on. A line holds one campaign. Set at create; an update can't change it.
+         */
+        planLineId?: string;
         /**
          * Campaign trackers, advertiser overrides, and creative URL parameters.
          */
