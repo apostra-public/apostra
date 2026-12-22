@@ -4803,6 +4803,11 @@ class SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotApplied(TypedDi
     mediaBuyId: str
     dropped: list[SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotAppliedDroppedItem]
 
+class SaveCampaignSuccessExecutionWarningsItemTypeEventSourceEligibility(TypedDict):
+    type: Literal["event_source_eligibility"]
+    mediaBuyId: str
+    messages: list[str]
+
 class SaveCampaignSuccessExecutionWarningsItemTypeFrequencyCapNotApplied(TypedDict):
     type: Literal["frequency_cap_not_applied"]
     mediaBuyId: str
@@ -4864,7 +4869,7 @@ class SaveCampaignSuccessExecution(TypedDict):
     mediaBuysFailed: float
     noOp: bool
     errors: NotRequired[list[SaveCampaignSuccessExecutionErrorsItem]]
-    warnings: NotRequired[list[SaveCampaignSuccessExecutionWarningsItemTypeCreativesDropped | SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDropped | SaveCampaignSuccessExecutionWarningsItemTypePacingNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeStaleDraft | SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNarrowed | SaveCampaignSuccessExecutionWarningsItemTypePackagesUndeliverable | SaveCampaignSuccessExecutionWarningsItemTypeTrackersNotSent | SaveCampaignSuccessExecutionWarningsItemTypeFrequencyCapNotApplied]]
+    warnings: NotRequired[list[SaveCampaignSuccessExecutionWarningsItemTypeCreativesDropped | SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDropped | SaveCampaignSuccessExecutionWarningsItemTypePacingNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeStaleDraft | SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNarrowed | SaveCampaignSuccessExecutionWarningsItemTypePackagesUndeliverable | SaveCampaignSuccessExecutionWarningsItemTypeTrackersNotSent | SaveCampaignSuccessExecutionWarningsItemTypeFrequencyCapNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeEventSourceEligibility]]
 
 class SaveCampaignSuccessIuCostByActivityItem(TypedDict):
     activityCode: str

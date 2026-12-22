@@ -35300,6 +35300,13 @@ export type SaveCampaignSuccessExecution = {
         dropped?: never;
         mediaBuyIds?: never;
         hint?: never;
+    } | {
+        type: 'event_source_eligibility';
+        mediaBuyId: string;
+        messages: Array<string>;
+        dropped?: never;
+        mediaBuyIds?: never;
+        hint?: never;
     }>;
 };
 

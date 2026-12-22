@@ -3775,6 +3775,7 @@
       "SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNarrowedDroppedItem": "object",
       "SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotApplied": "object",
       "SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotAppliedDroppedItem": "object",
+      "SaveCampaignSuccessExecutionWarningsItemTypeEventSourceEligibility": "object",
       "SaveCampaignSuccessExecutionWarningsItemTypeFrequencyCapNotApplied": "object",
       "SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDropped": "object",
       "SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDroppedDroppedItem": "object",
