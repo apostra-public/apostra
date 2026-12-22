@@ -46394,7 +46394,7 @@ export type SaveMediaBuyData = {
             endAt: string;
         };
         /**
-         * Update only: new buy name. A live buy is renamed only after the seller confirms; otherwise an error and the name is unchanged.
+         * Update only: new buy name. Requires mediaBuyId; omit on create, which refuses this field and names the buy from its campaign. A live buy is renamed only after the seller confirms; otherwise an error and the name is unchanged.
          */
         name?: string;
         /**

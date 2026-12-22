@@ -1617,7 +1617,7 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     flight: NotRequired[SaveMediaBuyInputKindUpdateFlight]
     '\n    Specific starts must be 5+ minutes away; "asap" starts now. Running buy: resend its current startAt with the new endAt.\n    '
     name: NotRequired[str]
-    '\n    Update only: new buy name. A live buy is renamed only after the seller confirms; otherwise an error and the name is unchanged.\n    '
+    '\n    Update only: new buy name. Requires mediaBuyId; omit on create, which refuses this field and names the buy from its campaign. A live buy is renamed only after the seller confirms; otherwise an error and the name is unchanged.\n    '
     isArchived: NotRequired[bool]
     '\n    Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.\n    '
     isPaused: NotRequired[bool]
