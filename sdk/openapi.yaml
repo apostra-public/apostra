@@ -49138,6 +49138,9 @@ paths:
                         type:
                           - string
                           - 'null'
+                      metricTracing:
+                        type: boolean
+                        const: true
                     required:
                       - subject
                       - canvas
