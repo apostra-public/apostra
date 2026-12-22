@@ -3252,6 +3252,28 @@ class SaveBuyerRfpSuccessExpectedGoalPerformance(TypedDict):
     required: float
     verdict: Literal["likely", "possible", "unlikely"]
 
+class SaveBuyerRfpSuccessGetProductsLimitationExcludedRangesItem(TypedDict):
+    min: int
+    max: int
+    include_unknown: bool
+
+class SaveBuyerRfpSuccessGetProductsLimitationRequested(TypedDict):
+    min: int
+    max: int
+    include_unknown: bool
+
+class SaveBuyerRfpSuccessGetProductsLimitationSupportedRangesItem(TypedDict):
+    min: int
+    max: int
+    include_unknown: bool
+
+class SaveBuyerRfpSuccessGetProductsLimitation(TypedDict):
+    code: Literal["age_targeting_unavailable"]
+    message: str
+    requested: SaveBuyerRfpSuccessGetProductsLimitationRequested
+    supported_ranges: list[SaveBuyerRfpSuccessGetProductsLimitationSupportedRangesItem]
+    excluded_ranges: list[SaveBuyerRfpSuccessGetProductsLimitationExcludedRangesItem]
+
 class SaveBuyerRfpSuccessProposalGoalCoverageUncoveredItem(TypedDict):
     priority: float
     code: SaveBuyerRfpSuccessDroppedOptimizationGoalCode
@@ -3327,6 +3349,7 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue(TypedDict):
     propertyCoverageTruncated: NotRequired[bool]
     filterResult: NotRequired[Literal["no_matching_products", "filtered_out", "partial"]]
     channelExcludedProductCount: NotRequired[int]
+    limitations: NotRequired[list[SaveBuyerRfpSuccessGetProductsLimitation]]
     inclusionPropertyList: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeStatusQuotedAndProductsAndFailedAndSkippedInclusionPropertyList]
 
 class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):

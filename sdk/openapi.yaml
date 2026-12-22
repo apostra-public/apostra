@@ -53718,6 +53718,11 @@ paths:
                               type: integer
                               exclusiveMinimum: 0
                               maximum: 9007199254740991
+                            limitations:
+                              maxItems: 32
+                              type: array
+                              items:
+                                $ref: '#/components/schemas/request_proposals_success_GetProductsLimitation'
                             inclusionPropertyList:
                               type: object
                               properties:
@@ -148012,6 +148017,84 @@ components:
         - code
         - message
       additionalProperties: {}
+    request_proposals_success_GetProductsLimitation:
+      type: object
+      properties:
+        code:
+          type: string
+          const: age_targeting_unavailable
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        requested:
+          type: object
+          properties:
+            min:
+              type: integer
+              minimum: 0
+              maximum: 120
+            max:
+              type: integer
+              minimum: 0
+              maximum: 120
+            include_unknown:
+              type: boolean
+          required:
+            - min
+            - max
+            - include_unknown
+          additionalProperties: false
+        supported_ranges:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              min:
+                type: integer
+                minimum: 0
+                maximum: 120
+              max:
+                type: integer
+                minimum: 0
+                maximum: 120
+              include_unknown:
+                type: boolean
+            required:
+              - min
+              - max
+              - include_unknown
+            additionalProperties: false
+        excluded_ranges:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              min:
+                type: integer
+                minimum: 0
+                maximum: 120
+              max:
+                type: integer
+                minimum: 0
+                maximum: 120
+              include_unknown:
+                type: boolean
+            required:
+              - min
+              - max
+              - include_unknown
+            additionalProperties: false
+      required:
+        - code
+        - message
+        - requested
+        - supported_ranges
+        - excluded_ranges
+      additionalProperties: false
+      description: A seller limitation that counter-pitches an unsupported requirement while retaining the available proposal.
     request_proposals_success_InclusionPropertyListMissingPublisher:
       type: object
       properties:
@@ -155313,6 +155396,11 @@ components:
                         type: integer
                         exclusiveMinimum: 0
                         maximum: 9007199254740991
+                      limitations:
+                        maxItems: 32
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/save_buyer_rfp_success_GetProductsLimitation'
                       inclusionPropertyList:
                         type: object
                         properties:
@@ -155666,6 +155754,84 @@ components:
         - code
         - message
       additionalProperties: {}
+    save_buyer_rfp_success_GetProductsLimitation:
+      type: object
+      properties:
+        code:
+          type: string
+          const: age_targeting_unavailable
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        requested:
+          type: object
+          properties:
+            min:
+              type: integer
+              minimum: 0
+              maximum: 120
+            max:
+              type: integer
+              minimum: 0
+              maximum: 120
+            include_unknown:
+              type: boolean
+          required:
+            - min
+            - max
+            - include_unknown
+          additionalProperties: false
+        supported_ranges:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              min:
+                type: integer
+                minimum: 0
+                maximum: 120
+              max:
+                type: integer
+                minimum: 0
+                maximum: 120
+              include_unknown:
+                type: boolean
+            required:
+              - min
+              - max
+              - include_unknown
+            additionalProperties: false
+        excluded_ranges:
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              min:
+                type: integer
+                minimum: 0
+                maximum: 120
+              max:
+                type: integer
+                minimum: 0
+                maximum: 120
+              include_unknown:
+                type: boolean
+            required:
+              - min
+              - max
+              - include_unknown
+            additionalProperties: false
+      required:
+        - code
+        - message
+        - requested
+        - supported_ranges
+        - excluded_ranges
+      additionalProperties: false
+      description: A seller limitation that counter-pitches an unsupported requirement while retaining the available proposal.
     save_buyer_rfp_success_BuyerRfpSellerQuestion:
       type: object
       properties:

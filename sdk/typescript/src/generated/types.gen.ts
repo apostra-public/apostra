@@ -24411,6 +24411,7 @@ export type RequestProposalsResponses = {
                 propertyCoverageTruncated?: boolean;
                 filterResult?: 'no_matching_products' | 'filtered_out' | 'partial';
                 channelExcludedProductCount?: number;
+                limitations?: Array<RequestProposalsSuccessGetProductsLimitation>;
                 inclusionPropertyList?: {
                     filterSupported: boolean;
                     receiptMatchedCount?: number;
@@ -24606,6 +24607,29 @@ export type RequestProposalsSuccessExpectedGoalPerformance = {
 };
 
 export type RequestProposalsSuccessFailedSellersSellersItemSellerAccountId = number;
+
+/**
+ * A seller limitation that counter-pitches an unsupported requirement while retaining the available proposal.
+ */
+export type RequestProposalsSuccessGetProductsLimitation = {
+    code: 'age_targeting_unavailable';
+    message: string;
+    requested: {
+        min: number;
+        max: number;
+        include_unknown: boolean;
+    };
+    supported_ranges: Array<{
+        min: number;
+        max: number;
+        include_unknown: boolean;
+    }>;
+    excluded_ranges: Array<{
+        min: number;
+        max: number;
+        include_unknown: boolean;
+    }>;
+};
 
 export type RequestProposalsSuccessInclusionPropertyListIncompletePropertiesItemSellerAccountId = number;
 
@@ -32460,6 +32484,7 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
             propertyCoverageTruncated?: boolean;
             filterResult?: 'no_matching_products' | 'filtered_out' | 'partial';
             channelExcludedProductCount?: number;
+            limitations?: Array<SaveBuyerRfpSuccessGetProductsLimitation>;
             inclusionPropertyList?: {
                 filterSupported: boolean;
                 receiptMatchedCount?: number;
@@ -32634,6 +32659,29 @@ export type SaveBuyerRfpSuccessExpectedGoalPerformance = {
     high: number;
     required: number;
     verdict: 'likely' | 'possible' | 'unlikely';
+};
+
+/**
+ * A seller limitation that counter-pitches an unsupported requirement while retaining the available proposal.
+ */
+export type SaveBuyerRfpSuccessGetProductsLimitation = {
+    code: 'age_targeting_unavailable';
+    message: string;
+    requested: {
+        min: number;
+        max: number;
+        include_unknown: boolean;
+    };
+    supported_ranges: Array<{
+        min: number;
+        max: number;
+        include_unknown: boolean;
+    }>;
+    excluded_ranges: Array<{
+        min: number;
+        max: number;
+        include_unknown: boolean;
+    }>;
 };
 
 export type SaveBuyerRfpSuccessProposalGoalCoverage = {
