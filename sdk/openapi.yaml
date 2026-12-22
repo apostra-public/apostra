@@ -2317,11 +2317,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -2372,6 +2373,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -4035,11 +4037,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -4090,6 +4093,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -5624,11 +5628,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -5679,6 +5684,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -7198,11 +7204,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -7253,6 +7260,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -8773,11 +8781,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -8828,6 +8837,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -10355,11 +10365,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -10410,6 +10421,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -13385,11 +13397,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -13440,6 +13453,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -14962,11 +14976,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -15017,6 +15032,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -19453,11 +19469,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -19508,6 +19525,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -21028,11 +21046,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -21083,6 +21102,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -22609,11 +22629,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -22664,6 +22685,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -24189,11 +24211,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -24244,6 +24267,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -25769,11 +25793,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -25824,6 +25849,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -27349,11 +27375,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -27404,6 +27431,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -28929,11 +28957,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -28984,6 +29013,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
@@ -34884,11 +34914,12 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source: diagnostics, adServerConnection, adServerStatus, syncHistory, sandboxAccount,
-                        modularReadiness, feedTemplate. seller: listing, identity, commitmentRecord, scores, products.
-                        playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification,
-                        validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products, creatives, deliverySummary, liveStatus, reporting_status, tracking. proposal: brief,
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
                         products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
                         inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
                         candidates. property_list: report
@@ -34939,6 +34970,7 @@ paths:
                           - entitlements
                           - teaching
                           - analytics
+                          - snapshots
                           - demoEvaluation
                           - prebid
                           - commitmentRecord
