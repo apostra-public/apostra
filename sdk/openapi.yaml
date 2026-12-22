@@ -45659,6 +45659,41 @@ paths:
                               - avatar_id
                               - settings
                             additionalProperties: false
+                          fonts:
+                            type: object
+                            properties:
+                              primary:
+                                type: object
+                                properties:
+                                  family:
+                                    type: string
+                                    description: CSS font-family name (e.g., 'Brand Sans')
+                                  files:
+                                    minItems: 1
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        url:
+                                          type: string
+                                          pattern: ^https:\/\/
+                                          description: HTTPS URL to the font file (WOFF2, TTF, or OTF)
+                                        weight:
+                                          type: integer
+                                          minimum: 100
+                                          maximum: 900
+                                          description: CSS numeric font-weight for static fonts (100-900)
+                                      required:
+                                        - url
+                                        - weight
+                                      additionalProperties: {}
+                                required:
+                                  - family
+                                  - files
+                                additionalProperties: {}
+                            required:
+                              - primary
+                            additionalProperties: false
                         required:
                           - brandRef
                           - name

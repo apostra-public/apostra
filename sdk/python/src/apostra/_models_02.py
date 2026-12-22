@@ -1582,6 +1582,20 @@ class GetStatusResultBrandIdentityBrandRef(TypedDict):
     domain: str
     brand_id: NotRequired[str]
 
+class GetStatusResultBrandIdentityFontsPrimaryFilesItem(TypedDict):
+    url: str
+    '\n    HTTPS URL to the font file (WOFF2, TTF, or OTF)\n    '
+    weight: int
+    '\n    CSS numeric font-weight for static fonts (100-900)\n    '
+
+class GetStatusResultBrandIdentityFontsPrimary(TypedDict):
+    family: str
+    '\n    CSS font-family name (e.g., \'Brand Sans\')\n    '
+    files: list[GetStatusResultBrandIdentityFontsPrimaryFilesItem]
+
+class GetStatusResultBrandIdentityFonts(TypedDict):
+    primary: GetStatusResultBrandIdentityFontsPrimary
+
 class GetStatusResultCallerAiDisclosure(TypedDict):
     owed: bool
 
@@ -1856,6 +1870,7 @@ class GetStatusResultBrandIdentity(TypedDict):
     colors: NotRequired[GetStatusResultBrandIdentityColors]
     iconUrl: NotRequired[str]
     avatar: NotRequired[GetStatusResultBrandIdentityAvatar]
+    fonts: NotRequired[GetStatusResultBrandIdentityFonts]
 
 class GetStatusSuccessBuyerSetupCommercial(TypedDict):
     billingDetailsComplete: bool
