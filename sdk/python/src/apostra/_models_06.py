@@ -1421,7 +1421,7 @@ class SaveMediaBuyInputKindCreate(TypedDict):
     budget: NotRequired[SaveMediaBuyInputKindCreateBudget]
     '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindCreateBudgetAllocationModeFixed | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimized]
-    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.\n    '
+    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`. A buy created with no allocation reads back without it, which means `fixed`.\n    '
     daily_budget_cap: NotRequired[float]
     '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
     budget_cap_timezone: NotRequired[str]
@@ -1613,7 +1613,7 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     budget: NotRequired[SaveMediaBuyInputKindUpdateBudget]
     '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindUpdateBudgetAllocationModeFixed | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimized]
-    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.\n    '
+    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`. A buy created with no allocation reads back without it, which means `fixed`.\n    '
     daily_budget_cap: NotRequired[float]
     '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
     budget_cap_timezone: NotRequired[str]

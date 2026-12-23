@@ -45514,7 +45514,7 @@ export type SaveMediaBuyData = {
             currency: string;
         };
         /**
-         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.
+         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`. A buy created with no allocation reads back without it, which means `fixed`.
          */
         budgetAllocation?: {
             /**
@@ -46457,7 +46457,7 @@ export type SaveMediaBuyData = {
             currency: string;
         };
         /**
-         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.
+         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`. A buy created with no allocation reads back without it, which means `fixed`.
          */
         budgetAllocation?: {
             /**
