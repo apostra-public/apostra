@@ -3124,6 +3124,31 @@ class SaveBuyerRfpSuccessBuyerRfpGeo(TypedDict):
     regions: NotRequired[list[str]]
     '\n    ISO 3166-2 subdivision codes, such as US-CA.\n    '
 
+SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId: TypeAlias = int
+
+class SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem(TypedDict):
+    sellerAccountId: NotRequired[SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+    name: str
+
+SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId: TypeAlias = int
+
+class SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem(TypedDict):
+    sellerAccountId: NotRequired[SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+    name: str
+
+class SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItem(TypedDict):
+    reason: Literal["wholesale_only", "not_available", "not_connected", "setup_needed", "channels", "not_turned_on", "no_account"]
+    message: str
+    count: int
+    sellers: list[SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem]
+
+class SaveBuyerRfpSuccessBuyerRfpOpenPreviewValue(TypedDict):
+    asked: list[SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem]
+    askedTotal: int
+    leftOut: list[SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItem]
+
 class SaveBuyerRfpSuccessBuyerRfpSellerCounts(TypedDict):
     asked: int
     waiting: int
@@ -3454,6 +3479,8 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     totalBudget: SaveBuyerRfpSuccessBuyerRfpTotalBudget | None
     budgetSuggestion: NotRequired[SaveBuyerRfpSuccessBuyerRfpBudgetSuggestionValue | None]
     '\n    The band suggested from totalBudget: the total over the sellers asked, half to double each share. Null without a total or sellers.\n    '
+    openPreview: NotRequired[SaveBuyerRfpSuccessBuyerRfpOpenPreviewValue | None]
+    '\n    On get of a draft only: who opening it with no sellerIds would ask now, and who it would leave out and why. Not a promise: it can change before opening. Null when it cannot be worked out, or when opening would refuse the RFP as it stands (for example, it has no flight dates and a seller needs them).\n    '
     sellerCounts: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellerCounts | None]
     '\n    All sellers counted by stage. Null before opening.\n    '
 

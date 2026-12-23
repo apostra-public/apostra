@@ -155927,6 +155927,61 @@ components:
                 - budgetRange
               additionalProperties: false
             - type: 'null'
+        openPreview:
+          description: >-
+            On get of a draft only: who opening it with no sellerIds would ask now, and who it would leave out and why.
+            Not a promise: it can change before opening. Null when it cannot be worked out, or when opening would refuse
+            the RFP as it stands (for example, it has no flight dates and a seller needs them).
+          anyOf:
+            - type: object
+              properties:
+                asked:
+                  maxItems: 50
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItem'
+                askedTotal:
+                  type: integer
+                  minimum: -9007199254740991
+                  maximum: 9007199254740991
+                leftOut:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      reason:
+                        type: string
+                        enum:
+                          - wholesale_only
+                          - not_available
+                          - not_connected
+                          - setup_needed
+                          - channels
+                          - not_turned_on
+                          - no_account
+                      message:
+                        type: string
+                      count:
+                        type: integer
+                        minimum: -9007199254740991
+                        maximum: 9007199254740991
+                      sellers:
+                        maxItems: 20
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItem'
+                    required:
+                      - reason
+                      - message
+                      - count
+                      - sellers
+                    additionalProperties: false
+              required:
+                - asked
+                - askedTotal
+                - leftOut
+              additionalProperties: false
+            - type: 'null'
         sellerCounts:
           description: All sellers counted by stage. Null before opening.
           anyOf:
@@ -156375,6 +156430,28 @@ components:
       type: integer
       exclusiveMinimum: 0
       maximum: 9007199254740991
+    save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItem:
+      type: object
+      properties:
+        sellerAccountId:
+          description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
+          $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemSellerAccountId'
+        name:
+          type: string
+      required:
+        - name
+      additionalProperties: false
+    save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItem:
+      type: object
+      properties:
+        sellerAccountId:
+          description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
+          $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId'
+        name:
+          type: string
+      required:
+        - name
+      additionalProperties: false
     save_buyer_rfp_success_BuyerRfpBudgetRangeMin:
       type: number
       minimum: 0
@@ -156387,6 +156464,14 @@ components:
       type: number
       minimum: 0
       maximum: 1000000000000
+    save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemSellerAccountId:
+      type: integer
+      exclusiveMinimum: 0
+      maximum: 9007199254740991
+    save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId:
+      type: integer
+      exclusiveMinimum: 0
+      maximum: 9007199254740991
     save_campaign_request_CampaignEventGoal:
       type: object
       properties:
