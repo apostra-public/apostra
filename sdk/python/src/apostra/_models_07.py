@@ -2891,7 +2891,7 @@ class SaveWorkItemInput(TypedDict):
     '\n    Workstream owning this item.\n    '
     id: NotRequired[str]
     '\n    Work-item identifier from search or get. Required for every kind but plan_step.\n    '
-    projectId: NotRequired[str]
+    missionId: NotRequired[str]
     '\n    For plan_step: the Mission whose plan this changes.\n    '
     clientRequestId: NotRequired[str]
     '\n    For plan_step: a key of yours. A repeated create makes no second step and answers unchanged.\n    '
@@ -2917,6 +2917,8 @@ class SaveWorkItemInput(TypedDict):
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
+    projectId: NotRequired[str]
+    '\n    Deprecated: use missionId.\n    '
 
 class SaveWorkItemSuccessSaveWorkItemSuccessApprovalRequiredApproval(TypedDict):
     id: str
@@ -3003,7 +3005,7 @@ class SaveWorkspaceFileSuccessWorkspaceFileAuthor(TypedDict):
 
 class SaveWorkspaceFileSuccessWorkspaceFile(TypedDict):
     id: str
-    projectId: str | None
+    missionId: str | None
     path: str
     '\n    The file\'s path, fenced as untrusted text an agent wrote. Strip the fence before passing it back as pathPrefix.\n    '
     advertiserIds: list[str]
@@ -3015,6 +3017,8 @@ class SaveWorkspaceFileSuccessWorkspaceFile(TypedDict):
     lastWrittenBy: SaveWorkspaceFileSuccessWorkspaceFileAuthor
     createdAt: str
     updatedAt: str
+    projectId: str | None
+    '\n    Deprecated: use missionId.\n    '
 
 class SaveWorkspaceFileResult(TypedDict):
     action: SaveWorkspaceFileSuccessSaveWorkspaceFileAction
@@ -3100,7 +3104,7 @@ class SearchInputKindAdServerAdvertiser(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindAdServerTargetingDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3112,19 +3116,23 @@ class SearchInputKindAdServerTargetingFilterProperty(TypedDict):
     type: Literal["domain", "subdomain", "network_id", "ios_bundle", "android_package", "apple_app_store_id", "google_play_id", "roku_store_id", "fire_tv_asin", "samsung_app_id", "apple_tv_bundle", "bundle_id", "venue_id", "screen_id", "openooh_venue_type", "rss_url", "apple_podcast_id", "spotify_collection_id", "podcast_guid", "station_id", "facility_id"]
     value: str
 
-class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionDestination(TypedDict):
+class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
     '\n    AdCP channel the asset would run on.\n    '
     countries: NotRequired[list[str]]
     '\n    ISO country codes. Omit for worldwide.\n    '
 
-class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty(TypedDict):
+class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilterProperty(TypedDict):
     type: Literal["domain", "subdomain", "network_id", "ios_bundle", "android_package", "apple_app_store_id", "google_play_id", "roku_store_id", "fire_tv_asin", "samsung_app_id", "apple_tv_bundle", "bundle_id", "venue_id", "screen_id", "openooh_venue_type", "rss_url", "apple_podcast_id", "spotify_collection_id", "podcast_guid", "station_id", "facility_id"]
     value: str
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilterProperty
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionDestination: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionDestination
+
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilterProperty
+
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilterProperty
 
 class SearchInputKindBuyerRfpDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3218,7 +3226,7 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindCreativeSessionWithFilterCampaignIdDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3262,7 +3270,7 @@ class SearchInputKindCreativeSessionWithFilterCampaignId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindCreativeWithFilterAndFilterCampaignIdDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3320,7 +3328,7 @@ class SearchInputKindEventSource(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindInventorySourceItemDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3374,7 +3382,7 @@ class SearchInputKindInventorySourceItem(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindProposalDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3444,7 +3452,7 @@ class SearchInputKindTargetingValue(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchRequestAdcpCreativeStatus: TypeAlias = Literal["processing", "pending_review", "approved", "suspended", "rejected", "archived"]
 
@@ -3498,7 +3506,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -3619,6 +3627,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -3658,7 +3667,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter = TypedDict(
     "SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter",
@@ -3700,7 +3709,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -3821,6 +3830,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -3860,7 +3870,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDict(
     "SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter",
@@ -3902,7 +3912,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDic
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -4023,6 +4033,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDic
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -4062,7 +4073,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict)
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
     "SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter",
@@ -4104,7 +4115,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -4225,6 +4236,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -4258,7 +4270,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindAdServerTargetingFilter = TypedDict(
     "SearchInputKindAdServerTargetingFilter",
@@ -4300,7 +4312,7 @@ SearchInputKindAdServerTargetingFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -4421,6 +4433,7 @@ SearchInputKindAdServerTargetingFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -4461,16 +4474,16 @@ class SearchInputKindAdServerTargeting(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter = TypedDict(
-    "SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter",
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter = TypedDict(
+    "SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter",
     {
         "targetKind": NotRequired["Literal[\"seller\", \"creative_engine\"]"],
         "ids": NotRequired["list[str]"],
         "sellerAccountIds": NotRequired["list[int]"],
         "memberOf": NotRequired["int"],
-        "property": NotRequired["SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilterProperty"],
+        "property": NotRequired["SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilterProperty"],
         "country": NotRequired["str"],
         "status": NotRequired["Literal[\"PENDING\", \"ACTIVE\", \"DISABLED\", \"pending\", \"approved\", \"rejected\", \"revoked\", \"OPEN\", \"IN_PROGRESS\", \"BLOCKED\", \"COMPLETED\", \"CANCELLED\", \"ARCHIVED\", \"ALL\", \"open\", \"closed\", \"drafting\", \"refining\", \"evaluating\", \"finalized\", \"sent\", \"applied\", \"waiting_approval\", \"blocked\"]"],
         "originRfpTurnId": NotRequired["str"],
@@ -4503,7 +4516,7 @@ SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesale
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -4624,11 +4637,12 @@ SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesale
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
 
-class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession(TypedDict):
+class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession(TypedDict):
     accountId: NotRequired[int | str]
     query: NotRequired[str]
     '\n    Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.\n    '
@@ -4644,7 +4658,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    What to search: objects, docs, or specs. When omitted, a call with query searches all three and a call without query lists objects. docs and specs need a query, except an agreement read by document and revision.\n    '
     docsScope: NotRequired[Literal["caller_relevant", "public_research"]]
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
-    kind: Literal["agent", "skill", "inventory_source", "material", "coverage", "wholesale_product", "playbook_version", "business_rules_version", "house_discount", "connection", "account_relationship", "seller", "advertiser", "advertiser_grant", "signal", "work_item", "campaign", "creative_format", "creative_engine", "media_buy", "rfp", "rfp_turn", "intelligence_run", "library_request", "ask", "notification", "release_update", "conversation", "buyer_agent", "project", "dimension", "session"]
+    kind: Literal["agent", "skill", "inventory_source", "material", "coverage", "wholesale_product", "playbook_version", "business_rules_version", "house_discount", "connection", "account_relationship", "seller", "advertiser", "advertiser_grant", "signal", "work_item", "campaign", "creative_format", "creative_engine", "media_buy", "rfp", "rfp_turn", "intelligence_run", "library_request", "ask", "notification", "release_update", "conversation", "buyer_agent", "mission", "dimension", "session"]
     sponsoredBuyerCustomerId: NotRequired[str]
     '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
@@ -4653,9 +4667,9 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    One of: material: evidence_matches (page matches for query) or browse (app rows). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app only).\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
-    destination: NotRequired[SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionDestination]
+    destination: NotRequired[SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
-    filter: NotRequired[SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter]
+    filter: NotRequired[SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter]
     '\n    Narrow the listed kind. Each filter names the kinds it applies to; most filters sent with another kind are refused.\n    '
     question: NotRequired[str]
     '\n    For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.\n    '
@@ -4664,19 +4678,23 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession
 
-SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter
+
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession
+
+SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSessionFilter: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter
 
 SearchInputKindBuyerRfpFilter = TypedDict(
     "SearchInputKindBuyerRfpFilter",
@@ -4718,7 +4736,7 @@ SearchInputKindBuyerRfpFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -4839,6 +4857,7 @@ SearchInputKindBuyerRfpFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -4879,7 +4898,7 @@ class SearchInputKindBuyerRfp(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
     "SearchInputKindCreativeAssetAndCatalogFilter",
@@ -4921,7 +4940,7 @@ SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -5042,6 +5061,7 @@ SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -5082,7 +5102,7 @@ class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
     "SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter",
@@ -5124,7 +5144,7 @@ SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -5244,6 +5264,7 @@ SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -5284,7 +5305,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
     "SearchInputKindCreativeCollectionWithFilterCampaignIdFilter",
@@ -5325,7 +5346,7 @@ SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -5446,6 +5467,7 @@ SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -5486,7 +5508,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeFilter = TypedDict(
     "SearchInputKindCreativeFilter",
@@ -5528,7 +5550,7 @@ SearchInputKindCreativeFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -5648,6 +5670,7 @@ SearchInputKindCreativeFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -5688,7 +5711,7 @@ class SearchInputKindCreative(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeWithFilterAdvertiserId: TypeAlias = SearchInputKindCreative
 
@@ -5733,7 +5756,7 @@ SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -5854,6 +5877,7 @@ SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -5938,7 +5962,7 @@ SearchInputKindProposalFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -6059,6 +6083,7 @@ SearchInputKindProposalFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -6099,7 +6124,7 @@ class SearchInputKindProposal(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindSourceAccountFilter = TypedDict(
     "SearchInputKindSourceAccountFilter",
@@ -6141,7 +6166,7 @@ SearchInputKindSourceAccountFilter = TypedDict(
         "to": NotRequired["str"],
         "sessionId": NotRequired["str"],
         "recordScope": NotRequired["Literal[\"account\", \"advertiser\", \"project\", \"person\"]"],
-        "projectId": NotRequired["str | None"],
+        "missionId": NotRequired["str | None"],
         "recordType": NotRequired["Literal[\"fact\", \"event\", \"instruction\", \"file\"]"],
         "topic": NotRequired["str"],
         "unattended": NotRequired["bool"],
@@ -6262,6 +6287,7 @@ SearchInputKindSourceAccountFilter = TypedDict(
         "materialState": NotRequired["Literal[\"live\", \"draft\", \"archived\"]"],
         "conversationStartedAfter": NotRequired["str"],
         "conversationStartedBefore": NotRequired["str"],
+        "projectId": NotRequired["str | None"],
     },
     total=False,
 )
@@ -6302,6 +6328,6 @@ class SearchInputKindSourceAccount(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
-SearchInput: TypeAlias = "SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndProjectAndDimensionAndSession | SearchInputKindCreativeAssetAndCatalog | SearchInputKindEventSource | SearchInputKindProposal | SearchInputKindCreativeWithFilterAndFilterCampaignId | SearchInputKindCreative | SearchInputKindCreativeCollectionWithFilterCampaignId | SearchInputKindCreativeCollectionWithFilterAdvertiserId | SearchInputKindCreativeSessionWithFilterCampaignId | SearchInputKindCreativeSessionWithFilterAdvertiserId | SearchInputKindAdServerTargeting | SearchInputKindInventorySourceItem | SearchInputKindAdServerAdvertiser | SearchInputKindSourceAccount | SearchInputKindTargetingValue | SearchInputKindBuyerRfp | SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery | SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument | SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision | SearchInputDocsScopeCallerRelevantAndPublicResearch"
+SearchInput: TypeAlias = "SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession | SearchInputKindCreativeAssetAndCatalog | SearchInputKindEventSource | SearchInputKindProposal | SearchInputKindCreativeWithFilterAndFilterCampaignId | SearchInputKindCreative | SearchInputKindCreativeCollectionWithFilterCampaignId | SearchInputKindCreativeCollectionWithFilterAdvertiserId | SearchInputKindCreativeSessionWithFilterCampaignId | SearchInputKindCreativeSessionWithFilterAdvertiserId | SearchInputKindAdServerTargeting | SearchInputKindInventorySourceItem | SearchInputKindAdServerAdvertiser | SearchInputKindSourceAccount | SearchInputKindTargetingValue | SearchInputKindBuyerRfp | SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery | SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument | SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision | SearchInputDocsScopeCallerRelevantAndPublicResearch"

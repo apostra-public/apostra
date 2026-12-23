@@ -89,7 +89,7 @@ class SaveAgentRecordInput(TypedDict):
     '\n    Whose memory a new record joins: account, advertiser, Mission, or the person the turn runs for.\n    '
     advertiserId: NotRequired[str]
     '\n    The advertiser of a new advertiser record: the one the turn is for.\n    '
-    projectId: NotRequired[str]
+    missionId: NotRequired[str]
     '\n    The Mission of a new Mission record: the one the turn is for.\n    '
     campaignId: NotRequired[str]
     '\n    One of that advertiser’s campaigns a new advertiser record concerns.\n    '
@@ -111,12 +111,14 @@ class SaveAgentRecordInput(TypedDict):
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
+    projectId: NotRequired[str]
+    '\n    Deprecated: use missionId.\n    '
 
 class SaveAgentRecordSuccessAgentRecord(TypedDict):
     id: str
     scope: Literal["account", "advertiser", "project", "person"]
     advertiserId: str | None
-    projectId: str | None
+    missionId: str | None
     campaignId: str | None
     userId: str | None
     recordType: Literal["fact", "event", "instruction", "file"]
@@ -136,6 +138,8 @@ class SaveAgentRecordSuccessAgentRecord(TypedDict):
     sourceAdvertiserIds: list[str]
     createdAt: str
     updatedAt: str
+    projectId: str | None
+    '\n    Deprecated: use missionId.\n    '
 
 SaveAgentRecordSuccessSaveAgentRecordAction: TypeAlias = Literal["created", "unchanged", "archived_by_person", "revised", "archived", "restored"]
 

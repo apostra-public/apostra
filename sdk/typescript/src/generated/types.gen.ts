@@ -1078,7 +1078,7 @@ export type GenerateVariantsSuccessGalleryVariants = Array<{
 
 export type GetData = {
     body: (unknown & {
-        kind: 'agent' | 'buyer_agent' | 'project' | 'skill' | 'inventory_source' | 'advertiser' | 'advertiser_grant' | 'signal' | 'ask' | 'conversation' | 'campaign' | 'dimension' | 'creative_asset' | 'media_buy' | 'rfp' | 'rfp_turn' | 'library_request' | 'account_relationship';
+        kind: 'agent' | 'buyer_agent' | 'mission' | 'skill' | 'inventory_source' | 'advertiser' | 'advertiser_grant' | 'signal' | 'ask' | 'conversation' | 'campaign' | 'dimension' | 'creative_asset' | 'media_buy' | 'rfp' | 'rfp_turn' | 'library_request' | 'account_relationship';
         /**
          * The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand's id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.
          */
@@ -8750,9 +8750,9 @@ export type GetDeliveryData = {
              */
             channelGroupId?: string;
             /**
-             * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind 'project').
+             * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind 'mission').
              */
-            projectId?: string;
+            missionId?: string;
             /**
              * Margin: filter to one campaign management account id.
              */
@@ -8781,6 +8781,12 @@ export type GetDeliveryData = {
              * With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.
              */
             relaunch?: true;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string;
         };
         /**
          * Bounded range; campaign_delivery or a creative rollup: also return the change on the previous equal period, as comparison.
@@ -8801,7 +8807,7 @@ export type GetDeliveryData = {
         /**
          * campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Mission, seller or creative format, across all buys (answer.rollup).
          */
-        rollup?: 'creative' | 'creative_name' | 'package' | 'tag' | 'project' | 'seller' | 'format';
+        rollup?: 'creative' | 'creative_name' | 'package' | 'tag' | 'mission' | 'seller' | 'format';
         /**
          * With rollup package: your thresholds (no defaults). Rows get assessment with a server-decided status.
          */
@@ -9768,9 +9774,15 @@ export type GetDeliveryResponses = {
                     mediaBuyId?: string;
                     packageId?: string;
                     creativeId?: string;
-                    projectId?: string;
+                    missionId?: string;
                     minSpend?: number;
                     relaunch?: true;
+                    /**
+                     * Deprecated: use missionId.
+                     *
+                     * @deprecated
+                     */
+                    projectId?: string;
                 };
             };
             media_buy_deliveries: Array<GetDeliverySuccessCampaignCreativeMediaBuy>;
@@ -10099,7 +10111,7 @@ export type GetDeliverySuccessCampaignCreativePackage = {
 };
 
 export type GetDeliverySuccessCampaignCreativeRollup = {
-    by: 'creative' | 'creative_name' | 'package' | 'project' | 'seller' | 'format';
+    by: 'creative' | 'creative_name' | 'package' | 'mission' | 'seller' | 'format';
     sorted_by: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas' | 'hook_rate';
     sort_direction: 'asc' | 'desc';
     /**
@@ -10108,7 +10120,7 @@ export type GetDeliverySuccessCampaignCreativeRollup = {
     objective: {
         metric: 'spend' | 'impressions' | 'clicks' | 'ctr' | 'conversions' | 'conversion_value' | 'views' | 'completed_views' | 'cpm' | 'cost_per_click' | 'cost_per_acquisition' | 'roas' | 'hook_rate';
         target: number | null;
-        source: 'campaign' | 'project';
+        source: 'campaign' | 'mission';
     } | null;
     /**
      * Present when compare is previous_period: the previous period each row’s comparison and trend are against, the same number of days ending the day before the range starts.
@@ -12252,9 +12264,9 @@ export type GetDeliverySuccessQuery = {
          */
         channelGroupId?: string;
         /**
-         * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind 'project').
+         * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind 'mission').
          */
-        projectId?: string;
+        missionId?: string;
         /**
          * Margin: filter to one campaign management account id.
          */
@@ -12283,6 +12295,12 @@ export type GetDeliverySuccessQuery = {
          * With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.
          */
         relaunch?: true;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId?: string;
     };
 };
 
@@ -13298,7 +13316,7 @@ export type GetResponses = {
             [key: string]: unknown;
         } | {
             outcome: 'object';
-            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'project' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'session_event' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
+            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'mission' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'session_event' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
             object: {
                 /**
                  * The seller’s AdCP insertion order, as returned at finalize; absent until one is returned.
@@ -13519,7 +13537,7 @@ export type GetResponses = {
                  * What stops the refresh; null if nothing does.
                  */
                 refreshProblem?: GetSuccessCatalogRefreshProblem | null;
-                linkedProjects?: {
+                linkedMissions?: {
                     /**
                      * At most 20 Missions you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Mission whose campaigns merely use the object is not listed.
                      */
@@ -13563,6 +13581,30 @@ export type GetResponses = {
                         [key: string]: unknown;
                     };
                     [key: string]: unknown;
+                };
+                /**
+                 * Deprecated: use linkedMissions.
+                 *
+                 * @deprecated
+                 */
+                linkedProjects?: {
+                    /**
+                     * At most 20 Missions you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Mission whose campaigns merely use the object is not listed.
+                     */
+                    items: Array<{
+                        /**
+                         * The Mission's id.
+                         */
+                        id: string;
+                        /**
+                         * The Mission's name.
+                         */
+                        name: string;
+                    }>;
+                    /**
+                     * How many Missions you can read link this object.
+                     */
+                    total: number;
                 };
                 [key: string]: unknown;
             };
@@ -14439,9 +14481,9 @@ export type GetStatusData = {
              */
             scopes: Array<{
                 /**
-                 * project, conversation or run. A conversation and its run are two scopes.
+                 * mission, conversation or run. A conversation and its run are two scopes.
                  */
-                scopeKind: 'project' | 'conversation' | 'run';
+                scopeKind: 'mission' | 'conversation' | 'run' | 'project';
                 /**
                  * A Mission's id, or a Session's id for a conversation or run.
                  */
@@ -15059,7 +15101,7 @@ export type GetStatusResponses = {
             changes?: {
                 notices: Array<{
                     scope: {
-                        scopeKind: 'project' | 'conversation' | 'run';
+                        scopeKind: 'mission' | 'conversation' | 'run';
                         id: string;
                     };
                     /**
@@ -21027,11 +21069,17 @@ export type OpenCanvasPageData = {
         /**
          * The Mission.
          */
-        projectId: string;
+        missionId?: string;
         /**
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId?: string;
     };
     headers?: {
         /**
@@ -21510,9 +21558,9 @@ export type OpenCreativeLibraryData = {
          */
         creativeId?: string;
         /**
-         * Mission to scope the ranking to, as the report's filters.projectId.
+         * Mission to scope the ranking to, as the report's filters.missionId.
          */
-        projectId?: string;
+        missionId?: string;
         /**
          * Exact advertiser-owned asset to open in the Creative Library review.
          */
@@ -21529,6 +21577,12 @@ export type OpenCreativeLibraryData = {
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId?: string;
     };
     headers: {
         /**
@@ -22155,11 +22209,17 @@ export type OpenMissionPageData = {
         /**
          * The Mission.
          */
-        projectId: string;
+        missionId?: string;
         /**
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId?: string;
     };
     headers?: {
         /**
@@ -22575,11 +22635,17 @@ export type OpenProjectPageData = {
         /**
          * The Mission.
          */
-        projectId: string;
+        missionId: string;
         /**
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId: string;
     };
     headers?: {
         /**
@@ -27690,7 +27756,7 @@ export type SaveAgentRecordData = {
         /**
          * The Mission of a new Mission record: the one the turn is for.
          */
-        projectId?: string;
+        missionId?: string;
         /**
          * One of that advertiser’s campaigns a new advertiser record concerns.
          */
@@ -27733,6 +27799,12 @@ export type SaveAgentRecordData = {
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId?: string;
     };
     headers: {
         /**
@@ -27843,7 +27915,7 @@ export type SaveAgentRecordSuccessAgentRecord = {
     id: string;
     scope: 'account' | 'advertiser' | 'project' | 'person';
     advertiserId: string | null;
-    projectId: string | null;
+    missionId: string | null;
     campaignId: string | null;
     userId: string | null;
     recordType: 'fact' | 'event' | 'instruction' | 'file';
@@ -27863,6 +27935,12 @@ export type SaveAgentRecordSuccessAgentRecord = {
     sourceAdvertiserIds: Array<string>;
     createdAt: string;
     updatedAt: string;
+    /**
+     * Deprecated: use missionId.
+     *
+     * @deprecated
+     */
+    projectId: string | null;
 };
 
 export type SaveAgentRecordSuccessSaveAgentRecordAction = 'created' | 'unchanged' | 'archived_by_person' | 'revised' | 'archived' | 'restored';
@@ -48934,7 +49012,7 @@ export type SaveMissionResponses = {
              * The tool that replaces the old name called.
              */
             replacement?: SaveMissionSuccessReplacement;
-            kind: 'project';
+            kind: 'mission';
             object: SaveMissionSuccessObject;
             canvas?: {
                 action: 'saved' | 'draft_saved' | 'accepted' | 'declined' | 'unchanged' | 'would_save';
@@ -52583,7 +52661,7 @@ export type SavePrimeFunctionData = {
         /**
          * The Mission it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Mission holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.
          */
-        projectId?: string;
+        missionId?: string;
         /**
          * Reserved for Apostra’s own account; always null on yours, and a proposal that sets it is refused.
          */
@@ -52613,6 +52691,12 @@ export type SavePrimeFunctionData = {
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId?: string;
     };
     headers: {
         /**
@@ -52788,7 +52872,7 @@ export type SavePrimeFunctionSuccessPrimeFunction = {
     accountId: string;
     advertiserId: string | null;
     advertiserIds: Array<string> | null;
-    projectId: string | null;
+    missionId: string | null;
     seat: string | null;
     workspaceFileId: string | null;
     workspaceRevision: number;
@@ -52879,6 +52963,12 @@ export type SavePrimeFunctionSuccessPrimeFunction = {
     createdAt: string;
     updatedAt: string;
     review: SavePrimeFunctionSuccessPrimeFunctionReview | null;
+    /**
+     * Deprecated: use missionId.
+     *
+     * @deprecated
+     */
+    projectId: string | null;
 };
 
 export type SavePrimeFunctionSuccessPrimeFunctionReview = {
@@ -53435,7 +53525,7 @@ export type SaveProjectResponses = {
              * The tool that replaces the old name called.
              */
             replacement?: SaveMissionSuccessReplacement;
-            kind: 'project';
+            kind: 'mission';
             object: SaveMissionSuccessObject;
             canvas?: {
                 action: 'saved' | 'draft_saved' | 'accepted' | 'declined' | 'unchanged' | 'would_save';
@@ -58256,7 +58346,7 @@ export type SaveWorkItemData = {
         /**
          * For plan_step: the Mission whose plan this changes.
          */
-        projectId?: string;
+        missionId?: string;
         /**
          * For plan_step: a key of yours. A repeated create makes no second step and answers unchanged.
          */
@@ -58386,6 +58476,12 @@ export type SaveWorkItemData = {
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use missionId.
+         *
+         * @deprecated
+         */
+        projectId?: string;
     };
     headers: {
         /**
@@ -58730,7 +58826,7 @@ export type SaveWorkspaceFileSuccessSaveWorkspaceFileAction = 'restored' | 'arch
 
 export type SaveWorkspaceFileSuccessWorkspaceFile = {
     id: string;
-    projectId: string | null;
+    missionId: string | null;
     /**
      * The file's path, fenced as untrusted text an agent wrote. Strip the fence before passing it back as pathPrefix.
      */
@@ -58744,6 +58840,12 @@ export type SaveWorkspaceFileSuccessWorkspaceFile = {
     lastWrittenBy: SaveWorkspaceFileSuccessWorkspaceFileAuthor;
     createdAt: string;
     updatedAt: string;
+    /**
+     * Deprecated: use missionId.
+     *
+     * @deprecated
+     */
+    projectId: string | null;
 };
 
 export type SaveWorkspaceFileSuccessWorkspaceFileAuthor = {
@@ -58783,7 +58885,7 @@ export type SearchData = {
          * Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.
          */
         docsScope?: 'caller_relevant' | 'public_research';
-        kind: 'agent' | 'skill' | 'inventory_source' | 'material' | 'coverage' | 'wholesale_product' | 'playbook_version' | 'business_rules_version' | 'house_discount' | 'connection' | 'account_relationship' | 'seller' | 'advertiser' | 'advertiser_grant' | 'signal' | 'work_item' | 'campaign' | 'creative_format' | 'creative_engine' | 'media_buy' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'ask' | 'notification' | 'release_update' | 'conversation' | 'buyer_agent' | 'project' | 'dimension' | 'session';
+        kind: 'agent' | 'skill' | 'inventory_source' | 'material' | 'coverage' | 'wholesale_product' | 'playbook_version' | 'business_rules_version' | 'house_discount' | 'connection' | 'account_relationship' | 'seller' | 'advertiser' | 'advertiser_grant' | 'signal' | 'work_item' | 'campaign' | 'creative_format' | 'creative_engine' | 'media_buy' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'ask' | 'notification' | 'release_update' | 'conversation' | 'buyer_agent' | 'mission' | 'dimension' | 'session';
         /**
          * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
@@ -58971,7 +59073,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -59113,7 +59215,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -59145,15 +59247,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -59452,6 +59554,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -59466,7 +59574,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -59687,7 +59795,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -59829,7 +59937,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -59861,15 +59969,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -60168,6 +60276,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -60182,7 +60296,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -60267,7 +60381,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -60488,7 +60602,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -60630,7 +60744,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -60662,15 +60776,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -60969,6 +61083,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -60983,7 +61103,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -61200,7 +61320,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -61342,7 +61462,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -61374,15 +61494,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -61681,6 +61801,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -61913,7 +62039,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -62051,7 +62177,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -62083,15 +62209,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -62390,6 +62516,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -62404,7 +62536,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -62621,7 +62753,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -62763,7 +62895,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -62795,15 +62927,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -63102,6 +63234,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -63116,7 +63254,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -63337,7 +63475,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -63475,7 +63613,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -63507,15 +63645,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -63814,6 +63952,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -63828,7 +63972,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -63905,7 +64049,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -63985,7 +64129,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -64209,7 +64353,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -64351,7 +64495,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -64383,15 +64527,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -64690,6 +64834,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -64704,7 +64854,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -64801,7 +64951,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -64877,7 +65027,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -65099,7 +65249,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -65241,7 +65391,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -65273,15 +65423,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -65580,6 +65730,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -65594,7 +65750,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -65683,7 +65839,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -65904,7 +66060,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -66046,7 +66202,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -66078,15 +66234,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -66385,6 +66541,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -66399,7 +66561,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -66619,7 +66781,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -66761,7 +66923,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -66793,15 +66955,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -67100,6 +67262,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -67114,7 +67282,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -67335,7 +67503,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -67477,7 +67645,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -67509,15 +67677,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -67816,6 +67984,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -67830,7 +68004,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -68051,7 +68225,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -68193,7 +68367,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -68225,15 +68399,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -68532,6 +68706,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -68546,7 +68726,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -68767,7 +68947,7 @@ export type SearchData = {
             /**
              * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
-            projectId?: string | null;
+            missionId?: string | null;
             /**
              * For kind agent_record: only facts, events or instructions.
              */
@@ -68909,7 +69089,7 @@ export type SearchData = {
              */
             deliveryDays?: number;
             /**
-             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. project: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
+             * Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn: open, released, closed. mission: draft, active, paused, archived; archived implies includeArchived. prime_function: one of pending_approval, active, paused, disabled.
              */
             state?: Array<'quoted' | 'bound' | 'expired' | 'withdrawn' | 'open' | 'released' | 'closed' | 'draft' | 'active' | 'paused' | 'archived' | 'pending_approval' | 'disabled'>;
             /**
@@ -68941,15 +69121,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -69248,6 +69428,12 @@ export type SearchData = {
              * For kind conversation: chats started at or before this UTC time.
              */
             conversationStartedBefore?: string;
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId?: string | null;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -69262,7 +69448,7 @@ export type SearchData = {
          */
         limit?: number;
         /**
-         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, project: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
+         * Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).
          */
         groupBy?: string;
         accountId?: number | string;
@@ -69375,7 +69561,7 @@ export type SearchResponses = {
     200: {
         data: {
             sources: Array<'objects' | 'docs' | 'specs'>;
-            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | {
+            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchMissionPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | {
                 kind: string;
                 groupBy: string;
                 total: number;
@@ -69411,7 +69597,7 @@ export type SearchResponses = {
             } | {
                 outcome: 'mixed';
                 kind: 'mixed';
-                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchProjectPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchSessionEventUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchProjectUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
+                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchMissionPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchSessionEventUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchMissionUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
                 [key: string]: unknown;
             };
             objectsUnavailable?: string;
@@ -72422,6 +72608,79 @@ export type SearchSuccessSearchMemberUnavailableOutput = {
     [key: string]: unknown;
 };
 
+export type SearchSuccessSearchMissionPageOutput = {
+    total?: SearchSuccessSearchMissionPageOutputTotal;
+    totalLowerBound?: SearchSuccessSearchMissionPageOutputTotalLowerBound;
+    returned?: SearchSuccessSearchMissionPageOutputReturned;
+    hasMore?: SearchSuccessSearchMissionPageOutputHasMore;
+    truncated?: SearchSuccessSearchMissionPageOutputTruncated;
+    nextCursor?: SearchSuccessSearchMissionPageOutputNextCursor;
+    results: SearchSuccessSearchMissionPageOutputResults;
+    outcome: 'page_mission';
+    kind: 'mission';
+    [key: string]: SearchSuccessSearchMissionPageOutputValue | SearchSuccessSearchMissionPageOutputTotal | SearchSuccessSearchMissionPageOutputTotalLowerBound | SearchSuccessSearchMissionPageOutputReturned | SearchSuccessSearchMissionPageOutputHasMore | SearchSuccessSearchMissionPageOutputTruncated | SearchSuccessSearchMissionPageOutputNextCursor | SearchSuccessSearchMissionPageOutputResults | 'page_mission' | 'mission' | undefined;
+};
+
+export type SearchSuccessSearchMissionPageOutputHasMore = boolean;
+
+export type SearchSuccessSearchMissionPageOutputNextCursor = string;
+
+export type SearchSuccessSearchMissionPageOutputResults = Array<{
+    advertiserId?: string;
+    name?: string | null;
+    sandbox?: boolean;
+    /**
+     * Where the items come from: url when url is set, file when file is set.
+     */
+    sourceType?: 'inline' | 'url' | 'file' | null;
+    /**
+     * Items in the latest version against the one before it.
+     */
+    lastChangeSummary?: {
+        added: number;
+        updated: number;
+        unchanged: number;
+        removed: number;
+    } | null;
+    /**
+     * The active transform, if any.
+     */
+    transform?: {
+        name: string;
+        updatedAt: string;
+    } | null;
+    /**
+     * What stops the refresh; null if nothing does.
+     */
+    refreshProblem?: SearchSuccessCatalogRefreshProblem | null;
+    progressSummary?: SearchSuccessCampaignGoalProgressSummary;
+    creativeFit?: {
+        fits: boolean;
+        reasons: Array<string>;
+        requirements: Array<string>;
+        formatName?: string;
+    };
+    [key: string]: unknown;
+}>;
+
+export type SearchSuccessSearchMissionPageOutputReturned = number;
+
+export type SearchSuccessSearchMissionPageOutputTotal = number;
+
+export type SearchSuccessSearchMissionPageOutputTotalLowerBound = number;
+
+export type SearchSuccessSearchMissionPageOutputTruncated = boolean;
+
+export type SearchSuccessSearchMissionPageOutputValue = unknown;
+
+export type SearchSuccessSearchMissionUnavailableOutput = {
+    outcome: 'unavailable_mission';
+    kind: 'mission';
+    unavailable: string;
+    message: string;
+    [key: string]: unknown;
+};
+
 export type SearchSuccessSearchNotificationPageOutput = {
     total?: SearchSuccessSearchNotificationPageOutputTotal;
     totalLowerBound?: SearchSuccessSearchNotificationPageOutputTotalLowerBound;
@@ -72641,78 +72900,35 @@ export type SearchSuccessSearchPrimeFunctionUnavailableOutput = {
     [key: string]: unknown;
 };
 
-export type SearchSuccessSearchProjectPageOutput = {
-    total?: SearchSuccessSearchProjectPageOutputTotal;
-    totalLowerBound?: SearchSuccessSearchProjectPageOutputTotalLowerBound;
-    returned?: SearchSuccessSearchProjectPageOutputReturned;
-    hasMore?: SearchSuccessSearchProjectPageOutputHasMore;
-    truncated?: SearchSuccessSearchProjectPageOutputTruncated;
-    nextCursor?: SearchSuccessSearchProjectPageOutputNextCursor;
-    results: SearchSuccessSearchProjectPageOutputResults;
-    outcome: 'page_project';
-    kind: 'project';
-    [key: string]: SearchSuccessSearchProjectPageOutputValue | SearchSuccessSearchProjectPageOutputTotal | SearchSuccessSearchProjectPageOutputTotalLowerBound | SearchSuccessSearchProjectPageOutputReturned | SearchSuccessSearchProjectPageOutputHasMore | SearchSuccessSearchProjectPageOutputTruncated | SearchSuccessSearchProjectPageOutputNextCursor | SearchSuccessSearchProjectPageOutputResults | 'page_project' | 'project' | undefined;
-};
+/** @deprecated use SearchSuccessSearchMissionPageOutput */
+export type SearchSuccessSearchProjectPageOutput = SearchSuccessSearchMissionPageOutput;
 
-export type SearchSuccessSearchProjectPageOutputHasMore = boolean;
+/** @deprecated use SearchSuccessSearchMissionPageOutputHasMore */
+export type SearchSuccessSearchProjectPageOutputHasMore = SearchSuccessSearchMissionPageOutputHasMore;
 
-export type SearchSuccessSearchProjectPageOutputNextCursor = string;
+/** @deprecated use SearchSuccessSearchMissionPageOutputNextCursor */
+export type SearchSuccessSearchProjectPageOutputNextCursor = SearchSuccessSearchMissionPageOutputNextCursor;
 
-export type SearchSuccessSearchProjectPageOutputResults = Array<{
-    advertiserId?: string;
-    name?: string | null;
-    sandbox?: boolean;
-    /**
-     * Where the items come from: url when url is set, file when file is set.
-     */
-    sourceType?: 'inline' | 'url' | 'file' | null;
-    /**
-     * Items in the latest version against the one before it.
-     */
-    lastChangeSummary?: {
-        added: number;
-        updated: number;
-        unchanged: number;
-        removed: number;
-    } | null;
-    /**
-     * The active transform, if any.
-     */
-    transform?: {
-        name: string;
-        updatedAt: string;
-    } | null;
-    /**
-     * What stops the refresh; null if nothing does.
-     */
-    refreshProblem?: SearchSuccessCatalogRefreshProblem | null;
-    progressSummary?: SearchSuccessCampaignGoalProgressSummary;
-    creativeFit?: {
-        fits: boolean;
-        reasons: Array<string>;
-        requirements: Array<string>;
-        formatName?: string;
-    };
-    [key: string]: unknown;
-}>;
+/** @deprecated use SearchSuccessSearchMissionPageOutputResults */
+export type SearchSuccessSearchProjectPageOutputResults = SearchSuccessSearchMissionPageOutputResults;
 
-export type SearchSuccessSearchProjectPageOutputReturned = number;
+/** @deprecated use SearchSuccessSearchMissionPageOutputReturned */
+export type SearchSuccessSearchProjectPageOutputReturned = SearchSuccessSearchMissionPageOutputReturned;
 
-export type SearchSuccessSearchProjectPageOutputTotal = number;
+/** @deprecated use SearchSuccessSearchMissionPageOutputTotal */
+export type SearchSuccessSearchProjectPageOutputTotal = SearchSuccessSearchMissionPageOutputTotal;
 
-export type SearchSuccessSearchProjectPageOutputTotalLowerBound = number;
+/** @deprecated use SearchSuccessSearchMissionPageOutputTotalLowerBound */
+export type SearchSuccessSearchProjectPageOutputTotalLowerBound = SearchSuccessSearchMissionPageOutputTotalLowerBound;
 
-export type SearchSuccessSearchProjectPageOutputTruncated = boolean;
+/** @deprecated use SearchSuccessSearchMissionPageOutputTruncated */
+export type SearchSuccessSearchProjectPageOutputTruncated = SearchSuccessSearchMissionPageOutputTruncated;
 
-export type SearchSuccessSearchProjectPageOutputValue = unknown;
+/** @deprecated use SearchSuccessSearchMissionPageOutputValue */
+export type SearchSuccessSearchProjectPageOutputValue = SearchSuccessSearchMissionPageOutputValue;
 
-export type SearchSuccessSearchProjectUnavailableOutput = {
-    outcome: 'unavailable_project';
-    kind: 'project';
-    unavailable: string;
-    message: string;
-    [key: string]: unknown;
-};
+/** @deprecated use SearchSuccessSearchMissionUnavailableOutput */
+export type SearchSuccessSearchProjectUnavailableOutput = SearchSuccessSearchMissionUnavailableOutput;
 
 export type SearchSuccessSearchPropertyListPageOutput = {
     total?: SearchSuccessSearchPropertyListPageOutputTotal;

@@ -505,8 +505,8 @@ class GetDeliveryInputFilters(TypedDict):
     '\n    Campaign delivery: filter to one campaign.\n    '
     channelGroupId: NotRequired[str]
     '\n    Campaign delivery: filter to one channel group.\n    '
-    projectId: NotRequired[str]
-    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind \'project\').\n    '
+    missionId: NotRequired[str]
+    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind \'mission\').\n    '
     buyerAccountId: NotRequired[int]
     '\n    Margin: filter to one campaign management account id.\n    '
     mediaBuyId: NotRequired[str]
@@ -521,6 +521,8 @@ class GetDeliveryInputFilters(TypedDict):
     '\n    With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.\n    '
     relaunch: NotRequired[Literal[True]]
     '\n    With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.\n    '
+    projectId: NotRequired[str]
+    '\n    Deprecated: use missionId.\n    '
 
 class GetDeliveryInputOverTime(TypedDict):
     theme: Literal["format", "people", "labels", "video_length", "shape", "call_to_action", "main_colour", "text_amount"]
@@ -742,7 +744,7 @@ class GetDeliveryInput(TypedDict):
     '\n    Maximum rows in this page (1-100).\n    '
     cursor: NotRequired[str]
     '\n    Opaque nextCursor from the same query and limit.\n    '
-    rollup: NotRequired[Literal["creative", "creative_name", "package", "tag", "project", "seller", "format"]]
+    rollup: NotRequired[Literal["creative", "creative_name", "package", "tag", "mission", "seller", "format"]]
     '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Mission, seller or creative format, across all buys (answer.rollup).\n    '
     assess: NotRequired[GetDeliveryInputAssess]
     '\n    With rollup package: your thresholds (no defaults). Rows get assessment with a server-decided status.\n    '
@@ -790,9 +792,11 @@ class GetDeliveryResultReportCampaignCreativeDeliveryQueryFilters(TypedDict):
     mediaBuyId: NotRequired[str]
     packageId: NotRequired[str]
     creativeId: NotRequired[str]
-    projectId: NotRequired[str]
+    missionId: NotRequired[str]
     minSpend: NotRequired[float]
     relaunch: NotRequired[Literal[True]]
+    projectId: NotRequired[str]
+    '\n    Deprecated: use missionId.\n    '
 
 class GetDeliveryResultReportCampaignCreativeDeliveryQueryRange(TypedDict):
     startDate: str
@@ -1056,7 +1060,7 @@ class GetDeliverySuccessCampaignCreativeRollupNextStepsItem(TypedDict):
 class GetDeliverySuccessCampaignCreativeRollupObjectiveValue(TypedDict):
     metric: Literal["spend", "impressions", "clicks", "ctr", "conversions", "conversion_value", "views", "completed_views", "cpm", "cost_per_click", "cost_per_acquisition", "roas", "hook_rate"]
     target: float | None
-    source: Literal["campaign", "project"]
+    source: Literal["campaign", "mission"]
 
 class GetDeliverySuccessCampaignCreativeRollupRankingPoolsItemGoal(TypedDict):
     source: Literal["campaign_goal", "account_average"]
@@ -2672,8 +2676,8 @@ class GetDeliverySuccessQueryFilters(TypedDict):
     '\n    Campaign delivery: filter to one campaign.\n    '
     channelGroupId: NotRequired[str]
     '\n    Campaign delivery: filter to one channel group.\n    '
-    projectId: NotRequired[str]
-    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind \'project\').\n    '
+    missionId: NotRequired[str]
+    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind \'mission\').\n    '
     buyerAccountId: NotRequired[int]
     '\n    Margin: filter to one campaign management account id.\n    '
     mediaBuyId: NotRequired[str]
@@ -2688,6 +2692,8 @@ class GetDeliverySuccessQueryFilters(TypedDict):
     '\n    With rollup: leave out rows that spent less. No floor by default; a cpm ranking gets a server-chosen one, echoed in the answer.\n    '
     relaunch: NotRequired[Literal[True]]
     '\n    With rollup creative ranked on roas, cost_per_acquisition, ctr or cost_per_click: only the ads the server marks as worth relaunching (ads at rest: no spend for 30 days); the rest are counted in rollup.not_relaunch.\n    '
+    projectId: NotRequired[str]
+    '\n    Deprecated: use missionId.\n    '
 
 class GetDeliverySuccessQueryRange(TypedDict):
     startDate: NotRequired[str]
@@ -3076,7 +3082,7 @@ class GetInputKindAdvertiserAccessWindow(TypedDict):
     after: NotRequired[int]
     '\n    Events after the hit. Default 10.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
     sellerAccountId: NotRequired[int]
@@ -3084,13 +3090,13 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     engineAccountId: NotRequired[int]
     '\n    For kind creative_engine: the engine\'s Account id. Not the engine object\'s id, which is a different number.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipDestination(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
     '\n    AdCP channel the asset would run on.\n    '
     countries: NotRequired[list[str]]
     '\n    ISO country codes. Omit for worldwide.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter(TypedDict):
     ids: NotRequired[list[str]]
     '\n    Only catalog items with these exact AdCP item keys (e.g. hotel_id), up to 50.\n    '
     gtins: NotRequired[list[str]]
@@ -3102,13 +3108,13 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     text: NotRequired[str]
     '\n    Only catalog items whose text contains this phrase.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems(TypedDict):
-    filter: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter]
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems(TypedDict):
+    filter: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter]
     '\n    Filters for the catalog items page; every filter given must match.\n    '
     cursor: NotRequired[str]
     '\n    The cursor from the previous catalog items page.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect(TypedDict):
     blockKinds: NotRequired[list[Literal["heading", "paragraph", "list", "table", "caption", "speaker_notes", "ocr", "accessibility_text", "other"]]]
     '\n    Keep only text blocks of these kinds, such as heading, table, or speaker_notes.\n    '
     unitId: NotRequired[str]
@@ -3120,30 +3126,48 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
     '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestContext(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestContext(TypedDict):
     pass
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPagination(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPagination(TypedDict):
     max_results: NotRequired[int]
     cursor: NotRequired[str]
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPeriod(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPeriod(TypedDict):
     start: str
     end: str
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipWindow(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipWindow(TypedDict):
     before: NotRequired[int]
     '\n    Events before the hit. Default 10.\n    '
     after: NotRequired[int]
     '\n    Events after the hit. Default 10.\n    '
 
-GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget
 
-GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipDestination: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipDestination
 
-GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems
 
-GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter
+
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect
+
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestContext: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestContext
+
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPagination: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPagination
+
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPeriod: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipReportingStatusRequestPeriod
+
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipWindow: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipWindow
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipConnectionTarget
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItemsFilter
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect
 
 class GetInputKindAgentRecordConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
@@ -4378,7 +4402,7 @@ class GetInputKindAdvertiserAccess(TypedDict):
     canvasSourceCursor: NotRequired[str]
     '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages(TypedDict):
     candidates: NotRequired[GetRequestOptionsPagesCandidates]
     '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
     rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
@@ -4394,19 +4418,23 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
     '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
 
-class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions(TypedDict):
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions(TypedDict):
     sourceRevision: NotRequired[int]
     '\n    Read this exact past source revision instead of the current one.\n    '
     renditionRevision: NotRequired[int]
     '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
-    pages: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages]
+    pages: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages]
     '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
-    select: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect]
+    select: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect]
     '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
 
-GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions
 
-GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages: TypeAlias = GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages
 
 class GetInputKindAgentRecordOptionsPages(TypedDict):
     candidates: NotRequired[GetRequestOptionsPagesCandidates]

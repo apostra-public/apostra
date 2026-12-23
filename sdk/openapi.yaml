@@ -2024,7 +2024,7 @@ paths:
                       enum:
                         - agent
                         - buyer_agent
-                        - project
+                        - mission
                         - skill
                         - inventory_source
                         - advertiser
@@ -39142,7 +39142,7 @@ paths:
                               - member
                               - agent
                               - buyer_agent
-                              - project
+                              - mission
                               - skill
                               - inventory_source
                               - material
@@ -39747,7 +39747,7 @@ paths:
                                   - $ref: '#/components/schemas/get_success_CatalogRefreshProblem'
                                   - type: 'null'
                                 description: What stops the refresh; null if nothing does.
-                              linkedProjects:
+                              linkedMissions:
                                 type: object
                                 properties:
                                   items:
@@ -41097,10 +41097,10 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 200
-                    projectId:
+                    missionId:
                       description: >-
                         Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one
-                        Mission (get kind 'project').
+                        Mission (get kind 'mission').
                       type: string
                       minLength: 1
                       maxLength: 200
@@ -41173,7 +41173,7 @@ paths:
                     - creative_name
                     - package
                     - tag
-                    - project
+                    - mission
                     - seller
                     - format
                 assess:
@@ -43089,7 +43089,7 @@ paths:
                                     type: string
                                   creativeId:
                                     type: string
-                                  projectId:
+                                  missionId:
                                     type: string
                                   minSpend:
                                     type: number
@@ -44870,10 +44870,11 @@ paths:
                           scopeKind:
                             type: string
                             enum:
-                              - project
+                              - mission
                               - conversation
                               - run
-                            description: project, conversation or run. A conversation and its run are two scopes.
+                              - project
+                            description: mission, conversation or run. A conversation and its run are two scopes.
                           id:
                             type: string
                             minLength: 1
@@ -46296,7 +46297,7 @@ paths:
                                     scopeKind:
                                       type: string
                                       enum:
-                                        - project
+                                        - mission
                                         - conversation
                                         - run
                                     id:
@@ -49111,7 +49112,7 @@ paths:
             schema:
               type: object
               properties:
-                projectId:
+                missionId:
                   type: string
                   minLength: 1
                   maxLength: 64
@@ -49124,7 +49125,7 @@ paths:
                     - type: string
                       pattern: ^[1-9][0-9]*$
               required:
-                - projectId
+                - missionId
               additionalProperties: false
       responses:
         '200':
@@ -49904,8 +49905,8 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 128
-                projectId:
-                  description: Mission to scope the ranking to, as the report's filters.projectId.
+                missionId:
+                  description: Mission to scope the ranking to, as the report's filters.missionId.
                   type: string
                   minLength: 1
                   maxLength: 200
@@ -49987,7 +49988,7 @@ paths:
                               - view
                 - if:
                     required:
-                      - projectId
+                      - missionId
                   then:
                     allOf:
                       - properties:
@@ -50924,7 +50925,7 @@ paths:
             schema:
               type: object
               properties:
-                projectId:
+                missionId:
                   type: string
                   minLength: 1
                   maxLength: 512
@@ -50937,7 +50938,7 @@ paths:
                     - type: string
                       pattern: ^[1-9][0-9]*$
               required:
-                - projectId
+                - missionId
               additionalProperties: false
       responses:
         '200':
@@ -58543,7 +58544,7 @@ paths:
                 advertiserId:
                   description: 'The advertiser of a new advertiser record: the one the turn is for.'
                   type: string
-                projectId:
+                missionId:
                   description: 'The Mission of a new Mission record: the one the turn is for.'
                   type: string
                   minLength: 1
@@ -80947,7 +80948,7 @@ paths:
                             $ref: '#/components/schemas/save_mission_success_Replacement'
                           kind:
                             type: string
-                            const: project
+                            const: mission
                           object:
                             $ref: '#/components/schemas/save_mission_success_Object'
                           canvas:
@@ -82655,7 +82656,7 @@ paths:
                   type: array
                   items:
                     type: string
-                projectId:
+                missionId:
                   description: >-
                     The Mission it works for and posts in, required to propose except on a seat binding: that
                     advertiser’s, or an account-level Mission holding every named advertiser. Work across a whole
@@ -87426,7 +87427,7 @@ paths:
                   description: Work-item identifier from search or get. Required for every kind but plan_step.
                   type: string
                   minLength: 1
-                projectId:
+                missionId:
                   description: 'For plan_step: the Mission whose plan this changes.'
                   type: string
                   minLength: 1
@@ -87838,7 +87839,7 @@ paths:
                   then:
                     allOf:
                       - required:
-                          - projectId
+                          - missionId
                       - required:
                           - steps
                       - allOf:
@@ -87880,7 +87881,7 @@ paths:
                       - allOf:
                           - not:
                               required:
-                                - projectId
+                                - missionId
                           - not:
                               required:
                                 - steps
@@ -88255,7 +88256,7 @@ paths:
                         - release_update
                         - conversation
                         - buyer_agent
-                        - project
+                        - mission
                         - dimension
                         - session
                     sponsoredBuyerCustomerId:
@@ -88736,7 +88737,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -89012,7 +89013,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -89099,18 +89100,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -89716,8 +89717,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -90941,7 +90942,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -91217,7 +91218,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -91304,18 +91305,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -91923,8 +91924,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -92801,8 +92802,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -94024,7 +94025,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -94300,7 +94301,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -94387,18 +94388,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -95006,8 +95007,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -96219,7 +96220,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -96495,7 +96496,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -96582,18 +96583,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -98418,7 +98419,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -98688,7 +98689,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -98775,18 +98776,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -99392,8 +99393,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -100604,7 +100605,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -100880,7 +100881,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -100967,18 +100968,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -101586,8 +101587,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -102810,7 +102811,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -103080,7 +103081,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -103167,18 +103168,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -103786,8 +103787,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -104679,8 +104680,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -105577,8 +105578,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -106801,7 +106802,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -107077,7 +107078,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -107164,18 +107165,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -107781,8 +107782,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -108671,8 +108672,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -109534,8 +109535,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -110758,7 +110759,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -111034,7 +111035,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -111121,18 +111122,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -111738,8 +111739,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -112627,8 +112628,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -113851,7 +113852,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -114127,7 +114128,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -114214,18 +114215,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -114833,8 +114834,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -116055,7 +116056,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -116331,7 +116332,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -116418,18 +116419,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -117035,8 +117036,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -118256,7 +118257,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -118532,7 +118533,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -118619,18 +118620,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -119236,8 +119237,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -120457,7 +120458,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -120733,7 +120734,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -120820,18 +120821,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -121437,8 +121438,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -122659,7 +122660,7 @@ paths:
                             - advertiser
                             - project
                             - person
-                        projectId:
+                        missionId:
                           description: >-
                             For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
                             (a Mission id); for workspace_file, null means the account’s.
@@ -122935,7 +122936,7 @@ paths:
                         state:
                           description: >-
                             Lifecycle states to match. proposal: quoted, bound, expired, withdrawn. rfp and rfp_turn:
-                            open, released, closed. project: draft, active, paused, archived; archived implies
+                            open, released, closed. mission: draft, active, paused, archived; archived implies
                             includeArchived. prime_function: one of pending_approval, active, paused, disabled.
                           type: array
                           items:
@@ -123022,18 +123023,18 @@ paths:
                             - archived
                         includeArchived:
                           description: >-
-                            For kind session_event: also find archived Sessions. For kind project: also list archived
+                            For kind session_event: also find archived Sessions. For kind mission: also list archived
                             Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Missions (no advertiser), false only
+                            For kind mission: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
@@ -123639,8 +123640,8 @@ paths:
                     groupBy:
                       description: >-
                         Count the kind by one field instead of listing it: each value with its count, no rows. Needs
-                        kind; only project takes a cursor. limit caps values returned (at most 50). ask: askState,
-                        askType. creative, event_source, project: advertiserId, account-wide without
+                        kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState,
+                        askType. creative, event_source, mission: advertiserId, account-wide without
                         filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region
                         (channel and region counts overlap).
                       type: string
@@ -124412,7 +124413,7 @@ paths:
                               - $ref: '#/components/schemas/search_success_SearchPrimeFunctionPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchIntegrationPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchTargetingValuePageOutput'
-                              - $ref: '#/components/schemas/search_success_SearchProjectPageOutput'
+                              - $ref: '#/components/schemas/search_success_SearchMissionPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchAuditEventPageOutput'
                               - $ref: '#/components/schemas/search_success_SearchSessionPageOutput'
                           - type: object
@@ -124553,7 +124554,7 @@ paths:
                                     - $ref: '#/components/schemas/search_success_SearchPrimeFunctionPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchIntegrationPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchTargetingValuePageOutput'
-                                    - $ref: '#/components/schemas/search_success_SearchProjectPageOutput'
+                                    - $ref: '#/components/schemas/search_success_SearchMissionPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchAuditEventPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchSessionPageOutput'
                                     - $ref: '#/components/schemas/search_success_SearchAccountUnavailableOutput'
@@ -124611,7 +124612,7 @@ paths:
                                     - $ref: '#/components/schemas/search_success_SearchPrimeFunctionUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchIntegrationUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchTargetingValueUnavailableOutput'
-                                    - $ref: '#/components/schemas/search_success_SearchProjectUnavailableOutput'
+                                    - $ref: '#/components/schemas/search_success_SearchMissionUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchAuditEventUnavailableOutput'
                                     - $ref: '#/components/schemas/search_success_SearchSessionUnavailableOutput'
                             required:
@@ -126637,7 +126638,7 @@ paths:
                             $ref: '#/components/schemas/save_mission_success_Replacement'
                           kind:
                             type: string
-                            const: project
+                            const: mission
                           object:
                             $ref: '#/components/schemas/save_mission_success_Object'
                           canvas:
@@ -126938,7 +126939,7 @@ paths:
             schema:
               type: object
               properties:
-                projectId:
+                missionId:
                   type: string
                   minLength: 1
                   maxLength: 512
@@ -126951,7 +126952,7 @@ paths:
                     - type: string
                       pattern: ^[1-9][0-9]*$
               required:
-                - projectId
+                - missionId
               additionalProperties: false
       responses:
         '200':
@@ -142496,7 +142497,7 @@ components:
             - creative
             - creative_name
             - package
-            - project
+            - mission
             - seller
             - format
         sorted_by:
@@ -142548,7 +142549,7 @@ components:
                   type: string
                   enum:
                     - campaign
-                    - project
+                    - mission
               required:
                 - metric
                 - target
@@ -143679,10 +143680,10 @@ components:
               type: string
               minLength: 1
               maxLength: 200
-            projectId:
+            missionId:
               description: >-
                 Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission
-                (get kind 'project').
+                (get kind 'mission').
               type: string
               minLength: 1
               maxLength: 200
@@ -151732,7 +151733,7 @@ components:
           type:
             - string
             - 'null'
-        projectId:
+        missionId:
           type:
             - string
             - 'null'
@@ -151806,7 +151807,7 @@ components:
         - id
         - scope
         - advertiserId
-        - projectId
+        - missionId
         - campaignId
         - userId
         - recordType
@@ -176330,7 +176331,7 @@ components:
               items:
                 type: string
             - type: 'null'
-        projectId:
+        missionId:
           type:
             - string
             - 'null'
@@ -176538,7 +176539,7 @@ components:
         - accountId
         - advertiserId
         - advertiserIds
-        - projectId
+        - missionId
         - seat
         - workspaceFileId
         - workspaceRevision
@@ -181068,7 +181069,7 @@ components:
       properties:
         id:
           type: string
-        projectId:
+        missionId:
           type:
             - string
             - 'null'
@@ -181103,7 +181104,7 @@ components:
           type: string
       required:
         - id
-        - projectId
+        - missionId
         - path
         - advertiserIds
         - mediaType
@@ -184223,35 +184224,35 @@ components:
         - kind
       additionalProperties:
         $ref: '#/components/schemas/search_success_SearchTargetingValuePageOutputValue'
-    search_success_SearchProjectPageOutput:
+    search_success_SearchMissionPageOutput:
       type: object
       properties:
         total:
-          $ref: '#/components/schemas/search_success_SearchProjectPageOutputTotal'
+          $ref: '#/components/schemas/search_success_SearchMissionPageOutputTotal'
         totalLowerBound:
-          $ref: '#/components/schemas/search_success_SearchProjectPageOutputTotalLowerBound'
+          $ref: '#/components/schemas/search_success_SearchMissionPageOutputTotalLowerBound'
         returned:
-          $ref: '#/components/schemas/search_success_SearchProjectPageOutputReturned'
+          $ref: '#/components/schemas/search_success_SearchMissionPageOutputReturned'
         hasMore:
-          $ref: '#/components/schemas/search_success_SearchProjectPageOutputHasMore'
+          $ref: '#/components/schemas/search_success_SearchMissionPageOutputHasMore'
         truncated:
-          $ref: '#/components/schemas/search_success_SearchProjectPageOutputTruncated'
+          $ref: '#/components/schemas/search_success_SearchMissionPageOutputTruncated'
         nextCursor:
-          $ref: '#/components/schemas/search_success_SearchProjectPageOutputNextCursor'
+          $ref: '#/components/schemas/search_success_SearchMissionPageOutputNextCursor'
         results:
-          $ref: '#/components/schemas/search_success_SearchProjectPageOutputResults'
+          $ref: '#/components/schemas/search_success_SearchMissionPageOutputResults'
         outcome:
           type: string
-          const: page_project
+          const: page_mission
         kind:
           type: string
-          const: project
+          const: mission
       required:
         - results
         - outcome
         - kind
       additionalProperties:
-        $ref: '#/components/schemas/search_success_SearchProjectPageOutputValue'
+        $ref: '#/components/schemas/search_success_SearchMissionPageOutputValue'
     search_success_SearchAuditEventPageOutput:
       type: object
       properties:
@@ -185355,15 +185356,15 @@ components:
         - unavailable
         - message
       additionalProperties: {}
-    search_success_SearchProjectUnavailableOutput:
+    search_success_SearchMissionUnavailableOutput:
       type: object
       properties:
         outcome:
           type: string
-          const: unavailable_project
+          const: unavailable_mission
         kind:
           type: string
-          const: project
+          const: mission
         unavailable:
           type: string
         message:
@@ -191337,19 +191338,19 @@ components:
             additionalProperties: false
         additionalProperties: {}
     search_success_SearchTargetingValuePageOutputValue: {}
-    search_success_SearchProjectPageOutputTotal:
+    search_success_SearchMissionPageOutputTotal:
       type: number
-    search_success_SearchProjectPageOutputTotalLowerBound:
+    search_success_SearchMissionPageOutputTotalLowerBound:
       type: number
-    search_success_SearchProjectPageOutputReturned:
+    search_success_SearchMissionPageOutputReturned:
       type: number
-    search_success_SearchProjectPageOutputHasMore:
+    search_success_SearchMissionPageOutputHasMore:
       type: boolean
-    search_success_SearchProjectPageOutputTruncated:
+    search_success_SearchMissionPageOutputTruncated:
       type: boolean
-    search_success_SearchProjectPageOutputNextCursor:
+    search_success_SearchMissionPageOutputNextCursor:
       type: string
-    search_success_SearchProjectPageOutputResults:
+    search_success_SearchMissionPageOutputResults:
       type: array
       items:
         type: object
@@ -191443,7 +191444,7 @@ components:
               - requirements
             additionalProperties: false
         additionalProperties: {}
-    search_success_SearchProjectPageOutputValue: {}
+    search_success_SearchMissionPageOutputValue: {}
     search_success_SearchAuditEventPageOutputTotal:
       type: number
     search_success_SearchAuditEventPageOutputTotalLowerBound:
