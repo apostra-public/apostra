@@ -1423,13 +1423,13 @@ export class Apostra extends Transport {
   /** Dry-runs one tracker URL through exact raw input, canonical AdCP compilation, recipient translation, and deterministic synthetic substitution. Use it before preview or trafficking; unresolved required macros fail closed. Returns the data together with response headers and request ID. */
   testCreativeMacrosWithResponse(input: TestCreativeMacrosInput, options?: RequestOptions): Promise<ResponseDetails<TestCreativeMacrosResult>> { return this.requestDetailed("test_creative_macros", input, options) }
   /**
-   * Open the embedded Task for an advertiser. Returns accepted MIME types and exact byte limits by type. max_size_bytes is only the largest. Use fallback_url if the Task does not render. Uploading never creates or delivers a Creative.
+   * Open the embedded upload Task for an advertiser; returns accepted MIME types and byte limits by type. No Task? An MCP agent can call prepare_creative_asset_upload, PUT the bytes, then call finalize_creative_asset_upload. fallback_url is the web page for a person.
    *
    * @example
    * await client.uploadCreativeAsset(input, { idempotencyKey: 'stable-key' })
    */
   uploadCreativeAsset(input: UploadCreativeAssetInput, options: WriteRequestOptions): Promise<UploadCreativeAssetResult> { return this.request("upload_creative_asset", input, options) }
 
-  /** Open the embedded Task for an advertiser. Returns accepted MIME types and exact byte limits by type. max_size_bytes is only the largest. Use fallback_url if the Task does not render. Uploading never creates or delivers a Creative. Returns the data together with response headers and request ID. */
+  /** Open the embedded upload Task for an advertiser; returns accepted MIME types and byte limits by type. No Task? An MCP agent can call prepare_creative_asset_upload, PUT the bytes, then call finalize_creative_asset_upload. fallback_url is the web page for a person. Returns the data together with response headers and request ID. */
   uploadCreativeAssetWithResponse(input: UploadCreativeAssetInput, options: WriteRequestOptions): Promise<ResponseDetails<UploadCreativeAssetResult>> { return this.requestDetailed("upload_creative_asset", input, options) }
 }

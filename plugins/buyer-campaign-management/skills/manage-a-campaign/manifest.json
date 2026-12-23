@@ -2,7 +2,7 @@
   "schemaVersion": "3.0",
   "id": "manage-a-campaign",
   "name": "Manage a Campaign",
-  "version": "1.6.14",
+  "version": "1.6.15",
   "description": "Review delivery and safely update, launch, pause, or archive an existing buyer campaign.",
   "steward": {
     "owner": "bokelley"
@@ -57,6 +57,8 @@
       "save_creative_collection",
       "save_creative_session",
       "upload_creative_asset",
+      "prepare_creative_asset_upload",
+      "finalize_creative_asset_upload",
       "test_creative_macros",
       "save_ask",
       "open_creative_library",
@@ -85,6 +87,7 @@
       "scenarioAsset": "references/scenarios.json",
       "scenarioIds": [
         "html5-zip-upload-finished-before-attach",
+        "html5-zip-upload-with-no-browser",
         "draft-campaign-creative-review-reported",
         "creative-from-hosted-url",
         "pre-launch-check-before-confirm",
@@ -107,7 +110,7 @@
       "scenarioContract": "deterministic-v3-tool-v1"
     },
     "telemetry": {
-      "correlationSkillId": "manage-a-campaign@1.6.14",
+      "correlationSkillId": "manage-a-campaign@1.6.15",
       "outcomeSignals": [
         "workflow_terminal_state",
         "scenario_assertion_results",
