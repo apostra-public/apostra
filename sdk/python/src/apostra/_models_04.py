@@ -86,11 +86,11 @@ class SaveAgentRecordInput(TypedDict):
     isArchived: NotRequired[bool]
     '\n    true forgets the record (it is kept and can be restored); false restores it. Send alone with recordId and expectedRevision.\n    '
     scope: NotRequired[Literal["account", "advertiser", "project", "person"]]
-    '\n    Whose memory a new record joins: account, advertiser, Project, or the person the turn runs for.\n    '
+    '\n    Whose memory a new record joins: account, advertiser, Mission, or the person the turn runs for.\n    '
     advertiserId: NotRequired[str]
     '\n    The advertiser of a new advertiser record: the one the turn is for.\n    '
     projectId: NotRequired[str]
-    '\n    The Project of a new Project record: the one the turn is for.\n    '
+    '\n    The Mission of a new Mission record: the one the turn is for.\n    '
     campaignId: NotRequired[str]
     '\n    One of that advertiser’s campaigns a new advertiser record concerns.\n    '
     recordType: NotRequired[Literal["fact", "event", "instruction", "file"]]

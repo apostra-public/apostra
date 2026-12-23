@@ -2046,9 +2046,9 @@ class SaveMissionInputBoundsLimits(TypedDict):
     maxActionsPerDay: NotRequired[int]
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: NotRequired[float | None]
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    '\n    The Mission\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
     monthlyIuBudget: NotRequired[float | None]
-    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
+    '\n    The Mission\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 class SaveMissionInputBoundsLinesItemMatchContentCategoriesItem(TypedDict):
     taxonomy: str
@@ -2094,7 +2094,7 @@ class SaveMissionInputPlanStepsItemRepeat(TypedDict):
 
 class SaveMissionInputPlanStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]
-    '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
+    '\n    person: a person on the Mission. partner: the sellers. agent: the Prime.\n    '
 
 class SaveMissionInputPlanStepsItem(TypedDict):
     title: str
@@ -2114,7 +2114,7 @@ class SaveMissionInputPlanStepsItem(TypedDict):
 
 class SaveMissionInputSpaceKindDesk(TypedDict):
     kind: Literal["desk"]
-    '\n    The Project works a desk of one of Apostra\'s own accounts.\n    '
+    '\n    The Mission works a desk of one of Apostra\'s own accounts.\n    '
     key: str
     '\n    The desk\'s product-map key, such as commercial/france. Only in one of Apostra\'s own accounts, and set by a staff member\'s approval.\n    '
 
@@ -2126,11 +2126,11 @@ SaveMissionRequestAttachKind: TypeAlias = Literal["campaign", "media_buy", "rfp"
 
 class SaveMissionRequestAttach(TypedDict):
     kind: SaveMissionRequestAttachKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.\n    '
     id: SaveMissionRequestAttachId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     relation: Literal["subject", "request", "response", "evidence", "outcome"]
-    '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
+    '\n    How the Mission relates to it: subject, request, response, evidence or outcome.\n    '
 
 SaveMissionRequestAttachmentsItemId: TypeAlias = str
 
@@ -2138,11 +2138,11 @@ SaveMissionRequestAttachmentsItemKind: TypeAlias = Literal["campaign", "media_bu
 
 class SaveMissionRequestAttachmentsItem(TypedDict):
     kind: SaveMissionRequestAttachmentsItemKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.\n    '
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.\n    '
     id: SaveMissionRequestAttachmentsItemId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
     relation: Literal["subject", "request", "response", "evidence", "outcome"]
-    '\n    How the Project relates to it: subject, request, response, evidence or outcome.\n    '
+    '\n    How the Mission relates to it: subject, request, response, evidence or outcome.\n    '
 
 SaveMissionRequestBoundsChannelsAllowedItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -2252,33 +2252,33 @@ SaveMissionRequestSpaceId: TypeAlias = str
 
 class SaveMissionInputSpaceKindAdvertiser(TypedDict):
     kind: Literal["advertiser"]
-    '\n    The Project is for an advertiser.\n    '
+    '\n    The Mission is for an advertiser.\n    '
     id: SaveMissionRequestSpaceId
     '\n    The advertiser; the same as sending advertiserId.\n    '
 
 class SaveMissionInput(TypedDict):
     id: NotRequired[SaveMissionRequestId]
-    '\n    The Project to change. Omit it to create a Project.\n    '
+    '\n    The Mission to change. Omit it to create a Mission.\n    '
     clientRequestId: NotRequired[SaveMissionRequestClientRequestId]
-    '\n    Idempotency key for a create: repeating it returns the same Project and conversation.\n    '
+    '\n    Idempotency key for a create: repeating it returns the same Mission and conversation.\n    '
     name: NotRequired[str]
-    '\n    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".\n    '
+    '\n    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".\n    '
     objectives: NotRequired[str]
     '\n    What success is, in words, up to 2,000 characters (AdCP objectives).\n    '
     language: NotRequired[Literal["en", "de", "fr", "es", "pt", "it", "nl", "sv", "pl", "ja", "ko", "zh", "ar", "hi", "tr"] | None]
-    '\n    The language the Prime writes this Project in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.\n    '
+    '\n    The language the Prime writes this Mission in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.\n    '
     advertiserId: NotRequired[SaveMissionRequestAdvertiserId]
-    '\n    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.\n    '
+    '\n    The Mission belongs to this advertiser; omit for an account-level Mission. With an id: sets it once on an empty account-level Mission. Then fixed.\n    '
     space: NotRequired[SaveMissionInputSpaceKindAdvertiser | SaveMissionInputSpaceKindDesk]
-    '\n    Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra\'s own accounts, by a staff member\'s approval, and only a person changes it afterwards.\n    '
+    '\n    Create only: what the Mission is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra\'s own accounts, by a staff member\'s approval, and only a person changes it afterwards.\n    '
     parentProjectId: NotRequired[str | None]
-    '\n    The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.\n    '
+    '\n    The Mission this one is part of: another Mission of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.\n    '
     sessionId: NotRequired[SaveMissionRequestSessionId]
-    '\n    Create only: an existing active, shared chat of yours that becomes the Project\'s conversation, once. Omit it to make a new conversation.\n    '
+    '\n    Create only: an existing active, shared chat of yours that becomes the Mission\'s conversation, once. Omit it to make a new conversation.\n    '
     attachments: NotRequired[list[SaveMissionRequestAttachmentsItem]]
-    '\n    Create only: what the Project is about.\n    '
+    '\n    Create only: what the Mission is about.\n    '
     planSteps: NotRequired[list[SaveMissionInputPlanStepsItem]]
-    '\n    Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it to create a Project with no plan.\n    '
+    '\n    Create only: the agreed plan, saved with the Mission on the same approval, or none at all. Omit it to create a Mission with no plan.\n    '
     attach: NotRequired[SaveMissionRequestAttach]
     '\n    Edit only: attach one campaign, media buy, RFP, material, connection or seller exchange.\n    '
     detach: NotRequired[SaveMissionInputDetach]
@@ -2286,15 +2286,15 @@ class SaveMissionInput(TypedDict):
     bounds: NotRequired[SaveMissionInputBounds]
     '\n    The limits the lead may work inside. A revision that is not narrower in every field waits for an administrator to approve it on our site.\n    '
     expectedRevision: NotRequired[int]
-    '\n    Edit only, with bounds: the newest bounds revision from your last read of the Project, pendingBounds.revision when one waits, else bounds.revision. If the Project has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Project again and retry. Omit it to save without the check.\n    '
+    '\n    Edit only, with bounds: the newest bounds revision from your last read of the Mission, pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and retry. Omit it to save without the check.\n    '
     autonomyPaused: NotRequired[bool]
-    '\n    true stops this Project\'s lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.\n    '
+    '\n    true stops this Mission\'s lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.\n    '
     isArchived: NotRequired[bool]
-    '\n    Edit only: true archives the Project, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.\n    '
+    '\n    Edit only: true archives the Mission, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.\n    '
     follow: NotRequired[bool]
-    '\n    Edit only: true follows the Project, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Project. Send it alone with the id.\n    '
+    '\n    Edit only: true follows the Mission, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Mission. Send it alone with the id.\n    '
     canvas: NotRequired[SaveMissionInputCanvas]
-    '\n    Edit only: the Prime\'s canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.\n    '
+    '\n    Edit only: the Prime\'s canvas for this Mission, written only by the Mission lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.\n    '
     canvasDraft: NotRequired[SaveMissionInputCanvasDraft]
     '\n    Edit only: accept or decline the draft you previewed. Send it with the id, expectedVersion (the current version, which must be the draft\'s basedOnVersion) and optionally idempotencyKey.\n    '
     expectedVersion: NotRequired[int]
@@ -2405,7 +2405,7 @@ class SaveMissionSuccessMissionEstimate(TypedDict):
 
 class SaveMissionSuccessObjectAdvertiserValue(TypedDict):
     id: str
-    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    '\n    The advertiser id; equals the Mission\'s advertiserId.\n    '
     name: str | None
     '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
 
@@ -2841,9 +2841,9 @@ class SaveMissionSuccessObjectBoundsLimits(TypedDict):
     maxActionsPerDay: int
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    '\n    The Mission\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
     monthlyIuBudget: float | None
-    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
+    '\n    The Mission\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessObjectBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -2932,19 +2932,19 @@ class SaveMissionSuccessObjectBounds(TypedDict):
 
 class SaveMissionSuccessObjectCreatedByValue(TypedDict):
     id: str
-    '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
+    '\n    The person\'s user id; equals the Mission\'s createdByUserId.\n    '
     name: str | None
     '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
 
 class SaveMissionSuccessObjectIuUseValue(TypedDict):
     usedIus: float
-    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
+    '\n    IUs the Prime has caused to be charged for this Mission over its life.\n    '
     capIus: float | None
-    '\n    The Project\'s cap over its whole life in IUs, or null when it has none.\n    '
+    '\n    The Mission\'s cap over its whole life in IUs, or null when it has none.\n    '
     monthlyUsedIus: float
-    '\n    IUs the Prime has caused to be charged for this Project in the current billing cycle.\n    '
+    '\n    IUs the Prime has caused to be charged for this Mission in the current billing cycle.\n    '
     monthlyCapIus: float | None
-    '\n    The Project\'s cap in IUs for each billing cycle, or null when it has none.\n    '
+    '\n    The Mission\'s cap in IUs for each billing cycle, or null when it has none.\n    '
     cycleStart: str
     '\n    When the current billing cycle started, as an ISO timestamp.\n    '
     cycleEnd: str
@@ -3010,9 +3010,9 @@ class SaveMissionSuccessObjectPendingBoundsLimits(TypedDict):
     maxActionsPerDay: int
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    '\n    The Mission\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
     monthlyIuBudget: float | None
-    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
+    '\n    The Mission\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessObjectPendingBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -3129,7 +3129,7 @@ class SaveMissionSuccessObjectProgressGoalValue(TypedDict):
     pacingIndex: float | None
     '\n    Delivered divided by expectedByNow; null when it cannot be judged.\n    '
     paceVerdict: Literal["far_behind", "behind", "on_pace", "ahead"] | None
-    '\n    How the Project is pacing now, from the pacing index and the account\'s pacing bands.\n    '
+    '\n    How the Mission is pacing now, from the pacing index and the account\'s pacing bands.\n    '
     neededPerDay: float | None
     '\n    What is left divided by the days left, today included, in `unit`. Null once the flight has ended.\n    '
     lastSevenDayRate: float | None
@@ -3152,12 +3152,12 @@ class SaveMissionSuccessObjectProgress(TypedDict):
     goalWithheld: Literal["no_delivery_goal", "mixed_units", "buy_not_judgeable", "fx_rate_unavailable", "currency_unavailable", "unavailable"] | None
     '\n    Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.\n    '
     judge: None
-    '\n    The Project judge\'s verdict on the objective and each wave. Not built yet.\n    '
+    '\n    The Mission judge\'s verdict on the objective and each wave. Not built yet.\n    '
 
 class SaveMissionSuccessObjectSpaceKindAdvertiser(TypedDict):
     kind: Literal["advertiser"]
     id: str
-    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    '\n    The advertiser id; equals the Mission\'s advertiserId.\n    '
     name: str | None
     '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
 
@@ -3176,7 +3176,7 @@ class SaveMissionSuccessObjectSpendValue(TypedDict):
     total: float | None
     '\n    Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.\n    '
     currency: str
-    '\n    The budget currency of the Project\'s current bounds revision.\n    '
+    '\n    The budget currency of the Mission\'s current bounds revision.\n    '
     reason: Literal["fx_rate_unavailable", "currency_unavailable"] | None
     '\n    Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.\n    '
     dataThrough: SaveMissionSuccessObjectSpendDataThrough
@@ -3198,7 +3198,7 @@ class SaveMissionSuccessObjectUsedHereAudiences(TypedDict):
     items: list[SaveMissionSuccessObjectUsedHereAudiencesItemsItem]
     '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
     total: int
-    '\n    How many the Project uses.\n    '
+    '\n    How many the Mission uses.\n    '
 
 SaveMissionSuccessObjectUsedHereCatalogsItemsItemId: TypeAlias = str
 
@@ -3212,7 +3212,7 @@ class SaveMissionSuccessObjectUsedHereCatalogs(TypedDict):
     items: list[SaveMissionSuccessObjectUsedHereCatalogsItemsItem]
     '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
     total: int
-    '\n    How many the Project uses.\n    '
+    '\n    How many the Mission uses.\n    '
 
 SaveMissionSuccessObjectUsedHereCreativesItemsItemId: TypeAlias = str
 
@@ -3226,7 +3226,7 @@ class SaveMissionSuccessObjectUsedHereCreatives(TypedDict):
     items: list[SaveMissionSuccessObjectUsedHereCreativesItemsItem]
     '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
     total: int
-    '\n    How many the Project uses.\n    '
+    '\n    How many the Mission uses.\n    '
 
 class SaveMissionSuccessObjectUsedHere(TypedDict):
     creatives: SaveMissionSuccessObjectUsedHereCreatives
@@ -3275,7 +3275,7 @@ class SaveMissionSuccessObject(TypedDict):
 
 class SaveMissionSuccessProjectAdvertiserValue(TypedDict):
     id: str
-    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    '\n    The advertiser id; equals the Mission\'s advertiserId.\n    '
     name: str | None
     '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
 
@@ -3711,9 +3711,9 @@ class SaveMissionSuccessProjectBoundsLimits(TypedDict):
     maxActionsPerDay: int
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    '\n    The Mission\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
     monthlyIuBudget: float | None
-    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
+    '\n    The Mission\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -3802,19 +3802,19 @@ class SaveMissionSuccessProjectBounds(TypedDict):
 
 class SaveMissionSuccessProjectCreatedByValue(TypedDict):
     id: str
-    '\n    The person\'s user id; equals the Project\'s createdByUserId.\n    '
+    '\n    The person\'s user id; equals the Mission\'s createdByUserId.\n    '
     name: str | None
     '\n    The person\'s name, read-only. Null when no name is recorded for them.\n    '
 
 class SaveMissionSuccessProjectIuUseValue(TypedDict):
     usedIus: float
-    '\n    IUs the Prime has caused to be charged for this Project over its life.\n    '
+    '\n    IUs the Prime has caused to be charged for this Mission over its life.\n    '
     capIus: float | None
-    '\n    The Project\'s cap over its whole life in IUs, or null when it has none.\n    '
+    '\n    The Mission\'s cap over its whole life in IUs, or null when it has none.\n    '
     monthlyUsedIus: float
-    '\n    IUs the Prime has caused to be charged for this Project in the current billing cycle.\n    '
+    '\n    IUs the Prime has caused to be charged for this Mission in the current billing cycle.\n    '
     monthlyCapIus: float | None
-    '\n    The Project\'s cap in IUs for each billing cycle, or null when it has none.\n    '
+    '\n    The Mission\'s cap in IUs for each billing cycle, or null when it has none.\n    '
     cycleStart: str
     '\n    When the current billing cycle started, as an ISO timestamp.\n    '
     cycleEnd: str
@@ -3880,9 +3880,9 @@ class SaveMissionSuccessProjectPendingBoundsLimits(TypedDict):
     maxActionsPerDay: int
     '\n    Autonomous actions allowed per day.\n    '
     iuBudget: float | None
-    '\n    The Project\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
+    '\n    The Mission\'s cap in IUs, or null for the account\'s spending cap alone.\n    '
     monthlyIuBudget: float | None
-    '\n    The Project\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
+    '\n    The Mission\'s cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.\n    '
 
 SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem: TypeAlias = Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
 
@@ -3999,7 +3999,7 @@ class SaveMissionSuccessProjectProgressGoalValue(TypedDict):
     pacingIndex: float | None
     '\n    Delivered divided by expectedByNow; null when it cannot be judged.\n    '
     paceVerdict: Literal["far_behind", "behind", "on_pace", "ahead"] | None
-    '\n    How the Project is pacing now, from the pacing index and the account\'s pacing bands.\n    '
+    '\n    How the Mission is pacing now, from the pacing index and the account\'s pacing bands.\n    '
     neededPerDay: float | None
     '\n    What is left divided by the days left, today included, in `unit`. Null once the flight has ended.\n    '
     lastSevenDayRate: float | None
@@ -4022,12 +4022,12 @@ class SaveMissionSuccessProjectProgress(TypedDict):
     goalWithheld: Literal["no_delivery_goal", "mixed_units", "buy_not_judgeable", "fx_rate_unavailable", "currency_unavailable", "unavailable"] | None
     '\n    Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.\n    '
     judge: None
-    '\n    The Project judge\'s verdict on the objective and each wave. Not built yet.\n    '
+    '\n    The Mission judge\'s verdict on the objective and each wave. Not built yet.\n    '
 
 class SaveMissionSuccessProjectSpaceKindAdvertiser(TypedDict):
     kind: Literal["advertiser"]
     id: str
-    '\n    The advertiser id; equals the Project\'s advertiserId.\n    '
+    '\n    The advertiser id; equals the Mission\'s advertiserId.\n    '
     name: str | None
     '\n    The advertiser\'s name, read-only. Null when you cannot read the advertiser.\n    '
 
@@ -4046,7 +4046,7 @@ class SaveMissionSuccessProjectSpendValue(TypedDict):
     total: float | None
     '\n    Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.\n    '
     currency: str
-    '\n    The budget currency of the Project\'s current bounds revision.\n    '
+    '\n    The budget currency of the Mission\'s current bounds revision.\n    '
     reason: Literal["fx_rate_unavailable", "currency_unavailable"] | None
     '\n    Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.\n    '
     dataThrough: SaveMissionSuccessProjectSpendDataThrough
@@ -4068,7 +4068,7 @@ class SaveMissionSuccessProjectUsedHereAudiences(TypedDict):
     items: list[SaveMissionSuccessProjectUsedHereAudiencesItemsItem]
     '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
     total: int
-    '\n    How many the Project uses.\n    '
+    '\n    How many the Mission uses.\n    '
 
 SaveMissionSuccessProjectUsedHereCatalogsItemsItemId: TypeAlias = str
 
@@ -4082,7 +4082,7 @@ class SaveMissionSuccessProjectUsedHereCatalogs(TypedDict):
     items: list[SaveMissionSuccessProjectUsedHereCatalogsItemsItem]
     '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
     total: int
-    '\n    How many the Project uses.\n    '
+    '\n    How many the Mission uses.\n    '
 
 SaveMissionSuccessProjectUsedHereCreativesItemsItemId: TypeAlias = str
 
@@ -4096,7 +4096,7 @@ class SaveMissionSuccessProjectUsedHereCreatives(TypedDict):
     items: list[SaveMissionSuccessProjectUsedHereCreativesItemsItem]
     '\n    At most 50, the most recently changed first. Fewer than `total` means the list was cut.\n    '
     total: int
-    '\n    How many the Project uses.\n    '
+    '\n    How many the Mission uses.\n    '
 
 class SaveMissionSuccessProjectUsedHere(TypedDict):
     creatives: SaveMissionSuccessProjectUsedHereCreatives
@@ -4670,7 +4670,7 @@ class SavePrimeFunctionInput(TypedDict):
     state: NotRequired[Literal["paused", "active"]]
     '\n    paused stops it at once. active resumes it: a person’s pause at once, by an administrator; after five failed runs, once an administrator approves it on our site.\n    '
     workspaceFileId: NotRequired[str]
-    '\n    The workspace file (a .py file of at most 256 KB) the function runs: in its Project’s workspace, or the account’s when it has no Project. One over 5,000 lines fails Apostra’s review. Required to propose.\n    '
+    '\n    The workspace file (a .py file of at most 256 KB) the function runs: in its Mission’s workspace, or the account’s when it has no Mission. One over 5,000 lines fails Apostra’s review. Required to propose.\n    '
     workspaceRevision: NotRequired[int]
     '\n    The file revision it pins. A function never follows a newer revision. Required to propose.\n    '
     trigger: NotRequired[SavePrimeFunctionInputTriggerKindSchedule | SavePrimeFunctionInputTriggerKindEvent | SavePrimeFunctionInputTriggerKindWebhook]
@@ -4680,7 +4680,7 @@ class SavePrimeFunctionInput(TypedDict):
     advertiserIds: NotRequired[list[str]]
     '\n    An account-level function’s advertisers, 1 to 20. Or send advertiserId.\n    '
     projectId: NotRequired[str]
-    '\n    The Project (Mission) it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Project holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.\n    '
+    '\n    The Mission it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Mission holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.\n    '
     seat: NotRequired[str]
     '\n    Reserved for Apostra’s own account; always null on yours, and a proposal that sets it is refused.\n    '
     outputs: NotRequired[SavePrimeFunctionInputOutputs]
@@ -4906,7 +4906,7 @@ class SaveProjectInputPlanStepsItemRepeat(TypedDict):
 
 class SaveProjectInputPlanStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]
-    '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
+    '\n    person: a person on the Mission. partner: the sellers. agent: the Prime.\n    '
 
 class SaveProjectInputPlanStepsItem(TypedDict):
     title: str
@@ -4926,13 +4926,13 @@ class SaveProjectInputPlanStepsItem(TypedDict):
 
 class SaveProjectInputSpaceKindAdvertiser(TypedDict):
     kind: Literal["advertiser"]
-    '\n    The Project is for an advertiser.\n    '
+    '\n    The Mission is for an advertiser.\n    '
     id: SaveMissionRequestSpaceId
     '\n    The advertiser; the same as sending advertiserId.\n    '
 
 class SaveProjectInputSpaceKindDesk(TypedDict):
     kind: Literal["desk"]
-    '\n    The Project works a desk of one of Apostra\'s own accounts.\n    '
+    '\n    The Mission works a desk of one of Apostra\'s own accounts.\n    '
     key: str
     '\n    The desk\'s product-map key, such as commercial/france. Only in one of Apostra\'s own accounts, and set by a staff member\'s approval.\n    '
 

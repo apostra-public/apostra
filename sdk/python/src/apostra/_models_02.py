@@ -138,15 +138,15 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
 
 class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectLinkedProjectsItemsItem(TypedDict):
     id: str
-    '\n    The Project\'s id.\n    '
+    '\n    The Mission\'s id.\n    '
     name: str
-    '\n    The Project\'s name.\n    '
+    '\n    The Mission\'s name.\n    '
 
 class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectLinkedProjects(TypedDict):
     items: list[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectLinkedProjectsItemsItem]
-    '\n    At most 20 Projects you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Project whose campaigns merely use the object is not listed.\n    '
+    '\n    At most 20 Missions you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Mission whose campaigns merely use the object is not listed.\n    '
     total: int
-    '\n    How many Projects you can read link this object.\n    '
+    '\n    How many Missions you can read link this object.\n    '
 
 class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectOperationsStatusAvailableByDestinationItemCounts(TypedDict):
     pending: float
@@ -1455,7 +1455,7 @@ class GetStatusInputChangesScopesItem(TypedDict):
     scopeKind: Literal["project", "conversation", "run"]
     '\n    project, conversation or run. A conversation and its run are two scopes.\n    '
     id: str
-    '\n    A Project\'s id, or a Session\'s id for a conversation or run.\n    '
+    '\n    A Mission\'s id, or a Session\'s id for a conversation or run.\n    '
 
 class GetStatusInputChanges(TypedDict):
     scopes: list[GetStatusInputChangesScopesItem]
@@ -1477,15 +1477,15 @@ class GetStatusInput(TypedDict):
     sellersCursor: NotRequired[str]
     '\n    Buyer accounts only, with include setup: the setup.sellers.nextCursor of the previous page.\n    '
     changes: NotRequired[GetStatusInputChanges]
-    '\n    Follow what changed in up to 20 Projects, conversations or runs. Returns notices (kind and time, never content); read the thing with get.\n    '
+    '\n    Follow what changed in up to 20 Missions, conversations or runs. Returns notices (kind and time, never content); read the thing with get.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
 class GetStatusResultAccountAgentAutonomy(TypedDict):
     enabled: bool
-    '\n    Whether the account\'s agent may act on its own in at least one Project. When false, a person approves each action.\n    '
+    '\n    Whether the account\'s agent may act on its own in at least one Mission. When false, a person approves each action.\n    '
     paused: bool
-    '\n    Whether the account stop is on. It paused every active or draft Project; clearing it resumes none. Set it with save_account autonomyPaused.\n    '
+    '\n    Whether the account stop is on. It paused every active or draft Mission; clearing it resumes none. Set it with save_account autonomyPaused.\n    '
 
 class GetStatusResultAccount(TypedDict):
     accountId: float
@@ -1496,7 +1496,7 @@ class GetStatusResultAccount(TypedDict):
     mediaPartnerLimited: NotRequired[Literal[True]]
     '\n    Buyer accounts only: true when your Organization limits the media partners this account may use. Absent when it does not. The limit itself is on the account read.\n    '
     agentAutonomy: NotRequired[GetStatusResultAccountAgentAutonomy]
-    '\n    Buyer accounts only: whether the account\'s agent acts on its own in Projects, and whether its stop is on.\n    '
+    '\n    Buyer accounts only: whether the account\'s agent acts on its own in Missions, and whether its stop is on.\n    '
 
 class GetStatusResultAccountsResultsItem(TypedDict):
     accountId: float

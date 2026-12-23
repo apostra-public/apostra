@@ -663,14 +663,14 @@ export class Apostra extends Transport {
   /** Open the Campaigns Page: campaigns with status, flight, and budget; open one for its media buys and creatives. The Page self-fetches; do not list campaigns in prose. To set up an advertiser, use open_advertisers_page intent: "add" instead. A draft's go-live review is open_campaign_receipt. Returns the data together with response headers and request ID. */
   openCampaignsPageWithResponse(input: OpenCampaignsPageInput, options?: RequestOptions): Promise<ResponseDetails<OpenCampaignsPageResult>> { return this.requestDetailed("open_campaigns_page", input, options) }
   /**
-   * Open a Project's canvas. The page loads itself, so do not repeat what it shows.
+   * Open a Mission's canvas. The page loads itself, so do not repeat what it shows.
    *
    * @example
    * await client.openCanvasPage(input)
    */
   openCanvasPage(input: OpenCanvasPageInput, options?: RequestOptions): Promise<OpenCanvasPageResult> { return this.request("open_canvas_page", input, options) }
 
-  /** Open a Project's canvas. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID. */
+  /** Open a Mission's canvas. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID. */
   openCanvasPageWithResponse(input: OpenCanvasPageInput, options?: RequestOptions): Promise<ResponseDetails<OpenCanvasPageResult>> { return this.requestDetailed("open_canvas_page", input, options) }
   /**
    * Open the catalog file picker: the buyer picks one file in a connected Drive or SharePoint folder and saves it as a catalog's source. They pick in the Task, so do not ask for connection or file ids. catalogId replaces that catalog's source; omit it for a new catalog.
@@ -753,14 +753,14 @@ export class Apostra extends Transport {
   /** Open the buyer Media Partners Page. Optionally scope to an advertiser or seller; connectionAction "connect" opens that media partner at connection setup without mutating until the user confirms. Returns the data together with response headers and request ID. */
   openMediaPartnersPageWithResponse(input: OpenMediaPartnersPageInput, options?: RequestOptions): Promise<ResponseDetails<OpenMediaPartnersPageResult>> { return this.requestDetailed("open_media_partners_page", input, options) }
   /**
-   * Open a Project as a page. The page loads itself, so do not repeat what it shows.
+   * Open a Mission as a page. The page loads itself, so do not repeat what it shows.
    *
    * @example
    * await client.openMissionPage(input)
    */
   openMissionPage(input: OpenMissionPageInput, options?: RequestOptions): Promise<OpenMissionPageResult> { return this.request("open_mission_page", input, options) }
 
-  /** Open a Project as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID. */
+  /** Open a Mission as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID. */
   openMissionPageWithResponse(input: OpenMissionPageInput, options?: RequestOptions): Promise<ResponseDetails<OpenMissionPageResult>> { return this.requestDetailed("open_mission_page", input, options) }
   /**
    * Open a compatibility Page. Owners create or attach the Agent in source_diagnostics. External hosts may return text. Credentials and authority changes remain human ceremonies.
@@ -1253,14 +1253,14 @@ export class Apostra extends Transport {
   /** Deprecated compatibility tool ("listing" is the modern term). It writes only the legacy businessProfile and does not update the canonical buyer-visible listing. New clients must read with `get({ kind: "seller", include: ["listing"] })` and write with `save_seller`. Returns the data together with response headers and request ID. */
   saveMediaKitWithResponse(input: SaveMediaKitInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveMediaKitResult>> { return this.requestDetailed("save_media_kit", input, options) }
   /**
-   * Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
+   * Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount.
    *
    * @example
    * await client.saveMission(input, { idempotencyKey: 'stable-key' })
    */
   saveMission(input: SaveMissionInput, options: WriteRequestOptions): Promise<SaveMissionResult> { return this.request("save_mission", input, options) }
 
-  /** Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID. */
+  /** Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID. */
   saveMissionWithResponse(input: SaveMissionInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveMissionResult>> { return this.requestDetailed("save_mission", input, options) }
   /**
    * Create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices.
@@ -1343,14 +1343,14 @@ export class Apostra extends Transport {
   /** Save Seller identity, capabilities, buyer-visible listing (mediaKit is a deprecated alias), one Distribution change, an admission, the intake hold, demo, or use-case stances. Send useCases in its own save_seller call. Apostra eligibility and Market Maker entitlements are read-only here. Returns the data together with response headers and request ID. */
   saveSellerWithResponse(input: SaveSellerInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveSellerResult>> { return this.requestDetailed("save_seller", input, options) }
   /**
-   * Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer.
+   * Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer.
    *
    * @example
    * await client.saveSession(input, { idempotencyKey: 'stable-key' })
    */
   saveSession(input: SaveSessionInput, options: WriteRequestOptions): Promise<SaveSessionResult> { return this.request("save_session", input, options) }
 
-  /** Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID. */
+  /** Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID. */
   saveSessionWithResponse(input: SaveSessionInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveSessionResult>> { return this.requestDetailed("save_session", input, options) }
   /**
    * Create, replace, or archive a signal. draft.kind is managed (with sourceId) or catalog (without); managed writes need a complete draft; read before updates. dryRun checks a new managed draft and saves nothing.
@@ -1373,14 +1373,14 @@ export class Apostra extends Transport {
   /** Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not. Returns the data together with response headers and request ID. */
   saveWholesaleProductWithResponse(input: SaveWholesaleProductInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveWholesaleProductResult>> { return this.requestDetailed("save_wholesale_product", input, options) }
   /**
-   * Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence.
+   * Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence.
    *
    * @example
    * await client.saveWorkItem(input, { idempotencyKey: 'stable-key' })
    */
   saveWorkItem(input: SaveWorkItemInput, options: WriteRequestOptions): Promise<SaveWorkItemResult> { return this.request("save_work_item", input, options) }
 
-  /** Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence. Returns the data together with response headers and request ID. */
+  /** Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence. Returns the data together with response headers and request ID. */
   saveWorkItemWithResponse(input: SaveWorkItemInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveWorkItemResult>> { return this.requestDetailed("save_work_item", input, options) }
   /**
    * Restore, archive or unarchive a file the account’s agent keeps in a workspace (search or get with kind workspace_file reads them): id and expectedRevision with restoreRevision, or with isArchived. It never takes content.

@@ -1688,7 +1688,7 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     display_name: NotRequired[str]
     '\n    The name to show for the ad: its first headline, otherwise creative_name with the platform’s date, hash, file extension and size left off. Name the ad by this, with creative_name in brackets so a person can find it in the platform.\n    '
     label: NotRequired[str]
-    '\n    A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own. A package row: the buyer’s reference, else the platform’s name for the ad set, else its id.\n    '
+    '\n    A Mission, seller or format row: the group’s name; key is its Mission id, storefront id or format. Ads with none of these form a group of their own. A package row: the buyer’s reference, else the platform’s name for the ad set, else its id.\n    '
     creative_ids: list[str]
     '\n    Distinct ids, at most 20; creative_count is exact, so two storefronts that use one id count twice.\n    '
     creative_count: float
@@ -1700,7 +1700,7 @@ class GetDeliverySuccessCampaignCreativeRollupRow(TypedDict):
     placements: NotRequired[list[GetDeliverySuccessCampaignCreativeRollupRowPlacementsItem]]
     '\n    The placements the row\'s packages bought, as AdCP placement references (the union of each package\'s committed placement_selection, at most 20, read from the first 200 packages in id order when the creative ran in more). Absent when no package states a selection: the platform chose, or the buy was never read back. The creative itself carries no placement.\n    '
     daily_breakdown: NotRequired[list[GetDeliverySuccessCreativeDailyDelivery]]
-    '\n    On a rollup by creative or by exact ad name: the row for each day of the range that has stored delivery, oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm, cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the series as sent and works out nothing. Not set on a Project, seller or format row.\n    '
+    '\n    On a rollup by creative or by exact ad name: the row for each day of the range that has stored delivery, oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm, cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the series as sent and works out nothing. Not set on a Mission, seller or format row.\n    '
     ranked_value: NotRequired[float]
     '\n    The figure the row is ranked on when sort_by is roas, cost_per_acquisition, ctr or cost_per_click: the posterior mean of the metric for this ad, its own figure pulled toward the advertiser average by how much evidence it has. The row’s own figure stays beside it, in the metric’s own field.\n    '
     range: NotRequired[GetDeliverySuccessCampaignCreativeRollupRowRange]
@@ -1836,11 +1836,11 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -2246,7 +2246,7 @@ class GetStatusResult(TypedDict):
     creativeHistory: NotRequired[GetStatusResultCreativeHistory]
     '\n    Summary of the account\'s creative history; absent when the switch is off or there is none.\n    '
     primeFirstMessage: NotRequired[GetStatusResultPrimeFirstMessage]
-    '\n    The Prime\'s first message for this person\'s home, present only while the account has had no Project approved. The web app and the home widget draw it; its reply box starts a Prime conversation.\n    '
+    '\n    The Prime\'s first message for this person\'s home, present only while the account has had no Mission approved. The web app and the home widget draw it; its reply box starts a Prime conversation.\n    '
     brandIdentity: NotRequired[GetStatusResultBrandIdentity]
     '\n    The name, logo, square mark (`iconUrl`) and primary and secondary colours of the account\'s organisation, read from its verified domain\'s brand.json (`source` brand_json), or else the brand it stated in Brand Studio (`source` stated). Present only when it has a name; the mark only when the brand.json declares one for a favicon or app icon, or the brand record in Brand Studio holds one; the colours only when the file holds them as six-digit hex values. The Prime shows it.\n    '
     presence: NotRequired[list[GetStatusResultPresenceItem]]
@@ -3879,7 +3879,7 @@ class OpenCampaignsPageResult(TypedDict):
 
 class OpenCanvasPageInput(TypedDict):
     projectId: str
-    '\n    The Project.\n    '
+    '\n    The Mission.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -3989,7 +3989,7 @@ class OpenCreativeLibraryInput(TypedDict):
     creativeId: NotRequired[str]
     '\n    Exact Creative to focus. With no campaign, the ranking opens with it.\n    '
     projectId: NotRequired[str]
-    '\n    Project to scope the ranking to, as the report\'s filters.projectId.\n    '
+    '\n    Mission to scope the ranking to, as the report\'s filters.projectId.\n    '
     assetId: NotRequired[str]
     '\n    Exact advertiser-owned asset to open in the Creative Library review.\n    '
     sessionId: NotRequired[str]
@@ -4125,7 +4125,7 @@ OpenConnectionsPageResult: TypeAlias = OpenMediaPartnersPageResult
 
 class OpenMissionPageInput(TypedDict):
     projectId: str
-    '\n    The Project.\n    '
+    '\n    The Mission.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -5346,7 +5346,7 @@ class SaveAccountInput(TypedDict):
     requireSpendApproval: NotRequired[bool]
     '\n    With id of a buyer account: whether new spend waits for website approval. true saves; false needs reason and approval. Send it alone.\n    '
     autonomyPaused: NotRequired[bool]
-    '\n    With id of a buyer account: true stops every Project\'s lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Project. Send it alone, with only reason and dryRun.\n    '
+    '\n    With id of a buyer account: true stops every Mission\'s lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only reason and dryRun.\n    '
     pacingBands: NotRequired[SaveAccountInputPacingBandsValue | None]
     '\n    With id of a buyer account: the bands, in percent of the pacing index, that a buy\'s paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.\n    '
     mediaPartnerLimit: NotRequired[SaveAccountInputMediaPartnerLimitValue | None]
@@ -5402,7 +5402,7 @@ class SaveAccountResultActionPreview(TypedDict):
     operatingMode: NotRequired[Literal["LISTING_ONLY", "AGENTIC_MEDIA_COMPANY"] | None]
     consumesPaidWorkspace: NotRequired[bool]
     projectsPaused: NotRequired[int]
-    '\n    A stop preview: how many active or draft Projects it would pause.\n    '
+    '\n    A stop preview: how many active or draft Missions it would pause.\n    '
     blockerReason: NotRequired[str | None]
     campaignBlockers: NotRequired[int]
     mediaBuyBlockers: NotRequired[int]
@@ -5501,7 +5501,7 @@ class SaveAccountResultActionSaved(TypedDict):
     autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
     '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
     projectsPaused: NotRequired[SaveAccountSuccessProjectsPaused]
-    '\n    With autonomyPaused: true, how many active or draft Projects this call paused.\n    '
+    '\n    With autonomyPaused: true, how many active or draft Missions this call paused.\n    '
 
 class SaveAccountResultActionUnchanged(TypedDict):
     action: Literal["unchanged"]
@@ -5511,7 +5511,7 @@ class SaveAccountResultActionUnchanged(TypedDict):
     autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
     '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
     projectsPaused: NotRequired[SaveAccountSuccessProjectsPaused]
-    '\n    With autonomyPaused: true, how many active or draft Projects this call paused.\n    '
+    '\n    With autonomyPaused: true, how many active or draft Missions this call paused.\n    '
 
 SaveAccountResult: TypeAlias = SaveAccountResultActionSaved | SaveAccountResultActionUnchanged | SaveAccountResultActionPreview | SaveAccountSuccessAgentApprovalRequired
 
