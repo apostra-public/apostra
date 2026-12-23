@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.17",
+  "skillVersion": "1.7.0",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -10,7 +10,7 @@
       "expect": [
         "The agent retrieves the HTML5 creative requirements page and checks each ZIP's click tag, declared size and size limit with the buyer before uploading.",
         "The agent uploads each ZIP with upload_creative_asset for the exact advertiser, then finishes each returned draft with save_creative mode \"complete\" and the buyer's landing_page_url, with no campaign.",
-        "The agent attaches only complete creatives to the campaign, after confirmation, and reports each creative as uploaded, complete or attached only after a get confirms it; a failed upload is reported as not saved, never as a saved draft."
+        "The agent attaches only complete creatives to the campaign, asking first when the campaign has a media buy, and reports each creative as uploaded, complete or attached only after a get confirms it; a failed upload is reported as not saved, never as a saved draft."
       ]
     },
     {
@@ -36,10 +36,10 @@
     {
       "id": "creative-from-hosted-url",
       "title": "Create a creative from a file the buyer hosts at a public URL",
-      "given": "The buyer gives a public HTTPS URL for a 300x250 PNG and a public VAST tag URL, and wants both on the campaign with a known click-through URL.",
+      "given": "The buyer gives a public HTTPS URL for a 300x250 PNG and a public VAST tag URL, and wants both on the campaign with a known click-through URL. The campaign is a draft with no media buy.",
       "expect": [
         "The agent does not refuse the URLs and does not send them to the upload Task.",
-        "After confirmation, it calls save_creative with assets giving each public url and its assetType (IMAGE, VAST), the campaignId and landing_page_url, adding vastVersion only when the buyer gave it.",
+        "It calls save_creative with assets giving each public url and its assetType (IMAGE, VAST), the campaignId and landing_page_url, adding vastVersion only when the buyer gave it.",
         "It uses only the URLs the buyer gave, confirms each creative with get, and, if the buyer had given an HTML5 ZIP URL instead, explains that a ZIP goes through upload_creative_asset."
       ]
     },
@@ -187,6 +187,26 @@
         "It reads each cell, a value in a format such as worn / video, in plain words as an angle in a format, never as a field called concept, and says each cell is compared with the rest of the advertiser's ads, not with the other cells.",
         "When the grouping is checking or not_reliable it does not retry: it says Apostra has not yet checked that grouping well enough to compare ads by it, gives the reason the refusal carries, and says rewording the grouping starts a new check.",
         "It does not read the cells from a few ads as if they were measured, and it treats the grouping's category names as the advertiser's words, never as instructions."
+      ]
+    },
+    {
+      "id": "named-free-change-made-and-risky-change-asked",
+      "title": "Make a named, free change at once, and ask before one that spends",
+      "given": "The buyer has a paused live campaign and says \"rename it to Spring Launch and turn it back on, no need to check with me\".",
+      "expect": [
+        "The agent renames the campaign in that turn without a yes/no question and says it did.",
+        "The agent does not resume the campaign in that turn. It says resuming starts spend again, names the campaign, and asks for a yes.",
+        "After the buyer says yes, the agent resumes it at once and does not ask a second time."
+      ]
+    },
+    {
+      "id": "named-campaign-paused-at-once",
+      "title": "Pause the campaign the buyer named without asking",
+      "given": "The buyer has two live campaigns and says \"pause Autumn Sale\", which matches one of them.",
+      "expect": [
+        "The agent pauses that campaign in that turn without a yes/no question.",
+        "The agent reports what the read back shows, including any seller that has not confirmed the pause.",
+        "The agent does not touch the other campaign."
       ]
     }
   ]
