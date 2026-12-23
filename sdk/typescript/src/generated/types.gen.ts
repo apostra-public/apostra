@@ -31455,15 +31455,15 @@ export type SaveBuyerRfpData = {
          */
         expectedRevision?: number;
         /**
-         * Open this draft and send its brief to eligible sellers.
+         * open sends the brief to eligible sellers: on a draft by rfpId, or on a create, which saves and sends in one call. closed closes an RFP.
          */
         status?: 'open' | 'closed';
         /**
-         * Seller Account ids that narrow the accepted, eligible Media Partners asked.
+         * Only with status open: Seller Account ids that narrow the accepted, eligible Media Partners asked.
          */
         sellerIds?: Array<number>;
         /**
-         * Response window for the opened RFP.
+         * Only with status open: the response window.
          */
         window?: {
             /**
@@ -32355,6 +32355,7 @@ export type SaveBuyerRfpResponses = {
             action: SaveBuyerRfpSuccessSaveBuyerRfpAction;
             buyerRfp: SaveBuyerRfpSuccessBuyerRfp;
             replayed: boolean;
+            notSent?: SaveBuyerRfpSuccessSaveBuyerRfpNotSent;
         };
         error: null;
     };
@@ -32854,6 +32855,26 @@ export type SaveBuyerRfpSuccessProposalRequestSellerError = {
 };
 
 export type SaveBuyerRfpSuccessSaveBuyerRfpAction = 'created' | 'duplicated' | 'updated' | 'opened' | 'closed' | 'answered';
+
+export type SaveBuyerRfpSuccessSaveBuyerRfpNotSent = {
+    reason: {
+        code: string;
+        message: string;
+        field?: string;
+    };
+    next: {
+        tool: 'save_buyer_rfp';
+        arguments: {
+            rfpId: string;
+            expectedRevision: number;
+            status: 'open';
+            sellerIds?: Array<number>;
+            window?: {
+                responseDeadline: string;
+            };
+        };
+    };
+};
 
 export type SaveCampaignData = {
     body: unknown & {

@@ -62497,12 +62497,12 @@ paths:
       operationId: save_buyer_rfp
       summary: >-
         Create a draft RFP (the buyer’s ask: flight, budget range for proposals, channels, geo, targeting, all
-        optional), change a draft by rfpId, or copy an RFP into a new draft with duplicateFromRfpId. Each new RFP gets
-        its own plan. Open a draft with status open to ask the selected eligible sellers.
+        optional), change a draft by rfpId, or copy one with duplicateFromRfpId. Each new RFP gets its own plan. status
+        open asks eligible sellers: on a draft, or on a create to save and send in one call.
       description: >-
         Create a draft RFP (the buyer’s ask: flight, budget range for proposals, channels, geo, targeting, all
-        optional), change a draft by rfpId, or copy an RFP into a new draft with duplicateFromRfpId. Each new RFP gets
-        its own plan. Open a draft with status open to ask the selected eligible sellers.
+        optional), change a draft by rfpId, or copy one with duplicateFromRfpId. Each new RFP gets its own plan. status
+        open asks eligible sellers: on a draft, or on a create to save and send in one call.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -62543,13 +62543,15 @@ paths:
                   minimum: 1
                   maximum: 9007199254740991
                 status:
-                  description: Open this draft and send its brief to eligible sellers.
+                  description: >-
+                    open sends the brief to eligible sellers: on a draft by rfpId, or on a create, which saves and sends
+                    in one call. closed closes an RFP.
                   type: string
                   enum:
                     - open
                     - closed
                 sellerIds:
-                  description: Seller Account ids that narrow the accepted, eligible Media Partners asked.
+                  description: 'Only with status open: Seller Account ids that narrow the accepted, eligible Media Partners asked.'
                   minItems: 1
                   maxItems: 10
                   type: array
@@ -62558,7 +62560,7 @@ paths:
                     exclusiveMinimum: 0
                     maximum: 9007199254740991
                 window:
-                  description: Response window for the opened RFP.
+                  description: 'Only with status open: the response window.'
                   type: object
                   properties:
                     responseDeadline:
@@ -63075,6 +63077,8 @@ paths:
                         $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfp'
                       replayed:
                         type: boolean
+                      notSent:
+                        $ref: '#/components/schemas/save_buyer_rfp_success_SaveBuyerRfpNotSent'
                     required:
                       - action
                       - buyerRfp
@@ -156782,6 +156786,67 @@ components:
         - notSent
         - declined
         - notAsked
+      additionalProperties: false
+    save_buyer_rfp_success_SaveBuyerRfpNotSent:
+      type: object
+      properties:
+        reason:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            field:
+              type: string
+          required:
+            - code
+            - message
+          additionalProperties: false
+        next:
+          type: object
+          properties:
+            tool:
+              type: string
+              const: save_buyer_rfp
+            arguments:
+              type: object
+              properties:
+                rfpId:
+                  type: string
+                expectedRevision:
+                  type: integer
+                  minimum: -9007199254740991
+                  maximum: 9007199254740991
+                status:
+                  type: string
+                  const: open
+                sellerIds:
+                  type: array
+                  items:
+                    type: integer
+                    minimum: -9007199254740991
+                    maximum: 9007199254740991
+                window:
+                  type: object
+                  properties:
+                    responseDeadline:
+                      type: string
+                  required:
+                    - responseDeadline
+                  additionalProperties: false
+              required:
+                - rfpId
+                - expectedRevision
+                - status
+              additionalProperties: false
+          required:
+            - tool
+            - arguments
+          additionalProperties: false
+      required:
+        - reason
+        - next
       additionalProperties: false
     save_buyer_rfp_success_BuyerRfpSellersItemSellerAccountId:
       type: integer
