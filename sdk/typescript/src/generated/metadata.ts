@@ -564,7 +564,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Open a Project's canvas. The page loads itself, so do not repeat what it shows."
+    "summary": "Open a Mission's canvas. The page loads itself, so do not repeat what it shows."
   },
   "open_catalog_file_picker": {
     "path": "/tools/open_catalog_file_picker",
@@ -735,7 +735,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+    "summary": "Open a Mission as a page. The page loads itself, so do not repeat what it shows."
   },
   "open_page": {
     "path": "/tools/open_page",
@@ -1693,7 +1693,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+    "summary": "Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
   },
   "save_notification_config": {
     "path": "/tools/save_notification_config",
@@ -1866,7 +1866,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
+    "summary": "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
   },
   "save_signal": {
     "path": "/tools/save_signal",
@@ -1923,7 +1923,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence."
+    "summary": "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence."
   },
   "save_workspace_file": {
     "path": "/tools/save_workspace_file",

@@ -23,7 +23,7 @@ class SearchResultObjectsWithGroupByAndGroupsAndTotalGroupsItem(TypedDict):
     value: str | None
     count: float
     needsYou: NotRequired[float]
-    '\n    Projects only, with filter.sort attention: how many of the group Projects have something waiting on a person.\n    '
+    '\n    Missions only, with filter.sort attention: how many of the group Missions have something waiting on a person.\n    '
 
 class SearchResultObjectsWithGroupByAndGroupsAndTotal(TypedDict):
     kind: str
@@ -33,7 +33,7 @@ class SearchResultObjectsWithGroupByAndGroupsAndTotal(TypedDict):
     truncated: bool
     otherCount: NotRequired[float]
     nextCursor: NotRequired[str]
-    '\n    Projects only, when more groups remain: send it as cursor with the same search for the next groups.\n    '
+    '\n    Missions only, when more groups remain: send it as cursor with the same search for the next groups.\n    '
     overlapping: NotRequired[bool]
     '\n    Present and true only for a field an object can have several values of (seller channel and region): the counts overlap and add up to more than total.\n    '
 

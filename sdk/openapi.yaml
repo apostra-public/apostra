@@ -2099,7 +2099,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -2113,7 +2113,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -2124,7 +2124,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -3819,7 +3819,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -3833,7 +3833,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -3844,7 +3844,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -5410,7 +5410,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -5424,7 +5424,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -5435,7 +5435,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -6986,7 +6986,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -7000,7 +7000,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -7011,7 +7011,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -8563,7 +8563,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -8577,7 +8577,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -8588,7 +8588,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -10147,7 +10147,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -10161,7 +10161,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -10172,7 +10172,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -11730,7 +11730,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -11744,7 +11744,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -11755,7 +11755,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -13185,7 +13185,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -13199,7 +13199,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -13210,7 +13210,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -14764,7 +14764,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -14778,7 +14778,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -14789,7 +14789,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -16341,7 +16341,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -16355,7 +16355,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -16366,7 +16366,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -17799,7 +17799,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -17813,7 +17813,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -17824,7 +17824,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -19257,7 +19257,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -19271,7 +19271,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -19282,7 +19282,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -20834,7 +20834,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -20848,7 +20848,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -20859,7 +20859,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -22411,7 +22411,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -22425,7 +22425,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -22436,7 +22436,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -23993,7 +23993,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -24007,7 +24007,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -24018,7 +24018,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -25575,7 +25575,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -25589,7 +25589,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -25600,7 +25600,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -27157,7 +27157,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -27171,7 +27171,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -27182,7 +27182,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -28739,7 +28739,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -28753,7 +28753,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -28764,7 +28764,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -30322,7 +30322,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -30336,7 +30336,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -30347,7 +30347,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -31780,7 +31780,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -31794,7 +31794,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -31805,7 +31805,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -33238,7 +33238,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -33252,7 +33252,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -33263,7 +33263,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -34696,7 +34696,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -34710,7 +34710,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -34721,7 +34721,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -36278,7 +36278,7 @@ paths:
                       minimum: 1
                       maximum: 100
                     threadStates:
-                      description: 'For a Project conversation: keep only thread starts in these states.'
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
                       minItems: 1
                       maxItems: 32
                       type: array
@@ -36292,7 +36292,7 @@ paths:
                           - fixed
                           - no_action_needed
                     threadGroups:
-                      description: 'For a Project conversation: keep only thread starts in these groups (a thread shows its group).'
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
                       minItems: 1
                       maxItems: 16
                       type: array
@@ -36303,7 +36303,7 @@ paths:
                           - working
                           - done
                     openThreads:
-                      description: 'For a Project conversation: keep only open threads.'
+                      description: 'For a Mission conversation: keep only open threads.'
                       type: boolean
                       const: true
                     eventKinds:
@@ -39760,23 +39760,23 @@ paths:
                                           type: string
                                           minLength: 1
                                           maxLength: 512
-                                          description: The Project's id.
+                                          description: The Mission's id.
                                         name:
                                           type: string
-                                          description: The Project's name.
+                                          description: The Mission's name.
                                       required:
                                         - id
                                         - name
                                       additionalProperties: false
                                     description: >-
-                                      At most 20 Projects you can read that link this object, the most recently linked
-                                      first. Fewer than `total` means the list was cut. Only explicit links: a Project
+                                      At most 20 Missions you can read that link this object, the most recently linked
+                                      first. Fewer than `total` means the list was cut. Only explicit links: a Mission
                                       whose campaigns merely use the object is not listed.
                                   total:
                                     type: integer
                                     minimum: 0
                                     maximum: 9007199254740991
-                                    description: How many Projects you can read link this object.
+                                    description: How many Missions you can read link this object.
                                 required:
                                   - items
                                   - total
@@ -41098,7 +41098,7 @@ paths:
                     projectId:
                       description: >-
                         Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one
-                        Project (get kind 'project').
+                        Mission (get kind 'project').
                       type: string
                       minLength: 1
                       maxLength: 200
@@ -41163,7 +41163,7 @@ paths:
                   maxLength: 200
                 rollup:
                   description: >-
-                    campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Project,
+                    campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Mission,
                     seller or creative format, across all buys (answer.rollup).
                   type: string
                   enum:
@@ -44852,7 +44852,7 @@ paths:
                   maxLength: 512
                 changes:
                   description: >-
-                    Follow what changed in up to 20 Projects, conversations or runs. Returns notices (kind and time,
+                    Follow what changed in up to 20 Missions, conversations or runs. Returns notices (kind and time,
                     never content); read the thing with get.
                   type: object
                   properties:
@@ -44874,7 +44874,7 @@ paths:
                             type: string
                             minLength: 1
                             maxLength: 128
-                            description: A Project's id, or a Session's id for a conversation or run.
+                            description: A Mission's id, or a Session's id for a conversation or run.
                         required:
                           - scopeKind
                           - id
@@ -44949,19 +44949,19 @@ paths:
                             const: true
                           agentAutonomy:
                             description: >-
-                              Buyer accounts only: whether the account's agent acts on its own in Projects, and whether
+                              Buyer accounts only: whether the account's agent acts on its own in Missions, and whether
                               its stop is on.
                             type: object
                             properties:
                               enabled:
                                 type: boolean
                                 description: >-
-                                  Whether the account's agent may act on its own in at least one Project. When false, a
+                                  Whether the account's agent may act on its own in at least one Mission. When false, a
                                   person approves each action.
                               paused:
                                 type: boolean
                                 description: >-
-                                  Whether the account stop is on. It paused every active or draft Project; clearing it
+                                  Whether the account stop is on. It paused every active or draft Mission; clearing it
                                   resumes none. Set it with save_account autonomyPaused.
                             required:
                               - enabled
@@ -45483,7 +45483,7 @@ paths:
                       primeFirstMessage:
                         description: >-
                           The Prime's first message for this person's home, present only while the account has had no
-                          Project approved. The web app and the home widget draw it; its reply box starts a Prime
+                          Mission approved. The web app and the home widget draw it; its reply box starts a Prime
                           conversation.
                         type: object
                         properties:
@@ -49083,8 +49083,8 @@ paths:
   /tools/open_canvas_page:
     post:
       operationId: open_canvas_page
-      summary: Open a Project's canvas. The page loads itself, so do not repeat what it shows.
-      description: Open a Project's canvas. The page loads itself, so do not repeat what it shows.
+      summary: Open a Mission's canvas. The page loads itself, so do not repeat what it shows.
+      description: Open a Mission's canvas. The page loads itself, so do not repeat what it shows.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -49111,7 +49111,7 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 64
-                  description: The Project.
+                  description: The Mission.
                 accountId:
                   description: Apostra accountId this call runs in, from get_status.
                   anyOf:
@@ -49901,7 +49901,7 @@ paths:
                   minLength: 1
                   maxLength: 128
                 projectId:
-                  description: Project to scope the ranking to, as the report's filters.projectId.
+                  description: Mission to scope the ranking to, as the report's filters.projectId.
                   type: string
                   minLength: 1
                   maxLength: 200
@@ -50892,8 +50892,8 @@ paths:
   /tools/open_mission_page:
     post:
       operationId: open_mission_page
-      summary: Open a Project as a page. The page loads itself, so do not repeat what it shows.
-      description: Open a Project as a page. The page loads itself, so do not repeat what it shows.
+      summary: Open a Mission as a page. The page loads itself, so do not repeat what it shows.
+      description: Open a Mission as a page. The page loads itself, so do not repeat what it shows.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -50920,7 +50920,7 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 512
-                  description: The Project.
+                  description: The Mission.
                 accountId:
                   description: Apostra accountId this call runs in, from get_status.
                   anyOf:
@@ -55047,8 +55047,8 @@ paths:
                   type: boolean
                 autonomyPaused:
                   description: >-
-                    With id of a buyer account: true stops every Project's lead at once, for anyone with write. false
-                    clears the account stop, for an administrator; it resumes no Project. Send it alone, with only
+                    With id of a buyer account: true stops every Mission's lead at once, for anyone with write. false
+                    clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only
                     reason and dryRun.
                   type: boolean
                 pacingBands:
@@ -55202,7 +55202,7 @@ paths:
                             description: 'With autonomyPaused: whether the account stop is on after this call.'
                             $ref: '#/components/schemas/save_account_success_AutonomyPaused'
                           projectsPaused:
-                            description: 'With autonomyPaused: true, how many active or draft Projects this call paused.'
+                            description: 'With autonomyPaused: true, how many active or draft Missions this call paused.'
                             $ref: '#/components/schemas/save_account_success_ProjectsPaused'
                         required:
                           - action
@@ -55227,7 +55227,7 @@ paths:
                             description: 'With autonomyPaused: whether the account stop is on after this call.'
                             $ref: '#/components/schemas/save_account_success_AutonomyPaused'
                           projectsPaused:
-                            description: 'With autonomyPaused: true, how many active or draft Projects this call paused.'
+                            description: 'With autonomyPaused: true, how many active or draft Missions this call paused.'
                             $ref: '#/components/schemas/save_account_success_ProjectsPaused'
                         required:
                           - action
@@ -55292,7 +55292,7 @@ paths:
                           consumesPaidWorkspace:
                             type: boolean
                           projectsPaused:
-                            description: 'A stop preview: how many active or draft Projects it would pause.'
+                            description: 'A stop preview: how many active or draft Missions it would pause.'
                             type: integer
                             minimum: 0
                             maximum: 9007199254740991
@@ -58525,7 +58525,7 @@ paths:
                     recordId and expectedRevision.
                   type: boolean
                 scope:
-                  description: 'Whose memory a new record joins: account, advertiser, Project, or the person the turn runs for.'
+                  description: 'Whose memory a new record joins: account, advertiser, Mission, or the person the turn runs for.'
                   type: string
                   enum:
                     - account
@@ -58536,7 +58536,7 @@ paths:
                   description: 'The advertiser of a new advertiser record: the one the turn is for.'
                   type: string
                 projectId:
-                  description: 'The Project of a new Project record: the one the turn is for.'
+                  description: 'The Mission of a new Mission record: the one the turn is for.'
                   type: string
                   minLength: 1
                   maxLength: 64
@@ -79798,11 +79798,11 @@ paths:
     post:
       operationId: save_mission
       summary: >-
-        Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details,
+        Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details,
         attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider
         bounds return approval_required. reallocation_threshold is a currency amount.
       description: >-
-        Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details,
+        Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details,
         attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider
         bounds return approval_required. reallocation_threshold is a currency amount.
       security:
@@ -79837,17 +79837,17 @@ paths:
               type: object
               properties:
                 id:
-                  description: The Project to change. Omit it to create a Project.
+                  description: The Mission to change. Omit it to create a Mission.
                   $ref: '#/components/schemas/save_mission_request_Id'
                   type: string
                 clientRequestId:
-                  description: 'Idempotency key for a create: repeating it returns the same Project and conversation.'
+                  description: 'Idempotency key for a create: repeating it returns the same Mission and conversation.'
                   $ref: '#/components/schemas/save_mission_request_ClientRequestId'
                   type: string
                 name:
                   description: >-
                     Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what
-                    the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+                    the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
                   type: string
                   minLength: 1
                   maxLength: 200
@@ -79857,7 +79857,7 @@ paths:
                   maxLength: 2000
                 language:
                   description: >-
-                    The language the Prime writes this Project in, not a targeting language. On a create it names the
+                    The language the Prime writes this Mission in, not a targeting language. On a create it names the
                     language; with an id it switches it, for text written from then on, and never rewrites what is
                     saved. null clears it. Omit it on a create to take the language of the person who starts it.
                   anyOf:
@@ -79881,13 +79881,13 @@ paths:
                     - type: 'null'
                 advertiserId:
                   description: >-
-                    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once
-                    on an empty account-level Project. Then fixed.
+                    The Mission belongs to this advertiser; omit for an account-level Mission. With an id: sets it once
+                    on an empty account-level Mission. Then fixed.
                   $ref: '#/components/schemas/save_mission_request_AdvertiserId'
                   type: string
                 space:
                   description: >-
-                    Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as
+                    Create only: what the Mission is for, an advertiser ({kind: "advertiser", id}, the same as
                     advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of
                     Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
                   oneOf:
@@ -79896,7 +79896,7 @@ paths:
                         kind:
                           type: string
                           const: advertiser
-                          description: The Project is for an advertiser.
+                          description: The Mission is for an advertiser.
                         id:
                           description: The advertiser; the same as sending advertiserId.
                           $ref: '#/components/schemas/save_mission_request_SpaceId'
@@ -79909,7 +79909,7 @@ paths:
                         kind:
                           type: string
                           const: desk
-                          description: The Project works a desk of one of Apostra's own accounts.
+                          description: The Mission works a desk of one of Apostra's own accounts.
                         key:
                           type: string
                           minLength: 1
@@ -79923,7 +79923,7 @@ paths:
                       additionalProperties: false
                 parentProjectId:
                   description: >-
-                    The Project this one is part of: another Project of the same organisation that you can read, and not
+                    The Mission this one is part of: another Mission of the same organisation that you can read, and not
                     itself or one of its own parts. null clears it. With an id, send it alone.
                   anyOf:
                     - type: string
@@ -79931,20 +79931,20 @@ paths:
                     - type: 'null'
                 sessionId:
                   description: >-
-                    Create only: an existing active, shared chat of yours that becomes the Project's conversation, once.
+                    Create only: an existing active, shared chat of yours that becomes the Mission's conversation, once.
                     Omit it to make a new conversation.
                   $ref: '#/components/schemas/save_mission_request_SessionId'
                   type: string
                 attachments:
-                  description: 'Create only: what the Project is about.'
+                  description: 'Create only: what the Mission is about.'
                   maxItems: 100
                   type: array
                   items:
                     $ref: '#/components/schemas/save_mission_request_AttachmentsItem'
                 planSteps:
                   description: >-
-                    Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it
-                    to create a Project with no plan.
+                    Create only: the agreed plan, saved with the Mission on the same approval, or none at all. Omit it
+                    to create a Mission with no plan.
                   minItems: 1
                   maxItems: 100
                   type: array
@@ -79966,7 +79966,7 @@ paths:
                               - person
                               - partner
                               - agent
-                            description: 'person: a person on the Project. partner: the sellers. agent: the Prime.'
+                            description: 'person: a person on the Mission. partner: the sellers. agent: the Prime.'
                         required:
                           - party
                         additionalProperties: false
@@ -80232,7 +80232,7 @@ paths:
                           maximum: 50
                         iuBudget:
                           default: null
-                          description: The Project's cap in IUs, or null for the account's spending cap alone.
+                          description: The Mission's cap in IUs, or null for the account's spending cap alone.
                           anyOf:
                             - type: number
                               exclusiveMinimum: 0
@@ -80240,7 +80240,7 @@ paths:
                         monthlyIuBudget:
                           default: null
                           description: >-
-                            The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over
+                            The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over
                             its whole life. Null for no monthly limit.
                           anyOf:
                             - type: number
@@ -80404,34 +80404,34 @@ paths:
                   additionalProperties: false
                 expectedRevision:
                   description: >-
-                    Edit only, with bounds: the newest bounds revision from your last read of the Project,
-                    pendingBounds.revision when one waits, else bounds.revision. If the Project has moved to another
-                    revision since, the save is refused with CONFLICT and nothing changes; read the Project again and
+                    Edit only, with bounds: the newest bounds revision from your last read of the Mission,
+                    pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another
+                    revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and
                     retry. Omit it to save without the check.
                   type: integer
                   minimum: 1
                   maximum: 9007199254740991
                 autonomyPaused:
                   description: >-
-                    true stops this Project's lead at once. false resumes it, for an administrator signed in as
+                    true stops this Mission's lead at once. false resumes it, for an administrator signed in as
                     themselves; the administrator who approved the bounds resumes at once, another needs approval. Send
                     it with the id and only reason, idempotencyKey and dryRun.
                   type: boolean
                 isArchived:
                   description: >-
-                    Edit only: true archives the Project, which stops its lead and makes it and its conversation
+                    Edit only: true archives the Mission, which stops its lead and makes it and its conversation
                     read-only; false restores it, and it then needs its limits approved again. Send it alone with the
                     id.
                   type: boolean
                 follow:
                   description: >-
-                    Edit only: true follows the Project, so you get its updates without being in it; false stops
-                    following. Following gives no decision and no write. Refused when you are already in the Project.
+                    Edit only: true follows the Mission, so you get its updates without being in it; false stops
+                    following. Following gives no decision and no write. Refused when you are already in the Mission.
                     Send it alone with the id.
                   type: boolean
                 canvas:
                   description: >-
-                    Edit only: the Prime's canvas for this Project, written only by the Project lead in a turn a person
+                    Edit only: the Prime's canvas for this Mission, written only by the Mission lead in a turn a person
                     started. A scheduled or event turn saves a draft (reason required) that a person previews and
                     accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
                   type: object
@@ -82241,8 +82241,8 @@ paths:
                     - active
                 workspaceFileId:
                   description: >-
-                    The workspace file (a .py file of at most 256 KB) the function runs: in its Project’s workspace, or
-                    the account’s when it has no Project. One over 5,000 lines fails Apostra’s review. Required to
+                    The workspace file (a .py file of at most 256 KB) the function runs: in its Mission’s workspace, or
+                    the account’s when it has no Mission. One over 5,000 lines fails Apostra’s review. Required to
                     propose.
                   type: string
                   pattern: ^wsf_[0-9a-f]{24}$
@@ -82372,8 +82372,8 @@ paths:
                     type: string
                 projectId:
                   description: >-
-                    The Project (Mission) it works for and posts in, required to propose except on a seat binding: that
-                    advertiser’s, or an account-level Project holding every named advertiser. Work across a whole
+                    The Mission it works for and posts in, required to propose except on a seat binding: that
+                    advertiser’s, or an account-level Mission holding every named advertiser. Work across a whole
                     advertiser goes in a standing Mission for it.
                   type: string
                   minLength: 1
@@ -85487,11 +85487,11 @@ paths:
       operationId: save_session
       summary: >-
         Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop),
-        clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session:
+        clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session:
         private note (action record_note, note, clientRequestId). Never messages a customer.
       description: >-
         Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop),
-        clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session:
+        clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session:
         private note (action record_note, note, clientRequestId). Never messages a customer.
       security:
         - apiKeyAuth: []
@@ -85606,7 +85606,7 @@ paths:
                     - runId
                   additionalProperties: false
                 report:
-                  description: Report your own harness run to a Project. Needs clientRequestId, no other change.
+                  description: Report your own harness run to a Mission. Needs clientRequestId, no other change.
                   type: object
                   properties:
                     runId:
@@ -87099,11 +87099,11 @@ paths:
       summary: >-
         Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM
         order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a
-        Project plan. Repeats preserve evidence.
+        Mission plan. Repeats preserve evidence.
       description: >-
         Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM
         order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a
-        Project plan. Repeats preserve evidence.
+        Mission plan. Repeats preserve evidence.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -87142,7 +87142,7 @@ paths:
                   type: string
                   minLength: 1
                 projectId:
-                  description: 'For plan_step: the Project whose plan this changes.'
+                  description: 'For plan_step: the Mission whose plan this changes.'
                   type: string
                   minLength: 1
                   maxLength: 64
@@ -87154,7 +87154,7 @@ paths:
                 steps:
                   description: >-
                     For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a
-                    Project.
+                    Mission.
                   minItems: 1
                   maxItems: 12
                   type: array
@@ -87180,7 +87180,7 @@ paths:
                               - person
                               - partner
                               - agent
-                            description: 'person: a person on the Project. partner: the sellers. agent: the Prime.'
+                            description: 'person: a person on the Mission. partner: the sellers. agent: the Prime.'
                         required:
                           - party
                         additionalProperties: false
@@ -87233,7 +87233,7 @@ paths:
                               - large
                           - type: 'null'
                       assignedTo:
-                        description: A Project person's user id; null clears the assignment.
+                        description: A Mission person's user id; null clears the assignment.
                         anyOf:
                           - type: string
                             pattern: ^\d+$
@@ -88444,7 +88444,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -88453,8 +88453,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -88530,7 +88530,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -88815,18 +88815,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -90643,7 +90643,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -90652,8 +90652,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -90729,7 +90729,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -91014,18 +91014,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -93720,7 +93720,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -93729,8 +93729,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -93806,7 +93806,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -94091,18 +94091,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -95909,7 +95909,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -95918,8 +95918,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -95995,7 +95995,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -96280,18 +96280,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -98102,7 +98102,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -98111,8 +98111,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -98188,7 +98188,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -98467,18 +98467,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -100282,7 +100282,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -100291,8 +100291,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -100368,7 +100368,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -100653,18 +100653,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -102482,7 +102482,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -102491,8 +102491,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -102568,7 +102568,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -102847,18 +102847,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -106467,7 +106467,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -106476,8 +106476,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -106553,7 +106553,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -106838,18 +106838,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -110418,7 +110418,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -110427,8 +110427,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -110504,7 +110504,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -110789,18 +110789,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -113505,7 +113505,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -113514,8 +113514,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -113591,7 +113591,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -113876,18 +113876,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -115703,7 +115703,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -115712,8 +115712,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -115789,7 +115789,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -116074,18 +116074,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -117898,7 +117898,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -117907,8 +117907,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -117984,7 +117984,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -118269,18 +118269,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -120093,7 +120093,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -120102,8 +120102,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -120179,7 +120179,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -120464,18 +120464,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -122289,7 +122289,7 @@ paths:
                           minLength: 1
                           maxLength: 64
                         recordScope:
-                          description: 'For kind agent_record: only account, advertiser, Project or your own (person) memory.'
+                          description: 'For kind agent_record: only account, advertiser, Mission or your own (person) memory.'
                           type: string
                           enum:
                             - account
@@ -122298,8 +122298,8 @@ paths:
                             - person
                         projectId:
                           description: >-
-                            For kind agent_record, session_event, workspace_file or prime_function: only this Project’s
-                            (a Project id); for workspace_file, null means the account’s.
+                            For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s
+                            (a Mission id); for workspace_file, null means the account’s.
                           anyOf:
                             - type: string
                               minLength: 1
@@ -122375,7 +122375,7 @@ paths:
                         sort:
                           description: >-
                             Seller (buyer account): name, the default, or followers (refused until creator data exists).
-                            No sort: best claim first with property, best match with query. Seller media_buy or Project:
+                            No sort: best claim first with property, best match with query. Seller media_buy or Mission:
                             attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send;
                             not delivery). Others: not applied yet.
                           type: string
@@ -122660,18 +122660,18 @@ paths:
                         includeArchived:
                           description: >-
                             For kind session_event: also find archived Sessions. For kind project: also list archived
-                            Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+                            Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
                           type: boolean
                         accountLevel:
                           description: >-
-                            For kind project: true keeps only the account-level Projects (no advertiser), false only
+                            For kind project: true keeps only the account-level Missions (no advertiser), false only
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
                         parentProjectId:
                           description: >-
-                            For kind project: keeps the Projects of this account that are part of the Project with this
-                            id (a prj_ id). The Project’s own get lists all its parts, in every account of the
+                            For kind project: keeps the Missions of this account that are part of the Mission with this
+                            id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
                             organisation. Lists and grouped counts both take it.
                           type: string
                           pattern: ^prj_[0-9a-f]{24}$
@@ -124067,7 +124067,7 @@ paths:
                                       type: number
                                     needsYou:
                                       description: >-
-                                        Projects only, with filter.sort attention: how many of the group Projects have
+                                        Missions only, with filter.sort attention: how many of the group Missions have
                                         something waiting on a person.
                                       type: number
                                   required:
@@ -124080,7 +124080,7 @@ paths:
                                 type: number
                               nextCursor:
                                 description: >-
-                                  Projects only, when more groups remain: send it as cursor with the same search for the
+                                  Missions only, when more groups remain: send it as cursor with the same search for the
                                   next groups.
                                 type: string
                               overlapping:
@@ -125398,7 +125398,7 @@ paths:
         Deprecated: save_project is the former name of save_mission and runs the same operation. Use save_mission.
 
 
-        Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details,
+        Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details,
         attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider
         bounds return approval_required. reallocation_threshold is a currency amount.
       security:
@@ -125443,17 +125443,17 @@ paths:
               type: object
               properties:
                 id:
-                  description: The Project to change. Omit it to create a Project.
+                  description: The Mission to change. Omit it to create a Mission.
                   $ref: '#/components/schemas/save_mission_request_Id'
                   type: string
                 clientRequestId:
-                  description: 'Idempotency key for a create: repeating it returns the same Project and conversation.'
+                  description: 'Idempotency key for a create: repeating it returns the same Mission and conversation.'
                   $ref: '#/components/schemas/save_mission_request_ClientRequestId'
                   type: string
                 name:
                   description: >-
                     Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what
-                    the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+                    the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
                   type: string
                   minLength: 1
                   maxLength: 200
@@ -125463,7 +125463,7 @@ paths:
                   maxLength: 2000
                 language:
                   description: >-
-                    The language the Prime writes this Project in, not a targeting language. On a create it names the
+                    The language the Prime writes this Mission in, not a targeting language. On a create it names the
                     language; with an id it switches it, for text written from then on, and never rewrites what is
                     saved. null clears it. Omit it on a create to take the language of the person who starts it.
                   anyOf:
@@ -125487,13 +125487,13 @@ paths:
                     - type: 'null'
                 advertiserId:
                   description: >-
-                    The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once
-                    on an empty account-level Project. Then fixed.
+                    The Mission belongs to this advertiser; omit for an account-level Mission. With an id: sets it once
+                    on an empty account-level Mission. Then fixed.
                   $ref: '#/components/schemas/save_mission_request_AdvertiserId'
                   type: string
                 space:
                   description: >-
-                    Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as
+                    Create only: what the Mission is for, an advertiser ({kind: "advertiser", id}, the same as
                     advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of
                     Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
                   oneOf:
@@ -125502,7 +125502,7 @@ paths:
                         kind:
                           type: string
                           const: advertiser
-                          description: The Project is for an advertiser.
+                          description: The Mission is for an advertiser.
                         id:
                           description: The advertiser; the same as sending advertiserId.
                           $ref: '#/components/schemas/save_mission_request_SpaceId'
@@ -125515,7 +125515,7 @@ paths:
                         kind:
                           type: string
                           const: desk
-                          description: The Project works a desk of one of Apostra's own accounts.
+                          description: The Mission works a desk of one of Apostra's own accounts.
                         key:
                           type: string
                           minLength: 1
@@ -125529,7 +125529,7 @@ paths:
                       additionalProperties: false
                 parentProjectId:
                   description: >-
-                    The Project this one is part of: another Project of the same organisation that you can read, and not
+                    The Mission this one is part of: another Mission of the same organisation that you can read, and not
                     itself or one of its own parts. null clears it. With an id, send it alone.
                   anyOf:
                     - type: string
@@ -125537,20 +125537,20 @@ paths:
                     - type: 'null'
                 sessionId:
                   description: >-
-                    Create only: an existing active, shared chat of yours that becomes the Project's conversation, once.
+                    Create only: an existing active, shared chat of yours that becomes the Mission's conversation, once.
                     Omit it to make a new conversation.
                   $ref: '#/components/schemas/save_mission_request_SessionId'
                   type: string
                 attachments:
-                  description: 'Create only: what the Project is about.'
+                  description: 'Create only: what the Mission is about.'
                   maxItems: 100
                   type: array
                   items:
                     $ref: '#/components/schemas/save_mission_request_AttachmentsItem'
                 planSteps:
                   description: >-
-                    Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it
-                    to create a Project with no plan.
+                    Create only: the agreed plan, saved with the Mission on the same approval, or none at all. Omit it
+                    to create a Mission with no plan.
                   minItems: 1
                   maxItems: 100
                   type: array
@@ -125572,7 +125572,7 @@ paths:
                               - person
                               - partner
                               - agent
-                            description: 'person: a person on the Project. partner: the sellers. agent: the Prime.'
+                            description: 'person: a person on the Mission. partner: the sellers. agent: the Prime.'
                         required:
                           - party
                         additionalProperties: false
@@ -125838,7 +125838,7 @@ paths:
                           maximum: 50
                         iuBudget:
                           default: null
-                          description: The Project's cap in IUs, or null for the account's spending cap alone.
+                          description: The Mission's cap in IUs, or null for the account's spending cap alone.
                           anyOf:
                             - type: number
                               exclusiveMinimum: 0
@@ -125846,7 +125846,7 @@ paths:
                         monthlyIuBudget:
                           default: null
                           description: >-
-                            The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over
+                            The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over
                             its whole life. Null for no monthly limit.
                           anyOf:
                             - type: number
@@ -126010,34 +126010,34 @@ paths:
                   additionalProperties: false
                 expectedRevision:
                   description: >-
-                    Edit only, with bounds: the newest bounds revision from your last read of the Project,
-                    pendingBounds.revision when one waits, else bounds.revision. If the Project has moved to another
-                    revision since, the save is refused with CONFLICT and nothing changes; read the Project again and
+                    Edit only, with bounds: the newest bounds revision from your last read of the Mission,
+                    pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another
+                    revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and
                     retry. Omit it to save without the check.
                   type: integer
                   minimum: 1
                   maximum: 9007199254740991
                 autonomyPaused:
                   description: >-
-                    true stops this Project's lead at once. false resumes it, for an administrator signed in as
+                    true stops this Mission's lead at once. false resumes it, for an administrator signed in as
                     themselves; the administrator who approved the bounds resumes at once, another needs approval. Send
                     it with the id and only reason, idempotencyKey and dryRun.
                   type: boolean
                 isArchived:
                   description: >-
-                    Edit only: true archives the Project, which stops its lead and makes it and its conversation
+                    Edit only: true archives the Mission, which stops its lead and makes it and its conversation
                     read-only; false restores it, and it then needs its limits approved again. Send it alone with the
                     id.
                   type: boolean
                 follow:
                   description: >-
-                    Edit only: true follows the Project, so you get its updates without being in it; false stops
-                    following. Following gives no decision and no write. Refused when you are already in the Project.
+                    Edit only: true follows the Mission, so you get its updates without being in it; false stops
+                    following. Following gives no decision and no write. Refused when you are already in the Mission.
                     Send it alone with the id.
                   type: boolean
                 canvas:
                   description: >-
-                    Edit only: the Prime's canvas for this Project, written only by the Project lead in a turn a person
+                    Edit only: the Prime's canvas for this Mission, written only by the Mission lead in a turn a person
                     started. A scheduled or event turn saves a draft (reason required) that a person previews and
                     accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
                   type: object
@@ -126546,7 +126546,7 @@ paths:
         open_mission_page.
 
 
-        Open a Project as a page. The page loads itself, so do not repeat what it shows.
+        Open a Mission as a page. The page loads itself, so do not repeat what it shows.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -126573,7 +126573,7 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 512
-                  description: The Project.
+                  description: The Mission.
                 accountId:
                   description: Apostra accountId this call runs in, from get_status.
                   anyOf:
@@ -142453,7 +142453,7 @@ components:
           type: string
         label:
           description: >-
-            A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with
+            A Mission, seller or format row: the group’s name; key is its Mission id, storefront id or format. Ads with
             none of these form a group of their own. A package row: the buyer’s reference, else the platform’s name for
             the ad set, else its id.
           type: string
@@ -142499,7 +142499,7 @@ components:
             oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a
             creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm,
             cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the
-            series as sent and works out nothing. Not set on a Project, seller or format row.
+            series as sent and works out nothing. Not set on a Mission, seller or format row.
           type: array
           items:
             $ref: '#/components/schemas/get_delivery_success_CreativeDailyDelivery'
@@ -143312,7 +143312,7 @@ components:
               maxLength: 200
             projectId:
               description: >-
-                Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project
+                Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission
                 (get kind 'project').
               type: string
               minLength: 1
@@ -169121,7 +169121,7 @@ components:
           description: >-
             What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an
             advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several
-            Projects; a campaign or RFP to one.
+            Missions; a campaign or RFP to one.
           $ref: '#/components/schemas/save_mission_request_AttachmentsItemKind'
         id:
           description: >-
@@ -169136,7 +169136,7 @@ components:
             - response
             - evidence
             - outcome
-          description: 'How the Project relates to it: subject, request, response, evidence or outcome.'
+          description: 'How the Mission relates to it: subject, request, response, evidence or outcome.'
       required:
         - kind
         - id
@@ -169149,7 +169149,7 @@ components:
           description: >-
             What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an
             advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several
-            Projects; a campaign or RFP to one.
+            Missions; a campaign or RFP to one.
           $ref: '#/components/schemas/save_mission_request_AttachKind'
         id:
           description: >-
@@ -169164,7 +169164,7 @@ components:
             - response
             - evidence
             - outcome
-          description: 'How the Project relates to it: subject, request, response, evidence or outcome.'
+          description: 'How the Mission relates to it: subject, request, response, evidence or outcome.'
       required:
         - kind
         - id
@@ -169651,7 +169651,7 @@ components:
               properties:
                 id:
                   type: string
-                  description: The person's user id; equals the Project's createdByUserId.
+                  description: The person's user id; equals the Mission's createdByUserId.
                 name:
                   anyOf:
                     - type: string
@@ -169672,7 +169672,7 @@ components:
               properties:
                 id:
                   type: string
-                  description: The advertiser id; equals the Project's advertiserId.
+                  description: The advertiser id; equals the Mission's advertiserId.
                 name:
                   anyOf:
                     - type: string
@@ -169694,7 +169694,7 @@ components:
                       const: advertiser
                     id:
                       type: string
-                      description: The advertiser id; equals the Project's advertiserId.
+                      description: The advertiser id; equals the Mission's advertiserId.
                     name:
                       anyOf:
                         - type: string
@@ -170506,7 +170506,7 @@ components:
                             - on_pace
                             - ahead
                         - type: 'null'
-                      description: How the Project is pacing now, from the pacing index and the account's pacing bands.
+                      description: How the Mission is pacing now, from the pacing index and the account's pacing bands.
                     neededPerDay:
                       anyOf:
                         - type: number
@@ -170581,7 +170581,7 @@ components:
                 (unavailable). Null when goal is set.
             judge:
               type: 'null'
-              description: The Project judge's verdict on the objective and each wave. Not built yet.
+              description: The Mission judge's verdict on the objective and each wave. Not built yet.
           required:
             - goal
             - goalWithheld
@@ -170600,7 +170600,7 @@ components:
                     partial sum.
                 currency:
                   type: string
-                  description: The budget currency of the Project's current bounds revision.
+                  description: The budget currency of the Mission's current bounds revision.
                 reason:
                   anyOf:
                     - type: string
@@ -170656,23 +170656,23 @@ components:
                 usedIus:
                   type: number
                   minimum: 0
-                  description: IUs the Prime has caused to be charged for this Project over its life.
+                  description: IUs the Prime has caused to be charged for this Mission over its life.
                 capIus:
                   anyOf:
                     - type: number
                       exclusiveMinimum: 0
                     - type: 'null'
-                  description: The Project's cap over its whole life in IUs, or null when it has none.
+                  description: The Mission's cap over its whole life in IUs, or null when it has none.
                 monthlyUsedIus:
                   type: number
                   minimum: 0
-                  description: IUs the Prime has caused to be charged for this Project in the current billing cycle.
+                  description: IUs the Prime has caused to be charged for this Mission in the current billing cycle.
                 monthlyCapIus:
                   anyOf:
                     - type: number
                       exclusiveMinimum: 0
                     - type: 'null'
-                  description: The Project's cap in IUs for each billing cycle, or null when it has none.
+                  description: The Mission's cap in IUs for each billing cycle, or null when it has none.
                 cycleStart:
                   type: string
                   description: When the current billing cycle started, as an ISO timestamp.
@@ -170872,7 +170872,7 @@ components:
               properties:
                 id:
                   type: string
-                  description: The person's user id; equals the Project's createdByUserId.
+                  description: The person's user id; equals the Mission's createdByUserId.
                 name:
                   anyOf:
                     - type: string
@@ -170893,7 +170893,7 @@ components:
               properties:
                 id:
                   type: string
-                  description: The advertiser id; equals the Project's advertiserId.
+                  description: The advertiser id; equals the Mission's advertiserId.
                 name:
                   anyOf:
                     - type: string
@@ -170915,7 +170915,7 @@ components:
                       const: advertiser
                     id:
                       type: string
-                      description: The advertiser id; equals the Project's advertiserId.
+                      description: The advertiser id; equals the Mission's advertiserId.
                     name:
                       anyOf:
                         - type: string
@@ -171727,7 +171727,7 @@ components:
                             - on_pace
                             - ahead
                         - type: 'null'
-                      description: How the Project is pacing now, from the pacing index and the account's pacing bands.
+                      description: How the Mission is pacing now, from the pacing index and the account's pacing bands.
                     neededPerDay:
                       anyOf:
                         - type: number
@@ -171802,7 +171802,7 @@ components:
                 (unavailable). Null when goal is set.
             judge:
               type: 'null'
-              description: The Project judge's verdict on the objective and each wave. Not built yet.
+              description: The Mission judge's verdict on the objective and each wave. Not built yet.
           required:
             - goal
             - goalWithheld
@@ -171821,7 +171821,7 @@ components:
                     partial sum.
                 currency:
                   type: string
-                  description: The budget currency of the Project's current bounds revision.
+                  description: The budget currency of the Mission's current bounds revision.
                 reason:
                   anyOf:
                     - type: string
@@ -171877,23 +171877,23 @@ components:
                 usedIus:
                   type: number
                   minimum: 0
-                  description: IUs the Prime has caused to be charged for this Project over its life.
+                  description: IUs the Prime has caused to be charged for this Mission over its life.
                 capIus:
                   anyOf:
                     - type: number
                       exclusiveMinimum: 0
                     - type: 'null'
-                  description: The Project's cap over its whole life in IUs, or null when it has none.
+                  description: The Mission's cap over its whole life in IUs, or null when it has none.
                 monthlyUsedIus:
                   type: number
                   minimum: 0
-                  description: IUs the Prime has caused to be charged for this Project in the current billing cycle.
+                  description: IUs the Prime has caused to be charged for this Mission in the current billing cycle.
                 monthlyCapIus:
                   anyOf:
                     - type: number
                       exclusiveMinimum: 0
                     - type: 'null'
-                  description: The Project's cap in IUs for each billing cycle, or null when it has none.
+                  description: The Mission's cap in IUs for each billing cycle, or null when it has none.
                 cycleStart:
                   type: string
                   description: When the current billing cycle started, as an ISO timestamp.
@@ -172096,7 +172096,7 @@ components:
         - response
         - evidence
         - outcome
-      description: 'How the Project relates to it: subject, request, response, evidence or outcome.'
+      description: 'How the Mission relates to it: subject, request, response, evidence or outcome.'
     save_mission_success_ObjectAttachmentsItemPartners:
       type: array
       items:
@@ -172670,7 +172670,7 @@ components:
           type: integer
           minimum: 0
           maximum: 9007199254740991
-          description: How many the Project uses.
+          description: How many the Mission uses.
       required:
         - items
         - total
@@ -172701,7 +172701,7 @@ components:
           type: integer
           minimum: 0
           maximum: 9007199254740991
-          description: How many the Project uses.
+          description: How many the Mission uses.
       required:
         - items
         - total
@@ -172732,7 +172732,7 @@ components:
           type: integer
           minimum: 0
           maximum: 9007199254740991
-          description: How many the Project uses.
+          description: How many the Mission uses.
       required:
         - items
         - total
@@ -172904,7 +172904,7 @@ components:
               maximum: 50
             iuBudget:
               default: null
-              description: The Project's cap in IUs, or null for the account's spending cap alone.
+              description: The Mission's cap in IUs, or null for the account's spending cap alone.
               anyOf:
                 - type: number
                   exclusiveMinimum: 0
@@ -172912,7 +172912,7 @@ components:
             monthlyIuBudget:
               default: null
               description: >-
-                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
                 life. Null for no monthly limit.
               anyOf:
                 - type: number
@@ -173268,7 +173268,7 @@ components:
               maximum: 50
             iuBudget:
               default: null
-              description: The Project's cap in IUs, or null for the account's spending cap alone.
+              description: The Mission's cap in IUs, or null for the account's spending cap alone.
               anyOf:
                 - type: number
                   exclusiveMinimum: 0
@@ -173276,7 +173276,7 @@ components:
             monthlyIuBudget:
               default: null
               description: >-
-                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
                 life. Null for no monthly limit.
               anyOf:
                 - type: number
@@ -173486,7 +173486,7 @@ components:
         - response
         - evidence
         - outcome
-      description: 'How the Project relates to it: subject, request, response, evidence or outcome.'
+      description: 'How the Mission relates to it: subject, request, response, evidence or outcome.'
     save_mission_success_ProjectAttachmentsItemPartners:
       type: array
       items:
@@ -174060,7 +174060,7 @@ components:
           type: integer
           minimum: 0
           maximum: 9007199254740991
-          description: How many the Project uses.
+          description: How many the Mission uses.
       required:
         - items
         - total
@@ -174091,7 +174091,7 @@ components:
           type: integer
           minimum: 0
           maximum: 9007199254740991
-          description: How many the Project uses.
+          description: How many the Mission uses.
       required:
         - items
         - total
@@ -174122,7 +174122,7 @@ components:
           type: integer
           minimum: 0
           maximum: 9007199254740991
-          description: How many the Project uses.
+          description: How many the Mission uses.
       required:
         - items
         - total
@@ -174294,7 +174294,7 @@ components:
               maximum: 50
             iuBudget:
               default: null
-              description: The Project's cap in IUs, or null for the account's spending cap alone.
+              description: The Mission's cap in IUs, or null for the account's spending cap alone.
               anyOf:
                 - type: number
                   exclusiveMinimum: 0
@@ -174302,7 +174302,7 @@ components:
             monthlyIuBudget:
               default: null
               description: >-
-                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
                 life. Null for no monthly limit.
               anyOf:
                 - type: number
@@ -174658,7 +174658,7 @@ components:
               maximum: 50
             iuBudget:
               default: null
-              description: The Project's cap in IUs, or null for the account's spending cap alone.
+              description: The Mission's cap in IUs, or null for the account's spending cap alone.
               anyOf:
                 - type: number
                   exclusiveMinimum: 0
@@ -174666,7 +174666,7 @@ components:
             monthlyIuBudget:
               default: null
               description: >-
-                The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
+                The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole
                 life. Null for no monthly limit.
               anyOf:
                 - type: number

@@ -1121,15 +1121,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -1481,15 +1481,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -1812,15 +1812,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -2139,15 +2139,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -2467,15 +2467,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -2799,15 +2799,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -3130,15 +3130,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -3455,15 +3455,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -3783,15 +3783,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -4111,15 +4111,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -4439,15 +4439,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -4767,15 +4767,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -5095,15 +5095,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -5423,15 +5423,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -5754,15 +5754,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -6085,15 +6085,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -6416,15 +6416,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -6747,15 +6747,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -7078,15 +7078,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -7406,15 +7406,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -7734,15 +7734,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -8062,15 +8062,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -8393,15 +8393,15 @@ export type GetData = {
          */
         limit?: number;
         /**
-         * For a Project conversation: keep only thread starts in these states.
+         * For a Mission conversation: keep only thread starts in these states.
          */
         threadStates?: Array<'needs_you' | 'evaluating' | 'new' | 'drafted' | 'fixed' | 'no_action_needed'>;
         /**
-         * For a Project conversation: keep only thread starts in these groups (a thread shows its group).
+         * For a Mission conversation: keep only thread starts in these groups (a thread shows its group).
          */
         threadGroups?: Array<'needs_you' | 'working' | 'done'>;
         /**
-         * For a Project conversation: keep only open threads.
+         * For a Mission conversation: keep only open threads.
          */
         openThreads?: true;
         /**
@@ -8750,7 +8750,7 @@ export type GetDeliveryData = {
              */
             channelGroupId?: string;
             /**
-             * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind 'project').
+             * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind 'project').
              */
             projectId?: string;
             /**
@@ -8799,7 +8799,7 @@ export type GetDeliveryData = {
          */
         cursor?: string;
         /**
-         * campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Project, seller or creative format, across all buys (answer.rollup).
+         * campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Mission, seller or creative format, across all buys (answer.rollup).
          */
         rollup?: 'creative' | 'creative_name' | 'package' | 'tag' | 'project' | 'seller' | 'format';
         /**
@@ -10201,7 +10201,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
      */
     display_name?: string;
     /**
-     * A project, seller or format row: the group’s name; key is its Project id, storefront id or format. Ads with none of these form a group of their own. A package row: the buyer’s reference, else the platform’s name for the ad set, else its id.
+     * A Mission, seller or format row: the group’s name; key is its Mission id, storefront id or format. Ads with none of these form a group of their own. A package row: the buyer’s reference, else the platform’s name for the ad set, else its id.
      */
     label?: string;
     /**
@@ -10225,7 +10225,7 @@ export type GetDeliverySuccessCampaignCreativeRollupRow = {
         [key: string]: unknown;
     }>;
     /**
-     * On a rollup by creative or by exact ad name: the row for each day of the range that has stored delivery, oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm, cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the series as sent and works out nothing. Not set on a Project, seller or format row.
+     * On a rollup by creative or by exact ad name: the row for each day of the range that has stored delivery, oldest first (a day with none has no entry, so a screen draws the series along the dates), in the shape a creative row’s daily_breakdown has: the counters summed over the row’s packages that day, and ctr, cpm, cost_per_click and the other rates derived from them, absent when a denominator is zero. A screen draws the series as sent and works out nothing. Not set on a Mission, seller or format row.
      */
     daily_breakdown?: Array<GetDeliverySuccessCreativeDailyDelivery>;
     /**
@@ -12252,7 +12252,7 @@ export type GetDeliverySuccessQuery = {
          */
         channelGroupId?: string;
         /**
-         * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind 'project').
+         * Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind 'project').
          */
         projectId?: string;
         /**
@@ -13521,20 +13521,20 @@ export type GetResponses = {
                 refreshProblem?: GetSuccessCatalogRefreshProblem | null;
                 linkedProjects?: {
                     /**
-                     * At most 20 Projects you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Project whose campaigns merely use the object is not listed.
+                     * At most 20 Missions you can read that link this object, the most recently linked first. Fewer than `total` means the list was cut. Only explicit links: a Mission whose campaigns merely use the object is not listed.
                      */
                     items: Array<{
                         /**
-                         * The Project's id.
+                         * The Mission's id.
                          */
                         id: string;
                         /**
-                         * The Project's name.
+                         * The Mission's name.
                          */
                         name: string;
                     }>;
                     /**
-                     * How many Projects you can read link this object.
+                     * How many Missions you can read link this object.
                      */
                     total: number;
                 };
@@ -14431,7 +14431,7 @@ export type GetStatusData = {
          */
         sellersCursor?: string;
         /**
-         * Follow what changed in up to 20 Projects, conversations or runs. Returns notices (kind and time, never content); read the thing with get.
+         * Follow what changed in up to 20 Missions, conversations or runs. Returns notices (kind and time, never content); read the thing with get.
          */
         changes?: {
             /**
@@ -14443,7 +14443,7 @@ export type GetStatusData = {
                  */
                 scopeKind: 'project' | 'conversation' | 'run';
                 /**
-                 * A Project's id, or a Session's id for a conversation or run.
+                 * A Mission's id, or a Session's id for a conversation or run.
                  */
                 id: string;
             }>;
@@ -14553,15 +14553,15 @@ export type GetStatusResponses = {
                  */
                 mediaPartnerLimited?: true;
                 /**
-                 * Buyer accounts only: whether the account's agent acts on its own in Projects, and whether its stop is on.
+                 * Buyer accounts only: whether the account's agent acts on its own in Missions, and whether its stop is on.
                  */
                 agentAutonomy?: {
                     /**
-                     * Whether the account's agent may act on its own in at least one Project. When false, a person approves each action.
+                     * Whether the account's agent may act on its own in at least one Mission. When false, a person approves each action.
                      */
                     enabled: boolean;
                     /**
-                     * Whether the account stop is on. It paused every active or draft Project; clearing it resumes none. Set it with save_account autonomyPaused.
+                     * Whether the account stop is on. It paused every active or draft Mission; clearing it resumes none. Set it with save_account autonomyPaused.
                      */
                     paused: boolean;
                 };
@@ -14779,7 +14779,7 @@ export type GetStatusResponses = {
                 recentReady: boolean;
             };
             /**
-             * The Prime's first message for this person's home, present only while the account has had no Project approved. The web app and the home widget draw it; its reply box starts a Prime conversation.
+             * The Prime's first message for this person's home, present only while the account has had no Mission approved. The web app and the home widget draw it; its reply box starts a Prime conversation.
              */
             primeFirstMessage?: {
                 /**
@@ -21025,7 +21025,7 @@ export type OpenCampaignsPageSuccessPageHumanHandoffUnavailable = {
 export type OpenCanvasPageData = {
     body: {
         /**
-         * The Project.
+         * The Mission.
          */
         projectId: string;
         /**
@@ -21510,7 +21510,7 @@ export type OpenCreativeLibraryData = {
          */
         creativeId?: string;
         /**
-         * Project to scope the ranking to, as the report's filters.projectId.
+         * Mission to scope the ranking to, as the report's filters.projectId.
          */
         projectId?: string;
         /**
@@ -22153,7 +22153,7 @@ export type OpenMediaPartnersPageResponses = {
 export type OpenMissionPageData = {
     body: {
         /**
-         * The Project.
+         * The Mission.
          */
         projectId: string;
         /**
@@ -22573,7 +22573,7 @@ export type OpenPlanAndBillingResponses = {
 export type OpenProjectPageData = {
     body: {
         /**
-         * The Project.
+         * The Mission.
          */
         projectId: string;
         /**
@@ -25117,7 +25117,7 @@ export type SaveAccountData = {
          */
         requireSpendApproval?: boolean;
         /**
-         * With id of a buyer account: true stops every Project's lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Project. Send it alone, with only reason and dryRun.
+         * With id of a buyer account: true stops every Mission's lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only reason and dryRun.
          */
         autonomyPaused?: boolean;
         /**
@@ -25258,7 +25258,7 @@ export type SaveAccountResponses = {
              */
             autonomyPaused?: SaveAccountSuccessAutonomyPaused;
             /**
-             * With autonomyPaused: true, how many active or draft Projects this call paused.
+             * With autonomyPaused: true, how many active or draft Missions this call paused.
              */
             projectsPaused?: SaveAccountSuccessProjectsPaused;
         } | {
@@ -25271,7 +25271,7 @@ export type SaveAccountResponses = {
              */
             autonomyPaused?: SaveAccountSuccessAutonomyPaused;
             /**
-             * With autonomyPaused: true, how many active or draft Projects this call paused.
+             * With autonomyPaused: true, how many active or draft Missions this call paused.
              */
             projectsPaused?: SaveAccountSuccessProjectsPaused;
         } | {
@@ -25292,7 +25292,7 @@ export type SaveAccountResponses = {
             operatingMode?: 'LISTING_ONLY' | 'AGENTIC_MEDIA_COMPANY' | null;
             consumesPaidWorkspace?: boolean;
             /**
-             * A stop preview: how many active or draft Projects it would pause.
+             * A stop preview: how many active or draft Missions it would pause.
              */
             projectsPaused?: number;
             blockerReason?: string | null;
@@ -27680,7 +27680,7 @@ export type SaveAgentRecordData = {
          */
         isArchived?: boolean;
         /**
-         * Whose memory a new record joins: account, advertiser, Project, or the person the turn runs for.
+         * Whose memory a new record joins: account, advertiser, Mission, or the person the turn runs for.
          */
         scope?: 'account' | 'advertiser' | 'project' | 'person';
         /**
@@ -27688,7 +27688,7 @@ export type SaveAgentRecordData = {
          */
         advertiserId?: string;
         /**
-         * The Project of a new Project record: the one the turn is for.
+         * The Mission of a new Mission record: the one the turn is for.
          */
         projectId?: string;
         /**
@@ -48105,15 +48105,15 @@ export type SaveMediaKitResponses = {
 export type SaveMissionData = {
     body: unknown & {
         /**
-         * The Project to change. Omit it to create a Project.
+         * The Mission to change. Omit it to create a Mission.
          */
         id?: SaveMissionRequestId;
         /**
-         * Idempotency key for a create: repeating it returns the same Project and conversation.
+         * Idempotency key for a create: repeating it returns the same Mission and conversation.
          */
         clientRequestId?: SaveMissionRequestClientRequestId;
         /**
-         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
          */
         name?: string;
         /**
@@ -48121,19 +48121,19 @@ export type SaveMissionData = {
          */
         objectives?: string;
         /**
-         * The language the Prime writes this Project in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.
+         * The language the Prime writes this Mission in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.
          */
         language?: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
         /**
-         * The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.
+         * The Mission belongs to this advertiser; omit for an account-level Mission. With an id: sets it once on an empty account-level Mission. Then fixed.
          */
         advertiserId?: SaveMissionRequestAdvertiserId;
         /**
-         * Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
+         * Create only: what the Mission is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
          */
         space?: {
             /**
-             * The Project is for an advertiser.
+             * The Mission is for an advertiser.
              */
             kind: 'advertiser';
             /**
@@ -48143,7 +48143,7 @@ export type SaveMissionData = {
             key?: never;
         } | {
             /**
-             * The Project works a desk of one of Apostra's own accounts.
+             * The Mission works a desk of one of Apostra's own accounts.
              */
             kind: 'desk';
             /**
@@ -48153,19 +48153,19 @@ export type SaveMissionData = {
             id?: never;
         };
         /**
-         * The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
+         * The Mission this one is part of: another Mission of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
          */
         parentProjectId?: string | null;
         /**
-         * Create only: an existing active, shared chat of yours that becomes the Project's conversation, once. Omit it to make a new conversation.
+         * Create only: an existing active, shared chat of yours that becomes the Mission's conversation, once. Omit it to make a new conversation.
          */
         sessionId?: SaveMissionRequestSessionId;
         /**
-         * Create only: what the Project is about.
+         * Create only: what the Mission is about.
          */
         attachments?: Array<SaveMissionRequestAttachmentsItem>;
         /**
-         * Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it to create a Project with no plan.
+         * Create only: the agreed plan, saved with the Mission on the same approval, or none at all. Omit it to create a Mission with no plan.
          */
         planSteps?: Array<{
             /**
@@ -48177,7 +48177,7 @@ export type SaveMissionData = {
              */
             waitingOn: {
                 /**
-                 * person: a person on the Project. partner: the sellers. agent: the Prime.
+                 * person: a person on the Mission. partner: the sellers. agent: the Prime.
                  */
                 party: 'person' | 'partner' | 'agent';
             };
@@ -48293,11 +48293,11 @@ export type SaveMissionData = {
                  */
                 maxActionsPerDay?: number;
                 /**
-                 * The Project's cap in IUs, or null for the account's spending cap alone.
+                 * The Mission's cap in IUs, or null for the account's spending cap alone.
                  */
                 iuBudget?: number | null;
                 /**
-                 * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+                 * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
                  */
                 monthlyIuBudget?: number | null;
             };
@@ -48404,23 +48404,23 @@ export type SaveMissionData = {
             custom_policies?: Array<unknown>;
         };
         /**
-         * Edit only, with bounds: the newest bounds revision from your last read of the Project, pendingBounds.revision when one waits, else bounds.revision. If the Project has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Project again and retry. Omit it to save without the check.
+         * Edit only, with bounds: the newest bounds revision from your last read of the Mission, pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and retry. Omit it to save without the check.
          */
         expectedRevision?: number;
         /**
-         * true stops this Project's lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.
+         * true stops this Mission's lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.
          */
         autonomyPaused?: boolean;
         /**
-         * Edit only: true archives the Project, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.
+         * Edit only: true archives the Mission, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.
          */
         isArchived?: boolean;
         /**
-         * Edit only: true follows the Project, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Project. Send it alone with the id.
+         * Edit only: true follows the Mission, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Mission. Send it alone with the id.
          */
         follow?: boolean;
         /**
-         * Edit only: the Prime's canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
+         * Edit only: the Prime's canvas for this Mission, written only by the Mission lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
          */
         canvas?: {
             /**
@@ -48578,7 +48578,7 @@ export type SaveMissionRequestAdvertiserId = string;
 
 export type SaveMissionRequestAttach = {
     /**
-     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.
+     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.
      */
     kind: SaveMissionRequestAttachKind;
     /**
@@ -48586,7 +48586,7 @@ export type SaveMissionRequestAttach = {
      */
     id: SaveMissionRequestAttachId;
     /**
-     * How the Project relates to it: subject, request, response, evidence or outcome.
+     * How the Mission relates to it: subject, request, response, evidence or outcome.
      */
     relation: 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
 };
@@ -48597,7 +48597,7 @@ export type SaveMissionRequestAttachKind = 'campaign' | 'media_buy' | 'rfp' | 'm
 
 export type SaveMissionRequestAttachmentsItem = {
     /**
-     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Projects; a campaign or RFP to one.
+     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.
      */
     kind: SaveMissionRequestAttachmentsItemKind;
     /**
@@ -48605,7 +48605,7 @@ export type SaveMissionRequestAttachmentsItem = {
      */
     id: SaveMissionRequestAttachmentsItemId;
     /**
-     * How the Project relates to it: subject, request, response, evidence or outcome.
+     * How the Mission relates to it: subject, request, response, evidence or outcome.
      */
     relation: 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
 };
@@ -48879,7 +48879,7 @@ export type SaveMissionSuccessObject = {
     createdByUserId: string | null;
     createdBy: {
         /**
-         * The person's user id; equals the Project's createdByUserId.
+         * The person's user id; equals the Mission's createdByUserId.
          */
         id: string;
         /**
@@ -48890,7 +48890,7 @@ export type SaveMissionSuccessObject = {
     advertiserId: string | null;
     advertiser: {
         /**
-         * The advertiser id; equals the Project's advertiserId.
+         * The advertiser id; equals the Mission's advertiserId.
          */
         id: string;
         /**
@@ -48901,7 +48901,7 @@ export type SaveMissionSuccessObject = {
     space: {
         kind: 'advertiser';
         /**
-         * The advertiser id; equals the Project's advertiserId.
+         * The advertiser id; equals the Mission's advertiserId.
          */
         id: string;
         /**
@@ -49289,7 +49289,7 @@ export type SaveMissionSuccessObject = {
              */
             pacingIndex: number | null;
             /**
-             * How the Project is pacing now, from the pacing index and the account's pacing bands.
+             * How the Mission is pacing now, from the pacing index and the account's pacing bands.
              */
             paceVerdict: 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
             /**
@@ -49330,7 +49330,7 @@ export type SaveMissionSuccessObject = {
          */
         goalWithheld: 'no_delivery_goal' | 'mixed_units' | 'buy_not_judgeable' | 'fx_rate_unavailable' | 'currency_unavailable' | 'unavailable' | null;
         /**
-         * The Project judge's verdict on the objective and each wave. Not built yet.
+         * The Mission judge's verdict on the objective and each wave. Not built yet.
          */
         judge: null;
     };
@@ -49340,7 +49340,7 @@ export type SaveMissionSuccessObject = {
          */
         total: number | null;
         /**
-         * The budget currency of the Project's current bounds revision.
+         * The budget currency of the Mission's current bounds revision.
          */
         currency: string;
         /**
@@ -49365,19 +49365,19 @@ export type SaveMissionSuccessObject = {
     } | null;
     iuUse: {
         /**
-         * IUs the Prime has caused to be charged for this Project over its life.
+         * IUs the Prime has caused to be charged for this Mission over its life.
          */
         usedIus: number;
         /**
-         * The Project's cap over its whole life in IUs, or null when it has none.
+         * The Mission's cap over its whole life in IUs, or null when it has none.
          */
         capIus: number | null;
         /**
-         * IUs the Prime has caused to be charged for this Project in the current billing cycle.
+         * IUs the Prime has caused to be charged for this Mission in the current billing cycle.
          */
         monthlyUsedIus: number;
         /**
-         * The Project's cap in IUs for each billing cycle, or null when it has none.
+         * The Mission's cap in IUs for each billing cycle, or null when it has none.
          */
         monthlyCapIus: number | null;
         /**
@@ -49638,7 +49638,7 @@ export type SaveMissionSuccessObjectAttachmentsItemPartners = Array<{
 }>;
 
 /**
- * How the Project relates to it: subject, request, response, evidence or outcome.
+ * How the Mission relates to it: subject, request, response, evidence or outcome.
  */
 export type SaveMissionSuccessObjectAttachmentsItemRelation = 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
 
@@ -49704,11 +49704,11 @@ export type SaveMissionSuccessObjectBounds = {
          */
         maxActionsPerDay: number;
         /**
-         * The Project's cap in IUs, or null for the account's spending cap alone.
+         * The Mission's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
         /**
-         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
          */
         monthlyIuBudget: number | null;
     };
@@ -49899,11 +49899,11 @@ export type SaveMissionSuccessObjectPendingBounds = {
          */
         maxActionsPerDay: number;
         /**
-         * The Project's cap in IUs, or null for the account's spending cap alone.
+         * The Mission's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
         /**
-         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
          */
         monthlyIuBudget: number | null;
     };
@@ -50045,7 +50045,7 @@ export type SaveMissionSuccessObjectUsedHereAudiences = {
         name: string | null;
     }>;
     /**
-     * How many the Project uses.
+     * How many the Mission uses.
      */
     total: number;
 };
@@ -50067,7 +50067,7 @@ export type SaveMissionSuccessObjectUsedHereCatalogs = {
         name: string | null;
     }>;
     /**
-     * How many the Project uses.
+     * How many the Mission uses.
      */
     total: number;
 };
@@ -50089,7 +50089,7 @@ export type SaveMissionSuccessObjectUsedHereCreatives = {
         name: string | null;
     }>;
     /**
-     * How many the Project uses.
+     * How many the Mission uses.
      */
     total: number;
 };
@@ -50102,7 +50102,7 @@ export type SaveMissionSuccessProject = {
     createdByUserId: string | null;
     createdBy: {
         /**
-         * The person's user id; equals the Project's createdByUserId.
+         * The person's user id; equals the Mission's createdByUserId.
          */
         id: string;
         /**
@@ -50113,7 +50113,7 @@ export type SaveMissionSuccessProject = {
     advertiserId: string | null;
     advertiser: {
         /**
-         * The advertiser id; equals the Project's advertiserId.
+         * The advertiser id; equals the Mission's advertiserId.
          */
         id: string;
         /**
@@ -50124,7 +50124,7 @@ export type SaveMissionSuccessProject = {
     space: {
         kind: 'advertiser';
         /**
-         * The advertiser id; equals the Project's advertiserId.
+         * The advertiser id; equals the Mission's advertiserId.
          */
         id: string;
         /**
@@ -50512,7 +50512,7 @@ export type SaveMissionSuccessProject = {
              */
             pacingIndex: number | null;
             /**
-             * How the Project is pacing now, from the pacing index and the account's pacing bands.
+             * How the Mission is pacing now, from the pacing index and the account's pacing bands.
              */
             paceVerdict: 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
             /**
@@ -50553,7 +50553,7 @@ export type SaveMissionSuccessProject = {
          */
         goalWithheld: 'no_delivery_goal' | 'mixed_units' | 'buy_not_judgeable' | 'fx_rate_unavailable' | 'currency_unavailable' | 'unavailable' | null;
         /**
-         * The Project judge's verdict on the objective and each wave. Not built yet.
+         * The Mission judge's verdict on the objective and each wave. Not built yet.
          */
         judge: null;
     };
@@ -50563,7 +50563,7 @@ export type SaveMissionSuccessProject = {
          */
         total: number | null;
         /**
-         * The budget currency of the Project's current bounds revision.
+         * The budget currency of the Mission's current bounds revision.
          */
         currency: string;
         /**
@@ -50588,19 +50588,19 @@ export type SaveMissionSuccessProject = {
     } | null;
     iuUse: {
         /**
-         * IUs the Prime has caused to be charged for this Project over its life.
+         * IUs the Prime has caused to be charged for this Mission over its life.
          */
         usedIus: number;
         /**
-         * The Project's cap over its whole life in IUs, or null when it has none.
+         * The Mission's cap over its whole life in IUs, or null when it has none.
          */
         capIus: number | null;
         /**
-         * IUs the Prime has caused to be charged for this Project in the current billing cycle.
+         * IUs the Prime has caused to be charged for this Mission in the current billing cycle.
          */
         monthlyUsedIus: number;
         /**
-         * The Project's cap in IUs for each billing cycle, or null when it has none.
+         * The Mission's cap in IUs for each billing cycle, or null when it has none.
          */
         monthlyCapIus: number | null;
         /**
@@ -50861,7 +50861,7 @@ export type SaveMissionSuccessProjectAttachmentsItemPartners = Array<{
 }>;
 
 /**
- * How the Project relates to it: subject, request, response, evidence or outcome.
+ * How the Mission relates to it: subject, request, response, evidence or outcome.
  */
 export type SaveMissionSuccessProjectAttachmentsItemRelation = 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
 
@@ -50927,11 +50927,11 @@ export type SaveMissionSuccessProjectBounds = {
          */
         maxActionsPerDay: number;
         /**
-         * The Project's cap in IUs, or null for the account's spending cap alone.
+         * The Mission's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
         /**
-         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
          */
         monthlyIuBudget: number | null;
     };
@@ -51122,11 +51122,11 @@ export type SaveMissionSuccessProjectPendingBounds = {
          */
         maxActionsPerDay: number;
         /**
-         * The Project's cap in IUs, or null for the account's spending cap alone.
+         * The Mission's cap in IUs, or null for the account's spending cap alone.
          */
         iuBudget: number | null;
         /**
-         * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
          */
         monthlyIuBudget: number | null;
     };
@@ -51268,7 +51268,7 @@ export type SaveMissionSuccessProjectUsedHereAudiences = {
         name: string | null;
     }>;
     /**
-     * How many the Project uses.
+     * How many the Mission uses.
      */
     total: number;
 };
@@ -51290,7 +51290,7 @@ export type SaveMissionSuccessProjectUsedHereCatalogs = {
         name: string | null;
     }>;
     /**
-     * How many the Project uses.
+     * How many the Mission uses.
      */
     total: number;
 };
@@ -51312,7 +51312,7 @@ export type SaveMissionSuccessProjectUsedHereCreatives = {
         name: string | null;
     }>;
     /**
-     * How many the Project uses.
+     * How many the Mission uses.
      */
     total: number;
 };
@@ -52221,7 +52221,7 @@ export type SavePrimeFunctionData = {
          */
         state?: 'paused' | 'active';
         /**
-         * The workspace file (a .py file of at most 256 KB) the function runs: in its Project’s workspace, or the account’s when it has no Project. One over 5,000 lines fails Apostra’s review. Required to propose.
+         * The workspace file (a .py file of at most 256 KB) the function runs: in its Mission’s workspace, or the account’s when it has no Mission. One over 5,000 lines fails Apostra’s review. Required to propose.
          */
         workspaceFileId?: string;
         /**
@@ -52307,7 +52307,7 @@ export type SavePrimeFunctionData = {
          */
         advertiserIds?: Array<string>;
         /**
-         * The Project (Mission) it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Project holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.
+         * The Mission it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Mission holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.
          */
         projectId?: string;
         /**
@@ -52631,15 +52631,15 @@ export type SavePrimeFunctionSuccessPrimeFunctionReviewUsage = {
 export type SaveProjectData = {
     body: unknown & {
         /**
-         * The Project to change. Omit it to create a Project.
+         * The Mission to change. Omit it to create a Mission.
          */
         id?: SaveMissionRequestId;
         /**
-         * Idempotency key for a create: repeating it returns the same Project and conversation.
+         * Idempotency key for a create: repeating it returns the same Mission and conversation.
          */
         clientRequestId?: SaveMissionRequestClientRequestId;
         /**
-         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Project is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
          */
         name?: string;
         /**
@@ -52647,19 +52647,19 @@ export type SaveProjectData = {
          */
         objectives?: string;
         /**
-         * The language the Prime writes this Project in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.
+         * The language the Prime writes this Mission in, not a targeting language. On a create it names the language; with an id it switches it, for text written from then on, and never rewrites what is saved. null clears it. Omit it on a create to take the language of the person who starts it.
          */
         language?: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
         /**
-         * The Project belongs to this advertiser; omit for an account-level Project. With an id: sets it once on an empty account-level Project. Then fixed.
+         * The Mission belongs to this advertiser; omit for an account-level Mission. With an id: sets it once on an empty account-level Mission. Then fixed.
          */
         advertiserId?: SaveMissionRequestAdvertiserId;
         /**
-         * Create only: what the Project is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
+         * Create only: what the Mission is for, an advertiser ({kind: "advertiser", id}, the same as advertiserId) or a desk ({kind: "desk", key}). Not with advertiserId. A desk is set only on one of Apostra's own accounts, by a staff member's approval, and only a person changes it afterwards.
          */
         space?: {
             /**
-             * The Project is for an advertiser.
+             * The Mission is for an advertiser.
              */
             kind: 'advertiser';
             /**
@@ -52669,7 +52669,7 @@ export type SaveProjectData = {
             key?: never;
         } | {
             /**
-             * The Project works a desk of one of Apostra's own accounts.
+             * The Mission works a desk of one of Apostra's own accounts.
              */
             kind: 'desk';
             /**
@@ -52679,19 +52679,19 @@ export type SaveProjectData = {
             id?: never;
         };
         /**
-         * The Project this one is part of: another Project of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
+         * The Mission this one is part of: another Mission of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
          */
         parentProjectId?: string | null;
         /**
-         * Create only: an existing active, shared chat of yours that becomes the Project's conversation, once. Omit it to make a new conversation.
+         * Create only: an existing active, shared chat of yours that becomes the Mission's conversation, once. Omit it to make a new conversation.
          */
         sessionId?: SaveMissionRequestSessionId;
         /**
-         * Create only: what the Project is about.
+         * Create only: what the Mission is about.
          */
         attachments?: Array<SaveMissionRequestAttachmentsItem>;
         /**
-         * Create only: the agreed plan, saved with the Project on the same approval, or none at all. Omit it to create a Project with no plan.
+         * Create only: the agreed plan, saved with the Mission on the same approval, or none at all. Omit it to create a Mission with no plan.
          */
         planSteps?: Array<{
             /**
@@ -52703,7 +52703,7 @@ export type SaveProjectData = {
              */
             waitingOn: {
                 /**
-                 * person: a person on the Project. partner: the sellers. agent: the Prime.
+                 * person: a person on the Mission. partner: the sellers. agent: the Prime.
                  */
                 party: 'person' | 'partner' | 'agent';
             };
@@ -52819,11 +52819,11 @@ export type SaveProjectData = {
                  */
                 maxActionsPerDay?: number;
                 /**
-                 * The Project's cap in IUs, or null for the account's spending cap alone.
+                 * The Mission's cap in IUs, or null for the account's spending cap alone.
                  */
                 iuBudget?: number | null;
                 /**
-                 * The Project's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+                 * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
                  */
                 monthlyIuBudget?: number | null;
             };
@@ -52930,23 +52930,23 @@ export type SaveProjectData = {
             custom_policies?: Array<unknown>;
         };
         /**
-         * Edit only, with bounds: the newest bounds revision from your last read of the Project, pendingBounds.revision when one waits, else bounds.revision. If the Project has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Project again and retry. Omit it to save without the check.
+         * Edit only, with bounds: the newest bounds revision from your last read of the Mission, pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and retry. Omit it to save without the check.
          */
         expectedRevision?: number;
         /**
-         * true stops this Project's lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.
+         * true stops this Mission's lead at once. false resumes it, for an administrator signed in as themselves; the administrator who approved the bounds resumes at once, another needs approval. Send it with the id and only reason, idempotencyKey and dryRun.
          */
         autonomyPaused?: boolean;
         /**
-         * Edit only: true archives the Project, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.
+         * Edit only: true archives the Mission, which stops its lead and makes it and its conversation read-only; false restores it, and it then needs its limits approved again. Send it alone with the id.
          */
         isArchived?: boolean;
         /**
-         * Edit only: true follows the Project, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Project. Send it alone with the id.
+         * Edit only: true follows the Mission, so you get its updates without being in it; false stops following. Following gives no decision and no write. Refused when you are already in the Mission. Send it alone with the id.
          */
         follow?: boolean;
         /**
-         * Edit only: the Prime's canvas for this Project, written only by the Project lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
+         * Edit only: the Prime's canvas for this Mission, written only by the Mission lead in a turn a person started. A scheduled or event turn saves a draft (reason required) that a person previews and accepts. Send it with the id, expectedVersion, and only reason, idempotencyKey and dryRun.
          */
         canvas?: {
             /**
@@ -56365,7 +56365,7 @@ export type SaveSessionData = {
             stop?: true;
         };
         /**
-         * Report your own harness run to a Project. Needs clientRequestId, no other change.
+         * Report your own harness run to a Mission. Needs clientRequestId, no other change.
          */
         report?: {
             /**
@@ -57980,7 +57980,7 @@ export type SaveWorkItemData = {
          */
         id?: string;
         /**
-         * For plan_step: the Project whose plan this changes.
+         * For plan_step: the Mission whose plan this changes.
          */
         projectId?: string;
         /**
@@ -57988,7 +57988,7 @@ export type SaveWorkItemData = {
          */
         clientRequestId?: string;
         /**
-         * For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a Project.
+         * For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a Mission.
          */
         steps?: Array<{
             /**
@@ -58004,7 +58004,7 @@ export type SaveWorkItemData = {
              */
             waitingOn?: {
                 /**
-                 * person: a person on the Project. partner: the sellers. agent: the Prime.
+                 * person: a person on the Mission. partner: the sellers. agent: the Prime.
                  */
                 party: 'person' | 'partner' | 'agent';
             };
@@ -58025,7 +58025,7 @@ export type SaveWorkItemData = {
              */
             size?: 'micro' | 'small' | 'medium' | 'large' | null;
             /**
-             * A Project person's user id; null clears the assignment.
+             * A Mission person's user id; null clears the assignment.
              */
             assignedTo?: string | null;
             /**
@@ -58691,11 +58691,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -58739,7 +58739,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -58871,15 +58871,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -59407,11 +59407,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -59455,7 +59455,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -59587,15 +59587,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -60208,11 +60208,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -60256,7 +60256,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -60388,15 +60388,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -60920,11 +60920,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -60968,7 +60968,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -61100,15 +61100,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -61633,11 +61633,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -61681,7 +61681,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -61809,15 +61809,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -62341,11 +62341,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -62389,7 +62389,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -62521,15 +62521,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -63057,11 +63057,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -63105,7 +63105,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -63233,15 +63233,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -63929,11 +63929,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -63977,7 +63977,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -64109,15 +64109,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -64819,11 +64819,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -64867,7 +64867,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -64999,15 +64999,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -65624,11 +65624,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -65672,7 +65672,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -65804,15 +65804,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -66339,11 +66339,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -66387,7 +66387,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -66519,15 +66519,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -67055,11 +67055,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -67103,7 +67103,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -67235,15 +67235,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -67771,11 +67771,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -67819,7 +67819,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -67951,15 +67951,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -68487,11 +68487,11 @@ export type SearchData = {
              */
             sessionId?: string;
             /**
-             * For kind agent_record: only account, advertiser, Project or your own (person) memory.
+             * For kind agent_record: only account, advertiser, Mission or your own (person) memory.
              */
             recordScope?: 'account' | 'advertiser' | 'project' | 'person';
             /**
-             * For kind agent_record, session_event, workspace_file or prime_function: only this Project’s (a Project id); for workspace_file, null means the account’s.
+             * For kind agent_record, session_event, workspace_file or prime_function: only this Mission’s (a Mission id); for workspace_file, null means the account’s.
              */
             projectId?: string | null;
             /**
@@ -68535,7 +68535,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Project: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -68667,15 +68667,15 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind project: also list archived Projects. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind project: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
              */
             includeArchived?: boolean;
             /**
-             * For kind project: true keeps only the account-level Projects (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
+             * For kind project: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
             /**
-             * For kind project: keeps the Projects of this account that are part of the Project with this id (a prj_ id). The Project’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
+             * For kind project: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentProjectId?: string;
             /**
@@ -69109,14 +69109,14 @@ export type SearchResponses = {
                     value: string | null;
                     count: number;
                     /**
-                     * Projects only, with filter.sort attention: how many of the group Projects have something waiting on a person.
+                     * Missions only, with filter.sort attention: how many of the group Missions have something waiting on a person.
                      */
                     needsYou?: number;
                 }>;
                 truncated: boolean;
                 otherCount?: number;
                 /**
-                 * Projects only, when more groups remain: send it as cursor with the same search for the next groups.
+                 * Missions only, when more groups remain: send it as cursor with the same search for the next groups.
                  */
                 nextCursor?: string;
                 /**

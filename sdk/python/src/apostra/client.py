@@ -205,11 +205,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.OpenCampaignsPageResult], self._request_with_response("open_campaigns_page", input, account_id=account_id, timeout=timeout))
 
     def open_canvas_page(self, input: models.OpenCanvasPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCanvasPageResult:
-        "Open a Project's canvas. The page loads itself, so do not repeat what it shows."
+        "Open a Mission's canvas. The page loads itself, so do not repeat what it shows."
         return cast("models.OpenCanvasPageResult", self._request("open_canvas_page", input, account_id=account_id, timeout=timeout))
 
     def open_canvas_page_with_response(self, input: models.OpenCanvasPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenCanvasPageResult]:
-        "Open a Project's canvas. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        "Open a Mission's canvas. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenCanvasPageResult], self._request_with_response("open_canvas_page", input, account_id=account_id, timeout=timeout))
 
     def open_catalog_file_picker(self, input: models.OpenCatalogFilePickerInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCatalogFilePickerResult:
@@ -277,11 +277,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.OpenMediaPartnersPageResult], self._request_with_response("open_media_partners_page", input, account_id=account_id, timeout=timeout))
 
     def open_mission_page(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenMissionPageResult:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+        "Open a Mission as a page. The page loads itself, so do not repeat what it shows."
         return cast("models.OpenMissionPageResult", self._request("open_mission_page", input, account_id=account_id, timeout=timeout))
 
     def open_mission_page_with_response(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenMissionPageResult]:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        "Open a Mission as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenMissionPageResult], self._request_with_response("open_mission_page", input, account_id=account_id, timeout=timeout))
 
     def open_page(self, input: models.OpenPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenPageResult:
@@ -677,11 +677,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveMediaKitResult], self._request_with_response("save_media_kit", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_mission(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveMissionResult:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+        "Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
         return cast("models.SaveMissionResult", self._request("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_mission_with_response(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveMissionResult]:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
+        "Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveMissionResult], self._request_with_response("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_notification_config(self, input: models.SaveNotificationConfigInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveNotificationConfigResult:
@@ -749,11 +749,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveSellerResult], self._request_with_response("save_seller", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_session(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSessionResult:
-        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
         return cast("models.SaveSessionResult", self._request("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_session_with_response(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveSessionResult]:
-        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveSessionResult], self._request_with_response("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_signal(self, input: models.SaveSignalInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSignalResult:
@@ -773,11 +773,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveWholesaleProductResult], self._request_with_response("save_wholesale_product", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_work_item(self, input: models.SaveWorkItemInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWorkItemResult:
-        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence."
+        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence."
         return cast("models.SaveWorkItemResult", self._request("save_work_item", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_work_item_with_response(self, input: models.SaveWorkItemInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveWorkItemResult]:
-        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence. Returns the data together with response headers and request ID."
+        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveWorkItemResult], self._request_with_response("save_work_item", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_workspace_file(self, input: models.SaveWorkspaceFileInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWorkspaceFileResult:
@@ -1022,11 +1022,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.OpenCampaignsPageResult], await self._request_with_response("open_campaigns_page", input, account_id=account_id, timeout=timeout))
 
     async def open_canvas_page(self, input: models.OpenCanvasPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCanvasPageResult:
-        "Open a Project's canvas. The page loads itself, so do not repeat what it shows."
+        "Open a Mission's canvas. The page loads itself, so do not repeat what it shows."
         return cast("models.OpenCanvasPageResult", await self._request("open_canvas_page", input, account_id=account_id, timeout=timeout))
 
     async def open_canvas_page_with_response(self, input: models.OpenCanvasPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenCanvasPageResult]:
-        "Open a Project's canvas. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        "Open a Mission's canvas. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenCanvasPageResult], await self._request_with_response("open_canvas_page", input, account_id=account_id, timeout=timeout))
 
     async def open_catalog_file_picker(self, input: models.OpenCatalogFilePickerInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenCatalogFilePickerResult:
@@ -1094,11 +1094,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.OpenMediaPartnersPageResult], await self._request_with_response("open_media_partners_page", input, account_id=account_id, timeout=timeout))
 
     async def open_mission_page(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenMissionPageResult:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows."
+        "Open a Mission as a page. The page loads itself, so do not repeat what it shows."
         return cast("models.OpenMissionPageResult", await self._request("open_mission_page", input, account_id=account_id, timeout=timeout))
 
     async def open_mission_page_with_response(self, input: models.OpenMissionPageInput, *, account_id: str | None = None, timeout: float | None = None) -> ResponseDetails[models.OpenMissionPageResult]:
-        "Open a Project as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
+        "Open a Mission as a page. The page loads itself, so do not repeat what it shows. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenMissionPageResult], await self._request_with_response("open_mission_page", input, account_id=account_id, timeout=timeout))
 
     async def open_page(self, input: models.OpenPageInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenPageResult:
@@ -1494,11 +1494,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveMediaKitResult], await self._request_with_response("save_media_kit", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_mission(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveMissionResult:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+        "Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
         return cast("models.SaveMissionResult", await self._request("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_mission_with_response(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveMissionResult]:
-        "Create a Buyer account's Project (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
+        "Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveMissionResult], await self._request_with_response("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_notification_config(self, input: models.SaveNotificationConfigInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveNotificationConfigResult:
@@ -1566,11 +1566,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveSellerResult], await self._request_with_response("save_seller", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_session(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSessionResult:
-        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer."
         return cast("models.SaveSessionResult", await self._request("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_session_with_response(self, input: models.SaveSessionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveSessionResult]:
-        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Project (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
+        "Buyer Session: change participants, or steer a run as the signed-in person: run (runId, message or stop), clientRequestId. Staff: report your own harness run to a Mission (report, clientRequestId). Seller Session: private note (action record_note, note, clientRequestId). Never messages a customer. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveSessionResult], await self._request_with_response("save_session", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_signal(self, input: models.SaveSignalInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveSignalResult:
@@ -1590,11 +1590,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveWholesaleProductResult], await self._request_with_response("save_wholesale_product", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_work_item(self, input: models.SaveWorkItemInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWorkItemResult:
-        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence."
+        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence."
         return cast("models.SaveWorkItemResult", await self._request("save_work_item", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_work_item_with_response(self, input: models.SaveWorkItemInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveWorkItemResult]:
-        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Project plan. Repeats preserve evidence. Returns the data together with response headers and request ID."
+        "Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveWorkItemResult], await self._request_with_response("save_work_item", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_workspace_file(self, input: models.SaveWorkspaceFileInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWorkspaceFileResult:

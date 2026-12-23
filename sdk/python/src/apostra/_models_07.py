@@ -2053,7 +2053,7 @@ class SaveSessionInput(TypedDict):
     run: NotRequired[SaveSessionInputRun]
     '\n    Steer a run as the signed-in person. Needs clientRequestId and no other change.\n    '
     report: NotRequired[SaveSessionInputReport]
-    '\n    Report your own harness run to a Project. Needs clientRequestId, no other change.\n    '
+    '\n    Report your own harness run to a Mission. Needs clientRequestId, no other change.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -2848,7 +2848,7 @@ class SaveWorkItemInputStepsItemRepeatValue(TypedDict):
 
 class SaveWorkItemInputStepsItemWaitingOn(TypedDict):
     party: Literal["person", "partner", "agent"]
-    '\n    person: a person on the Project. partner: the sellers. agent: the Prime.\n    '
+    '\n    person: a person on the Mission. partner: the sellers. agent: the Prime.\n    '
 
 class SaveWorkItemInputStepsItem(TypedDict):
     id: NotRequired[str]
@@ -2866,7 +2866,7 @@ class SaveWorkItemInputStepsItem(TypedDict):
     size: NotRequired[Literal["micro", "small", "medium", "large"] | None]
     '\n    The size of the task the step is: micro, small, medium or large. The Mission shows an estimated IUs from the sizes of its open steps; a step with no size is left out of it. null clears it on an existing step. Not for a repeating step.\n    '
     assignedTo: NotRequired[str | None]
-    '\n    A Project person\'s user id; null clears the assignment.\n    '
+    '\n    A Mission person\'s user id; null clears the assignment.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]
     '\n    End an existing step: completed, or cancelled to drop it. An ended step is not reopened.\n    '
     repeat: NotRequired[SaveWorkItemInputStepsItemRepeatValue | None]
@@ -2892,11 +2892,11 @@ class SaveWorkItemInput(TypedDict):
     id: NotRequired[str]
     '\n    Work-item identifier from search or get. Required for every kind but plan_step.\n    '
     projectId: NotRequired[str]
-    '\n    For plan_step: the Project whose plan this changes.\n    '
+    '\n    For plan_step: the Mission whose plan this changes.\n    '
     clientRequestId: NotRequired[str]
     '\n    For plan_step: a key of yours. A repeated create makes no second step and answers unchanged.\n    '
     steps: NotRequired[list[SaveWorkItemInputStepsItem]]
-    '\n    For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a Project.\n    '
+    '\n    For plan_step: one to 12 steps, saved together or not at all; at most 100 steps stay open in a Mission.\n    '
     sourceId: NotRequired[str]
     '\n    Required for `modular_source`; copy it from search.\n    '
     status: NotRequired[Literal["approved", "rejected", "completed"]]

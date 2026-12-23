@@ -506,7 +506,7 @@ class GetDeliveryInputFilters(TypedDict):
     channelGroupId: NotRequired[str]
     '\n    Campaign delivery: filter to one channel group.\n    '
     projectId: NotRequired[str]
-    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind \'project\').\n    '
+    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind \'project\').\n    '
     buyerAccountId: NotRequired[int]
     '\n    Margin: filter to one buyer Account id.\n    '
     mediaBuyId: NotRequired[str]
@@ -743,7 +743,7 @@ class GetDeliveryInput(TypedDict):
     cursor: NotRequired[str]
     '\n    Opaque nextCursor from the same query and limit.\n    '
     rollup: NotRequired[Literal["creative", "creative_name", "package", "tag", "project", "seller", "format"]]
-    '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Project, seller or creative format, across all buys (answer.rollup).\n    '
+    '\n    campaign_creative_delivery: one ranked row per creative, exact ad name, package (ad set), Mission, seller or creative format, across all buys (answer.rollup).\n    '
     assess: NotRequired[GetDeliveryInputAssess]
     '\n    With rollup package: your thresholds (no defaults). Rows get assessment with a server-decided status.\n    '
     over_time: NotRequired[GetDeliveryInputOverTime]
@@ -2673,7 +2673,7 @@ class GetDeliverySuccessQueryFilters(TypedDict):
     channelGroupId: NotRequired[str]
     '\n    Campaign delivery: filter to one channel group.\n    '
     projectId: NotRequired[str]
-    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Project (get kind \'project\').\n    '
+    '\n    Campaign delivery or creative delivery: filter to the campaigns and media buys attached to one Mission (get kind \'project\').\n    '
     buyerAccountId: NotRequired[int]
     '\n    Margin: filter to one buyer Account id.\n    '
     mediaBuyId: NotRequired[str]
@@ -4296,11 +4296,11 @@ class GetInputKindAdvertiserAccess(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -4453,11 +4453,11 @@ class GetInputKindAgentRecord(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -4576,11 +4576,11 @@ class GetInputKindAudience(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -4703,11 +4703,11 @@ class GetInputKindBuyerRfp(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -4828,11 +4828,11 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -4955,11 +4955,11 @@ class GetInputKindConnection(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5082,11 +5082,11 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5209,11 +5209,11 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5334,11 +5334,11 @@ class GetInputKindCreativeEngine(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5459,11 +5459,11 @@ class GetInputKindCreativeFormat(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5584,11 +5584,11 @@ class GetInputKindCreativeSession(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5709,11 +5709,11 @@ class GetInputKindMaterial(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5836,11 +5836,11 @@ class GetInputKindPrimeFunction(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -5961,11 +5961,11 @@ class GetInputKindProposal(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6088,11 +6088,11 @@ class GetInputKindSeller(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6215,11 +6215,11 @@ class GetInputKindSessionEvent(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6340,11 +6340,11 @@ class GetInputKindSession(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6467,11 +6467,11 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6600,11 +6600,11 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6727,11 +6727,11 @@ class GetInputKindWholesaleProductWithSourceId(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6858,11 +6858,11 @@ class GetInputKindWorkItem(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
@@ -6985,11 +6985,11 @@ class GetInputKindWorkspaceFile(TypedDict):
     limit: NotRequired[int]
     '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
     threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
-    '\n    For a Project conversation: keep only thread starts in these states.\n    '
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
     threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
-    '\n    For a Project conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
     openThreads: NotRequired[Literal[True]]
-    '\n    For a Project conversation: keep only open threads.\n    '
+    '\n    For a Mission conversation: keep only open threads.\n    '
     eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
     '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
     runsOf: NotRequired[str]
