@@ -2452,7 +2452,7 @@ class SaveMissionResultActionApprovalRequiredApproversItem(TypedDict):
     name: str | None
     email: str | None
 
-class SaveMissionResultKindProjectCanvasVersion(TypedDict):
+class SaveMissionResultKindMissionCanvasVersion(TypedDict):
     version: int
     state: Literal["draft", "accepted", "declined", "superseded"]
     basedOnVersion: int | None
@@ -2460,9 +2460,13 @@ class SaveMissionResultKindProjectCanvasVersion(TypedDict):
     sizeBytes: int
     updatedAt: str
 
-class SaveMissionResultKindProjectCanvas(TypedDict):
+class SaveMissionResultKindMissionCanvas(TypedDict):
     action: Literal["saved", "draft_saved", "accepted", "declined", "unchanged", "would_save"]
-    version: SaveMissionResultKindProjectCanvasVersion
+    version: SaveMissionResultKindMissionCanvasVersion
+
+SaveMissionResultKindProjectCanvas: TypeAlias = SaveMissionResultKindMissionCanvas
+
+SaveMissionResultKindProjectCanvasVersion: TypeAlias = SaveMissionResultKindMissionCanvasVersion
 
 class SaveMissionSuccessAgentApproval(TypedDict):
     id: str
@@ -4306,16 +4310,18 @@ class SaveMissionResultActionPreview(TypedDict):
     outcome: Literal["would_save", "would_request_approval", "unchanged"]
     project: SaveMissionSuccessProject
 
-class SaveMissionResultKindProject(TypedDict):
+class SaveMissionResultKindMission(TypedDict):
     deprecated: NotRequired[SaveMissionSuccessDeprecated]
     '\n    True when the call used an old name of this tool.\n    '
     replacement: NotRequired[SaveMissionSuccessReplacement]
     '\n    The tool that replaces the old name called.\n    '
-    kind: Literal["project"]
+    kind: Literal["mission"]
     object: SaveMissionSuccessObject
-    canvas: NotRequired[SaveMissionResultKindProjectCanvas]
+    canvas: NotRequired[SaveMissionResultKindMissionCanvas]
 
-SaveMissionResult: TypeAlias = "SaveMissionResultKindProject | SaveMissionResultActionApprovalRequired | SaveMissionResultActionPreview"
+SaveMissionResult: TypeAlias = "SaveMissionResultKindMission | SaveMissionResultActionApprovalRequired | SaveMissionResultActionPreview"
+
+SaveMissionResultKindProject: TypeAlias = SaveMissionResultKindMission
 
 class SaveNotificationConfigInputContent(TypedDict):
     kind: Literal["usage.allowance_threshold"]
@@ -4817,7 +4823,7 @@ class SavePrimeFunctionInput(TypedDict):
     '\n    The one advertiser it runs for. Or send advertiserIds.\n    '
     advertiserIds: NotRequired[list[str]]
     '\n    An account-level function’s advertisers, 1 to 20. Or send advertiserId.\n    '
-    projectId: NotRequired[str]
+    missionId: NotRequired[str]
     '\n    The Mission it works for and posts in, required to propose except on a seat binding: that advertiser’s, or an account-level Mission holding every named advertiser. Work across a whole advertiser goes in a standing Mission for it.\n    '
     seat: NotRequired[str]
     '\n    Reserved for Apostra’s own account; always null on yours, and a proposal that sets it is refused.\n    '
@@ -4831,6 +4837,8 @@ class SavePrimeFunctionInput(TypedDict):
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
+    projectId: NotRequired[str]
+    '\n    Deprecated: use missionId.\n    '
 
 class SavePrimeFunctionResultActionApprovalRequiredApproversItem(TypedDict):
     name: str | None
@@ -4922,7 +4930,7 @@ class SavePrimeFunctionSuccessPrimeFunction(TypedDict):
     accountId: str
     advertiserId: str | None
     advertiserIds: list[str] | None
-    projectId: str | None
+    missionId: str | None
     seat: str | None
     workspaceFileId: str | None
     workspaceRevision: int
@@ -4945,6 +4953,8 @@ class SavePrimeFunctionSuccessPrimeFunction(TypedDict):
     createdAt: str
     updatedAt: str
     review: SavePrimeFunctionSuccessPrimeFunctionReview | None
+    projectId: str | None
+    '\n    Deprecated: use missionId.\n    '
 
 class SavePrimeFunctionResultActionApprovalRequired(TypedDict):
     action: Literal["approval_required"]
@@ -5084,13 +5094,34 @@ SaveProjectResultActionApprovalRequiredApproversItem: TypeAlias = SaveMissionRes
 
 SaveProjectResultActionPreview: TypeAlias = SaveMissionResultActionPreview
 
-SaveProjectResultKindProject: TypeAlias = SaveMissionResultKindProject
+class SaveProjectResultKindMissionCanvasVersion(TypedDict):
+    version: int
+    state: Literal["draft", "accepted", "declined", "superseded"]
+    basedOnVersion: int | None
+    sha256: str
+    sizeBytes: int
+    updatedAt: str
 
-SaveProjectResult: TypeAlias = "SaveProjectResultKindProject | SaveProjectResultActionApprovalRequired | SaveProjectResultActionPreview"
+class SaveProjectResultKindMissionCanvas(TypedDict):
+    action: Literal["saved", "draft_saved", "accepted", "declined", "unchanged", "would_save"]
+    version: SaveProjectResultKindMissionCanvasVersion
 
-SaveProjectResultKindProjectCanvas: TypeAlias = SaveMissionResultKindProjectCanvas
+class SaveProjectResultKindMission(TypedDict):
+    deprecated: NotRequired[SaveMissionSuccessDeprecated]
+    '\n    True when the call used an old name of this tool.\n    '
+    replacement: NotRequired[SaveMissionSuccessReplacement]
+    '\n    The tool that replaces the old name called.\n    '
+    kind: Literal["mission"]
+    object: SaveMissionSuccessObject
+    canvas: NotRequired[SaveProjectResultKindMissionCanvas]
 
-SaveProjectResultKindProjectCanvasVersion: TypeAlias = SaveMissionResultKindProjectCanvasVersion
+SaveProjectResult: TypeAlias = "SaveProjectResultKindMission | SaveProjectResultActionApprovalRequired | SaveProjectResultActionPreview"
+
+SaveProjectResultKindProject: TypeAlias = SaveMissionResultKindMission
+
+SaveProjectResultKindProjectCanvas: TypeAlias = SaveMissionResultKindMissionCanvas
+
+SaveProjectResultKindProjectCanvasVersion: TypeAlias = SaveMissionResultKindMissionCanvasVersion
 
 SaveProjectSuccessAgentApproval: TypeAlias = SaveMissionSuccessAgentApproval
 
