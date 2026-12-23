@@ -1420,7 +1420,7 @@
         ]
       }
     ],
-    "summary": "Save content you supply: advertiserId/campaignId, name, message, assets (landing_page_url, social, sourceAssetRef/sourceAssets). New media like radio spots: use save_creative_session. One format selector: formatKind+formatParams or creativeFormatId+formatOptionRef. libraryRole: Buyer Account only."
+    "summary": "Save content you supply: advertiserId/campaignId, name, message, assets (landing_page_url, social, sourceAssetRef/sourceAssets). New media like radio spots: save_creative_session. One format selector: formatKind+formatParams or creativeFormatId+formatOptionRef. libraryRole: Campaign management only."
   },
   "save_creative_asset": {
     "path": "/tools/save_creative_asset",
@@ -1689,7 +1689,7 @@
         ]
       }
     ],
-    "summary": "Create a Buyer account's Mission (omit id; planSteps saves its plan with it), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas or canvasDraft. Wider bounds return approval_required. reallocation_threshold is a currency amount."
+    "summary": "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount."
   },
   "save_notification_config": {
     "path": "/tools/save_notification_config",

@@ -1850,7 +1850,7 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     runId: NotRequired[str]
     '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
     buyerAccountId: NotRequired[int]
-    '\n    For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
     memberAccountId: NotRequired[int]
     '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
     accountId: NotRequired[int]
@@ -1878,7 +1878,7 @@ class GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdver
     pageId: NotRequired[str]
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
-    '\n    Required for kind work_item: which queue holds it. plan_step is a Buyer account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
     include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems]
@@ -3569,7 +3569,7 @@ class OpenApprovalsInput(TypedDict):
     mediaBuyId: NotRequired[str]
     '\n    Optional media-buy id to open directly in the queue.\n    '
     buyerAccountId: NotRequired[int]
-    '\n    The buyer Account id that disambiguates a buyer-scoped media-buy id.\n    '
+    '\n    The campaign management account id that disambiguates a buyer-scoped media-buy id.\n    '
     creativeId: NotRequired[str]
     '\n    Legacy creative id to focus only when exactly one loaded review version matches. Prefer reviewRef.\n    '
     reviewRef: NotRequired[str]
@@ -4069,11 +4069,11 @@ class OpenMediaBuysPageResult(TypedDict):
 
 class OpenMediaPartnersPageInputFilter(TypedDict):
     selected: NotRequired[bool]
-    '\n    For kind seller in a buyer account: true keeps sellers in your list, false the rest.\n    '
+    '\n    For kind seller in a campaign management account: true keeps sellers in your list, false the rest.\n    '
     region: NotRequired[str]
-    '\n    For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
+    '\n    For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.\n    '
     partnerKind: NotRequired[list[Literal["platform", "media"] | None]]
-    '\n    For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
+    '\n    For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.\n    '
     channel: NotRequired[list[str]]
     '\n    Partners that sell any of these channels.\n    '
     sort: NotRequired[Literal["name", "followers"]]
@@ -5215,7 +5215,7 @@ class RequestSellerReportingUpdateInput(TypedDict):
     mediaBuyId: str
     '\n    Seller media-buy identifier.\n    '
     buyerAccountId: int
-    '\n    Buyer Account id that owns the media buy.\n    '
+    '\n    Campaign management account id that owns the media buy.\n    '
     action: RequestSellerReportingUpdateInputActionKindRefresh | RequestSellerReportingUpdateInputActionKindReplay
     '\n    Refresh current reporting or replay a bounded day range.\n    '
     expectedAccountId: NotRequired[int | str]
@@ -5268,7 +5268,7 @@ class ReviewBuyerChildAccountResultOtherChanges(TypedDict):
 class ReviewBuyerChildAccountResultPlanCoverage(TypedDict):
     covered: bool
     refusal: str | None
-    '\n    Why the Organization plan does not cover a Buyer Account, the plan it needs and the next step; null when covered.\n    '
+    '\n    Why the Organization plan does not cover a campaign management account, the plan it needs and the next step; null when covered.\n    '
 
 ReviewBuyerChildAccountSuccessOperatorUserId: TypeAlias = int
 
@@ -5344,13 +5344,13 @@ class SaveAccountInput(TypedDict):
     customerDomain: NotRequired[str | None]
     '\n    Create only: the new Account domain, or null for none.\n    '
     requireSpendApproval: NotRequired[bool]
-    '\n    With id of a buyer account: whether new spend waits for website approval. true saves; false needs reason and approval. Send it alone.\n    '
+    '\n    With id of a campaign management account: whether new spend waits for website approval. true saves; false needs reason and approval. Send it alone.\n    '
     autonomyPaused: NotRequired[bool]
-    '\n    With id of a buyer account: true stops every Mission\'s lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only reason and dryRun.\n    '
+    '\n    With id of a campaign management account: true stops every Mission\'s lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only reason and dryRun.\n    '
     pacingBands: NotRequired[SaveAccountInputPacingBandsValue | None]
-    '\n    With id of a buyer account: the bands, in percent of the pacing index, that a buy\'s paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.\n    '
+    '\n    With id of a campaign management account: the bands, in percent of the pacing index, that a buy\'s paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.\n    '
     mediaPartnerLimit: NotRequired[SaveAccountInputMediaPartnerLimitValue | None]
-    '\n    With id of a buyer account: the media partners it may use, set by an administrator of its Organization, never by the account\'s own administrators. { ownStorefronts, sellerAccountIds } sets or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.\n    '
+    '\n    With id of a campaign management account: the media partners it may use, set by an administrator of its Organization, never by the account\'s own administrators. { ownStorefronts, sellerAccountIds } sets or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.\n    '
     reason: NotRequired[str]
     '\n    Why this change is needed, shown to the approver. Required to create, rename, archive, restore or turn spend approval off. Optional with autonomyPaused, kept with the stop.\n    '
     dryRun: NotRequired[bool]
@@ -5487,7 +5487,7 @@ class SaveAccountSuccessSaveAccountObject(TypedDict):
     '\n    The Organization the account sits in; null for a standalone account, one that sits in no Organization.\n    '
     settings: SaveAccountSuccessSaveAccountObjectSettings
     requireSpendApproval: bool | None
-    '\n    Whether new spend waits for website approval: a boolean on a buyer account, null otherwise.\n    '
+    '\n    Whether new spend waits for website approval: a boolean on a campaign management account, null otherwise.\n    '
     pacingBands: SaveAccountSuccessSaveAccountObjectPacingBandsValue | None
     '\n    The bands, in percent of the pacing index, that paceVerdict is judged against. null means the defaults, 85, 95 and 110.\n    '
     mediaPartnerLimit: SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValue | None

@@ -98,13 +98,13 @@ prototyping safely.
 
 ## Account structure, who can enter an account, and testing
 
-Apostra has organizations, the Buyer Accounts inside them, and advertisers inside
-a Buyer Account. A Seller Account can test its own Storefront with a sandbox advertiser but cannot create a live Advertiser or buy live media; for live buying use the organization's Buyer Account, or request one with `request_buyer_child_account`. A builder that buys for several clients usually runs one Buyer
-Account with an advertiser for each client. The organization holds people and
+Apostra has organizations, the campaign management accounts inside them, and advertisers inside
+a campaign management account. A Seller Account can test its own Storefront with a sandbox advertiser but cannot create a live Advertiser or buy live media; for live buying use the organization's campaign management account, or request one with `request_buyer_child_account`. A builder that buys for several clients usually runs one campaign management
+account with an advertiser for each client. The organization holds people and
 billing and is not a place to work. An organization member with neither
-a direct permission on a Buyer Account nor ADMIN on the organization cannot enter
+a direct permission on a campaign management account nor ADMIN on the organization cannot enter
 it: `get_status` shows only the organization, and naming the account is refused. Tell them to ask an
-administrator to add them to the Buyer Account as an Editor, then stop live work.
+administrator to add them to the campaign management account as an Editor, then stop live work.
 Read [accounts-and-testing.md](references/accounts-and-testing.md) for that
 handoff, for what the sandbox proves and where it stops, and for server-side
 conversion tracking.

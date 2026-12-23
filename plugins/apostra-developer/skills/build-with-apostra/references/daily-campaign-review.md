@@ -43,7 +43,7 @@ provider read succeeds. Enhanced Reporting is not required for this workflow.
 
 ## Establish the review
 
-1. Confirm that `get_status` now returns a Buyer Account. Resolve the advertiser
+1. Confirm that `get_status` now returns a campaign management account. Resolve the advertiser
    when more than one is in scope instead of mixing unrelated portfolios.
 2. Use the exact seller read, not the search result, to decide whether the
    connected account has a directed campaign subscription. Search campaigns

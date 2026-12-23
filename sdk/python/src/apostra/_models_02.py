@@ -101,7 +101,7 @@ class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInv
 
 class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectIncludedVisualAssetsResultsItem(TypedDict):
     previewAccess: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectIncludedVisualAssetsResultsItemPreviewAccessValue | None]
-    '\n    Null for Buyer accounts until revocable preview links are available.\n    '
+    '\n    Null for campaign management accounts until revocable preview links are available.\n    '
 
 class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectIncludedVisualAssets(TypedDict):
     results: list[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigObjectIncludedVisualAssetsResultsItem]
@@ -1234,7 +1234,7 @@ class GetSellerReportingReceiptsInput(TypedDict):
     mediaBuyId: str
     '\n    Seller media-buy identifier.\n    '
     buyerAccountId: int
-    '\n    Buyer Account id that owns the media buy.\n    '
+    '\n    Campaign management account id that owns the media buy.\n    '
     accountId: NotRequired[int | str]
     '\n    Apostra accountId this call runs in, from get_status.\n    '
 
@@ -1475,7 +1475,7 @@ class GetStatusInput(TypedDict):
     manualWorkSkip: NotRequired[int]
     '\n    With include pendingOperations: items to skip, from manualSourceWork.nextOffset.\n    '
     sellersCursor: NotRequired[str]
-    '\n    Buyer accounts only, with include setup: the setup.sellers.nextCursor of the previous page.\n    '
+    '\n    Campaign management accounts only, with include setup: the setup.sellers.nextCursor of the previous page.\n    '
     changes: NotRequired[GetStatusInputChanges]
     '\n    Follow what changed in up to 20 Missions, conversations or runs. Returns notices (kind and time, never content); read the thing with get.\n    '
     accountId: NotRequired[int | str]
@@ -1492,11 +1492,11 @@ class GetStatusResultAccount(TypedDict):
     company: str
     kind: Literal["buyer", "seller", "org", "developer"] | None
     requireSpendApproval: NotRequired[bool]
-    '\n    Buyer accounts only: true when a launch, a product added to a live media buy or a live budget increase waits for an administrator to approve it on our site.\n    '
+    '\n    Campaign management accounts only: true when a launch, a product added to a live media buy or a live budget increase waits for an administrator to approve it on our site.\n    '
     mediaPartnerLimited: NotRequired[Literal[True]]
-    '\n    Buyer accounts only: true when your Organization limits the media partners this account may use. Absent when it does not. The limit itself is on the account read.\n    '
+    '\n    Campaign management accounts only: true when your Organization limits the media partners this account may use. Absent when it does not. The limit itself is on the account read.\n    '
     agentAutonomy: NotRequired[GetStatusResultAccountAgentAutonomy]
-    '\n    Buyer accounts only: whether the account\'s agent acts on its own in Missions, and whether its stop is on.\n    '
+    '\n    Campaign management accounts only: whether the account\'s agent acts on its own in Missions, and whether its stop is on.\n    '
 
 class GetStatusResultAccountsResultsItem(TypedDict):
     accountId: float

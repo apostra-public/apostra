@@ -3084,7 +3084,7 @@ class SearchInputKindAdServerAdvertiser(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["ad_server_advertiser"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -3204,7 +3204,7 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserId(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["creative_session"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     destination: NotRequired[SearchInputKindCreativeSessionWithFilterAdvertiserIdDestination]
@@ -3248,7 +3248,7 @@ class SearchInputKindCreativeSessionWithFilterCampaignId(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["creative_session"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     destination: NotRequired[SearchInputKindCreativeSessionWithFilterCampaignIdDestination]
@@ -3302,7 +3302,7 @@ class SearchInputKindEventSource(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["event_source"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -3356,7 +3356,7 @@ class SearchInputKindInventorySourceItem(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["inventory_source_item"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -3426,7 +3426,7 @@ class SearchInputKindTargetingValue(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["targeting_value"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -3640,7 +3640,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     docsScope: NotRequired[Literal["caller_relevant", "public_research"]]
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -3842,7 +3842,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     docsScope: NotRequired[Literal["caller_relevant", "public_research"]]
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -4044,7 +4044,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict)
     docsScope: NotRequired[Literal["caller_relevant", "public_research"]]
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -4240,7 +4240,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     docsScope: NotRequired[Literal["caller_relevant", "public_research"]]
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -4443,7 +4443,7 @@ class SearchInputKindAdServerTargeting(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["ad_server_targeting"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -4646,7 +4646,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["agent", "skill", "inventory_source", "material", "coverage", "wholesale_product", "playbook_version", "business_rules_version", "house_discount", "connection", "account_relationship", "seller", "advertiser", "advertiser_grant", "signal", "work_item", "campaign", "creative_format", "creative_engine", "media_buy", "rfp", "rfp_turn", "intelligence_run", "library_request", "ask", "notification", "release_update", "conversation", "buyer_agent", "project", "dimension", "session"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -4861,7 +4861,7 @@ class SearchInputKindBuyerRfp(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["buyer_rfp"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -5064,7 +5064,7 @@ class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["creative_asset", "catalog"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -5266,7 +5266,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["creative_collection"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -5468,7 +5468,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["creative_collection"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -5670,7 +5670,7 @@ class SearchInputKindCreative(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["creative"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -5876,7 +5876,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignId(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["creative"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -6081,7 +6081,7 @@ class SearchInputKindProposal(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["proposal"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
@@ -6284,7 +6284,7 @@ class SearchInputKindSourceAccount(TypedDict):
     '\n    Which docs to rank. caller_relevant (the default) skips docs written for other account types; public_research searches every public doc.\n    '
     kind: Literal["source_account"]
     sponsoredBuyerCustomerId: NotRequired[str]
-    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.\n    '
+    '\n    For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.\n    '
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck"]]]
