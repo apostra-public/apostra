@@ -28257,7 +28257,7 @@ export type SaveAskData = {
          */
         channel?: string;
         /**
-         * Supply only: ISO alpha-2 codes of countries to buy in.
+         * Supply only, always send it: ISO alpha-2 codes of countries to buy in.
          */
         countries?: Array<string>;
         expectedAccountId?: number | string;

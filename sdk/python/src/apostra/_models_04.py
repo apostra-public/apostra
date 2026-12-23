@@ -497,7 +497,7 @@ class SaveAskInputKindCreate(TypedDict):
     channel: NotRequired[str]
     '\n    Supply only: the inventory channel.\n    '
     countries: NotRequired[list[str]]
-    '\n    Supply only: ISO alpha-2 codes of countries to buy in.\n    '
+    '\n    Supply only, always send it: ISO alpha-2 codes of countries to buy in.\n    '
 
 class SaveAskInputKindUpdateRequester(TypedDict):
     state: NotRequired[Literal["confirmed_resolved", "accepted", "still_blocked", "withdrawn"]]
