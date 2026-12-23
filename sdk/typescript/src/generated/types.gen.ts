@@ -44929,6 +44929,10 @@ export type SaveMediaBuyData = {
              */
             impressions?: number;
             /**
+             * Create only: AdCP min_spend_target, the least this line item should spend over the flight, in the buy's currency. A soft target the seller tries to reach, not a guarantee. Only with budgetAllocation seller_optimized, and only for a seller that offers it; the floors of all line items cannot add up to more than the buy's total.
+             */
+            minSpendTarget?: number;
+            /**
              * Create only. AdCP creative_assignments: the only campaign creatives this line item runs. placement_refs route one to the product's placements.
              */
             creativeAssignments?: Array<{
@@ -45885,6 +45889,10 @@ export type SaveMediaBuyData = {
              * Create only: AdCP impression goal for this line item. A goal, not a billing guarantee unless the seller commits to it.
              */
             impressions?: number;
+            /**
+             * Create only: AdCP min_spend_target, the least this line item should spend over the flight, in the buy's currency. A soft target the seller tries to reach, not a guarantee. Only with budgetAllocation seller_optimized, and only for a seller that offers it; the floors of all line items cannot add up to more than the buy's total.
+             */
+            minSpendTarget?: number;
             /**
              * Create only. AdCP creative_assignments: the only campaign creatives this line item runs. placement_refs route one to the product's placements.
              */

@@ -1391,6 +1391,8 @@ class SaveMediaBuyInputKindCreateProductsItem(TypedDict):
     '\n    Create only. True: never starts before every creative is approved; the buy waits. Else books with approved creatives; the rest attach later.\n    '
     impressions: NotRequired[float]
     '\n    Create only: AdCP impression goal for this line item. A goal, not a billing guarantee unless the seller commits to it.\n    '
+    minSpendTarget: NotRequired[float]
+    '\n    Create only: AdCP min_spend_target, the least this line item should spend over the flight, in the buy\'s currency. A soft target the seller tries to reach, not a guarantee. Only with budgetAllocation seller_optimized, and only for a seller that offers it; the floors of all line items cannot add up to more than the buy\'s total.\n    '
     creativeAssignments: NotRequired[list[SaveMediaBuyInputKindCreateProductsItemCreativeAssignmentsItem]]
     '\n    Create only. AdCP creative_assignments: the only campaign creatives this line item runs. placement_refs route one to the product\'s placements.\n    '
     daily_budget_cap: NotRequired[float]
@@ -1581,6 +1583,8 @@ class SaveMediaBuyInputKindUpdateProductsItem(TypedDict):
     '\n    Create only. True: never starts before every creative is approved; the buy waits. Else books with approved creatives; the rest attach later.\n    '
     impressions: NotRequired[float]
     '\n    Create only: AdCP impression goal for this line item. A goal, not a billing guarantee unless the seller commits to it.\n    '
+    minSpendTarget: NotRequired[float]
+    '\n    Create only: AdCP min_spend_target, the least this line item should spend over the flight, in the buy\'s currency. A soft target the seller tries to reach, not a guarantee. Only with budgetAllocation seller_optimized, and only for a seller that offers it; the floors of all line items cannot add up to more than the buy\'s total.\n    '
     creativeAssignments: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItemCreativeAssignmentsItem]]
     '\n    Create only. AdCP creative_assignments: the only campaign creatives this line item runs. placement_refs route one to the product\'s placements.\n    '
     daily_budget_cap: NotRequired[float]
