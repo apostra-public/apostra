@@ -813,11 +813,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.TestCreativeMacrosResult], self._request_with_response("test_creative_macros", input, account_id=account_id, timeout=timeout))
 
     def upload_creative_asset(self, input: models.UploadCreativeAssetInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.UploadCreativeAssetResult:
-        "Open the embedded Task for an advertiser. Returns accepted MIME types and exact byte limits by type. max_size_bytes is only the largest. Use fallback_url if the Task does not render. Uploading never creates or delivers a Creative."
+        "Open the embedded upload Task for an advertiser; returns accepted MIME types and byte limits by type. No Task? An MCP agent can call prepare_creative_asset_upload, PUT the bytes, then call finalize_creative_asset_upload. fallback_url is the web page for a person."
         return cast("models.UploadCreativeAssetResult", self._request("upload_creative_asset", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def upload_creative_asset_with_response(self, input: models.UploadCreativeAssetInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.UploadCreativeAssetResult]:
-        "Open the embedded Task for an advertiser. Returns accepted MIME types and exact byte limits by type. max_size_bytes is only the largest. Use fallback_url if the Task does not render. Uploading never creates or delivers a Creative. Returns the data together with response headers and request ID."
+        "Open the embedded upload Task for an advertiser; returns accepted MIME types and byte limits by type. No Task? An MCP agent can call prepare_creative_asset_upload, PUT the bytes, then call finalize_creative_asset_upload. fallback_url is the web page for a person. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.UploadCreativeAssetResult], self._request_with_response("upload_creative_asset", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
 class AsyncApostra(AsyncTransport):
@@ -1630,9 +1630,9 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.TestCreativeMacrosResult], await self._request_with_response("test_creative_macros", input, account_id=account_id, timeout=timeout))
 
     async def upload_creative_asset(self, input: models.UploadCreativeAssetInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.UploadCreativeAssetResult:
-        "Open the embedded Task for an advertiser. Returns accepted MIME types and exact byte limits by type. max_size_bytes is only the largest. Use fallback_url if the Task does not render. Uploading never creates or delivers a Creative."
+        "Open the embedded upload Task for an advertiser; returns accepted MIME types and byte limits by type. No Task? An MCP agent can call prepare_creative_asset_upload, PUT the bytes, then call finalize_creative_asset_upload. fallback_url is the web page for a person."
         return cast("models.UploadCreativeAssetResult", await self._request("upload_creative_asset", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def upload_creative_asset_with_response(self, input: models.UploadCreativeAssetInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.UploadCreativeAssetResult]:
-        "Open the embedded Task for an advertiser. Returns accepted MIME types and exact byte limits by type. max_size_bytes is only the largest. Use fallback_url if the Task does not render. Uploading never creates or delivers a Creative. Returns the data together with response headers and request ID."
+        "Open the embedded upload Task for an advertiser; returns accepted MIME types and byte limits by type. No Task? An MCP agent can call prepare_creative_asset_upload, PUT the bytes, then call finalize_creative_asset_upload. fallback_url is the web page for a person. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.UploadCreativeAssetResult], await self._request_with_response("upload_creative_asset", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))

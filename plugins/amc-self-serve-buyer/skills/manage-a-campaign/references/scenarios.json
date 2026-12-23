@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.14",
+  "skillVersion": "1.6.15",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -11,6 +11,16 @@
         "The agent retrieves the HTML5 creative requirements page and checks each ZIP's click tag, declared size and size limit with the buyer before uploading.",
         "The agent uploads each ZIP with upload_creative_asset for the exact advertiser, then finishes each returned draft with save_creative mode \"complete\" and the buyer's landing_page_url, with no campaign.",
         "The agent attaches only complete creatives to the campaign, after confirmation, and reports each creative as uploaded, complete or attached only after a get confirms it; a failed upload is reported as not saved, never as a saved draft."
+      ]
+    },
+    {
+      "id": "html5-zip-upload-with-no-browser",
+      "title": "Upload an HTML5 ZIP from an agent that cannot show the upload Task",
+      "given": "The buyer's own agent has an API key and no browser. The buyer asks it to upload an HTML5 ZIP banner from disk to an existing advertiser.",
+      "expect": [
+        "The agent does not stop at the upload Task or hand the buyer a link: it calls prepare_creative_asset_upload with the exact advertiserId, content_type application/zip, the ZIP's exact size_bytes and lowercase sha256, then PUTs the bytes to the returned upload_url with exactly the returned upload_headers, then calls finalize_creative_asset_upload with the same advertiserId and the asset_ref.",
+        "The agent treats the upload_url as a secret: it never repeats it to the buyer, writes it to a log or reuses it, and if the PUT fails or the link has expired it calls prepare_creative_asset_upload again.",
+        "The agent reports the ZIP as saved only when finalize returns a creative_id, then asks for the click-through URL and finishes the draft with save_creative mode \"complete\"; a refused finalize is reported as not saved."
       ]
     },
     {
