@@ -76232,7 +76232,8 @@ paths:
                     budgetAllocation:
                       description: >-
                         fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that
-                        declares seller_optimized_budget. Ask if unclear; required when both modes are supported.
+                        declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The
+                        buy reads back with the same `budgetAllocation`.
                       oneOf:
                         - type: object
                           properties:
@@ -78341,7 +78342,8 @@ paths:
                     budgetAllocation:
                       description: >-
                         fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that
-                        declares seller_optimized_budget. Ask if unclear; required when both modes are supported.
+                        declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The
+                        buy reads back with the same `budgetAllocation`.
                       oneOf:
                         - type: object
                           properties:
@@ -79137,6 +79139,275 @@ paths:
                               - channelGroupId
                               - name
                             additionalProperties: false
+                          budgetAllocation:
+                            oneOf:
+                              - type: object
+                                properties:
+                                  mode:
+                                    type: string
+                                    const: fixed
+                                    description: Keep the stated per-package budgets.
+                                required:
+                                  - mode
+                                additionalProperties: false
+                              - type: object
+                                properties:
+                                  mode:
+                                    type: string
+                                    const: seller_optimized
+                                    description: Let the seller distribute one campaign total.
+                                  optimization_goals:
+                                    minItems: 1
+                                    type: array
+                                    items:
+                                      oneOf:
+                                        - type: object
+                                          properties:
+                                            kind:
+                                              type: string
+                                              const: metric
+                                              description: Optimize a delivery metric.
+                                            metric:
+                                              type: string
+                                              enum:
+                                                - clicks
+                                                - views
+                                                - completed_views
+                                                - viewed_seconds
+                                                - attention_seconds
+                                                - attention_score
+                                                - engagements
+                                                - follows
+                                                - saves
+                                                - profile_visits
+                                                - reach
+                                              description: Delivery metric to optimize.
+                                            reach_unit:
+                                              description: Reach unit; required for reach.
+                                              type: string
+                                              enum:
+                                                - individuals
+                                                - households
+                                                - devices
+                                                - accounts
+                                                - cookies
+                                                - custom
+                                            target_frequency:
+                                              description: Desired exposure frequency and window.
+                                              type: object
+                                              properties:
+                                                min:
+                                                  description: Minimum exposures in the window.
+                                                  type: integer
+                                                  exclusiveMinimum: 0
+                                                  maximum: 9007199254740991
+                                                max:
+                                                  description: Maximum exposures in the window.
+                                                  type: integer
+                                                  exclusiveMinimum: 0
+                                                  maximum: 9007199254740991
+                                                window:
+                                                  $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow
+                                              required:
+                                                - window
+                                              additionalProperties: false
+                                            view_duration_seconds:
+                                              description: Minimum viewed seconds when optimizing views.
+                                              $ref: >-
+                                                #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemViewDurationSeconds
+                                            target:
+                                              description: Optional delivery outcome target.
+                                              anyOf:
+                                                - $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer
+                                                - $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate
+                                            priority:
+                                              description: Goal priority; lower values take precedence.
+                                              $ref: >-
+                                                #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemPriority
+                                          required:
+                                            - kind
+                                            - metric
+                                          additionalProperties: false
+                                        - type: object
+                                          properties:
+                                            kind:
+                                              type: string
+                                              const: event
+                                              description: Optimize tracked conversion events.
+                                            event_sources:
+                                              minItems: 1
+                                              type: array
+                                              items:
+                                                type: object
+                                                properties:
+                                                  event_source_id:
+                                                    type: string
+                                                    minLength: 1
+                                                    description: Identifier of the event source.
+                                                  event_type:
+                                                    type: string
+                                                    enum:
+                                                      - page_view
+                                                      - view_content
+                                                      - select_content
+                                                      - select_item
+                                                      - search
+                                                      - share
+                                                      - add_to_cart
+                                                      - remove_from_cart
+                                                      - viewed_cart
+                                                      - add_to_wishlist
+                                                      - initiate_checkout
+                                                      - add_payment_info
+                                                      - purchase
+                                                      - refund
+                                                      - lead
+                                                      - qualify_lead
+                                                      - close_convert_lead
+                                                      - disqualify_lead
+                                                      - complete_registration
+                                                      - subscribe
+                                                      - follow
+                                                      - content_view
+                                                      - watch_milestone
+                                                      - start_trial
+                                                      - app_install
+                                                      - app_launch
+                                                      - contact
+                                                      - schedule
+                                                      - donate
+                                                      - submit_application
+                                                      - custom
+                                                    description: Tracked event type to optimize.
+                                                  custom_event_name:
+                                                    description: Custom event name when event_type is custom.
+                                                    type: string
+                                                    minLength: 1
+                                                  value_field:
+                                                    description: Event property containing its value.
+                                                    type: string
+                                                    minLength: 1
+                                                  value_factor:
+                                                    description: Multiplier applied to the event value.
+                                                    type: number
+                                                required:
+                                                  - event_source_id
+                                                  - event_type
+                                                additionalProperties: false
+                                              description: Event sources for this conversion goal.
+                                            target:
+                                              description: Optional conversion outcome target.
+                                              anyOf:
+                                                - $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer
+                                                - type: object
+                                                  properties:
+                                                    kind:
+                                                      type: string
+                                                      const: per_ad_spend
+                                                      description: Optimize value relative to ad spend.
+                                                    value:
+                                                      description: Positive value per ad-spend target.
+                                                      $ref: >-
+                                                        #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetValue
+                                                    strength:
+                                                      description: Use a minimum floor or delivery target.
+                                                      type: string
+                                                      enum:
+                                                        - floor
+                                                        - target
+                                                  required:
+                                                    - kind
+                                                    - value
+                                                  additionalProperties: false
+                                                - type: object
+                                                  properties:
+                                                    kind:
+                                                      type: string
+                                                      const: maximize_value
+                                                      description: Maximize attributed event value.
+                                                  required:
+                                                    - kind
+                                                  additionalProperties: false
+                                            attribution_window:
+                                              description: Optional event attribution settings.
+                                              type: object
+                                              properties:
+                                                post_click:
+                                                  description: Attribution window after a click.
+                                                  $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick
+                                                post_view:
+                                                  description: Attribution window after a view.
+                                                  $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostView
+                                                model:
+                                                  description: Attribution model to apply.
+                                                  type: string
+                                                  enum:
+                                                    - last_touch
+                                                    - first_touch
+                                                    - linear
+                                                    - time_decay
+                                                    - data_driven
+                                              additionalProperties: false
+                                            priority:
+                                              description: Goal priority; lower values take precedence.
+                                              $ref: >-
+                                                #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemPriority
+                                          required:
+                                            - kind
+                                            - event_sources
+                                          additionalProperties: false
+                                        - type: object
+                                          properties:
+                                            kind:
+                                              type: string
+                                              const: vendor_metric
+                                              description: Optimize a vendor-defined metric.
+                                            vendor:
+                                              type: object
+                                              properties:
+                                                domain:
+                                                  type: string
+                                                  minLength: 1
+                                                  description: Vendor domain that defines the metric.
+                                                brand_id:
+                                                  description: Optional vendor brand identifier.
+                                                  type: string
+                                                  minLength: 1
+                                              required:
+                                                - domain
+                                              additionalProperties: {}
+                                              description: Vendor that owns the metric definition.
+                                            metric_id:
+                                              type: string
+                                              minLength: 1
+                                              description: Vendor-defined metric identifier.
+                                            target:
+                                              description: Optional vendor-metric outcome target.
+                                              anyOf:
+                                                - $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer
+                                                - $ref: >-
+                                                    #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate
+                                            priority:
+                                              description: Goal priority; lower values take precedence.
+                                              $ref: >-
+                                                #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemPriority
+                                          required:
+                                            - kind
+                                            - vendor
+                                            - metric_id
+                                          additionalProperties: false
+                                    description: Goals that guide the seller allocation.
+                                required:
+                                  - mode
+                                  - optimization_goals
+                                additionalProperties: false
                           optimizationGoals: {}
                           goalCommitment:
                             type: object
@@ -168659,6 +168930,117 @@ components:
         - canceled
         - failed
         - rejected
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow:
+      type: object
+      properties:
+        interval:
+          type: integer
+          exclusiveMinimum: 0
+          maximum: 9007199254740991
+          description: Number of units in the window.
+        unit:
+          type: string
+          enum:
+            - seconds
+            - minutes
+            - hours
+            - days
+            - campaign
+          description: Unit for the optimization window.
+      required:
+        - interval
+        - unit
+      additionalProperties: false
+      description: Duration used for frequency or attribution.
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemViewDurationSeconds:
+      type: number
+      exclusiveMinimum: 0
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: cost_per
+          description: Optimize toward a cost per result.
+        value:
+          description: Positive target cost per result.
+          $ref: '#/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPerValue'
+        strength:
+          description: Use a hard cap or a delivery target.
+          type: string
+          enum:
+            - cap
+            - target
+      required:
+        - kind
+        - value
+      additionalProperties: false
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: threshold_rate
+          description: Optimize toward a threshold rate.
+        value:
+          description: Positive threshold rate.
+          $ref: >-
+            #/components/schemas/save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue
+      required:
+        - kind
+        - value
+      additionalProperties: false
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemPriority:
+      type: integer
+      exclusiveMinimum: 0
+      maximum: 9007199254740991
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetValue:
+      type: number
+      exclusiveMinimum: 0
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick:
+      type: object
+      properties:
+        interval:
+          type: integer
+          exclusiveMinimum: 0
+          maximum: 9007199254740991
+          description: Number of units in the window.
+        unit:
+          type: string
+          enum:
+            - seconds
+            - minutes
+            - hours
+            - days
+            - campaign
+          description: Unit for the optimization window.
+      required:
+        - interval
+        - unit
+      additionalProperties: false
+      description: Duration used for frequency or attribution.
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostView:
+      type: object
+      properties:
+        interval:
+          type: integer
+          exclusiveMinimum: 0
+          maximum: 9007199254740991
+          description: Number of units in the window.
+        unit:
+          type: string
+          enum:
+            - seconds
+            - minutes
+            - hours
+            - days
+            - campaign
+          description: Unit for the optimization window.
+      required:
+        - interval
+        - unit
+      additionalProperties: false
+      description: Duration used for frequency or attribution.
     save_media_buy_success_MediaBuyGoalCommitmentKind:
       type: string
       enum:
@@ -169000,6 +169382,12 @@ components:
       type: array
       items:
         type: string
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPerValue:
+      type: number
+      exclusiveMinimum: 0
+    save_media_buy_success_MediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue:
+      type: number
+      exclusiveMinimum: 0
     save_media_buy_success_MediaBuyGoalCommitmentAskedGoalTarget:
       anyOf:
         - type: object
