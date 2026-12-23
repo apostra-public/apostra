@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "skillId": "test-sales-agent",
-  "skillVersion": "1.6.2",
+  "skillVersion": "1.6.3",
   "endpoint": "/mcp/v3",
   "modelPolicy": "deterministic-no-model",
   "scenarios": [
@@ -253,7 +253,7 @@
     {
       "id": "own-supply-transaction",
       "title": "Stage, update, and activate one sandbox own-supply transaction",
-      "mutationBoundary": "Creates one sandbox Advertiser, temporarily enables the exact Seller and Advertiser connection, and creates one Campaign, MediaBuy, and metadata-only Creative; then updates that exact draft MediaBuy through save_media_buy(mediaBuyId, flight) before activation. Its create-sandbox-advertiser attempts reuse one stable run-owned idempotency key, including after an unknown outcome, and set the fixture's markets and channels so the Seller account can be provisioned. It activates only the sandbox Campaign; archives the Creative and containing Campaign, restores the Seller and Advertiser preference to DEFAULT, and archives the Advertiser in reverse order; and reports the MediaBuy because V3 has no independent cancellation call.",
+      "mutationBoundary": "Creates one sandbox Advertiser, temporarily enables the exact Seller and Advertiser connection, and creates one Campaign, MediaBuy, and metadata-only Creative; then updates that exact draft MediaBuy through save_media_buy(mediaBuyId, flight) before activation. Its create-sandbox-advertiser attempts reuse one stable run-owned idempotency key, including after an unknown outcome, and set the fixture's markets and channels so the Seller account can be provisioned. It activates only the sandbox Campaign; archives the Creative and containing Campaign, restores the Seller and Advertiser preference to DEFAULT, and archives the Advertiser in reverse order. No step or cleanup here cancels the MediaBuy, and a Campaign with a live MediaBuy cannot be archived; the skill says how to end it first.",
       "cleanupPolicy": "always-reverse-order",
       "steps": [
         {

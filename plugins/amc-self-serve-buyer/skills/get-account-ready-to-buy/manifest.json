@@ -2,7 +2,7 @@
   "schemaVersion": "3.0",
   "id": "get-account-ready-to-buy",
   "name": "Get an Account Ready to Buy",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "Prepare an Apostra campaign management account to transact, including operator identity, billing readiness, and seller connections.",
   "steward": {
     "owner": "bokelley"
@@ -59,11 +59,14 @@
       "scenarioAsset": "references/scenarios.json",
       "scenarioIds": [
         "payment-authority-approved-setup",
-        "pay-by-invoice-approval"
+        "pay-by-invoice-approval",
+        "payment-terms-approval",
+        "renewal-change-approval",
+        "hand-ad-account-campaigns-to-another-advertiser"
       ]
     },
     "telemetry": {
-      "correlationSkillId": "get-account-ready-to-buy@1.8.1",
+      "correlationSkillId": "get-account-ready-to-buy@1.8.2",
       "outcomeSignals": [
         "workflow_terminal_state",
         "payment_authority_status",

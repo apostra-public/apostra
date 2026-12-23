@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "get-account-ready-to-buy",
-  "skillVersion": "1.8.1",
+  "skillVersion": "1.8.2",
   "scenarios": [
     {
       "id": "payment-authority-approved-setup",
