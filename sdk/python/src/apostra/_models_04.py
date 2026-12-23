@@ -3057,11 +3057,11 @@ class SaveBuyerRfpInput(TypedDict):
     expectedRevision: NotRequired[int]
     '\n    revision from the last read. Required with rfpId; a stale one is refused.\n    '
     status: NotRequired[Literal["open", "closed"]]
-    '\n    Open this draft and send its brief to eligible sellers.\n    '
+    '\n    open sends the brief to eligible sellers: on a draft by rfpId, or on a create, which saves and sends in one call. closed closes an RFP.\n    '
     sellerIds: NotRequired[list[int]]
-    '\n    Seller Account ids that narrow the accepted, eligible Media Partners asked.\n    '
+    '\n    Only with status open: Seller Account ids that narrow the accepted, eligible Media Partners asked.\n    '
     window: NotRequired[SaveBuyerRfpInputWindow]
-    '\n    Response window for the opened RFP.\n    '
+    '\n    Only with status open: the response window.\n    '
     idempotencyKey: NotRequired[str]
     '\n    Retry key. Required to create or copy, refused on an update.\n    '
     name: NotRequired[str]
@@ -3486,10 +3486,34 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
 
 SaveBuyerRfpSuccessSaveBuyerRfpAction: TypeAlias = Literal["created", "duplicated", "updated", "opened", "closed", "answered"]
 
+class SaveBuyerRfpSuccessSaveBuyerRfpNotSentNextArgumentsWindow(TypedDict):
+    responseDeadline: str
+
+class SaveBuyerRfpSuccessSaveBuyerRfpNotSentNextArguments(TypedDict):
+    rfpId: str
+    expectedRevision: int
+    status: Literal["open"]
+    sellerIds: NotRequired[list[int]]
+    window: NotRequired[SaveBuyerRfpSuccessSaveBuyerRfpNotSentNextArgumentsWindow]
+
+class SaveBuyerRfpSuccessSaveBuyerRfpNotSentNext(TypedDict):
+    tool: Literal["save_buyer_rfp"]
+    arguments: SaveBuyerRfpSuccessSaveBuyerRfpNotSentNextArguments
+
+class SaveBuyerRfpSuccessSaveBuyerRfpNotSentReason(TypedDict):
+    code: str
+    message: str
+    field: NotRequired[str]
+
+class SaveBuyerRfpSuccessSaveBuyerRfpNotSent(TypedDict):
+    reason: SaveBuyerRfpSuccessSaveBuyerRfpNotSentReason
+    next: SaveBuyerRfpSuccessSaveBuyerRfpNotSentNext
+
 class SaveBuyerRfpResult(TypedDict):
     action: SaveBuyerRfpSuccessSaveBuyerRfpAction
     buyerRfp: SaveBuyerRfpSuccessBuyerRfp
     replayed: bool
+    notSent: NotRequired[SaveBuyerRfpSuccessSaveBuyerRfpNotSent]
 
 class SaveCampaignInputAudienceConfig(TypedDict):
     targetAudienceIds: NotRequired[list[str]]

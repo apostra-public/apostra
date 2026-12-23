@@ -1327,7 +1327,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Create a draft RFP (the buyer’s ask: flight, budget range for proposals, channels, geo, targeting, all optional), change a draft by rfpId, or copy an RFP into a new draft with duplicateFromRfpId. Each new RFP gets its own plan. Open a draft with status open to ask the selected eligible sellers."
+    "summary": "Create a draft RFP (the buyer’s ask: flight, budget range for proposals, channels, geo, targeting, all optional), change a draft by rfpId, or copy one with duplicateFromRfpId. Each new RFP gets its own plan. status open asks eligible sellers: on a draft, or on a create to save and send in one call."
   },
   "save_campaign": {
     "path": "/tools/save_campaign",
