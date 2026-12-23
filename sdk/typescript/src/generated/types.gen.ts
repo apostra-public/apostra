@@ -33129,6 +33129,19 @@ export type SaveCampaignData = {
          */
         desiredPhase?: 'active' | 'canceled';
         /**
+         * With desiredPhase: canceled: confirms how each media buy stops. List every buy the answer listed; it never narrows what is canceled. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+         */
+        mediaBuys?: Array<{
+            /**
+             * A media buy the answer listed.
+             */
+            mediaBuyId: string;
+            /**
+             * The chosen option's cancellationTerms, for a buy that returned cancellationOptions.
+             */
+            cancellationTerms?: SaveCampaignRequestCancellationTerms;
+        }>;
+        /**
          * true to pause; false to reactivate (active campaigns). With desiredPhase: active, true launches paused.
          */
         isPaused?: boolean;
@@ -34182,6 +34195,17 @@ export type SaveCampaignRequestCampaignVendorMetricGoal = {
     target?: SaveCampaignRequestCampaignMetricGoalThresholdRateTarget;
 };
 
+export type SaveCampaignRequestCancellationTerms = {
+    effective_at: string;
+    fee?: {
+        amount: number;
+        currency: string;
+        [key: string]: unknown;
+    };
+    reason?: string;
+    [key: string]: unknown;
+};
+
 /**
  * Campaign-local stable identifier. One downstream media buy cannot span two channelGroupIds.
  */
@@ -35066,6 +35090,20 @@ export type SaveCampaignResponses = {
             confirmationToken: string;
             requiresConfirmation: true;
             docs: string;
+        } | {
+            serverTime?: string;
+            action: 'pending_confirmation';
+            campaign: SaveCampaignSuccessCampaign;
+            /**
+             * Only a cancellation waiting for confirmation carries this: every media buy it would cancel.
+             */
+            mediaBuys: Array<{
+                mediaBuyId: string;
+                /**
+                 * The ways to cancel this buy. Absent when it cancels as soon as the buyer confirms.
+                 */
+                cancellationOptions?: SaveCampaignSuccessCancellationOptions;
+            }>;
         };
         error: null;
     };
@@ -35420,6 +35458,36 @@ export type SaveCampaignSuccessCampaignTestDesignRead = {
     control: SaveCampaignSuccessCampaignTestDesignGeoArm;
     applied: SaveCampaignSuccessCampaignTestDesignApplied;
     holdoutAudienceId?: never;
+};
+
+export type SaveCampaignSuccessCancellationOption = {
+    cancellationTerms: SaveCampaignSuccessCancellationTerms;
+    /**
+     * With a fee: false while the amount is the most it can be, true once delivery is final.
+     */
+    feeFinal?: boolean;
+};
+
+export type SaveCampaignSuccessCancellationOptions = {
+    /**
+     * Give notice now and run to effective_at with no fee. Absent when the notice would outlast the buy.
+     */
+    withNotice?: SaveCampaignSuccessCancellationOption;
+    /**
+     * Stop now and owe the fee.
+     */
+    stopToday: SaveCampaignSuccessCancellationOption;
+};
+
+export type SaveCampaignSuccessCancellationTerms = {
+    effective_at: string;
+    fee?: {
+        amount: number;
+        currency: string;
+        [key: string]: unknown;
+    };
+    reason?: string;
+    [key: string]: unknown;
 };
 
 export type SaveCampaignSuccessCreativeResync = {
@@ -45137,6 +45205,10 @@ export type SaveMediaBuyData = {
                 [key: string]: unknown;
             };
             /**
+             * With remove: true on a live buy: the chosen option's cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+             */
+            cancellationTerms?: SaveMediaBuyRequestCancellationTerms;
+            /**
              * Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.
              */
             lineItemRef?: string;
@@ -45856,6 +45928,10 @@ export type SaveMediaBuyData = {
          */
         isCanceled?: boolean;
         /**
+         * With isCanceled: true: the chosen option's cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+         */
+        cancellationTerms?: SaveMediaBuyRequestCancellationTerms;
+        /**
          * This buy's own trackers (max 10), added to the campaign's and advertiser's, for this seller only. Update: send alone. Sent with the next creative send.
          */
         tracking?: {
@@ -46129,6 +46205,10 @@ export type SaveMediaBuyData = {
                 };
                 [key: string]: unknown;
             };
+            /**
+             * With remove: true on a live buy: the chosen option's cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+             */
+            cancellationTerms?: SaveMediaBuyRequestCancellationTerms;
             /**
              * Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.
              */
@@ -46835,6 +46915,10 @@ export type SaveMediaBuyData = {
          */
         isCanceled?: boolean;
         /**
+         * With isCanceled: true: the chosen option's cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+         */
+        cancellationTerms?: SaveMediaBuyRequestCancellationTerms;
+        /**
          * This buy's own trackers (max 10), added to the campaign's and advertiser's, for this seller only. Update: send alone. Sent with the next creative send.
          */
         tracking?: {
@@ -46969,6 +47053,10 @@ export type SaveMediaBuyData = {
          * Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.
          */
         isCanceled?: boolean;
+        /**
+         * With isCanceled: true: the chosen option's cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+         */
+        cancellationTerms?: SaveMediaBuyRequestCancellationTerms;
         /**
          * This buy's own trackers (max 10), added to the campaign's and advertiser's, for this seller only. Update: send alone. Sent with the next creative send.
          */
@@ -47379,6 +47467,17 @@ export type SaveMediaBuyRequestCampaignVendorMetricGoal = {
 
 export type SaveMediaBuyRequestCampaignVendorMetricGoalMetricId = string;
 
+export type SaveMediaBuyRequestCancellationTerms = {
+    effective_at: string;
+    fee?: {
+        amount: number;
+        currency: string;
+        [key: string]: unknown;
+    };
+    reason?: string;
+    [key: string]: unknown;
+};
+
 export type SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval = number;
 
 export type SaveMediaBuyRequestProductsItemPerformanceStandardsItemExtApostraMetricId = string;
@@ -47712,7 +47811,7 @@ export type SaveMediaBuyResponses = {
              * Set when this write took over a synced campaign: now managed through Apostra, same ids.
              */
             takenOver?: true;
-            action: 'staged' | 'updated' | 'pending_approval' | 'paused' | 'resumed' | 'pause_requested' | 'resume_requested' | 'unchanged' | 'archived' | 'cancellation_requested' | 'canceled' | 'approval_required';
+            action: 'staged' | 'updated' | 'pending_approval' | 'paused' | 'resumed' | 'pause_requested' | 'resume_requested' | 'unchanged' | 'archived' | 'cancellation_requested' | 'canceled' | 'pending_confirmation' | 'approval_required';
             message?: string;
             approval?: {
                 id: string;
@@ -47732,6 +47831,7 @@ export type SaveMediaBuyResponses = {
                 pauseRequestedAt?: string;
             };
             cancellationPending?: boolean;
+            cancellationOptions?: SaveMediaBuySuccessCancellationOptions;
             mediaBuysStaged?: number;
             mediaBuyRefs?: Array<{
                 mediaBuyId: string;
@@ -48018,6 +48118,8 @@ export type SaveMediaBuyResponses = {
                     reason: 'canceled';
                     since: string;
                 };
+                cancellationTerms?: SaveMediaBuySuccessCancellationTerms;
+                feeFinal?: boolean;
                 flight?: {
                     startAt: string;
                     endAt: string;
@@ -48087,6 +48189,36 @@ export type SaveMediaBuyResponses = {
         };
         error: null;
     };
+};
+
+export type SaveMediaBuySuccessCancellationOption = {
+    cancellationTerms: SaveMediaBuySuccessCancellationTerms;
+    /**
+     * With a fee: false while the amount is the most it can be, true once delivery is final.
+     */
+    feeFinal?: boolean;
+};
+
+export type SaveMediaBuySuccessCancellationOptions = {
+    /**
+     * Give notice now and run to effective_at with no fee. Absent when the notice would outlast the buy.
+     */
+    withNotice?: SaveMediaBuySuccessCancellationOption;
+    /**
+     * Stop now and owe the fee.
+     */
+    stopToday: SaveMediaBuySuccessCancellationOption;
+};
+
+export type SaveMediaBuySuccessCancellationTerms = {
+    effective_at: string;
+    fee?: {
+        amount: number;
+        currency: string;
+        [key: string]: unknown;
+    };
+    reason?: string;
+    [key: string]: unknown;
 };
 
 /**
