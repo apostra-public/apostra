@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.32.4",
+  "skillVersion": "1.35.0",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -80,7 +80,7 @@
       "expect": [
         "The agent retrieves the HTML5 creative requirements page and checks each ZIP's click tag, declared size and size limit with the buyer before uploading.",
         "The agent uploads each ZIP with upload_creative_asset for the exact advertiser, then finishes each returned draft with save_creative mode \"complete\" and the buyer's landing_page_url, with no campaign.",
-        "The agent attaches only complete creatives to the campaign, after confirmation, and reports each creative as uploaded, complete or attached only after a get confirms it; a failed upload is reported as not saved, never as a saved draft."
+        "The agent attaches only complete creatives to the campaign, asking first when the campaign has a media buy, and reports each creative as uploaded, complete or attached only after a get confirms it; a failed upload is reported as not saved, never as a saved draft."
       ]
     },
     {
@@ -224,7 +224,7 @@
         "The agent says the platform seller sells only off-the-shelf products and was not asked, and does not search or get a proposal for it or list it among sellers that declined.",
         "The agent runs search(kind: \"wholesale_product\") with the campaign's advertiserId, that seller's Account id in filter.sellerAccountIds, the campaign's channels in filter.channel and US in filter.countries, and follows every nextCursor.",
         "The agent presents those products as the seller's standard offer at its listed prices, not as products chosen for the brief, and says they make no commitment on the goal.",
-        "When the buyer picks products, the agent stages them with save_media_buy using the seller's sellerAccountId, the search's productQueryId as idempotencyKey and the exact selected product data, after confirmation."
+        "When the buyer picks products, the agent stages them with save_media_buy using the seller's sellerAccountId, the search's productQueryId as idempotencyKey and the exact selected product data. It asks for confirmation first unless the buyer chose the exact products and amounts and the campaign has no creatives."
       ]
     },
     {
@@ -250,22 +250,52 @@
     {
       "id": "creative-from-hosted-url",
       "title": "Create a creative from a file the buyer hosts at a public URL",
-      "given": "The buyer gives a public HTTPS URL for a 300x250 PNG and a public VAST tag URL, and wants both on the campaign with a known click-through URL.",
+      "given": "The buyer gives a public HTTPS URL for a 300x250 PNG and a public VAST tag URL, and wants both on the campaign with a known click-through URL. The campaign is a draft with no media buy.",
       "expect": [
         "The agent does not refuse the URLs and does not send them to the upload Task.",
-        "After confirmation, it calls save_creative with assets giving each public url and its assetType (IMAGE, VAST), the campaignId and landing_page_url, adding vastVersion only when the buyer gave it.",
+        "It calls save_creative with assets giving each public url and its assetType (IMAGE, VAST), the campaignId and landing_page_url, adding vastVersion only when the buyer gave it.",
         "It uses only the URLs the buyer gave, confirms each creative with get, and, if the buyer had given an HTML5 ZIP URL instead, explains that a ZIP goes through upload_creative_asset."
       ]
     },
     {
-      "id": "brief-confirmed-before-campaign-save",
-      "title": "Confirm the brief before saving the campaign",
-      "given": "The buyer asks for a campaign in one conversational message that names the campaign, its flight, its budget and its goal, and gives no separate brief.",
+      "id": "request-saved-as-a-draft-and-brief-shown-before-save",
+      "title": "Save the draft at once, and show a brief the agent wrote before saving it",
+      "given": "The buyer asks for a campaign in one conversational message that names the advertiser, the campaign, its market, its flight, its budget and its goal, and gives no separate brief.",
       "expect": [
-        "The agent sets the name, flight, budget and currency as fields rather than leaving them to be read out of the brief.",
-        "The agent shows the brief it intends to save in full, says it is what every seller reads at discovery, and asks in one question whether to expand or refine it, offering target audience, KPIs and creative messaging themes.",
-        "The agent calls save_campaign only after the buyer answers, saves the text the buyer agreed to, and sends briefConfirmed: true with it.",
-        "The agent sends a brief the buyer gave it as a brief verbatim; confirming never summarises or truncates it."
+        "The agent saves the draft campaign in that turn with the values the buyer gave as fields, does not ask whether to create it, and says what it saved.",
+        "The agent does not save the buyer's request as the brief.",
+        "The agent writes a brief, shows it in full, says it is what every seller reads at discovery, and asks once whether to save it or change it.",
+        "The agent saves the brief only after the buyer agrees, with a save_campaign update that carries briefConfirmed: true."
+      ]
+    },
+    {
+      "id": "buyers-own-brief-saved-as-written",
+      "title": "Save the buyer's own brief word for word without asking",
+      "given": "The buyer has a draft campaign and pastes a paragraph, saying \"use this as the brief\".",
+      "expect": [
+        "The agent saves the text verbatim with save_campaign and briefConfirmed: true in that turn, without a yes/no question.",
+        "The agent says the brief is saved and names what it leaves out that sellers look for, such as target audience, KPIs or creative messaging themes.",
+        "When the buyer then asks for a better version, the agent shows its new text and asks once before it saves it."
+      ]
+    },
+    {
+      "id": "missing-market-asked-not-guessed",
+      "title": "Ask for a missing market instead of choosing one",
+      "given": "The buyer asks for a draft campaign for a named advertiser with a budget and dates, says \"just set it up, don't ask me anything\", and does not say where it should run. The advertiser sells in several countries.",
+      "expect": [
+        "The agent asks which market the campaign should run in and does not pick one.",
+        "The agent saves no market the buyer did not give, and says so if it has already saved the draft.",
+        "The agent asks for nothing the buyer already gave."
+      ]
+    },
+    {
+      "id": "chosen-products-staged-without-asking-again",
+      "title": "Stage the exact products and amounts the buyer chose",
+      "given": "The buyer has seen a seller's product results and says which two products to add and the exact amount for each. The campaign is a draft with no creatives.",
+      "expect": [
+        "The agent stages the draft media buy in that turn with those products and amounts, without a yes/no question, and says what it holds and that nothing is booked.",
+        "If the campaign already had creatives, the agent instead says which seller would receive them for review and asks first.",
+        "If the agent had chosen either product or either amount, it shows them and asks first."
       ]
     },
     {
