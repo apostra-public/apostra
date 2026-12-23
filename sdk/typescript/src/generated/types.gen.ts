@@ -21042,7 +21042,7 @@ export type OpenCampaignsPageSuccessPageHumanHandoffRequired = {
         instruction: 'Show the account and action. Open only at the user’s request; otherwise return the URL. Do not log or post this link publicly.';
     };
     page: {
-        resourceUri: 'ui://agentic-api/conversation-history/mcp-app.html' | 'ui://agentic-api/developer-home/mcp-app.html' | 'ui://agentic-api/create-agent/mcp-app.html' | 'ui://agentic-api/claim-agent/mcp-app.html' | 'ui://agentic-api/business-rules/mcp-app.html' | 'ui://agentic-api/demo-storefront/mcp-app.html' | 'ui://agentic-api/agent-source-credentials/mcp-app.html' | 'ui://agentic-api/property-roster/mcp-app.html' | 'ui://agentic-api/seller-account-feed/mcp-app.html' | 'ui://agentic-api/esa-signals/mcp-app.html' | 'ui://agentic-api/media-buy-retry/mcp-app.html' | 'ui://agentic-api/inventory-selector/mcp-app.html' | 'ui://agentic-api/modular-inventory-source/mcp-app.html' | 'ui://agentic-api/modular-connect/mcp-app.html' | 'ui://agentic-api/source-discovery-preview/mcp-app.html' | 'ui://agentic-api/partner-connection/mcp-app.html' | 'ui://agentic-api/agent-sources/mcp-app.html' | 'ui://agentic-api/agent-overview/mcp-app.html' | 'ui://agentic-api/canvas-host/mcp-app.html' | 'ui://agentic-api/project/mcp-app.html' | 'ui://agentic-api/buyer-rfp/mcp-app.html' | 'ui://agentic-api/agent-webhooks/mcp-app.html' | 'ui://agentic-api/agent-activity/mcp-app.html' | 'ui://agentic-api/agent-test-and-certify/mcp-app.html' | 'ui://agentic-api/organization-domains/mcp-app.html' | 'ui://agentic-api/modular-avails-commit/mcp-app.html' | 'ui://agentic-api/plan-billing/mcp-app.html' | 'ui://agentic-api/connections/mcp-app.html' | 'ui://agentic-api/creative-engines/mcp-app.html' | 'ui://agentic-api/all-advertisers-home/mcp-app.html' | 'ui://agentic-api/add-advertiser/mcp-app.html' | 'ui://agentic-api/buyer-setup/mcp-app.html' | 'ui://agentic-api/campaigns/mcp-app.html' | 'ui://agentic-api/creative-library-v3-assets-v1/mcp-app.html' | 'ui://agentic-api/creative-library-v3/mcp-app.html' | 'ui://agentic-api/upload-creative-asset/mcp-app.html' | 'ui://agentic-api/creative-composer-task/mcp-app.html' | 'ui://agentic-api/catalog-file-picker/mcp-app.html' | 'ui://agentic-api/buyer-catalogs/mcp-app.html' | 'ui://agentic-api/pending-approvals/mcp-app.html' | 'ui://agentic-api/agency-distribution/mcp-app.html' | 'ui://agentic-api/settings/mcp-app.html' | 'ui://agentic-api/buyer-agents/mcp-app.html' | 'ui://agentic-api/brand-studio/mcp-app.html' | 'ui://agentic-api/variant-gallery/mcp-app.html' | 'ui://agentic-api/seller-setup/mcp-app.html' | 'ui://agentic-api/approvals/mcp-app.html' | 'ui://agentic-api/notifications/mcp-app.html' | 'ui://agentic-api/buyer-notifications/mcp-app.html' | 'ui://agentic-api/buyer-webhooks/mcp-app.html' | 'ui://agentic-api/proposal-pass-v3/mcp-app.html' | 'ui://agentic-api/sessions/mcp-app.html' | 'ui://agentic-api/seller-dashboard/mcp-app.html' | 'ui://agentic-api/seller-dashboard-v3/mcp-app.html' | 'ui://agentic-api/product-marketing-v3/mcp-app.html' | 'ui://agentic-api/library/mcp-app.html' | 'ui://agentic-api/integrations/mcp-app.html' | 'ui://agentic-api/release-notes/mcp-app.html' | 'ui://agentic-api/playbook/mcp-app.html' | 'ui://agentic-api/media-kit/mcp-app.html' | 'ui://agentic-api/business-profile/mcp-app.html' | 'ui://agentic-api/buyer-discounts/mcp-app.html' | 'ui://agentic-api/esa-sync-diagnostics/mcp-app.html' | 'ui://agentic-api/esa-inventory-source/mcp-app.html' | 'ui://agentic-api/source-diagnostics/mcp-app.html' | 'ui://agentic-api/pending-operations/mcp-app.html' | 'ui://agentic-api/storefront-briefs/mcp-app.html' | 'ui://agentic-api/activity-log/mcp-app.html' | 'ui://agentic-api/merchandising-simulator/mcp-app.html' | 'ui://agentic-api/media-buys/mcp-app.html' | 'ui://agentic-api/media-buy-timeline/mcp-app.html' | 'ui://agentic-api/components/mcp-app.html' | 'ui://agentic-api/seller-accounts/mcp-app.html';
+        resourceUri: 'ui://agentic-api/conversation-history/mcp-app.html' | 'ui://agentic-api/developer-home/mcp-app.html' | 'ui://agentic-api/create-agent/mcp-app.html' | 'ui://agentic-api/claim-agent/mcp-app.html' | 'ui://agentic-api/business-rules/mcp-app.html' | 'ui://agentic-api/demo-storefront/mcp-app.html' | 'ui://agentic-api/agent-source-credentials/mcp-app.html' | 'ui://agentic-api/property-roster/mcp-app.html' | 'ui://agentic-api/seller-account-feed/mcp-app.html' | 'ui://agentic-api/esa-signals/mcp-app.html' | 'ui://agentic-api/media-buy-retry/mcp-app.html' | 'ui://agentic-api/inventory-selector/mcp-app.html' | 'ui://agentic-api/modular-inventory-source/mcp-app.html' | 'ui://agentic-api/modular-connect/mcp-app.html' | 'ui://agentic-api/source-discovery-preview/mcp-app.html' | 'ui://agentic-api/partner-connection/mcp-app.html' | 'ui://agentic-api/agent-sources/mcp-app.html' | 'ui://agentic-api/agent-overview/mcp-app.html' | 'ui://agentic-api/canvas-host/mcp-app.html' | 'ui://agentic-api/mission/mcp-app.html' | 'ui://agentic-api/buyer-rfp/mcp-app.html' | 'ui://agentic-api/agent-webhooks/mcp-app.html' | 'ui://agentic-api/agent-activity/mcp-app.html' | 'ui://agentic-api/agent-test-and-certify/mcp-app.html' | 'ui://agentic-api/organization-domains/mcp-app.html' | 'ui://agentic-api/modular-avails-commit/mcp-app.html' | 'ui://agentic-api/plan-billing/mcp-app.html' | 'ui://agentic-api/connections/mcp-app.html' | 'ui://agentic-api/creative-engines/mcp-app.html' | 'ui://agentic-api/all-advertisers-home/mcp-app.html' | 'ui://agentic-api/add-advertiser/mcp-app.html' | 'ui://agentic-api/buyer-setup/mcp-app.html' | 'ui://agentic-api/campaigns/mcp-app.html' | 'ui://agentic-api/creative-library-v3-assets-v1/mcp-app.html' | 'ui://agentic-api/creative-library-v3/mcp-app.html' | 'ui://agentic-api/upload-creative-asset/mcp-app.html' | 'ui://agentic-api/creative-composer-task/mcp-app.html' | 'ui://agentic-api/catalog-file-picker/mcp-app.html' | 'ui://agentic-api/buyer-catalogs/mcp-app.html' | 'ui://agentic-api/pending-approvals/mcp-app.html' | 'ui://agentic-api/agency-distribution/mcp-app.html' | 'ui://agentic-api/settings/mcp-app.html' | 'ui://agentic-api/buyer-agents/mcp-app.html' | 'ui://agentic-api/brand-studio/mcp-app.html' | 'ui://agentic-api/variant-gallery/mcp-app.html' | 'ui://agentic-api/seller-setup/mcp-app.html' | 'ui://agentic-api/approvals/mcp-app.html' | 'ui://agentic-api/notifications/mcp-app.html' | 'ui://agentic-api/buyer-notifications/mcp-app.html' | 'ui://agentic-api/buyer-webhooks/mcp-app.html' | 'ui://agentic-api/proposal-pass-v3/mcp-app.html' | 'ui://agentic-api/sessions/mcp-app.html' | 'ui://agentic-api/seller-dashboard/mcp-app.html' | 'ui://agentic-api/seller-dashboard-v3/mcp-app.html' | 'ui://agentic-api/product-marketing-v3/mcp-app.html' | 'ui://agentic-api/library/mcp-app.html' | 'ui://agentic-api/integrations/mcp-app.html' | 'ui://agentic-api/release-notes/mcp-app.html' | 'ui://agentic-api/playbook/mcp-app.html' | 'ui://agentic-api/media-kit/mcp-app.html' | 'ui://agentic-api/business-profile/mcp-app.html' | 'ui://agentic-api/buyer-discounts/mcp-app.html' | 'ui://agentic-api/esa-sync-diagnostics/mcp-app.html' | 'ui://agentic-api/esa-inventory-source/mcp-app.html' | 'ui://agentic-api/source-diagnostics/mcp-app.html' | 'ui://agentic-api/pending-operations/mcp-app.html' | 'ui://agentic-api/storefront-briefs/mcp-app.html' | 'ui://agentic-api/activity-log/mcp-app.html' | 'ui://agentic-api/merchandising-simulator/mcp-app.html' | 'ui://agentic-api/media-buys/mcp-app.html' | 'ui://agentic-api/media-buy-timeline/mcp-app.html' | 'ui://agentic-api/components/mcp-app.html' | 'ui://agentic-api/seller-accounts/mcp-app.html';
         advertiserId?: string;
         campaignId?: string;
         capability: 'reauthenticate_in_browser' | 'manage_webhooks';
@@ -48575,7 +48575,7 @@ export type SaveMissionData = {
         /**
          * The Mission this one is part of: another Mission of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
          */
-        parentProjectId?: string | null;
+        parentMissionId?: string | null;
         /**
          * Create only: an existing active, shared chat of yours that becomes the Mission's conversation, once. Omit it to make a new conversation.
          */
@@ -48919,6 +48919,12 @@ export type SaveMissionData = {
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use parentMissionId.
+         *
+         * @deprecated
+         */
+        parentProjectId?: string | null;
     };
     headers: {
         /**
@@ -49097,6 +49103,7 @@ export type SaveMissionResponses = {
             message?: never;
             approval?: never;
             approvers?: never;
+            mission?: never;
             project?: never;
             change?: never;
             outcome?: never;
@@ -49119,7 +49126,13 @@ export type SaveMissionResponses = {
              * The tool that replaces the old name called.
              */
             replacement?: SaveMissionSuccessReplacement;
-            project: SaveMissionSuccessProject;
+            mission: SaveMissionSuccessMission;
+            /**
+             * Deprecated: use mission.
+             *
+             * @deprecated
+             */
+            project: SaveMissionSuccessMission;
             kind?: never;
             object?: never;
             canvas?: never;
@@ -49137,7 +49150,13 @@ export type SaveMissionResponses = {
             action: 'preview';
             change: 'stop' | 'resume';
             outcome: 'would_save' | 'would_request_approval' | 'unchanged';
-            project: SaveMissionSuccessProject;
+            mission: SaveMissionSuccessMission;
+            /**
+             * Deprecated: use mission.
+             *
+             * @deprecated
+             */
+            project: SaveMissionSuccessMission;
             kind?: never;
             object?: never;
             canvas?: never;
@@ -49211,6 +49230,979 @@ export type SaveMissionSuccessAgentApproval = {
 };
 
 export type SaveMissionSuccessDeprecated = true;
+
+export type SaveMissionSuccessMission = {
+    id: string;
+    name: string;
+    createdByUserId: string | null;
+    createdBy: {
+        /**
+         * The person's user id; equals the Mission's createdByUserId.
+         */
+        id: string;
+        /**
+         * The person's name, read-only. Null when no name is recorded for them.
+         */
+        name: string | null;
+    } | null;
+    advertiserId: string | null;
+    advertiser: {
+        /**
+         * The advertiser id; equals the Mission's advertiserId.
+         */
+        id: string;
+        /**
+         * The advertiser's name, read-only. Null when you cannot read the advertiser.
+         */
+        name: string | null;
+    } | null;
+    space: {
+        kind: 'advertiser';
+        /**
+         * The advertiser id; equals the Mission's advertiserId.
+         */
+        id: string;
+        /**
+         * The advertiser's name, read-only. Null when you cannot read the advertiser.
+         */
+        name: string | null;
+        key?: never;
+    } | {
+        kind: 'desk';
+        /**
+         * The desk's product-map key, such as commercial/france.
+         */
+        key: string;
+        /**
+         * The desk's name, read-only.
+         */
+        name: string;
+        id?: never;
+    } | null;
+    parentMission: {
+        id: string;
+        name: string;
+        accountId: number;
+        url: string;
+    } | null;
+    sessionId: string;
+    sourceSessionId: string | null;
+    objectives: string;
+    language: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
+    lead: {
+        /**
+         * The account's Prime, its own agent.
+         */
+        kind: 'agent';
+        /**
+         * The account's Prime: the agent the buyer_agent read returns as the account agent.
+         */
+        principalId: SaveMissionSuccessMissionLeadPrincipalId;
+    };
+    attachments: Array<{
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'campaign';
+        status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
+        partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        flight: SaveMissionSuccessMissionAttachmentsItemFlight;
+        /**
+         * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
+         */
+        paceVerdict: SaveMissionSuccessMissionAttachmentsItemPaceVerdict;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'media_buy';
+        phase: 'draft' | 'pendingApproval' | 'inputRequired' | 'active' | 'completed' | 'canceled' | 'failed' | 'rejected' | null;
+        isPaused: boolean | null;
+        campaign: {
+            id: string;
+            name: string | null;
+        } | null;
+        partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        flight: SaveMissionSuccessMissionAttachmentsItemFlight;
+        /**
+         * How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.
+         */
+        paceVerdict: SaveMissionSuccessMissionAttachmentsItemPaceVerdict;
+        /**
+         * Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.
+         */
+        state: 'on_plan' | 'at_risk' | 'problem' | null;
+        /**
+         * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
+         */
+        installments: {
+            /**
+             * Earliest first, at most 50.
+             */
+            items: Array<{
+                packageId: string;
+                /**
+                 * AdCP's installment. Its status and scheduled_at are the seller's latest report when statusSource is seller_report, else the product's.
+                 */
+                installment: {
+                    installment_id: string;
+                    collection_ref?: {
+                        publisher_domain: string;
+                        collection_id: string;
+                        [key: string]: unknown;
+                    };
+                    name?: string;
+                    scheduled_at?: string;
+                    status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
+                    [key: string]: unknown;
+                };
+                /**
+                 * Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.
+                 */
+                publication: {
+                    published_at: string;
+                    posts: Array<{
+                        asset_type: 'published_post';
+                        post_url?: string;
+                        platform?: string;
+                        platform_post_id?: string;
+                        identity_ref?: {
+                            handle?: string;
+                            profile_url?: string;
+                            platform_identity_id?: string;
+                            [key: string]: unknown;
+                        };
+                        published_at?: string;
+                        reference_authorization?: {
+                            status: 'authorized' | 'pending' | 'expired' | 'revoked' | 'not_required' | 'unknown';
+                            checked_at?: string;
+                            expires_at?: string;
+                            authorization_url?: string;
+                            authorization_instructions?: string;
+                            [key: string]: unknown;
+                        };
+                        provenance?: SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance;
+                        [key: string]: unknown;
+                    }>;
+                    evidence?: {
+                        url: string;
+                        captured_at?: string;
+                        latitude?: number;
+                        longitude?: number;
+                        notes?: string;
+                        [key: string]: unknown;
+                    };
+                    verified_by?: {
+                        domain: string;
+                        brand_id?: string;
+                        countries?: Array<string>;
+                        industries?: Array<string>;
+                        data_subject_contestation?: {
+                            [key: string]: unknown;
+                        };
+                        brand_kit_override?: {
+                            logo?: {
+                                asset_type: 'image';
+                                url: string;
+                                width: number;
+                                height: number;
+                                file_size_bytes?: number;
+                                pixel_ratio?: number;
+                                state_id?: string;
+                                breakpoint_id?: string;
+                                focal_point?: [
+                                    number,
+                                    number,
+                                    never
+                                ];
+                                format?: string;
+                                alt_text?: string;
+                                provenance?: SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance;
+                                [key: string]: unknown;
+                            };
+                            colors?: {
+                                primary?: string;
+                                secondary?: string;
+                                accent?: string;
+                                [key: string]: unknown;
+                            };
+                            voice?: string;
+                            tagline?: string;
+                            [key: string]: unknown;
+                        };
+                        [key: string]: unknown;
+                    };
+                    [key: string]: unknown;
+                } | null;
+                /**
+                 * Where installment.status and scheduled_at came from: the seller's latest delivery report, or the product's plan.
+                 */
+                statusSource: 'seller_report' | 'product_plan';
+                /**
+                 * End of the period the seller's report covers. Set only when statusSource is seller_report.
+                 */
+                reportedAt: string | null;
+                /**
+                 * The product's planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).
+                 */
+                plannedScheduledAt: string | null;
+            }>;
+            total: number;
+        } | null;
+        status?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'rfp';
+        status: 'draft' | 'open' | 'closed' | null;
+        partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'material';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'connection';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'exchange';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'creative';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'audience';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'catalog';
+        status?: never;
+        partners?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    }>;
+    usedHere?: {
+        creatives: SaveMissionSuccessMissionUsedHereCreatives;
+        audiences: SaveMissionSuccessMissionUsedHereAudiences;
+        catalogs: SaveMissionSuccessMissionUsedHereCatalogs;
+    };
+    plan?: {
+        /**
+         * Plan steps that were done.
+         */
+        stepsDone: number;
+        /**
+         * Plan steps in the plan: those done and those still open.
+         */
+        stepsTotal: number;
+        /**
+         * The next open step: soonest date first, undated last, then the one made first. Null when no step is open.
+         */
+        next: {
+            /**
+             * The step's title, written by a person or the Prime.
+             */
+            title: string;
+            /**
+             * The date it is planned for, as a calendar date; null when undated.
+             */
+            dueAt: string | null;
+            /**
+             * Whether its date has passed.
+             */
+            isOverdue: boolean;
+        } | null;
+    } | null;
+    estimate?: SaveMissionSuccessMissionEstimate | null;
+    bounds: SaveMissionSuccessMissionBounds | null;
+    pendingBounds: SaveMissionSuccessMissionPendingBounds | null;
+    state: 'draft' | 'active' | 'paused' | 'archived';
+    pausedReason: 'stopped_by_person' | 'stopped_by_agent' | 'account_stopped' | 'approver_lost_authority' | 'write_outcome_unknown' | 'flight_ended' | 'unarchived' | null;
+    archivedAt: string | null;
+    archivedByUserId: string | null;
+    progress: {
+        goal: {
+            /**
+             * The delivery goal's unit: money, or a count of impressions.
+             */
+            unit: 'spend' | 'impressions';
+            /**
+             * The currency of a spend goal; null for impressions.
+             */
+            currency: string | null;
+            /**
+             * What the counted buys were ordered to deliver, in `unit`.
+             */
+            target: number;
+            /**
+             * Delivered over the flight so far, in `unit`.
+             */
+            delivered: number;
+            /**
+             * What the plan says should be delivered by today, in `unit`.
+             */
+            expectedByNow: number;
+            /**
+             * Delivered divided by expectedByNow; null when it cannot be judged.
+             */
+            pacingIndex: number | null;
+            /**
+             * How the Mission is pacing now, from the pacing index and the account's pacing bands.
+             */
+            paceVerdict: 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
+            /**
+             * What is left divided by the days left, today included, in `unit`. Null once the flight has ended.
+             */
+            neededPerDay: number | null;
+            /**
+             * The plain average per day over the last seven reporting days.
+             */
+            lastSevenDayRate: number | null;
+            /**
+             * How far short it finishes at lastSevenDayRate; null when it finishes on or over target.
+             */
+            shortfall: number | null;
+            /**
+             * The earliest start among the counted buys, as an ISO date.
+             */
+            flightStart: string;
+            /**
+             * The latest end among the counted buys, as an ISO date.
+             */
+            flightEnd: string;
+            /**
+             * Whole days from today to flightEnd, today included; 0 once it has ended.
+             */
+            daysLeft: number;
+            /**
+             * Counted media buys: the same set `spend` counts.
+             */
+            mediaBuysIncluded: number;
+            /**
+             * Media buys left out because you cannot read them.
+             */
+            mediaBuysOmitted: number;
+        } | null;
+        /**
+         * Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.
+         */
+        goalWithheld: 'no_delivery_goal' | 'mixed_units' | 'buy_not_judgeable' | 'fx_rate_unavailable' | 'currency_unavailable' | 'unavailable' | null;
+        /**
+         * The Mission judge's verdict on the objective and each wave. Not built yet.
+         */
+        judge: null;
+    };
+    spend: {
+        /**
+         * Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.
+         */
+        total: number | null;
+        /**
+         * The budget currency of the Mission's current bounds revision.
+         */
+        currency: string;
+        /**
+         * Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.
+         */
+        reason: 'fx_rate_unavailable' | 'currency_unavailable' | null;
+        /**
+         * The earliest and latest last-held reporting day across the counted buys. Null parts when no counted buy holds delivery.
+         */
+        dataThrough: {
+            earliest: string | null;
+            latest: string | null;
+        };
+        /**
+         * Counted media buys: attached ones plus those under attached campaigns that you can read.
+         */
+        mediaBuysIncluded: number;
+        /**
+         * Media buys left out of the total because you cannot read them.
+         */
+        mediaBuysOmitted: number;
+    } | null;
+    iuUse: {
+        /**
+         * IUs the Prime has caused to be charged for this Mission over its life.
+         */
+        usedIus: number;
+        /**
+         * The Mission's cap over its whole life in IUs, or null when it has none.
+         */
+        capIus: number | null;
+        /**
+         * IUs the Prime has caused to be charged for this Mission in the current billing cycle.
+         */
+        monthlyUsedIus: number;
+        /**
+         * The Mission's cap in IUs for each billing cycle, or null when it has none.
+         */
+        monthlyCapIus: number | null;
+        /**
+         * When the current billing cycle started, as an ISO timestamp.
+         */
+        cycleStart: string;
+        /**
+         * When the current billing cycle ends, as an ISO timestamp.
+         */
+        cycleEnd: string;
+    } | null;
+    autonomy: {
+        /**
+         * Whether the account's agent may act on its own inside the bounds. When false, a person approves each action.
+         */
+        actsOnItsOwn: boolean;
+        /**
+         * Why not, in plain words to pass on. Null when actsOnItsOwn is true.
+         */
+        reason: string | null;
+        /**
+         * Which wording `reason` uses, so a page can say it in the reader's language. Null exactly when `reason` is null. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: no_limits_approved, review_required, no_action_approved.
+         */
+        reasonCode: string | null;
+        /**
+         * Read-only scores; they never gate the agent.
+         */
+        quality: {
+            /**
+             * Score 0 to 1 for answering buyer questions; null until scored.
+             */
+            chatAnswers: number | null;
+            /**
+             * Score 0 to 1 for running a simulated campaign; null until scored.
+             */
+            simulatedCampaign: number | null;
+        };
+    };
+    attention: Array<{
+        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'mission_check_failed' | 'canvas_draft_waiting';
+        /**
+         * Which wording `reason` uses, one code for each sentence the server writes, so a page can say it in the reader's language. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: bounds_approval_pending, new_bounds_needed_dates_ended, new_bounds_needed_restored, new_bounds_needed_draft, new_bounds_needed_draft_with_goal, new_bounds_needed_draft_internal, reapproval_needed, resume_needed_stopped_by_person, resume_needed_stopped_by_agent, account_stop_on, iu_cap_reached, write_unsettled, routine_paused_project_stopped, routine_paused_failed_twice, plan_step_waiting, canvas_draft_waiting, mission_check_failed.
+         */
+        reasonCode: string;
+        leadName: string | null;
+        blocking: boolean;
+        reason: string;
+        url: string | null;
+    }>;
+    stateMark: 'needs_you' | 'awaiting_approval' | 'draft' | 'paused' | null;
+    viewerCan: {
+        /**
+         * You hold the role the limits approval checks on this account.
+         */
+        approve: boolean;
+        archive: boolean;
+        restore: boolean;
+    };
+    viewerFollows: boolean;
+    url: string;
+    /**
+     * Deprecated: use parentMission.
+     *
+     * @deprecated
+     */
+    parentProject: {
+        id: string;
+        name: string;
+        accountId: number;
+        url: string;
+    } | null;
+};
+
+/**
+ * The record's own start and end; null when it has none or you cannot read it.
+ */
+export type SaveMissionSuccessMissionAttachmentsItemFlight = {
+    start: string;
+    end: string;
+} | null;
+
+export type SaveMissionSuccessMissionAttachmentsItemId = string;
+
+export type SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance = {
+    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
+    synthetic_depiction?: boolean;
+    ai_tool?: {
+        name: string;
+        version?: string;
+        provider?: string;
+        [key: string]: unknown;
+    };
+    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
+    declared_by?: {
+        agent_url?: string;
+        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
+        [key: string]: unknown;
+    };
+    declared_at?: string;
+    created_time?: string;
+    c2pa?: {
+        manifest_url: string;
+        [key: string]: unknown;
+    };
+    embedded_provenance?: Array<{
+        method: 'manifest_wrapper' | 'provenance_markers';
+        standard?: string;
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    watermarks?: Array<{
+        media_type: 'audio' | 'image' | 'video' | 'text';
+        provider: string;
+        verify_agent?: {
+            agent_url: string;
+            feature_id?: string;
+            [key: string]: unknown;
+        };
+        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
+        embedded_at?: string;
+        [key: string]: unknown;
+    }>;
+    disclosure?: {
+        required: boolean;
+        jurisdictions?: Array<{
+            country: string;
+            region?: string;
+            regulation: string;
+            label_text?: string;
+            render_guidance?: {
+                persistence?: 'continuous' | 'initial' | 'flexible';
+                min_duration_ms?: number;
+                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
+                ext?: SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    verification?: Array<{
+        verified_by: string;
+        verified_time?: string;
+        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
+        confidence?: number;
+        details_url?: string;
+        [key: string]: unknown;
+    }>;
+    ext?: SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt;
+    [key: string]: unknown;
+};
+
+export type SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
+    [key: string]: unknown;
+};
+
+export type SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt = {
+    [key: string]: unknown;
+};
+
+/**
+ * The attached record's own name, read-only. Null when you cannot read the record or it is gone; never the id.
+ */
+export type SaveMissionSuccessMissionAttachmentsItemName = string | null;
+
+export type SaveMissionSuccessMissionAttachmentsItemPaceVerdict = 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
+
+/**
+ * The sellers involved. Empty when none is known, never missing.
+ */
+export type SaveMissionSuccessMissionAttachmentsItemPartners = Array<{
+    /**
+     * The seller's id, as a media buy's own read gives it.
+     */
+    id: string;
+    /**
+     * The seller name; null when it cannot be resolved.
+     */
+    name: string | null;
+}>;
+
+/**
+ * How the Mission relates to it: subject, request, response, evidence or outcome.
+ */
+export type SaveMissionSuccessMissionAttachmentsItemRelation = 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
+
+export type SaveMissionSuccessMissionBounds = {
+    flight: {
+        start: string;
+        end: string;
+        [key: string]: unknown;
+    };
+    channels?: {
+        required?: Array<SaveMissionSuccessMissionBoundsChannelsRequiredItem>;
+        allowed?: Array<SaveMissionSuccessMissionBoundsChannelsAllowedItem>;
+        mix_targets?: {
+            [key: string]: {
+                min_pct?: number;
+                max_pct?: number;
+                [key: string]: unknown;
+            };
+        };
+        [key: string]: unknown;
+    };
+    countries?: Array<string>;
+    regions?: Array<string>;
+    policy_ids?: Array<string>;
+    policy_categories?: Array<string>;
+    approved_sellers?: Array<string> | null;
+    human_review_required?: boolean;
+    budget: {
+        total: number;
+        currency: string;
+        accounting_mode?: 'gross_commitment' | 'verified_net_cost';
+        per_seller_max_pct?: number;
+        /**
+         * An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.
+         */
+        reallocation_threshold: number;
+        allocations?: {
+            [key: string]: {
+                amount?: number;
+                max_pct?: number;
+                [key: string]: unknown;
+            };
+        };
+        periods?: Array<{
+            budget_period_id: string;
+            start: string;
+            end: string;
+            amount: number;
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    /**
+     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.
+     */
+    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
+    /**
+     * Daily action count and IU caps.
+     */
+    limits: {
+        /**
+         * Autonomous actions allowed per day.
+         */
+        maxActionsPerDay: number;
+        /**
+         * The Mission's cap in IUs, or null for the account's spending cap alone.
+         */
+        iuBudget: number | null;
+        /**
+         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         */
+        monthlyIuBudget: number | null;
+    };
+    /**
+     * The media buys autonomous actions may change.
+     */
+    targets: {
+        /**
+         * Attached media buys the lead may change. A buy added later is a wider revision.
+         */
+        mediaBuyIds: Array<SaveMissionSuccessMissionBoundsTargetsMediaBuyIdsItem>;
+    };
+    /**
+     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+     */
+    lines?: Array<{
+        /**
+         * Omit on a new line; the answer returns its id.
+         */
+        line_id?: string;
+        /**
+         * The line's name.
+         */
+        name: string;
+        /**
+         * At least this percentage of the plan's total.
+         */
+        min_pct?: SaveMissionSuccessMissionBoundsLinesItemMinPct;
+        /**
+         * At most this percentage of the plan's total.
+         */
+        max_pct?: SaveMissionSuccessMissionBoundsLinesItemMaxPct;
+        /**
+         * At least this amount, in the plan's currency.
+         */
+        min_amount?: SaveMissionSuccessMissionBoundsLinesItemMinAmount;
+        /**
+         * At most this amount, in the plan's currency.
+         */
+        max_amount?: SaveMissionSuccessMissionBoundsLinesItemMaxAmount;
+        /**
+         * At most this amount each day, week or month, in the plan's currency.
+         */
+        period_cap?: {
+            /**
+             * Most per period.
+             */
+            max_amount: SaveMissionSuccessMissionBoundsLinesItemPeriodCapMaxAmount;
+            /**
+             * Calendar period.
+             */
+            period: 'day' | 'week' | 'month';
+        };
+        /**
+         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+         */
+        match?: {
+            /**
+             * Channels
+             */
+            channels?: Array<SaveMissionSuccessMissionBoundsLinesItemMatchChannelsItem>;
+            /**
+             * Property types
+             */
+            property_types?: Array<string>;
+            /**
+             * Device types
+             */
+            device_types?: Array<string>;
+            /**
+             * Content categories
+             */
+            content_categories?: Array<{
+                /**
+                 * Taxonomy
+                 */
+                taxonomy: string;
+                /**
+                 * Category id
+                 */
+                id: string;
+            }>;
+            /**
+             * Seller agent URLs
+             */
+            sellers?: Array<string>;
+            /**
+             * Geo
+             */
+            geo?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Audience
+             */
+            audience?: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+    }>;
+    revision: number;
+    approval: {
+        approvedBy: string | null;
+        approvedAt: string;
+        approvedRevision: number;
+    } | null;
+};
+
+export type SaveMissionSuccessMissionBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessMissionBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessMissionBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessMissionBoundsLinesItemMaxAmount = number;
+
+export type SaveMissionSuccessMissionBoundsLinesItemMaxPct = number;
+
+export type SaveMissionSuccessMissionBoundsLinesItemMinAmount = number;
+
+export type SaveMissionSuccessMissionBoundsLinesItemMinPct = number;
+
+export type SaveMissionSuccessMissionBoundsLinesItemPeriodCapMaxAmount = number;
+
+export type SaveMissionSuccessMissionBoundsTargetsMediaBuyIdsItem = string;
 
 export type SaveMissionSuccessMissionEstimate = {
     /**
@@ -49293,6 +50285,267 @@ export type SaveMissionSuccessMissionEstimate = {
     changeIus: number | null;
 };
 
+export type SaveMissionSuccessMissionLeadPrincipalId = string;
+
+export type SaveMissionSuccessMissionPendingBounds = {
+    flight: {
+        start: string;
+        end: string;
+        [key: string]: unknown;
+    };
+    channels?: {
+        required?: Array<SaveMissionSuccessMissionPendingBoundsChannelsRequiredItem>;
+        allowed?: Array<SaveMissionSuccessMissionPendingBoundsChannelsAllowedItem>;
+        mix_targets?: {
+            [key: string]: {
+                min_pct?: number;
+                max_pct?: number;
+                [key: string]: unknown;
+            };
+        };
+        [key: string]: unknown;
+    };
+    countries?: Array<string>;
+    regions?: Array<string>;
+    policy_ids?: Array<string>;
+    policy_categories?: Array<string>;
+    approved_sellers?: Array<string> | null;
+    human_review_required?: boolean;
+    budget: {
+        total: number;
+        currency: string;
+        accounting_mode?: 'gross_commitment' | 'verified_net_cost';
+        per_seller_max_pct?: number;
+        /**
+         * An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.
+         */
+        reallocation_threshold: number;
+        allocations?: {
+            [key: string]: {
+                amount?: number;
+                max_pct?: number;
+                [key: string]: unknown;
+            };
+        };
+        periods?: Array<{
+            budget_period_id: string;
+            start: string;
+            end: string;
+            amount: number;
+            [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+    };
+    /**
+     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.
+     */
+    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
+    /**
+     * Daily action count and IU caps.
+     */
+    limits: {
+        /**
+         * Autonomous actions allowed per day.
+         */
+        maxActionsPerDay: number;
+        /**
+         * The Mission's cap in IUs, or null for the account's spending cap alone.
+         */
+        iuBudget: number | null;
+        /**
+         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
+         */
+        monthlyIuBudget: number | null;
+    };
+    /**
+     * The media buys autonomous actions may change.
+     */
+    targets: {
+        /**
+         * Attached media buys the lead may change. A buy added later is a wider revision.
+         */
+        mediaBuyIds: Array<SaveMissionSuccessMissionPendingBoundsTargetsMediaBuyIdsItem>;
+    };
+    /**
+     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
+     */
+    lines?: Array<{
+        /**
+         * Omit on a new line; the answer returns its id.
+         */
+        line_id?: string;
+        /**
+         * The line's name.
+         */
+        name: string;
+        /**
+         * At least this percentage of the plan's total.
+         */
+        min_pct?: SaveMissionSuccessMissionPendingBoundsLinesItemMinPct;
+        /**
+         * At most this percentage of the plan's total.
+         */
+        max_pct?: SaveMissionSuccessMissionPendingBoundsLinesItemMaxPct;
+        /**
+         * At least this amount, in the plan's currency.
+         */
+        min_amount?: SaveMissionSuccessMissionPendingBoundsLinesItemMinAmount;
+        /**
+         * At most this amount, in the plan's currency.
+         */
+        max_amount?: SaveMissionSuccessMissionPendingBoundsLinesItemMaxAmount;
+        /**
+         * At most this amount each day, week or month, in the plan's currency.
+         */
+        period_cap?: {
+            /**
+             * Most per period.
+             */
+            max_amount: SaveMissionSuccessMissionPendingBoundsLinesItemPeriodCapMaxAmount;
+            /**
+             * Calendar period.
+             */
+            period: 'day' | 'week' | 'month';
+        };
+        /**
+         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
+         */
+        match?: {
+            /**
+             * Channels
+             */
+            channels?: Array<SaveMissionSuccessMissionPendingBoundsLinesItemMatchChannelsItem>;
+            /**
+             * Property types
+             */
+            property_types?: Array<string>;
+            /**
+             * Device types
+             */
+            device_types?: Array<string>;
+            /**
+             * Content categories
+             */
+            content_categories?: Array<{
+                /**
+                 * Taxonomy
+                 */
+                taxonomy: string;
+                /**
+                 * Category id
+                 */
+                id: string;
+            }>;
+            /**
+             * Seller agent URLs
+             */
+            sellers?: Array<string>;
+            /**
+             * Geo
+             */
+            geo?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Audience
+             */
+            audience?: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+    }>;
+    revision: number;
+    approval: {
+        approvedBy: string | null;
+        approvedAt: string;
+        approvedRevision: number;
+    } | null;
+};
+
+export type SaveMissionSuccessMissionPendingBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessMissionPendingBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessMissionPendingBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+
+export type SaveMissionSuccessMissionPendingBoundsLinesItemMaxAmount = number;
+
+export type SaveMissionSuccessMissionPendingBoundsLinesItemMaxPct = number;
+
+export type SaveMissionSuccessMissionPendingBoundsLinesItemMinAmount = number;
+
+export type SaveMissionSuccessMissionPendingBoundsLinesItemMinPct = number;
+
+export type SaveMissionSuccessMissionPendingBoundsLinesItemPeriodCapMaxAmount = number;
+
+export type SaveMissionSuccessMissionPendingBoundsTargetsMediaBuyIdsItem = string;
+
+export type SaveMissionSuccessMissionUsedHereAudiences = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveMissionSuccessMissionUsedHereAudiencesItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Mission uses.
+     */
+    total: number;
+};
+
+export type SaveMissionSuccessMissionUsedHereAudiencesItemsItemId = string;
+
+export type SaveMissionSuccessMissionUsedHereCatalogs = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveMissionSuccessMissionUsedHereCatalogsItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Mission uses.
+     */
+    total: number;
+};
+
+export type SaveMissionSuccessMissionUsedHereCatalogsItemsItemId = string;
+
+export type SaveMissionSuccessMissionUsedHereCreatives = {
+    /**
+     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
+     */
+    items: Array<{
+        /**
+         * The id its own read returns.
+         */
+        id: SaveMissionSuccessMissionUsedHereCreativesItemsItemId;
+        /**
+         * Its own name; null when it cannot be resolved.
+         */
+        name: string | null;
+    }>;
+    /**
+     * How many the Mission uses.
+     */
+    total: number;
+};
+
+export type SaveMissionSuccessMissionUsedHereCreativesItemsItemId = string;
+
 export type SaveMissionSuccessObject = {
     id: string;
     name: string;
@@ -49341,7 +50594,7 @@ export type SaveMissionSuccessObject = {
         name: string;
         id?: never;
     } | null;
-    parentProject: {
+    parentMission: {
         id: string;
         name: string;
         accountId: number;
@@ -49858,6 +51111,17 @@ export type SaveMissionSuccessObject = {
     };
     viewerFollows: boolean;
     url: string;
+    /**
+     * Deprecated: use parentMission.
+     *
+     * @deprecated
+     */
+    parentProject: {
+        id: string;
+        name: string;
+        accountId: number;
+        url: string;
+    } | null;
 };
 
 /**
@@ -50516,1228 +51780,125 @@ export type SaveMissionSuccessObjectUsedHereCreatives = {
 
 export type SaveMissionSuccessObjectUsedHereCreativesItemsItemId = string;
 
-export type SaveMissionSuccessProject = {
-    id: string;
-    name: string;
-    createdByUserId: string | null;
-    createdBy: {
-        /**
-         * The person's user id; equals the Mission's createdByUserId.
-         */
-        id: string;
-        /**
-         * The person's name, read-only. Null when no name is recorded for them.
-         */
-        name: string | null;
-    } | null;
-    advertiserId: string | null;
-    advertiser: {
-        /**
-         * The advertiser id; equals the Mission's advertiserId.
-         */
-        id: string;
-        /**
-         * The advertiser's name, read-only. Null when you cannot read the advertiser.
-         */
-        name: string | null;
-    } | null;
-    space: {
-        kind: 'advertiser';
-        /**
-         * The advertiser id; equals the Mission's advertiserId.
-         */
-        id: string;
-        /**
-         * The advertiser's name, read-only. Null when you cannot read the advertiser.
-         */
-        name: string | null;
-        key?: never;
-    } | {
-        kind: 'desk';
-        /**
-         * The desk's product-map key, such as commercial/france.
-         */
-        key: string;
-        /**
-         * The desk's name, read-only.
-         */
-        name: string;
-        id?: never;
-    } | null;
-    parentProject: {
-        id: string;
-        name: string;
-        accountId: number;
-        url: string;
-    } | null;
-    sessionId: string;
-    sourceSessionId: string | null;
-    objectives: string;
-    language: 'en' | 'de' | 'fr' | 'es' | 'pt' | 'it' | 'nl' | 'sv' | 'pl' | 'ja' | 'ko' | 'zh' | 'ar' | 'hi' | 'tr' | null;
-    lead: {
-        /**
-         * The account's Prime, its own agent.
-         */
-        kind: 'agent';
-        /**
-         * The account's Prime: the agent the buyer_agent read returns as the account agent.
-         */
-        principalId: SaveMissionSuccessProjectLeadPrincipalId;
-    };
-    attachments: Array<{
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'campaign';
-        status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
-        partners: SaveMissionSuccessProjectAttachmentsItemPartners;
-        flight: SaveMissionSuccessProjectAttachmentsItemFlight;
-        /**
-         * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
-         */
-        paceVerdict: SaveMissionSuccessProjectAttachmentsItemPaceVerdict;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'media_buy';
-        phase: 'draft' | 'pendingApproval' | 'inputRequired' | 'active' | 'completed' | 'canceled' | 'failed' | 'rejected' | null;
-        isPaused: boolean | null;
-        campaign: {
-            id: string;
-            name: string | null;
-        } | null;
-        partners: SaveMissionSuccessProjectAttachmentsItemPartners;
-        flight: SaveMissionSuccessProjectAttachmentsItemFlight;
-        /**
-         * How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.
-         */
-        paceVerdict: SaveMissionSuccessProjectAttachmentsItemPaceVerdict;
-        /**
-         * Set only for a buy sold by the drop (an episode, post or issue on a date), judged on its drops from what you can see. `problem`: a drop is missed. `at_risk`: a drop needs attention, or its impressions goal is behind. Null for every other buy, for a paused or draft buy, and when it cannot be judged.
-         */
-        state: 'on_plan' | 'at_risk' | 'problem' | null;
-        /**
-         * Dated drops inside each package's flight, in AdCP's installment shape, from the seller's last product answer. Null if unreadable.
-         */
-        installments: {
-            /**
-             * Earliest first, at most 50.
-             */
-            items: Array<{
-                packageId: string;
-                /**
-                 * AdCP's installment. Its status and scheduled_at are the seller's latest report when statusSource is seller_report, else the product's.
-                 */
-                installment: {
-                    installment_id: string;
-                    collection_ref?: {
-                        publisher_domain: string;
-                        collection_id: string;
-                        [key: string]: unknown;
-                    };
-                    name?: string;
-                    scheduled_at?: string;
-                    status?: 'scheduled' | 'tentative' | 'live' | 'postponed' | 'cancelled' | 'aired' | 'published';
-                    [key: string]: unknown;
-                };
-                /**
-                 * Proof the drop went out (published_at, post links, evidence), as the seller reported it. Null when none reported.
-                 */
-                publication: {
-                    published_at: string;
-                    posts: Array<{
-                        asset_type: 'published_post';
-                        post_url?: string;
-                        platform?: string;
-                        platform_post_id?: string;
-                        identity_ref?: {
-                            handle?: string;
-                            profile_url?: string;
-                            platform_identity_id?: string;
-                            [key: string]: unknown;
-                        };
-                        published_at?: string;
-                        reference_authorization?: {
-                            status: 'authorized' | 'pending' | 'expired' | 'revoked' | 'not_required' | 'unknown';
-                            checked_at?: string;
-                            expires_at?: string;
-                            authorization_url?: string;
-                            authorization_instructions?: string;
-                            [key: string]: unknown;
-                        };
-                        provenance?: SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance;
-                        [key: string]: unknown;
-                    }>;
-                    evidence?: {
-                        url: string;
-                        captured_at?: string;
-                        latitude?: number;
-                        longitude?: number;
-                        notes?: string;
-                        [key: string]: unknown;
-                    };
-                    verified_by?: {
-                        domain: string;
-                        brand_id?: string;
-                        countries?: Array<string>;
-                        industries?: Array<string>;
-                        data_subject_contestation?: {
-                            [key: string]: unknown;
-                        };
-                        brand_kit_override?: {
-                            logo?: {
-                                asset_type: 'image';
-                                url: string;
-                                width: number;
-                                height: number;
-                                file_size_bytes?: number;
-                                pixel_ratio?: number;
-                                state_id?: string;
-                                breakpoint_id?: string;
-                                focal_point?: [
-                                    number,
-                                    number,
-                                    never
-                                ];
-                                format?: string;
-                                alt_text?: string;
-                                provenance?: SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance;
-                                [key: string]: unknown;
-                            };
-                            colors?: {
-                                primary?: string;
-                                secondary?: string;
-                                accent?: string;
-                                [key: string]: unknown;
-                            };
-                            voice?: string;
-                            tagline?: string;
-                            [key: string]: unknown;
-                        };
-                        [key: string]: unknown;
-                    };
-                    [key: string]: unknown;
-                } | null;
-                /**
-                 * Where installment.status and scheduled_at came from: the seller's latest delivery report, or the product's plan.
-                 */
-                statusSource: 'seller_report' | 'product_plan';
-                /**
-                 * End of the period the seller's report covers. Set only when statusSource is seller_report.
-                 */
-                reportedAt: string | null;
-                /**
-                 * The product's planned date, set only when installment.scheduled_at differs or is absent (postponed, no new date).
-                 */
-                plannedScheduledAt: string | null;
-            }>;
-            total: number;
-        } | null;
-        status?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'rfp';
-        status: 'draft' | 'open' | 'closed' | null;
-        partners: SaveMissionSuccessProjectAttachmentsItemPartners;
-        flight?: never;
-        paceVerdict?: never;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'material';
-        status?: never;
-        partners?: never;
-        flight?: never;
-        paceVerdict?: never;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'connection';
-        status?: never;
-        partners?: never;
-        flight?: never;
-        paceVerdict?: never;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'exchange';
-        status?: never;
-        partners?: never;
-        flight?: never;
-        paceVerdict?: never;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'creative';
-        status?: never;
-        partners?: never;
-        flight?: never;
-        paceVerdict?: never;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'audience';
-        status?: never;
-        partners?: never;
-        flight?: never;
-        paceVerdict?: never;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    } | {
-        /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
-         */
-        id: SaveMissionSuccessProjectAttachmentsItemId;
-        name: SaveMissionSuccessProjectAttachmentsItemName;
-        relation: SaveMissionSuccessProjectAttachmentsItemRelation;
-        kind: 'catalog';
-        status?: never;
-        partners?: never;
-        flight?: never;
-        paceVerdict?: never;
-        phase?: never;
-        isPaused?: never;
-        campaign?: never;
-        state?: never;
-        installments?: never;
-    }>;
-    usedHere?: {
-        creatives: SaveMissionSuccessProjectUsedHereCreatives;
-        audiences: SaveMissionSuccessProjectUsedHereAudiences;
-        catalogs: SaveMissionSuccessProjectUsedHereCatalogs;
-    };
-    plan?: {
-        /**
-         * Plan steps that were done.
-         */
-        stepsDone: number;
-        /**
-         * Plan steps in the plan: those done and those still open.
-         */
-        stepsTotal: number;
-        /**
-         * The next open step: soonest date first, undated last, then the one made first. Null when no step is open.
-         */
-        next: {
-            /**
-             * The step's title, written by a person or the Prime.
-             */
-            title: string;
-            /**
-             * The date it is planned for, as a calendar date; null when undated.
-             */
-            dueAt: string | null;
-            /**
-             * Whether its date has passed.
-             */
-            isOverdue: boolean;
-        } | null;
-    } | null;
-    estimate?: SaveMissionSuccessMissionEstimate | null;
-    bounds: SaveMissionSuccessProjectBounds | null;
-    pendingBounds: SaveMissionSuccessProjectPendingBounds | null;
-    state: 'draft' | 'active' | 'paused' | 'archived';
-    pausedReason: 'stopped_by_person' | 'stopped_by_agent' | 'account_stopped' | 'approver_lost_authority' | 'write_outcome_unknown' | 'flight_ended' | 'unarchived' | null;
-    archivedAt: string | null;
-    archivedByUserId: string | null;
-    progress: {
-        goal: {
-            /**
-             * The delivery goal's unit: money, or a count of impressions.
-             */
-            unit: 'spend' | 'impressions';
-            /**
-             * The currency of a spend goal; null for impressions.
-             */
-            currency: string | null;
-            /**
-             * What the counted buys were ordered to deliver, in `unit`.
-             */
-            target: number;
-            /**
-             * Delivered over the flight so far, in `unit`.
-             */
-            delivered: number;
-            /**
-             * What the plan says should be delivered by today, in `unit`.
-             */
-            expectedByNow: number;
-            /**
-             * Delivered divided by expectedByNow; null when it cannot be judged.
-             */
-            pacingIndex: number | null;
-            /**
-             * How the Mission is pacing now, from the pacing index and the account's pacing bands.
-             */
-            paceVerdict: 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
-            /**
-             * What is left divided by the days left, today included, in `unit`. Null once the flight has ended.
-             */
-            neededPerDay: number | null;
-            /**
-             * The plain average per day over the last seven reporting days.
-             */
-            lastSevenDayRate: number | null;
-            /**
-             * How far short it finishes at lastSevenDayRate; null when it finishes on or over target.
-             */
-            shortfall: number | null;
-            /**
-             * The earliest start among the counted buys, as an ISO date.
-             */
-            flightStart: string;
-            /**
-             * The latest end among the counted buys, as an ISO date.
-             */
-            flightEnd: string;
-            /**
-             * Whole days from today to flightEnd, today included; 0 once it has ended.
-             */
-            daysLeft: number;
-            /**
-             * Counted media buys: the same set `spend` counts.
-             */
-            mediaBuysIncluded: number;
-            /**
-             * Media buys left out because you cannot read them.
-             */
-            mediaBuysOmitted: number;
-        } | null;
-        /**
-         * Why goal is null: no buy has a delivery goal (no_delivery_goal), the buys use different units (mixed_units), a buy has no goal that can be judged (buy_not_judgeable), a daily rate is missing (fx_rate_unavailable), a currency is missing (currency_unavailable) or delivery could not be read (unavailable). Null when goal is set.
-         */
-        goalWithheld: 'no_delivery_goal' | 'mixed_units' | 'buy_not_judgeable' | 'fx_rate_unavailable' | 'currency_unavailable' | 'unavailable' | null;
-        /**
-         * The Mission judge's verdict on the objective and each wave. Not built yet.
-         */
-        judge: null;
-    };
-    spend: {
-        /**
-         * Delivered gross spend over the counted buys, in `currency`. Null when withheld (see reason), never a partial sum.
-         */
-        total: number | null;
-        /**
-         * The budget currency of the Mission's current bounds revision.
-         */
-        currency: string;
-        /**
-         * Why total is null: no daily rate to convert a day (fx_rate_unavailable) or a buy whose delivery has no currency (currency_unavailable). Null when total is a number.
-         */
-        reason: 'fx_rate_unavailable' | 'currency_unavailable' | null;
-        /**
-         * The earliest and latest last-held reporting day across the counted buys. Null parts when no counted buy holds delivery.
-         */
-        dataThrough: {
-            earliest: string | null;
-            latest: string | null;
-        };
-        /**
-         * Counted media buys: attached ones plus those under attached campaigns that you can read.
-         */
-        mediaBuysIncluded: number;
-        /**
-         * Media buys left out of the total because you cannot read them.
-         */
-        mediaBuysOmitted: number;
-    } | null;
-    iuUse: {
-        /**
-         * IUs the Prime has caused to be charged for this Mission over its life.
-         */
-        usedIus: number;
-        /**
-         * The Mission's cap over its whole life in IUs, or null when it has none.
-         */
-        capIus: number | null;
-        /**
-         * IUs the Prime has caused to be charged for this Mission in the current billing cycle.
-         */
-        monthlyUsedIus: number;
-        /**
-         * The Mission's cap in IUs for each billing cycle, or null when it has none.
-         */
-        monthlyCapIus: number | null;
-        /**
-         * When the current billing cycle started, as an ISO timestamp.
-         */
-        cycleStart: string;
-        /**
-         * When the current billing cycle ends, as an ISO timestamp.
-         */
-        cycleEnd: string;
-    } | null;
-    autonomy: {
-        /**
-         * Whether the account's agent may act on its own inside the bounds. When false, a person approves each action.
-         */
-        actsOnItsOwn: boolean;
-        /**
-         * Why not, in plain words to pass on. Null when actsOnItsOwn is true.
-         */
-        reason: string | null;
-        /**
-         * Which wording `reason` uses, so a page can say it in the reader's language. Null exactly when `reason` is null. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: no_limits_approved, review_required, no_action_approved.
-         */
-        reasonCode: string | null;
-        /**
-         * Read-only scores; they never gate the agent.
-         */
-        quality: {
-            /**
-             * Score 0 to 1 for answering buyer questions; null until scored.
-             */
-            chatAnswers: number | null;
-            /**
-             * Score 0 to 1 for running a simulated campaign; null until scored.
-             */
-            simulatedCampaign: number | null;
-        };
-    };
-    attention: Array<{
-        kind: 'bounds_approval_pending' | 'new_bounds_needed' | 'reapproval_needed' | 'resume_needed' | 'account_stop_on' | 'iu_cap_reached' | 'write_unsettled' | 'routine_paused' | 'plan_step_waiting' | 'mission_check_failed' | 'canvas_draft_waiting';
-        /**
-         * Which wording `reason` uses, one code for each sentence the server writes, so a page can say it in the reader's language. The list may grow: a client that does not recognise a code draws `reason` as sent. Known values: bounds_approval_pending, new_bounds_needed_dates_ended, new_bounds_needed_restored, new_bounds_needed_draft, new_bounds_needed_draft_with_goal, new_bounds_needed_draft_internal, reapproval_needed, resume_needed_stopped_by_person, resume_needed_stopped_by_agent, account_stop_on, iu_cap_reached, write_unsettled, routine_paused_project_stopped, routine_paused_failed_twice, plan_step_waiting, canvas_draft_waiting, mission_check_failed.
-         */
-        reasonCode: string;
-        leadName: string | null;
-        blocking: boolean;
-        reason: string;
-        url: string | null;
-    }>;
-    stateMark: 'needs_you' | 'awaiting_approval' | 'draft' | 'paused' | null;
-    viewerCan: {
-        /**
-         * You hold the role the limits approval checks on this account.
-         */
-        approve: boolean;
-        archive: boolean;
-        restore: boolean;
-    };
-    viewerFollows: boolean;
-    url: string;
-};
+/** @deprecated use SaveMissionSuccessMission */
+export type SaveMissionSuccessProject = SaveMissionSuccessMission;
 
-/**
- * The record's own start and end; null when it has none or you cannot read it.
- */
-export type SaveMissionSuccessProjectAttachmentsItemFlight = {
-    start: string;
-    end: string;
-} | null;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemFlight */
+export type SaveMissionSuccessProjectAttachmentsItemFlight = SaveMissionSuccessMissionAttachmentsItemFlight;
 
-export type SaveMissionSuccessProjectAttachmentsItemId = string;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemId */
+export type SaveMissionSuccessProjectAttachmentsItemId = SaveMissionSuccessMissionAttachmentsItemId;
 
-export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance = {
-    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
-    synthetic_depiction?: boolean;
-    ai_tool?: {
-        name: string;
-        version?: string;
-        provider?: string;
-        [key: string]: unknown;
-    };
-    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
-    declared_by?: {
-        agent_url?: string;
-        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
-        [key: string]: unknown;
-    };
-    declared_at?: string;
-    created_time?: string;
-    c2pa?: {
-        manifest_url: string;
-        [key: string]: unknown;
-    };
-    embedded_provenance?: Array<{
-        method: 'manifest_wrapper' | 'provenance_markers';
-        standard?: string;
-        provider: string;
-        verify_agent?: {
-            agent_url: string;
-            feature_id?: string;
-            [key: string]: unknown;
-        };
-        embedded_at?: string;
-        [key: string]: unknown;
-    }>;
-    watermarks?: Array<{
-        media_type: 'audio' | 'image' | 'video' | 'text';
-        provider: string;
-        verify_agent?: {
-            agent_url: string;
-            feature_id?: string;
-            [key: string]: unknown;
-        };
-        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
-        embedded_at?: string;
-        [key: string]: unknown;
-    }>;
-    disclosure?: {
-        required: boolean;
-        jurisdictions?: Array<{
-            country: string;
-            region?: string;
-            regulation: string;
-            label_text?: string;
-            render_guidance?: {
-                persistence?: 'continuous' | 'initial' | 'flexible';
-                min_duration_ms?: number;
-                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
-                ext?: SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
-                [key: string]: unknown;
-            };
-            [key: string]: unknown;
-        }>;
-        [key: string]: unknown;
-    };
-    verification?: Array<{
-        verified_by: string;
-        verified_time?: string;
-        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
-        confidence?: number;
-        details_url?: string;
-        [key: string]: unknown;
-    }>;
-    ext?: SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt;
-    [key: string]: unknown;
-};
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance */
+export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance;
 
-export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
-    [key: string]: unknown;
-};
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt */
+export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
 
-export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt = {
-    [key: string]: unknown;
-};
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt */
+export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt;
 
-export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance = {
-    digital_source_type?: 'digital_capture' | 'digital_creation' | 'trained_algorithmic_media' | 'composite_with_trained_algorithmic_media' | 'algorithmic_media' | 'composite_capture' | 'composite_synthetic' | 'human_edits' | 'data_driven_media';
-    synthetic_depiction?: boolean;
-    ai_tool?: {
-        name: string;
-        version?: string;
-        provider?: string;
-        [key: string]: unknown;
-    };
-    human_oversight?: 'none' | 'prompt_only' | 'selected' | 'edited' | 'directed';
-    declared_by?: {
-        agent_url?: string;
-        role: 'creator' | 'advertiser' | 'agency' | 'platform' | 'tool';
-        [key: string]: unknown;
-    };
-    declared_at?: string;
-    created_time?: string;
-    c2pa?: {
-        manifest_url: string;
-        [key: string]: unknown;
-    };
-    embedded_provenance?: Array<{
-        method: 'manifest_wrapper' | 'provenance_markers';
-        standard?: string;
-        provider: string;
-        verify_agent?: {
-            agent_url: string;
-            feature_id?: string;
-            [key: string]: unknown;
-        };
-        embedded_at?: string;
-        [key: string]: unknown;
-    }>;
-    watermarks?: Array<{
-        media_type: 'audio' | 'image' | 'video' | 'text';
-        provider: string;
-        verify_agent?: {
-            agent_url: string;
-            feature_id?: string;
-            [key: string]: unknown;
-        };
-        c2pa_action?: 'c2pa.watermarked.bound' | 'c2pa.watermarked.unbound';
-        embedded_at?: string;
-        [key: string]: unknown;
-    }>;
-    disclosure?: {
-        required: boolean;
-        jurisdictions?: Array<{
-            country: string;
-            region?: string;
-            regulation: string;
-            label_text?: string;
-            render_guidance?: {
-                persistence?: 'continuous' | 'initial' | 'flexible';
-                min_duration_ms?: number;
-                positions?: Array<'prominent' | 'footer' | 'audio' | 'subtitle' | 'overlay' | 'end_card' | 'pre_roll' | 'companion'>;
-                ext?: SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
-                [key: string]: unknown;
-            };
-            [key: string]: unknown;
-        }>;
-        [key: string]: unknown;
-    };
-    verification?: Array<{
-        verified_by: string;
-        verified_time?: string;
-        result: 'authentic' | 'ai_generated' | 'ai_modified' | 'inconclusive';
-        confidence?: number;
-        details_url?: string;
-        [key: string]: unknown;
-    }>;
-    ext?: SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt;
-    [key: string]: unknown;
-};
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance */
+export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance;
 
-export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = {
-    [key: string]: unknown;
-};
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt */
+export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
 
-export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt = {
-    [key: string]: unknown;
-};
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt */
+export type SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt;
 
-/**
- * The attached record's own name, read-only. Null when you cannot read the record or it is gone; never the id.
- */
-export type SaveMissionSuccessProjectAttachmentsItemName = string | null;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemName */
+export type SaveMissionSuccessProjectAttachmentsItemName = SaveMissionSuccessMissionAttachmentsItemName;
 
-export type SaveMissionSuccessProjectAttachmentsItemPaceVerdict = 'far_behind' | 'behind' | 'on_pace' | 'ahead' | null;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemPaceVerdict */
+export type SaveMissionSuccessProjectAttachmentsItemPaceVerdict = SaveMissionSuccessMissionAttachmentsItemPaceVerdict;
 
-/**
- * The sellers involved. Empty when none is known, never missing.
- */
-export type SaveMissionSuccessProjectAttachmentsItemPartners = Array<{
-    /**
-     * The seller's id, as a media buy's own read gives it.
-     */
-    id: string;
-    /**
-     * The seller name; null when it cannot be resolved.
-     */
-    name: string | null;
-}>;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemPartners */
+export type SaveMissionSuccessProjectAttachmentsItemPartners = SaveMissionSuccessMissionAttachmentsItemPartners;
 
-/**
- * How the Mission relates to it: subject, request, response, evidence or outcome.
- */
-export type SaveMissionSuccessProjectAttachmentsItemRelation = 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemRelation */
+export type SaveMissionSuccessProjectAttachmentsItemRelation = SaveMissionSuccessMissionAttachmentsItemRelation;
 
-export type SaveMissionSuccessProjectBounds = {
-    flight: {
-        start: string;
-        end: string;
-        [key: string]: unknown;
-    };
-    channels?: {
-        required?: Array<SaveMissionSuccessProjectBoundsChannelsRequiredItem>;
-        allowed?: Array<SaveMissionSuccessProjectBoundsChannelsAllowedItem>;
-        mix_targets?: {
-            [key: string]: {
-                min_pct?: number;
-                max_pct?: number;
-                [key: string]: unknown;
-            };
-        };
-        [key: string]: unknown;
-    };
-    countries?: Array<string>;
-    regions?: Array<string>;
-    policy_ids?: Array<string>;
-    policy_categories?: Array<string>;
-    approved_sellers?: Array<string> | null;
-    human_review_required?: boolean;
-    budget: {
-        total: number;
-        currency: string;
-        accounting_mode?: 'gross_commitment' | 'verified_net_cost';
-        per_seller_max_pct?: number;
-        /**
-         * An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.
-         */
-        reallocation_threshold: number;
-        allocations?: {
-            [key: string]: {
-                amount?: number;
-                max_pct?: number;
-                [key: string]: unknown;
-            };
-        };
-        periods?: Array<{
-            budget_period_id: string;
-            start: string;
-            end: string;
-            amount: number;
-            [key: string]: unknown;
-        }>;
-        [key: string]: unknown;
-    };
-    /**
-     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.
-     */
-    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
-    /**
-     * Daily action count and IU caps.
-     */
-    limits: {
-        /**
-         * Autonomous actions allowed per day.
-         */
-        maxActionsPerDay: number;
-        /**
-         * The Mission's cap in IUs, or null for the account's spending cap alone.
-         */
-        iuBudget: number | null;
-        /**
-         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
-         */
-        monthlyIuBudget: number | null;
-    };
-    /**
-     * The media buys autonomous actions may change.
-     */
-    targets: {
-        /**
-         * Attached media buys the lead may change. A buy added later is a wider revision.
-         */
-        mediaBuyIds: Array<SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem>;
-    };
-    /**
-     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
-     */
-    lines?: Array<{
-        /**
-         * Omit on a new line; the answer returns its id.
-         */
-        line_id?: string;
-        /**
-         * The line's name.
-         */
-        name: string;
-        /**
-         * At least this percentage of the plan's total.
-         */
-        min_pct?: SaveMissionSuccessProjectBoundsLinesItemMinPct;
-        /**
-         * At most this percentage of the plan's total.
-         */
-        max_pct?: SaveMissionSuccessProjectBoundsLinesItemMaxPct;
-        /**
-         * At least this amount, in the plan's currency.
-         */
-        min_amount?: SaveMissionSuccessProjectBoundsLinesItemMinAmount;
-        /**
-         * At most this amount, in the plan's currency.
-         */
-        max_amount?: SaveMissionSuccessProjectBoundsLinesItemMaxAmount;
-        /**
-         * At most this amount each day, week or month, in the plan's currency.
-         */
-        period_cap?: {
-            /**
-             * Most per period.
-             */
-            max_amount: SaveMissionSuccessProjectBoundsLinesItemPeriodCapMaxAmount;
-            /**
-             * Calendar period.
-             */
-            period: 'day' | 'week' | 'month';
-        };
-        /**
-         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
-         */
-        match?: {
-            /**
-             * Channels
-             */
-            channels?: Array<SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem>;
-            /**
-             * Property types
-             */
-            property_types?: Array<string>;
-            /**
-             * Device types
-             */
-            device_types?: Array<string>;
-            /**
-             * Content categories
-             */
-            content_categories?: Array<{
-                /**
-                 * Taxonomy
-                 */
-                taxonomy: string;
-                /**
-                 * Category id
-                 */
-                id: string;
-            }>;
-            /**
-             * Seller agent URLs
-             */
-            sellers?: Array<string>;
-            /**
-             * Geo
-             */
-            geo?: {
-                [key: string]: unknown;
-            };
-            /**
-             * Audience
-             */
-            audience?: Array<{
-                [key: string]: unknown;
-            }>;
-        };
-    }>;
-    revision: number;
-    approval: {
-        approvedBy: string | null;
-        approvedAt: string;
-        approvedRevision: number;
-    } | null;
-};
+/** @deprecated use SaveMissionSuccessMissionBounds */
+export type SaveMissionSuccessProjectBounds = SaveMissionSuccessMissionBounds;
 
-export type SaveMissionSuccessProjectBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+/** @deprecated use SaveMissionSuccessMissionBoundsChannelsAllowedItem */
+export type SaveMissionSuccessProjectBoundsChannelsAllowedItem = SaveMissionSuccessMissionBoundsChannelsAllowedItem;
 
-export type SaveMissionSuccessProjectBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+/** @deprecated use SaveMissionSuccessMissionBoundsChannelsRequiredItem */
+export type SaveMissionSuccessProjectBoundsChannelsRequiredItem = SaveMissionSuccessMissionBoundsChannelsRequiredItem;
 
-export type SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+/** @deprecated use SaveMissionSuccessMissionBoundsLinesItemMatchChannelsItem */
+export type SaveMissionSuccessProjectBoundsLinesItemMatchChannelsItem = SaveMissionSuccessMissionBoundsLinesItemMatchChannelsItem;
 
-export type SaveMissionSuccessProjectBoundsLinesItemMaxAmount = number;
+/** @deprecated use SaveMissionSuccessMissionBoundsLinesItemMaxAmount */
+export type SaveMissionSuccessProjectBoundsLinesItemMaxAmount = SaveMissionSuccessMissionBoundsLinesItemMaxAmount;
 
-export type SaveMissionSuccessProjectBoundsLinesItemMaxPct = number;
+/** @deprecated use SaveMissionSuccessMissionBoundsLinesItemMaxPct */
+export type SaveMissionSuccessProjectBoundsLinesItemMaxPct = SaveMissionSuccessMissionBoundsLinesItemMaxPct;
 
-export type SaveMissionSuccessProjectBoundsLinesItemMinAmount = number;
+/** @deprecated use SaveMissionSuccessMissionBoundsLinesItemMinAmount */
+export type SaveMissionSuccessProjectBoundsLinesItemMinAmount = SaveMissionSuccessMissionBoundsLinesItemMinAmount;
 
-export type SaveMissionSuccessProjectBoundsLinesItemMinPct = number;
+/** @deprecated use SaveMissionSuccessMissionBoundsLinesItemMinPct */
+export type SaveMissionSuccessProjectBoundsLinesItemMinPct = SaveMissionSuccessMissionBoundsLinesItemMinPct;
 
-export type SaveMissionSuccessProjectBoundsLinesItemPeriodCapMaxAmount = number;
+/** @deprecated use SaveMissionSuccessMissionBoundsLinesItemPeriodCapMaxAmount */
+export type SaveMissionSuccessProjectBoundsLinesItemPeriodCapMaxAmount = SaveMissionSuccessMissionBoundsLinesItemPeriodCapMaxAmount;
 
-export type SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem = string;
+/** @deprecated use SaveMissionSuccessMissionBoundsTargetsMediaBuyIdsItem */
+export type SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem = SaveMissionSuccessMissionBoundsTargetsMediaBuyIdsItem;
 
-export type SaveMissionSuccessProjectLeadPrincipalId = string;
+/** @deprecated use SaveMissionSuccessMissionLeadPrincipalId */
+export type SaveMissionSuccessProjectLeadPrincipalId = SaveMissionSuccessMissionLeadPrincipalId;
 
-export type SaveMissionSuccessProjectPendingBounds = {
-    flight: {
-        start: string;
-        end: string;
-        [key: string]: unknown;
-    };
-    channels?: {
-        required?: Array<SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem>;
-        allowed?: Array<SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem>;
-        mix_targets?: {
-            [key: string]: {
-                min_pct?: number;
-                max_pct?: number;
-                [key: string]: unknown;
-            };
-        };
-        [key: string]: unknown;
-    };
-    countries?: Array<string>;
-    regions?: Array<string>;
-    policy_ids?: Array<string>;
-    policy_categories?: Array<string>;
-    approved_sellers?: Array<string> | null;
-    human_review_required?: boolean;
-    budget: {
-        total: number;
-        currency: string;
-        accounting_mode?: 'gross_commitment' | 'verified_net_cost';
-        per_seller_max_pct?: number;
-        /**
-         * An amount in `budget.currency`, not a percentage. 0 means every reallocation needs approval; `total` means unlimited.
-         */
-        reallocation_threshold: number;
-        allocations?: {
-            [key: string]: {
-                amount?: number;
-                max_pct?: number;
-                [key: string]: unknown;
-            };
-        };
-        periods?: Array<{
-            budget_period_id: string;
-            start: string;
-            end: string;
-            amount: number;
-            [key: string]: unknown;
-        }>;
-        [key: string]: unknown;
-    };
-    /**
-     * The actions the lead may take without asking. The first four change a media buy. The six no-spend actions (post_message, save_memory, save_library_draft, open_draft_pull_request, comment_on_issue, post_in_team_channel) are only for an internal Apostra function account, except save_library_draft alone, which an account whose organization has repeating Mission runs turned on may hold with an end date at most 92 days out. A revision that holds one holds no media-buy action, a budget of 0 and no target buys.
-     */
-    autonomousActions: Array<'move_budget' | 'change_pacing' | 'pause_or_resume_media_buy' | 'assign_approved_creative' | 'post_message' | 'save_memory' | 'save_library_draft' | 'open_draft_pull_request' | 'comment_on_issue' | 'post_in_team_channel'>;
-    /**
-     * Daily action count and IU caps.
-     */
-    limits: {
-        /**
-         * Autonomous actions allowed per day.
-         */
-        maxActionsPerDay: number;
-        /**
-         * The Mission's cap in IUs, or null for the account's spending cap alone.
-         */
-        iuBudget: number | null;
-        /**
-         * The Mission's cap in IUs for each billing cycle, beside `iuBudget`, which is its cap over its whole life. Null for no monthly limit.
-         */
-        monthlyIuBudget: number | null;
-    };
-    /**
-     * The media buys autonomous actions may change.
-     */
-    targets: {
-        /**
-         * Attached media buys the lead may change. A buy added later is a wider revision.
-         */
-        mediaBuyIds: Array<SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem>;
-    };
-    /**
-     * How the plan splits its budget, in AdCP's plan-line shape (adcontextprotocol/adcp#9538). Send a new line without line_id and the answer returns the id it was given; send an existing line with its line_id. A line left out of the list is retired, and its id is never reused. Omit lines to leave the plan's lines as they are. A narrower set saves at once; a new line, a higher ceiling or a changed match waits for an administrator's approval, as any wider limit does.
-     */
-    lines?: Array<{
-        /**
-         * Omit on a new line; the answer returns its id.
-         */
-        line_id?: string;
-        /**
-         * The line's name.
-         */
-        name: string;
-        /**
-         * At least this percentage of the plan's total.
-         */
-        min_pct?: SaveMissionSuccessProjectPendingBoundsLinesItemMinPct;
-        /**
-         * At most this percentage of the plan's total.
-         */
-        max_pct?: SaveMissionSuccessProjectPendingBoundsLinesItemMaxPct;
-        /**
-         * At least this amount, in the plan's currency.
-         */
-        min_amount?: SaveMissionSuccessProjectPendingBoundsLinesItemMinAmount;
-        /**
-         * At most this amount, in the plan's currency.
-         */
-        max_amount?: SaveMissionSuccessProjectPendingBoundsLinesItemMaxAmount;
-        /**
-         * At most this amount each day, week or month, in the plan's currency.
-         */
-        period_cap?: {
-            /**
-             * Most per period.
-             */
-            max_amount: SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCapMaxAmount;
-            /**
-             * Calendar period.
-             */
-            period: 'day' | 'week' | 'month';
-        };
-        /**
-         * What belongs in this line: channels, property types, device types, content, sellers, geo or audience, as AdCP plan lines define. See https://docs.apostra.com/v3/projects#plan-lines
-         */
-        match?: {
-            /**
-             * Channels
-             */
-            channels?: Array<SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem>;
-            /**
-             * Property types
-             */
-            property_types?: Array<string>;
-            /**
-             * Device types
-             */
-            device_types?: Array<string>;
-            /**
-             * Content categories
-             */
-            content_categories?: Array<{
-                /**
-                 * Taxonomy
-                 */
-                taxonomy: string;
-                /**
-                 * Category id
-                 */
-                id: string;
-            }>;
-            /**
-             * Seller agent URLs
-             */
-            sellers?: Array<string>;
-            /**
-             * Geo
-             */
-            geo?: {
-                [key: string]: unknown;
-            };
-            /**
-             * Audience
-             */
-            audience?: Array<{
-                [key: string]: unknown;
-            }>;
-        };
-    }>;
-    revision: number;
-    approval: {
-        approvedBy: string | null;
-        approvedAt: string;
-        approvedRevision: number;
-    } | null;
-};
+/** @deprecated use SaveMissionSuccessMissionPendingBounds */
+export type SaveMissionSuccessProjectPendingBounds = SaveMissionSuccessMissionPendingBounds;
 
-export type SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsChannelsAllowedItem */
+export type SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem = SaveMissionSuccessMissionPendingBoundsChannelsAllowedItem;
 
-export type SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsChannelsRequiredItem */
+export type SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem = SaveMissionSuccessMissionPendingBoundsChannelsRequiredItem;
 
-export type SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsLinesItemMatchChannelsItem */
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMatchChannelsItem = SaveMissionSuccessMissionPendingBoundsLinesItemMatchChannelsItem;
 
-export type SaveMissionSuccessProjectPendingBoundsLinesItemMaxAmount = number;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsLinesItemMaxAmount */
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMaxAmount = SaveMissionSuccessMissionPendingBoundsLinesItemMaxAmount;
 
-export type SaveMissionSuccessProjectPendingBoundsLinesItemMaxPct = number;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsLinesItemMaxPct */
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMaxPct = SaveMissionSuccessMissionPendingBoundsLinesItemMaxPct;
 
-export type SaveMissionSuccessProjectPendingBoundsLinesItemMinAmount = number;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsLinesItemMinAmount */
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMinAmount = SaveMissionSuccessMissionPendingBoundsLinesItemMinAmount;
 
-export type SaveMissionSuccessProjectPendingBoundsLinesItemMinPct = number;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsLinesItemMinPct */
+export type SaveMissionSuccessProjectPendingBoundsLinesItemMinPct = SaveMissionSuccessMissionPendingBoundsLinesItemMinPct;
 
-export type SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCapMaxAmount = number;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsLinesItemPeriodCapMaxAmount */
+export type SaveMissionSuccessProjectPendingBoundsLinesItemPeriodCapMaxAmount = SaveMissionSuccessMissionPendingBoundsLinesItemPeriodCapMaxAmount;
 
-export type SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem = string;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsTargetsMediaBuyIdsItem */
+export type SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem = SaveMissionSuccessMissionPendingBoundsTargetsMediaBuyIdsItem;
 
-export type SaveMissionSuccessProjectUsedHereAudiences = {
-    /**
-     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
-     */
-    items: Array<{
-        /**
-         * The id its own read returns.
-         */
-        id: SaveMissionSuccessProjectUsedHereAudiencesItemsItemId;
-        /**
-         * Its own name; null when it cannot be resolved.
-         */
-        name: string | null;
-    }>;
-    /**
-     * How many the Mission uses.
-     */
-    total: number;
-};
+/** @deprecated use SaveMissionSuccessMissionUsedHereAudiences */
+export type SaveMissionSuccessProjectUsedHereAudiences = SaveMissionSuccessMissionUsedHereAudiences;
 
-export type SaveMissionSuccessProjectUsedHereAudiencesItemsItemId = string;
+/** @deprecated use SaveMissionSuccessMissionUsedHereAudiencesItemsItemId */
+export type SaveMissionSuccessProjectUsedHereAudiencesItemsItemId = SaveMissionSuccessMissionUsedHereAudiencesItemsItemId;
 
-export type SaveMissionSuccessProjectUsedHereCatalogs = {
-    /**
-     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
-     */
-    items: Array<{
-        /**
-         * The id its own read returns.
-         */
-        id: SaveMissionSuccessProjectUsedHereCatalogsItemsItemId;
-        /**
-         * Its own name; null when it cannot be resolved.
-         */
-        name: string | null;
-    }>;
-    /**
-     * How many the Mission uses.
-     */
-    total: number;
-};
+/** @deprecated use SaveMissionSuccessMissionUsedHereCatalogs */
+export type SaveMissionSuccessProjectUsedHereCatalogs = SaveMissionSuccessMissionUsedHereCatalogs;
 
-export type SaveMissionSuccessProjectUsedHereCatalogsItemsItemId = string;
+/** @deprecated use SaveMissionSuccessMissionUsedHereCatalogsItemsItemId */
+export type SaveMissionSuccessProjectUsedHereCatalogsItemsItemId = SaveMissionSuccessMissionUsedHereCatalogsItemsItemId;
 
-export type SaveMissionSuccessProjectUsedHereCreatives = {
-    /**
-     * At most 50, the most recently changed first. Fewer than `total` means the list was cut.
-     */
-    items: Array<{
-        /**
-         * The id its own read returns.
-         */
-        id: SaveMissionSuccessProjectUsedHereCreativesItemsItemId;
-        /**
-         * Its own name; null when it cannot be resolved.
-         */
-        name: string | null;
-    }>;
-    /**
-     * How many the Mission uses.
-     */
-    total: number;
-};
+/** @deprecated use SaveMissionSuccessMissionUsedHereCreatives */
+export type SaveMissionSuccessProjectUsedHereCreatives = SaveMissionSuccessMissionUsedHereCreatives;
 
-export type SaveMissionSuccessProjectUsedHereCreativesItemsItemId = string;
+/** @deprecated use SaveMissionSuccessMissionUsedHereCreativesItemsItemId */
+export type SaveMissionSuccessProjectUsedHereCreativesItemsItemId = SaveMissionSuccessMissionUsedHereCreativesItemsItemId;
 
 export type SaveMissionSuccessReplacement = {
     tool: string;
@@ -53113,7 +53274,7 @@ export type SaveProjectData = {
         /**
          * The Mission this one is part of: another Mission of the same organisation that you can read, and not itself or one of its own parts. null clears it. With an id, send it alone.
          */
-        parentProjectId?: string | null;
+        parentMissionId?: string | null;
         /**
          * Create only: an existing active, shared chat of yours that becomes the Mission's conversation, once. Omit it to make a new conversation.
          */
@@ -53457,6 +53618,12 @@ export type SaveProjectData = {
          * Apostra accountId this call runs in, from get_status.
          */
         accountId?: number | string;
+        /**
+         * Deprecated: use parentMissionId.
+         *
+         * @deprecated
+         */
+        parentProjectId?: string | null;
     };
     headers: {
         /**
@@ -53610,7 +53777,7 @@ export type SaveProjectResponses = {
             message?: never;
             approval?: never;
             approvers?: never;
-            project?: never;
+            mission?: never;
             change?: never;
             outcome?: never;
         } | {
@@ -53632,7 +53799,7 @@ export type SaveProjectResponses = {
              * The tool that replaces the old name called.
              */
             replacement?: SaveMissionSuccessReplacement;
-            project: SaveMissionSuccessProject;
+            mission: SaveMissionSuccessMission;
             kind?: never;
             object?: never;
             canvas?: never;
@@ -53650,7 +53817,7 @@ export type SaveProjectResponses = {
             action: 'preview';
             change: 'stop' | 'resume';
             outcome: 'would_save' | 'would_request_approval' | 'unchanged';
-            project: SaveMissionSuccessProject;
+            mission: SaveMissionSuccessMission;
             kind?: never;
             object?: never;
             canvas?: never;
@@ -53765,89 +53932,89 @@ export type SaveProjectSuccessObjectUsedHereCreatives = SaveMissionSuccessObject
 /** @deprecated use SaveMissionSuccessObjectUsedHereCreativesItemsItemId */
 export type SaveProjectSuccessObjectUsedHereCreativesItemsItemId = SaveMissionSuccessObjectUsedHereCreativesItemsItemId;
 
-/** @deprecated use SaveMissionSuccessProject */
-export type SaveProjectSuccessProject = SaveMissionSuccessProject;
+/** @deprecated use SaveMissionSuccessMission */
+export type SaveProjectSuccessProject = SaveMissionSuccessMission;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemFlight */
-export type SaveProjectSuccessProjectAttachmentsItemFlight = SaveMissionSuccessProjectAttachmentsItemFlight;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemFlight */
+export type SaveProjectSuccessProjectAttachmentsItemFlight = SaveMissionSuccessMissionAttachmentsItemFlight;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemId */
-export type SaveProjectSuccessProjectAttachmentsItemId = SaveMissionSuccessProjectAttachmentsItemId;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemId */
+export type SaveProjectSuccessProjectAttachmentsItemId = SaveMissionSuccessMissionAttachmentsItemId;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance */
-export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance */
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt */
-export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt */
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt */
-export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt */
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance */
-export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance */
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt */
-export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt */
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt */
-export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt = SaveMissionSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt */
+export type SaveProjectSuccessProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt = SaveMissionSuccessMissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemName */
-export type SaveProjectSuccessProjectAttachmentsItemName = SaveMissionSuccessProjectAttachmentsItemName;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemName */
+export type SaveProjectSuccessProjectAttachmentsItemName = SaveMissionSuccessMissionAttachmentsItemName;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemPaceVerdict */
-export type SaveProjectSuccessProjectAttachmentsItemPaceVerdict = SaveMissionSuccessProjectAttachmentsItemPaceVerdict;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemPaceVerdict */
+export type SaveProjectSuccessProjectAttachmentsItemPaceVerdict = SaveMissionSuccessMissionAttachmentsItemPaceVerdict;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemPartners */
-export type SaveProjectSuccessProjectAttachmentsItemPartners = SaveMissionSuccessProjectAttachmentsItemPartners;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemPartners */
+export type SaveProjectSuccessProjectAttachmentsItemPartners = SaveMissionSuccessMissionAttachmentsItemPartners;
 
-/** @deprecated use SaveMissionSuccessProjectAttachmentsItemRelation */
-export type SaveProjectSuccessProjectAttachmentsItemRelation = SaveMissionSuccessProjectAttachmentsItemRelation;
+/** @deprecated use SaveMissionSuccessMissionAttachmentsItemRelation */
+export type SaveProjectSuccessProjectAttachmentsItemRelation = SaveMissionSuccessMissionAttachmentsItemRelation;
 
-/** @deprecated use SaveMissionSuccessProjectBounds */
-export type SaveProjectSuccessProjectBounds = SaveMissionSuccessProjectBounds;
+/** @deprecated use SaveMissionSuccessMissionBounds */
+export type SaveProjectSuccessProjectBounds = SaveMissionSuccessMissionBounds;
 
-/** @deprecated use SaveMissionSuccessProjectBoundsChannelsAllowedItem */
-export type SaveProjectSuccessProjectBoundsChannelsAllowedItem = SaveMissionSuccessProjectBoundsChannelsAllowedItem;
+/** @deprecated use SaveMissionSuccessMissionBoundsChannelsAllowedItem */
+export type SaveProjectSuccessProjectBoundsChannelsAllowedItem = SaveMissionSuccessMissionBoundsChannelsAllowedItem;
 
-/** @deprecated use SaveMissionSuccessProjectBoundsChannelsRequiredItem */
-export type SaveProjectSuccessProjectBoundsChannelsRequiredItem = SaveMissionSuccessProjectBoundsChannelsRequiredItem;
+/** @deprecated use SaveMissionSuccessMissionBoundsChannelsRequiredItem */
+export type SaveProjectSuccessProjectBoundsChannelsRequiredItem = SaveMissionSuccessMissionBoundsChannelsRequiredItem;
 
-/** @deprecated use SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem */
-export type SaveProjectSuccessProjectBoundsTargetsMediaBuyIdsItem = SaveMissionSuccessProjectBoundsTargetsMediaBuyIdsItem;
+/** @deprecated use SaveMissionSuccessMissionBoundsTargetsMediaBuyIdsItem */
+export type SaveProjectSuccessProjectBoundsTargetsMediaBuyIdsItem = SaveMissionSuccessMissionBoundsTargetsMediaBuyIdsItem;
 
-/** @deprecated use SaveMissionSuccessProjectLeadPrincipalId */
-export type SaveProjectSuccessProjectLeadPrincipalId = SaveMissionSuccessProjectLeadPrincipalId;
+/** @deprecated use SaveMissionSuccessMissionLeadPrincipalId */
+export type SaveProjectSuccessProjectLeadPrincipalId = SaveMissionSuccessMissionLeadPrincipalId;
 
-/** @deprecated use SaveMissionSuccessProjectPendingBounds */
-export type SaveProjectSuccessProjectPendingBounds = SaveMissionSuccessProjectPendingBounds;
+/** @deprecated use SaveMissionSuccessMissionPendingBounds */
+export type SaveProjectSuccessProjectPendingBounds = SaveMissionSuccessMissionPendingBounds;
 
-/** @deprecated use SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem */
-export type SaveProjectSuccessProjectPendingBoundsChannelsAllowedItem = SaveMissionSuccessProjectPendingBoundsChannelsAllowedItem;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsChannelsAllowedItem */
+export type SaveProjectSuccessProjectPendingBoundsChannelsAllowedItem = SaveMissionSuccessMissionPendingBoundsChannelsAllowedItem;
 
-/** @deprecated use SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem */
-export type SaveProjectSuccessProjectPendingBoundsChannelsRequiredItem = SaveMissionSuccessProjectPendingBoundsChannelsRequiredItem;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsChannelsRequiredItem */
+export type SaveProjectSuccessProjectPendingBoundsChannelsRequiredItem = SaveMissionSuccessMissionPendingBoundsChannelsRequiredItem;
 
-/** @deprecated use SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem */
-export type SaveProjectSuccessProjectPendingBoundsTargetsMediaBuyIdsItem = SaveMissionSuccessProjectPendingBoundsTargetsMediaBuyIdsItem;
+/** @deprecated use SaveMissionSuccessMissionPendingBoundsTargetsMediaBuyIdsItem */
+export type SaveProjectSuccessProjectPendingBoundsTargetsMediaBuyIdsItem = SaveMissionSuccessMissionPendingBoundsTargetsMediaBuyIdsItem;
 
-/** @deprecated use SaveMissionSuccessProjectUsedHereAudiences */
-export type SaveProjectSuccessProjectUsedHereAudiences = SaveMissionSuccessProjectUsedHereAudiences;
+/** @deprecated use SaveMissionSuccessMissionUsedHereAudiences */
+export type SaveProjectSuccessProjectUsedHereAudiences = SaveMissionSuccessMissionUsedHereAudiences;
 
-/** @deprecated use SaveMissionSuccessProjectUsedHereAudiencesItemsItemId */
-export type SaveProjectSuccessProjectUsedHereAudiencesItemsItemId = SaveMissionSuccessProjectUsedHereAudiencesItemsItemId;
+/** @deprecated use SaveMissionSuccessMissionUsedHereAudiencesItemsItemId */
+export type SaveProjectSuccessProjectUsedHereAudiencesItemsItemId = SaveMissionSuccessMissionUsedHereAudiencesItemsItemId;
 
-/** @deprecated use SaveMissionSuccessProjectUsedHereCatalogs */
-export type SaveProjectSuccessProjectUsedHereCatalogs = SaveMissionSuccessProjectUsedHereCatalogs;
+/** @deprecated use SaveMissionSuccessMissionUsedHereCatalogs */
+export type SaveProjectSuccessProjectUsedHereCatalogs = SaveMissionSuccessMissionUsedHereCatalogs;
 
-/** @deprecated use SaveMissionSuccessProjectUsedHereCatalogsItemsItemId */
-export type SaveProjectSuccessProjectUsedHereCatalogsItemsItemId = SaveMissionSuccessProjectUsedHereCatalogsItemsItemId;
+/** @deprecated use SaveMissionSuccessMissionUsedHereCatalogsItemsItemId */
+export type SaveProjectSuccessProjectUsedHereCatalogsItemsItemId = SaveMissionSuccessMissionUsedHereCatalogsItemsItemId;
 
-/** @deprecated use SaveMissionSuccessProjectUsedHereCreatives */
-export type SaveProjectSuccessProjectUsedHereCreatives = SaveMissionSuccessProjectUsedHereCreatives;
+/** @deprecated use SaveMissionSuccessMissionUsedHereCreatives */
+export type SaveProjectSuccessProjectUsedHereCreatives = SaveMissionSuccessMissionUsedHereCreatives;
 
-/** @deprecated use SaveMissionSuccessProjectUsedHereCreativesItemsItemId */
-export type SaveProjectSuccessProjectUsedHereCreativesItemsItemId = SaveMissionSuccessProjectUsedHereCreativesItemsItemId;
+/** @deprecated use SaveMissionSuccessMissionUsedHereCreativesItemsItemId */
+export type SaveProjectSuccessProjectUsedHereCreativesItemsItemId = SaveMissionSuccessMissionUsedHereCreativesItemsItemId;
 
 export type SavePropertyListData = {
     body: unknown & {
@@ -59325,7 +59492,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -59628,6 +59795,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -60047,7 +60220,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -60350,6 +60523,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -60854,7 +61033,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -61157,6 +61336,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -61572,7 +61757,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -61875,6 +62060,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -62287,7 +62478,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -62590,6 +62781,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -63005,7 +63202,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -63308,6 +63505,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -63723,7 +63926,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -64026,6 +64229,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -64605,7 +64814,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -64908,6 +65117,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -65501,7 +65716,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -65804,6 +66019,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -66312,7 +66533,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -66615,6 +66836,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -67033,7 +67260,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -67336,6 +67563,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -67755,7 +67988,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -68058,6 +68291,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -68477,7 +68716,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -68780,6 +69019,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.
@@ -69199,7 +69444,7 @@ export type SearchData = {
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
-            parentProjectId?: string;
+            parentMissionId?: string;
             /**
              * For kind session (RFP sessions): true for sessions seen live, false for those seen not live. Sessions with unknown liveness match neither.
              */
@@ -69502,6 +69747,12 @@ export type SearchData = {
              * @deprecated
              */
             projectId?: string | null;
+            /**
+             * Deprecated: use parentMissionId.
+             *
+             * @deprecated
+             */
+            parentProjectId?: string;
         };
         /**
          * For kind session_event: the question the reader answers from the sessions it finds. Defaults to query.

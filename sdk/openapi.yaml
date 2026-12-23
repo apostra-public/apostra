@@ -80277,11 +80277,11 @@ paths:
       operationId: save_mission
       summary: >-
         Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change:
-        details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
+        details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
         Wider bounds return approval_required. reallocation_threshold is a money amount.
       description: >-
         Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change:
-        details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
+        details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
         Wider bounds return approval_required. reallocation_threshold is a money amount.
       security:
         - apiKeyAuth: []
@@ -80399,7 +80399,7 @@ paths:
                         - kind
                         - key
                       additionalProperties: false
-                parentProjectId:
+                parentMissionId:
                   description: >-
                     The Mission this one is part of: another Mission of the same organisation that you can read, and not
                     itself or one of its own parts. null clears it. With an id, send it alone.
@@ -81237,13 +81237,13 @@ paths:
                           replacement:
                             description: The tool that replaces the old name called.
                             $ref: '#/components/schemas/save_mission_success_Replacement'
-                          project:
-                            $ref: '#/components/schemas/save_mission_success_Project'
+                          mission:
+                            $ref: '#/components/schemas/save_mission_success_Mission'
                         required:
                           - action
                           - message
                           - approval
-                          - project
+                          - mission
                         additionalProperties: false
                       - type: object
                         properties:
@@ -81267,13 +81267,13 @@ paths:
                               - would_save
                               - would_request_approval
                               - unchanged
-                          project:
-                            $ref: '#/components/schemas/save_mission_success_Project'
+                          mission:
+                            $ref: '#/components/schemas/save_mission_success_Mission'
                         required:
                           - action
                           - change
                           - outcome
-                          - project
+                          - mission
                         additionalProperties: false
                   error:
                     type: 'null'
@@ -89301,7 +89301,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -91506,7 +91506,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -94589,7 +94589,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -96784,7 +96784,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -98977,7 +98977,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -101169,7 +101169,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -103369,7 +103369,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -107366,7 +107366,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -111323,7 +111323,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -114416,7 +114416,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -116620,7 +116620,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -118821,7 +118821,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -121022,7 +121022,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -123224,7 +123224,7 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
-                        parentProjectId:
+                        parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
                             id (a prj_ id). The Mission’s own get lists all its parts, in every account of the
@@ -125961,7 +125961,7 @@ paths:
 
 
         Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change:
-        details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
+        details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
         Wider bounds return approval_required. reallocation_threshold is a money amount.
       security:
         - apiKeyAuth: []
@@ -126089,7 +126089,7 @@ paths:
                         - kind
                         - key
                       additionalProperties: false
-                parentProjectId:
+                parentMissionId:
                   description: >-
                     The Mission this one is part of: another Mission of the same organisation that you can read, and not
                     itself or one of its own parts. null clears it. With an id, send it alone.
@@ -126927,13 +126927,13 @@ paths:
                           replacement:
                             description: The tool that replaces the old name called.
                             $ref: '#/components/schemas/save_mission_success_Replacement'
-                          project:
-                            $ref: '#/components/schemas/save_mission_success_Project'
+                          mission:
+                            $ref: '#/components/schemas/save_mission_success_Mission'
                         required:
                           - action
                           - message
                           - approval
-                          - project
+                          - mission
                         additionalProperties: false
                       - type: object
                         properties:
@@ -126957,13 +126957,13 @@ paths:
                               - would_save
                               - would_request_approval
                               - unchanged
-                          project:
-                            $ref: '#/components/schemas/save_mission_success_Project'
+                          mission:
+                            $ref: '#/components/schemas/save_mission_success_Mission'
                         required:
                           - action
                           - change
                           - outcome
-                          - project
+                          - mission
                         additionalProperties: false
                   error:
                     type: 'null'
@@ -147641,7 +147641,7 @@ components:
                 - ui://agentic-api/agent-sources/mcp-app.html
                 - ui://agentic-api/agent-overview/mcp-app.html
                 - ui://agentic-api/canvas-host/mcp-app.html
-                - ui://agentic-api/project/mcp-app.html
+                - ui://agentic-api/mission/mcp-app.html
                 - ui://agentic-api/buyer-rfp/mcp-app.html
                 - ui://agentic-api/agent-webhooks/mcp-app.html
                 - ui://agentic-api/agent-activity/mcp-app.html
@@ -170468,7 +170468,7 @@ components:
                     - name
                   additionalProperties: false
             - type: 'null'
-        parentProject:
+        parentMission:
           default: null
           anyOf:
             - type: object
@@ -171577,7 +171577,7 @@ components:
         - advertiserId
         - advertiser
         - space
-        - parentProject
+        - parentMission
         - sessionId
         - sourceSessionId
         - objectives
@@ -171600,7 +171600,7 @@ components:
         - viewerFollows
         - url
       additionalProperties: false
-    save_mission_success_Project:
+    save_mission_success_Mission:
       type: object
       properties:
         id:
@@ -171689,7 +171689,7 @@ components:
                     - name
                   additionalProperties: false
             - type: 'null'
-        parentProject:
+        parentMission:
           default: null
           anyOf:
             - type: object
@@ -171751,7 +171751,7 @@ components:
               description: The account's Prime, its own agent.
             principalId:
               description: 'The account''s Prime: the agent the buyer_agent read returns as the account agent.'
-              $ref: '#/components/schemas/save_mission_success_ProjectLeadPrincipalId'
+              $ref: '#/components/schemas/save_mission_success_MissionLeadPrincipalId'
           required:
             - kind
             - principalId
@@ -171767,11 +171767,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: campaign
@@ -171788,14 +171788,14 @@ components:
                           - ARCHIVED
                       - type: 'null'
                   partners:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemPartners'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPartners'
                   flight:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemFlight'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemFlight'
                   paceVerdict:
                     description: >-
                       How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it
                       cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemPaceVerdict'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPaceVerdict'
                 required:
                   - id
                   - name
@@ -171812,11 +171812,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: media_buy
@@ -171853,15 +171853,15 @@ components:
                         additionalProperties: false
                       - type: 'null'
                   partners:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemPartners'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPartners'
                   flight:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemFlight'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemFlight'
                   paceVerdict:
                     description: >-
                       How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the
                       goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the
                       drop, where `state` replaces it.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemPaceVerdict'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPaceVerdict'
                   state:
                     anyOf:
                       - type: string
@@ -171995,7 +171995,7 @@ components:
                                                 additionalProperties: {}
                                               provenance:
                                                 $ref: >-
-                                                  #/components/schemas/save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance
+                                                  #/components/schemas/save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance
                                             required:
                                               - asset_type
                                             additionalProperties: {}
@@ -172087,7 +172087,7 @@ components:
                                                       type: string
                                                     provenance:
                                                       $ref: >-
-                                                        #/components/schemas/save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance
+                                                        #/components/schemas/save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance
                                                   required:
                                                     - asset_type
                                                     - url
@@ -172186,11 +172186,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: rfp
@@ -172203,7 +172203,7 @@ components:
                           - closed
                       - type: 'null'
                   partners:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemPartners'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPartners'
                 required:
                   - id
                   - name
@@ -172218,11 +172218,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: material
@@ -172238,11 +172238,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: connection
@@ -172258,11 +172258,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: exchange
@@ -172278,11 +172278,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: creative
@@ -172298,11 +172298,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: audience
@@ -172318,11 +172318,11 @@ components:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
                       creative id, audience id or catalog id.
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemId'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemName'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
                   relation:
-                    $ref: '#/components/schemas/save_mission_success_ProjectAttachmentsItemRelation'
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
                   kind:
                     type: string
                     const: catalog
@@ -172336,11 +172336,11 @@ components:
           type: object
           properties:
             creatives:
-              $ref: '#/components/schemas/save_mission_success_ProjectUsedHereCreatives'
+              $ref: '#/components/schemas/save_mission_success_MissionUsedHereCreatives'
             audiences:
-              $ref: '#/components/schemas/save_mission_success_ProjectUsedHereAudiences'
+              $ref: '#/components/schemas/save_mission_success_MissionUsedHereAudiences'
             catalogs:
-              $ref: '#/components/schemas/save_mission_success_ProjectUsedHereCatalogs'
+              $ref: '#/components/schemas/save_mission_success_MissionUsedHereCatalogs'
           required:
             - creatives
             - audiences
@@ -172396,11 +172396,11 @@ components:
             - type: 'null'
         bounds:
           anyOf:
-            - $ref: '#/components/schemas/save_mission_success_ProjectBounds'
+            - $ref: '#/components/schemas/save_mission_success_MissionBounds'
             - type: 'null'
         pendingBounds:
           anyOf:
-            - $ref: '#/components/schemas/save_mission_success_ProjectPendingBounds'
+            - $ref: '#/components/schemas/save_mission_success_MissionPendingBounds'
             - type: 'null'
         state:
           type: string
@@ -172798,7 +172798,7 @@ components:
         - advertiserId
         - advertiser
         - space
-        - parentProject
+        - parentMission
         - sessionId
         - sourceSessionId
         - objectives
@@ -174211,20 +174211,20 @@ components:
         - revision
         - approval
       additionalProperties: false
-    save_mission_success_ProjectLeadPrincipalId:
+    save_mission_success_MissionLeadPrincipalId:
       type: string
       minLength: 1
       maxLength: 512
-    save_mission_success_ProjectAttachmentsItemId:
+    save_mission_success_MissionAttachmentsItemId:
       type: string
       minLength: 1
       maxLength: 512
-    save_mission_success_ProjectAttachmentsItemName:
+    save_mission_success_MissionAttachmentsItemName:
       anyOf:
         - type: string
         - type: 'null'
       description: The attached record's own name, read-only. Null when you cannot read the record or it is gone; never the id.
-    save_mission_success_ProjectAttachmentsItemRelation:
+    save_mission_success_MissionAttachmentsItemRelation:
       type: string
       enum:
         - subject
@@ -174233,7 +174233,7 @@ components:
         - evidence
         - outcome
       description: 'How the Mission relates to it: subject, request, response, evidence or outcome.'
-    save_mission_success_ProjectAttachmentsItemPartners:
+    save_mission_success_MissionAttachmentsItemPartners:
       type: array
       items:
         type: object
@@ -174251,7 +174251,7 @@ components:
           - name
         additionalProperties: false
       description: The sellers involved. Empty when none is known, never missing.
-    save_mission_success_ProjectAttachmentsItemFlight:
+    save_mission_success_MissionAttachmentsItemFlight:
       anyOf:
         - type: object
           properties:
@@ -174265,7 +174265,7 @@ components:
           additionalProperties: false
         - type: 'null'
       description: The record's own start and end; null when it has none or you cannot read it.
-    save_mission_success_ProjectAttachmentsItemPaceVerdict:
+    save_mission_success_MissionAttachmentsItemPaceVerdict:
       anyOf:
         - type: string
           enum:
@@ -174274,7 +174274,7 @@ components:
             - on_pace
             - ahead
         - type: 'null'
-    save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance:
+    save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenance:
       type: object
       properties:
         digital_source_type:
@@ -174484,7 +174484,7 @@ components:
                               const: companion
                       ext:
                         $ref: >-
-                          #/components/schemas/save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                          #/components/schemas/save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
                     additionalProperties: {}
                 required:
                   - country
@@ -174525,9 +174525,9 @@ components:
             additionalProperties: {}
         ext:
           $ref: >-
-            #/components/schemas/save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt
+            #/components/schemas/save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt
       additionalProperties: {}
-    save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance:
+    save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenance:
       type: object
       properties:
         digital_source_type:
@@ -174737,7 +174737,7 @@ components:
                               const: companion
                       ext:
                         $ref: >-
-                          #/components/schemas/save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
+                          #/components/schemas/save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt
                     additionalProperties: {}
                 required:
                   - country
@@ -174778,9 +174778,9 @@ components:
             additionalProperties: {}
         ext:
           $ref: >-
-            #/components/schemas/save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt
+            #/components/schemas/save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt
       additionalProperties: {}
-    save_mission_success_ProjectUsedHereCreatives:
+    save_mission_success_MissionUsedHereCreatives:
       type: object
       properties:
         items:
@@ -174791,7 +174791,7 @@ components:
             properties:
               id:
                 description: The id its own read returns.
-                $ref: '#/components/schemas/save_mission_success_ProjectUsedHereCreativesItemsItemId'
+                $ref: '#/components/schemas/save_mission_success_MissionUsedHereCreativesItemsItemId'
               name:
                 anyOf:
                   - type: string
@@ -174811,7 +174811,7 @@ components:
         - items
         - total
       additionalProperties: false
-    save_mission_success_ProjectUsedHereAudiences:
+    save_mission_success_MissionUsedHereAudiences:
       type: object
       properties:
         items:
@@ -174822,7 +174822,7 @@ components:
             properties:
               id:
                 description: The id its own read returns.
-                $ref: '#/components/schemas/save_mission_success_ProjectUsedHereAudiencesItemsItemId'
+                $ref: '#/components/schemas/save_mission_success_MissionUsedHereAudiencesItemsItemId'
               name:
                 anyOf:
                   - type: string
@@ -174842,7 +174842,7 @@ components:
         - items
         - total
       additionalProperties: false
-    save_mission_success_ProjectUsedHereCatalogs:
+    save_mission_success_MissionUsedHereCatalogs:
       type: object
       properties:
         items:
@@ -174853,7 +174853,7 @@ components:
             properties:
               id:
                 description: The id its own read returns.
-                $ref: '#/components/schemas/save_mission_success_ProjectUsedHereCatalogsItemsItemId'
+                $ref: '#/components/schemas/save_mission_success_MissionUsedHereCatalogsItemsItemId'
               name:
                 anyOf:
                   - type: string
@@ -174873,7 +174873,7 @@ components:
         - items
         - total
       additionalProperties: false
-    save_mission_success_ProjectBounds:
+    save_mission_success_MissionBounds:
       type: object
       properties:
         flight:
@@ -174894,12 +174894,12 @@ components:
               maxItems: 32
               type: array
               items:
-                $ref: '#/components/schemas/save_mission_success_ProjectBoundsChannelsRequiredItem'
+                $ref: '#/components/schemas/save_mission_success_MissionBoundsChannelsRequiredItem'
             allowed:
               maxItems: 32
               type: array
               items:
-                $ref: '#/components/schemas/save_mission_success_ProjectBoundsChannelsAllowedItem'
+                $ref: '#/components/schemas/save_mission_success_MissionBoundsChannelsAllowedItem'
             mix_targets:
               type: object
               propertyNames:
@@ -175067,7 +175067,7 @@ components:
               maxItems: 100
               type: array
               items:
-                $ref: '#/components/schemas/save_mission_success_ProjectBoundsTargetsMediaBuyIdsItem'
+                $ref: '#/components/schemas/save_mission_success_MissionBoundsTargetsMediaBuyIdsItem'
               description: Attached media buys the lead may change. A buy added later is a wider revision.
           required:
             - mediaBuyIds
@@ -175096,23 +175096,23 @@ components:
                 description: The line's name.
               min_pct:
                 description: At least this percentage of the plan's total.
-                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMinPct'
+                $ref: '#/components/schemas/save_mission_success_MissionBoundsLinesItemMinPct'
               max_pct:
                 description: At most this percentage of the plan's total.
-                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMaxPct'
+                $ref: '#/components/schemas/save_mission_success_MissionBoundsLinesItemMaxPct'
               min_amount:
                 description: At least this amount, in the plan's currency.
-                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMinAmount'
+                $ref: '#/components/schemas/save_mission_success_MissionBoundsLinesItemMinAmount'
               max_amount:
                 description: At most this amount, in the plan's currency.
-                $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMaxAmount'
+                $ref: '#/components/schemas/save_mission_success_MissionBoundsLinesItemMaxAmount'
               period_cap:
                 description: At most this amount each day, week or month, in the plan's currency.
                 type: object
                 properties:
                   max_amount:
                     description: Most per period.
-                    $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemPeriodCapMaxAmount'
+                    $ref: '#/components/schemas/save_mission_success_MissionBoundsLinesItemPeriodCapMaxAmount'
                   period:
                     type: string
                     enum:
@@ -175136,7 +175136,7 @@ components:
                     maxItems: 30
                     type: array
                     items:
-                      $ref: '#/components/schemas/save_mission_success_ProjectBoundsLinesItemMatchChannelsItem'
+                      $ref: '#/components/schemas/save_mission_success_MissionBoundsLinesItemMatchChannelsItem'
                   property_types:
                     description: Property types
                     maxItems: 50
@@ -175237,7 +175237,7 @@ components:
         - revision
         - approval
       additionalProperties: false
-    save_mission_success_ProjectPendingBounds:
+    save_mission_success_MissionPendingBounds:
       type: object
       properties:
         flight:
@@ -175258,12 +175258,12 @@ components:
               maxItems: 32
               type: array
               items:
-                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsChannelsRequiredItem'
+                $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsChannelsRequiredItem'
             allowed:
               maxItems: 32
               type: array
               items:
-                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsChannelsAllowedItem'
+                $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsChannelsAllowedItem'
             mix_targets:
               type: object
               propertyNames:
@@ -175431,7 +175431,7 @@ components:
               maxItems: 100
               type: array
               items:
-                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsTargetsMediaBuyIdsItem'
+                $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsTargetsMediaBuyIdsItem'
               description: Attached media buys the lead may change. A buy added later is a wider revision.
           required:
             - mediaBuyIds
@@ -175460,23 +175460,23 @@ components:
                 description: The line's name.
               min_pct:
                 description: At least this percentage of the plan's total.
-                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMinPct'
+                $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsLinesItemMinPct'
               max_pct:
                 description: At most this percentage of the plan's total.
-                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMaxPct'
+                $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsLinesItemMaxPct'
               min_amount:
                 description: At least this amount, in the plan's currency.
-                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMinAmount'
+                $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsLinesItemMinAmount'
               max_amount:
                 description: At most this amount, in the plan's currency.
-                $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMaxAmount'
+                $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsLinesItemMaxAmount'
               period_cap:
                 description: At most this amount each day, week or month, in the plan's currency.
                 type: object
                 properties:
                   max_amount:
                     description: Most per period.
-                    $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemPeriodCapMaxAmount'
+                    $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsLinesItemPeriodCapMaxAmount'
                   period:
                     type: string
                     enum:
@@ -175500,7 +175500,7 @@ components:
                     maxItems: 30
                     type: array
                     items:
-                      $ref: '#/components/schemas/save_mission_success_ProjectPendingBoundsLinesItemMatchChannelsItem'
+                      $ref: '#/components/schemas/save_mission_success_MissionPendingBoundsLinesItemMatchChannelsItem'
                   property_types:
                     description: Property types
                     maxItems: 50
@@ -175927,39 +175927,39 @@ components:
           const: product_placement
         - type: string
           const: sponsored_intelligence
-    save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+    save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
       type: object
       propertyNames:
         type: string
       additionalProperties: {}
-    save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt:
+    save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationPostsItemProvenanceExt:
       type: object
       propertyNames:
         type: string
       additionalProperties: {}
-    save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
+    save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt:
       type: object
       propertyNames:
         type: string
       additionalProperties: {}
-    save_mission_success_ProjectAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt:
+    save_mission_success_MissionAttachmentsItemInstallmentsItemsItemPublicationVerifiedByBrandKitOverrideLogoProvenanceExt:
       type: object
       propertyNames:
         type: string
       additionalProperties: {}
-    save_mission_success_ProjectUsedHereCreativesItemsItemId:
+    save_mission_success_MissionUsedHereCreativesItemsItemId:
       type: string
       minLength: 1
       maxLength: 512
-    save_mission_success_ProjectUsedHereAudiencesItemsItemId:
+    save_mission_success_MissionUsedHereAudiencesItemsItemId:
       type: string
       minLength: 1
       maxLength: 512
-    save_mission_success_ProjectUsedHereCatalogsItemsItemId:
+    save_mission_success_MissionUsedHereCatalogsItemsItemId:
       type: string
       minLength: 1
       maxLength: 512
-    save_mission_success_ProjectBoundsChannelsRequiredItem:
+    save_mission_success_MissionBoundsChannelsRequiredItem:
       anyOf:
         - type: string
           const: display
@@ -176001,7 +176001,7 @@ components:
           const: product_placement
         - type: string
           const: sponsored_intelligence
-    save_mission_success_ProjectBoundsChannelsAllowedItem:
+    save_mission_success_MissionBoundsChannelsAllowedItem:
       anyOf:
         - type: string
           const: display
@@ -176043,28 +176043,28 @@ components:
           const: product_placement
         - type: string
           const: sponsored_intelligence
-    save_mission_success_ProjectBoundsTargetsMediaBuyIdsItem:
+    save_mission_success_MissionBoundsTargetsMediaBuyIdsItem:
       type: string
       minLength: 1
       maxLength: 512
-    save_mission_success_ProjectBoundsLinesItemMinPct:
+    save_mission_success_MissionBoundsLinesItemMinPct:
       type: number
       minimum: 0
       maximum: 100
-    save_mission_success_ProjectBoundsLinesItemMaxPct:
+    save_mission_success_MissionBoundsLinesItemMaxPct:
       type: number
       minimum: 0
       maximum: 100
-    save_mission_success_ProjectBoundsLinesItemMinAmount:
+    save_mission_success_MissionBoundsLinesItemMinAmount:
       type: number
       minimum: 0
-    save_mission_success_ProjectBoundsLinesItemMaxAmount:
+    save_mission_success_MissionBoundsLinesItemMaxAmount:
       type: number
       minimum: 0
-    save_mission_success_ProjectBoundsLinesItemPeriodCapMaxAmount:
+    save_mission_success_MissionBoundsLinesItemPeriodCapMaxAmount:
       type: number
       minimum: 0
-    save_mission_success_ProjectBoundsLinesItemMatchChannelsItem:
+    save_mission_success_MissionBoundsLinesItemMatchChannelsItem:
       anyOf:
         - type: string
           const: display
@@ -176106,7 +176106,7 @@ components:
           const: product_placement
         - type: string
           const: sponsored_intelligence
-    save_mission_success_ProjectPendingBoundsChannelsRequiredItem:
+    save_mission_success_MissionPendingBoundsChannelsRequiredItem:
       anyOf:
         - type: string
           const: display
@@ -176148,7 +176148,7 @@ components:
           const: product_placement
         - type: string
           const: sponsored_intelligence
-    save_mission_success_ProjectPendingBoundsChannelsAllowedItem:
+    save_mission_success_MissionPendingBoundsChannelsAllowedItem:
       anyOf:
         - type: string
           const: display
@@ -176190,28 +176190,28 @@ components:
           const: product_placement
         - type: string
           const: sponsored_intelligence
-    save_mission_success_ProjectPendingBoundsTargetsMediaBuyIdsItem:
+    save_mission_success_MissionPendingBoundsTargetsMediaBuyIdsItem:
       type: string
       minLength: 1
       maxLength: 512
-    save_mission_success_ProjectPendingBoundsLinesItemMinPct:
+    save_mission_success_MissionPendingBoundsLinesItemMinPct:
       type: number
       minimum: 0
       maximum: 100
-    save_mission_success_ProjectPendingBoundsLinesItemMaxPct:
+    save_mission_success_MissionPendingBoundsLinesItemMaxPct:
       type: number
       minimum: 0
       maximum: 100
-    save_mission_success_ProjectPendingBoundsLinesItemMinAmount:
+    save_mission_success_MissionPendingBoundsLinesItemMinAmount:
       type: number
       minimum: 0
-    save_mission_success_ProjectPendingBoundsLinesItemMaxAmount:
+    save_mission_success_MissionPendingBoundsLinesItemMaxAmount:
       type: number
       minimum: 0
-    save_mission_success_ProjectPendingBoundsLinesItemPeriodCapMaxAmount:
+    save_mission_success_MissionPendingBoundsLinesItemPeriodCapMaxAmount:
       type: number
       minimum: 0
-    save_mission_success_ProjectPendingBoundsLinesItemMatchChannelsItem:
+    save_mission_success_MissionPendingBoundsLinesItemMatchChannelsItem:
       anyOf:
         - type: string
           const: display
