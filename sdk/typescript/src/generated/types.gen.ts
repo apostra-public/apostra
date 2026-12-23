@@ -32658,6 +32658,19 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
         budgetRange: SaveBuyerRfpSuccessBuyerRfpBudgetRange;
     } | null;
     /**
+     * On get of a draft only: who opening it with no sellerIds would ask now, and who it would leave out and why. Not a promise: it can change before opening. Null when it cannot be worked out, or when opening would refuse the RFP as it stands (for example, it has no flight dates and a seller needs them).
+     */
+    openPreview?: {
+        asked: Array<SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem>;
+        askedTotal: number;
+        leftOut: Array<{
+            reason: 'wholesale_only' | 'not_available' | 'not_connected' | 'setup_needed' | 'channels' | 'not_turned_on' | 'no_account';
+            message: string;
+            count: number;
+            sellers: Array<SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem>;
+        }>;
+    } | null;
+    /**
      * All sellers counted by stage. Null before opening.
      */
     sellerCounts?: SaveBuyerRfpSuccessBuyerRfpSellerCounts | null;
@@ -32703,6 +32716,26 @@ export type SaveBuyerRfpSuccessBuyerRfpGeo = {
      */
     regions?: Array<string>;
 };
+
+export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem = {
+    /**
+     * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
+     */
+    sellerAccountId?: SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId;
+    name: string;
+};
+
+export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId = number;
+
+export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem = {
+    /**
+     * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
+     */
+    sellerAccountId?: SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId;
+    name: string;
+};
+
+export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId = number;
 
 export type SaveBuyerRfpSuccessBuyerRfpSellerCounts = {
     asked: number;
