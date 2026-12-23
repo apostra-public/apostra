@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "contract": "deterministic-v3-tool-v1",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.15",
+  "skillVersion": "1.6.16",
   "endpoint": "/mcp/v3",
   "modelPolicy": "deterministic-no-model",
   "analytics": {
@@ -38,8 +38,8 @@
   "scenarios": [
     {
       "id": "buyer-status-read",
-      "title": "Read the current buyer account status",
-      "description": "Read the active buyer account and its current readiness through the ordinary V3 surface without creating or changing state.",
+      "title": "Read the current campaign management account status",
+      "description": "Read the active campaign management account and its current readiness through the ordinary V3 surface without creating or changing state.",
       "mutationBoundary": "Read-only account status; performs no campaign write, seller dispatch, provider link, or spend.",
       "cleanupPolicy": "always-reverse-order",
       "runInputs": [

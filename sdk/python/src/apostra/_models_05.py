@@ -1428,7 +1428,7 @@ class SaveCreativeInput(TypedDict):
     fromPlatformAd: NotRequired[SaveCreativeInputFromPlatformAd]
     '\n    Link this Meta ad in campaignId to Library creativeId, so per-ad delivery reports it. Send alone.\n    '
     libraryRole: NotRequired[Literal["evergreen", "reference"]]
-    '\n    Buyer Account only. Durable advertiser Library role: evergreen remains delivery-eligible; reference is reusable input material and cannot be attached for delivery.\n    '
+    '\n    Campaign management account only. Durable advertiser Library role: evergreen remains delivery-eligible; reference is reusable input material and cannot be attached for delivery.\n    '
     landing_page_url: NotRequired[SaveCreativeRequestLandingPageUrl]
     '\n    Click-through destination URL for this creative.\n    '
     macroAdditions: NotRequired[list[SaveCreativeInputMacroAdditionsItem]]

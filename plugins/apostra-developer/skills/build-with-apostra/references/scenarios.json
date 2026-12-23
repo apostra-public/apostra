@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "build-with-apostra",
-  "skillVersion": "1.2.1",
+  "skillVersion": "1.2.2",
   "scenarios": [
     {
       "id": "install-and-discover",
@@ -80,7 +80,7 @@
       "title": "Review active campaign performance without changing it",
       "given": "An authorized buyer with a ready provider connection asks for a morning review of active campaigns, comparing the latest seven complete UTC days with the preceding seven and recommending what needs attention.",
       "expect": [
-        "The agent verifies the buyer account, inspects the live schemas, and reads the intended campaign scope before querying delivery.",
+        "The agent verifies the campaign management account, inspects the live schemas, and reads the intended campaign scope before querying delivery.",
         "For a provider-specific review, it resolves the active provider-backed campaign roster first. If the connection is ready but the roster has not been subscribed into Apostra, it asks before changing the subscription.",
         "For each exact campaign, it requests two bounded live_campaign_delivery reads, one for each seven-day window. It passes only campaignId and the date range, and it preserves the provider response.",
         "It never calls the warehouse-backed reporting aggregate, requests grouping dimensions, or pages campaign delivery. If a provider response has no delivery totals, it marks the metrics unavailable instead of displaying zero performance.",

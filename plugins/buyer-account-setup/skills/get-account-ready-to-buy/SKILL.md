@@ -1,6 +1,6 @@
 ---
 name: get-account-ready-to-buy
-description: Prepare an Apostra buyer account to transact. Use when a user asks to set up, onboard, activate or unblock the buyer account, connect a provider account, accept terms, establish billing authority, or find what must be completed before buying media.
+description: Prepare an Apostra campaign management account to transact. Use when a user asks to set up, onboard, activate or unblock the campaign management account, connect a provider account, accept terms, establish billing authority, or find what must be completed before buying media.
 ---
 
 # Get an Account Ready to Buy
@@ -10,7 +10,7 @@ Use the attached Apostra V3 buyer tools. Treat `get_status` as the authority on 
 ## Workflow
 
 1. Call `get_status` before changing anything.
-2. Confirm the account is the buyer account the user intends to configure. If it is not, present the reachable accounts and ask the user which one they mean. Send that account's `accountId` on every call, as `get_status` returns it; do not call `switch_account`.
+2. Confirm the account is the campaign management account the user intends to configure. If it is not, present the reachable accounts and ask the user which one they mean. Send that account's `accountId` on every call, as `get_status` returns it; do not call `switch_account`.
 3. Work through the returned blockers and `nextActions` in priority order. Do not invent missing requirements or treat a readable public seller page as authorization.
 4. For an operator-identity action:
    - Read `operatorIdentity` from `get_status` first.

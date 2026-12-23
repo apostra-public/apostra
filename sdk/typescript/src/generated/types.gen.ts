@@ -1149,7 +1149,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -1218,7 +1218,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -1509,7 +1509,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -1578,7 +1578,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -1840,7 +1840,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -1909,7 +1909,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -2167,7 +2167,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -2236,7 +2236,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -2495,7 +2495,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -2564,7 +2564,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -2827,7 +2827,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -2896,7 +2896,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -3158,7 +3158,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -3223,7 +3223,7 @@ export type GetData = {
          */
         pageId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -3483,7 +3483,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -3548,7 +3548,7 @@ export type GetData = {
          */
         sourceId: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -3811,7 +3811,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -3876,7 +3876,7 @@ export type GetData = {
          */
         pageId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -4139,7 +4139,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -4208,7 +4208,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -4467,7 +4467,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -4536,7 +4536,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -4795,7 +4795,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -4860,7 +4860,7 @@ export type GetData = {
          */
         sourceId: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -5123,7 +5123,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -5188,7 +5188,7 @@ export type GetData = {
          */
         pageId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -5451,7 +5451,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -5520,7 +5520,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -5782,7 +5782,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -5851,7 +5851,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -6113,7 +6113,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -6182,7 +6182,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -6444,7 +6444,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -6513,7 +6513,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -6775,7 +6775,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -6844,7 +6844,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -7106,7 +7106,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -7175,7 +7175,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -7434,7 +7434,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -7503,7 +7503,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -7762,7 +7762,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -7831,7 +7831,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -8090,7 +8090,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -8159,7 +8159,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -8421,7 +8421,7 @@ export type GetData = {
          */
         runId?: string;
         /**
-         * For kind media_buy in a seller account: the buyer Account id, needed when the media-buy id alone is ambiguous across buyers.
+         * For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.
          */
         buyerAccountId?: number;
         /**
@@ -8490,7 +8490,7 @@ export type GetData = {
          */
         sourceId?: string;
         /**
-         * Required for kind work_item: which queue holds it. plan_step is a Buyer account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
+         * Required for kind work_item: which queue holds it. plan_step is a campaign management account's plan step. modular_source also needs sourceId; the other queues take no sourceId.
          */
         workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
         /**
@@ -8754,7 +8754,7 @@ export type GetDeliveryData = {
              */
             projectId?: string;
             /**
-             * Margin: filter to one buyer Account id.
+             * Margin: filter to one campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -12256,7 +12256,7 @@ export type GetDeliverySuccessQuery = {
          */
         projectId?: string;
         /**
-         * Margin: filter to one buyer Account id.
+         * Margin: filter to one campaign management account id.
          */
         buyerAccountId?: number;
         /**
@@ -13551,7 +13551,7 @@ export type GetResponses = {
                     visualAssets?: {
                         results: Array<{
                             /**
-                             * Null for Buyer accounts until revocable preview links are available.
+                             * Null for campaign management accounts until revocable preview links are available.
                              */
                             previewAccess?: {
                                 kind: 'signed_preview';
@@ -14118,7 +14118,7 @@ export type GetSellerReportingReceiptsData = {
          */
         mediaBuyId: string;
         /**
-         * Buyer Account id that owns the media buy.
+         * Campaign management account id that owns the media buy.
          */
         buyerAccountId: number;
         /**
@@ -14427,7 +14427,7 @@ export type GetStatusData = {
          */
         manualWorkSkip?: number;
         /**
-         * Buyer accounts only, with include setup: the setup.sellers.nextCursor of the previous page.
+         * Campaign management accounts only, with include setup: the setup.sellers.nextCursor of the previous page.
          */
         sellersCursor?: string;
         /**
@@ -14545,15 +14545,15 @@ export type GetStatusResponses = {
                 company: string;
                 kind: 'buyer' | 'seller' | 'org' | 'developer' | null;
                 /**
-                 * Buyer accounts only: true when a launch, a product added to a live media buy or a live budget increase waits for an administrator to approve it on our site.
+                 * Campaign management accounts only: true when a launch, a product added to a live media buy or a live budget increase waits for an administrator to approve it on our site.
                  */
                 requireSpendApproval?: boolean;
                 /**
-                 * Buyer accounts only: true when your Organization limits the media partners this account may use. Absent when it does not. The limit itself is on the account read.
+                 * Campaign management accounts only: true when your Organization limits the media partners this account may use. Absent when it does not. The limit itself is on the account read.
                  */
                 mediaPartnerLimited?: true;
                 /**
-                 * Buyer accounts only: whether the account's agent acts on its own in Missions, and whether its stop is on.
+                 * Campaign management accounts only: whether the account's agent acts on its own in Missions, and whether its stop is on.
                  */
                 agentAutonomy?: {
                     /**
@@ -20050,7 +20050,7 @@ export type OpenApprovalsData = {
          */
         mediaBuyId?: string;
         /**
-         * The buyer Account id that disambiguates a buyer-scoped media-buy id.
+         * The campaign management account id that disambiguates a buyer-scoped media-buy id.
          */
         buyerAccountId?: number;
         /**
@@ -21996,15 +21996,15 @@ export type OpenMediaPartnersPageData = {
          */
         filter?: {
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
@@ -24763,7 +24763,7 @@ export type RequestSellerReportingUpdateData = {
          */
         mediaBuyId: string;
         /**
-         * Buyer Account id that owns the media buy.
+         * Campaign management account id that owns the media buy.
          */
         buyerAccountId: number;
         /**
@@ -25034,7 +25034,7 @@ export type ReviewBuyerChildAccountResponses = {
             planCoverage: {
                 covered: boolean;
                 /**
-                 * Why the Organization plan does not cover a Buyer Account, the plan it needs and the next step; null when covered.
+                 * Why the Organization plan does not cover a campaign management account, the plan it needs and the next step; null when covered.
                  */
                 refusal: string | null;
             };
@@ -25113,15 +25113,15 @@ export type SaveAccountData = {
          */
         customerDomain?: string | null;
         /**
-         * With id of a buyer account: whether new spend waits for website approval. true saves; false needs reason and approval. Send it alone.
+         * With id of a campaign management account: whether new spend waits for website approval. true saves; false needs reason and approval. Send it alone.
          */
         requireSpendApproval?: boolean;
         /**
-         * With id of a buyer account: true stops every Mission's lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only reason and dryRun.
+         * With id of a campaign management account: true stops every Mission's lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only reason and dryRun.
          */
         autonomyPaused?: boolean;
         /**
-         * With id of a buyer account: the bands, in percent of the pacing index, that a buy's paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.
+         * With id of a campaign management account: the bands, in percent of the pacing index, that a buy's paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.
          */
         pacingBands?: {
             /**
@@ -25138,7 +25138,7 @@ export type SaveAccountData = {
             aheadFrom: number;
         } | null;
         /**
-         * With id of a buyer account: the media partners it may use, set by an administrator of its Organization, never by the account's own administrators. { ownStorefronts, sellerAccountIds } sets or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.
+         * With id of a campaign management account: the media partners it may use, set by an administrator of its Organization, never by the account's own administrators. { ownStorefronts, sellerAccountIds } sets or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.
          */
         mediaPartnerLimit?: {
             /**
@@ -25424,7 +25424,7 @@ export type SaveAccountSuccessSaveAccountObject = {
         company: string;
     };
     /**
-     * Whether new spend waits for website approval: a boolean on a buyer account, null otherwise.
+     * Whether new spend waits for website approval: a boolean on a campaign management account, null otherwise.
      */
     requireSpendApproval: boolean | null;
     /**
@@ -38250,7 +38250,7 @@ export type SaveCreativeData = {
             platformAdId: string;
         };
         /**
-         * Buyer Account only. Durable advertiser Library role: evergreen remains delivery-eligible; reference is reusable input material and cannot be attached for delivery.
+         * Campaign management account only. Durable advertiser Library role: evergreen remains delivery-eligible; reference is reusable input material and cannot be attached for delivery.
          */
         libraryRole?: 'evergreen' | 'reference';
         /**
@@ -58764,7 +58764,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'agent' | 'skill' | 'inventory_source' | 'material' | 'coverage' | 'wholesale_product' | 'playbook_version' | 'business_rules_version' | 'house_discount' | 'connection' | 'account_relationship' | 'seller' | 'advertiser' | 'advertiser_grant' | 'signal' | 'work_item' | 'campaign' | 'creative_format' | 'creative_engine' | 'media_buy' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'ask' | 'notification' | 'release_update' | 'conversation' | 'buyer_agent' | 'project' | 'dimension' | 'session';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -58805,22 +58805,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -58992,7 +58992,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -59104,7 +59104,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -59156,7 +59156,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -59192,7 +59192,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -59248,7 +59248,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -59316,7 +59316,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -59332,7 +59332,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -59340,7 +59340,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -59348,15 +59348,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -59364,7 +59364,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -59480,7 +59480,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'creative_asset' | 'catalog';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -59521,22 +59521,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -59708,7 +59708,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -59820,7 +59820,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -59872,7 +59872,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -59908,7 +59908,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -59964,7 +59964,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -60032,7 +60032,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -60048,7 +60048,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -60056,7 +60056,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -60064,15 +60064,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -60080,7 +60080,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -60196,7 +60196,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'event_source';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -60281,7 +60281,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'proposal';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -60322,22 +60322,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -60509,7 +60509,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -60621,7 +60621,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -60673,7 +60673,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -60709,7 +60709,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -60765,7 +60765,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -60833,7 +60833,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -60849,7 +60849,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -60857,7 +60857,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -60865,15 +60865,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -60881,7 +60881,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -60997,7 +60997,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'creative';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -61038,22 +61038,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -61221,7 +61221,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -61333,7 +61333,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -61385,7 +61385,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -61421,7 +61421,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -61477,7 +61477,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -61545,7 +61545,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -61561,7 +61561,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -61569,7 +61569,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -61577,15 +61577,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -61593,7 +61593,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -61706,7 +61706,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'creative';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -61747,22 +61747,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -61934,7 +61934,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -62042,7 +62042,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -62094,7 +62094,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -62130,7 +62130,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -62186,7 +62186,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -62254,7 +62254,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -62270,7 +62270,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -62278,7 +62278,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -62286,15 +62286,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -62302,7 +62302,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -62418,7 +62418,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'creative_collection';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -62459,22 +62459,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -62642,7 +62642,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -62754,7 +62754,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -62806,7 +62806,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -62842,7 +62842,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -62898,7 +62898,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -62966,7 +62966,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -62982,7 +62982,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -62990,7 +62990,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -62998,15 +62998,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -63014,7 +63014,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -63130,7 +63130,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'creative_collection';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -63171,22 +63171,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -63358,7 +63358,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -63466,7 +63466,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -63518,7 +63518,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -63554,7 +63554,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -63610,7 +63610,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -63678,7 +63678,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -63694,7 +63694,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -63702,7 +63702,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -63710,15 +63710,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -63726,7 +63726,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -63838,7 +63838,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'creative_session';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -63918,7 +63918,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'creative_session';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -64002,7 +64002,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'ad_server_targeting';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -64043,22 +64043,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -64230,7 +64230,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -64342,7 +64342,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -64394,7 +64394,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -64430,7 +64430,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -64486,7 +64486,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -64554,7 +64554,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -64570,7 +64570,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -64578,7 +64578,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -64586,15 +64586,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -64602,7 +64602,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -64718,7 +64718,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'inventory_source_item';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -64815,7 +64815,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'ad_server_advertiser';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -64892,7 +64892,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'source_account';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -64933,22 +64933,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -65120,7 +65120,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -65232,7 +65232,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -65284,7 +65284,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -65320,7 +65320,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -65376,7 +65376,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -65444,7 +65444,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -65460,7 +65460,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -65468,7 +65468,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -65476,15 +65476,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -65492,7 +65492,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -65608,7 +65608,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'targeting_value';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -65697,7 +65697,7 @@ export type SearchData = {
         docsScope?: 'caller_relevant' | 'public_research';
         kind: 'buyer_rfp';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -65738,22 +65738,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -65925,7 +65925,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -66037,7 +66037,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -66089,7 +66089,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -66125,7 +66125,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -66181,7 +66181,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -66249,7 +66249,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -66265,7 +66265,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -66273,7 +66273,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -66281,15 +66281,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -66297,7 +66297,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -66412,7 +66412,7 @@ export type SearchData = {
          */
         docsScope?: 'caller_relevant' | 'public_research';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -66453,22 +66453,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -66640,7 +66640,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -66752,7 +66752,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -66804,7 +66804,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -66840,7 +66840,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -66896,7 +66896,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -66964,7 +66964,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -66980,7 +66980,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -66988,7 +66988,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -66996,15 +66996,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -67012,7 +67012,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -67128,7 +67128,7 @@ export type SearchData = {
          */
         docsScope?: 'caller_relevant' | 'public_research';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -67169,22 +67169,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -67356,7 +67356,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -67468,7 +67468,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -67520,7 +67520,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -67556,7 +67556,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -67612,7 +67612,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -67680,7 +67680,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -67696,7 +67696,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -67704,7 +67704,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -67712,15 +67712,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -67728,7 +67728,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -67844,7 +67844,7 @@ export type SearchData = {
          */
         docsScope?: 'caller_relevant' | 'public_research';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -67885,22 +67885,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -68072,7 +68072,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -68184,7 +68184,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -68236,7 +68236,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -68272,7 +68272,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -68328,7 +68328,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -68396,7 +68396,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -68412,7 +68412,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -68420,7 +68420,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -68428,15 +68428,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -68444,7 +68444,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**
@@ -68560,7 +68560,7 @@ export type SearchData = {
          */
         docsScope?: 'caller_relevant' | 'public_research';
         /**
-         * For kind campaign in a seller account, with filter.advertiserId: the self-serve buyer account id issued by the Campaigns Page launch. Never invent one.
+         * For kind campaign in a seller account, with filter.advertiserId: the self-serve campaign management account id issued by the Campaigns Page launch. Never invent one.
          */
         sponsoredBuyerCustomerId?: string;
         /**
@@ -68601,22 +68601,22 @@ export type SearchData = {
              */
             ids?: Array<string>;
             /**
-             * For kind seller (buyer account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
+             * For kind seller (campaign management account): up to 50 exact seller Account ids, not seller object ids, which are different numbers. Also narrows buyer wholesale_product browse to these sellers; omit for every seller.
              */
             sellerAccountIds?: Array<number>;
             /**
-             * For kind seller (buyer account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
+             * For kind seller (campaign management account): the sellers that belong to this network, by the network's seller Account id. Membership comes from properties' own adagents.json files. Not with sellerAccountIds.
              */
             memberOf?: number;
             /**
-             * For kind seller (buyer account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
+             * For kind seller (campaign management account): the sellers that can sell this property, best claim first (propertyAccess.rank), from the property's own adagents.json. Only a domain, such as {"type":"domain","value":"nu.nl"}. Needs country.
              */
             property?: {
                 type: 'domain' | 'subdomain' | 'network_id' | 'ios_bundle' | 'android_package' | 'apple_app_store_id' | 'google_play_id' | 'roku_store_id' | 'fire_tv_asin' | 'samsung_app_id' | 'apple_tv_bundle' | 'bundle_id' | 'venue_id' | 'screen_id' | 'openooh_venue_type' | 'rss_url' | 'apple_podcast_id' | 'spotify_collection_id' | 'podcast_guid' | 'station_id' | 'facility_id';
                 value: string;
             };
             /**
-             * For kind seller (buyer account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
+             * For kind seller (campaign management account): with property, the country to buy it in, as an ISO 3166-1 alpha-2 code. Needs property.
              */
             country?: string;
             /**
@@ -68788,7 +68788,7 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (buyer account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
              */
             sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
             /**
@@ -68900,7 +68900,7 @@ export type SearchData = {
              */
             workspaceFileId?: string;
             /**
-             * For kinds proposal and creative_format, and in a buyer account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
+             * For kinds proposal and creative_format, and in a campaign management account, signal: only this seller, by its Account id, not a seller object id, which is a different number.
              */
             sellerAccountId?: number;
             /**
@@ -68952,7 +68952,7 @@ export type SearchData = {
              */
             advertiserIds?: Array<string>;
             /**
-             * For kind session: up to 50 exact buyer account ids. Use ids from search, never names.
+             * For kind session: up to 50 exact campaign management account ids. Use ids from search, never names.
              */
             buyerAccountIds?: Array<string>;
             /**
@@ -68988,7 +68988,7 @@ export type SearchData = {
              */
             market?: Array<string>;
             /**
-             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a buyer account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
+             * For kinds rfp, rfp_turn, and material: items recorded for any of these channels. For kind seller in a campaign management account: sellers that sell any of these channels. For buyer wholesale_product browse: asks each seller for products in any of these AdCP media channels. For creative_format: formats that declare any of these channels.
              */
             channel?: Array<string>;
             /**
@@ -69044,7 +69044,7 @@ export type SearchData = {
              */
             sellerStatus?: 'pending_approval' | 'forwarding' | 'forward_failed' | 'awaiting_source' | 'rejected' | 'canceled' | 'booked' | 'delivering' | 'paused' | 'completed';
             /**
-             * For kind media_buy or decision in a seller account: those for this buyer Account id.
+             * For kind media_buy or decision in a seller account: those for this campaign management account id.
              */
             buyerAccountId?: number;
             /**
@@ -69112,7 +69112,7 @@ export type SearchData = {
              */
             needsSetup?: boolean;
             /**
-             * For kind advertiser in a buyer account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
+             * For kind advertiser in a campaign management account: advertisers linked through this sales agent, by the agent record's agent_id. Not a seller id.
              */
             linkedAccountPartnerId?: string;
             /**
@@ -69128,7 +69128,7 @@ export type SearchData = {
              */
             flightStartTo?: string;
             /**
-             * For kind seller in a buyer account: sellers of this type.
+             * For kind seller in a campaign management account: sellers of this type.
              */
             sellerType?: 'global_market_maker' | 'regional_market_maker' | 'critical_supply' | 'apostra_seller';
             /**
@@ -69136,7 +69136,7 @@ export type SearchData = {
              */
             classification?: 'global_market_maker' | 'regional_market_maker' | 'marketplace_seller' | 'apostra_seller';
             /**
-             * For kind seller in a buyer account: true keeps sellers you can transact with through Apostra, false keeps the rest.
+             * For kind seller in a campaign management account: true keeps sellers you can transact with through Apostra, false keeps the rest.
              */
             transactable?: boolean;
             /**
@@ -69144,15 +69144,15 @@ export type SearchData = {
              */
             marketplaceReady?: boolean;
             /**
-             * For kind seller in a buyer account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
+             * For kind seller in a campaign management account: sellers whose partnerStatus is any of these, across every seller listed on Apostra. ACTIVE are turned on for you (for filter.advertiserId when given), even while the account is still being set up (controlPlane.activation on get), NEEDS_CONNECTION need your own login on their platform, AVAILABLE are not turned on. Combines with sellerType and transactable. Not with ids.
              */
             partnerStatus?: Array<'ACTIVE' | 'NEEDS_CONNECTION' | 'AVAILABLE'>;
             /**
-             * For kind seller in a buyer account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
+             * For kind seller in a campaign management account: sellers whose partnerKind is any of these: platform, media, or null for a seller with no kind. Combines with the other seller filters.
              */
             partnerKind?: Array<'platform' | 'media' | null>;
             /**
-             * For kind seller in a buyer account: true keeps sellers in your list, false the rest.
+             * For kind seller in a campaign management account: true keeps sellers in your list, false the rest.
              */
             selected?: boolean;
             /**
@@ -69160,7 +69160,7 @@ export type SearchData = {
              */
             marketplace?: boolean;
             /**
-             * For kind seller in a buyer account: sellers in this country, a group such as EMEA, or WORLDWIDE.
+             * For kind seller in a campaign management account: sellers in this country, a group such as EMEA, or WORLDWIDE.
              */
             region?: string;
             /**

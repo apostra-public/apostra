@@ -9,7 +9,7 @@ Ground every recommendation and change in the current campaign, delivery, and cr
 
 ## Workflow
 
-1. Call `get_status` and confirm the active buyer account.
+1. Call `get_status` and confirm the active campaign management account.
 2. Use `search` to find the intended campaign and `get` with `include: ["mediaBuys", "creatives"]` to read its current revision, phase, flight, budget, media buys, creatives, and blockers. Ask the user to choose if more than one campaign matches.
    - For a question about how the buyer's campaigns are doing, with no campaign named, call `search` with `kind: "campaign"` and no `filter.phase`, so the read covers every campaign the Campaigns page lists, drafts included. A `filter.phase` of `active` leaves out the drafts, which can be the only campaigns an account has. Report the count in each phase from the result's `phaseCounts` (draft, active with paused included, completed, canceled). Name each draft with its start date and say it has no delivery yet; read delivery only for campaigns in `active`.
    - If the phase is `draft`, say plainly that the campaign is not running: its media buys are not booked and nothing delivers until it is launched (step 7).
@@ -87,4 +87,4 @@ Between the launch preview and `confirmLaunch: true`, check the campaign with th
 - Never say a campaign is running, booked, or delivering unless its phase is `active` and its media buys are booked.
 - Campaign cancellation and unarchiving are not supported by the current V3 tool. Do not imply that pause, archive, and cancellation are interchangeable.
 
-If the user needs buyer-account prerequisites, hand off to the account-readiness skill. If the user needs a new draft campaign, proposal round, or first media-buy staging, hand off to the campaign-setup skill.
+If the user needs campaign-management-account prerequisites, hand off to the account-readiness skill. If the user needs a new draft campaign, proposal round, or first media-buy staging, hand off to the campaign-setup skill.

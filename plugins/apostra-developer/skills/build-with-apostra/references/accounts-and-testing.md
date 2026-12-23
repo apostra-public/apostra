@@ -7,13 +7,13 @@ the pages named here before you state one.
 
 ## Account structure
 
-Apostra has three levels: an organization, the Buyer Accounts inside it, and the
-advertisers inside a Buyer Account. The organization holds the people, the plan
+Apostra has three levels: an organization, the campaign management accounts inside it, and the
+advertisers inside a campaign management account. The organization holds the people, the plan
 and billing. It is not a place to work: campaigns, advertisers and platform
-connections live in a Buyer Account.
+connections live in a campaign management account.
 
-For a builder that buys media for several clients, start with one Buyer Account
-and an advertiser for each client. Give a client its own child Buyer Account only
+For a builder that buys media for several clients, start with one campaign management account
+and an advertiser for each client. Give a client its own child campaign management account only
 when its own people sign in to Apostra or it needs its own billing choice with a
 seller. When each client has its own ad account on a platform, connect the
 platform once, then map each client's ad account to that client's advertiser. The
@@ -27,19 +27,19 @@ returns and wait. Do not try to complete it for them.
 
 ## When `get_status` shows no account to work in
 
-A person can work in a Buyer Account only if they hold a permission on that
+A person can work in a campaign management account only if they hold a permission on that
 account, or administer the organization that holds it. Belonging to the
 organization as an Editor or Viewer is not enough: they reach the organization
 and no account in it. A person in this state sees only the organization in
-`get_status`, and naming a Buyer Account's `accountId` is refused with
+`get_status`, and naming a campaign management account's `accountId` is refused with
 `ACCOUNT_NOT_REACHABLE`.
 
 Do this, in order:
 
 1. Say what you observed: the signed-in person, the account `get_status` named,
-   and that no Buyer Account is listed.
-2. Tell them to ask an administrator of the Buyer Account (or of the
-   organization) to add them to the Buyer Account with the Editor permission.
+   and that no campaign management account is listed.
+2. Tell them to ask an administrator of the campaign management account (or of the
+   organization) to add them to the campaign management account with the Editor permission.
    Viewer is read-only, and every write is refused.
 3. Stop the live work and continue the local, fixture-based work. Retry
    `get_status` after they say they were added.
