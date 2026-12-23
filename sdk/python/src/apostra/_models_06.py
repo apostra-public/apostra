@@ -1421,7 +1421,7 @@ class SaveMediaBuyInputKindCreate(TypedDict):
     budget: NotRequired[SaveMediaBuyInputKindCreateBudget]
     '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindCreateBudgetAllocationModeFixed | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimized]
-    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported.\n    '
+    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.\n    '
     daily_budget_cap: NotRequired[float]
     '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
     budget_cap_timezone: NotRequired[str]
@@ -1613,7 +1613,7 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     budget: NotRequired[SaveMediaBuyInputKindUpdateBudget]
     '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindUpdateBudgetAllocationModeFixed | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimized]
-    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported.\n    '
+    '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.\n    '
     daily_budget_cap: NotRequired[float]
     '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
     budget_cap_timezone: NotRequired[str]
@@ -1648,6 +1648,32 @@ class SaveMediaBuyResultErrorsItem(TypedDict):
     salesAgentId: str
     message: str
     debug: NotRequired[JsonValue]
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeFixed(TypedDict):
+    mode: Literal["fixed"]
+    '\n    Keep the stated per-package budgets.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventEventSourcesItem(TypedDict):
+    event_source_id: str
+    '\n    Identifier of the event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Tracked event type to optimize.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Custom event name when event_type is custom.\n    '
+    value_field: NotRequired[str]
+    '\n    Event property containing its value.\n    '
+    value_factor: NotRequired[float]
+    '\n    Multiplier applied to the event value.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindMaximizeValue(TypedDict):
+    kind: Literal["maximize_value"]
+    '\n    Maximize attributed event value.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetricVendor(TypedDict):
+    domain: str
+    '\n    Vendor domain that defines the metric.\n    '
+    brand_id: NotRequired[str]
+    '\n    Optional vendor brand identifier.\n    '
 
 class SaveMediaBuyResultMediaBuyChannelGroup(TypedDict):
     channelGroupId: str
@@ -1687,6 +1713,117 @@ class SaveMediaBuyResultTracking(TypedDict):
     trackers: list[dict[str, JsonValue]]
     trackingRevision: int
     updatedAt: NotRequired[str]
+
+class SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick(TypedDict):
+    interval: int
+    '\n    Number of units in the window.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Unit for the optimization window.\n    '
+
+class SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostView(TypedDict):
+    interval: int
+    '\n    Number of units in the window.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Unit for the optimization window.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventAttributionWindow(TypedDict):
+    post_click: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick]
+    '\n    Attribution window after a click.\n    '
+    post_view: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostView]
+    '\n    Attribution window after a view.\n    '
+    model: NotRequired[Literal["last_touch", "first_touch", "linear", "time_decay", "data_driven"]]
+    '\n    Attribution model to apply.\n    '
+
+SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority: TypeAlias = int
+
+SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPerValue: TypeAlias = float
+
+class SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer(TypedDict):
+    kind: Literal["cost_per"]
+    '\n    Optimize toward a cost per result.\n    '
+    value: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPerValue
+    '\n    Positive target cost per result.\n    '
+    strength: NotRequired[Literal["cap", "target"]]
+    '\n    Use a hard cap or a delivery target.\n    '
+
+class SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow(TypedDict):
+    interval: int
+    '\n    Number of units in the window.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Unit for the optimization window.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetricTargetFrequency(TypedDict):
+    min: NotRequired[int]
+    '\n    Minimum exposures in the window.\n    '
+    max: NotRequired[int]
+    '\n    Maximum exposures in the window.\n    '
+    window: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow
+
+SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue: TypeAlias = float
+
+class SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate(TypedDict):
+    kind: Literal["threshold_rate"]
+    '\n    Optimize toward a threshold rate.\n    '
+    value: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue
+    '\n    Positive threshold rate.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetric(TypedDict):
+    kind: Literal["vendor_metric"]
+    '\n    Optimize a vendor-defined metric.\n    '
+    vendor: SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetricVendor
+    '\n    Vendor that owns the metric definition.\n    '
+    metric_id: str
+    '\n    Vendor-defined metric identifier.\n    '
+    target: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate]
+    '\n    Optional vendor-metric outcome target.\n    '
+    priority: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetValue: TypeAlias = float
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindPerAdSpend(TypedDict):
+    kind: Literal["per_ad_spend"]
+    '\n    Optimize value relative to ad spend.\n    '
+    value: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetValue
+    '\n    Positive value per ad-spend target.\n    '
+    strength: NotRequired[Literal["floor", "target"]]
+    '\n    Use a minimum floor or delivery target.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEvent(TypedDict):
+    kind: Literal["event"]
+    '\n    Optimize tracked conversion events.\n    '
+    event_sources: list[SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventEventSourcesItem]
+    '\n    Event sources for this conversion goal.\n    '
+    target: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindPerAdSpend | SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventTargetKindMaximizeValue]
+    '\n    Optional conversion outcome target.\n    '
+    attribution_window: NotRequired[SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEventAttributionWindow]
+    '\n    Optional event attribution settings.\n    '
+    priority: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemViewDurationSeconds: TypeAlias = float
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetric(TypedDict):
+    kind: Literal["metric"]
+    '\n    Optimize a delivery metric.\n    '
+    metric: Literal["clicks", "views", "completed_views", "viewed_seconds", "attention_seconds", "attention_score", "engagements", "follows", "saves", "profile_visits", "reach"]
+    '\n    Delivery metric to optimize.\n    '
+    reach_unit: NotRequired[Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]]
+    '\n    Reach unit; required for reach.\n    '
+    target_frequency: NotRequired[SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetricTargetFrequency]
+    '\n    Desired exposure frequency and window.\n    '
+    view_duration_seconds: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemViewDurationSeconds]
+    '\n    Minimum viewed seconds when optimizing views.\n    '
+    target: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate]
+    '\n    Optional delivery outcome target.\n    '
+    priority: NotRequired[SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority]
+    '\n    Goal priority; lower values take precedence.\n    '
+
+class SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimized(TypedDict):
+    mode: Literal["seller_optimized"]
+    '\n    Let the seller distribute one campaign total.\n    '
+    optimization_goals: list[SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindMetric | SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindEvent | SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimizedOptimizationGoalsItemKindVendorMetric]
+    '\n    Goals that guide the seller allocation.\n    '
 
 class SaveMediaBuySuccessMediaBuyErrorMessage(TypedDict):
     untrusted: Literal[True]
@@ -1911,6 +2048,7 @@ class SaveMediaBuyResultMediaBuy(TypedDict):
     mediaBuyId: str
     name: str
     channelGroup: NotRequired[SaveMediaBuyResultMediaBuyChannelGroup]
+    budgetAllocation: NotRequired[SaveMediaBuyResultMediaBuyBudgetAllocationModeFixed | SaveMediaBuyResultMediaBuyBudgetAllocationModeSellerOptimized]
     optimizationGoals: NotRequired[JsonValue]
     goalCommitment: NotRequired[SaveMediaBuyResultMediaBuyGoalCommitment]
     frequencyCap: NotRequired[SaveMediaBuyResultMediaBuyFrequencyCap]

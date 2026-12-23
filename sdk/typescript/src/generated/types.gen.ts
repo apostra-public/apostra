@@ -45514,7 +45514,7 @@ export type SaveMediaBuyData = {
             currency: string;
         };
         /**
-         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported.
+         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.
          */
         budgetAllocation?: {
             /**
@@ -46457,7 +46457,7 @@ export type SaveMediaBuyData = {
             currency: string;
         };
         /**
-         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported.
+         * fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`.
          */
         budgetAllocation?: {
             /**
@@ -47595,6 +47595,181 @@ export type SaveMediaBuyResponses = {
                     channelGroupId: string;
                     name: string;
                 };
+                budgetAllocation?: {
+                    /**
+                     * Keep the stated per-package budgets.
+                     */
+                    mode: 'fixed';
+                    optimization_goals?: never;
+                } | {
+                    /**
+                     * Let the seller distribute one campaign total.
+                     */
+                    mode: 'seller_optimized';
+                    /**
+                     * Goals that guide the seller allocation.
+                     */
+                    optimization_goals: Array<{
+                        /**
+                         * Optimize a delivery metric.
+                         */
+                        kind: 'metric';
+                        /**
+                         * Delivery metric to optimize.
+                         */
+                        metric: 'clicks' | 'views' | 'completed_views' | 'viewed_seconds' | 'attention_seconds' | 'attention_score' | 'engagements' | 'follows' | 'saves' | 'profile_visits' | 'reach';
+                        /**
+                         * Reach unit; required for reach.
+                         */
+                        reach_unit?: 'individuals' | 'households' | 'devices' | 'accounts' | 'cookies' | 'custom';
+                        /**
+                         * Desired exposure frequency and window.
+                         */
+                        target_frequency?: {
+                            /**
+                             * Minimum exposures in the window.
+                             */
+                            min?: number;
+                            /**
+                             * Maximum exposures in the window.
+                             */
+                            max?: number;
+                            window: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow;
+                        };
+                        /**
+                         * Minimum viewed seconds when optimizing views.
+                         */
+                        view_duration_seconds?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemViewDurationSeconds;
+                        /**
+                         * Optional delivery outcome target.
+                         */
+                        target?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate;
+                        /**
+                         * Goal priority; lower values take precedence.
+                         */
+                        priority?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority;
+                        event_sources?: never;
+                        attribution_window?: never;
+                        vendor?: never;
+                        metric_id?: never;
+                    } | {
+                        /**
+                         * Optimize tracked conversion events.
+                         */
+                        kind: 'event';
+                        /**
+                         * Event sources for this conversion goal.
+                         */
+                        event_sources: Array<{
+                            /**
+                             * Identifier of the event source.
+                             */
+                            event_source_id: string;
+                            /**
+                             * Tracked event type to optimize.
+                             */
+                            event_type: 'page_view' | 'view_content' | 'select_content' | 'select_item' | 'search' | 'share' | 'add_to_cart' | 'remove_from_cart' | 'viewed_cart' | 'add_to_wishlist' | 'initiate_checkout' | 'add_payment_info' | 'purchase' | 'refund' | 'lead' | 'qualify_lead' | 'close_convert_lead' | 'disqualify_lead' | 'complete_registration' | 'subscribe' | 'follow' | 'content_view' | 'watch_milestone' | 'start_trial' | 'app_install' | 'app_launch' | 'contact' | 'schedule' | 'donate' | 'submit_application' | 'custom';
+                            /**
+                             * Custom event name when event_type is custom.
+                             */
+                            custom_event_name?: string;
+                            /**
+                             * Event property containing its value.
+                             */
+                            value_field?: string;
+                            /**
+                             * Multiplier applied to the event value.
+                             */
+                            value_factor?: number;
+                        }>;
+                        /**
+                         * Optional conversion outcome target.
+                         */
+                        target?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer | {
+                            /**
+                             * Optimize value relative to ad spend.
+                             */
+                            kind: 'per_ad_spend';
+                            /**
+                             * Positive value per ad-spend target.
+                             */
+                            value: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetValue;
+                            /**
+                             * Use a minimum floor or delivery target.
+                             */
+                            strength?: 'floor' | 'target';
+                        } | {
+                            /**
+                             * Maximize attributed event value.
+                             */
+                            kind: 'maximize_value';
+                        };
+                        /**
+                         * Optional event attribution settings.
+                         */
+                        attribution_window?: {
+                            /**
+                             * Attribution window after a click.
+                             */
+                            post_click?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick;
+                            /**
+                             * Attribution window after a view.
+                             */
+                            post_view?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostView;
+                            /**
+                             * Attribution model to apply.
+                             */
+                            model?: 'last_touch' | 'first_touch' | 'linear' | 'time_decay' | 'data_driven';
+                        };
+                        /**
+                         * Goal priority; lower values take precedence.
+                         */
+                        priority?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority;
+                        metric?: never;
+                        reach_unit?: never;
+                        target_frequency?: never;
+                        view_duration_seconds?: never;
+                        vendor?: never;
+                        metric_id?: never;
+                    } | {
+                        /**
+                         * Optimize a vendor-defined metric.
+                         */
+                        kind: 'vendor_metric';
+                        /**
+                         * Vendor that owns the metric definition.
+                         */
+                        vendor: {
+                            /**
+                             * Vendor domain that defines the metric.
+                             */
+                            domain: string;
+                            /**
+                             * Optional vendor brand identifier.
+                             */
+                            brand_id?: string;
+                            [key: string]: unknown;
+                        };
+                        /**
+                         * Vendor-defined metric identifier.
+                         */
+                        metric_id: string;
+                        /**
+                         * Optional vendor-metric outcome target.
+                         */
+                        target?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer | SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate;
+                        /**
+                         * Goal priority; lower values take precedence.
+                         */
+                        priority?: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority;
+                        metric?: never;
+                        reach_unit?: never;
+                        target_frequency?: never;
+                        view_duration_seconds?: never;
+                        event_sources?: never;
+                        attribution_window?: never;
+                    }>;
+                };
                 optimizationGoals?: unknown;
                 goalCommitment?: {
                     /**
@@ -47746,6 +47921,84 @@ export type SaveMediaBuyResponses = {
         error: null;
     };
 };
+
+/**
+ * Duration used for frequency or attribution.
+ */
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick = {
+    /**
+     * Number of units in the window.
+     */
+    interval: number;
+    /**
+     * Unit for the optimization window.
+     */
+    unit: 'seconds' | 'minutes' | 'hours' | 'days' | 'campaign';
+};
+
+/**
+ * Duration used for frequency or attribution.
+ */
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostView = {
+    /**
+     * Number of units in the window.
+     */
+    interval: number;
+    /**
+     * Unit for the optimization window.
+     */
+    unit: 'seconds' | 'minutes' | 'hours' | 'days' | 'campaign';
+};
+
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemPriority = number;
+
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPer = {
+    /**
+     * Optimize toward a cost per result.
+     */
+    kind: 'cost_per';
+    /**
+     * Positive target cost per result.
+     */
+    value: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPerValue;
+    /**
+     * Use a hard cap or a delivery target.
+     */
+    strength?: 'cap' | 'target';
+};
+
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetCostPerValue = number;
+
+/**
+ * Duration used for frequency or attribution.
+ */
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetFrequencyWindow = {
+    /**
+     * Number of units in the window.
+     */
+    interval: number;
+    /**
+     * Unit for the optimization window.
+     */
+    unit: 'seconds' | 'minutes' | 'hours' | 'days' | 'campaign';
+};
+
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRate = {
+    /**
+     * Optimize toward a threshold rate.
+     */
+    kind: 'threshold_rate';
+    /**
+     * Positive threshold rate.
+     */
+    value: SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue;
+};
+
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetThresholdRateValue = number;
+
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemTargetValue = number;
+
+export type SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemViewDurationSeconds = number;
 
 export type SaveMediaBuySuccessMediaBuyErrorMessage = {
     untrusted: true;
