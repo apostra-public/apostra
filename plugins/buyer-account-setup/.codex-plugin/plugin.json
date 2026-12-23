@@ -1,6 +1,6 @@
 {
   "name": "buyer-account-setup",
-  "version": "1.0.0+61c94db0f3ef",
+  "version": "1.0.0+e2dfd551f6a8",
   "description": "Prepare an Interchange buyer account for campaign execution.",
   "author": {
     "name": "Scope3 PBC",

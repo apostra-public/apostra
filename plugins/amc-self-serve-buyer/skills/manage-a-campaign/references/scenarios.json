@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.6.16",
+  "skillVersion": "1.6.17",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
