@@ -44,6 +44,26 @@ class SaveMediaBuyInputKindCreateFlight(TypedDict):
     endAt: str
     '\n    ISO 8601 end date-time.\n    '
 
+class SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypeFixedFee(TypedDict):
+    type: Literal["fixed_fee"]
+    rate: NotRequired[float]
+    amount: float
+
+class SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypeFullCommitment(TypedDict):
+    type: Literal["full_commitment"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypeNone(TypedDict):
+    type: Literal["none"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypePercentRemaining(TypedDict):
+    type: Literal["percent_remaining"]
+    rate: float
+    amount: NotRequired[float]
+
 class SaveMediaBuyInputKindCreateProductsItemCreativeAssignmentsItemPlacementRefsItem(TypedDict):
     publisher_domain: NotRequired[str]
     placement_id: str
@@ -411,6 +431,26 @@ class SaveMediaBuyInputKindUpdateFlight(TypedDict):
     '\n    ISO 8601 start date-time or "asap".\n    '
     endAt: str
     '\n    ISO 8601 end date-time.\n    '
+
+class SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypeFixedFee(TypedDict):
+    type: Literal["fixed_fee"]
+    rate: NotRequired[float]
+    amount: float
+
+class SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypeFullCommitment(TypedDict):
+    type: Literal["full_commitment"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypeNone(TypedDict):
+    type: Literal["none"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypePercentRemaining(TypedDict):
+    type: Literal["percent_remaining"]
+    rate: float
+    amount: NotRequired[float]
 
 class SaveMediaBuyInputKindUpdateProductsItemCreativeAssignmentsItemPlacementRefsItem(TypedDict):
     publisher_domain: NotRequired[str]
@@ -861,8 +901,10 @@ class SaveMediaBuyRequestCampaignEventGoalPerAdSpendTarget(TypedDict):
     value: float
     '\n    Target value.\n    '
 
+SaveMediaBuyRequestCampaignGoalDurationInterval: TypeAlias = int
+
 class SaveMediaBuyRequestCampaignGoalDuration(TypedDict):
-    interval: int
+    interval: SaveMediaBuyRequestCampaignGoalDurationInterval
     '\n    Interval count.\n    '
     unit: Literal["minutes", "hours", "days", "campaign"]
     '\n    Interval unit.\n    '
@@ -942,6 +984,24 @@ class SaveMediaBuyRequestCampaignVendorMetricGoal(TypedDict):
     '\n    Measurement vendor that counts the metric.\n    '
     target: NotRequired[SaveMediaBuyRequestCampaignMetricGoalThresholdRateTarget]
     '\n    Minimum rate; omit to maximize. A cost goes in bidding.\n    '
+
+SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval: TypeAlias = int
+
+class SaveMediaBuyInputKindCreateProductsItemCancellationPolicyNoticePeriod(TypedDict):
+    interval: SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+
+class SaveMediaBuyInputKindCreateProductsItemCancellationPolicy(TypedDict):
+    notice_period: SaveMediaBuyInputKindCreateProductsItemCancellationPolicyNoticePeriod
+    cancellation_fee: SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypePercentRemaining | SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypeFullCommitment | SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypeFixedFee | SaveMediaBuyInputKindCreateProductsItemCancellationPolicyCancellationFeeTypeNone
+
+class SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyNoticePeriod(TypedDict):
+    interval: SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+
+class SaveMediaBuyInputKindUpdateProductsItemCancellationPolicy(TypedDict):
+    notice_period: SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyNoticePeriod
+    cancellation_fee: SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypePercentRemaining | SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypeFullCommitment | SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypeFixedFee | SaveMediaBuyInputKindUpdateProductsItemCancellationPolicyCancellationFeeTypeNone
 
 SaveMediaBuyRequestProductsItemPerformanceStandardsItemExtApostraMetricId: TypeAlias = str
 
@@ -1403,6 +1463,8 @@ class SaveMediaBuyInputKindCreateProductsItem(TypedDict):
     '\n    Update only: true removes this line item.\n    '
     pacing: NotRequired[Literal["even", "asap", "front_loaded"]]
     '\n    Update only: delivery pacing of this line item. On a running buy the seller must take the change.\n    '
+    cancellationPolicy: NotRequired[SaveMediaBuyInputKindCreateProductsItemCancellationPolicy]
+    '\n    Draft update only: accepts the seller\'s current cancellation terms on this line (AdCP cancellation_policy). Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
     lineItemRef: NotRequired[str]
     '\n    Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.\n    '
     targetingOverlay: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlay]
@@ -1595,6 +1657,8 @@ class SaveMediaBuyInputKindUpdateProductsItem(TypedDict):
     '\n    Update only: true removes this line item.\n    '
     pacing: NotRequired[Literal["even", "asap", "front_loaded"]]
     '\n    Update only: delivery pacing of this line item. On a running buy the seller must take the change.\n    '
+    cancellationPolicy: NotRequired[SaveMediaBuyInputKindUpdateProductsItemCancellationPolicy]
+    '\n    Draft update only: accepts the seller\'s current cancellation terms on this line (AdCP cancellation_policy). Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
     lineItemRef: NotRequired[str]
     '\n    Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.\n    '
     targetingOverlay: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlay]
