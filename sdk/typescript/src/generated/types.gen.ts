@@ -45105,6 +45105,38 @@ export type SaveMediaBuyData = {
              */
             pacing?: 'even' | 'asap' | 'front_loaded';
             /**
+             * Draft update only: accepts the seller's current cancellation terms on this line (AdCP cancellation_policy). Refused with NOT_IMPLEMENTED until Apostra turns it on.
+             */
+            cancellationPolicy?: {
+                notice_period: {
+                    interval: SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval;
+                    unit: 'seconds' | 'minutes' | 'hours' | 'days' | 'campaign';
+                    [key: string]: unknown;
+                };
+                cancellation_fee: {
+                    type: 'percent_remaining';
+                    rate: number;
+                    amount?: number;
+                    [key: string]: unknown;
+                } | {
+                    type: 'full_commitment';
+                    rate?: number;
+                    amount?: number;
+                    [key: string]: unknown;
+                } | {
+                    type: 'fixed_fee';
+                    rate?: number;
+                    amount: number;
+                    [key: string]: unknown;
+                } | {
+                    type: 'none';
+                    rate?: number;
+                    amount?: number;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
+            /**
              * Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.
              */
             lineItemRef?: string;
@@ -46065,6 +46097,38 @@ export type SaveMediaBuyData = {
              * Update only: delivery pacing of this line item. On a running buy the seller must take the change.
              */
             pacing?: 'even' | 'asap' | 'front_loaded';
+            /**
+             * Draft update only: accepts the seller's current cancellation terms on this line (AdCP cancellation_policy). Refused with NOT_IMPLEMENTED until Apostra turns it on.
+             */
+            cancellationPolicy?: {
+                notice_period: {
+                    interval: SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval;
+                    unit: 'seconds' | 'minutes' | 'hours' | 'days' | 'campaign';
+                    [key: string]: unknown;
+                };
+                cancellation_fee: {
+                    type: 'percent_remaining';
+                    rate: number;
+                    amount?: number;
+                    [key: string]: unknown;
+                } | {
+                    type: 'full_commitment';
+                    rate?: number;
+                    amount?: number;
+                    [key: string]: unknown;
+                } | {
+                    type: 'fixed_fee';
+                    rate?: number;
+                    amount: number;
+                    [key: string]: unknown;
+                } | {
+                    type: 'none';
+                    rate?: number;
+                    amount?: number;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
             /**
              * Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.
              */
@@ -47198,12 +47262,14 @@ export type SaveMediaBuyRequestCampaignGoalDuration = {
     /**
      * Interval count.
      */
-    interval: number;
+    interval: SaveMediaBuyRequestCampaignGoalDurationInterval;
     /**
      * Interval unit.
      */
     unit: 'minutes' | 'hours' | 'days' | 'campaign';
 };
+
+export type SaveMediaBuyRequestCampaignGoalDurationInterval = number;
 
 export type SaveMediaBuyRequestCampaignGoalEventSource = {
     /**
@@ -47312,6 +47378,8 @@ export type SaveMediaBuyRequestCampaignVendorMetricGoal = {
 };
 
 export type SaveMediaBuyRequestCampaignVendorMetricGoalMetricId = string;
+
+export type SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval = number;
 
 export type SaveMediaBuyRequestProductsItemPerformanceStandardsItemExtApostraMetricId = string;
 
