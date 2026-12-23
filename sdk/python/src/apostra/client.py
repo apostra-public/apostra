@@ -677,11 +677,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveMediaKitResult], self._request_with_response("save_media_kit", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_mission(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveMissionResult:
-        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount."
+        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount."
         return cast("models.SaveMissionResult", self._request("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_mission_with_response(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveMissionResult]:
-        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount. Returns the data together with response headers and request ID."
+        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveMissionResult], self._request_with_response("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_notification_config(self, input: models.SaveNotificationConfigInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveNotificationConfigResult:
@@ -1494,11 +1494,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveMediaKitResult], await self._request_with_response("save_media_kit", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_mission(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveMissionResult:
-        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount."
+        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount."
         return cast("models.SaveMissionResult", await self._request("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_mission_with_response(self, input: models.SaveMissionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveMissionResult]:
-        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount. Returns the data together with response headers and request ID."
+        "Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveMissionResult], await self._request_with_response("save_mission", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_notification_config(self, input: models.SaveNotificationConfigInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveNotificationConfigResult:

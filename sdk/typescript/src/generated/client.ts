@@ -1253,14 +1253,14 @@ export class Apostra extends Transport {
   /** Deprecated compatibility tool ("listing" is the modern term). It writes only the legacy businessProfile and does not update the canonical buyer-visible listing. New clients must read with `get({ kind: "seller", include: ["listing"] })` and write with `save_seller`. Returns the data together with response headers and request ID. */
   saveMediaKitWithResponse(input: SaveMediaKitInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveMediaKitResult>> { return this.requestDetailed("save_media_kit", input, options) }
   /**
-   * Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount.
+   * Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount.
    *
    * @example
    * await client.saveMission(input, { idempotencyKey: 'stable-key' })
    */
   saveMission(input: SaveMissionInput, options: WriteRequestOptions): Promise<SaveMissionResult> { return this.request("save_mission", input, options) }
 
-  /** Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentProjectId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount. Returns the data together with response headers and request ID. */
+  /** Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. reallocation_threshold is a money amount. Returns the data together with response headers and request ID. */
   saveMissionWithResponse(input: SaveMissionInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveMissionResult>> { return this.requestDetailed("save_mission", input, options) }
   /**
    * Create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices.
