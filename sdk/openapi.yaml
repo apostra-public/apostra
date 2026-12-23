@@ -63449,6 +63449,27 @@ paths:
                   enum:
                     - active
                     - canceled
+                mediaBuys:
+                  description: >-
+                    With desiredPhase: canceled: confirms how each media buy stops. List every buy the answer listed; it
+                    never narrows what is canceled. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+                  minItems: 1
+                  maxItems: 500
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      mediaBuyId:
+                        type: string
+                        minLength: 1
+                        maxLength: 255
+                        description: A media buy the answer listed.
+                      cancellationTerms:
+                        description: The chosen option's cancellationTerms, for a buy that returned cancellationOptions.
+                        $ref: '#/components/schemas/save_campaign_request_CancellationTerms'
+                    required:
+                      - mediaBuyId
+                    additionalProperties: false
                 isPaused:
                   description: >-
                     true to pause; false to reactivate (active campaigns). With desiredPhase: active, true launches
@@ -65296,6 +65317,40 @@ paths:
                           - requiresConfirmation
                           - docs
                         additionalProperties: false
+                      - type: object
+                        properties:
+                          serverTime:
+                            type: string
+                            format: date-time
+                            pattern: >-
+                              ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                          action:
+                            type: string
+                            const: pending_confirmation
+                          campaign:
+                            $ref: '#/components/schemas/save_campaign_success_Campaign'
+                          mediaBuys:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                mediaBuyId:
+                                  type: string
+                                cancellationOptions:
+                                  description: The ways to cancel this buy. Absent when it cancels as soon as the buyer confirms.
+                                  $ref: '#/components/schemas/save_campaign_success_CancellationOptions'
+                              required:
+                                - mediaBuyId
+                              additionalProperties: false
+                            description: >-
+                              Only a cancellation waiting for confirmation carries this: every media buy it would
+                              cancel.
+                        required:
+                          - action
+                          - campaign
+                          - mediaBuys
+                        additionalProperties: false
+                        title: CampaignCancellationPendingConfirmation
                   error:
                     type: 'null'
                 required:
@@ -75045,6 +75100,11 @@ paths:
                               - notice_period
                               - cancellation_fee
                             additionalProperties: {}
+                          cancellationTerms:
+                            description: >-
+                              With remove: true on a live buy: the chosen option's cancellationTerms, from
+                              cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+                            $ref: '#/components/schemas/save_media_buy_request_CancellationTerms'
                           lineItemRef:
                             description: >-
                               Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]),
@@ -76655,6 +76715,13 @@ paths:
                         Update only: true irreversibly requests cancellation; send as the only change; confirmation may
                         be pending; already canceled returns unchanged; false unsupported.
                       type: boolean
+                    cancellationTerms:
+                      description: >-
+                        With isCanceled: true: the chosen option's cancellationTerms, from cancellationOptions. Refused
+                        with NOT_IMPLEMENTED until Apostra turns it on.
+                      $ref: '#/components/schemas/save_media_buy_request_CancellationTerms'
+                      type: object
+                      additionalProperties: false
                     tracking:
                       description: >-
                         This buy's own trackers (max 10), added to the campaign's and advertiser's, for this seller
@@ -77154,6 +77221,11 @@ paths:
                               - notice_period
                               - cancellation_fee
                             additionalProperties: {}
+                          cancellationTerms:
+                            description: >-
+                              With remove: true on a live buy: the chosen option's cancellationTerms, from
+                              cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.
+                            $ref: '#/components/schemas/save_media_buy_request_CancellationTerms'
                           lineItemRef:
                             description: >-
                               Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]),
@@ -78870,6 +78942,13 @@ paths:
                         Update only: true irreversibly requests cancellation; send as the only change; confirmation may
                         be pending; already canceled returns unchanged; false unsupported.
                       type: boolean
+                    cancellationTerms:
+                      description: >-
+                        With isCanceled: true: the chosen option's cancellationTerms, from cancellationOptions. Refused
+                        with NOT_IMPLEMENTED until Apostra turns it on.
+                      $ref: '#/components/schemas/save_media_buy_request_CancellationTerms'
+                      type: object
+                      additionalProperties: false
                     tracking:
                       description: >-
                         This buy's own trackers (max 10), added to the campaign's and advertiser's, for this seller
@@ -79067,6 +79146,13 @@ paths:
                         Update only: true irreversibly requests cancellation; send as the only change; confirmation may
                         be pending; already canceled returns unchanged; false unsupported.
                       type: boolean
+                    cancellationTerms:
+                      description: >-
+                        With isCanceled: true: the chosen option's cancellationTerms, from cancellationOptions. Refused
+                        with NOT_IMPLEMENTED until Apostra turns it on.
+                      $ref: '#/components/schemas/save_media_buy_request_CancellationTerms'
+                      type: object
+                      additionalProperties: false
                     tracking:
                       description: >-
                         This buy's own trackers (max 10), added to the campaign's and advertiser's, for this seller
@@ -79221,6 +79307,7 @@ paths:
                           - archived
                           - cancellation_requested
                           - canceled
+                          - pending_confirmation
                           - approval_required
                       message:
                         type: string
@@ -79265,6 +79352,8 @@ paths:
                         additionalProperties: false
                       cancellationPending:
                         type: boolean
+                      cancellationOptions:
+                        $ref: '#/components/schemas/save_media_buy_success_CancellationOptions'
                       mediaBuysStaged:
                         type: number
                       mediaBuyRefs:
@@ -79828,6 +79917,10 @@ paths:
                               - reason
                               - since
                             additionalProperties: false
+                          cancellationTerms:
+                            $ref: '#/components/schemas/save_media_buy_success_CancellationTerms'
+                          feeFinal:
+                            type: boolean
                           flight:
                             type: object
                             properties:
@@ -157095,6 +157188,31 @@ components:
       type: integer
       exclusiveMinimum: 0
       maximum: 9007199254740991
+    save_campaign_request_CancellationTerms:
+      type: object
+      properties:
+        effective_at:
+          type: string
+        fee:
+          type: object
+          properties:
+            amount:
+              type: number
+              minimum: 0
+            currency:
+              type: string
+              pattern: ^[A-Z]{3}$
+          required:
+            - amount
+            - currency
+          additionalProperties: {}
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+        - effective_at
+      additionalProperties: {}
     save_campaign_request_CampaignEventGoal:
       type: object
       properties:
@@ -159600,6 +159718,54 @@ components:
         - resultReference
         - failureCode
       additionalProperties: false
+    save_campaign_success_CancellationOptions:
+      type: object
+      properties:
+        withNotice:
+          description: Give notice now and run to effective_at with no fee. Absent when the notice would outlast the buy.
+          $ref: '#/components/schemas/save_campaign_success_CancellationOption'
+        stopToday:
+          description: Stop now and owe the fee.
+          $ref: '#/components/schemas/save_campaign_success_CancellationOption'
+      required:
+        - stopToday
+      additionalProperties: false
+    save_campaign_success_CancellationOption:
+      type: object
+      properties:
+        cancellationTerms:
+          $ref: '#/components/schemas/save_campaign_success_CancellationTerms'
+        feeFinal:
+          description: 'With a fee: false while the amount is the most it can be, true once delivery is final.'
+          type: boolean
+      required:
+        - cancellationTerms
+      additionalProperties: false
+    save_campaign_success_CancellationTerms:
+      type: object
+      properties:
+        effective_at:
+          type: string
+        fee:
+          type: object
+          properties:
+            amount:
+              type: number
+              minimum: 0
+            currency:
+              type: string
+              pattern: ^[A-Z]{3}$
+          required:
+            - amount
+            - currency
+          additionalProperties: {}
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+        - effective_at
+      additionalProperties: {}
     save_campaign_success_ServerTime:
       type: string
       format: date-time
@@ -167603,6 +167769,31 @@ components:
       required:
         - domain
       additionalProperties: false
+    save_media_buy_request_CancellationTerms:
+      type: object
+      properties:
+        effective_at:
+          type: string
+        fee:
+          type: object
+          properties:
+            amount:
+              type: number
+              minimum: 0
+            currency:
+              type: string
+              pattern: ^[A-Z]{3}$
+          required:
+            - amount
+            - currency
+          additionalProperties: {}
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+        - effective_at
+      additionalProperties: {}
     save_media_buy_request_ProductsItemPerformanceStandardsItemExtApostraMetricId:
       type: string
       minLength: 1
@@ -169255,6 +169446,54 @@ components:
     save_media_buy_request_BudgetAllocationOptimizationGoalsItemTargetThresholdRateValue:
       type: number
       exclusiveMinimum: 0
+    save_media_buy_success_CancellationOptions:
+      type: object
+      properties:
+        withNotice:
+          description: Give notice now and run to effective_at with no fee. Absent when the notice would outlast the buy.
+          $ref: '#/components/schemas/save_media_buy_success_CancellationOption'
+        stopToday:
+          description: Stop now and owe the fee.
+          $ref: '#/components/schemas/save_media_buy_success_CancellationOption'
+      required:
+        - stopToday
+      additionalProperties: false
+    save_media_buy_success_CancellationOption:
+      type: object
+      properties:
+        cancellationTerms:
+          $ref: '#/components/schemas/save_media_buy_success_CancellationTerms'
+        feeFinal:
+          description: 'With a fee: false while the amount is the most it can be, true once delivery is final.'
+          type: boolean
+      required:
+        - cancellationTerms
+      additionalProperties: false
+    save_media_buy_success_CancellationTerms:
+      type: object
+      properties:
+        effective_at:
+          type: string
+        fee:
+          type: object
+          properties:
+            amount:
+              type: number
+              minimum: 0
+            currency:
+              type: string
+              pattern: ^[A-Z]{3}$
+          required:
+            - amount
+            - currency
+          additionalProperties: {}
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+        - effective_at
+      additionalProperties: {}
     save_media_buy_success_PendingChangeStatus:
       type: string
     save_media_buy_success_PendingChangePendingAt:

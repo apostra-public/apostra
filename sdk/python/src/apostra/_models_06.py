@@ -361,39 +361,6 @@ class SaveMediaBuyInputKindProposalTracking(TypedDict):
     trackers: list[SaveMediaBuyInputKindProposalTrackingTrackersItem]
     '\n    Complete list of this buy\'s own trackers.\n    '
 
-class SaveMediaBuyInputKindProposal(TypedDict):
-    expectedAccountId: NotRequired[int | str]
-    accountId: NotRequired[int | str]
-    kind: Literal["proposal"]
-    fromProposalId: str
-    '\n    sfp1: qualified Proposal ID from request_proposals to accept into a new DRAFT media buy.\n    '
-    campaignId: NotRequired[str]
-    '\n    Campaign to place the media buy under. Required for explicit creation.\n    '
-    channelGroupId: NotRequired[str]
-    '\n    channelGroupId for a new buy. Required when campaign has channelGroups; invalid on updates.\n    '
-    products: NotRequired[list[SaveMediaBuyInputKindProposalProductsItem]]
-    '\n    Bids for the proposal\'s auction products. Omit when none needs one.\n    '
-    budget: NotRequired[SaveMediaBuyInputKindProposalBudget]
-    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
-    daily_budget_cap: NotRequired[float]
-    '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
-    budget_cap_timezone: NotRequired[str]
-    '\n    Create only: IANA timezone of the cap\'s day. Needs daily_budget_cap; omit for the seller\'s default.\n    '
-    flight: NotRequired[SaveMediaBuyInputKindProposalFlight]
-    '\n    Specific starts must be 5+ minutes away; "asap" starts now. Running buy: resend its current startAt with the new endAt.\n    '
-    isArchived: NotRequired[bool]
-    '\n    Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.\n    '
-    isPaused: NotRequired[bool]
-    '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
-    isCanceled: NotRequired[bool]
-    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
-    tracking: NotRequired[SaveMediaBuyInputKindProposalTracking]
-    '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
-    idempotencyKey: str
-    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
-    productQueryId: NotRequired[str]
-    '\n    Create or draft add: the search id.\n    '
-
 class SaveMediaBuyInputKindUpdateBudget(TypedDict):
     total: float
     '\n    Total budget amount.\n    '
@@ -985,6 +952,50 @@ class SaveMediaBuyRequestCampaignVendorMetricGoal(TypedDict):
     target: NotRequired[SaveMediaBuyRequestCampaignMetricGoalThresholdRateTarget]
     '\n    Minimum rate; omit to maximize. A cost goes in bidding.\n    '
 
+class SaveMediaBuyRequestCancellationTermsFee(TypedDict):
+    amount: float
+    currency: str
+
+class SaveMediaBuyRequestCancellationTerms(TypedDict):
+    effective_at: str
+    fee: NotRequired[SaveMediaBuyRequestCancellationTermsFee]
+    reason: NotRequired[str]
+
+class SaveMediaBuyInputKindProposal(TypedDict):
+    expectedAccountId: NotRequired[int | str]
+    accountId: NotRequired[int | str]
+    kind: Literal["proposal"]
+    fromProposalId: str
+    '\n    sfp1: qualified Proposal ID from request_proposals to accept into a new DRAFT media buy.\n    '
+    campaignId: NotRequired[str]
+    '\n    Campaign to place the media buy under. Required for explicit creation.\n    '
+    channelGroupId: NotRequired[str]
+    '\n    channelGroupId for a new buy. Required when campaign has channelGroups; invalid on updates.\n    '
+    products: NotRequired[list[SaveMediaBuyInputKindProposalProductsItem]]
+    '\n    Bids for the proposal\'s auction products. Omit when none needs one.\n    '
+    budget: NotRequired[SaveMediaBuyInputKindProposalBudget]
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.\n    '
+    daily_budget_cap: NotRequired[float]
+    '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
+    budget_cap_timezone: NotRequired[str]
+    '\n    Create only: IANA timezone of the cap\'s day. Needs daily_budget_cap; omit for the seller\'s default.\n    '
+    flight: NotRequired[SaveMediaBuyInputKindProposalFlight]
+    '\n    Specific starts must be 5+ minutes away; "asap" starts now. Running buy: resend its current startAt with the new endAt.\n    '
+    isArchived: NotRequired[bool]
+    '\n    Update only: true archives a DRAFT, FAILED, CANCELED, or REJECTED buy, or a PAUSED buy whose seller takes no cancellation (campaign unaffected). Send alone. false unsupported.\n    '
+    isPaused: NotRequired[bool]
+    '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
+    isCanceled: NotRequired[bool]
+    '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
+    cancellationTerms: NotRequired[SaveMediaBuyRequestCancellationTerms]
+    '\n    With isCanceled: true: the chosen option\'s cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
+    tracking: NotRequired[SaveMediaBuyInputKindProposalTracking]
+    '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
+    idempotencyKey: str
+    '\n    Your retry key, new per request. Create without productQueryId: the productQueryId.\n    '
+    productQueryId: NotRequired[str]
+    '\n    Create or draft add: the search id.\n    '
+
 SaveMediaBuyRequestProductsItemCancellationPolicyNoticePeriodInterval: TypeAlias = int
 
 class SaveMediaBuyInputKindCreateProductsItemCancellationPolicyNoticePeriod(TypedDict):
@@ -1465,6 +1476,8 @@ class SaveMediaBuyInputKindCreateProductsItem(TypedDict):
     '\n    Update only: delivery pacing of this line item. On a running buy the seller must take the change.\n    '
     cancellationPolicy: NotRequired[SaveMediaBuyInputKindCreateProductsItemCancellationPolicy]
     '\n    Draft update only: accepts the seller\'s current cancellation terms on this line (AdCP cancellation_policy). Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
+    cancellationTerms: NotRequired[SaveMediaBuyRequestCancellationTerms]
+    '\n    With remove: true on a live buy: the chosen option\'s cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
     lineItemRef: NotRequired[str]
     '\n    Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.\n    '
     targetingOverlay: NotRequired[SaveMediaBuyInputKindCreateProductsItemTargetingOverlay]
@@ -1496,6 +1509,8 @@ class SaveMediaBuyInputKindCreate(TypedDict):
     '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
     isCanceled: NotRequired[bool]
     '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
+    cancellationTerms: NotRequired[SaveMediaBuyRequestCancellationTerms]
+    '\n    With isCanceled: true: the chosen option\'s cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
     tracking: NotRequired[SaveMediaBuyInputKindCreateTracking]
     '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
     idempotencyKey: str
@@ -1659,6 +1674,8 @@ class SaveMediaBuyInputKindUpdateProductsItem(TypedDict):
     '\n    Update only: delivery pacing of this line item. On a running buy the seller must take the change.\n    '
     cancellationPolicy: NotRequired[SaveMediaBuyInputKindUpdateProductsItemCancellationPolicy]
     '\n    Draft update only: accepts the seller\'s current cancellation terms on this line (AdCP cancellation_policy). Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
+    cancellationTerms: NotRequired[SaveMediaBuyRequestCancellationTerms]
+    '\n    With remove: true on a live buy: the chosen option\'s cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
     lineItemRef: NotRequired[str]
     '\n    Update only: products[].lineItemRef from get(kind: "media_buy", include: ["products"]), not the product id. Needed for a repeated product.\n    '
     targetingOverlay: NotRequired[SaveMediaBuyInputKindUpdateProductsItemTargetingOverlay]
@@ -1692,6 +1709,8 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     '\n    true pauses an ACTIVE or PENDING_APPROVAL buy and stops its creatives; false activates PAUSED; same state unchanged. Other states refuse. Send alone.\n    '
     isCanceled: NotRequired[bool]
     '\n    Update only: true irreversibly requests cancellation; send as the only change; confirmation may be pending; already canceled returns unchanged; false unsupported.\n    '
+    cancellationTerms: NotRequired[SaveMediaBuyRequestCancellationTerms]
+    '\n    With isCanceled: true: the chosen option\'s cancellationTerms, from cancellationOptions. Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
     tracking: NotRequired[SaveMediaBuyInputKindUpdateTracking]
     '\n    This buy\'s own trackers (max 10), added to the campaign\'s and advertiser\'s, for this seller only. Update: send alone. Sent with the next creative send.\n    '
     idempotencyKey: str
@@ -1777,6 +1796,26 @@ class SaveMediaBuyResultTracking(TypedDict):
     trackers: list[dict[str, JsonValue]]
     trackingRevision: int
     updatedAt: NotRequired[str]
+
+class SaveMediaBuySuccessCancellationTermsFee(TypedDict):
+    amount: float
+    currency: str
+
+class SaveMediaBuySuccessCancellationTerms(TypedDict):
+    effective_at: str
+    fee: NotRequired[SaveMediaBuySuccessCancellationTermsFee]
+    reason: NotRequired[str]
+
+class SaveMediaBuySuccessCancellationOption(TypedDict):
+    cancellationTerms: SaveMediaBuySuccessCancellationTerms
+    feeFinal: NotRequired[bool]
+    '\n    With a fee: false while the amount is the most it can be, true once delivery is final.\n    '
+
+class SaveMediaBuySuccessCancellationOptions(TypedDict):
+    withNotice: NotRequired[SaveMediaBuySuccessCancellationOption]
+    '\n    Give notice now and run to effective_at with no fee. Absent when the notice would outlast the buy.\n    '
+    stopToday: SaveMediaBuySuccessCancellationOption
+    '\n    Stop now and owe the fee.\n    '
 
 class SaveMediaBuySuccessMediaBuyBudgetAllocationOptimizationGoalsItemAttributionWindowPostClick(TypedDict):
     interval: int
@@ -2120,6 +2159,8 @@ class SaveMediaBuyResultMediaBuy(TypedDict):
     isPaused: bool
     isArchived: bool
     ending: NotRequired[SaveMediaBuyResultMediaBuyEnding]
+    cancellationTerms: NotRequired[SaveMediaBuySuccessCancellationTerms]
+    feeFinal: NotRequired[bool]
     flight: NotRequired[SaveMediaBuyResultMediaBuyFlight]
     pendingReason: NotRequired[str]
     pendingSince: NotRequired[str]
@@ -2168,7 +2209,7 @@ class SaveMediaBuyResult(TypedDict):
     replayed: NotRequired[Literal[True]]
     takenOver: NotRequired[Literal[True]]
     '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    action: Literal["staged", "updated", "pending_approval", "paused", "resumed", "pause_requested", "resume_requested", "unchanged", "archived", "cancellation_requested", "canceled", "approval_required"]
+    action: Literal["staged", "updated", "pending_approval", "paused", "resumed", "pause_requested", "resume_requested", "unchanged", "archived", "cancellation_requested", "canceled", "pending_confirmation", "approval_required"]
     message: NotRequired[str]
     approval: NotRequired[SaveMediaBuyResultApproval]
     campaignId: NotRequired[str]
@@ -2178,6 +2219,7 @@ class SaveMediaBuyResult(TypedDict):
     newStatus: NotRequired[str]
     pendingChange: NotRequired[SaveMediaBuyResultPendingChange]
     cancellationPending: NotRequired[bool]
+    cancellationOptions: NotRequired[SaveMediaBuySuccessCancellationOptions]
     mediaBuysStaged: NotRequired[float]
     mediaBuyRefs: NotRequired[list[SaveMediaBuyResultMediaBuyRefsItem]]
     proposalSource: NotRequired[SaveMediaBuyResultProposalSource]

@@ -3895,6 +3895,21 @@ class SaveCampaignRequestCampaignVendorMetricGoal(TypedDict):
     target: NotRequired[SaveCampaignRequestCampaignMetricGoalThresholdRateTarget]
     '\n    Minimum rate; omit to maximize. A cost goes in bidding.\n    '
 
+class SaveCampaignRequestCancellationTermsFee(TypedDict):
+    amount: float
+    currency: str
+
+class SaveCampaignRequestCancellationTerms(TypedDict):
+    effective_at: str
+    fee: NotRequired[SaveCampaignRequestCancellationTermsFee]
+    reason: NotRequired[str]
+
+class SaveCampaignInputMediaBuysItem(TypedDict):
+    mediaBuyId: str
+    '\n    A media buy the answer listed.\n    '
+    cancellationTerms: NotRequired[SaveCampaignRequestCancellationTerms]
+    '\n    The chosen option\'s cancellationTerms, for a buy that returned cancellationOptions.\n    '
+
 SaveCampaignRequestChannelGroupsItemChannelGroupId: TypeAlias = str
 
 SaveCampaignRequestChannelGroupsItemName: TypeAlias = str
@@ -4484,6 +4499,8 @@ class SaveCampaignInput(TypedDict):
     '\n    Autonomy settings, persisted per campaign. Set one or both dimensions; omitted are unchanged.\n    '
     desiredPhase: NotRequired[Literal["active", "canceled"]]
     '\n    active: launch (with isPaused: true, paused). canceled: irreversible; cancels campaign and every live media buy. Guaranteed committed buys need operator approval and keep delivering until approved. To stop one buy, use save_media_buy with isCanceled: true; pause it with isPaused: true.\n    '
+    mediaBuys: NotRequired[list[SaveCampaignInputMediaBuysItem]]
+    '\n    With desiredPhase: canceled: confirms how each media buy stops. List every buy the answer listed; it never narrows what is canceled. Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
     isPaused: NotRequired[bool]
     '\n    true to pause; false to reactivate (active campaigns). With desiredPhase: active, true launches paused.\n    '
     isArchived: NotRequired[bool]
@@ -4857,497 +4874,27 @@ class SaveCampaignSuccessCampaign(TypedDict):
     '\n    AdCP TargetingOverlay (campaign subset); same shape as the save_campaign targetingOverlay input.\n    '
     testDesign: NotRequired[SaveCampaignSuccessCampaignTestDesignRead]
 
-class SaveCampaignSuccessCreativeResync(TypedDict):
-    creativeCount: int
-    sellerCount: int
-
-SaveCampaignSuccessDeprecationNotice: TypeAlias = str
-
-SaveCampaignSuccessDroppedOptimizationGoalCode: TypeAlias = Literal["goal_kind_not_declared", "metric_not_declared", "target_kind_not_declared", "reach_unit_not_declared", "view_duration_not_declared", "viewability_standard_not_declared", "vendor_metric_not_declared", "over_max_optimization_goals"]
-
-class SaveCampaignSuccessExecutionErrorsItem(TypedDict):
-    mediaBuyId: str
-    salesAgentId: str
-    code: NotRequired[str]
-    recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
-    safeMessage: NotRequired[str]
-    sellerExplanation: NotRequired[str]
-
-SaveCampaignSuccessExecutionWarningsItemDroppedItemAppliedPacing: TypeAlias = Literal["even", "asap", "front_loaded"]
-
-SaveCampaignSuccessExecutionWarningsItemDroppedItemRequestedPacing: TypeAlias = Literal["even", "asap", "front_loaded"]
-
-class SaveCampaignSuccessExecutionWarningsItemTypeCreativesDroppedDroppedItem(TypedDict):
-    creativeId: str
-    formatId: str
-    reason: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypeCreativesDropped(TypedDict):
-    type: Literal["creatives_dropped"]
-    mediaBuyId: str
-    dropped: list[SaveCampaignSuccessExecutionWarningsItemTypeCreativesDroppedDroppedItem]
-
-class SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNarrowedDroppedItem(TypedDict):
-    productId: str
-    buyerRef: str
-    reason: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNarrowed(TypedDict):
-    type: Literal["demographics_narrowed"]
-    mediaBuyId: str
-    dropped: list[SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNarrowedDroppedItem]
-
-class SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotAppliedDroppedItem(TypedDict):
-    productId: str
-    buyerRef: str
-    reason: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotApplied(TypedDict):
-    type: Literal["demographics_not_applied"]
-    mediaBuyId: str
-    dropped: list[SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotAppliedDroppedItem]
-
-class SaveCampaignSuccessExecutionWarningsItemTypeEventSourceEligibility(TypedDict):
-    type: Literal["event_source_eligibility"]
-    mediaBuyId: str
-    messages: list[str]
-
-class SaveCampaignSuccessExecutionWarningsItemTypeFrequencyCapNotApplied(TypedDict):
-    type: Literal["frequency_cap_not_applied"]
-    mediaBuyId: str
-    messages: list[str]
-
-class SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDroppedDroppedItem(TypedDict):
-    productId: str
-    buyerRef: str
-    goal: dict[str, JsonValue]
-    code: SaveCampaignSuccessDroppedOptimizationGoalCode
-    reason: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDropped(TypedDict):
-    type: Literal["optimization_goals_dropped"]
-    mediaBuyId: str
-    dropped: list[SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDroppedDroppedItem]
-
-class SaveCampaignSuccessExecutionWarningsItemTypePacingNotAppliedDroppedItem(TypedDict):
-    productId: str
-    buyerRef: str
-    requestedPacing: SaveCampaignSuccessExecutionWarningsItemDroppedItemRequestedPacing
-    appliedPacing: SaveCampaignSuccessExecutionWarningsItemDroppedItemAppliedPacing
-    reason: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypePacingNotApplied(TypedDict):
-    type: Literal["pacing_not_applied"]
-    mediaBuyId: str
-    dropped: list[SaveCampaignSuccessExecutionWarningsItemTypePacingNotAppliedDroppedItem]
-
-class SaveCampaignSuccessExecutionWarningsItemTypePackagesUndeliverableDroppedItem(TypedDict):
-    productId: str
-    buyerRef: str
-    reason: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypePackagesUndeliverable(TypedDict):
-    type: Literal["packages_undeliverable"]
-    mediaBuyId: str
-    dropped: list[SaveCampaignSuccessExecutionWarningsItemTypePackagesUndeliverableDroppedItem]
-
-class SaveCampaignSuccessExecutionWarningsItemTypeStaleDraft(TypedDict):
-    type: Literal["stale_draft"]
-    mediaBuyIds: list[str]
-    hint: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypeTrackersNotSentDroppedItem(TypedDict):
-    trackerId: str
-    trackerName: str
-    reason: str
-
-class SaveCampaignSuccessExecutionWarningsItemTypeTrackersNotSent(TypedDict):
-    type: Literal["trackers_not_sent"]
-    mediaBuyId: str
-    dropped: list[SaveCampaignSuccessExecutionWarningsItemTypeTrackersNotSentDroppedItem]
-
-class SaveCampaignSuccessExecution(TypedDict):
-    mediaBuysExecuted: float
-    mediaBuysAttempted: float
-    mediaBuysSucceeded: float
-    mediaBuysFailed: float
-    noOp: bool
-    errors: NotRequired[list[SaveCampaignSuccessExecutionErrorsItem]]
-    warnings: NotRequired[list[SaveCampaignSuccessExecutionWarningsItemTypeCreativesDropped | SaveCampaignSuccessExecutionWarningsItemTypeOptimizationGoalsDropped | SaveCampaignSuccessExecutionWarningsItemTypePacingNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeStaleDraft | SaveCampaignSuccessExecutionWarningsItemTypeDemographicsNarrowed | SaveCampaignSuccessExecutionWarningsItemTypePackagesUndeliverable | SaveCampaignSuccessExecutionWarningsItemTypeTrackersNotSent | SaveCampaignSuccessExecutionWarningsItemTypeFrequencyCapNotApplied | SaveCampaignSuccessExecutionWarningsItemTypeEventSourceEligibility]]
-
-class SaveCampaignSuccessIuCostByActivityItem(TypedDict):
-    activityCode: str
-    displayName: str
-    ius: float
-
-class SaveCampaignSuccessIuCost(TypedDict):
-    totalIus: float
-    '\n    IUs this call starts in the current billing period, priced from the accepted Rate Card. It covers what the call starts, not later activity or later periods.\n    '
-    byActivity: list[SaveCampaignSuccessIuCostByActivityItem]
-
-class SaveCampaignSuccessLaunchBudgetsByCurrencyItem(TypedDict):
-    total: float
+class SaveCampaignSuccessCancellationTermsFee(TypedDict):
+    amount: float
     currency: str
 
-class SaveCampaignSuccessLaunchCombinedBudget(TypedDict):
-    total: float
-    currency: str
+class SaveCampaignSuccessCancellationTerms(TypedDict):
+    effective_at: str
+    fee: NotRequired[SaveCampaignSuccessCancellationTermsFee]
+    reason: NotRequired[str]
 
-class SaveCampaignSuccessLaunchMediaBuysItemBudget(TypedDict):
-    total: float
-    currency: str
+class SaveCampaignSuccessCancellationOption(TypedDict):
+    cancellationTerms: SaveCampaignSuccessCancellationTerms
+    feeFinal: NotRequired[bool]
+    '\n    With a fee: false while the amount is the most it can be, true once delivery is final.\n    '
 
-class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItem(TypedDict):
+class SaveCampaignSuccessCancellationOptions(TypedDict):
+    withNotice: NotRequired[SaveCampaignSuccessCancellationOption]
+    '\n    Give notice now and run to effective_at with no fee. Absent when the notice would outlast the buy.\n    '
+    stopToday: SaveCampaignSuccessCancellationOption
+    '\n    Stop now and owe the fee.\n    '
+
+class SaveCampaignResultCampaignCancellationPendingConfirmationMediaBuysItem(TypedDict):
     mediaBuyId: str
-    name: str
-    phase: Literal["draft", "pendingApproval", "active"]
-    willStart: NotRequired[bool]
-    budget: NotRequired[SaveCampaignSuccessLaunchMediaBuysItemBudget]
-    sellerName: NotRequired[SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName]
-    clickMacroLosses: NotRequired[list[SaveCampaignSuccessCampaignLaunchClickMacroLoss]]
-    '\n    Click-URL macros that will not reach you filled. Launching is not blocked.\n    '
-    clickMacroLossesTotal: NotRequired[int]
-    clickMacroLossesTruncated: NotRequired[Literal[True]]
-    clickMacroCheckUnavailableReason: NotRequired[Literal["seller_support_unknown", "check_failed"]]
-    '\n    seller_support_unknown: the seller\'s declaration could not be read, so kept macros may not be filled. check_failed: nothing was checked.\n    '
-
-class SaveCampaignResultActionPendingConfirmationLaunch(TypedDict):
-    mediaBuyCount: int
-    mediaBuys: list[SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItem]
-    mediaBuysTruncated: NotRequired[Literal[True]]
-    combinedBudget: SaveCampaignSuccessLaunchCombinedBudget | None
-    budgetsByCurrency: NotRequired[list[SaveCampaignSuccessLaunchBudgetsByCurrencyItem]]
-    iuCost: NotRequired[SaveCampaignSuccessIuCost]
-    '\n    IUs this launch starts in the current billing period, priced from the accepted Rate Card. totalIus 0 with no rows for a sandbox advertiser or a launch that starts nothing billable. Absent when the price could not be read.\n    '
-    blockers: NotRequired[list[SaveCampaignResultActionPendingConfirmationLaunchBlockersItem]]
-
-class SaveCampaignResultActionPendingConfirmation(TypedDict):
-    serverTime: NotRequired[str]
-    action: Literal["pending_confirmation"]
-    campaign: SaveCampaignResultActionPendingConfirmationCampaign
-    launch: SaveCampaignResultActionPendingConfirmationLaunch
-    nextStep: SaveCampaignResultActionPendingConfirmationNextStep
-
-SaveCampaignSuccessMediaBuysItemMediaBuyId: TypeAlias = str
-
-class SaveCampaignSuccessMediaBuysItemOutcomeArchived(TypedDict):
-    mediaBuyId: SaveCampaignSuccessMediaBuysItemMediaBuyId
-    outcome: Literal["archived"]
-
-class SaveCampaignSuccessMediaBuysItemOutcomeCancelPending(TypedDict):
-    mediaBuyId: str
-    outcome: Literal["cancel_pending"]
-
-class SaveCampaignSuccessMediaBuysItemOutcomeCanceled(TypedDict):
-    mediaBuyId: str
-    outcome: Literal["canceled"]
-
-class SaveCampaignSuccessMediaBuysItemOutcomeCompleted(TypedDict):
-    mediaBuyId: SaveCampaignSuccessMediaBuysItemMediaBuyId
-    outcome: Literal["completed"]
-
-class SaveCampaignSuccessMediaBuysItemOutcomeFailed(TypedDict):
-    mediaBuyId: SaveCampaignSuccessMediaBuysItemMediaBuyId
-    outcome: Literal["failed"]
-
-class SaveCampaignSuccessMediaBuysItemOutcomeRejected(TypedDict):
-    mediaBuyId: SaveCampaignSuccessMediaBuysItemMediaBuyId
-    outcome: Literal["rejected"]
-
-class SaveCampaignSuccessMembership(TypedDict):
-    creativeIds: list[str]
-    attached: list[str]
-    detached: list[str]
-
-SaveCampaignSuccessPartialWrite: TypeAlias = bool
-
-SaveCampaignSuccessPriorSteps: TypeAlias = list[str]
-
-class SaveCampaignSuccessPropertyListPushPending(TypedDict):
-    mediaBuyId: str
-    '\n    The media buy affected\n    '
-
-class SaveCampaignSuccessSellerAdcpErrorSummary(TypedDict):
-    code: NotRequired[str]
-    recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
-
-class SaveCampaignSuccessMediaBuysItemOutcomeCancelFailed(TypedDict):
-    mediaBuyId: str
-    outcome: Literal["cancel_failed"]
-    error: NotRequired[SaveCampaignSuccessSellerAdcpErrorSummary]
-
-SaveCampaignSuccessMediaBuys: TypeAlias = "list[SaveCampaignSuccessMediaBuysItemOutcomeCanceled | SaveCampaignSuccessMediaBuysItemOutcomeCompleted | SaveCampaignSuccessMediaBuysItemOutcomeFailed | SaveCampaignSuccessMediaBuysItemOutcomeRejected | SaveCampaignSuccessMediaBuysItemOutcomeArchived | SaveCampaignSuccessMediaBuysItemOutcomeCancelPending | SaveCampaignSuccessMediaBuysItemOutcomeCancelFailed]"
-
-SaveCampaignSuccessMediaBuysItemOutcomeCancelFailedError: TypeAlias = SaveCampaignSuccessSellerAdcpErrorSummary
-
-SaveCampaignSuccessServerTime: TypeAlias = str
-
-SaveCampaignSuccessSkippedSellerAccountIds: TypeAlias = list[int]
-
-SaveCampaignSuccessTakenOver: TypeAlias = Literal[True]
-
-class SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError(TypedDict):
-    code: str
-    message: str
-
-SaveCampaignSuccessPropertyListPushActionRequiredOutcomePauseFailedPauseError: TypeAlias = SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError
-
-SaveCampaignSuccessV3PropertyListPushActionRequiredReason: TypeAlias = Literal["list_update_not_applied", "list_not_enforceable"]
-
-class SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseFailed(TypedDict):
-    mediaBuyId: str
-    '\n    The media buy affected\n    '
-    outcome: Literal["pause_failed"]
-    '\n    The buy could not be paused. It may still be delivering without its property lists enforced.\n    '
-    reason: SaveCampaignSuccessV3PropertyListPushActionRequiredReason
-    pauseError: SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseFailedPauseError
-    '\n    Why the pause failed\n    '
-
-SaveCampaignSuccessPropertyListPushActionRequiredOutcomePauseFailed: TypeAlias = SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseFailed
-
-class SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseRequested(TypedDict):
-    mediaBuyId: str
-    outcome: Literal["pause_requested"]
-    '\n    The pause is unconfirmed; delivery may continue.\n    '
-    reason: SaveCampaignSuccessV3PropertyListPushActionRequiredReason
-
-class SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePaused(TypedDict):
-    mediaBuyId: str
-    '\n    The media buy affected\n    '
-    outcome: Literal["paused"]
-    '\n    The buy was paused. It stays paused until the buyer resumes it.\n    '
-    reason: SaveCampaignSuccessV3PropertyListPushActionRequiredReason
-
-SaveCampaignSuccessPropertyListPushActionRequiredOutcomePaused: TypeAlias = SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePaused
-
-SaveCampaignSuccessV3PropertyListPushActionRequired: TypeAlias = "SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePaused | SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseFailed | SaveCampaignSuccessV3PropertyListPushActionRequiredOutcomePauseRequested"
-
-class SaveCampaignSuccessCampaignPropertyListsCascade(TypedDict):
-    totalMediaBuys: int
-    updatedCount: int
-    failedCount: int
-    skippedCount: int
-    sellerUpdatedCount: NotRequired[int]
-    sellerFailedCount: NotRequired[int]
-    enforcedByAnotherRouteCount: NotRequired[int]
-    pausedCount: NotRequired[int]
-    pauseFailedCount: NotRequired[int]
-    actionRequired: NotRequired[list[SaveCampaignSuccessV3PropertyListPushActionRequired]]
-    pendingCount: NotRequired[int]
-    pendingSellerApproval: NotRequired[list[SaveCampaignSuccessPropertyListPushPending]]
-    failedCampaignCount: NotRequired[int]
-
-class SaveCampaignSuccessCampaignPropertyLists(TypedDict):
-    campaignPropertyListId: str | None
-    campaignPropertyListExcludeId: str | None
-    cascade: SaveCampaignSuccessCampaignPropertyListsCascade
-
-class SaveCampaignSuccessPropertyListAttachmentCascade(TypedDict):
-    totalMediaBuys: int
-    updatedCount: int
-    failedCount: int
-    skippedCount: int
-    sellerUpdatedCount: NotRequired[int]
-    sellerFailedCount: NotRequired[int]
-    enforcedByAnotherRouteCount: NotRequired[int]
-    pausedCount: NotRequired[int]
-    pauseFailedCount: NotRequired[int]
-    actionRequired: NotRequired[list[SaveCampaignSuccessV3PropertyListPushActionRequired]]
-    pendingCount: NotRequired[int]
-    pendingSellerApproval: NotRequired[list[SaveCampaignSuccessPropertyListPushPending]]
-    failedCampaignCount: NotRequired[int]
-
-class SaveCampaignSuccessPropertyListAttachment(TypedDict):
-    propertyListId: str
-    cascade: SaveCampaignSuccessPropertyListAttachmentCascade
-
-class SaveCampaignSuccessPropertyListClearCascade(TypedDict):
-    totalMediaBuys: int
-    updatedCount: int
-    failedCount: int
-    skippedCount: int
-    sellerUpdatedCount: NotRequired[int]
-    sellerFailedCount: NotRequired[int]
-    enforcedByAnotherRouteCount: NotRequired[int]
-    pausedCount: NotRequired[int]
-    pauseFailedCount: NotRequired[int]
-    actionRequired: NotRequired[list[SaveCampaignSuccessV3PropertyListPushActionRequired]]
-    pendingCount: NotRequired[int]
-    pendingSellerApproval: NotRequired[list[SaveCampaignSuccessPropertyListPushPending]]
-    failedCampaignCount: NotRequired[int]
-
-class SaveCampaignSuccessPropertyListClear(TypedDict):
-    cascade: SaveCampaignSuccessPropertyListClearCascade
-
-SaveCampaignSuccessPropertyListPushActionRequired: TypeAlias = SaveCampaignSuccessV3PropertyListPushActionRequired
-
-SaveCampaignSuccessPropertyListPushActionRequiredReason: TypeAlias = SaveCampaignSuccessV3PropertyListPushActionRequiredReason
-
-SaveCampaignSuccessValue: TypeAlias = JsonValue
-
-SaveCampaignSuccessWarnings: TypeAlias = list[str]
-
-class SaveCampaignResultActionActivated(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
-    action: Literal["activated"]
-
-class SaveCampaignResultActionCanceled(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
-    action: Literal["canceled"]
-
-class SaveCampaignResultActionCancellationRequested(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
-    action: Literal["cancellation_requested"]
-
-class SaveCampaignResultActionCreated(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
-    action: Literal["created"]
-    nextStep: NotRequired[SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevision | SaveCampaignResultActionCreatedNextStepStatusReadyToolSaveBuyerRfp | SaveCampaignResultActionCreatedNextStepStatusNeedsInput | SaveCampaignResultActionCreatedNextStepStatusWholesaleCatalogue]
-
-class SaveCampaignResultActionPauseRequested(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: list[SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePaused | SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePauseRequested]
-    action: Literal["pause_requested"]
-    pendingChange: SaveCampaignResultActionPauseRequestedPendingChange
-
-class SaveCampaignResultActionRestored(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
-    action: Literal["restored"]
-
-class SaveCampaignResultActionResumeRequested(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: list[SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumed | SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumeRequested]
-    action: Literal["resume_requested"]
-    pendingChange: SaveCampaignResultActionResumeRequestedPendingChange
-
-class SaveCampaignResultActionUpdated(TypedDict):
-    serverTime: NotRequired[SaveCampaignSuccessServerTime]
-    campaign: SaveCampaignSuccessCampaign
-    partialWrite: NotRequired[SaveCampaignSuccessPartialWrite]
-    priorSteps: NotRequired[SaveCampaignSuccessPriorSteps]
-    takenOver: NotRequired[SaveCampaignSuccessTakenOver]
-    '\n    Set when this write took over a synced campaign: now managed through Apostra, same ids.\n    '
-    membership: NotRequired[SaveCampaignSuccessMembership]
-    execution: NotRequired[SaveCampaignSuccessExecution]
-    warnings: NotRequired[SaveCampaignSuccessWarnings]
-    skippedSellerAccountIds: NotRequired[SaveCampaignSuccessSkippedSellerAccountIds]
-    '\n    The seller Account ids of the sellers in the list. Send them as sellerAccountIds.\n    '
-    propertyListAttachment: NotRequired[SaveCampaignSuccessPropertyListAttachment]
-    propertyListClear: NotRequired[SaveCampaignSuccessPropertyListClear]
-    campaignPropertyLists: NotRequired[SaveCampaignSuccessCampaignPropertyLists]
-    creativeResync: NotRequired[SaveCampaignSuccessCreativeResync]
-    deprecationNotice: NotRequired[SaveCampaignSuccessDeprecationNotice]
-    mediaBuys: NotRequired[SaveCampaignSuccessMediaBuys]
-    action: Literal["updated"]
-
-SaveCampaignResult: TypeAlias = "SaveCampaignResultActionArchived | SaveCampaignResultActionCreatedReadbackRequired | SaveCampaignResultActionRestoredReadbackRequired | SaveCampaignResultActionCreated | SaveCampaignResultActionUpdated | SaveCampaignResultActionActivated | SaveCampaignResultActionRestored | SaveCampaignResultActionCanceled | SaveCampaignResultActionCancellationRequested | SaveCampaignResultActionPendingApproval | SaveCampaignResultActionPendingConfirmation | SaveCampaignResultActionApprovalRequired | SaveCampaignResultActionPauseRequested | SaveCampaignResultActionResumeRequested | SaveCampaignResultActionTestDesignPreview"
+    cancellationOptions: NotRequired[SaveCampaignSuccessCancellationOptions]
+    '\n    The ways to cancel this buy. Absent when it cancels as soon as the buyer confirms.\n    '
