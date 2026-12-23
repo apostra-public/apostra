@@ -14700,7 +14700,39 @@ export type GetStatusResponses = {
                      */
                     type: string | null;
                     /**
-                     * The web page that opens the identity provider setup portal. Setup and changes are made there.
+                     * Whether the account's organization manages single sign-on. The connection reported is then the organization's, and an Admin of the organization sets it up or changes it.
+                     */
+                    managedByOrganization: boolean;
+                    /**
+                     * Whether single sign-on can be set up on this account now. When it cannot, `reason` says why.
+                     */
+                    setup: {
+                        /**
+                         * Single sign-on can be set up or changed on this account. The account must also prove it controls its domain first.
+                         */
+                        available: true;
+                        reason?: never;
+                        accountsWithOwnSignIn?: never;
+                    } | {
+                        available: false;
+                        /**
+                         * Single sign-on is set up on the account's organization instead.
+                         */
+                        reason: 'SINGLE_SIGN_ON_SET_UP_ON_ORGANIZATION';
+                        accountsWithOwnSignIn?: never;
+                    } | {
+                        available: false;
+                        /**
+                         * Active accounts in this organization still have their own sign-in, and their people could not sign in through the organization. Apostra moves those accounts to the organization's sign-in, and setup opens once that is done.
+                         */
+                        reason: 'SINGLE_SIGN_ON_ACCOUNTS_HAVE_OWN_SIGN_IN';
+                        /**
+                         * How many active accounts in this organization still have their own sign-in.
+                         */
+                        accountsWithOwnSignIn: number;
+                    };
+                    /**
+                     * The web page that opens the identity provider setup portal. Setup and changes are made there. When the organization manages single sign-on, the page shows its state and leads an Admin of the organization to the page that sets it up.
                      */
                     manageUrl: string;
                 };

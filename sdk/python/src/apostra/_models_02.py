@@ -1784,13 +1784,33 @@ class GetStatusResultPeopleMembers(TypedDict):
     manageUrl: str
     '\n    The web page where people are invited, their role changed or removed. Those changes are made there.\n    '
 
+class GetStatusResultPeopleSingleSignOnSetupAvailableFalseReasonSINGLESIGNONSETUPONORGANIZATION(TypedDict):
+    available: Literal[False]
+    reason: Literal["SINGLE_SIGN_ON_SET_UP_ON_ORGANIZATION"]
+    '\n    Single sign-on is set up on the account\'s organization instead.\n    '
+
+class GetStatusResultPeopleSingleSignOnSetupAvailableFalseWithAccountsWithOwnSignIn(TypedDict):
+    available: Literal[False]
+    reason: Literal["SINGLE_SIGN_ON_ACCOUNTS_HAVE_OWN_SIGN_IN"]
+    '\n    Active accounts in this organization still have their own sign-in, and their people could not sign in through the organization. Apostra moves those accounts to the organization\'s sign-in, and setup opens once that is done.\n    '
+    accountsWithOwnSignIn: int
+    '\n    How many active accounts in this organization still have their own sign-in.\n    '
+
+class GetStatusResultPeopleSingleSignOnSetupAvailableTrue(TypedDict):
+    available: Literal[True]
+    '\n    Single sign-on can be set up or changed on this account. The account must also prove it controls its domain first.\n    '
+
 class GetStatusResultPeopleSingleSignOn(TypedDict):
     connected: bool
     '\n    Whether a single sign-on connection is active.\n    '
     type: str | None
     '\n    The active connection\'s type, or null if none.\n    '
+    managedByOrganization: bool
+    '\n    Whether the account\'s organization manages single sign-on. The connection reported is then the organization\'s, and an Admin of the organization sets it up or changes it.\n    '
+    setup: GetStatusResultPeopleSingleSignOnSetupAvailableTrue | GetStatusResultPeopleSingleSignOnSetupAvailableFalseReasonSINGLESIGNONSETUPONORGANIZATION | GetStatusResultPeopleSingleSignOnSetupAvailableFalseWithAccountsWithOwnSignIn
+    '\n    Whether single sign-on can be set up on this account now. When it cannot, `reason` says why.\n    '
     manageUrl: str
-    '\n    The web page that opens the identity provider setup portal. Setup and changes are made there.\n    '
+    '\n    The web page that opens the identity provider setup portal. Setup and changes are made there. When the organization manages single sign-on, the page shows its state and leads an Admin of the organization to the page that sets it up.\n    '
 
 class GetStatusResultPeople(TypedDict):
     members: GetStatusResultPeopleMembers
