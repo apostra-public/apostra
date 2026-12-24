@@ -1421,7 +1421,7 @@ class SaveBrandRequestAdvertiserBrandProfileStatedVoice(TypedDict):
 
 class SaveBrandRequestBrandAvatarImage(TypedDict):
     url: str
-    '\n    An image in Apostra\'s public brand image storage, under your own account\'s avatar path. The save checks it.\n    '
+    '\n    A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.\n    '
 
 class SaveBrandRequestBrandAvatarMotion(TypedDict):
     kind: Literal["figure_loops"]
@@ -1451,7 +1451,7 @@ class SaveBrandRequestBrandAvatarSettings(TypedDict):
     motion: NotRequired[SaveBrandRequestBrandAvatarMotion]
     '\n    A moving figure the app draws in place of stills. With a motion, the stills are optional.\n    '
     expressions: NotRequired[SaveBrandRequestBrandAvatarSettingsExpressions]
-    '\n    The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone.\n    '
+    '\n    The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.\n    '
     voice: NotRequired[SaveBrandRequestBrandAvatarSettingsVoice]
     '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
 

@@ -3177,6 +3177,7 @@
       "SaveAdvertiserResultActionUnchanged": "object",
       "SaveAdvertiserResultActionUpdated": "object",
       "SaveAdvertiserResultActionUpdatedNotShownItem": "object",
+      "SaveAdvertiserResultActionUpdatedUnavailableIncludesItem": "object",
       "SaveAdvertiserSuccessAccount": "object",
       "SaveAdvertiserSuccessAdvertiser": "object",
       "SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccent": "scalar",
