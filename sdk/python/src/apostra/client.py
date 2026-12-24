@@ -556,6 +556,14 @@ class Apostra(SyncTransport):
         "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveCollectionListResult], self._request_with_response("save_collection_list", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
+    def save_comment(self, input: models.SaveCommentInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveCommentResult:
+        "Post a comment on a Mission plan step, when the person asks to. Anyone who can read the Mission can comment; get with include comments reads them. The Prime does not answer comments yet."
+        return cast("models.SaveCommentResult", self._request("save_comment", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    def save_comment_with_response(self, input: models.SaveCommentInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveCommentResult]:
+        "Post a comment on a Mission plan step, when the person asks to. Anyone who can read the Mission can comment; get with include comments reads them. The Prime does not answer comments yet. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveCommentResult], self._request_with_response("save_comment", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
     def save_connection(self, input: models.SaveConnectionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveConnectionResult:
         "Manage seller or creative-engine authorization, accounts and advertiser mappings. Seller-only: reporting, selection, billing, policy, activation. sellerAccountIds (up to 100) changes several at once; accountRequestsQueued counts requests that will send, none sent yet."
         return cast("models.SaveConnectionResult", self._request("save_connection", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
@@ -1380,6 +1388,14 @@ class AsyncApostra(AsyncTransport):
     async def save_collection_list_with_response(self, input: models.SaveCollectionListInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveCollectionListResult]:
         "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveCollectionListResult], await self._request_with_response("save_collection_list", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def save_comment(self, input: models.SaveCommentInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveCommentResult:
+        "Post a comment on a Mission plan step, when the person asks to. Anyone who can read the Mission can comment; get with include comments reads them. The Prime does not answer comments yet."
+        return cast("models.SaveCommentResult", await self._request("save_comment", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def save_comment_with_response(self, input: models.SaveCommentInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveCommentResult]:
+        "Post a comment on a Mission plan step, when the person asks to. Anyone who can read the Mission can comment; get with include comments reads them. The Prime does not answer comments yet. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveCommentResult], await self._request_with_response("save_comment", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_connection(self, input: models.SaveConnectionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveConnectionResult:
         "Manage seller or creative-engine authorization, accounts and advertiser mappings. Seller-only: reporting, selection, billing, policy, activation. sellerAccountIds (up to 100) changes several at once; accountRequestsQueued counts requests that will send, none sent yet."

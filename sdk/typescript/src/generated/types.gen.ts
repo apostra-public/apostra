@@ -1105,7 +1105,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -1224,7 +1224,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -1465,7 +1465,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -1584,7 +1584,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'propertyClaims' | 'collections' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'propertyClaims' | 'collections' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -1796,7 +1796,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -1915,7 +1915,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -2123,7 +2123,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -2242,7 +2242,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -2451,7 +2451,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -2570,7 +2570,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -2783,7 +2783,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -2902,7 +2902,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -3114,7 +3114,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -3439,7 +3439,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -3554,7 +3554,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -3767,7 +3767,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -3882,7 +3882,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -4095,7 +4095,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -4423,7 +4423,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -4751,7 +4751,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -4866,7 +4866,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -5079,7 +5079,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -5194,7 +5194,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -5407,7 +5407,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -5526,7 +5526,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -5738,7 +5738,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -5857,7 +5857,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -6069,7 +6069,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -6188,7 +6188,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -6400,7 +6400,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -6519,7 +6519,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -6731,7 +6731,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -6850,7 +6850,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -7062,7 +7062,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -7390,7 +7390,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -7718,7 +7718,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -8046,7 +8046,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -8165,7 +8165,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -8377,7 +8377,7 @@ export type GetData = {
          */
         cursor?: string;
         /**
-         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read.
+         * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
         /**
@@ -36469,6 +36469,189 @@ export type SaveCollectionListSuccessCollectionListProjection = {
     createdAt: string;
     updatedAt: string;
     isArchived: boolean;
+};
+
+export type SaveCommentData = {
+    body: {
+        /**
+         * What the comment is about.
+         */
+        on: {
+            /**
+             * Always work_item.
+             */
+            kind: 'work_item';
+            /**
+             * Always plan_step.
+             */
+            workItemKind: 'plan_step';
+            /**
+             * The plan step’s id from search.
+             */
+            id: string;
+        };
+        /**
+         * The comment, up to 4,000 characters.
+         */
+        text: string;
+        /**
+         * Members of this account to notify. A mention gives nobody access.
+         */
+        mentions?: Array<{
+            /**
+             * Always human.
+             */
+            kind: 'human';
+            /**
+             * The member’s user id.
+             */
+            userId: string;
+        }>;
+        /**
+         * A key of yours. Sending the same comment again stores it once.
+         */
+        clientRequestId: string;
+        /**
+         * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
+         */
+        expectedAccountId?: number | string;
+        /**
+         * Apostra accountId this call runs in, from get_status.
+         */
+        accountId?: number | string;
+    };
+    headers: {
+        /**
+         * Deprecated: send accountId in the request body instead. Retires on the announced removal date. If both are sent they must name the same account.
+         *
+         * @deprecated
+         */
+        'X-SCOPE3-CUSTOMER-ID'?: string;
+        /**
+         * Required for every write. Reuse the same key and validated body to replay the durable result for seven days. If this operation also accepts idempotencyKey in its JSON body, the values must match.
+         */
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/tools/save_comment';
+};
+
+export type SaveCommentError = SaveCommentErrors[keyof SaveCommentErrors];
+
+export type SaveCommentErrors = {
+    /**
+     * Invalid operation input
+     */
+    400: V3ToolErrorResponse;
+    /**
+     * Missing or invalid API credential
+     */
+    401: V3ToolErrorResponse;
+    /**
+     * Account credit limit exceeded
+     */
+    402: V3ToolErrorResponse;
+    /**
+     * The credential or account cannot perform this operation
+     */
+    403: V3ToolErrorResponse;
+    /**
+     * Requested resource not found
+     */
+    404: V3ToolErrorResponse;
+    /**
+     * Operation conflicts with current resource state
+     */
+    409: V3ToolErrorResponse;
+    /**
+     * Request body exceeds the accepted size
+     */
+    413: V3ToolErrorResponse;
+    /**
+     * Request body encoding or character set is unsupported
+     */
+    415: V3ToolErrorResponse;
+    /**
+     * Operation cannot process the supplied input
+     */
+    422: V3ToolErrorResponse;
+    /**
+     * Request rate limit exceeded
+     */
+    429: V3ToolErrorResponse;
+    /**
+     * Unexpected operation failure
+     */
+    500: V3ToolErrorResponse;
+    /**
+     * Recognised operation behaviour is not implemented
+     */
+    501: V3ToolErrorResponse;
+    /**
+     * The write could not be durably claimed before dispatch, so it is safe to retry with the same key
+     */
+    503: V3ToolErrorResponse;
+};
+
+export type SaveCommentResponse = SaveCommentResponses[keyof SaveCommentResponses];
+
+export type SaveCommentResponses = {
+    /**
+     * Typed operation result
+     */
+    200: {
+        data: {
+            action: 'created' | 'unchanged';
+            on: {
+                /**
+                 * Always work_item.
+                 */
+                kind: 'work_item';
+                /**
+                 * Always plan_step.
+                 */
+                workItemKind: 'plan_step';
+                /**
+                 * The plan step’s id from search.
+                 */
+                id: string;
+            };
+            missionId: string;
+            comment: {
+                id: string;
+                author: {
+                    kind: 'human';
+                    name: string | null;
+                };
+                text: string;
+                createdAt: string;
+            };
+            /**
+             * Deprecated: use missionId.
+             *
+             * @deprecated
+             */
+            projectId: string;
+        };
+        error: null;
+    };
+    /**
+     * The write is still running or needs recovery. Retry this operation with the same Idempotency-Key and body; do not mint a new key.
+     */
+    202: {
+        data: {
+            receipt: {
+                id: string;
+                operation: string;
+                state: 'claimed' | 'running' | 'uncertain';
+                stateVersion: number;
+                stateChangedAt: string;
+                pendingReason: string;
+            };
+        };
+        error: null;
+    };
 };
 
 export type SaveConnectionData = {
