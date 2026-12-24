@@ -4577,6 +4577,8 @@ SaveCatalogError: TypeAlias = "V3ToolErrorResponse"
 
 SaveCollectionListError: TypeAlias = "V3ToolErrorResponse"
 
+SaveCommentError: TypeAlias = "V3ToolErrorResponse"
+
 SaveConnectionError: TypeAlias = "V3ToolErrorResponse"
 
 SaveCoverageError: TypeAlias = "V3ToolErrorResponse"

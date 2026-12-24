@@ -754,6 +754,60 @@ class SaveCollectionListResultActionUpdated(TypedDict):
 
 SaveCollectionListResult: TypeAlias = "SaveCollectionListResultActionCreated | SaveCollectionListResultActionUpdated | SaveCollectionListResultActionArchived | SaveCollectionListResultActionRestored"
 
+class SaveCommentInputMentionsItem(TypedDict):
+    kind: Literal["human"]
+    '\n    Always human.\n    '
+    userId: str
+    '\n    The member’s user id.\n    '
+
+class SaveCommentInputOn(TypedDict):
+    kind: Literal["work_item"]
+    '\n    Always work_item.\n    '
+    workItemKind: Literal["plan_step"]
+    '\n    Always plan_step.\n    '
+    id: str
+    '\n    The plan step’s id from search.\n    '
+
+class SaveCommentInput(TypedDict):
+    on: SaveCommentInputOn
+    '\n    What the comment is about.\n    '
+    text: str
+    '\n    The comment, up to 4,000 characters.\n    '
+    mentions: NotRequired[list[SaveCommentInputMentionsItem]]
+    '\n    Members of this account to notify. A mention gives nobody access.\n    '
+    clientRequestId: NotRequired[str]
+    '\n    A key of yours. Sending the same comment again stores it once.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveCommentResultCommentAuthor(TypedDict):
+    kind: Literal["human"]
+    name: str | None
+
+class SaveCommentResultComment(TypedDict):
+    id: str
+    author: SaveCommentResultCommentAuthor
+    text: str
+    createdAt: str
+
+class SaveCommentResultOn(TypedDict):
+    kind: Literal["work_item"]
+    '\n    Always work_item.\n    '
+    workItemKind: Literal["plan_step"]
+    '\n    Always plan_step.\n    '
+    id: str
+    '\n    The plan step’s id from search.\n    '
+
+class SaveCommentResult(TypedDict):
+    action: Literal["created", "unchanged"]
+    on: SaveCommentResultOn
+    missionId: str
+    comment: SaveCommentResultComment
+    projectId: str
+    '\n    Deprecated: use missionId.\n    '
+
 class SaveConnectionInputAuthorization(TypedDict):
     mode: NotRequired[Literal["oauth", "bearer"]]
     '\n    Authorization mode.\n    '

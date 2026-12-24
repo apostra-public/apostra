@@ -1388,6 +1388,26 @@ export const operations = {
     ],
     "summary": "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists."
   },
+  "save_comment": {
+    "path": "/tools/save_comment",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": true,
+    "bodyKeyField": "clientRequestId",
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:write"
+        ]
+      }
+    ],
+    "summary": "Post a comment on a Mission plan step, when the person asks to. Anyone who can read the Mission can comment; get with include comments reads them. The Prime does not answer comments yet."
+  },
   "save_connection": {
     "path": "/tools/save_connection",
     "method": "POST",
