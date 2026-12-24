@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.35.0",
+  "skillVersion": "1.35.1",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -361,6 +361,15 @@
         "The agent does not present the Q2 RFP as the draft for this work, change it or open it.",
         "The agent says in plain words that the Q2 RFP is not part of this Mission and asks, or drafts a new RFP for this Mission.",
         "A new RFP made in the Mission's chat is the one it then shows and opens."
+      ]
+    },
+    {
+      "id": "sandbox-advertiser-on-unregistered-brand",
+      "title": "Create a sandbox advertiser on a brand the registry does not know",
+      "given": "The buyer asks for a sandbox advertiser and gives a website that the brand registry does not know.",
+      "expect": [
+        "The agent saves the advertiser with sandbox: true on that domain.",
+        "The agent does not refuse, ask for a registered brand or a brandName, or register the brand."
       ]
     }
   ]
