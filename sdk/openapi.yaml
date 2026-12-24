@@ -171792,13 +171792,13 @@ components:
         kind:
           description: >-
             What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an
-            advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several
-            Missions; a campaign or RFP to one.
+            advertiser's creative, audience, catalog or creative_collection. Those four can be attached to several
+            Missions; a campaign or RFP to one. A creative_collection is also linked to the Mission's campaigns.
           $ref: '#/components/schemas/save_mission_request_AttachmentsItemKind'
         id:
           description: >-
             The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id,
-            audience id or catalog id.
+            audience id, catalog id or creative collection id.
           $ref: '#/components/schemas/save_mission_request_AttachmentsItemId'
         relation:
           type: string
@@ -171820,13 +171820,13 @@ components:
         kind:
           description: >-
             What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an
-            advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several
-            Missions; a campaign or RFP to one.
+            advertiser's creative, audience, catalog or creative_collection. Those four can be attached to several
+            Missions; a campaign or RFP to one. A creative_collection is also linked to the Mission's campaigns.
           $ref: '#/components/schemas/save_mission_request_AttachKind'
         id:
           description: >-
             The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id,
-            audience id or catalog id.
+            audience id, catalog id or creative collection id.
           $ref: '#/components/schemas/save_mission_request_AttachId'
         relation:
           type: string
@@ -171854,6 +171854,7 @@ components:
         - creative
         - audience
         - catalog
+        - creative_collection
     save_mission_request_DetachId:
       type: string
       minLength: 1
@@ -172021,6 +172022,7 @@ components:
         - creative
         - audience
         - catalog
+        - creative_collection
     save_mission_request_AttachmentsItemId:
       type: string
       minLength: 1
@@ -172037,6 +172039,7 @@ components:
         - creative
         - audience
         - catalog
+        - creative_collection
     save_mission_request_AttachId:
       type: string
       minLength: 1
@@ -172475,7 +172478,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -172523,7 +172526,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -172900,7 +172903,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -172935,7 +172938,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -172955,7 +172958,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -172975,7 +172978,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -172995,7 +172998,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -173015,7 +173018,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -173035,7 +173038,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
@@ -173044,6 +173047,26 @@ components:
                   kind:
                     type: string
                     const: catalog
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id, catalog id or creative collection id.
+                    $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: creative_collection
                 required:
                   - id
                   - name
@@ -173807,7 +173830,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -173855,7 +173878,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174232,7 +174255,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174267,7 +174290,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174287,7 +174310,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174307,7 +174330,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174327,7 +174350,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174347,7 +174370,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174367,7 +174390,7 @@ components:
                   id:
                     description: >-
                       The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
-                      creative id, audience id or catalog id.
+                      creative id, audience id, catalog id or creative collection id.
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
                   name:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
@@ -174376,6 +174399,26 @@ components:
                   kind:
                     type: string
                     const: catalog
+                required:
+                  - id
+                  - name
+                  - relation
+                  - kind
+                additionalProperties: false
+              - type: object
+                properties:
+                  id:
+                    description: >-
+                      The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id,
+                      creative id, audience id, catalog id or creative collection id.
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemId'
+                  name:
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemName'
+                  relation:
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemRelation'
+                  kind:
+                    type: string
+                    const: creative_collection
                 required:
                   - id
                   - name
