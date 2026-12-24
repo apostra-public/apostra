@@ -56407,6 +56407,19 @@ paths:
                                     - reason
                                   additionalProperties: false
                               - type: 'null'
+                          unavailableIncludes:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                include:
+                                  type: string
+                                reason:
+                                  type: string
+                              required:
+                                - include
+                                - reason
+                              additionalProperties: false
                         required:
                           - advertiser
                           - action
@@ -151601,7 +151614,7 @@ components:
         expressions:
           description: >-
             The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as
-            it is carries neutral alone.
+            it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
           type: object
           properties:
             neutral:
@@ -151691,7 +151704,9 @@ components:
           type: string
           maxLength: 2048
           format: uri
-          description: An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+          description: >-
+            A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back,
+            even after it has expired.
       required:
         - url
       additionalProperties: false
@@ -154956,7 +154971,7 @@ components:
         expressions:
           description: >-
             The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as
-            it is carries neutral alone.
+            it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
           type: object
           properties:
             neutral:
@@ -155046,7 +155061,9 @@ components:
           type: string
           maxLength: 2048
           format: uri
-          description: An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+          description: >-
+            A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back,
+            even after it has expired.
       required:
         - url
       additionalProperties: false

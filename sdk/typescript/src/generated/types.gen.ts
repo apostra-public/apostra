@@ -27084,7 +27084,7 @@ export type SaveAdvertiserRequestBrandAvatar = {
 
 export type SaveAdvertiserRequestBrandAvatarImage = {
     /**
-     * An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+     * A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.
      */
     url: string;
 };
@@ -27113,7 +27113,7 @@ export type SaveAdvertiserRequestBrandAvatarSettings = {
      */
     motion?: SaveAdvertiserRequestBrandAvatarMotion;
     /**
-     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone.
+     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
      */
     expressions?: {
         /**
@@ -27276,10 +27276,17 @@ export type SaveAdvertiserResponses = {
                 field: 'brandKit.tagline' | 'brandKit.voice' | 'brandKit.colors' | 'brandKit.logo';
                 reason: 'brand_json' | 'brand_owner' | 'library_logo';
             }> | null;
+            unavailableIncludes?: Array<{
+                include: string;
+                reason: string;
+            }>;
             [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeFeatures | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'updated' | Array<{
                 field: 'brandKit.tagline' | 'brandKit.voice' | 'brandKit.colors' | 'brandKit.logo';
                 reason: 'brand_json' | 'brand_owner' | 'library_logo';
-            }> | null | undefined;
+            }> | null | Array<{
+                include: string;
+                reason: string;
+            }> | undefined;
         } | {
             advertiser: SaveAdvertiserSuccessAdvertiser;
             creativeFeatures?: SaveAdvertiserSuccessCreativeFeatures;
@@ -30177,7 +30184,7 @@ export type SaveBrandRequestBrandAvatar = {
 
 export type SaveBrandRequestBrandAvatarImage = {
     /**
-     * An image in Apostra's public brand image storage, under your own account's avatar path. The save checks it.
+     * A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.
      */
     url: string;
 };
@@ -30206,7 +30213,7 @@ export type SaveBrandRequestBrandAvatarSettings = {
      */
     motion?: SaveBrandRequestBrandAvatarMotion;
     /**
-     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone.
+     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
      */
     expressions?: {
         /**
