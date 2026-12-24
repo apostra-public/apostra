@@ -1316,6 +1316,8 @@ class SaveBrandRequestAdvertiserBrandProfileStatedBrandKit(TypedDict):
     colors: NotRequired[SaveBrandRequestAdvertiserBrandProfileStatedBrandKitColors]
     voice: NotRequired[str]
     tagline: NotRequired[str]
+    fonts: NotRequired[JsonValue]
+    '\n    The brand\'s fonts in AdCP\'s own shape: a family name, or a family with its files. A file must be Apostra\'s own copy, stored for your account; a family named without a file gives no font.\n    '
 
 SaveBrandRequestAdvertiserBrandProfileStatedDisclaimersItemText: TypeAlias = str
 
