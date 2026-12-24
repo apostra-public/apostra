@@ -55,8 +55,9 @@ and needs none of this.
 Ask for the brand's website when creating an advertiser. For a live advertiser,
 if `save_advertiser` asks for `brandName`, ask for the brand name and supply it.
 Report a refusal's reason and stop; if registration is uncertain, check the
-registry before retrying. A registry entry does not prove ownership. Sandbox
-advertisers and test accounts must use a brand already in the registry.
+registry before retrying. A registry entry does not prove ownership. A sandbox
+advertiser accepts any brand domain and registers nothing. A live advertiser in
+a test account must use a brand already in the registry.
 
 Create a sandbox advertiser with `save_advertiser` and `sandbox: true`, turn on
 the Apostra synthetic seller for it, save a campaign, call `request_proposals`,

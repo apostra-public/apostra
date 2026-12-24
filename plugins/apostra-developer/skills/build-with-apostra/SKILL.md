@@ -99,7 +99,7 @@ prototyping safely.
 ## Account structure, who can enter an account, and testing
 
 Apostra has organizations, the campaign management accounts inside them, and advertisers inside
-a campaign management account. A Seller Account can test its own Storefront with a sandbox advertiser but cannot create a live Advertiser or buy live media; for live buying use the organization's campaign management account, or request one with `request_buyer_child_account`. A builder that buys for several clients usually runs one campaign management
+a campaign management account. To buy live media, or to test the organization's own Storefront with a sandbox advertiser, use a campaign management account, or request one with `request_buyer_child_account`. A builder that buys for several clients usually runs one campaign management
 account with an advertiser for each client. The organization holds people and
 billing and is not a place to work. An organization member with neither
 a direct permission on a campaign management account nor ADMIN on the organization cannot enter

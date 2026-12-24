@@ -65,17 +65,17 @@ This route installs the instructions only. Connect the agent's MCP client to
 
 | Package | Purpose | Current canonical skills |
 |---|---|---|
-| `apostra-developer` | Plan, run, automate, and report on advertising across sellers, or build those jobs into an application. | `build-with-apostra@1.2.2` |
+| `apostra-developer` | Plan, run, automate, and report on advertising across sellers, or build those jobs into an application. | `build-with-apostra@1.2.3` |
 | `amc-listing` | Build and maintain an Agentic Media Company listing in Interchange. | MCP access; workflow skill forthcoming |
 | `amc-merchandising` | Merchandise an Agentic Media Company's inventory and products in Interchange. | MCP access; workflow skill forthcoming |
 | `amc-distribution` | Prepare and distribute an Agentic Media Company through supported agent channels. | `publish-an-openai-app@1.0.1` |
 | `amc-campaign-management` | Operate seller-side campaigns and delivery in Interchange. | MCP access; workflow skill forthcoming |
 | `buyer-account-setup` | Prepare an Interchange buyer account for campaign execution. | `get-account-ready-to-buy@1.8.2` |
-| `buyer-campaign-management` | Discover sellers, create campaigns, request proposals, and manage delivery. | `buy-from-seller@1.3.1`, `set-up-a-campaign@1.35.0`, `set-up-an-event-source@1.1.1`, `manage-a-campaign@1.7.0` |
+| `buyer-campaign-management` | Discover sellers, create campaigns, request proposals, and manage delivery. | `buy-from-seller@1.3.1`, `set-up-a-campaign@1.35.1`, `set-up-an-event-source@1.1.1`, `manage-a-campaign@1.7.0` |
 | `buyer-creative-management` | Prepare and inspect buyer creative inputs for campaign execution. | `inspect-tag-sheet@1.0.4`, `generate-campaign-creatives@1.20.8` |
 | `buyer-reporting` | Inspect buyer campaign delivery and reporting in Interchange. | `set-up-an-event-source@1.1.1` |
 | `sales-agent-testing` | Test a first-party or third-party AdCP sales agent with governed buyer workflows. | `test-sales-agent@1.6.3` |
-| `amc-self-serve-buyer` | Bundle buyer workflows for an Agentic Media Company's own self-serve plugin. | `get-account-ready-to-buy@1.8.2`, `buy-from-seller@1.3.1`, `set-up-a-campaign@1.35.0`, `set-up-an-event-source@1.1.1`, `manage-a-campaign@1.7.0`, `inspect-tag-sheet@1.0.4`, `generate-campaign-creatives@1.20.8` |
+| `amc-self-serve-buyer` | Bundle buyer workflows for an Agentic Media Company's own self-serve plugin. | `get-account-ready-to-buy@1.8.2`, `buy-from-seller@1.3.1`, `set-up-a-campaign@1.35.1`, `set-up-an-event-source@1.1.1`, `manage-a-campaign@1.7.0`, `inspect-tag-sheet@1.0.4`, `generate-campaign-creatives@1.20.8` |
 
 `amc-self-serve-buyer` is the aggregate buyer package an Agentic Media
 Company can bundle into its own self-serve plugin. `sales-agent-testing`
