@@ -26064,7 +26064,7 @@ export type SaveAdvertiserData = {
          */
         sendCreativesToConnectedSellers?: boolean;
         /**
-         * The advertiser's stated brand profile, sent back whole as the read returns it. Its brand kit, voice rules, banned terms, disclaimers, rejected values and pages save to your organization's brand record for the advertiser's brand, shared by its advertisers on that brand; logos, key images, asset rules, industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values.
+         * The advertiser's stated brand profile, sent back whole as the read returns it. If the brand publishes a value in its brand.json, yours won't show: tell the person, and ask before saving it. Its brand kit, voice rules, banned terms, disclaimers, rejected values and pages save to your organization's brand record for the advertiser's brand, shared by its advertisers on that brand; logos, key images, asset rules, industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values.
          */
         brandProfile?: {
             /**
@@ -27252,7 +27252,17 @@ export type SaveAdvertiserResponses = {
             brandUnverified?: SaveAdvertiserSuccessBrandUnverified;
             receipt?: SaveAdvertiserSuccessReceipt;
             action: 'updated';
-            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeFeatures | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'updated' | undefined;
+            /**
+             * The values this save changed that don't show, because a value that comes first is in their place. Each entry has `field`, the value's path in the stated profile, and `reason`: `brand_json`, the brand publishes its own in its brand.json; `brand_owner`, another organisation owns the brand and its values come first; or `library_logo`, the advertiser uses a logo from its Library, which comes first. It is left out when every saved value shows, and is `null` when that couldn't be checked, which the answer's text also says.
+             */
+            notShown?: Array<{
+                field: 'brandKit.tagline' | 'brandKit.voice' | 'brandKit.colors' | 'brandKit.logo';
+                reason: 'brand_json' | 'brand_owner' | 'library_logo';
+            }> | null;
+            [key: string]: SaveAdvertiserSuccessValue | SaveAdvertiserSuccessAdvertiser | SaveAdvertiserSuccessCreativeFeatures | SaveAdvertiserSuccessCreativeResync | SaveAdvertiserSuccessCurrencyDefaulted | SaveAdvertiserSuccessTimezoneDefaulted | SaveAdvertiserSuccessBrandUnverified | SaveAdvertiserSuccessReceipt | 'updated' | Array<{
+                field: 'brandKit.tagline' | 'brandKit.voice' | 'brandKit.colors' | 'brandKit.logo';
+                reason: 'brand_json' | 'brand_owner' | 'library_logo';
+            }> | null | undefined;
         } | {
             advertiser: SaveAdvertiserSuccessAdvertiser;
             creativeFeatures?: SaveAdvertiserSuccessCreativeFeatures;
@@ -29651,7 +29661,7 @@ export type SaveBrandData = {
             advertiserId?: string;
         };
         /**
-         * Send alone. Save your organization's brand record for this brand; the brand's published values win. Anyone who can edit an advertiser on the brand may save it, except with a service token. Your own domain's record is saved from your organization's own account, and only while no other organization has proved that domain. Values you state for a domain your organization has proved apply to every other organization's advertisers on that brand, except operators your brand.json names, which keep their own record. Every organization with such an advertiser can read them. Every other record is private to your organization.
+         * Send alone. Save your organization's brand record for this brand. If the brand publishes a value in its brand.json, yours won't show: tell the person, and ask before saving it. Anyone who can edit an advertiser on the brand may save it, except with a service token. Your own domain's record is saved from your organization's own account, and only while no other organization has proved that domain. Values you state for a domain your organization has proved apply to every other organization's advertisers on that brand, except operators your brand.json names, which keep their own record. Every organization with such an advertiser can read them. Every other record is private to your organization.
          */
         profile?: {
             /**
@@ -30285,6 +30295,13 @@ export type SaveBrandResponses = {
                 } | null;
                 allowedActions: Array<'off' | 'preview' | 'live'>;
             };
+            /**
+             * The values this save changed that don't show, because a value that comes first is in their place. Each entry has `field`, the value's path in the stated profile, and `reason`: `brand_json`, the brand publishes its own in its brand.json; `brand_owner`, another organisation owns the brand and its values come first; or `library_logo`, the advertiser uses a logo from its Library, which comes first. It is left out when every saved value shows, and is `null` when that couldn't be checked, which the answer's text also says.
+             */
+            notShown?: Array<{
+                field: 'brandKit.tagline' | 'brandKit.voice' | 'brandKit.colors' | 'brandKit.logo';
+                reason: 'brand_json' | 'brand_owner' | 'library_logo';
+            }> | null;
             nextStep: string;
         };
         error: null;

@@ -6365,7 +6365,7 @@ class SaveAdvertiserInput(TypedDict):
     sendCreativesToConnectedSellers: NotRequired[bool]
     '\n    Sync the library to connected sellers that take creatives without a buy; false withdraws.\n    '
     brandProfile: NotRequired[SaveAdvertiserInputBrandProfile]
-    '\n    The advertiser\'s stated brand profile, sent back whole as the read returns it. Its brand kit, voice rules, banned terms, disclaimers, rejected values and pages save to your organization\'s brand record for the advertiser\'s brand, shared by its advertisers on that brand; logos, key images, asset rules, industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values.\n    '
+    '\n    The advertiser\'s stated brand profile, sent back whole as the read returns it. If the brand publishes a value in its brand.json, yours won\'t show: tell the person, and ask before saving it. Its brand kit, voice rules, banned terms, disclaimers, rejected values and pages save to your organization\'s brand record for the advertiser\'s brand, shared by its advertisers on that brand; logos, key images, asset rules, industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values.\n    '
     creativeFeatures: NotRequired[list[SaveAdvertiserInputCreativeFeaturesItem]]
     '\n    The advertiser\'s own groupings of its ads, each an AdCP creative feature: a closed question asked of every picture, a yes or no or a short list of answers; description is the question and what each answer means. Replaces the whole list; at most 8 being checked or ready. Each is checked automatically before its results show. Save in its own call with advertiserId. Needs creative tagging.\n    '
     resolveBrand: NotRequired[str]
@@ -6437,6 +6437,10 @@ class SaveAdvertiserResultActionPreviewImpactSellersWillSeeNewAccount(TypedDict)
     complete: bool
     '\n    False when the advertiser has legacy direct seller connections: a seller reached only through one, with no buy sent there yet, is missing from count and sellers.\n    '
     legacyConnections: int
+
+class SaveAdvertiserResultActionUpdatedNotShownItem(TypedDict):
+    field: Literal["brandKit.tagline", "brandKit.voice", "brandKit.colors", "brandKit.logo"]
+    reason: Literal["brand_json", "brand_owner", "library_logo"]
 
 class SaveAdvertiserSuccessAccount(TypedDict):
     linkId: str | float
@@ -6692,6 +6696,8 @@ class SaveAdvertiserResultActionUpdated(TypedDict):
     brandUnverified: NotRequired[SaveAdvertiserSuccessBrandUnverified]
     receipt: NotRequired[SaveAdvertiserSuccessReceipt]
     action: Literal["updated"]
+    notShown: NotRequired[list[SaveAdvertiserResultActionUpdatedNotShownItem] | None]
+    '\n    The values this save changed that don\'t show, because a value that comes first is in their place. Each entry has `field`, the value\'s path in the stated profile, and `reason`: `brand_json`, the brand publishes its own in its brand.json; `brand_owner`, another organisation owns the brand and its values come first; or `library_logo`, the advertiser uses a logo from its Library, which comes first. It is left out when every saved value shows, and is `null` when that couldn\'t be checked, which the answer\'s text also says.\n    '
 
 SaveAdvertiserResult: TypeAlias = "SaveAdvertiserResultActionPreview | SaveAdvertiserResultActionCreated | SaveAdvertiserResultActionUpdated | SaveAdvertiserResultActionUnchanged | SaveAdvertiserResultActionRestored | SaveAdvertiserResultActionBulkArchived | SaveAdvertiserResultActionBulkRestored | SaveAdvertiserResultActionNeedsInput | SaveAdvertiserResultActionArchived | SaveAdvertiserResultActionBrandResolved | SaveAdvertiserResultActionAccountAssigned | SaveAdvertiserResultActionReportingBucketUpdated | SaveAdvertiserResultActionAccountUnassigned | SaveAdvertiserSuccessAgentApprovalRequired"
 
