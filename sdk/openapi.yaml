@@ -81408,6 +81408,113 @@ paths:
                     - limits
                     - targets
                   additionalProperties: false
+                lineOptions:
+                  description: >-
+                    Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the
+                    options you are shown, so send a line's full list. Options of sellers you are not shown right now
+                    are kept after yours, count toward the caps and show again if the seller is listed again. An empty
+                    `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan
+                    revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the
+                    Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of
+                    the search that returned it. A shortlist you read back has none, so search again before you save it
+                    again.
+                  maxItems: 50
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      planLineId:
+                        type: string
+                        pattern: ^pln_[0-9a-f]{24}$
+                        description: A line of this Mission that is still in its plan, by its `planLineId`.
+                      featured:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: How many of the options, from the first, the line shows without being opened.
+                      sellersConsidered:
+                        type: integer
+                        minimum: 0
+                        maximum: 2147483647
+                        description: >-
+                          How many sellers you judged to match this line. It can't be fewer than the distinct sellers in
+                          `options`.
+                      options:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            sellerAccountId:
+                              description: The seller's Account id, as `search` returns it.
+                              $ref: '#/components/schemas/save_mission_request_LineOptionsItemOptionsItemSellerAccountId'
+                            products:
+                              minItems: 1
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  productId:
+                                    type: string
+                                    description: Qualified ID returned by discovery. Pass it unchanged.
+                                  inventorySourceId:
+                                    description: >-
+                                      Returned inventory source ID. Pass unchanged when present to keep modular products
+                                      unambiguous.
+                                    type: string
+                                    pattern: ^[1-9]\d*$
+                                  salesAgentId:
+                                    description: >-
+                                      Returned sales agent ID. Pass unchanged when present to preserve the selected
+                                      seller route.
+                                    type: string
+                                  pricingOptionId:
+                                    description: Returned Product pricing option ID. Pass unchanged when present.
+                                    type: string
+                                  productQueryId:
+                                    type: string
+                                    minLength: 1
+                                    maxLength: 128
+                                    description: >-
+                                      The `productQueryId` of the search that returned this product, the id
+                                      `save_media_buy` takes. It is checked when you save: that search must list this
+                                      product for this option's seller. A read returns no search id, so search again
+                                      before you save a shortlist you read back.
+                                required:
+                                  - productId
+                                  - productQueryId
+                                additionalProperties: false
+                              description: >-
+                                The products to pick at this seller, named as `save_media_buy` names a product, so the
+                                pick goes into a buy unchanged, with the `productQueryId` of the search that returned
+                                each one. Each pick must come from a search of this option's seller and is checked when
+                                you save. At most 10 products per option, each id at most 512 characters (a pricing
+                                option id at most 180).
+                            budget:
+                              description: >-
+                                What you would spend on this option, in the plan's currency. Omit it if you wouldn't
+                                size it yet.
+                              type: number
+                              minimum: 0
+                            fit:
+                              type: string
+                              minLength: 1
+                              maxLength: 300
+                              description: One short summary of why this option fits the line, up to 300 characters.
+                          required:
+                            - sellerAccountId
+                            - products
+                            - fit
+                          additionalProperties: false
+                        description: >-
+                          Your picks, best first; the order is kept. At most 20 options per line and 100 across the
+                          Mission, counting the options kept for sellers you are not shown right now. An empty list
+                          clears the options you are shown.
+                    required:
+                      - planLineId
+                      - featured
+                      - sellersConsidered
+                      - options
+                    additionalProperties: false
                 expectedRevision:
                   description: >-
                     Edit only, with bounds: the newest bounds revision from your last read of the Mission,
@@ -127223,6 +127330,113 @@ paths:
                     - limits
                     - targets
                   additionalProperties: false
+                lineOptions:
+                  description: >-
+                    Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the
+                    options you are shown, so send a line's full list. Options of sellers you are not shown right now
+                    are kept after yours, count toward the caps and show again if the seller is listed again. An empty
+                    `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan
+                    revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the
+                    Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of
+                    the search that returned it. A shortlist you read back has none, so search again before you save it
+                    again.
+                  maxItems: 50
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      planLineId:
+                        type: string
+                        pattern: ^pln_[0-9a-f]{24}$
+                        description: A line of this Mission that is still in its plan, by its `planLineId`.
+                      featured:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: How many of the options, from the first, the line shows without being opened.
+                      sellersConsidered:
+                        type: integer
+                        minimum: 0
+                        maximum: 2147483647
+                        description: >-
+                          How many sellers you judged to match this line. It can't be fewer than the distinct sellers in
+                          `options`.
+                      options:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            sellerAccountId:
+                              description: The seller's Account id, as `search` returns it.
+                              $ref: '#/components/schemas/save_mission_request_LineOptionsItemOptionsItemSellerAccountId'
+                            products:
+                              minItems: 1
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  productId:
+                                    type: string
+                                    description: Qualified ID returned by discovery. Pass it unchanged.
+                                  inventorySourceId:
+                                    description: >-
+                                      Returned inventory source ID. Pass unchanged when present to keep modular products
+                                      unambiguous.
+                                    type: string
+                                    pattern: ^[1-9]\d*$
+                                  salesAgentId:
+                                    description: >-
+                                      Returned sales agent ID. Pass unchanged when present to preserve the selected
+                                      seller route.
+                                    type: string
+                                  pricingOptionId:
+                                    description: Returned Product pricing option ID. Pass unchanged when present.
+                                    type: string
+                                  productQueryId:
+                                    type: string
+                                    minLength: 1
+                                    maxLength: 128
+                                    description: >-
+                                      The `productQueryId` of the search that returned this product, the id
+                                      `save_media_buy` takes. It is checked when you save: that search must list this
+                                      product for this option's seller. A read returns no search id, so search again
+                                      before you save a shortlist you read back.
+                                required:
+                                  - productId
+                                  - productQueryId
+                                additionalProperties: false
+                              description: >-
+                                The products to pick at this seller, named as `save_media_buy` names a product, so the
+                                pick goes into a buy unchanged, with the `productQueryId` of the search that returned
+                                each one. Each pick must come from a search of this option's seller and is checked when
+                                you save. At most 10 products per option, each id at most 512 characters (a pricing
+                                option id at most 180).
+                            budget:
+                              description: >-
+                                What you would spend on this option, in the plan's currency. Omit it if you wouldn't
+                                size it yet.
+                              type: number
+                              minimum: 0
+                            fit:
+                              type: string
+                              minLength: 1
+                              maxLength: 300
+                              description: One short summary of why this option fits the line, up to 300 characters.
+                          required:
+                            - sellerAccountId
+                            - products
+                            - fit
+                          additionalProperties: false
+                        description: >-
+                          Your picks, best first; the order is kept. At most 20 options per line and 100 across the
+                          Mission, counting the options kept for sellers you are not shown right now. An empty list
+                          clears the options you are shown.
+                    required:
+                      - planLineId
+                      - featured
+                      - sellersConsidered
+                      - options
+                    additionalProperties: false
                 expectedRevision:
                   description: >-
                     Edit only, with bounds: the newest bounds revision from your last read of the Mission,
@@ -171060,6 +171274,10 @@ components:
           const: product_placement
         - type: string
           const: sponsored_intelligence
+    save_mission_request_LineOptionsItemOptionsItemSellerAccountId:
+      type: string
+      minLength: 1
+      maxLength: 512
     save_mission_request_AttachmentsItemKind:
       type: string
       enum:
@@ -172150,6 +172368,108 @@ components:
                 - next
               additionalProperties: false
             - type: 'null'
+        lineOptions:
+          description: >-
+            The Prime's shortlist of off-the-shelf options per plan line; an empty list when the Mission has none.
+            Absent when it could not be read: read the Mission again.
+          type: array
+          items:
+            type: object
+            properties:
+              planLineId:
+                type: string
+                pattern: ^pln_[0-9a-f]{24}$
+              featured:
+                type: integer
+                minimum: -9007199254740991
+                maximum: 9007199254740991
+              sellersConsidered:
+                type: integer
+                minimum: -9007199254740991
+                maximum: 9007199254740991
+              options:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    sellerAccountId:
+                      type: string
+                    sellerName:
+                      description: >-
+                        Read only: the seller's display name, as seller-written untrusted text. Absent when it could not
+                        be read.
+                      type: object
+                      properties:
+                        untrusted:
+                          type: boolean
+                          const: true
+                        source:
+                          type: string
+                          const: seller
+                        text:
+                          type: string
+                      required:
+                        - untrusted
+                        - source
+                        - text
+                      additionalProperties: false
+                    products:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          productId:
+                            type: string
+                            description: Qualified ID returned by discovery. Pass it unchanged.
+                          inventorySourceId:
+                            description: >-
+                              Returned inventory source ID. Pass unchanged when present to keep modular products
+                              unambiguous.
+                            type: string
+                            pattern: ^[1-9]\d*$
+                          salesAgentId:
+                            description: >-
+                              Returned sales agent ID. Pass unchanged when present to preserve the selected seller
+                              route.
+                            type: string
+                          pricingOptionId:
+                            description: Returned Product pricing option ID. Pass unchanged when present.
+                            type: string
+                        required:
+                          - productId
+                        additionalProperties: false
+                    budget:
+                      type:
+                        - number
+                        - 'null'
+                    fit:
+                      type: object
+                      properties:
+                        untrusted:
+                          type: boolean
+                          const: true
+                        source:
+                          type: string
+                          const: apostra
+                        text:
+                          type: string
+                      required:
+                        - untrusted
+                        - source
+                        - text
+                      additionalProperties: false
+                  required:
+                    - sellerAccountId
+                    - products
+                    - budget
+                    - fit
+                  additionalProperties: false
+            required:
+              - planLineId
+              - featured
+              - sellersConsidered
+              - options
+            additionalProperties: false
         estimate:
           anyOf:
             - $ref: '#/components/schemas/save_mission_success_MissionEstimate'
@@ -173371,6 +173691,108 @@ components:
                 - next
               additionalProperties: false
             - type: 'null'
+        lineOptions:
+          description: >-
+            The Prime's shortlist of off-the-shelf options per plan line; an empty list when the Mission has none.
+            Absent when it could not be read: read the Mission again.
+          type: array
+          items:
+            type: object
+            properties:
+              planLineId:
+                type: string
+                pattern: ^pln_[0-9a-f]{24}$
+              featured:
+                type: integer
+                minimum: -9007199254740991
+                maximum: 9007199254740991
+              sellersConsidered:
+                type: integer
+                minimum: -9007199254740991
+                maximum: 9007199254740991
+              options:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    sellerAccountId:
+                      type: string
+                    sellerName:
+                      description: >-
+                        Read only: the seller's display name, as seller-written untrusted text. Absent when it could not
+                        be read.
+                      type: object
+                      properties:
+                        untrusted:
+                          type: boolean
+                          const: true
+                        source:
+                          type: string
+                          const: seller
+                        text:
+                          type: string
+                      required:
+                        - untrusted
+                        - source
+                        - text
+                      additionalProperties: false
+                    products:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          productId:
+                            type: string
+                            description: Qualified ID returned by discovery. Pass it unchanged.
+                          inventorySourceId:
+                            description: >-
+                              Returned inventory source ID. Pass unchanged when present to keep modular products
+                              unambiguous.
+                            type: string
+                            pattern: ^[1-9]\d*$
+                          salesAgentId:
+                            description: >-
+                              Returned sales agent ID. Pass unchanged when present to preserve the selected seller
+                              route.
+                            type: string
+                          pricingOptionId:
+                            description: Returned Product pricing option ID. Pass unchanged when present.
+                            type: string
+                        required:
+                          - productId
+                        additionalProperties: false
+                    budget:
+                      type:
+                        - number
+                        - 'null'
+                    fit:
+                      type: object
+                      properties:
+                        untrusted:
+                          type: boolean
+                          const: true
+                        source:
+                          type: string
+                          const: apostra
+                        text:
+                          type: string
+                      required:
+                        - untrusted
+                        - source
+                        - text
+                      additionalProperties: false
+                  required:
+                    - sellerAccountId
+                    - products
+                    - budget
+                    - fit
+                  additionalProperties: false
+            required:
+              - planLineId
+              - featured
+              - sellersConsidered
+              - options
+            additionalProperties: false
         estimate:
           anyOf:
             - $ref: '#/components/schemas/save_mission_success_MissionEstimate'

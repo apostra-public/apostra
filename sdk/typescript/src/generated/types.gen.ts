@@ -49268,6 +49268,65 @@ export type SaveMissionData = {
             custom_policies?: Array<unknown>;
         };
         /**
+         * Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line's full list. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.
+         */
+        lineOptions?: Array<{
+            /**
+             * A line of this Mission that is still in its plan, by its `planLineId`.
+             */
+            planLineId: string;
+            /**
+             * How many of the options, from the first, the line shows without being opened.
+             */
+            featured: number;
+            /**
+             * How many sellers you judged to match this line. It can't be fewer than the distinct sellers in `options`.
+             */
+            sellersConsidered: number;
+            /**
+             * Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty list clears the options you are shown.
+             */
+            options: Array<{
+                /**
+                 * The seller's Account id, as `search` returns it.
+                 */
+                sellerAccountId: SaveMissionRequestLineOptionsItemOptionsItemSellerAccountId;
+                /**
+                 * The products to pick at this seller, named as `save_media_buy` names a product, so the pick goes into a buy unchanged, with the `productQueryId` of the search that returned each one. Each pick must come from a search of this option's seller and is checked when you save. At most 10 products per option, each id at most 512 characters (a pricing option id at most 180).
+                 */
+                products: Array<{
+                    /**
+                     * Qualified ID returned by discovery. Pass it unchanged.
+                     */
+                    productId: string;
+                    /**
+                     * Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.
+                     */
+                    inventorySourceId?: string;
+                    /**
+                     * Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.
+                     */
+                    salesAgentId?: string;
+                    /**
+                     * Returned Product pricing option ID. Pass unchanged when present.
+                     */
+                    pricingOptionId?: string;
+                    /**
+                     * The `productQueryId` of the search that returned this product, the id `save_media_buy` takes. It is checked when you save: that search must list this product for this option's seller. A read returns no search id, so search again before you save a shortlist you read back.
+                     */
+                    productQueryId: string;
+                }>;
+                /**
+                 * What you would spend on this option, in the plan's currency. Omit it if you wouldn't size it yet.
+                 */
+                budget?: number;
+                /**
+                 * One short summary of why this option fits the line, up to 300 characters.
+                 */
+                fit: string;
+            }>;
+        }>;
+        /**
          * Edit only, with bounds: the newest bounds revision from your last read of the Mission, pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and retry. Omit it to save without the check.
          */
         expectedRevision?: number;
@@ -49509,6 +49568,8 @@ export type SaveMissionRequestDetachId = string;
 export type SaveMissionRequestDetachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog';
 
 export type SaveMissionRequestId = string;
+
+export type SaveMissionRequestLineOptionsItemOptionsItemSellerAccountId = string;
 
 export type SaveMissionRequestSessionId = string;
 
@@ -50057,6 +50118,49 @@ export type SaveMissionSuccessMission = {
             isOverdue: boolean;
         } | null;
     } | null;
+    /**
+     * The Prime's shortlist of off-the-shelf options per plan line; an empty list when the Mission has none. Absent when it could not be read: read the Mission again.
+     */
+    lineOptions?: Array<{
+        planLineId: string;
+        featured: number;
+        sellersConsidered: number;
+        options: Array<{
+            sellerAccountId: string;
+            /**
+             * Read only: the seller's display name, as seller-written untrusted text. Absent when it could not be read.
+             */
+            sellerName?: {
+                untrusted: true;
+                source: 'seller';
+                text: string;
+            };
+            products: Array<{
+                /**
+                 * Qualified ID returned by discovery. Pass it unchanged.
+                 */
+                productId: string;
+                /**
+                 * Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.
+                 */
+                inventorySourceId?: string;
+                /**
+                 * Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.
+                 */
+                salesAgentId?: string;
+                /**
+                 * Returned Product pricing option ID. Pass unchanged when present.
+                 */
+                pricingOptionId?: string;
+            }>;
+            budget: number | null;
+            fit: {
+                untrusted: true;
+                source: 'apostra';
+                text: string;
+            };
+        }>;
+    }>;
     estimate?: SaveMissionSuccessMissionEstimate | null;
     bounds: SaveMissionSuccessMissionBounds | null;
     pendingBounds: SaveMissionSuccessMissionPendingBounds | null;
@@ -51372,6 +51476,49 @@ export type SaveMissionSuccessObject = {
             isOverdue: boolean;
         } | null;
     } | null;
+    /**
+     * The Prime's shortlist of off-the-shelf options per plan line; an empty list when the Mission has none. Absent when it could not be read: read the Mission again.
+     */
+    lineOptions?: Array<{
+        planLineId: string;
+        featured: number;
+        sellersConsidered: number;
+        options: Array<{
+            sellerAccountId: string;
+            /**
+             * Read only: the seller's display name, as seller-written untrusted text. Absent when it could not be read.
+             */
+            sellerName?: {
+                untrusted: true;
+                source: 'seller';
+                text: string;
+            };
+            products: Array<{
+                /**
+                 * Qualified ID returned by discovery. Pass it unchanged.
+                 */
+                productId: string;
+                /**
+                 * Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.
+                 */
+                inventorySourceId?: string;
+                /**
+                 * Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.
+                 */
+                salesAgentId?: string;
+                /**
+                 * Returned Product pricing option ID. Pass unchanged when present.
+                 */
+                pricingOptionId?: string;
+            }>;
+            budget: number | null;
+            fit: {
+                untrusted: true;
+                source: 'apostra';
+                text: string;
+            };
+        }>;
+    }>;
     estimate?: SaveMissionSuccessMissionEstimate | null;
     bounds: SaveMissionSuccessObjectBounds | null;
     pendingBounds: SaveMissionSuccessObjectPendingBounds | null;
@@ -53966,6 +54113,65 @@ export type SaveProjectData = {
              */
             custom_policies?: Array<unknown>;
         };
+        /**
+         * Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line's full list. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.
+         */
+        lineOptions?: Array<{
+            /**
+             * A line of this Mission that is still in its plan, by its `planLineId`.
+             */
+            planLineId: string;
+            /**
+             * How many of the options, from the first, the line shows without being opened.
+             */
+            featured: number;
+            /**
+             * How many sellers you judged to match this line. It can't be fewer than the distinct sellers in `options`.
+             */
+            sellersConsidered: number;
+            /**
+             * Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty list clears the options you are shown.
+             */
+            options: Array<{
+                /**
+                 * The seller's Account id, as `search` returns it.
+                 */
+                sellerAccountId: SaveMissionRequestLineOptionsItemOptionsItemSellerAccountId;
+                /**
+                 * The products to pick at this seller, named as `save_media_buy` names a product, so the pick goes into a buy unchanged, with the `productQueryId` of the search that returned each one. Each pick must come from a search of this option's seller and is checked when you save. At most 10 products per option, each id at most 512 characters (a pricing option id at most 180).
+                 */
+                products: Array<{
+                    /**
+                     * Qualified ID returned by discovery. Pass it unchanged.
+                     */
+                    productId: string;
+                    /**
+                     * Returned inventory source ID. Pass unchanged when present to keep modular products unambiguous.
+                     */
+                    inventorySourceId?: string;
+                    /**
+                     * Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.
+                     */
+                    salesAgentId?: string;
+                    /**
+                     * Returned Product pricing option ID. Pass unchanged when present.
+                     */
+                    pricingOptionId?: string;
+                    /**
+                     * The `productQueryId` of the search that returned this product, the id `save_media_buy` takes. It is checked when you save: that search must list this product for this option's seller. A read returns no search id, so search again before you save a shortlist you read back.
+                     */
+                    productQueryId: string;
+                }>;
+                /**
+                 * What you would spend on this option, in the plan's currency. Omit it if you wouldn't size it yet.
+                 */
+                budget?: number;
+                /**
+                 * One short summary of why this option fits the line, up to 300 characters.
+                 */
+                fit: string;
+            }>;
+        }>;
         /**
          * Edit only, with bounds: the newest bounds revision from your last read of the Mission, pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and retry. Omit it to save without the check.
          */
