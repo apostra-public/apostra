@@ -88696,7 +88696,9 @@ paths:
                               - large
                           - type: 'null'
                       assignedTo:
-                        description: A Mission person's user id; null clears the assignment.
+                        description: >-
+                          A Mission person's user id; null clears the assignment. On an Apostra internal function
+                          account, refused when somebody else already holds the step: clear it first, then claim it.
                         anyOf:
                           - type: string
                             pattern: ^\d+$

@@ -59544,7 +59544,7 @@ export type SaveWorkItemData = {
              */
             size?: 'micro' | 'small' | 'medium' | 'large' | null;
             /**
-             * A Mission person's user id; null clears the assignment.
+             * A Mission person's user id; null clears the assignment. On an Apostra internal function account, refused when somebody else already holds the step: clear it first, then claim it.
              */
             assignedTo?: string | null;
             /**
