@@ -55269,9 +55269,9 @@ paths:
                           autonomyPaused:
                             description: 'With autonomyPaused: whether the account stop is on after this call.'
                             $ref: '#/components/schemas/save_account_success_AutonomyPaused'
-                          projectsPaused:
+                          missionsPaused:
                             description: 'With autonomyPaused: true, how many active or draft Missions this call paused.'
-                            $ref: '#/components/schemas/save_account_success_ProjectsPaused'
+                            $ref: '#/components/schemas/save_account_success_MissionsPaused'
                         required:
                           - action
                           - accessChanged
@@ -55294,9 +55294,9 @@ paths:
                           autonomyPaused:
                             description: 'With autonomyPaused: whether the account stop is on after this call.'
                             $ref: '#/components/schemas/save_account_success_AutonomyPaused'
-                          projectsPaused:
+                          missionsPaused:
                             description: 'With autonomyPaused: true, how many active or draft Missions this call paused.'
-                            $ref: '#/components/schemas/save_account_success_ProjectsPaused'
+                            $ref: '#/components/schemas/save_account_success_MissionsPaused'
                         required:
                           - action
                           - accessChanged
@@ -55359,7 +55359,7 @@ paths:
                               - type: 'null'
                           consumesPaidWorkspace:
                             type: boolean
-                          projectsPaused:
+                          missionsPaused:
                             description: 'A stop preview: how many active or draft Missions it would pause.'
                             type: integer
                             minimum: 0
@@ -149474,7 +149474,7 @@ components:
       additionalProperties: false
     save_account_success_AutonomyPaused:
       type: boolean
-    save_account_success_ProjectsPaused:
+    save_account_success_MissionsPaused:
       type: integer
       minimum: 0
       maximum: 9007199254740991

@@ -25358,7 +25358,13 @@ export type SaveAccountResponses = {
             /**
              * With autonomyPaused: true, how many active or draft Missions this call paused.
              */
-            projectsPaused?: SaveAccountSuccessProjectsPaused;
+            missionsPaused?: SaveAccountSuccessMissionsPaused;
+            /**
+             * Deprecated: use missionsPaused.
+             *
+             * @deprecated
+             */
+            projectsPaused?: SaveAccountSuccessMissionsPaused;
         } | {
             action: 'unchanged';
             accessChanged: false;
@@ -25371,7 +25377,13 @@ export type SaveAccountResponses = {
             /**
              * With autonomyPaused: true, how many active or draft Missions this call paused.
              */
-            projectsPaused?: SaveAccountSuccessProjectsPaused;
+            missionsPaused?: SaveAccountSuccessMissionsPaused;
+            /**
+             * Deprecated: use missionsPaused.
+             *
+             * @deprecated
+             */
+            projectsPaused?: SaveAccountSuccessMissionsPaused;
         } | {
             action: 'preview';
             change: 'create' | 'rename' | 'archive' | 'restore' | 'disable_spend_approval' | 'enable_spend_approval' | 'stop_autonomy' | 'clear_autonomy_stop' | 'set_pacing_bands' | 'clear_pacing_bands' | 'set_media_partner_limit' | 'clear_media_partner_limit';
@@ -25392,7 +25404,7 @@ export type SaveAccountResponses = {
             /**
              * A stop preview: how many active or draft Missions it would pause.
              */
-            projectsPaused?: number;
+            missionsPaused?: number;
             blockerReason?: string | null;
             campaignBlockers?: number;
             mediaBuyBlockers?: number;
@@ -25423,6 +25435,12 @@ export type SaveAccountResponses = {
                 }>;
                 truncated: boolean;
             };
+            /**
+             * Deprecated: use missionsPaused.
+             *
+             * @deprecated
+             */
+            projectsPaused?: number;
         } | SaveAccountSuccessAgentApprovalRequired;
         error: null;
     };
@@ -25504,7 +25522,10 @@ export type SaveAccountSuccessAgentApprovalRequired = {
 
 export type SaveAccountSuccessAutonomyPaused = boolean;
 
-export type SaveAccountSuccessProjectsPaused = number;
+export type SaveAccountSuccessMissionsPaused = number;
+
+/** @deprecated use SaveAccountSuccessMissionsPaused */
+export type SaveAccountSuccessProjectsPaused = SaveAccountSuccessMissionsPaused;
 
 export type SaveAccountSuccessSaveAccountObject = {
     id: string;
