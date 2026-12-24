@@ -1601,10 +1601,18 @@ class GetStatusResultAccounts(TypedDict):
     nextCursor: NotRequired[str]
     results: list[GetStatusResultAccountsResultsItem]
 
+class GetStatusResultAgentHostingOnDemandAndAlwaysOnLogoSourceAgentAndBrandExpressions(TypedDict):
+    neutral: NotRequired[str]
+    thinking: NotRequired[str]
+    pleased: NotRequired[str]
+    concerned: NotRequired[str]
+
 class GetStatusResultAgentValueLogoValue(TypedDict):
     url: str
     source: Literal["agent", "brand"]
-    '\n    `agent` is a logo the account uploaded for its Prime; `brand` is the account brand logo it wears until it uploads one.\n    '
+    '\n    `agent` is a logo the account uploaded for its Prime; `brand` is what the account\'s brand gives it until it uploads one: the brand\'s avatar when its neutral still has a link for this caller, otherwise the brand logo. A brand that has an avatar does not guarantee the avatar is the picture: an avatar that is only motion, or whose stills have no link yet, gives the brand logo.\n    '
+    expressions: NotRequired[GetStatusResultAgentHostingOnDemandAndAlwaysOnLogoSourceAgentAndBrandExpressions]
+    '\n    Present only when the Prime wears its brand\'s avatar: a short-lived link to each still the avatar holds, `neutral` being `url`. Private to the account\'s own screens.\n    '
 
 class GetStatusResultAgentValue(TypedDict):
     principalId: str
@@ -1618,7 +1626,7 @@ class GetStatusResultAgentValue(TypedDict):
     shortNameIsDefault: bool
     '\n    True while the short name is the default from the account name, so a screen offers no reset.\n    '
     logo: GetStatusResultAgentValueLogoValue | None
-    '\n    The Prime logo, or null when the avatar is drawn from the short name.\n    '
+    '\n    The Prime\'s picture, or null when the avatar is drawn from the short name. In order: the logo the account set for its Prime, the brand\'s avatar, the brand logo.\n    '
 
 class GetStatusResultAgentsResultsItemFindingCounts(TypedDict):
     blocking: int
