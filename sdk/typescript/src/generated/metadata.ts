@@ -1289,7 +1289,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff."
+    "summary": "Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff."
   },
   "save_buyer_operator": {
     "path": "/tools/save_buyer_operator",
