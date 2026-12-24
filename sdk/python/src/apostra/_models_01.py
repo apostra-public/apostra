@@ -278,6 +278,10 @@ class GenerateVariantsRequestGenerateVariantsCampaignGenerateInput(TypedDict):
 
 GenerateVariantsInput: TypeAlias = "GenerateVariantsRequestGenerateVariantsCampaignGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserGenerateInput | GenerateVariantsRequestGenerateVariantsAdvertiserCreativeVariantInput | GenerateVariantsRequestGenerateVariantsCampaignFeedbackInput | GenerateVariantsRequestGenerateVariantsAdvertiserFeedbackInput | GenerateVariantsRequestGenerateVariantsCampaignCopyInput | GenerateVariantsRequestGenerateVariantsAdvertiserCopyInput"
 
+class GenerateVariantsResultCollectionValue(TypedDict):
+    id: str
+    name: str
+
 class GenerateVariantsResultCompletedVariantsItemAsset(TypedDict):
     url: str
     width: NotRequired[float]

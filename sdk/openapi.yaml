@@ -1641,6 +1641,19 @@ paths:
                         type: integer
                         exclusiveMinimum: 0
                         maximum: 9007199254740991
+                      collection:
+                        anyOf:
+                          - type: object
+                            properties:
+                              id:
+                                type: string
+                              name:
+                                type: string
+                            required:
+                              - id
+                              - name
+                            additionalProperties: false
+                          - type: 'null'
                       sessionGeneration:
                         type: string
                         format: uuid
@@ -1914,6 +1927,7 @@ paths:
                       - actionId
                       - session
                       - revision
+                      - collection
                       - leaves
                     additionalProperties: false
                   error:
@@ -67602,6 +67616,20 @@ paths:
                             $ref: '#/components/schemas/save_connection_success_MutationReceipt'
                           previousOwner:
                             $ref: '#/components/schemas/save_connection_success_PreviousOwner'
+                          collectionsMoved:
+                            description: The creative collections that moved with their campaigns. Absent when none did.
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: string
+                                name:
+                                  type: string
+                              required:
+                                - id
+                                - name
+                              additionalProperties: false
                         required:
                           - action
                           - object
@@ -71323,6 +71351,14 @@ paths:
                   description: >-
                     Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or
                     Apostra-funded engine.
+                collectionId:
+                  description: >-
+                    With a draft: the advertiser's creative collection the session goes in. Left out, its first brief,
+                    generation or kept creative places it: a campaign session joins its campaign's collection and a
+                    Library session starts its own, named from the brief.
+                  type: string
+                  minLength: 1
+                  maxLength: 100
                 draft:
                   description: >-
                     Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts:
@@ -71732,6 +71768,12 @@ paths:
                   then:
                     required:
                       - draft
+                - if:
+                    required:
+                      - collectionId
+                  then:
+                    required:
+                      - draft
                 - properties:
                     draft:
                       properties:
@@ -71840,6 +71882,8 @@ paths:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionOmitted'
                           revision:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionRevision'
+                          collection:
+                            $ref: '#/components/schemas/save_creative_session_success_CreativeSessionCollection'
                           sessionGeneration:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGeneration'
                           nextGenerateVariants:
@@ -71851,6 +71895,7 @@ paths:
                         required:
                           - session
                           - revision
+                          - collection
                           - operation
                         additionalProperties: false
                       - type: object
@@ -71863,6 +71908,8 @@ paths:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionOmitted'
                           revision:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionRevision'
+                          collection:
+                            $ref: '#/components/schemas/save_creative_session_success_CreativeSessionCollection'
                           sessionGeneration:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGeneration'
                           nextGenerateVariants:
@@ -71874,6 +71921,7 @@ paths:
                         required:
                           - session
                           - revision
+                          - collection
                           - operation
                         additionalProperties: false
                       - type: object
@@ -71886,6 +71934,8 @@ paths:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionOmitted'
                           revision:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionRevision'
+                          collection:
+                            $ref: '#/components/schemas/save_creative_session_success_CreativeSessionCollection'
                           sessionGeneration:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGeneration'
                           nextGenerateVariants:
@@ -71897,6 +71947,7 @@ paths:
                         required:
                           - session
                           - revision
+                          - collection
                           - operation
                         additionalProperties: false
                       - type: object
@@ -71909,6 +71960,8 @@ paths:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionOmitted'
                           revision:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionRevision'
+                          collection:
+                            $ref: '#/components/schemas/save_creative_session_success_CreativeSessionCollection'
                           sessionGeneration:
                             $ref: '#/components/schemas/save_creative_session_success_CreativeSessionGeneration'
                           nextGenerateVariants:
@@ -71920,6 +71973,7 @@ paths:
                         required:
                           - session
                           - revision
+                          - collection
                           - operation
                         additionalProperties: false
                       - type: object
@@ -164041,6 +164095,22 @@ components:
       type: integer
       exclusiveMinimum: 0
       maximum: 9007199254740991
+    save_creative_session_success_CreativeSessionCollection:
+      anyOf:
+        - type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - name
+          additionalProperties: false
+        - type: 'null'
+      description: >-
+        The creative collection the session sits in. null until its first brief, generation or kept creative, and for an
+        older session until its next save.
     save_creative_session_success_CreativeSessionGeneration:
       type: string
       format: uuid

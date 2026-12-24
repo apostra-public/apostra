@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Literal, NotRequired, Required, TypeAlias, TypedDict, Union
 from ._models_01 import (
     DownloadV3PublicDocumentRevisionErrorError,
+    GenerateVariantsResultCollectionValue,
     GenerateVariantsResultCompletedVariantsItem,
     GenerateVariantsResultGalleryKindAdvertiser,
     GenerateVariantsResultGalleryKindCampaign,
@@ -1652,6 +1653,7 @@ class GenerateVariantsResult(TypedDict):
     sessionTruncated: NotRequired[Literal[True]]
     sessionOmitted: NotRequired[dict[str, int]]
     revision: int
+    collection: GenerateVariantsResultCollectionValue | None
     sessionGeneration: NotRequired[str]
     notes: NotRequired[list[str]]
     leaves: list[GenerateVariantsResultLeavesItem]
