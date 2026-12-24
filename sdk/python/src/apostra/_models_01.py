@@ -4340,7 +4340,7 @@ class GetInputKindAdvertiserAccess(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindAdvertiserAccessDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -4501,7 +4501,7 @@ class GetInputKindAgentRecord(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindAgentRecordDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -4624,7 +4624,7 @@ class GetInputKindAudience(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindAudienceDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -4751,7 +4751,7 @@ class GetInputKindBuyerRfp(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindBuyerRfpDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -4876,7 +4876,7 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindCatalogAndEventSourceDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -5003,7 +5003,7 @@ class GetInputKindConnection(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindConnectionDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -5130,7 +5130,7 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -5382,7 +5382,7 @@ class GetInputKindCreativeEngine(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindCreativeEngineDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -5507,7 +5507,7 @@ class GetInputKindCreativeFormat(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindCreativeFormatDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -5632,7 +5632,7 @@ class GetInputKindCreativeSession(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindCreativeSessionDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -5757,7 +5757,7 @@ class GetInputKindMaterial(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindMaterialDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -5884,7 +5884,7 @@ class GetInputKindPrimeFunction(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindPrimeFunctionDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -6009,7 +6009,7 @@ class GetInputKindProposal(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindProposalDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -6136,7 +6136,7 @@ class GetInputKindSeller(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindSellerDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -6263,7 +6263,7 @@ class GetInputKindSessionEvent(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindSessionEventDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -6388,7 +6388,7 @@ class GetInputKindSession(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindSessionDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -6515,7 +6515,7 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -6648,7 +6648,7 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: str
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -6906,7 +6906,7 @@ class GetInputKindWorkItem(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindWorkItemDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]
@@ -7033,7 +7033,7 @@ class GetInputKindWorkspaceFile(TypedDict):
     accountId: NotRequired[int]
     '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
     advertiserId: NotRequired[str]
-    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
     destination: NotRequired[GetInputKindWorkspaceFileDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     reportId: NotRequired[str]

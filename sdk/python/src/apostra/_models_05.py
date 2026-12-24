@@ -672,6 +672,88 @@ class SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeleted(TypedDict):
 
 SaveCatalogResult: TypeAlias = "SaveCatalogResultActionCreatedAndUpdatedAndUnchangedAndDeleted | SaveCatalogResultActionApprovalRequired"
 
+class SaveCollectionListRequestFiltersContentRatingsInclude(TypedDict):
+    system: Literal["tv_parental", "mpaa", "podcast", "esrb", "bbfc", "fsk", "acb", "chvrs", "csa", "pegi", "custom"]
+    '\n    AdCP content rating system.\n    '
+    rating: str
+    '\n    Rating in that system.\n    '
+
+class SaveCollectionListRequestFiltersContentRatingsIncludeItem(TypedDict):
+    system: Literal["tv_parental", "mpaa", "podcast", "esrb", "bbfc", "fsk", "acb", "chvrs", "csa", "pegi", "custom"]
+    '\n    AdCP content rating system.\n    '
+    rating: str
+    '\n    Rating in that system.\n    '
+
+class SaveCollectionListInputFilters(TypedDict):
+    content_ratings_include: NotRequired[list[SaveCollectionListRequestFiltersContentRatingsIncludeItem]]
+    '\n    Content ratings to match.\n    '
+    genres_include: NotRequired[list[str]]
+    '\n    Genres to match.\n    '
+    genre_taxonomy: NotRequired[Literal["iab_content_3.0", "iab_content_2.2", "gracenote", "eidr", "apple_genres", "google_genres", "roku", "amazon_genres", "custom"]]
+    '\n    AdCP taxonomy the genres come from.\n    '
+
+class SaveCollectionListInput(TypedDict):
+    advertiserId: str
+    '\n    Advertiser that owns this collection list.\n    '
+    collectionListId: NotRequired[str]
+    '\n    Existing list ID from search/get. Omit to create.\n    '
+    name: NotRequired[str]
+    '\n    List name. Required when creating.\n    '
+    description: NotRequired[str]
+    '\n    Note about the list.\n    '
+    purpose: NotRequired[Literal["include", "exclude"]]
+    '\n    include or exclude. Required when creating and immutable afterwards.\n    '
+    filters: NotRequired[SaveCollectionListInputFilters]
+    '\n    AdCP collection-list filters: genres_include and/or content_ratings_include name the content; purpose says whether to include or exclude it. Required when creating; on update this replaces them.\n    '
+    appliesToAllCampaigns: NotRequired[bool]
+    '\n    Required on create. false saves the list for campaign use. true is refused until a seller applies collection lists. Immutable.\n    '
+    isArchived: NotRequired[bool]
+    '\n    true archives an existing list; false restores it.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveCollectionListResultActionArchived(TypedDict):
+    action: Literal["archived"]
+    collectionListId: str
+
+class SaveCollectionListSuccessCollectionListProjectionFiltersGenreTaxonomyIabContent30AndIabContent22AndGracenoteAndEidrAndAppleGenresAndGoogleGenresAndRokuAndAmazonGenresAndCustomContentRatingsIncludeItem(TypedDict):
+    system: Literal["tv_parental", "mpaa", "podcast", "esrb", "bbfc", "fsk", "acb", "chvrs", "csa", "pegi", "custom"]
+    rating: str
+
+class SaveCollectionListSuccessCollectionListProjectionFiltersValue(TypedDict):
+    content_ratings_include: NotRequired[list[SaveCollectionListSuccessCollectionListProjectionFiltersGenreTaxonomyIabContent30AndIabContent22AndGracenoteAndEidrAndAppleGenresAndGoogleGenresAndRokuAndAmazonGenresAndCustomContentRatingsIncludeItem]]
+    genres_include: NotRequired[list[str]]
+    genre_taxonomy: NotRequired[Literal["iab_content_3.0", "iab_content_2.2", "gracenote", "eidr", "apple_genres", "google_genres", "roku", "amazon_genres", "custom"]]
+
+class SaveCollectionListSuccessCollectionListProjection(TypedDict):
+    id: str
+    advertiserId: str
+    name: str
+    description: NotRequired[str]
+    purpose: Literal["include", "exclude"]
+    filters: SaveCollectionListSuccessCollectionListProjectionFiltersValue | None
+    appliesToAllCampaigns: bool
+    createdAt: str
+    updatedAt: str
+    isArchived: bool
+
+class SaveCollectionListResultActionCreated(TypedDict):
+    action: Literal["created"]
+    object: SaveCollectionListSuccessCollectionListProjection
+    replacedCollectionListIds: list[str]
+
+class SaveCollectionListResultActionRestored(TypedDict):
+    action: Literal["restored"]
+    object: SaveCollectionListSuccessCollectionListProjection
+
+class SaveCollectionListResultActionUpdated(TypedDict):
+    action: Literal["updated"]
+    object: SaveCollectionListSuccessCollectionListProjection
+
+SaveCollectionListResult: TypeAlias = "SaveCollectionListResultActionCreated | SaveCollectionListResultActionUpdated | SaveCollectionListResultActionArchived | SaveCollectionListResultActionRestored"
+
 class SaveConnectionInputAuthorization(TypedDict):
     mode: NotRequired[Literal["oauth", "bearer"]]
     '\n    Authorization mode.\n    '

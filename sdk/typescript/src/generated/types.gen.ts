@@ -1161,7 +1161,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -1521,7 +1521,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -1852,7 +1852,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -2179,7 +2179,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId: string;
         /**
@@ -2507,7 +2507,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId: string;
         /**
@@ -2839,7 +2839,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId: string;
         /**
@@ -3170,7 +3170,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId: string;
         /**
@@ -3823,7 +3823,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId: string;
         /**
@@ -4151,7 +4151,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -4479,7 +4479,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -5135,7 +5135,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId: string;
         /**
@@ -5463,7 +5463,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -5794,7 +5794,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -6125,7 +6125,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -6456,7 +6456,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -6787,7 +6787,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -7118,7 +7118,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -7446,7 +7446,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -7774,7 +7774,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -8102,7 +8102,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -8433,7 +8433,7 @@ export type GetData = {
          */
         accountId?: number;
         /**
-         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
+         * The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.
          */
         advertiserId?: string;
         /**
@@ -13316,7 +13316,7 @@ export type GetResponses = {
             [key: string]: unknown;
         } | {
             outcome: 'object';
-            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'mission' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'session_event' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
+            kind: 'account' | 'member' | 'agent' | 'buyer_agent' | 'mission' | 'skill' | 'inventory_source' | 'material' | 'wholesale_product' | 'advertiser' | 'advertiser_grant' | 'brand' | 'brand_source' | 'signal' | 'work_item' | 'ask' | 'conversation' | 'session' | 'seller' | 'source_options' | 'listing' | 'media_kit' | 'playbook' | 'business_rules' | 'coverage' | 'distribution' | 'connection' | 'creative_engine' | 'creative_session' | 'campaign' | 'catalog' | 'event_source' | 'dimension' | 'buyer_rfp' | 'agent_record' | 'session_event' | 'workspace_file' | 'prime_function' | 'integration' | 'property_list' | 'collection_list' | 'creative' | 'creative_format' | 'creative_asset' | 'creative_collection' | 'media_buy' | 'proposal' | 'audience' | 'rfp' | 'rfp_turn' | 'intelligence_run' | 'library_request' | 'decision' | 'approval' | 'account_relationship' | 'advertiser_access' | 'notification_config';
             object: {
                 /**
                  * The seller’s AdCP insertion order, as returned at finalize; absent until one is returned.
@@ -36236,6 +36236,231 @@ export type SaveCatalogSuccessCatalogRefreshProblem = {
      * Missing column names; columns_missing only.
      */
     columns?: Array<string>;
+};
+
+export type SaveCollectionListData = {
+    body: unknown & {
+        /**
+         * Advertiser that owns this collection list.
+         */
+        advertiserId: string;
+        /**
+         * Existing list ID from search/get. Omit to create.
+         */
+        collectionListId?: string;
+        /**
+         * List name. Required when creating.
+         */
+        name?: string;
+        /**
+         * Note about the list.
+         */
+        description?: string;
+        /**
+         * include or exclude. Required when creating and immutable afterwards.
+         */
+        purpose?: 'include' | 'exclude';
+        /**
+         * AdCP collection-list filters: genres_include and/or content_ratings_include name the content; purpose says whether to include or exclude it. Required when creating; on update this replaces them.
+         */
+        filters?: {
+            /**
+             * Content ratings to match.
+             */
+            content_ratings_include?: [
+                SaveCollectionListRequestFiltersContentRatingsInclude,
+                SaveCollectionListRequestFiltersContentRatingsIncludeItem
+            ];
+            /**
+             * Genres to match.
+             */
+            genres_include?: Array<string>;
+            /**
+             * AdCP taxonomy the genres come from.
+             */
+            genre_taxonomy?: 'iab_content_3.0' | 'iab_content_2.2' | 'gracenote' | 'eidr' | 'apple_genres' | 'google_genres' | 'roku' | 'amazon_genres' | 'custom';
+        };
+        /**
+         * Required on create. false saves the list for campaign use. true is refused until a seller applies collection lists. Immutable.
+         */
+        appliesToAllCampaigns?: boolean;
+        /**
+         * true archives an existing list; false restores it.
+         */
+        isArchived?: boolean;
+        /**
+         * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
+         */
+        expectedAccountId?: number | string;
+        /**
+         * Apostra accountId this call runs in, from get_status.
+         */
+        accountId?: number | string;
+    };
+    headers: {
+        /**
+         * Deprecated: send accountId in the request body instead. Retires on the announced removal date. If both are sent they must name the same account.
+         *
+         * @deprecated
+         */
+        'X-SCOPE3-CUSTOMER-ID'?: string;
+        /**
+         * Required for every write. Reuse the same key and validated body to replay the durable result for seven days. If this operation also accepts idempotencyKey in its JSON body, the values must match.
+         */
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/tools/save_collection_list';
+};
+
+export type SaveCollectionListError = SaveCollectionListErrors[keyof SaveCollectionListErrors];
+
+export type SaveCollectionListErrors = {
+    /**
+     * Invalid operation input
+     */
+    400: V3ToolErrorResponse;
+    /**
+     * Missing or invalid API credential
+     */
+    401: V3ToolErrorResponse;
+    /**
+     * Account credit limit exceeded
+     */
+    402: V3ToolErrorResponse;
+    /**
+     * The credential or account cannot perform this operation
+     */
+    403: V3ToolErrorResponse;
+    /**
+     * Requested resource not found
+     */
+    404: V3ToolErrorResponse;
+    /**
+     * Operation conflicts with current resource state
+     */
+    409: V3ToolErrorResponse;
+    /**
+     * Request body exceeds the accepted size
+     */
+    413: V3ToolErrorResponse;
+    /**
+     * Request body encoding or character set is unsupported
+     */
+    415: V3ToolErrorResponse;
+    /**
+     * Operation cannot process the supplied input
+     */
+    422: V3ToolErrorResponse;
+    /**
+     * Request rate limit exceeded
+     */
+    429: V3ToolErrorResponse;
+    /**
+     * Unexpected operation failure
+     */
+    500: V3ToolErrorResponse;
+    /**
+     * Recognised operation behaviour is not implemented
+     */
+    501: V3ToolErrorResponse;
+    /**
+     * The write could not be durably claimed before dispatch, so it is safe to retry with the same key
+     */
+    503: V3ToolErrorResponse;
+};
+
+export type SaveCollectionListRequestFiltersContentRatingsInclude = {
+    /**
+     * AdCP content rating system.
+     */
+    system: 'tv_parental' | 'mpaa' | 'podcast' | 'esrb' | 'bbfc' | 'fsk' | 'acb' | 'chvrs' | 'csa' | 'pegi' | 'custom';
+    /**
+     * Rating in that system.
+     */
+    rating: string;
+};
+
+export type SaveCollectionListRequestFiltersContentRatingsIncludeItem = {
+    /**
+     * AdCP content rating system.
+     */
+    system: 'tv_parental' | 'mpaa' | 'podcast' | 'esrb' | 'bbfc' | 'fsk' | 'acb' | 'chvrs' | 'csa' | 'pegi' | 'custom';
+    /**
+     * Rating in that system.
+     */
+    rating: string;
+};
+
+export type SaveCollectionListResponse = SaveCollectionListResponses[keyof SaveCollectionListResponses];
+
+export type SaveCollectionListResponses = {
+    /**
+     * Typed operation result
+     */
+    200: {
+        data: {
+            action: 'created';
+            object: SaveCollectionListSuccessCollectionListProjection;
+            replacedCollectionListIds: Array<string>;
+            collectionListId?: never;
+        } | {
+            action: 'updated';
+            object: SaveCollectionListSuccessCollectionListProjection;
+            replacedCollectionListIds?: never;
+            collectionListId?: never;
+        } | {
+            action: 'archived';
+            collectionListId: string;
+            object?: never;
+            replacedCollectionListIds?: never;
+        } | {
+            action: 'restored';
+            object: SaveCollectionListSuccessCollectionListProjection;
+            replacedCollectionListIds?: never;
+            collectionListId?: never;
+        };
+        error: null;
+    };
+    /**
+     * The write is still running or needs recovery. Retry this operation with the same Idempotency-Key and body; do not mint a new key.
+     */
+    202: {
+        data: {
+            receipt: {
+                id: string;
+                operation: string;
+                state: 'claimed' | 'running' | 'uncertain';
+                stateVersion: number;
+                stateChangedAt: string;
+                pendingReason: string;
+            };
+        };
+        error: null;
+    };
+};
+
+export type SaveCollectionListSuccessCollectionListProjection = {
+    id: string;
+    advertiserId: string;
+    name: string;
+    description?: string;
+    purpose: 'include' | 'exclude';
+    filters: {
+        content_ratings_include?: Array<{
+            system: 'tv_parental' | 'mpaa' | 'podcast' | 'esrb' | 'bbfc' | 'fsk' | 'acb' | 'chvrs' | 'csa' | 'pegi' | 'custom';
+            rating: string;
+            [key: string]: unknown;
+        }>;
+        genres_include?: Array<string>;
+        genre_taxonomy?: 'iab_content_3.0' | 'iab_content_2.2' | 'gracenote' | 'eidr' | 'apple_genres' | 'google_genres' | 'roku' | 'amazon_genres' | 'custom';
+        [key: string]: unknown;
+    } | null;
+    appliesToAllCampaigns: boolean;
+    createdAt: string;
+    updatedAt: string;
+    isArchived: boolean;
 };
 
 export type SaveConnectionData = {
@@ -59308,7 +59533,7 @@ export type SaveWorkspaceFileSuccessWorkspaceFileAuthor = {
 export type SearchData = {
     body: ((unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -59493,7 +59718,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -59548,6 +59773,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -59697,7 +59926,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -60036,7 +60265,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -60221,7 +60450,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -60276,6 +60505,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -60425,7 +60658,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -60764,7 +60997,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -60826,7 +61059,7 @@ export type SearchData = {
          */
         filter?: {
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
         };
@@ -60849,7 +61082,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -61034,7 +61267,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -61089,6 +61322,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -61238,7 +61475,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -61577,7 +61814,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -61814,6 +62051,10 @@ export type SearchData = {
              */
             propertyListPurpose?: 'include' | 'exclude';
             /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
+            /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
             phase?: Array<'draft' | 'active' | 'completed' | 'canceled' | 'pendingApproval' | 'inputRequired' | 'failed' | 'rejected'>;
@@ -61962,7 +62203,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -62298,7 +62539,7 @@ export type SearchData = {
         groupBy?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -62483,7 +62724,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -62539,6 +62780,10 @@ export type SearchData = {
              */
             propertyListPurpose?: 'include' | 'exclude';
             /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
+            /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
             phase?: Array<'draft' | 'active' | 'completed' | 'canceled' | 'pendingApproval' | 'inputRequired' | 'failed' | 'rejected'>;
@@ -62683,7 +62928,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -63022,7 +63267,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -63258,6 +63503,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -63407,7 +63656,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -63746,7 +63995,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -63931,7 +64180,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -63986,6 +64235,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -64131,7 +64384,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -64600,7 +64853,7 @@ export type SearchData = {
          */
         filter: {
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -64630,7 +64883,7 @@ export type SearchData = {
         sourceId?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -64815,7 +65068,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -64870,6 +65123,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -65019,7 +65276,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -65358,7 +65615,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -65455,7 +65712,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -65532,7 +65789,7 @@ export type SearchData = {
         filter?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -65717,7 +65974,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -65772,6 +66029,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -65921,7 +66182,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -66260,7 +66521,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -66349,7 +66610,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -66534,7 +66795,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId: string;
             /**
@@ -66589,6 +66850,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -66738,7 +67003,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -67077,7 +67342,7 @@ export type SearchData = {
         accountId?: number | string;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query: string;
         /**
@@ -67261,7 +67526,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -67316,6 +67581,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -67465,7 +67734,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -67805,7 +68074,7 @@ export type SearchData = {
         kind?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -67989,7 +68258,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -68044,6 +68313,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -68193,7 +68466,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -68533,7 +68806,7 @@ export type SearchData = {
         kind?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -68717,7 +68990,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -68772,6 +69045,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -68921,7 +69198,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -69261,7 +69538,7 @@ export type SearchData = {
         kind?: never;
     }) | (unknown & {
         /**
-         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, rfp_turn and creative_session take no query.
+         * Text to match, or a question for the docs. Omit it only to list a kind or to read an agreement by document and revision. kind conversation allows up to 200 characters; kind buyer_rfp keeps the RFPs of the advertiser whose name contains the text, ignoring case, up to 200; buyer wholesale_product keeps the products whose name or description contains the text, ignoring case, up to 200; kind rfp ranks RFPs by their latest brief, up to 512; property_list, collection_list, rfp_turn and creative_session take no query.
          */
         query?: string;
         /**
@@ -69445,7 +69722,7 @@ export type SearchData = {
              */
             campaignName?: string;
             /**
-             * The owning advertiser id. Required for event_source, catalog, property_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search of any of these kinds that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
+             * The owning advertiser id. Required for event_source, catalog, property_list, collection_list, creative_asset, creative_format, signal, buyer_rfp, and buyer wholesale_product. A buyer wholesale_product browse takes only advertiserId, sellerAccountIds, channel, countries, assetId, formatKind, query, cursor and limit; seller status and source filters are not available. creative, creative_collection, and creative_session take this or campaignId, not both. Over MCP, a buyer search that sends neither uses the only active advertiser, or names the choices. Buyer media_buy needs this or campaignId. Narrows campaign. For seller, partnerStatus is read for this advertiser, not the account.
              */
             advertiserId?: string;
             /**
@@ -69500,6 +69777,10 @@ export type SearchData = {
              * For kind property_list: only include lists or only exclude lists.
              */
             propertyListPurpose?: 'include' | 'exclude';
+            /**
+             * For kind collection_list: only include lists or only exclude lists.
+             */
+            collectionListPurpose?: 'include' | 'exclude';
             /**
              * For kinds campaign and media_buy (buyer): items in any of these phases. active includes paused and cancel-pending buys. Campaigns use only draft, active, completed, and canceled. ending appears on results but is not a filter value.
              */
@@ -69649,7 +69930,7 @@ export type SearchData = {
              */
             lifecycle?: 'active' | 'closed' | 'archived';
             /**
-             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. Default false.
+             * For kind session_event: also find archived Sessions. For kind mission: also list archived Missions. For kind work_item: also list the plan steps of archived Missions. For kind collection_list: also list archived lists. Default false.
              */
             includeArchived?: boolean;
             /**
@@ -70095,7 +70376,7 @@ export type SearchResponses = {
     200: {
         data: {
             sources: Array<'objects' | 'docs' | 'specs'>;
-            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchMissionPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | {
+            objects?: SearchSuccessV3CampaignListResponse | SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCollectionListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchMissionPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | {
                 kind: string;
                 groupBy: string;
                 total: number;
@@ -70131,7 +70412,7 @@ export type SearchResponses = {
             } | {
                 outcome: 'mixed';
                 kind: 'mixed';
-                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchMissionPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchSessionEventUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchMissionUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
+                sections: Array<SearchSuccessSearchAccountPageOutput | SearchSuccessSearchMemberPageOutput | SearchSuccessSearchAgentPageOutput | SearchSuccessSearchSkillPageOutput | SearchSuccessSearchInventorySourcePageOutput | SearchSuccessSearchMaterialPageOutput | SearchSuccessSearchCoveragePageOutput | SearchSuccessSearchWholesaleProductPageOutput | SearchSuccessSearchPlaybookVersionPageOutput | SearchSuccessSearchBusinessRulesVersionPageOutput | SearchSuccessSearchHouseDiscountPageOutput | SearchSuccessSearchConnectionPageOutput | SearchSuccessSearchAccountRelationshipPageOutput | SearchSuccessSearchSourceAccountPageOutput | SearchSuccessSearchSellerPageOutput | SearchSuccessSearchAdvertiserPageOutput | SearchSuccessSearchAdvertiserGrantPageOutput | SearchSuccessSearchBrandPageOutput | SearchSuccessSearchBrandSourcePageOutput | SearchSuccessSearchSignalPageOutput | SearchSuccessSearchAdServerTargetingPageOutput | SearchSuccessSearchInventorySourceItemPageOutput | SearchSuccessSearchAdServerAdvertiserPageOutput | SearchSuccessSearchWorkItemPageOutput | SearchSuccessSearchCampaignPageOutput | SearchSuccessSearchCatalogPageOutput | SearchSuccessSearchEventSourcePageOutput | SearchSuccessSearchPropertyListPageOutput | SearchSuccessSearchCollectionListPageOutput | SearchSuccessSearchCreativePageOutput | SearchSuccessSearchCreativeFormatPageOutput | SearchSuccessSearchCreativeAssetPageOutput | SearchSuccessSearchCreativeEnginePageOutput | SearchSuccessSearchCreativeSessionPageOutput | SearchSuccessSearchCreativeCollectionPageOutput | SearchSuccessSearchMediaBuyPageOutput | SearchSuccessSearchProposalPageOutput | SearchSuccessSearchRfpPageOutput | SearchSuccessSearchRfpTurnPageOutput | SearchSuccessSearchIntelligenceRunPageOutput | SearchSuccessSearchLibraryRequestPageOutput | SearchSuccessSearchDecisionPageOutput | SearchSuccessSearchApprovalPageOutput | SearchSuccessSearchAskPageOutput | SearchSuccessSearchNotificationPageOutput | SearchSuccessSearchReleaseUpdatePageOutput | SearchSuccessSearchConversationPageOutput | SearchSuccessSearchBuyerAgentPageOutput | SearchSuccessSearchDimensionPageOutput | SearchSuccessSearchBuyerRfpPageOutput | SearchSuccessSearchAgentRecordPageOutput | SearchSuccessSearchSessionEventPageOutput | SearchSuccessSearchWorkspaceFilePageOutput | SearchSuccessSearchPrimeFunctionPageOutput | SearchSuccessSearchIntegrationPageOutput | SearchSuccessSearchTargetingValuePageOutput | SearchSuccessSearchMissionPageOutput | SearchSuccessSearchAuditEventPageOutput | SearchSuccessSearchSessionPageOutput | SearchSuccessSearchAccountUnavailableOutput | SearchSuccessSearchMemberUnavailableOutput | SearchSuccessSearchAgentUnavailableOutput | SearchSuccessSearchSkillUnavailableOutput | SearchSuccessSearchInventorySourceUnavailableOutput | SearchSuccessSearchMaterialUnavailableOutput | SearchSuccessSearchCoverageUnavailableOutput | SearchSuccessSearchWholesaleProductUnavailableOutput | SearchSuccessSearchPlaybookVersionUnavailableOutput | SearchSuccessSearchBusinessRulesVersionUnavailableOutput | SearchSuccessSearchHouseDiscountUnavailableOutput | SearchSuccessSearchConnectionUnavailableOutput | SearchSuccessSearchAccountRelationshipUnavailableOutput | SearchSuccessSearchSourceAccountUnavailableOutput | SearchSuccessSearchSellerUnavailableOutput | SearchSuccessSearchAdvertiserUnavailableOutput | SearchSuccessSearchAdvertiserGrantUnavailableOutput | SearchSuccessSearchBrandUnavailableOutput | SearchSuccessSearchBrandSourceUnavailableOutput | SearchSuccessSearchSignalUnavailableOutput | SearchSuccessSearchAdServerTargetingUnavailableOutput | SearchSuccessSearchInventorySourceItemUnavailableOutput | SearchSuccessSearchAdServerAdvertiserUnavailableOutput | SearchSuccessSearchWorkItemUnavailableOutput | SearchSuccessSearchCampaignUnavailableOutput | SearchSuccessSearchCatalogUnavailableOutput | SearchSuccessSearchEventSourceUnavailableOutput | SearchSuccessSearchPropertyListUnavailableOutput | SearchSuccessSearchCollectionListUnavailableOutput | SearchSuccessSearchCreativeUnavailableOutput | SearchSuccessSearchCreativeFormatUnavailableOutput | SearchSuccessSearchCreativeAssetUnavailableOutput | SearchSuccessSearchCreativeEngineUnavailableOutput | SearchSuccessSearchCreativeSessionUnavailableOutput | SearchSuccessSearchCreativeCollectionUnavailableOutput | SearchSuccessSearchMediaBuyUnavailableOutput | SearchSuccessSearchProposalUnavailableOutput | SearchSuccessSearchRfpUnavailableOutput | SearchSuccessSearchRfpTurnUnavailableOutput | SearchSuccessSearchIntelligenceRunUnavailableOutput | SearchSuccessSearchLibraryRequestUnavailableOutput | SearchSuccessSearchDecisionUnavailableOutput | SearchSuccessSearchApprovalUnavailableOutput | SearchSuccessSearchAskUnavailableOutput | SearchSuccessSearchNotificationUnavailableOutput | SearchSuccessSearchReleaseUpdateUnavailableOutput | SearchSuccessSearchConversationUnavailableOutput | SearchSuccessSearchBuyerAgentUnavailableOutput | SearchSuccessSearchDimensionUnavailableOutput | SearchSuccessSearchBuyerRfpUnavailableOutput | SearchSuccessSearchAgentRecordUnavailableOutput | SearchSuccessSearchSessionEventUnavailableOutput | SearchSuccessSearchWorkspaceFileUnavailableOutput | SearchSuccessSearchPrimeFunctionUnavailableOutput | SearchSuccessSearchIntegrationUnavailableOutput | SearchSuccessSearchTargetingValueUnavailableOutput | SearchSuccessSearchMissionUnavailableOutput | SearchSuccessSearchAuditEventUnavailableOutput | SearchSuccessSearchSessionUnavailableOutput>;
                 [key: string]: unknown;
             };
             objectsUnavailable?: string;
@@ -71550,6 +71831,79 @@ export type SearchSuccessSearchCatalogPageOutputValue = unknown;
 export type SearchSuccessSearchCatalogUnavailableOutput = {
     outcome: 'unavailable_catalog';
     kind: 'catalog';
+    unavailable: string;
+    message: string;
+    [key: string]: unknown;
+};
+
+export type SearchSuccessSearchCollectionListPageOutput = {
+    total?: SearchSuccessSearchCollectionListPageOutputTotal;
+    totalLowerBound?: SearchSuccessSearchCollectionListPageOutputTotalLowerBound;
+    returned?: SearchSuccessSearchCollectionListPageOutputReturned;
+    hasMore?: SearchSuccessSearchCollectionListPageOutputHasMore;
+    truncated?: SearchSuccessSearchCollectionListPageOutputTruncated;
+    nextCursor?: SearchSuccessSearchCollectionListPageOutputNextCursor;
+    results: SearchSuccessSearchCollectionListPageOutputResults;
+    outcome: 'page_collection_list';
+    kind: 'collection_list';
+    [key: string]: SearchSuccessSearchCollectionListPageOutputValue | SearchSuccessSearchCollectionListPageOutputTotal | SearchSuccessSearchCollectionListPageOutputTotalLowerBound | SearchSuccessSearchCollectionListPageOutputReturned | SearchSuccessSearchCollectionListPageOutputHasMore | SearchSuccessSearchCollectionListPageOutputTruncated | SearchSuccessSearchCollectionListPageOutputNextCursor | SearchSuccessSearchCollectionListPageOutputResults | 'page_collection_list' | 'collection_list' | undefined;
+};
+
+export type SearchSuccessSearchCollectionListPageOutputHasMore = boolean;
+
+export type SearchSuccessSearchCollectionListPageOutputNextCursor = string;
+
+export type SearchSuccessSearchCollectionListPageOutputResults = Array<{
+    advertiserId?: string;
+    name?: string | null;
+    sandbox?: boolean;
+    /**
+     * Where the items come from: url when url is set, file when file is set.
+     */
+    sourceType?: 'inline' | 'url' | 'file' | null;
+    /**
+     * Items in the latest version against the one before it.
+     */
+    lastChangeSummary?: {
+        added: number;
+        updated: number;
+        unchanged: number;
+        removed: number;
+    } | null;
+    /**
+     * The active transform, if any.
+     */
+    transform?: {
+        name: string;
+        updatedAt: string;
+    } | null;
+    /**
+     * What stops the refresh; null if nothing does.
+     */
+    refreshProblem?: SearchSuccessCatalogRefreshProblem | null;
+    progressSummary?: SearchSuccessCampaignGoalProgressSummary;
+    creativeFit?: {
+        fits: boolean;
+        reasons: Array<string>;
+        requirements: Array<string>;
+        formatName?: string;
+    };
+    [key: string]: unknown;
+}>;
+
+export type SearchSuccessSearchCollectionListPageOutputReturned = number;
+
+export type SearchSuccessSearchCollectionListPageOutputTotal = number;
+
+export type SearchSuccessSearchCollectionListPageOutputTotalLowerBound = number;
+
+export type SearchSuccessSearchCollectionListPageOutputTruncated = boolean;
+
+export type SearchSuccessSearchCollectionListPageOutputValue = unknown;
+
+export type SearchSuccessSearchCollectionListUnavailableOutput = {
+    outcome: 'unavailable_collection_list';
+    kind: 'collection_list';
     unavailable: string;
     message: string;
     [key: string]: unknown;

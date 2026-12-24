@@ -1365,6 +1365,25 @@
     ],
     "summary": "Create or replace a catalog: type and exactly one of url, non-empty items, or file (in a connected Drive or SharePoint folder) are required. If missing, ask the buyer before calling. Saves reread a url or file. To archive, send isArchived: true with identity only; type and sources are not needed."
   },
+  "save_collection_list": {
+    "path": "/tools/save_collection_list",
+    "method": "POST",
+    "body": true,
+    "binary": false,
+    "idempotencyKey": true,
+    "parameters": [],
+    "security": [
+      {
+        "apiKeyAuth": []
+      },
+      {
+        "m2mOAuth": [
+          "interchange:write"
+        ]
+      }
+    ],
+    "summary": "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists."
+  },
   "save_connection": {
     "path": "/tools/save_connection",
     "method": "POST",

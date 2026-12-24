@@ -548,6 +548,14 @@ class Apostra(SyncTransport):
         "Create or replace a catalog: type and exactly one of url, non-empty items, or file (in a connected Drive or SharePoint folder) are required. If missing, ask the buyer before calling. Saves reread a url or file. To archive, send isArchived: true with identity only; type and sources are not needed. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveCatalogResult], self._request_with_response("save_catalog", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
+    def save_collection_list(self, input: models.SaveCollectionListInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveCollectionListResult:
+        "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists."
+        return cast("models.SaveCollectionListResult", self._request("save_collection_list", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    def save_collection_list_with_response(self, input: models.SaveCollectionListInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveCollectionListResult]:
+        "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveCollectionListResult], self._request_with_response("save_collection_list", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
     def save_connection(self, input: models.SaveConnectionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveConnectionResult:
         "Manage seller or creative-engine authorization, accounts and advertiser mappings. Seller-only: reporting, selection, billing, policy, activation. sellerAccountIds (up to 100) changes several at once; accountRequestsQueued counts requests that will send, none sent yet."
         return cast("models.SaveConnectionResult", self._request("save_connection", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
@@ -1364,6 +1372,14 @@ class AsyncApostra(AsyncTransport):
     async def save_catalog_with_response(self, input: models.SaveCatalogInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveCatalogResult]:
         "Create or replace a catalog: type and exactly one of url, non-empty items, or file (in a connected Drive or SharePoint folder) are required. If missing, ask the buyer before calling. Saves reread a url or file. To archive, send isArchived: true with identity only; type and sources are not needed. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveCatalogResult], await self._request_with_response("save_catalog", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def save_collection_list(self, input: models.SaveCollectionListInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveCollectionListResult:
+        "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists."
+        return cast("models.SaveCollectionListResult", await self._request("save_collection_list", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
+
+    async def save_collection_list_with_response(self, input: models.SaveCollectionListInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveCollectionListResult]:
+        "Create, update, archive, or restore an advertiser's content include or exclude list (genres, content ratings). Search/get read saved lists. Returns the data together with response headers and request ID."
+        return cast(ResponseDetails[models.SaveCollectionListResult], await self._request_with_response("save_collection_list", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_connection(self, input: models.SaveConnectionInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveConnectionResult:
         "Manage seller or creative-engine authorization, accounts and advertiser mappings. Seller-only: reporting, selection, billing, policy, activation. sellerAccountIds (up to 100) changes several at once; accountRequestsQueued counts requests that will send, none sent yet."
