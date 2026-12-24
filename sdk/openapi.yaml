@@ -61978,11 +61978,12 @@ paths:
     post:
       operationId: save_buyer_agent
       summary: >-
-        Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential
-        handoff.
+        Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access,
+        lifecycle state, or credential handoff.
       description: >-
-        Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential
-        handoff.
+        Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access,
+        lifecycle state, or credential handoff.
+      deprecated: true
       security:
         - apiKeyAuth: []
         - m2mOAuth:
