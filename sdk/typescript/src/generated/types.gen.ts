@@ -59552,6 +59552,10 @@ export type SaveWorkItemData = {
              */
             askId?: string | null;
             /**
+             * The creative collection the step's work happens in, from search kind creative_collection. One of the Mission's advertiser. null clears it. Not for a repeating step.
+             */
+            creativeCollectionId?: string | null;
+            /**
              * A new step: what it asks of the person. do when omitted. decide needs decision.
              */
             verb?: 'do' | 'decide' | 'review' | 'answer';

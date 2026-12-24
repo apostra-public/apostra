@@ -88713,6 +88713,15 @@ paths:
                             pattern: >-
                               ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                           - type: 'null'
+                      creativeCollectionId:
+                        description: >-
+                          The creative collection the step's work happens in, from search kind creative_collection. One
+                          of the Mission's advertiser. null clears it. Not for a repeating step.
+                        anyOf:
+                          - type: string
+                            minLength: 1
+                            maxLength: 200
+                          - type: 'null'
                       verb:
                         description: 'A new step: what it asks of the person. do when omitted. decide needs decision.'
                         type: string

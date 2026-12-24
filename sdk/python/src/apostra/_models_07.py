@@ -2917,6 +2917,8 @@ class SaveWorkItemInputStepsItem(TypedDict):
     '\n    A Mission person\'s user id; null clears the assignment. On an Apostra internal function account, refused when somebody else already holds the step: clear it first, then claim it.\n    '
     askId: NotRequired[str | None]
     '\n    An ask the step is for, from search kind ask. The step reads done when the ask is done. null unlinks it. Not for a repeating step.\n    '
+    creativeCollectionId: NotRequired[str | None]
+    '\n    The creative collection the step\'s work happens in, from search kind creative_collection. One of the Mission\'s advertiser. null clears it. Not for a repeating step.\n    '
     verb: NotRequired[Literal["do", "decide", "review", "answer"]]
     '\n    A new step: what it asks of the person. do when omitted. decide needs decision.\n    '
     decision: NotRequired[SaveWorkItemInputStepsItemDecision]
