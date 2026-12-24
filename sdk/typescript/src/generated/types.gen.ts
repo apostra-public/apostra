@@ -49739,11 +49739,11 @@ export type SaveMissionRequestAdvertiserId = string;
 
 export type SaveMissionRequestAttach = {
     /**
-     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.
+     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience, catalog or creative_collection. Those four can be attached to several Missions; a campaign or RFP to one. A creative_collection is also linked to the Mission's campaigns.
      */
     kind: SaveMissionRequestAttachKind;
     /**
-     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
      */
     id: SaveMissionRequestAttachId;
     /**
@@ -49754,15 +49754,15 @@ export type SaveMissionRequestAttach = {
 
 export type SaveMissionRequestAttachId = string;
 
-export type SaveMissionRequestAttachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog';
+export type SaveMissionRequestAttachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog' | 'creative_collection';
 
 export type SaveMissionRequestAttachmentsItem = {
     /**
-     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.
+     * What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser's creative, audience, catalog or creative_collection. Those four can be attached to several Missions; a campaign or RFP to one. A creative_collection is also linked to the Mission's campaigns.
      */
     kind: SaveMissionRequestAttachmentsItemKind;
     /**
-     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+     * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
      */
     id: SaveMissionRequestAttachmentsItemId;
     /**
@@ -49773,7 +49773,7 @@ export type SaveMissionRequestAttachmentsItem = {
 
 export type SaveMissionRequestAttachmentsItemId = string;
 
-export type SaveMissionRequestAttachmentsItemKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog';
+export type SaveMissionRequestAttachmentsItemKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog' | 'creative_collection';
 
 export type SaveMissionRequestBoundsChannelsAllowedItem = 'display' | 'olv' | 'social' | 'search' | 'ctv' | 'linear_tv' | 'radio' | 'streaming_audio' | 'podcast' | 'dooh' | 'ooh' | 'print' | 'cinema' | 'email' | 'gaming' | 'retail_media' | 'influencer' | 'affiliate' | 'product_placement' | 'sponsored_intelligence';
 
@@ -49797,7 +49797,7 @@ export type SaveMissionRequestClientRequestId = string;
 
 export type SaveMissionRequestDetachId = string;
 
-export type SaveMissionRequestDetachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog';
+export type SaveMissionRequestDetachKind = 'campaign' | 'media_buy' | 'rfp' | 'material' | 'connection' | 'exchange' | 'creative' | 'audience' | 'catalog' | 'creative_collection';
 
 export type SaveMissionRequestId = string;
 
@@ -50038,7 +50038,7 @@ export type SaveMissionSuccessMission = {
     };
     attachments: Array<{
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50059,7 +50059,7 @@ export type SaveMissionSuccessMission = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50202,7 +50202,7 @@ export type SaveMissionSuccessMission = {
         status?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50220,7 +50220,7 @@ export type SaveMissionSuccessMission = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50238,7 +50238,7 @@ export type SaveMissionSuccessMission = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50256,7 +50256,7 @@ export type SaveMissionSuccessMission = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50274,7 +50274,7 @@ export type SaveMissionSuccessMission = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50292,7 +50292,7 @@ export type SaveMissionSuccessMission = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
@@ -50310,12 +50310,30 @@ export type SaveMissionSuccessMission = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessMissionAttachmentsItemId;
         name: SaveMissionSuccessMissionAttachmentsItemName;
         relation: SaveMissionSuccessMissionAttachmentsItemRelation;
         kind: 'catalog';
+        status?: never;
+        partners?: never;
+        planLineId?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
+         */
+        id: SaveMissionSuccessMissionAttachmentsItemId;
+        name: SaveMissionSuccessMissionAttachmentsItemName;
+        relation: SaveMissionSuccessMissionAttachmentsItemRelation;
+        kind: 'creative_collection';
         status?: never;
         partners?: never;
         planLineId?: never;
@@ -51410,7 +51428,7 @@ export type SaveMissionSuccessObject = {
     };
     attachments: Array<{
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51431,7 +51449,7 @@ export type SaveMissionSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51574,7 +51592,7 @@ export type SaveMissionSuccessObject = {
         status?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51592,7 +51610,7 @@ export type SaveMissionSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51610,7 +51628,7 @@ export type SaveMissionSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51628,7 +51646,7 @@ export type SaveMissionSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51646,7 +51664,7 @@ export type SaveMissionSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51664,7 +51682,7 @@ export type SaveMissionSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
@@ -51682,12 +51700,30 @@ export type SaveMissionSuccessObject = {
         installments?: never;
     } | {
         /**
-         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
          */
         id: SaveMissionSuccessObjectAttachmentsItemId;
         name: SaveMissionSuccessObjectAttachmentsItemName;
         relation: SaveMissionSuccessObjectAttachmentsItemRelation;
         kind: 'catalog';
+        status?: never;
+        partners?: never;
+        planLineId?: never;
+        flight?: never;
+        paceVerdict?: never;
+        phase?: never;
+        isPaused?: never;
+        campaign?: never;
+        state?: never;
+        installments?: never;
+    } | {
+        /**
+         * The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.
+         */
+        id: SaveMissionSuccessObjectAttachmentsItemId;
+        name: SaveMissionSuccessObjectAttachmentsItemName;
+        relation: SaveMissionSuccessObjectAttachmentsItemRelation;
+        kind: 'creative_collection';
         status?: never;
         partners?: never;
         planLineId?: never;

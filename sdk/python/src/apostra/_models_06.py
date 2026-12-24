@@ -126,25 +126,25 @@ SaveMissionRequestAdvertiserId: TypeAlias = str
 
 SaveMissionRequestAttachId: TypeAlias = str
 
-SaveMissionRequestAttachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
+SaveMissionRequestAttachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog", "creative_collection"]
 
 class SaveMissionRequestAttach(TypedDict):
     kind: SaveMissionRequestAttachKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.\n    '
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience, catalog or creative_collection. Those four can be attached to several Missions; a campaign or RFP to one. A creative_collection is also linked to the Mission\'s campaigns.\n    '
     id: SaveMissionRequestAttachId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     relation: Literal["subject", "request", "response", "evidence", "outcome"]
     '\n    How the Mission relates to it: subject, request, response, evidence or outcome.\n    '
 
 SaveMissionRequestAttachmentsItemId: TypeAlias = str
 
-SaveMissionRequestAttachmentsItemKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
+SaveMissionRequestAttachmentsItemKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog", "creative_collection"]
 
 class SaveMissionRequestAttachmentsItem(TypedDict):
     kind: SaveMissionRequestAttachmentsItemKind
-    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience or catalog. A creative, audience or catalog can be attached to several Missions; a campaign or RFP to one.\n    '
+    '\n    What is attached: a campaign, media_buy, rfp (a buyer RFP), material, connection, a seller exchange, or an advertiser\'s creative, audience, catalog or creative_collection. Those four can be attached to several Missions; a campaign or RFP to one. A creative_collection is also linked to the Mission\'s campaigns.\n    '
     id: SaveMissionRequestAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     relation: Literal["subject", "request", "response", "evidence", "outcome"]
     '\n    How the Mission relates to it: subject, request, response, evidence or outcome.\n    '
 
@@ -240,7 +240,7 @@ SaveMissionRequestClientRequestId: TypeAlias = str
 
 SaveMissionRequestDetachId: TypeAlias = str
 
-SaveMissionRequestDetachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog"]
+SaveMissionRequestDetachKind: TypeAlias = Literal["campaign", "media_buy", "rfp", "material", "connection", "exchange", "creative", "audience", "catalog", "creative_collection"]
 
 class SaveMissionInputDetach(TypedDict):
     kind: SaveMissionRequestDetachKind
@@ -676,14 +676,14 @@ SaveMissionSuccessMissionAttachmentsItemRelation: TypeAlias = Literal["subject",
 
 class SaveMissionSuccessMissionAttachmentsItemKindAudience(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["audience"]
 
 class SaveMissionSuccessMissionAttachmentsItemKindCampaign(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["campaign"]
@@ -696,42 +696,49 @@ class SaveMissionSuccessMissionAttachmentsItemKindCampaign(TypedDict):
 
 class SaveMissionSuccessMissionAttachmentsItemKindCatalog(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["catalog"]
 
 class SaveMissionSuccessMissionAttachmentsItemKindConnection(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["connection"]
 
 class SaveMissionSuccessMissionAttachmentsItemKindCreative(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["creative"]
 
+class SaveMissionSuccessMissionAttachmentsItemKindCreativeCollection(TypedDict):
+    id: SaveMissionSuccessMissionAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
+    name: SaveMissionSuccessMissionAttachmentsItemName
+    relation: SaveMissionSuccessMissionAttachmentsItemRelation
+    kind: Literal["creative_collection"]
+
 class SaveMissionSuccessMissionAttachmentsItemKindExchange(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["exchange"]
 
 class SaveMissionSuccessMissionAttachmentsItemKindMaterial(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["material"]
 
 class SaveMissionSuccessMissionAttachmentsItemKindMediaBuy(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["media_buy"]
@@ -750,7 +757,7 @@ class SaveMissionSuccessMissionAttachmentsItemKindMediaBuy(TypedDict):
 
 class SaveMissionSuccessMissionAttachmentsItemKindRfp(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessMissionAttachmentsItemName
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["rfp"]
@@ -1332,7 +1339,7 @@ class SaveMissionSuccessMission(TypedDict):
     objectives: str
     language: Literal["en", "de", "fr", "es", "pt", "it", "nl", "sv", "pl", "ja", "ko", "zh", "ar", "hi", "tr"] | None
     lead: SaveMissionSuccessMissionLead
-    attachments: list[SaveMissionSuccessMissionAttachmentsItemKindCampaign | SaveMissionSuccessMissionAttachmentsItemKindMediaBuy | SaveMissionSuccessMissionAttachmentsItemKindRfp | SaveMissionSuccessMissionAttachmentsItemKindMaterial | SaveMissionSuccessMissionAttachmentsItemKindConnection | SaveMissionSuccessMissionAttachmentsItemKindExchange | SaveMissionSuccessMissionAttachmentsItemKindCreative | SaveMissionSuccessMissionAttachmentsItemKindAudience | SaveMissionSuccessMissionAttachmentsItemKindCatalog]
+    attachments: list[SaveMissionSuccessMissionAttachmentsItemKindCampaign | SaveMissionSuccessMissionAttachmentsItemKindMediaBuy | SaveMissionSuccessMissionAttachmentsItemKindRfp | SaveMissionSuccessMissionAttachmentsItemKindMaterial | SaveMissionSuccessMissionAttachmentsItemKindConnection | SaveMissionSuccessMissionAttachmentsItemKindExchange | SaveMissionSuccessMissionAttachmentsItemKindCreative | SaveMissionSuccessMissionAttachmentsItemKindAudience | SaveMissionSuccessMissionAttachmentsItemKindCatalog | SaveMissionSuccessMissionAttachmentsItemKindCreativeCollection]
     usedHere: NotRequired[SaveMissionSuccessMissionUsedHere]
     plan: NotRequired[SaveMissionSuccessMissionPlanValue | None]
     lineOptions: NotRequired[list[SaveMissionSuccessMissionLineOptionsItem]]
@@ -1646,14 +1653,14 @@ SaveMissionSuccessObjectAttachmentsItemRelation: TypeAlias = Literal["subject", 
 
 class SaveMissionSuccessObjectAttachmentsItemKindAudience(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["audience"]
 
 class SaveMissionSuccessObjectAttachmentsItemKindCampaign(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["campaign"]
@@ -1666,42 +1673,49 @@ class SaveMissionSuccessObjectAttachmentsItemKindCampaign(TypedDict):
 
 class SaveMissionSuccessObjectAttachmentsItemKindCatalog(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["catalog"]
 
 class SaveMissionSuccessObjectAttachmentsItemKindConnection(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["connection"]
 
 class SaveMissionSuccessObjectAttachmentsItemKindCreative(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["creative"]
 
+class SaveMissionSuccessObjectAttachmentsItemKindCreativeCollection(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["creative_collection"]
+
 class SaveMissionSuccessObjectAttachmentsItemKindExchange(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["exchange"]
 
 class SaveMissionSuccessObjectAttachmentsItemKindMaterial(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["material"]
 
 class SaveMissionSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["media_buy"]
@@ -1720,7 +1734,7 @@ class SaveMissionSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
 
 class SaveMissionSuccessObjectAttachmentsItemKindRfp(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id or catalog id.\n    '
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
     name: SaveMissionSuccessObjectAttachmentsItemName
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["rfp"]
@@ -2251,7 +2265,7 @@ class SaveMissionSuccessObject(TypedDict):
     objectives: str
     language: Literal["en", "de", "fr", "es", "pt", "it", "nl", "sv", "pl", "ja", "ko", "zh", "ar", "hi", "tr"] | None
     lead: SaveMissionSuccessObjectLead
-    attachments: list[SaveMissionSuccessObjectAttachmentsItemKindCampaign | SaveMissionSuccessObjectAttachmentsItemKindMediaBuy | SaveMissionSuccessObjectAttachmentsItemKindRfp | SaveMissionSuccessObjectAttachmentsItemKindMaterial | SaveMissionSuccessObjectAttachmentsItemKindConnection | SaveMissionSuccessObjectAttachmentsItemKindExchange | SaveMissionSuccessObjectAttachmentsItemKindCreative | SaveMissionSuccessObjectAttachmentsItemKindAudience | SaveMissionSuccessObjectAttachmentsItemKindCatalog]
+    attachments: list[SaveMissionSuccessObjectAttachmentsItemKindCampaign | SaveMissionSuccessObjectAttachmentsItemKindMediaBuy | SaveMissionSuccessObjectAttachmentsItemKindRfp | SaveMissionSuccessObjectAttachmentsItemKindMaterial | SaveMissionSuccessObjectAttachmentsItemKindConnection | SaveMissionSuccessObjectAttachmentsItemKindExchange | SaveMissionSuccessObjectAttachmentsItemKindCreative | SaveMissionSuccessObjectAttachmentsItemKindAudience | SaveMissionSuccessObjectAttachmentsItemKindCatalog | SaveMissionSuccessObjectAttachmentsItemKindCreativeCollection]
     usedHere: NotRequired[SaveMissionSuccessObjectUsedHere]
     plan: NotRequired[SaveMissionSuccessObjectPlanValue | None]
     lineOptions: NotRequired[list[SaveMissionSuccessObjectLineOptionsItem]]
