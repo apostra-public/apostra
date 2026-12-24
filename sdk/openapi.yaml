@@ -70762,7 +70762,7 @@ paths:
                       - memberType
                       - memberId
                     additionalProperties: false
-                    description: A saved creative or existing asset in a campaign collection.
+                    description: A saved creative or existing asset in a collection.
                 removeMembers:
                   description: Saved creatives or existing assets removed after create/update.
                   maxItems: 500
@@ -70785,7 +70785,7 @@ paths:
                       - memberType
                       - memberId
                     additionalProperties: false
-                    description: A saved creative or existing asset removed from a campaign collection.
+                    description: A saved creative or existing asset removed from a collection.
                 addMemberIds:
                   description: Deprecated; use addMembers. Saved creative IDs added after create/update.
                   deprecated: true
