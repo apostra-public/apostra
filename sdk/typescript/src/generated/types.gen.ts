@@ -59322,7 +59322,92 @@ export type SaveWorkItemData = {
              */
             askId?: string | null;
             /**
-             * End an existing step: completed, or cancelled to drop it. An ended step is not reopened.
+             * A new step: what it asks of the person. do when omitted. decide needs decision.
+             */
+            verb?: 'do' | 'decide' | 'review' | 'answer';
+            /**
+             * A new decide step: the question, its options and the one you propose. Ask first (ifUnanswered wait) when the call is hard to undo or outside the limits. Otherwise make the call and save the step with status completed, your answer and ifUnanswered proposed, so a person can overrule it by answerBy.
+             */
+            decision?: {
+                /**
+                 * What the person decides, one line.
+                 */
+                question: string;
+                /**
+                 * Two or three options, each with its own label.
+                 */
+                options: Array<{
+                    /**
+                     * The option, in a few words.
+                     */
+                    label: string;
+                    /**
+                     * What happens if it is chosen, one line.
+                     */
+                    leadsTo: string;
+                }>;
+                /**
+                 * The label of the option you recommend.
+                 */
+                proposed: string;
+                /**
+                 * Whether the call is easy to undo.
+                 */
+                undoable: boolean;
+                /**
+                 * The date the answer is needed by, YYYY-MM-DD in UTC. On a call you already made, the date by which a person may overrule it.
+                 */
+                answerBy: string;
+                /**
+                 * wait: the step keeps waiting; use it for a call that is hard to undo or outside the limits. proposed: your proposed answer stands at answerBy.
+                 */
+                ifUnanswered: 'wait' | 'proposed';
+                /**
+                 * What the answer rests on, up to 10 links.
+                 */
+                evidence?: Array<{
+                    /**
+                     * What it is, in words the reader sees.
+                     */
+                    label: string;
+                    /**
+                     * Its link or id.
+                     */
+                    ref: string;
+                }>;
+            };
+            /**
+             * Answers a decide step, with status completed. Only a person answers a step already saved, and may answer again to change it. An agent sends answer only on a new step, for a call it made itself. Send a person's answer only in their own words or choice.
+             */
+            answer?: {
+                /**
+                 * The label of the option chosen.
+                 */
+                option?: string;
+                /**
+                 * Another answer in one line, when no option fits.
+                 */
+                text?: string;
+                /**
+                 * Why, one line.
+                 */
+                reason?: string;
+            };
+            /**
+             * An answered decide step: where you recorded its answer, sent on its own with id. A company-scope answer is recorded only in the person's own words.
+             */
+            recordedAt?: {
+                /**
+                 * How far the answer reaches.
+                 */
+                scope: 'company' | 'account' | 'mission';
+                /**
+                 * The link or id of the record.
+                 */
+                ref: string;
+            };
+            /**
+             * End an existing step: completed, or cancelled to drop it. A decide step completes with answer. An ended step is not reopened.
              */
             status?: 'completed' | 'cancelled';
             /**
@@ -59951,6 +60036,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
@@ -60683,6 +60772,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
@@ -61501,6 +61594,10 @@ export type SearchData = {
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
+            /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
             queue?: 'overdue' | 'unowned';
@@ -62232,6 +62329,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
@@ -62958,6 +63059,10 @@ export type SearchData = {
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
+            /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
             queue?: 'overdue' | 'unowned';
@@ -63686,6 +63791,10 @@ export type SearchData = {
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
+            /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
             queue?: 'overdue' | 'unowned';
@@ -64413,6 +64522,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
@@ -65301,6 +65414,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
@@ -66208,6 +66325,10 @@ export type SearchData = {
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
+            /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
             queue?: 'overdue' | 'unowned';
@@ -67029,6 +67150,10 @@ export type SearchData = {
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
+            /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
             queue?: 'overdue' | 'unowned';
@@ -67759,6 +67884,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
@@ -68491,6 +68620,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
@@ -69224,6 +69357,10 @@ export type SearchData = {
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
+            /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */
             queue?: 'overdue' | 'unowned';
@@ -69955,6 +70092,10 @@ export type SearchData = {
              * For plan steps: needs_you, working or done.
              */
             group?: 'needs_you' | 'working' | 'done';
+            /**
+             * For kind work_item: only work that asks one of these: do, decide, review or answer. decide and review are what waits on a judgment.
+             */
+            verb?: Array<'do' | 'decide' | 'review' | 'answer'>;
             /**
              * For kind work_item: only pending approvals in this queue: overdue (past their deadline) or unowned (nobody assigned). Follow-up tasks have no queues.
              */

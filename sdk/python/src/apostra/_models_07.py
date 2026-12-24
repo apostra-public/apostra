@@ -2842,6 +2842,48 @@ class SaveWorkItemInputReassign(TypedDict):
     userId: str
     '\n    The user to hold the review. Ids are in the routing read.\n    '
 
+class SaveWorkItemInputStepsItemAnswer(TypedDict):
+    option: NotRequired[str]
+    '\n    The label of the option chosen.\n    '
+    text: NotRequired[str]
+    '\n    Another answer in one line, when no option fits.\n    '
+    reason: NotRequired[str]
+    '\n    Why, one line.\n    '
+
+class SaveWorkItemInputStepsItemDecisionEvidenceItem(TypedDict):
+    label: str
+    '\n    What it is, in words the reader sees.\n    '
+    ref: str
+    '\n    Its link or id.\n    '
+
+class SaveWorkItemInputStepsItemDecisionOptionsItem(TypedDict):
+    label: str
+    '\n    The option, in a few words.\n    '
+    leadsTo: str
+    '\n    What happens if it is chosen, one line.\n    '
+
+class SaveWorkItemInputStepsItemDecision(TypedDict):
+    question: str
+    '\n    What the person decides, one line.\n    '
+    options: list[SaveWorkItemInputStepsItemDecisionOptionsItem]
+    '\n    Two or three options, each with its own label.\n    '
+    proposed: str
+    '\n    The label of the option you recommend.\n    '
+    undoable: bool
+    '\n    Whether the call is easy to undo.\n    '
+    answerBy: str
+    '\n    The date the answer is needed by, YYYY-MM-DD in UTC. On a call you already made, the date by which a person may overrule it.\n    '
+    ifUnanswered: Literal["wait", "proposed"]
+    '\n    wait: the step keeps waiting; use it for a call that is hard to undo or outside the limits. proposed: your proposed answer stands at answerBy.\n    '
+    evidence: NotRequired[list[SaveWorkItemInputStepsItemDecisionEvidenceItem]]
+    '\n    What the answer rests on, up to 10 links.\n    '
+
+class SaveWorkItemInputStepsItemRecordedAt(TypedDict):
+    scope: Literal["company", "account", "mission"]
+    '\n    How far the answer reaches.\n    '
+    ref: str
+    '\n    The link or id of the record.\n    '
+
 class SaveWorkItemInputStepsItemRepeatValue(TypedDict):
     on: NotRequired[list[Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]]]
     '\n    The weekdays it repeats on; a new step needs a dueAt on one.\n    '
@@ -2875,8 +2917,16 @@ class SaveWorkItemInputStepsItem(TypedDict):
     '\n    A Mission person\'s user id; null clears the assignment.\n    '
     askId: NotRequired[str | None]
     '\n    An ask the step is for, from search kind ask. The step reads done when the ask is done. null unlinks it. Not for a repeating step.\n    '
+    verb: NotRequired[Literal["do", "decide", "review", "answer"]]
+    '\n    A new step: what it asks of the person. do when omitted. decide needs decision.\n    '
+    decision: NotRequired[SaveWorkItemInputStepsItemDecision]
+    '\n    A new decide step: the question, its options and the one you propose. Ask first (ifUnanswered wait) when the call is hard to undo or outside the limits. Otherwise make the call and save the step with status completed, your answer and ifUnanswered proposed, so a person can overrule it by answerBy.\n    '
+    answer: NotRequired[SaveWorkItemInputStepsItemAnswer]
+    '\n    Answers a decide step, with status completed. Only a person answers a step already saved, and may answer again to change it. An agent sends answer only on a new step, for a call it made itself. Send a person\'s answer only in their own words or choice.\n    '
+    recordedAt: NotRequired[SaveWorkItemInputStepsItemRecordedAt]
+    '\n    An answered decide step: where you recorded its answer, sent on its own with id. A company-scope answer is recorded only in the person\'s own words.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]
-    '\n    End an existing step: completed, or cancelled to drop it. An ended step is not reopened.\n    '
+    '\n    End an existing step: completed, or cancelled to drop it. A decide step completes with answer. An ended step is not reopened.\n    '
     repeat: NotRequired[SaveWorkItemInputStepsItemRepeatValue | None]
     '\n    A weekly routine, saved alone. On an existing step it changes the routine; null ends it.\n    '
 
@@ -3502,6 +3552,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -3707,6 +3758,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -3912,6 +3964,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDic
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -4117,6 +4170,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -4316,6 +4370,7 @@ SearchInputKindAdServerTargetingFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -4522,6 +4577,7 @@ SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesale
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -4744,6 +4800,7 @@ SearchInputKindBuyerRfpFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -4950,6 +5007,7 @@ SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -5156,6 +5214,7 @@ SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -5361,6 +5420,7 @@ SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -5566,6 +5626,7 @@ SearchInputKindCreativeFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -5775,6 +5836,7 @@ SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -5982,6 +6044,7 @@ SearchInputKindProposalFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
@@ -6188,6 +6251,7 @@ SearchInputKindSourceAccountFilter = TypedDict(
         "resourceTypes": NotRequired["list[Literal[\"ADVERTISER\", \"CAMPAIGN\", \"CREATIVE\", \"MEDIA_BUY\", \"PRODUCT\", \"PACKAGE\", \"REPORTING_PIPELINE\"]]"],
         "workItemKind": NotRequired["Literal[\"creative_review\", \"media_buy_approval\", \"modular_source\", \"contract_conflict\", \"gam_cleanup\", \"rfp_response\", \"plan_step\"]"],
         "group": NotRequired["Literal[\"needs_you\", \"working\", \"done\"]"],
+        "verb": NotRequired["list[Literal[\"do\", \"decide\", \"review\", \"answer\"]]"],
         "queue": NotRequired["Literal[\"overdue\", \"unowned\"]"],
         "buyerDomain": NotRequired["str"],
         "campaignStatus": NotRequired["list[Literal[\"needs_attention\", \"active\", \"draft\", \"completed\", \"paused\", \"canceled\", \"archived\"]]"],
