@@ -670,6 +670,8 @@ class SaveMissionSuccessMissionAttachmentsItemPartnersItem(TypedDict):
 
 SaveMissionSuccessMissionAttachmentsItemPartners: TypeAlias = "list[SaveMissionSuccessMissionAttachmentsItemPartnersItem]"
 
+SaveMissionSuccessMissionAttachmentsItemPlanLineId: TypeAlias = str | None
+
 SaveMissionSuccessMissionAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveMissionSuccessMissionAttachmentsItemKindAudience(TypedDict):
@@ -687,6 +689,7 @@ class SaveMissionSuccessMissionAttachmentsItemKindCampaign(TypedDict):
     kind: Literal["campaign"]
     status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
     partners: SaveMissionSuccessMissionAttachmentsItemPartners
+    planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId
     flight: SaveMissionSuccessMissionAttachmentsItemFlight
     paceVerdict: SaveMissionSuccessMissionAttachmentsItemPaceVerdict
     '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
@@ -736,6 +739,7 @@ class SaveMissionSuccessMissionAttachmentsItemKindMediaBuy(TypedDict):
     isPaused: bool | None
     campaign: SaveMissionSuccessMissionAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveMissionSuccessMissionAttachmentsItemPartners
+    planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId
     flight: SaveMissionSuccessMissionAttachmentsItemFlight
     paceVerdict: SaveMissionSuccessMissionAttachmentsItemPaceVerdict
     '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
@@ -752,6 +756,7 @@ class SaveMissionSuccessMissionAttachmentsItemKindRfp(TypedDict):
     kind: Literal["rfp"]
     status: Literal["draft", "open", "closed"] | None
     partners: SaveMissionSuccessMissionAttachmentsItemPartners
+    planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId
 
 class SaveMissionSuccessMissionAttentionItem(TypedDict):
     kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "mission_check_failed", "canvas_draft_waiting"]
@@ -1635,6 +1640,8 @@ class SaveMissionSuccessObjectAttachmentsItemPartnersItem(TypedDict):
 
 SaveMissionSuccessObjectAttachmentsItemPartners: TypeAlias = "list[SaveMissionSuccessObjectAttachmentsItemPartnersItem]"
 
+SaveMissionSuccessObjectAttachmentsItemPlanLineId: TypeAlias = str | None
+
 SaveMissionSuccessObjectAttachmentsItemRelation: TypeAlias = Literal["subject", "request", "response", "evidence", "outcome"]
 
 class SaveMissionSuccessObjectAttachmentsItemKindAudience(TypedDict):
@@ -1652,6 +1659,7 @@ class SaveMissionSuccessObjectAttachmentsItemKindCampaign(TypedDict):
     kind: Literal["campaign"]
     status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
     partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId
     flight: SaveMissionSuccessObjectAttachmentsItemFlight
     paceVerdict: SaveMissionSuccessObjectAttachmentsItemPaceVerdict
     '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
@@ -1701,6 +1709,7 @@ class SaveMissionSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     isPaused: bool | None
     campaign: SaveMissionSuccessObjectAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId
     flight: SaveMissionSuccessObjectAttachmentsItemFlight
     paceVerdict: SaveMissionSuccessObjectAttachmentsItemPaceVerdict
     '\n    How its delivery goal is pacing, on the account\'s pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.\n    '
@@ -1717,6 +1726,7 @@ class SaveMissionSuccessObjectAttachmentsItemKindRfp(TypedDict):
     kind: Literal["rfp"]
     status: Literal["draft", "open", "closed"] | None
     partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId
 
 class SaveMissionSuccessObjectAttentionItem(TypedDict):
     kind: Literal["bounds_approval_pending", "new_bounds_needed", "reapproval_needed", "resume_needed", "account_stop_on", "iu_cap_reached", "write_unsettled", "routine_paused", "plan_step_waiting", "mission_check_failed", "canvas_draft_waiting"]

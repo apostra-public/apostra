@@ -49814,6 +49814,7 @@ export type SaveMissionSuccessMission = {
         kind: 'campaign';
         status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
         partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessMissionAttachmentsItemFlight;
         /**
          * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
@@ -49839,6 +49840,7 @@ export type SaveMissionSuccessMission = {
             name: string | null;
         } | null;
         partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessMissionAttachmentsItemFlight;
         /**
          * How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.
@@ -49976,6 +49978,7 @@ export type SaveMissionSuccessMission = {
         kind: 'rfp';
         status: 'draft' | 'open' | 'closed' | null;
         partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -49993,6 +49996,7 @@ export type SaveMissionSuccessMission = {
         kind: 'material';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -50010,6 +50014,7 @@ export type SaveMissionSuccessMission = {
         kind: 'connection';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -50027,6 +50032,7 @@ export type SaveMissionSuccessMission = {
         kind: 'exchange';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -50044,6 +50050,7 @@ export type SaveMissionSuccessMission = {
         kind: 'creative';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -50061,6 +50068,7 @@ export type SaveMissionSuccessMission = {
         kind: 'audience';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -50078,6 +50086,7 @@ export type SaveMissionSuccessMission = {
         kind: 'catalog';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -50553,6 +50562,11 @@ export type SaveMissionSuccessMissionAttachmentsItemPartners = Array<{
      */
     name: string | null;
 }>;
+
+/**
+ * The id of the line of the Mission's media plan this record fills (the `line_id` of `bounds.lines`). A media buy takes its campaign's line. Null when it is on no line.
+ */
+export type SaveMissionSuccessMissionAttachmentsItemPlanLineId = string | null;
 
 /**
  * How the Mission relates to it: subject, request, response, evidence or outcome.
@@ -51172,6 +51186,7 @@ export type SaveMissionSuccessObject = {
         kind: 'campaign';
         status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
         partners: SaveMissionSuccessObjectAttachmentsItemPartners;
+        planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessObjectAttachmentsItemFlight;
         /**
          * How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.
@@ -51197,6 +51212,7 @@ export type SaveMissionSuccessObject = {
             name: string | null;
         } | null;
         partners: SaveMissionSuccessObjectAttachmentsItemPartners;
+        planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessObjectAttachmentsItemFlight;
         /**
          * How its delivery goal is pacing, on the account's pacing bands: the `get_delivery` verdict, the goal-pacing detail. Null when it cannot be judged, for a paused buy, and for a buy sold by the drop, where `state` replaces it.
@@ -51334,6 +51350,7 @@ export type SaveMissionSuccessObject = {
         kind: 'rfp';
         status: 'draft' | 'open' | 'closed' | null;
         partners: SaveMissionSuccessObjectAttachmentsItemPartners;
+        planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -51351,6 +51368,7 @@ export type SaveMissionSuccessObject = {
         kind: 'material';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -51368,6 +51386,7 @@ export type SaveMissionSuccessObject = {
         kind: 'connection';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -51385,6 +51404,7 @@ export type SaveMissionSuccessObject = {
         kind: 'exchange';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -51402,6 +51422,7 @@ export type SaveMissionSuccessObject = {
         kind: 'creative';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -51419,6 +51440,7 @@ export type SaveMissionSuccessObject = {
         kind: 'audience';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -51436,6 +51458,7 @@ export type SaveMissionSuccessObject = {
         kind: 'catalog';
         status?: never;
         partners?: never;
+        planLineId?: never;
         flight?: never;
         paceVerdict?: never;
         phase?: never;
@@ -51911,6 +51934,11 @@ export type SaveMissionSuccessObjectAttachmentsItemPartners = Array<{
      */
     name: string | null;
 }>;
+
+/**
+ * The id of the line of the Mission's media plan this record fills (the `line_id` of `bounds.lines`). A media buy takes its campaign's line. Null when it is on no line.
+ */
+export type SaveMissionSuccessObjectAttachmentsItemPlanLineId = string | null;
 
 /**
  * How the Mission relates to it: subject, request, response, evidence or outcome.
