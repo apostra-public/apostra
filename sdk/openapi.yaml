@@ -150353,6 +150353,11 @@ components:
               type: string
             tagline:
               type: string
+            fonts:
+              description: >-
+                The brand's fonts in AdCP's own shape: a family name, or a family with its files. A file must be
+                Apostra's own copy, stored for your account; a family named without a file gives no font.
+              additionalProperties: true
           additionalProperties: {}
         industry:
           description: >-
@@ -153703,6 +153708,11 @@ components:
               type: string
             tagline:
               type: string
+            fonts:
+              description: >-
+                The brand's fonts in AdCP's own shape: a family name, or a family with its files. A file must be
+                Apostra's own copy, stored for your account; a family named without a file gives no font.
+              additionalProperties: true
           additionalProperties: {}
         industry:
           description: >-
