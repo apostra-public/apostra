@@ -1923,7 +1923,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not."
+    "summary": "Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`. Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible, `delete` is not."
   },
   "save_work_item": {
     "path": "/tools/save_work_item",

@@ -2723,6 +2723,10 @@ class SaveWholesaleProductInput(TypedDict):
     '\n    Library file (mat_ id) this change was read from.\n    '
     idempotencyKey: NotRequired[str]
     '\n    Repeat with the key approval_required returned to read the outcome.\n    '
+    product: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP Product JSON, unchanged. Send instead of name, channels and the other product fields.\n    '
+    execution: NotRequired[SaveWholesaleProductRequestWholesaleInventoryExecution | None]
+    '\n    Sent with `product`: how the ad server runs it, as `inventory.execution`.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -2758,6 +2762,7 @@ class SaveWholesaleProductSuccessSaveWholesaleProductSuccessSaved(TypedDict):
     pricingStatus: str | None
     warnings: list[SaveWholesaleProductSuccessSaveWholesaleProductSuccessSavedWarningsItem]
     eligibleAccountIds: NotRequired[list[str] | None]
+    ignoredFields: NotRequired[list[str]]
 
 class SaveWholesaleProductSuccessSaveWholesaleProductSuccessUnchanged(TypedDict):
     outcome: Literal["unchanged"]
@@ -2782,6 +2787,7 @@ class SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidated(TypedDict)
     warnings: list[SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidatedWarningsItem]
     lineItemTargeting: NotRequired[SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidatedLineItemTargeting]
     selectorOptionsAdded: NotRequired[list[SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidatedSelectorOptionsAddedItem]]
+    ignoredFields: NotRequired[list[str]]
 
 class SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidationFailedErrorsItem(TypedDict):
     code: str

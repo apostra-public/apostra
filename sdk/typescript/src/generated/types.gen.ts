@@ -58847,6 +58847,16 @@ export type SaveWholesaleProductData = {
          */
         idempotencyKey?: string;
         /**
+         * AdCP Product JSON, unchanged. Send instead of name, channels and the other product fields.
+         */
+        product?: {
+            [key: string]: unknown;
+        };
+        /**
+         * Sent with `product`: how the ad server runs it, as `inventory.execution`.
+         */
+        execution?: SaveWholesaleProductRequestWholesaleInventoryExecution | null;
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -59122,6 +59132,7 @@ export type SaveWholesaleProductSuccessSaveWholesaleProductSuccessSaved = {
     pricingStatus: string | null;
     warnings: Array<SaveWholesaleProductSuccessSaveWholesaleProductSuccessSavedWarningsItem>;
     eligibleAccountIds?: Array<string> | null;
+    ignoredFields?: Array<string>;
     [key: string]: unknown;
 };
 
@@ -59148,6 +59159,7 @@ export type SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidated = {
     warnings: Array<SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidatedWarningsItem>;
     lineItemTargeting?: SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidatedLineItemTargeting;
     selectorOptionsAdded?: Array<SaveWholesaleProductSuccessSaveWholesaleProductSuccessValidatedSelectorOptionsAddedItem>;
+    ignoredFields?: Array<string>;
     [key: string]: unknown;
 };
 

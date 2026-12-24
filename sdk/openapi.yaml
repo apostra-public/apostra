@@ -87331,13 +87331,13 @@ paths:
     post:
       operationId: save_wholesale_product
       summary: >-
-        Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id`
-        to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active`
-        = buyable, `archived` = off the market and reversible, `delete` is not.
+        Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`.
+        Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible,
+        `delete` is not.
       description: >-
-        Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id`
-        to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active`
-        = buyable, `archived` = off the market and reversible, `delete` is not.
+        Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`.
+        Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible,
+        `delete` is not.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -87989,6 +87989,17 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 200
+                product:
+                  description: AdCP Product JSON, unchanged. Send instead of name, channels and the other product fields.
+                  type: object
+                  propertyNames:
+                    type: string
+                  additionalProperties: {}
+                execution:
+                  description: 'Sent with `product`: how the ad server runs it, as `inventory.execution`.'
+                  anyOf:
+                    - $ref: '#/components/schemas/save_wholesale_product_request_WholesaleInventoryExecution'
+                    - type: 'null'
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -88012,13 +88023,22 @@ paths:
                       required:
                         - id
                   then:
-                    allOf:
-                      - required:
-                          - name
-                      - required:
-                          - inventory
-                      - required:
-                          - channels
+                    anyOf:
+                      - allOf:
+                          - required:
+                              - product
+                          - required:
+                              - execution
+                      - allOf:
+                          - required:
+                              - name
+                          - required:
+                              - channels
+                          - anyOf:
+                              - required:
+                                  - inventory
+                              - required:
+                                  - execution
                 - if:
                     allOf:
                       - not:
@@ -88059,6 +88079,10 @@ paths:
                           - prebidIntegrationActive
                       - required:
                           - channels
+                      - required:
+                          - product
+                      - required:
+                          - execution
                 - if:
                     properties:
                       delete:
@@ -88099,6 +88123,12 @@ paths:
                           - not:
                               required:
                                 - prebidIntegrationActive
+                          - not:
+                              required:
+                                - product
+                          - not:
+                              required:
+                                - execution
                           - not:
                               required:
                                 - dryRun
@@ -182183,6 +182213,10 @@ components:
               items:
                 type: string
             - type: 'null'
+        ignoredFields:
+          type: array
+          items:
+            type: string
       required:
         - outcome
         - saved
@@ -182346,6 +182380,10 @@ components:
           items:
             $ref: >-
               #/components/schemas/save_wholesale_product_success_SaveWholesaleProductSuccessValidatedSelectorOptionsAddedItem
+        ignoredFields:
+          type: array
+          items:
+            type: string
       required:
         - outcome
         - saved
