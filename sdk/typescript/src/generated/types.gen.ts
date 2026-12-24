@@ -29648,7 +29648,7 @@ export type SaveBrandData = {
          */
         authority?: {
             /**
-             * true hosts the brand's AdCP brand.json and brand agent: the owner's record, or else your drafted file naming your organization as operator. false stops, once the brand's domain no longer points to it.
+             * true hosts the brand's AdCP brand.json and brand agent: the owner's record, or else your drafted file naming your organization as operator. false stops, once the brand's domain no longer points to it. Only an administrator of the organization can send either, not an API key, a buyer agent or the Prime.
              */
             hosting?: boolean;
             /**
@@ -29656,11 +29656,11 @@ export type SaveBrandData = {
              */
             checkRequested?: true;
             /**
-             * Not the owner: draft a brand.json from the brand profile naming your organization's verified domain as operator. Show it to the person before hosting.
+             * Not the owner: draft a brand.json naming your organization's verified domain as operator. Show it to the person before hosting.
              */
             draft?: true;
             /**
-             * With draft: whose brand profile to draft from, when several advertisers name the brand.
+             * With draft: which advertiser to draft for, when several name the brand.
              */
             advertiserId?: string;
         };
@@ -30266,6 +30266,7 @@ export type SaveBrandResponses = {
                         authoritativeLocation: string;
                         brandAgent: string;
                     };
+                    allowedActions: Array<'on' | 'off'>;
                 } | null;
                 operatorFile: {
                     state: 'draft' | 'published';
@@ -30283,6 +30284,7 @@ export type SaveBrandResponses = {
                         checkedAt: string | null;
                         detail: string | null;
                     };
+                    allowedActions: Array<'on' | 'off'>;
                 } | null;
             };
             profile?: {

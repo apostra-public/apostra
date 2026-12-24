@@ -1163,13 +1163,13 @@ SaveBillingSuccessAgentApprovalRequired: TypeAlias = SaveBillingSuccessSaveBilli
 
 class SaveBrandInputAuthority(TypedDict):
     hosting: NotRequired[bool]
-    '\n    true hosts the brand\'s AdCP brand.json and brand agent: the owner\'s record, or else your drafted file naming your organization as operator. false stops, once the brand\'s domain no longer points to it.\n    '
+    '\n    true hosts the brand\'s AdCP brand.json and brand agent: the owner\'s record, or else your drafted file naming your organization as operator. false stops, once the brand\'s domain no longer points to it. Only an administrator of the organization can send either, not an API key, a buyer agent or the Prime.\n    '
     checkRequested: NotRequired[Literal[True]]
     '\n    Check what the brand\'s domain says now, and whether the brand Library is open.\n    '
     draft: NotRequired[Literal[True]]
-    '\n    Not the owner: draft a brand.json from the brand profile naming your organization\'s verified domain as operator. Show it to the person before hosting.\n    '
+    '\n    Not the owner: draft a brand.json naming your organization\'s verified domain as operator. Show it to the person before hosting.\n    '
     advertiserId: NotRequired[str]
-    '\n    With draft: whose brand profile to draft from, when several advertisers name the brand.\n    '
+    '\n    With draft: which advertiser to draft for, when several name the brand.\n    '
 
 class SaveBrandInputChatAgent(TypedDict):
     state: Literal["off", "preview", "live"]
@@ -1519,6 +1519,7 @@ class SaveBrandResultAuthorityHostingValue(TypedDict):
     documentUrl: str
     agentUrl: str
     publish: SaveBrandResultAuthorityHostingPublish
+    allowedActions: list[Literal["on", "off"]]
 
 class SaveBrandResultAuthorityOperatorFileStateDraftAndPublishedCheck(TypedDict):
     state: Literal["apostra_document", "apostra_agent", "apostra_listed", "own_record", "no_brand_json", "unreachable"] | None
@@ -1536,6 +1537,7 @@ class SaveBrandResultAuthorityOperatorFileValue(TypedDict):
     draft: dict[str, JsonValue]
     publish: SaveBrandResultAuthorityOperatorFileStateDraftAndPublishedPublish
     check: SaveBrandResultAuthorityOperatorFileStateDraftAndPublishedCheck
+    allowedActions: list[Literal["on", "off"]]
 
 class SaveBrandResultAuthority(TypedDict):
     state: Literal["apostra_document", "apostra_agent", "apostra_listed", "own_record", "no_brand_json", "unreachable"] | None
