@@ -1377,14 +1377,14 @@ export class Apostra extends Transport {
   /** Create, replace, or archive a signal. draft.kind is managed (with sourceId) or catalog (without); managed writes need a complete draft; read before updates. dryRun checks a new managed draft and saves nothing. Returns the data together with response headers and request ID. */
   saveSignalWithResponse(input: SaveSignalInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveSignalResult>> { return this.requestDetailed("save_signal", input, options) }
   /**
-   * Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not.
+   * Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`. Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible, `delete` is not.
    *
    * @example
    * await client.saveWholesaleProduct(input, { idempotencyKey: 'stable-key' })
    */
   saveWholesaleProduct(input: SaveWholesaleProductInput, options: WriteRequestOptions): Promise<SaveWholesaleProductResult> { return this.request("save_wholesale_product", input, options) }
 
-  /** Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not. Returns the data together with response headers and request ID. */
+  /** Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`. Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible, `delete` is not. Returns the data together with response headers and request ID. */
   saveWholesaleProductWithResponse(input: SaveWholesaleProductInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveWholesaleProductResult>> { return this.requestDetailed("save_wholesale_product", input, options) }
   /**
    * Decide a creative or media-buy approval, overrule a spend conflict, complete a follow-up, resolve a failed GAM order, or ask to reassign a review (an administrator approves on our site). Buyer: kind plan_step saves a Mission plan. Repeats preserve evidence.

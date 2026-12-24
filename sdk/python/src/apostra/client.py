@@ -773,11 +773,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.SaveSignalResult], self._request_with_response("save_signal", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_wholesale_product(self, input: models.SaveWholesaleProductInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWholesaleProductResult:
-        "Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not."
+        "Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`. Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible, `delete` is not."
         return cast("models.SaveWholesaleProductResult", self._request("save_wholesale_product", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_wholesale_product_with_response(self, input: models.SaveWholesaleProductInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveWholesaleProductResult]:
-        "Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not. Returns the data together with response headers and request ID."
+        "Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`. Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible, `delete` is not. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveWholesaleProductResult], self._request_with_response("save_wholesale_product", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def save_work_item(self, input: models.SaveWorkItemInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWorkItemResult:
@@ -1598,11 +1598,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.SaveSignalResult], await self._request_with_response("save_signal", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_wholesale_product(self, input: models.SaveWholesaleProductInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWholesaleProductResult:
-        "Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not."
+        "Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`. Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible, `delete` is not."
         return cast("models.SaveWholesaleProductResult", await self._request("save_wholesale_product", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_wholesale_product_with_response(self, input: models.SaveWholesaleProductInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.SaveWholesaleProductResult]:
-        "Create, change, or delete one wholesale product on an ad-server source — what buyers discover and buy. Omit `id` to create: needs `name` and `inventory`, validated first. Pass `id` to change only the fields you name. `active` = buyable, `archived` = off the market and reversible, `delete` is not. Returns the data together with response headers and request ID."
+        "Create, change, or delete a product buyers can buy. Create: omit `id`; send an AdCP `product` and `execution`. Change: pass `id` and only the fields to change. `active` = buyable, `archived` = off the market and reversible, `delete` is not. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.SaveWholesaleProductResult], await self._request_with_response("save_wholesale_product", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def save_work_item(self, input: models.SaveWorkItemInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.SaveWorkItemResult:
