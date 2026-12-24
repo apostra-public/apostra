@@ -60556,7 +60556,8 @@ paths:
                       description: >-
                         true hosts the brand's AdCP brand.json and brand agent: the owner's record, or else your drafted
                         file naming your organization as operator. false stops, once the brand's domain no longer points
-                        to it.
+                        to it. Only an administrator of the organization can send either, not an API key, a buyer agent
+                        or the Prime.
                       type: boolean
                     checkRequested:
                       description: Check what the brand's domain says now, and whether the brand Library is open.
@@ -60564,12 +60565,12 @@ paths:
                       const: true
                     draft:
                       description: >-
-                        Not the owner: draft a brand.json from the brand profile naming your organization's verified
-                        domain as operator. Show it to the person before hosting.
+                        Not the owner: draft a brand.json naming your organization's verified domain as operator. Show
+                        it to the person before hosting.
                       type: boolean
                       const: true
                     advertiserId:
-                      description: 'With draft: whose brand profile to draft from, when several advertisers name the brand.'
+                      description: 'With draft: which advertiser to draft for, when several name the brand.'
                       type: string
                       pattern: ^[1-9][0-9]{0,18}$
                   additionalProperties: false
@@ -60751,11 +60752,19 @@ paths:
                                       - authoritativeLocation
                                       - brandAgent
                                     additionalProperties: false
+                                  allowedActions:
+                                    type: array
+                                    items:
+                                      type: string
+                                      enum:
+                                        - on
+                                        - off
                                 required:
                                   - enabled
                                   - documentUrl
                                   - agentUrl
                                   - publish
+                                  - allowedActions
                                 additionalProperties: false
                               - type: 'null'
                           operatorFile:
@@ -60814,6 +60823,13 @@ paths:
                                       - checkedAt
                                       - detail
                                     additionalProperties: false
+                                  allowedActions:
+                                    type: array
+                                    items:
+                                      type: string
+                                      enum:
+                                        - on
+                                        - off
                                 required:
                                   - state
                                   - documentUrl
@@ -60821,6 +60837,7 @@ paths:
                                   - draft
                                   - publish
                                   - check
+                                  - allowedActions
                                 additionalProperties: false
                               - type: 'null'
                         required:
