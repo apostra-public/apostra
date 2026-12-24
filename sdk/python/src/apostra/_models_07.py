@@ -2867,6 +2867,8 @@ class SaveWorkItemInputStepsItem(TypedDict):
     '\n    The size of the task the step is: micro, small, medium or large. The Mission shows an estimated IUs from the sizes of its open steps; a step with no size is left out of it. null clears it on an existing step. Not for a repeating step.\n    '
     assignedTo: NotRequired[str | None]
     '\n    A Mission person\'s user id; null clears the assignment.\n    '
+    askId: NotRequired[str | None]
+    '\n    An ask the step is for, from search kind ask. The step reads done when the ask is done. null unlinks it. Not for a repeating step.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]
     '\n    End an existing step: completed, or cancelled to drop it. An ended step is not reopened.\n    '
     repeat: NotRequired[SaveWorkItemInputStepsItemRepeatValue | None]
