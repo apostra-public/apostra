@@ -1502,7 +1502,7 @@ class SaveBrandInput(TypedDict):
     chatAgent: NotRequired[SaveBrandInputChatAgent]
     '\n    Send alone. Turn the brand\'s own chat agent on in preview for your account, or off. Read it back with get include chatAgent.\n    '
     profile: NotRequired[SaveBrandInputProfile]
-    '\n    Send alone. Save your organization\'s brand record for this brand; the brand\'s published values win. Anyone who can edit an advertiser on the brand may save it, except with a service token. Your own domain\'s record is saved from your organization\'s own account, and only while no other organization has proved that domain. Values you state for a domain your organization has proved apply to every other organization\'s advertisers on that brand, except operators your brand.json names, which keep their own record. Every organization with such an advertiser can read them. Every other record is private to your organization.\n    '
+    '\n    Send alone. Save your organization\'s brand record for this brand. If the brand publishes a value in its brand.json, yours won\'t show: tell the person, and ask before saving it. Anyone who can edit an advertiser on the brand may save it, except with a service token. Your own domain\'s record is saved from your organization\'s own account, and only while no other organization has proved that domain. Values you state for a domain your organization has proved apply to every other organization\'s advertisers on that brand, except operators your brand.json names, which keep their own record. Every organization with such an advertiser can read them. Every other record is private to your organization.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -1574,6 +1574,10 @@ class SaveBrandResultChatAgent(TypedDict):
     preview: SaveBrandResultChatAgentPreviewValue | None
     allowedActions: list[Literal["off", "preview", "live"]]
 
+class SaveBrandResultNotShownItem(TypedDict):
+    field: Literal["brandKit.tagline", "brandKit.voice", "brandKit.colors", "brandKit.logo"]
+    reason: Literal["brand_json", "brand_owner", "library_logo"]
+
 class SaveBrandResultProfile(TypedDict):
     claim: Literal["proved_owner", "operator", "unclaimed", "organisation_private", "superseded"]
     revision: int
@@ -1586,6 +1590,8 @@ class SaveBrandResult(TypedDict):
     authority: NotRequired[SaveBrandResultAuthority]
     profile: NotRequired[SaveBrandResultProfile]
     chatAgent: NotRequired[SaveBrandResultChatAgent]
+    notShown: NotRequired[list[SaveBrandResultNotShownItem] | None]
+    '\n    The values this save changed that don\'t show, because a value that comes first is in their place. Each entry has `field`, the value\'s path in the stated profile, and `reason`: `brand_json`, the brand publishes its own in its brand.json; `brand_owner`, another organisation owns the brand and its values come first; or `library_logo`, the advertiser uses a logo from its Library, which comes first. It is left out when every saved value shows, and is `null` when that couldn\'t be checked, which the answer\'s text also says.\n    '
     nextStep: str
 
 SaveBrandSourceRequestPeopleItemName: TypeAlias = str
