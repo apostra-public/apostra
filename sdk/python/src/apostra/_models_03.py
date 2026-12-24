@@ -5446,13 +5446,15 @@ class SaveAccountResultActionPreview(TypedDict):
     sellingMode: NotRequired[Literal["listing", "storefront"] | None]
     operatingMode: NotRequired[Literal["LISTING_ONLY", "AGENTIC_MEDIA_COMPANY"] | None]
     consumesPaidWorkspace: NotRequired[bool]
-    projectsPaused: NotRequired[int]
+    missionsPaused: NotRequired[int]
     '\n    A stop preview: how many active or draft Missions it would pause.\n    '
     blockerReason: NotRequired[str | None]
     campaignBlockers: NotRequired[int]
     mediaBuyBlockers: NotRequired[int]
     storefrontBlockers: NotRequired[int]
     blockers: NotRequired[SaveAccountResultActionPreviewBlockers]
+    projectsPaused: NotRequired[int]
+    '\n    Deprecated: use missionsPaused.\n    '
 
 class SaveAccountSuccessAgentApproval(TypedDict):
     id: str
@@ -5491,7 +5493,9 @@ class SaveAccountSuccessAgentApprovalRequired(TypedDict):
 
 SaveAccountSuccessAutonomyPaused: TypeAlias = bool
 
-SaveAccountSuccessProjectsPaused: TypeAlias = int
+SaveAccountSuccessMissionsPaused: TypeAlias = int
+
+SaveAccountSuccessProjectsPaused: TypeAlias = SaveAccountSuccessMissionsPaused
 
 class SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValueSetByValue(TypedDict):
     id: str
@@ -5545,8 +5549,10 @@ class SaveAccountResultActionSaved(TypedDict):
     object: SaveAccountSuccessSaveAccountObject
     autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
     '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
-    projectsPaused: NotRequired[SaveAccountSuccessProjectsPaused]
+    missionsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
     '\n    With autonomyPaused: true, how many active or draft Missions this call paused.\n    '
+    projectsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
+    '\n    Deprecated: use missionsPaused.\n    '
 
 class SaveAccountResultActionUnchanged(TypedDict):
     action: Literal["unchanged"]
@@ -5555,8 +5561,10 @@ class SaveAccountResultActionUnchanged(TypedDict):
     object: SaveAccountSuccessSaveAccountObject
     autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
     '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
-    projectsPaused: NotRequired[SaveAccountSuccessProjectsPaused]
+    missionsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
     '\n    With autonomyPaused: true, how many active or draft Missions this call paused.\n    '
+    projectsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
+    '\n    Deprecated: use missionsPaused.\n    '
 
 SaveAccountResult: TypeAlias = SaveAccountResultActionSaved | SaveAccountResultActionUnchanged | SaveAccountResultActionPreview | SaveAccountSuccessAgentApprovalRequired
 
