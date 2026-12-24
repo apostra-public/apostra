@@ -58813,6 +58813,10 @@ export type SaveWorkItemData = {
              */
             assignedTo?: string | null;
             /**
+             * An ask the step is for, from search kind ask. The step reads done when the ask is done. null unlinks it. Not for a repeating step.
+             */
+            askId?: string | null;
+            /**
              * End an existing step: completed, or cancelled to drop it. An ended step is not reopened.
              */
             status?: 'completed' | 'cancelled';
