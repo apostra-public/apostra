@@ -888,6 +888,10 @@ export type GenerateVariantsResponses = {
                 [key: string]: number;
             };
             revision: number;
+            collection: {
+                id: string;
+                name: string;
+            } | null;
             sessionGeneration?: string;
             notes?: Array<string>;
             leaves: Array<{
@@ -37099,6 +37103,7 @@ export type SaveConnectionResponses = {
                 connectionId: string | null;
             };
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37113,6 +37118,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37127,6 +37133,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37141,6 +37148,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37155,6 +37163,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37169,6 +37178,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37183,6 +37193,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37197,6 +37208,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37211,6 +37223,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37225,6 +37238,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37239,6 +37253,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37253,6 +37268,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37266,6 +37282,13 @@ export type SaveConnectionResponses = {
             object: SaveConnectionSuccessObject;
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             previousOwner: SaveConnectionSuccessPreviousOwner;
+            /**
+             * The creative collections that moved with their campaigns. Absent when none did.
+             */
+            collectionsMoved?: Array<{
+                id: string;
+                name: string;
+            }>;
             authorization?: never;
             campaigns?: never;
             total?: never;
@@ -37281,6 +37304,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             previousOwner: SaveConnectionSuccessPreviousOwner;
             authorization?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37295,6 +37319,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37321,6 +37346,7 @@ export type SaveConnectionResponses = {
             truncated: boolean;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             change?: never;
             replayed?: never;
             sellers?: never;
@@ -37331,6 +37357,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37345,6 +37372,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: SaveConnectionSuccessMutationReceipt;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -37369,6 +37397,7 @@ export type SaveConnectionResponses = {
             mutationReceipt?: never;
             authorization?: never;
             previousOwner?: never;
+            collectionsMoved?: never;
             campaigns?: never;
             total?: never;
             wouldMoveCount?: never;
@@ -39516,6 +39545,10 @@ export type SaveCreativeSessionData = {
             connectionId: string;
         };
         /**
+         * With a draft: the advertiser's creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its campaign's collection and a Library session starts its own, named from the brief.
+         */
+        collectionId?: string;
+        /**
          * Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size and video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief (AdCP VideoBrief).
          */
         draft?: {
@@ -40375,6 +40408,7 @@ export type SaveCreativeSessionResponses = {
             sessionTruncated?: SaveCreativeSessionSuccessCreativeSessionTruncated;
             sessionOmitted?: SaveCreativeSessionSuccessCreativeSessionOmitted;
             revision: SaveCreativeSessionSuccessCreativeSessionRevision;
+            collection: SaveCreativeSessionSuccessCreativeSessionCollection;
             sessionGeneration?: SaveCreativeSessionSuccessCreativeSessionGeneration;
             nextGenerateVariants?: SaveCreativeSessionSuccessCreativeSessionNextGenerateVariants;
             gallery?: SaveCreativeSessionSuccessCreativeSessionGallery;
@@ -40389,6 +40423,7 @@ export type SaveCreativeSessionResponses = {
             sessionTruncated?: SaveCreativeSessionSuccessCreativeSessionTruncated;
             sessionOmitted?: SaveCreativeSessionSuccessCreativeSessionOmitted;
             revision: SaveCreativeSessionSuccessCreativeSessionRevision;
+            collection: SaveCreativeSessionSuccessCreativeSessionCollection;
             sessionGeneration?: SaveCreativeSessionSuccessCreativeSessionGeneration;
             nextGenerateVariants?: SaveCreativeSessionSuccessCreativeSessionNextGenerateVariants;
             gallery?: SaveCreativeSessionSuccessCreativeSessionGallery;
@@ -40403,6 +40438,7 @@ export type SaveCreativeSessionResponses = {
             sessionTruncated?: SaveCreativeSessionSuccessCreativeSessionTruncated;
             sessionOmitted?: SaveCreativeSessionSuccessCreativeSessionOmitted;
             revision: SaveCreativeSessionSuccessCreativeSessionRevision;
+            collection: SaveCreativeSessionSuccessCreativeSessionCollection;
             sessionGeneration?: SaveCreativeSessionSuccessCreativeSessionGeneration;
             nextGenerateVariants?: SaveCreativeSessionSuccessCreativeSessionNextGenerateVariants;
             gallery?: SaveCreativeSessionSuccessCreativeSessionGallery;
@@ -40417,6 +40453,7 @@ export type SaveCreativeSessionResponses = {
             sessionTruncated?: SaveCreativeSessionSuccessCreativeSessionTruncated;
             sessionOmitted?: SaveCreativeSessionSuccessCreativeSessionOmitted;
             revision: SaveCreativeSessionSuccessCreativeSessionRevision;
+            collection: SaveCreativeSessionSuccessCreativeSessionCollection;
             sessionGeneration?: SaveCreativeSessionSuccessCreativeSessionGeneration;
             nextGenerateVariants?: SaveCreativeSessionSuccessCreativeSessionNextGenerateVariants;
             gallery?: SaveCreativeSessionSuccessCreativeSessionGallery;
@@ -40436,6 +40473,7 @@ export type SaveCreativeSessionResponses = {
             sessionTruncated?: never;
             sessionOmitted?: never;
             revision?: never;
+            collection?: never;
             sessionGeneration?: never;
             nextGenerateVariants?: never;
             gallery?: never;
@@ -40447,6 +40485,7 @@ export type SaveCreativeSessionResponses = {
             sessionTruncated?: never;
             sessionOmitted?: never;
             revision?: never;
+            collection?: never;
             sessionGeneration?: never;
             nextGenerateVariants?: never;
             gallery?: never;
@@ -40478,6 +40517,14 @@ export type SaveCreativeSessionResponses = {
 };
 
 export type SaveCreativeSessionSuccessCreativeSessionApprovedOutputOperation = 'approved_output';
+
+/**
+ * The creative collection the session sits in. null until its first brief, generation or kept creative, and for an older session until its next save.
+ */
+export type SaveCreativeSessionSuccessCreativeSessionCollection = {
+    id: string;
+    name: string;
+} | null;
 
 export type SaveCreativeSessionSuccessCreativeSessionDetail = {
     [key: string]: unknown;

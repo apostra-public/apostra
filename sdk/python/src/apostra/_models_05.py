@@ -1024,6 +1024,10 @@ class SaveConnectionResultActionAuthorizationRequiredAuthorization(TypedDict):
     mode: Literal["oauth", "bearer"]
     connectionId: str | None
 
+class SaveConnectionResultActionCampaignSyncOwnerUpdatedCollectionsMovedItem(TypedDict):
+    id: str
+    name: str
+
 class SaveConnectionResultActionCampaignSyncRoutingPreviewCampaignsItem(TypedDict):
     campaignId: str
     name: str
@@ -1168,6 +1172,8 @@ class SaveConnectionResultActionCampaignSyncOwnerUpdated(TypedDict):
     object: SaveConnectionSuccessObject
     mutationReceipt: NotRequired[SaveConnectionSuccessMutationReceipt]
     previousOwner: SaveConnectionSuccessPreviousOwner
+    collectionsMoved: NotRequired[list[SaveConnectionResultActionCampaignSyncOwnerUpdatedCollectionsMovedItem]]
+    '\n    The creative collections that moved with their campaigns. Absent when none did.\n    '
 
 class SaveConnectionSuccessSaveConnectionBulkEntryError(TypedDict):
     code: str
@@ -2563,6 +2569,8 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
     '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
+    collectionId: NotRequired[str]
+    '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its campaign\'s collection and a Library session starts its own, named from the brief.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
     '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
@@ -2595,6 +2603,8 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
     '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
+    collectionId: NotRequired[str]
+    '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its campaign\'s collection and a Library session starts its own, named from the brief.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
     '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
@@ -2693,6 +2703,12 @@ SaveCreativeSessionRequestSaveCreativeSessionCampaignSaveDraftInputEngine: TypeA
 SaveCreativeSessionRequestSaveCreativeSessionCampaignSelectOutputInput: TypeAlias = SaveCreativeSessionInputWithCampaignId
 
 SaveCreativeSessionSuccessCreativeSessionApprovedOutputOperation: TypeAlias = Literal["approved_output"]
+
+class SaveCreativeSessionSuccessCreativeSessionCollectionValue(TypedDict):
+    id: str
+    name: str
+
+SaveCreativeSessionSuccessCreativeSessionCollection: TypeAlias = "SaveCreativeSessionSuccessCreativeSessionCollectionValue | None"
 
 SaveCreativeSessionSuccessCreativeSessionDetail: TypeAlias = dict[str, JsonValue]
 
@@ -2893,6 +2909,7 @@ class SaveCreativeSessionResultSessionTruncatedTrueOperationApprovedOutput(Typed
     sessionTruncated: NotRequired[SaveCreativeSessionSuccessCreativeSessionTruncated]
     sessionOmitted: NotRequired[SaveCreativeSessionSuccessCreativeSessionOmitted]
     revision: SaveCreativeSessionSuccessCreativeSessionRevision
+    collection: SaveCreativeSessionSuccessCreativeSessionCollection
     sessionGeneration: NotRequired[SaveCreativeSessionSuccessCreativeSessionGeneration]
     gallery: NotRequired[SaveCreativeSessionSuccessCreativeSessionGallery]
     operation: SaveCreativeSessionSuccessCreativeSessionApprovedOutputOperation
@@ -2903,6 +2920,7 @@ class SaveCreativeSessionResultSessionTruncatedTrueOperationFinalizedOutput(Type
     sessionTruncated: NotRequired[SaveCreativeSessionSuccessCreativeSessionTruncated]
     sessionOmitted: NotRequired[SaveCreativeSessionSuccessCreativeSessionOmitted]
     revision: SaveCreativeSessionSuccessCreativeSessionRevision
+    collection: SaveCreativeSessionSuccessCreativeSessionCollection
     sessionGeneration: NotRequired[SaveCreativeSessionSuccessCreativeSessionGeneration]
     gallery: NotRequired[SaveCreativeSessionSuccessCreativeSessionGallery]
     operation: SaveCreativeSessionSuccessCreativeSessionFinalizedOutputOperation
@@ -2913,6 +2931,7 @@ class SaveCreativeSessionResultSessionTruncatedTrueOperationSavedDraft(TypedDict
     sessionTruncated: NotRequired[SaveCreativeSessionSuccessCreativeSessionTruncated]
     sessionOmitted: NotRequired[SaveCreativeSessionSuccessCreativeSessionOmitted]
     revision: SaveCreativeSessionSuccessCreativeSessionRevision
+    collection: SaveCreativeSessionSuccessCreativeSessionCollection
     sessionGeneration: NotRequired[SaveCreativeSessionSuccessCreativeSessionGeneration]
     gallery: NotRequired[SaveCreativeSessionSuccessCreativeSessionGallery]
     operation: SaveCreativeSessionSuccessCreativeSessionSavedDraftOperation
@@ -2923,6 +2942,7 @@ class SaveCreativeSessionResultSessionTruncatedTrueOperationSelectedOutput(Typed
     sessionTruncated: NotRequired[SaveCreativeSessionSuccessCreativeSessionTruncated]
     sessionOmitted: NotRequired[SaveCreativeSessionSuccessCreativeSessionOmitted]
     revision: SaveCreativeSessionSuccessCreativeSessionRevision
+    collection: SaveCreativeSessionSuccessCreativeSessionCollection
     sessionGeneration: NotRequired[SaveCreativeSessionSuccessCreativeSessionGeneration]
     gallery: NotRequired[SaveCreativeSessionSuccessCreativeSessionGallery]
     operation: SaveCreativeSessionSuccessCreativeSessionSelectedOutputOperation
