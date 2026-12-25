@@ -4239,6 +4239,432 @@ class GetInputKindWorkspaceFileWindow(TypedDict):
     after: NotRequired[int]
     '\n    Events after the hit. Default 10.\n    '
 
+class GetRequestBookingNewCampaignBudget(TypedDict):
+    total: float
+    '\n    Money amount, more than zero.\n    '
+    currency: str
+    '\n    ISO 4217 currency code, such as USD.\n    '
+
+class GetInputKindAdvertiserAccessBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindAgentRecordBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindAudienceBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindBuyerRfpBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindCatalogAndEventSourceBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindConnectionBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithSourceIdBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindCreativeEngineBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindCreativeFormatBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindCreativeSessionBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindMaterialBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindPrimeFunctionBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindProposalBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindSellerBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindSessionBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindSessionEventBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindWholesaleProductWithAdvertiserIdBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindWholesaleProductWithSourceIdBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindWorkItemBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetInputKindWorkspaceFileBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
+class GetRequestBookingProposalsItemBudget(TypedDict):
+    total: float
+    '\n    Money amount, more than zero.\n    '
+    currency: str
+    '\n    ISO 4217 currency code, such as USD.\n    '
+
+class GetInputKindAdvertiserAccessBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindAdvertiserAccessBooking(TypedDict):
+    proposals: list[GetInputKindAdvertiserAccessBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindAdvertiserAccessBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipBooking(TypedDict):
+    proposals: list[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindAgentRecordBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindAgentRecordBooking(TypedDict):
+    proposals: list[GetInputKindAgentRecordBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindAgentRecordBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindAudienceBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindAudienceBooking(TypedDict):
+    proposals: list[GetInputKindAudienceBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindAudienceBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindBuyerRfpBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindBuyerRfpBooking(TypedDict):
+    proposals: list[GetInputKindBuyerRfpBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindBuyerRfpBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindCatalogAndEventSourceBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindCatalogAndEventSourceBooking(TypedDict):
+    proposals: list[GetInputKindCatalogAndEventSourceBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindCatalogAndEventSourceBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindConnectionBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindConnectionBooking(TypedDict):
+    proposals: list[GetInputKindConnectionBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindConnectionBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBooking(TypedDict):
+    proposals: list[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithSourceIdBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithSourceIdBooking(TypedDict):
+    proposals: list[GetInputKindCreativeAndCreativeCollectionWithSourceIdBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindCreativeEngineBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindCreativeEngineBooking(TypedDict):
+    proposals: list[GetInputKindCreativeEngineBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindCreativeEngineBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindCreativeFormatBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindCreativeFormatBooking(TypedDict):
+    proposals: list[GetInputKindCreativeFormatBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindCreativeFormatBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindCreativeSessionBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindCreativeSessionBooking(TypedDict):
+    proposals: list[GetInputKindCreativeSessionBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindCreativeSessionBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindMaterialBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindMaterialBooking(TypedDict):
+    proposals: list[GetInputKindMaterialBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindMaterialBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindPrimeFunctionBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindPrimeFunctionBooking(TypedDict):
+    proposals: list[GetInputKindPrimeFunctionBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindPrimeFunctionBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindProposalBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindProposalBooking(TypedDict):
+    proposals: list[GetInputKindProposalBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindProposalBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindSellerBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindSellerBooking(TypedDict):
+    proposals: list[GetInputKindSellerBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindSellerBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindSessionBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindSessionBooking(TypedDict):
+    proposals: list[GetInputKindSessionBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindSessionBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindSessionEventBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindSessionEventBooking(TypedDict):
+    proposals: list[GetInputKindSessionEventBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindSessionEventBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBooking(TypedDict):
+    proposals: list[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindWholesaleProductWithAdvertiserIdBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindWholesaleProductWithAdvertiserIdBooking(TypedDict):
+    proposals: list[GetInputKindWholesaleProductWithAdvertiserIdBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindWholesaleProductWithSourceIdBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindWholesaleProductWithSourceIdBooking(TypedDict):
+    proposals: list[GetInputKindWholesaleProductWithSourceIdBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindWholesaleProductWithSourceIdBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindWorkItemBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindWorkItemBooking(TypedDict):
+    proposals: list[GetInputKindWorkItemBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindWorkItemBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindWorkspaceFileBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindWorkspaceFileBooking(TypedDict):
+    proposals: list[GetInputKindWorkspaceFileBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindWorkspaceFileBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
 class GetRequestOptionsPagesCandidates(TypedDict):
     cursor: NotRequired[str | None]
     '\n    nextCursor from the previous page of this same collection and selection; omit for the first page.\n    '
@@ -4317,6 +4743,8 @@ class GetInputKindAdvertiserAccess(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindAdvertiserAccessBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -4367,7 +4795,7 @@ class GetInputKindAdvertiserAccess(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindAdvertiserAccessItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -4478,6 +4906,8 @@ class GetInputKindAgentRecord(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindAgentRecordBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -4601,6 +5031,8 @@ class GetInputKindAudience(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindAudienceBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -4651,7 +5083,7 @@ class GetInputKindAudience(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindAudienceItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -4728,6 +5160,8 @@ class GetInputKindBuyerRfp(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindBuyerRfpBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -4853,6 +5287,8 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCatalogAndEventSourceBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -4903,7 +5339,7 @@ class GetInputKindCatalogAndEventSource(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindCatalogAndEventSourceItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -4980,6 +5416,8 @@ class GetInputKindConnection(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindConnectionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5030,7 +5468,7 @@ class GetInputKindConnection(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindConnectionItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -5107,6 +5545,8 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5157,7 +5597,7 @@ class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -5234,6 +5674,8 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5282,7 +5724,7 @@ class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -5359,6 +5801,8 @@ class GetInputKindCreativeEngine(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeEngineBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5484,6 +5928,8 @@ class GetInputKindCreativeFormat(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeFormatBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5609,6 +6055,8 @@ class GetInputKindCreativeSession(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeSessionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5734,6 +6182,8 @@ class GetInputKindMaterial(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindMaterialBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5784,7 +6234,7 @@ class GetInputKindMaterial(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindMaterialItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -5861,6 +6311,8 @@ class GetInputKindPrimeFunction(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindPrimeFunctionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -5986,6 +6438,8 @@ class GetInputKindProposal(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindProposalBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6036,7 +6490,7 @@ class GetInputKindProposal(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindProposalItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -6113,6 +6567,8 @@ class GetInputKindSeller(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSellerBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6163,7 +6619,7 @@ class GetInputKindSeller(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "propertyClaims", "collections", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "propertyClaims", "collections", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindSellerItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -6240,6 +6696,8 @@ class GetInputKindSessionEvent(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSessionEventBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6365,6 +6823,8 @@ class GetInputKindSession(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSessionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6415,7 +6875,7 @@ class GetInputKindSession(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindSessionItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -6492,6 +6952,8 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6542,7 +7004,7 @@ class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesA
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -6625,6 +7087,8 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6675,7 +7139,7 @@ class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -6752,6 +7216,8 @@ class GetInputKindWholesaleProductWithSourceId(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWholesaleProductWithSourceIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6800,7 +7266,7 @@ class GetInputKindWholesaleProductWithSourceId(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWholesaleProductWithSourceIdItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -6883,6 +7349,8 @@ class GetInputKindWorkItem(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWorkItemBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -6933,7 +7401,7 @@ class GetInputKindWorkItem(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWorkItemItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
@@ -7010,6 +7478,8 @@ class GetInputKindWorkspaceFile(TypedDict):
     '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
     after: NotRequired[str]
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWorkspaceFileBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -7060,7 +7530,7 @@ class GetInputKindWorkspaceFile(TypedDict):
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindWorkspaceFileItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '

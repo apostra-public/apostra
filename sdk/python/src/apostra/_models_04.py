@@ -6,6 +6,1144 @@ from ._models_03 import (
     JsonValue,
 )
 
+SaveAdvertiserAccessRequestAccessRequestId: TypeAlias = str
+
+class SaveAdvertiserAccessInputAccessRequest(TypedDict):
+    id: SaveAdvertiserAccessRequestAccessRequestId
+    decision: Literal["approve", "deny"]
+    '\n    approve gives the client their role; deny declines.\n    '
+
+SaveAdvertiserAccessRequestInviteRole: TypeAlias = Literal["advertiser-viewer", "advertiser-editor", "advertiser-admin"]
+
+class SaveAdvertiserAccessInputInvite(TypedDict):
+    email: str
+    '\n    The one person to invite.\n    '
+    role: SaveAdvertiserAccessRequestInviteRole
+    '\n    What the client can do in this advertiser.\n    '
+    operatorDomain: str
+    '\n    The client company domain, for example example.com.\n    '
+    expectedEligibilityRevision: NotRequired[str]
+    '\n    invite.eligibilityRevision from get. A newer one is refused.\n    '
+
+SaveAdvertiserAccessRequestMemberId: TypeAlias = str
+
+SaveAdvertiserAccessRequestMemberRole: TypeAlias = Literal["advertiser-viewer", "advertiser-editor", "advertiser-admin"]
+
+class SaveAdvertiserAccessInputMember(TypedDict):
+    id: SaveAdvertiserAccessRequestMemberId
+    role: NotRequired[SaveAdvertiserAccessRequestMemberRole]
+    '\n    Set the role. Send one of role, suspended or remove.\n    '
+    suspended: NotRequired[bool]
+    '\n    true suspends the client; false reactivates them.\n    '
+    remove: NotRequired[Literal[True]]
+    '\n    true ends the client access.\n    '
+
+class SaveAdvertiserAccessInput(TypedDict):
+    advertiserId: str
+    '\n    The advertiser, from search kind advertiser.\n    '
+    invite: NotRequired[SaveAdvertiserAccessInputInvite]
+    '\n    Invite a person. Send exactly one request per call.\n    '
+    accessRequest: NotRequired[SaveAdvertiserAccessInputAccessRequest]
+    '\n    Approve or deny a client access request.\n    '
+    member: NotRequired[SaveAdvertiserAccessInputMember]
+    '\n    Change one client: role, suspend, reactivate or remove.\n    '
+    expectedRevision: NotRequired[str]
+    '\n    The client revision you read. A newer one is refused. Not for invite.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAdvertiserAccessResultActionApprovalRequiredApproversItem(TypedDict):
+    name: str | None
+    email: str | None
+
+class SaveAdvertiserAccessResultActionInviteAndDecideAndChangeRole(TypedDict):
+    action: Literal["invite", "decide", "change_role"]
+    advertiserId: NotRequired[str]
+    admissionId: NotRequired[str]
+    state: NotRequired[str]
+    roleSlug: NotRequired[Literal["advertiser-viewer", "advertiser-editor", "advertiser-admin"]]
+    revision: NotRequired[str]
+    deliveryState: NotRequired[Literal["requested", "sent", "failed", "cancelled"]]
+    replay: NotRequired[bool]
+
+class SaveAdvertiserAccessResultActionUnchanged(TypedDict):
+    action: Literal["unchanged"]
+    advertiserId: str
+    admissionId: str
+    message: str
+
+class SaveAdvertiserAccessSuccessAgentApproval(TypedDict):
+    id: str
+    '\n    Approval id.\n    '
+    kind: str
+    '\n    Kind of sensitive action, for example `buyer_child_account.create`.\n    '
+    state: Literal["pending", "executing", "succeeded", "failed", "rejected", "expired"]
+    '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
+    targetCustomerId: str
+    '\n    Account the action applies to.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
+    summary: str | None
+    '\n    What will happen, in one line. Null once the approval is final.\n    '
+    url: str
+    '\n    Page on our site where a signed-in person approves or rejects the request.\n    '
+    createdAt: str
+    expiresAt: str
+    decidedAt: str | None
+    completedAt: str | None
+    resultReference: dict[str, str | float | bool] | None
+    '\n    Reference to the result once succeeded.\n    '
+    failureCode: str | None
+    '\n    Reason code when the action failed.\n    '
+
+class SaveAdvertiserAccessResultActionApprovalRequired(TypedDict):
+    action: Literal["approval_required"]
+    message: str
+    approval: SaveAdvertiserAccessSuccessAgentApproval
+    approvers: NotRequired[list[SaveAdvertiserAccessResultActionApprovalRequiredApproversItem]]
+    '\n    The account\'s direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.\n    '
+    idempotencyKey: str
+
+SaveAdvertiserAccessResult: TypeAlias = "SaveAdvertiserAccessResultActionInviteAndDecideAndChangeRole | SaveAdvertiserAccessResultActionApprovalRequired | SaveAdvertiserAccessResultActionUnchanged"
+
+class SaveAdvertiserGrantInputAdvertisersItem(TypedDict):
+    advertiserId: str
+    '\n    Canonical advertiser ID.\n    '
+
+class SaveAdvertiserGrantInputGrantee(TypedDict):
+    organizationRef: str
+    '\n    Organization reference.\n    '
+
+class SaveAdvertiserGrantInput(TypedDict):
+    action: Literal["invite", "accept", "reject", "revoke"]
+    '\n    invite creates a reviewed exact scope; invited org accepts/rejects; grantor revokes.\n    '
+    grantRef: NotRequired[str]
+    '\n    Required for accept, reject, or revoke.\n    '
+    grantee: NotRequired[SaveAdvertiserGrantInputGrantee]
+    '\n    Invite only: exact canonical Organization reference supplied by that organization.\n    '
+    advertisers: NotRequired[list[SaveAdvertiserGrantInputAdvertisersItem]]
+    '\n    Invite only: exact canonical advertisers. Future advertisers are never included.\n    '
+    capabilities: NotRequired[list[Literal["advertiser.read", "campaign.read", "campaign.manage"]]]
+    '\n    Invite only: exact capabilities; advertiser.read required; campaign.manage needs campaign.read.\n    '
+    expiresAt: NotRequired[str]
+    '\n    Invite only: mandatory deadline no more than 365 days away.\n    '
+    purpose: NotRequired[str]
+    '\n    Invite only: durable purpose of the grant.\n    '
+    reason: NotRequired[str]
+    '\n    Accept, reject, or revoke only: decision reason.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAdvertiserGrantResultGrantAdvertisersItem(TypedDict):
+    advertiserId: str
+    displayName: str
+
+class SaveAdvertiserGrantResultGrantEventsItem(TypedDict):
+    eventRef: str
+    type: Literal["invited", "accepted", "rejected", "revoked", "expired"]
+    actor: Literal["grantor", "grantee", "system"]
+    reason: str
+    observedAt: str
+
+class SaveAdvertiserGrantSuccessGrantGrantee(TypedDict):
+    organizationRef: str
+    displayName: str
+
+class SaveAdvertiserGrantSuccessGrantGrantor(TypedDict):
+    organizationRef: str
+    displayName: str
+
+class SaveAdvertiserGrantResultGrant(TypedDict):
+    grantRef: str
+    grantor: SaveAdvertiserGrantSuccessGrantGrantor
+    grantee: SaveAdvertiserGrantSuccessGrantGrantee
+    advertisers: list[SaveAdvertiserGrantResultGrantAdvertisersItem]
+    capabilities: list[Literal["advertiser.read", "campaign.read", "campaign.manage"]]
+    purpose: str
+    status: Literal["invited", "active", "expired", "rejected", "revoked"]
+    invitedAt: str
+    expiresAt: str
+    events: NotRequired[list[SaveAdvertiserGrantResultGrantEventsItem]]
+
+class SaveAdvertiserGrantResult(TypedDict):
+    grant: SaveAdvertiserGrantResultGrant
+
+class SaveAdvertiserInputAssignAccount(TypedDict):
+    partnerId: str
+    '\n    Seller ID to link.\n    '
+    accountId: str
+    '\n    Provider account ID.\n    '
+    credentialId: NotRequired[str]
+    '\n    Credential ID when the partner has multiple connections.\n    '
+
+class SaveAdvertiserInputCreativeFeaturesItemDefinition(TypedDict):
+    feature_id: str
+    '\n    Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It cannot repeat a generic tag.\n    '
+    type: Literal["binary", "categorical"]
+    '\n    "binary" for a yes or no, "categorical" for one of a closed list.\n    '
+    categories: NotRequired[list[str]]
+    '\n    Categorical only: two to 32 answers, each once. Say what each means in description.\n    '
+    description: str
+    '\n    The question asked of each picture, and what each answer means.\n    '
+
+class SaveAdvertiserInputCreativeFeaturesItem(TypedDict):
+    definition: SaveAdvertiserInputCreativeFeaturesItemDefinition
+    '\n    AdCP creative feature: feature_id, type, categories, description.\n    '
+
+class SaveAdvertiserInputTrackingCustomMacrosItem(TypedDict):
+    name: str
+    '\n    Custom macro name in UPPER_SNAKE_CASE.\n    '
+    paramKey: str
+    '\n    URL parameter key populated by this macro.\n    '
+    description: NotRequired[str]
+    '\n    Human-readable purpose of this custom macro.\n    '
+
+class SaveAdvertiserInputTrackingMacroAdditionsItem(TypedDict):
+    paramKey: str
+    '\n    Query parameter key, for example utm_campaign.\n    '
+    value: str | None
+    '\n    Literal text, AdCP universal macros such as {CACHEBUSTER}, or Apostra extension macros, which AdCP does not define: CAMPAIGN_ID, TRACKING_TAG_ID, DATA_SET_ID, TACTIC_ID, SALES_AGENT_ID, ATTRIBUTION_TRACKING_ID. null suppresses the inherited key.\n    '
+
+class SaveAdvertiserInputTrackingTrackersItem(TypedDict):
+    trackerId: NotRequired[str]
+    '\n    Stable tracker ID returned by a prior read. Omit when creating.\n    '
+    name: str
+    '\n    Human-readable tracker name.\n    '
+    vendorName: NotRequired[str]
+    '\n    Measurement or tracking vendor name.\n    '
+    url: NotRequired[str]
+    '\n    Raw vendor URL. Required on create; omit with trackerId on update to keep the stored URL.\n    '
+    trackerType: Literal["impression", "click", "custom"]
+    '\n    Event that causes this tracker to fire.\n    '
+    customEventName: NotRequired[str]
+    '\n    Required when trackerType is custom.\n    '
+    enabled: NotRequired[bool]
+    '\n    Whether this tracker is enabled at its owning scope.\n    '
+    gvlVendorId: NotRequired[int]
+    '\n    IAB GVL vendor ID for TCF consent macro scoping (e.g. 550 for HappyDemics).\n    '
+    sourceDialect: NotRequired[Literal["adcp", "happydemics", "gam", "vast", "custom"]]
+    '\n    Declare only when trusted context identifies the dialect; otherwise omit for exact-origin detection.\n    '
+
+class SaveAdvertiserInputTracking(TypedDict):
+    expectedRevision: NotRequired[int]
+    '\n    Last-read tracking revision. Rejects concurrent tracking updates.\n    '
+    enabledMacros: NotRequired[list[Literal["CAMPAIGN_ID", "CREATIVE_ID", "TRACKING_TAG_ID", "DATA_SET_ID", "TACTIC_ID", "MEDIA_BUY_ID", "SALES_AGENT_ID", "ATTRIBUTION_TRACKING_ID", "DEVICE_ID", "DEVICE_ID_TYPE", "CACHEBUSTER", "GDPR", "GDPR_CONSENT", "US_PRIVACY", "LIMIT_AD_TRACKING", "DEVICE_TYPE", "OS", "OS_VERSION", "DEVICE_MAKE", "DEVICE_MODEL", "APP_BUNDLE", "APP_NAME", "COUNTRY", "REGION", "CITY", "ZIP", "DMA", "LAT", "LONG", "PLACEMENT_ID", "FOLD_POSITION", "AD_WIDTH", "AD_HEIGHT", "VIDEO_ID", "VIDEO_TITLE", "VIDEO_DURATION", "VIDEO_CATEGORY", "CONTENT_GENRE", "CONTENT_RATING", "PLAYER_WIDTH", "PLAYER_HEIGHT", "POD_POSITION", "POD_SIZE", "AD_BREAK_ID", "AXEM", "TIMESTAMP"]]]
+    '\n    System macros enabled for advertiser tracking.\n    '
+    customMacros: NotRequired[list[SaveAdvertiserInputTrackingCustomMacrosItem]]
+    '\n    Advertiser-defined custom macro declarations.\n    '
+    macroAdditions: NotRequired[list[SaveAdvertiserInputTrackingMacroAdditionsItem]]
+    '\n    Default click-URL query parameters inherited by campaigns and creatives.\n    '
+    impressionTrackerEnabled: NotRequired[bool]
+    '\n    Whether impression tracking is enabled.\n    '
+    clickTrackerEnabled: NotRequired[bool]
+    '\n    Whether click tracking is enabled.\n    '
+    trackers: NotRequired[list[SaveAdvertiserInputTrackingTrackersItem]]
+    '\n    Complete desired advertiser tracker-default list. Campaigns inherit these trackers.\n    '
+
+class SaveAdvertiserInputUnassignAccount(TypedDict):
+    linkId: str
+    '\n    Account link ID to remove (from listAccounts).\n    '
+
+class SaveAdvertiserInputUpdateReportingBucketBucketValue(TypedDict):
+    protocol: Literal["s3", "gcs", "azure_blob"]
+    '\n    Object storage protocol\n    '
+    bucket: str
+    '\n    Bucket name. Lowercase alphanumerics, dots, hyphens; start/end alphanumeric; 3-63 chars.\n    '
+    prefix: NotRequired[str]
+    '\n    Object key prefix within the bucket\n    '
+    region: NotRequired[str]
+    '\n    Storage region identifier (lowercase alphanumerics and hyphens)\n    '
+    format: NotRequired[Literal["jsonl", "csv", "parquet", "avro", "orc"]]
+    '\n    Report file format\n    '
+    compression: NotRequired[Literal["gzip", "none"]]
+    '\n    Compression applied to report files\n    '
+    file_retention_days: int
+    '\n    Number of days the customer retains report files in the bucket\n    '
+    setup_instructions: NotRequired[str]
+    '\n    Optional URL pointing to setup instructions for granting the agent access to the bucket\n    '
+
+class SaveAdvertiserInputUpdateReportingBucket(TypedDict):
+    linkId: str
+    '\n    Account link ID to update.\n    '
+    bucket: SaveAdvertiserInputUpdateReportingBucketBucketValue | None
+    '\n    Reporting bucket. null to clear.\n    '
+
+class SaveAdvertiserInstructionsInputInstructions(TypedDict):
+    notes: NotRequired[str | None]
+    '\n    Seller notes or instructions for this exact pair.\n    '
+    countries: NotRequired[list[str] | None]
+    '\n    Optional uppercase country scope for the exact pair.\n    '
+
+SaveAdvertiserInstructionsRequestBrandDomain: TypeAlias = str
+
+class SaveAdvertiserInstructionsInputBrand(TypedDict):
+    domain: SaveAdvertiserInstructionsRequestBrandDomain
+
+SaveAdvertiserInstructionsRequestOperatorDomain: TypeAlias = str
+
+class SaveAdvertiserInstructionsInputOperator(TypedDict):
+    domain: SaveAdvertiserInstructionsRequestOperatorDomain
+
+class SaveAdvertiserInstructionsInputWithDiscountPercent(TypedDict):
+    id: NotRequired[str]
+    '\n    Existing instruction row id; omit when using the exact pair.\n    '
+    operator: NotRequired[SaveAdvertiserInstructionsInputOperator]
+    '\n    Buying operator in the exact pair.\n    '
+    brand: NotRequired[SaveAdvertiserInstructionsInputBrand]
+    '\n    Advertised brand in the exact pair.\n    '
+    discountPercent: float | None
+    '\n    Exact-pair discount instruction; effective value is read-only.\n    '
+    instructions: NotRequired[SaveAdvertiserInstructionsInputInstructions]
+    '\n    Seller instructions for the exact pair.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAdvertiserInstructionsInputWithInstructions(TypedDict):
+    instructions: SaveAdvertiserInstructionsInputInstructions
+    '\n    Seller instructions for the exact pair.\n    '
+    id: NotRequired[str]
+    '\n    Existing instruction row id; omit when using the exact pair.\n    '
+    operator: NotRequired[SaveAdvertiserInstructionsInputOperator]
+    '\n    Buying operator in the exact pair.\n    '
+    brand: NotRequired[SaveAdvertiserInstructionsInputBrand]
+    '\n    Advertised brand in the exact pair.\n    '
+    discountPercent: NotRequired[float | None]
+    '\n    Exact-pair discount instruction; effective value is read-only.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+SaveAdvertiserInstructionsInput: TypeAlias = "SaveAdvertiserInstructionsInputWithDiscountPercent | SaveAdvertiserInstructionsInputWithInstructions"
+
+SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessCreatedObject: TypeAlias = dict[str, JsonValue]
+
+class SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessCreated(TypedDict):
+    outcome: Literal["created"]
+    action: Literal["created"]
+    object: SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessCreatedObject
+
+class SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessCreatedWithoutReadback(TypedDict):
+    outcome: Literal["created_without_readback"]
+    action: Literal["created"]
+    warning: Literal["created_but_readback_unavailable"]
+    readback: Literal["unavailable"]
+    id: NotRequired[str]
+    pair: NotRequired[str]
+
+SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUnchangedObject: TypeAlias = dict[str, JsonValue]
+
+class SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUnchanged(TypedDict):
+    outcome: Literal["unchanged"]
+    action: Literal["unchanged"]
+    object: SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUnchangedObject
+
+SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUpdatedObject: TypeAlias = dict[str, JsonValue]
+
+class SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUpdated(TypedDict):
+    outcome: Literal["updated"]
+    action: Literal["updated"]
+    object: SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUpdatedObject
+
+class SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUpdatedWithoutReadback(TypedDict):
+    outcome: Literal["updated_without_readback"]
+    action: Literal["updated"]
+    warning: Literal["updated_but_readback_unavailable"]
+    readback: Literal["unavailable"]
+    id: NotRequired[str]
+    pair: NotRequired[str]
+
+SaveAdvertiserInstructionsResult: TypeAlias = "SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessCreated | SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUpdated | SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUnchanged | SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessCreatedWithoutReadback | SaveAdvertiserInstructionsSuccessSaveAdvertiserInstructionsSuccessUpdatedWithoutReadback"
+
+class SaveAdvertiserRequestAdvertiserAssetRule(TypedDict):
+    role: NotRequired[Literal["product", "logo", "background", "reference", "copy", "audio", "video"]]
+    '\n    Asset role. Give this or assetId.\n    '
+    assetId: NotRequired[str]
+    '\n    Library asset. Give this or role.\n    '
+    use: Literal["unaltered", "adaptable"]
+    '\n    unaltered: exactly as uploaded. adaptable: may be transformed.\n    '
+    note: NotRequired[str]
+    '\n    Why, for example "never cropped".\n    '
+
+SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceScalar: TypeAlias = str | float | bool | None
+
+class SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceObjectEntry(TypedDict):
+    key: str
+    '\n    Field name in a flat pending-difference value.\n    '
+    value: SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceScalar
+    '\n    Scalar value for that field.\n    '
+
+SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceValue: TypeAlias = "SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceScalar | list[SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceScalar] | list[SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceObjectEntry]"
+
+class SaveAdvertiserInputBrandProfilePendingDifferencesItem(TypedDict):
+    field: str
+    '\n    Different profile field.\n    '
+    stated: SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceValue
+    '\n    Advertiser value.\n    '
+    published: SaveAdvertiserRequestAdvertiserBrandProfilePendingDifferenceValue
+    '\n    Published value.\n    '
+    truncated: NotRequired[bool]
+    '\n    Whether either value was shortened to fit the saved size limit.\n    '
+    originalBytes: NotRequired[int]
+    '\n    Combined byte size of the values before they were shortened.\n    '
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset(TypedDict):
+    asset_id: str
+    '\n    The Library image (its creative_asset id).\n    '
+    tags: list[Literal["key_image", "product"]]
+    '\n    The roles a person states: key_image, product. product is kept as the Library asset’s confirmed kind.\n    '
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitColors(TypedDict):
+    primary: NotRequired[str]
+    secondary: NotRequired[str]
+    accent: NotRequired[str]
+
+SaveAdvertiserInputBrandProfileStatedBrandKitColors: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitColors
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceAiTool: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceAiTool
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceC2pa: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceC2pa
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceDeclaredBy: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDeclaredBy
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidance(TypedDict):
+    persistence: NotRequired[Literal["continuous", "initial", "flexible"]]
+    min_duration_ms: NotRequired[int]
+    positions: NotRequired[list[Literal["prominent", "footer", "audio", "subtitle", "overlay", "end_card", "pre_roll", "companion"]]]
+    ext: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidanceExt]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItem(TypedDict):
+    country: str
+    region: NotRequired[str]
+    regulation: str
+    label_text: NotRequired[str]
+    render_guidance: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidance]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosure(TypedDict):
+    required: bool
+    jurisdictions: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItem]]
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceDisclosure: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosure
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItem
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidance: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosureJurisdictionsItemRenderGuidance
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItem
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItemVerifyAgent: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItemVerifyAgent
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceExt: TypeAlias = dict[str, JsonValue]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceVerificationItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceVerificationItem
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenance(TypedDict):
+    digital_source_type: NotRequired[Literal["digital_capture", "digital_creation", "trained_algorithmic_media", "composite_with_trained_algorithmic_media", "algorithmic_media", "composite_capture", "composite_synthetic", "human_edits", "data_driven_media"]]
+    synthetic_depiction: NotRequired[bool]
+    ai_tool: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceAiTool]
+    human_oversight: NotRequired[Literal["none", "prompt_only", "selected", "edited", "directed"]]
+    declared_by: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDeclaredBy]
+    declared_at: NotRequired[str]
+    created_time: NotRequired[str]
+    c2pa: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceC2pa]
+    embedded_provenance: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceEmbeddedProvenanceItem]]
+    watermarks: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItem]]
+    disclosure: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceDisclosure]
+    verification: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceVerificationItem]]
+    ext: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceExt]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogo(TypedDict):
+    asset_type: Literal["image"]
+    url: str
+    width: int
+    height: int
+    file_size_bytes: NotRequired[int]
+    pixel_ratio: NotRequired[float]
+    state_id: NotRequired[str]
+    breakpoint_id: NotRequired[str]
+    focal_point: NotRequired[list[JsonValue]]
+    format: NotRequired[str]
+    alt_text: NotRequired[str]
+    provenance: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenance]
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKit(TypedDict):
+    logo: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogo]
+    colors: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitColors]
+    voice: NotRequired[str]
+    tagline: NotRequired[str]
+    fonts: NotRequired[JsonValue]
+    '\n    The brand\'s fonts in AdCP\'s own shape: a family name, or a family with its files. A file must be Apostra\'s own copy, stored for your account; a family named without a file gives no font.\n    '
+
+SaveAdvertiserInputBrandProfileStatedBrandKit: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKit
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogo: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogo
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenance: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenance
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceWatermarksItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItem
+
+SaveAdvertiserInputBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKitLogoProvenanceWatermarksItemVerifyAgent
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText: TypeAlias = str
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem(TypedDict):
+    text: SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItemText
+    '\n    Disclaimer text.\n    '
+    context: NotRequired[str]
+    '\n    Disclaimer context.\n    '
+    required: NotRequired[bool]
+    '\n    Required disclaimer.\n    '
+
+SaveAdvertiserInputBrandProfileStatedDisclaimersItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoBackground: TypeAlias = Literal["dark-bg", "light-bg", "transparent-bg"]
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoUsage: TypeAlias = str
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo(TypedDict):
+    variant: NotRequired[Literal["primary", "secondary", "icon", "wordmark", "full-lockup"]]
+    '\n    AdCP logo variant.\n    '
+    background: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoBackground]
+    '\n    Backgrounds the logo is made for.\n    '
+    orientation: NotRequired[Literal["square", "horizontal", "vertical", "stacked"]]
+    '\n    Logo orientation.\n    '
+    usage: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogoUsage]
+    '\n    When to use this logo.\n    '
+    id: str
+    '\n    The Library image (its creative_asset id).\n    '
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkBackground: TypeAlias = Literal["dark-bg", "light-bg", "transparent-bg"]
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkHeight: TypeAlias = int
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkUsage: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkWidth: TypeAlias = int
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedMark(TypedDict):
+    url: str
+    '\n    The mark\'s https address.\n    '
+    width: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkWidth]
+    '\n    Width in pixels; Apostra saves the measured width.\n    '
+    height: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkHeight]
+    '\n    Height in pixels, equal to width.\n    '
+    variant: Literal["icon"]
+    '\n    Always icon.\n    '
+    orientation: NotRequired[Literal["square"]]
+    '\n    Always square.\n    '
+    background: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkBackground]
+    '\n    Backgrounds the mark is made for.\n    '
+    usage: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedMarkUsage]
+    '\n    When to use this mark.\n    '
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem(TypedDict):
+    platform: str
+    '\n    Page platform.\n    '
+    url: NotRequired[str]
+    '\n    Page URL.\n    '
+    handle: NotRequired[str]
+    '\n    Page handle.\n    '
+    name: NotRequired[str]
+    '\n    Page name.\n    '
+
+SaveAdvertiserInputBrandProfileStatedPagesItem: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDontsItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDosItem: TypeAlias = str
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedRejected(TypedDict):
+    attributes: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedAttributesItem]]
+    '\n    Rejected attributes.\n    '
+    dos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDosItem]]
+    '\n    Rejected dos.\n    '
+    donts: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDontsItem]]
+    '\n    Rejected donts.\n    '
+    disclaimers: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejectedDisclaimersItem]]
+    '\n    Rejected disclaimer texts.\n    '
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedStatedAbsence(TypedDict):
+    kit: NotRequired[bool]
+    '\n    No brand kit.\n    '
+    voice: NotRequired[bool]
+    '\n    No voice rules.\n    '
+    disclaimers: NotRequired[bool]
+    '\n    No disclaimers.\n    '
+
+SaveAdvertiserInputBrandProfileStatedStatedAbsence: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedStatedAbsence
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceAttributesItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDontsItem: TypeAlias = str
+
+SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDosItem: TypeAlias = str
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStatedVoice(TypedDict):
+    attributes: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceAttributesItem]]
+    '\n    Voice attributes.\n    '
+    dos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDosItem]]
+    '\n    Voice rules to follow.\n    '
+    donts: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedVoiceDontsItem]]
+    '\n    Voice rules to avoid.\n    '
+
+SaveAdvertiserInputBrandProfileStatedVoice: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedVoice
+
+class SaveAdvertiserRequestBrandAvatarImage(TypedDict):
+    url: str
+    '\n    A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.\n    '
+
+class SaveAdvertiserRequestBrandAvatarMotion(TypedDict):
+    kind: Literal["figure_loops"]
+    '\n    A figure the app draws from loops it ships, one per state.\n    '
+    set: str
+    '\n    Which set of loops the app draws: lowercase letters, digits and hyphens.\n    '
+
+class SaveAdvertiserRequestBrandAvatarSettingsExpressions(TypedDict):
+    neutral: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    The resting expression. Required unless the avatar has a motion.\n    '
+    thinking: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    While a turn is running.\n    '
+    pleased: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    When something lands well.\n    '
+    concerned: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
+    '\n    When there is a problem to report.\n    '
+
+class SaveAdvertiserRequestBrandAvatarSettingsVoice(TypedDict):
+    provider: Literal["google"]
+    '\n    Google Cloud Text-to-Speech.\n    '
+    voice_id: Literal["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]
+    '\n    A voice from the allowed list.\n    '
+
+class SaveAdvertiserRequestBrandAvatarSettings(TypedDict):
+    origin: Literal["generated", "uploaded"]
+    '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
+    motion: NotRequired[SaveAdvertiserRequestBrandAvatarMotion]
+    '\n    A moving figure the app draws in place of stills. With a motion, the stills are optional.\n    '
+    expressions: NotRequired[SaveAdvertiserRequestBrandAvatarSettingsExpressions]
+    '\n    The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.\n    '
+    voice: NotRequired[SaveAdvertiserRequestBrandAvatarSettingsVoice]
+    '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
+
+class SaveAdvertiserRequestBrandAvatar(TypedDict):
+    provider: Literal["apostra"]
+    '\n    Apostra holds it.\n    '
+    avatar_id: str
+    '\n    The avatar set, which fixes where its images are stored.\n    '
+    settings: SaveAdvertiserRequestBrandAvatarSettings
+
+class SaveAdvertiserRequestAdvertiserBrandProfileStated(TypedDict):
+    brandKit: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedBrandKit]
+    '\n    AdCP-validated brand-kit details.\n    '
+    industry: NotRequired[Literal["automotive", "automotive.electric_vehicles", "automotive.parts_accessories", "automotive.luxury", "beauty_cosmetics", "beauty_cosmetics.skincare", "beauty_cosmetics.fragrance", "beauty_cosmetics.haircare", "cannabis", "cpg", "cpg.personal_care", "cpg.household", "dating", "education", "education.higher_education", "education.online_learning", "education.k12", "energy_utilities", "energy_utilities.renewable", "fashion_apparel", "fashion_apparel.luxury", "fashion_apparel.sportswear", "finance", "finance.banking", "finance.insurance", "finance.investment", "finance.cryptocurrency", "food_beverage", "food_beverage.alcohol", "food_beverage.restaurants", "food_beverage.packaged_goods", "gambling_betting", "gambling_betting.sports_betting", "gambling_betting.casino", "gaming", "gaming.mobile", "gaming.console_pc", "gaming.esports", "government_nonprofit", "government_nonprofit.political", "government_nonprofit.charity", "healthcare", "healthcare.pharmaceutical", "healthcare.medical_devices", "healthcare.wellness", "home_garden", "home_garden.furniture", "home_garden.home_improvement", "media_entertainment", "media_entertainment.podcasts", "media_entertainment.music", "media_entertainment.film_tv", "media_entertainment.publishing", "media_entertainment.live_events", "pets", "professional_services", "professional_services.legal", "professional_services.consulting", "real_estate", "real_estate.residential", "real_estate.commercial", "recruitment_hr", "retail", "retail.ecommerce", "retail.department_stores", "sports_fitness", "sports_fitness.equipment", "sports_fitness.teams_leagues", "technology", "technology.software", "technology.hardware", "technology.ai_ml", "telecom", "telecom.mobile_carriers", "telecom.internet_providers", "transportation_logistics", "travel_hospitality", "travel_hospitality.airlines", "travel_hospitality.hotels", "travel_hospitality.cruise", "travel_hospitality.tourism"]]
+    '\n    Advertiser-stated override of its canonical AdCP industry code, read ahead of the industry classified from the brand\'s published brand.json.\n    '
+    voice: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedVoice]
+    '\n    Voice guidance.\n    '
+    assetRules: NotRequired[list[SaveAdvertiserRequestAdvertiserAssetRule]]
+    '\n    How generation may treat each kind of asset. An asset rule beats a role rule, then the default (product and logo: unaltered).\n    '
+    bannedTerms: NotRequired[list[str]]
+    '\n    Banned copy terms.\n    '
+    disclaimers: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedDisclaimersItem]]
+    '\n    Copy disclaimers.\n    '
+    rejected: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedRejected]
+    '\n    Inferred entries to leave out. Published entries stay; a rejected value no inferred entry matches changes nothing.\n    '
+    pages: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem]]
+    '\n    Official pages.\n    '
+    avatar: NotRequired[SaveAdvertiserRequestBrandAvatar]
+    '\n    The brand\'s avatar in four expressions, with the avatar\'s own voice. Saved on the brand record with save_brand; null clears the whole stated layer.\n    '
+    logos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo | SaveAdvertiserRequestAdvertiserBrandProfileStatedMark]]
+    '\n    The brand\'s logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit\'s logo.\n    '
+    assets: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset]]
+    '\n    The brand\'s key images and products, as Library images named by asset_id.\n    '
+    statedAbsence: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStatedStatedAbsence]
+    '\n    Confirmed absences.\n    '
+
+class SaveAdvertiserInputBrandProfile(TypedDict):
+    pendingDifferences: NotRequired[list[SaveAdvertiserInputBrandProfilePendingDifferencesItem]]
+    '\n    Pending differences.\n    '
+    stated: NotRequired[SaveAdvertiserRequestAdvertiserBrandProfileStated | None]
+    '\n    Stated profile; null clears it.\n    '
+    expectedRevision: NotRequired[int]
+    '\n    The profile\'s `revision` from the read, sent back unchanged. The save is refused if the profile changed since.\n    '
+
+SaveAdvertiserInputBrandProfileStatedValue: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStated
+
+SaveAdvertiserRequestBrandCountries: TypeAlias = list[str]
+
+SaveAdvertiserRequestChannels: TypeAlias = list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]]
+
+SaveAdvertiserRequestFootprintProposalBrandCountries: TypeAlias = list[str]
+
+SaveAdvertiserRequestFootprintProposalChannels: TypeAlias = list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]]
+
+class SaveAdvertiserInputFootprintProposal(TypedDict):
+    brandCountries: SaveAdvertiserRequestFootprintProposalBrandCountries
+    '\n    Canonical ISO 3166-1 alpha-2 countries that qualify this advertiser\'s AdCP BrandKey scope (for example, Nike Italy uses IT). An explicitly empty list means the advertiser works in all countries; it is not an advertiser with zero markets. Campaigns may inherit this market scope and refine it with delivery targeting.\n    '
+    channels: SaveAdvertiserRequestFootprintProposalChannels
+    basis: str
+    '\n    Reason for the recommendation, retained with the buyer-confirmed footprint.\n    '
+
+class SaveAdvertiserRequestLabelWriteEntry(TypedDict):
+    dimension: str
+    '\n    Key of a dimension, such as audience or vertical.\n    '
+    values: list[str]
+    '\n    Value slugs; [] clears.\n    '
+
+class SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap(TypedDict):
+    monthlyAmount: float | None
+    '\n    Media budget per billing cycle, in major units of currency; 0 = none; null removes the cap.\n    '
+    currency: NotRequired[str]
+    '\n    Required with an amount; omit when removing the cap.\n    '
+
+class SaveAdvertiserRequestSaveAdvertiserPrimeSpendingCap(TypedDict):
+    monthlyIus: int | None
+    '\n    IUs per billing cycle; 0 = none; null removes the cap.\n    '
+
+class SaveAdvertiserInput(TypedDict):
+    privateNotes: NotRequired[str | None]
+    '\n    Private buyer notes on this advertiser. Omit to preserve; null clears. Guide: /v3/manage-ads#private-advertiser-notes.\n    '
+    sponsoredBuyerCustomerId: NotRequired[str]
+    '\n    Server-issued self-serve buyer child scope from the Campaigns Page launch.\n    '
+    advertiserId: NotRequired[str]
+    '\n    ID of the advertiser to update. Omit to create a new one.\n    '
+    name: NotRequired[str]
+    '\n    Advertiser name. Required when creating.\n    '
+    brand: NotRequired[str]
+    '\n    Brand domain (e.g. "nike.com") or URL. Required when creating. Resolved via AdCP brand registry.\n    '
+    brandName: NotRequired[str]
+    '\n    Create only: the brand name the buyer supplied, for an unknown AAO registry entry. Ask for it when needed.\n    '
+    brand_id: NotRequired[str]
+    '\n    Create only: AdCP brand_id of a sub-brand the brand publishes.\n    '
+    publicBrand: NotRequired[bool]
+    '\n    Require a published brand.json or AAO-hosted profile when linking brand; no inferred branding.\n    '
+    identityContract: NotRequired[Literal["confirmed-v1"]]
+    '\n    Opt in to identity preview and confirmation. Guide: /v3/identity-setup.\n    '
+    preview: NotRequired[bool]
+    '\n    Preview an existing advertiser brand change without saving.\n    '
+    confirmationToken: NotRequired[str]
+    '\n    Brand-change preview token, supplied only after the human confirms the exact change.\n    '
+    primaryCurrency: NotRequired[str]
+    '\n    ISO 4217, e.g. "EUR". Optional on create; defaults to brandCountries currency, else "USD". Update to change.\n    '
+    brandCountries: NotRequired[SaveAdvertiserRequestBrandCountries]
+    '\n    ISO 3166-1 alpha-2 brand-market countries; [] = all countries. Required to create: a create without it is refused, never saved as all.\n    '
+    preferredTimezone: NotRequired[str]
+    '\n    IANA reporting timezone; defaults to brandCountries zone or UTC.\n    '
+    channels: NotRequired[SaveAdvertiserRequestChannels]
+    '\n    AdCP channel preferences; [] = all channels. Required to create: a create without it is refused. On update, replaces them.\n    '
+    footprintProposal: NotRequired[SaveAdvertiserInputFootprintProposal]
+    '\n    Before creating an advertiser, or setting markets/channels on one that has none, propose the countries and channels the brand likely needs from what you know of it, show them to the buyer, and wait for their answer (All countries / All channels is valid). Send the answer in brandCountries/channels and your proposal here; it is kept as evidence and never changes what is saved.\n    '
+    sandbox: NotRequired[bool]
+    '\n    Create only: true = test mode, no real spend. Omit = live. Permanent, cannot change after creation.\n    '
+    isArchived: NotRequired[bool]
+    '\n    true = archive, false = restore. Send alone with advertiserId (one) or advertiserIds (several).\n    '
+    advertiserIds: NotRequired[list[str]]
+    '\n    Bulk archive/restore with isArchived: up to 50 IDs in one call; results lists each outcome.\n    '
+    correlationId: NotRequired[str]
+    '\n    Tracing handle for this call. Not an idempotency key; the service does not deduplicate on this.\n    '
+    idempotencyKey: NotRequired[str]
+    '\n    Create-only: reuse one stable key for a logical create; use a new correlationId each attempt.\n    '
+    tracking: NotRequired[SaveAdvertiserInputTracking]
+    '\n    Advertiser tracker defaults, macros, and URL parameters inherited by campaigns and creatives.\n    '
+    labels: NotRequired[list[SaveAdvertiserRequestLabelWriteEntry]]
+    '\n    Replace labels per dimension; empty values clears.\n    '
+    sendCreativesToConnectedSellers: NotRequired[bool]
+    '\n    Sync the library to connected sellers that take creatives without a buy; false withdraws.\n    '
+    brandProfile: NotRequired[SaveAdvertiserInputBrandProfile]
+    '\n    The advertiser\'s stated brand profile, sent back whole as the read returns it. If the brand publishes a value in its brand.json, yours won\'t show: tell the person, and ask before saving it. Its brand kit, voice rules, banned terms, disclaimers, rejected values and pages save to your organization\'s brand record for the advertiser\'s brand, shared by its advertisers on that brand; logos, key images, asset rules, industry and statedAbsence stay with the advertiser. Save brandProfile in its own save_advertiser call with advertiserId. Needs Brand Studio; with Creative Engines alone, only stated.brandKit logo and colors. `stated: null` clears stated values.\n    '
+    creativeFeatures: NotRequired[list[SaveAdvertiserInputCreativeFeaturesItem]]
+    '\n    The advertiser\'s own groupings of its ads, each an AdCP creative feature: a closed question asked of every picture, a yes or no or a short list of answers; description is the question and what each answer means. Replaces the whole list; at most 8 being checked or ready. Each is checked automatically before its results show. Save in its own call with advertiserId. Needs creative tagging.\n    '
+    resolveBrand: NotRequired[str]
+    '\n    Domain to resolve to a brand card preview. Set this alone — no other fields.\n    '
+    assignAccount: NotRequired[SaveAdvertiserInputAssignAccount]
+    '\n    Requires advertiserId. For connection accounts use save_connection advertiserMapping.\n    '
+    unassignAccount: NotRequired[SaveAdvertiserInputUnassignAccount]
+    '\n    Remove a linked provider account. Requires advertiserId.\n    '
+    updateReportingBucket: NotRequired[SaveAdvertiserInputUpdateReportingBucket]
+    '\n    Change the reporting bucket for a linked account. Requires advertiserId.\n    '
+    mediaBudgetCap: NotRequired[SaveAdvertiserRequestSaveAdvertiserMediaBudgetCap]
+    '\n    Cap on the committed media for this advertiser, per billing cycle. Administrators only. Needs advertiserId, alone in its call; not accepted on create.\n    '
+    primeSpendingCap: NotRequired[SaveAdvertiserRequestSaveAdvertiserPrimeSpendingCap]
+    '\n    Cap on the Prime’s charged work for this advertiser. Administrators only. Needs advertiserId, alone in its call; not accepted on create.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveAdvertiserResultActionAccountUnassigned(TypedDict):
+    action: Literal["account_unassigned"]
+    advertiserId: str
+
+class SaveAdvertiserResultActionArchived(TypedDict):
+    action: Literal["archived"]
+    advertiserId: str
+
+class SaveAdvertiserResultActionBrandResolvedBrand(TypedDict):
+    domain: str
+    resolved: bool
+    pending: NotRequired[bool]
+    verified: bool
+
+class SaveAdvertiserResultActionBrandResolvedFootprintProposal(TypedDict):
+    brandCountries: list[Literal["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AS", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS", "YE", "YT", "ZA", "ZM", "ZW"]]
+    channels: list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]]
+    basis: str
+
+class SaveAdvertiserResultActionBrandResolved(TypedDict):
+    action: Literal["brand_resolved"]
+    brand: SaveAdvertiserResultActionBrandResolvedBrand
+    footprintProposal: SaveAdvertiserResultActionBrandResolvedFootprintProposal
+
+class SaveAdvertiserResultActionNeedsInputNeedsInputItem(TypedDict):
+    field: str
+    prompt: str
+
+class SaveAdvertiserResultActionNeedsInput(TypedDict):
+    action: Literal["needs_input"]
+    message: str
+    needsInput: list[SaveAdvertiserResultActionNeedsInputNeedsInputItem]
+
+class SaveAdvertiserResultActionPreviewAfter(TypedDict):
+    brand: str
+
+class SaveAdvertiserResultActionPreviewImpactSellersWillSeeNewAccountSellersItemKindLegacySalesAgent(TypedDict):
+    kind: Literal["legacy_sales_agent"]
+    salesAgentId: str
+
+class SaveAdvertiserResultActionPreviewImpactSellersWillSeeNewAccountSellersItemKindStorefront(TypedDict):
+    kind: Literal["storefront"]
+    sellerAccountId: NotRequired[int]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+    name: NotRequired[str]
+
+class SaveAdvertiserResultActionPreviewImpactSellersWillSeeNewAccount(TypedDict):
+    count: int
+    sellers: list[SaveAdvertiserResultActionPreviewImpactSellersWillSeeNewAccountSellersItemKindStorefront | SaveAdvertiserResultActionPreviewImpactSellersWillSeeNewAccountSellersItemKindLegacySalesAgent]
+    complete: bool
+    '\n    False when the advertiser has legacy direct seller connections: a seller reached only through one, with no buy sent there yet, is missing from count and sellers.\n    '
+    legacyConnections: int
+
+class SaveAdvertiserResultActionUpdatedNotShownItem(TypedDict):
+    field: Literal["brandKit.tagline", "brandKit.voice", "brandKit.colors", "brandKit.logo"]
+    reason: Literal["brand_json", "brand_owner", "library_logo"]
+
+class SaveAdvertiserResultActionUpdatedUnavailableIncludesItem(TypedDict):
+    include: str
+    reason: str
+
+class SaveAdvertiserSuccessAccount(TypedDict):
+    linkId: str | float
+    advertiserId: str
+
+class SaveAdvertiserResultActionAccountAssigned(TypedDict):
+    account: SaveAdvertiserSuccessAccount
+    action: Literal["account_assigned"]
+
+class SaveAdvertiserResultActionReportingBucketUpdated(TypedDict):
+    account: SaveAdvertiserSuccessAccount
+    action: Literal["reporting_bucket_updated"]
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccent: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccentItem: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimary: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimaryItem: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondary: TypeAlias = str
+
+SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondaryItem: TypeAlias = str
+
+class SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseBrandRef(TypedDict):
+    domain: str
+    brand_id: NotRequired[str]
+
+class SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseColors(TypedDict):
+    primary: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimary | list[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsPrimaryItem]]
+    secondary: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondary | list[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsSecondaryItem]]
+    accent: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccent | list[SaveAdvertiserSuccessAdvertiserBrandIdentityColorsAccentItem]]
+
+class SaveAdvertiserSuccessAdvertiserBrandIdentityValue(TypedDict):
+    brandRef: SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseBrandRef
+    name: str | None
+    logoUrl: str | None
+    manifestUrl: str | None
+    source: Literal["saved_brand_link", "brand_json", "hosted"] | None
+    grantsAuthority: Literal[False]
+    editingSupported: Literal[False]
+    colors: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseColors]
+
+class SaveAdvertiserSuccessAdvertiserIdentityChangeReceipt(TypedDict):
+    auditLogId: str
+    previousBrandLinkId: str
+    brandLinkId: str
+
+SaveAdvertiserSuccessAdvertiserIds: TypeAlias = list[str]
+
+class SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures(TypedDict):
+    monthlyAmount: float | None
+    '\n    The cap in `currency` per billing cycle; null when none is set.\n    '
+    currency: str | None
+    usedAmount: float
+    '\n    Committed media counted against the cap this cycle, in `currency`.\n    '
+    reached: bool
+    cycleStart: str
+    cycleEnd: str
+
+class SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached(TypedDict):
+    reached: bool
+
+class SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures(TypedDict):
+    monthlyIus: int | None
+    '\n    The cap in IUs per billing cycle; null when none is set.\n    '
+    usedIus: float
+    '\n    IUs the Prime has caused to be charged for the advertiser this cycle.\n    '
+    reached: bool
+    cycleStart: str
+    cycleEnd: str
+
+class SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached(TypedDict):
+    reached: bool
+
+class SaveAdvertiserSuccessAdvertiser(TypedDict):
+    advertiserId: str
+    privateNotes: NotRequired[str | None]
+    '\n    Private buyer notes on this advertiser. Omit to preserve; null clears. Guide: /v3/manage-ads#private-advertiser-notes.\n    '
+    name: str
+    status: str
+    sandbox: bool
+    primaryCurrency: str
+    brandCountries: JsonValue
+    brandCountriesKnown: bool
+    preferredTimezone: JsonValue
+    channels: list[JsonValue]
+    channelsKnown: bool
+    currencyLocked: bool
+    reportingTimezoneLocked: bool
+    brand: NotRequired[str]
+    brandIdentity: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityValue | None]
+    identityChangeReceipt: NotRequired[SaveAdvertiserSuccessAdvertiserIdentityChangeReceipt]
+    tracking: NotRequired[JsonValue]
+    sendCreativesToConnectedSellers: NotRequired[bool]
+    mediaBudgetCap: NotRequired[SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures | SaveAdvertiserSuccessAdvertiserMediaBudgetCapReached]
+    '\n    The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone else reads only reached.\n    '
+    primeSpendingCap: NotRequired[SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures | SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached]
+    '\n    The advertiser’s IU cap. An administrator reads the cap, the use and the cycle; anyone else reads only reached.\n    '
+
+class SaveAdvertiserSuccessAgentApproval(TypedDict):
+    id: str
+    '\n    Approval id.\n    '
+    kind: str
+    '\n    Kind of sensitive action, for example `buyer_child_account.create`.\n    '
+    state: Literal["pending", "executing", "succeeded", "failed", "rejected", "expired"]
+    '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
+    targetCustomerId: str
+    '\n    Account the action applies to.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
+    summary: str | None
+    '\n    What will happen, in one line. Null once the approval is final.\n    '
+    url: str
+    '\n    Page on our site where a signed-in person approves or rejects the request.\n    '
+    createdAt: str
+    expiresAt: str
+    decidedAt: str | None
+    completedAt: str | None
+    resultReference: dict[str, str | float | bool] | None
+    '\n    Reference to the result once succeeded.\n    '
+    failureCode: str | None
+    '\n    Reason code when the action failed.\n    '
+
+class SaveAdvertiserSuccessAgentApprovalRequiredApproversItem(TypedDict):
+    name: str | None
+    email: str | None
+
+class SaveAdvertiserSuccessAgentApprovalRequired(TypedDict):
+    action: Literal["approval_required"]
+    message: str
+    approval: SaveAdvertiserSuccessAgentApproval
+    approvers: NotRequired[list[SaveAdvertiserSuccessAgentApprovalRequiredApproversItem]]
+    '\n    The account\'s direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.\n    '
+
+SaveAdvertiserSuccessBrandUnverified: TypeAlias = bool
+
+class SaveAdvertiserSuccessCreativeFeaturesItemDefinition(TypedDict):
+    feature_id: str
+    '\n    Code for this grouping: lowercase letters, digits, "_" and ".", starting with a letter. It cannot repeat a generic tag.\n    '
+    type: Literal["binary", "categorical"]
+    '\n    "binary" for a yes or no, "categorical" for one of a closed list.\n    '
+    categories: NotRequired[list[str]]
+    '\n    Categorical only: two to 32 answers, each once. Say what each means in description.\n    '
+    description: str
+    '\n    The question asked of each picture, and what each answer means.\n    '
+
+class SaveAdvertiserSuccessCreativeFeaturesItem(TypedDict):
+    definition: SaveAdvertiserSuccessCreativeFeaturesItemDefinition
+    state: Literal["checking", "ready", "not_reliable"]
+    stateReason: str | None
+
+SaveAdvertiserSuccessCreativeFeatures: TypeAlias = "list[SaveAdvertiserSuccessCreativeFeaturesItem]"
+
+class SaveAdvertiserSuccessCreativeResync(TypedDict):
+    creativeCount: int
+    sellerCount: int
+
+SaveAdvertiserSuccessCurrencyDefaulted: TypeAlias = bool
+
+class SaveAdvertiserSuccessImpactLiveBuysStayOnCurrentBrand(TypedDict):
+    count: int
+    mediaBuyIds: list[str]
+
+class SaveAdvertiserSuccessImpactUndispatchedBuysMoveToNewBrand(TypedDict):
+    count: int
+    mediaBuyIds: list[str]
+
+class SaveAdvertiserResultActionPreviewImpact(TypedDict):
+    appliesTo: Literal["future buys"]
+    liveBuysStayOnCurrentBrand: SaveAdvertiserSuccessImpactLiveBuysStayOnCurrentBrand
+    undispatchedBuysMoveToNewBrand: SaveAdvertiserSuccessImpactUndispatchedBuysMoveToNewBrand
+    sellersWillSeeNewAccount: SaveAdvertiserResultActionPreviewImpactSellersWillSeeNewAccount
+
+class SaveAdvertiserResultActionPreview(TypedDict):
+    action: Literal["preview"]
+    identityContract: Literal["confirmed-v1"]
+    '\n    Opt in to identity preview and confirmation. Guide: /v3/identity-setup.\n    '
+    advertiserId: str
+    before: JsonValue
+    after: SaveAdvertiserResultActionPreviewAfter
+    confirmationToken: str
+    requiresConfirmation: bool
+    docs: str
+    impact: NotRequired[SaveAdvertiserResultActionPreviewImpact]
+
+SaveAdvertiserSuccessPartialWrite: TypeAlias = bool
+
+class SaveAdvertiserSuccessReceipt(TypedDict):
+    resourceId: str
+    auditEventId: str
+
+class SaveAdvertiserSuccessResultsItem(TypedDict):
+    advertiserId: str
+    ok: bool
+    code: NotRequired[str]
+    message: NotRequired[str]
+    partialWrite: NotRequired[bool]
+
+SaveAdvertiserSuccessResults: TypeAlias = "list[SaveAdvertiserSuccessResultsItem]"
+
+class SaveAdvertiserResultActionBulkArchived(TypedDict):
+    advertiserIds: SaveAdvertiserSuccessAdvertiserIds
+    results: SaveAdvertiserSuccessResults
+    partialWrite: NotRequired[SaveAdvertiserSuccessPartialWrite]
+    action: Literal["bulk_archived"]
+
+class SaveAdvertiserResultActionBulkRestored(TypedDict):
+    advertiserIds: SaveAdvertiserSuccessAdvertiserIds
+    results: SaveAdvertiserSuccessResults
+    partialWrite: NotRequired[SaveAdvertiserSuccessPartialWrite]
+    action: Literal["bulk_restored"]
+
+SaveAdvertiserSuccessTimezoneDefaulted: TypeAlias = bool
+
+class SaveAdvertiserResultActionCreated(TypedDict):
+    advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
+    creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
+    currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
+    timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
+    brandUnverified: NotRequired[SaveAdvertiserSuccessBrandUnverified]
+    receipt: NotRequired[SaveAdvertiserSuccessReceipt]
+    action: Literal["created"]
+
+class SaveAdvertiserResultActionRestored(TypedDict):
+    advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
+    creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
+    currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
+    timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
+    brandUnverified: NotRequired[SaveAdvertiserSuccessBrandUnverified]
+    receipt: NotRequired[SaveAdvertiserSuccessReceipt]
+    action: Literal["restored"]
+
+class SaveAdvertiserResultActionUnchanged(TypedDict):
+    advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
+    creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
+    currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
+    timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
+    brandUnverified: NotRequired[SaveAdvertiserSuccessBrandUnverified]
+    receipt: NotRequired[SaveAdvertiserSuccessReceipt]
+    action: Literal["unchanged"]
+
+class SaveAdvertiserResultActionUpdated(TypedDict):
+    advertiser: SaveAdvertiserSuccessAdvertiser
+    creativeFeatures: NotRequired[SaveAdvertiserSuccessCreativeFeatures]
+    creativeResync: NotRequired[SaveAdvertiserSuccessCreativeResync]
+    currencyDefaulted: NotRequired[SaveAdvertiserSuccessCurrencyDefaulted]
+    timezoneDefaulted: NotRequired[SaveAdvertiserSuccessTimezoneDefaulted]
+    brandUnverified: NotRequired[SaveAdvertiserSuccessBrandUnverified]
+    receipt: NotRequired[SaveAdvertiserSuccessReceipt]
+    action: Literal["updated"]
+    notShown: NotRequired[list[SaveAdvertiserResultActionUpdatedNotShownItem] | None]
+    '\n    The values this save changed that don\'t show, because a value that comes first is in their place. Each entry has `field`, the value\'s path in the stated profile, and `reason`: `brand_json`, the brand publishes its own in its brand.json; `brand_owner`, another organisation owns the brand and its values come first; or `library_logo`, the advertiser uses a logo from its Library, which comes first. It is left out when every saved value shows, and is `null` when that couldn\'t be checked, which the answer\'s text also says.\n    '
+    unavailableIncludes: NotRequired[list[SaveAdvertiserResultActionUpdatedUnavailableIncludesItem]]
+
+SaveAdvertiserResult: TypeAlias = "SaveAdvertiserResultActionPreview | SaveAdvertiserResultActionCreated | SaveAdvertiserResultActionUpdated | SaveAdvertiserResultActionUnchanged | SaveAdvertiserResultActionRestored | SaveAdvertiserResultActionBulkArchived | SaveAdvertiserResultActionBulkRestored | SaveAdvertiserResultActionNeedsInput | SaveAdvertiserResultActionArchived | SaveAdvertiserResultActionBrandResolved | SaveAdvertiserResultActionAccountAssigned | SaveAdvertiserResultActionReportingBucketUpdated | SaveAdvertiserResultActionAccountUnassigned | SaveAdvertiserSuccessAgentApprovalRequired"
+
+SaveAdvertiserSuccessValue: TypeAlias = JsonValue
+
 class SaveAgentInputAccessAdvertisersItem(TypedDict):
     advertiserId: str
     '\n    Advertiser ID receiving this exact role.\n    '
