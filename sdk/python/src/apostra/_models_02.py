@@ -2045,14 +2045,14 @@ class GetStatusResultResourcesItem(TypedDict):
     audience: Literal["all", "sales", "creative", "buyer"]
 
 class GetStatusResultSettingsSectionsItem(TypedDict):
-    id: Literal["people", "billing", "integrations", "communications", "api-keys", "distribution", "accounts", "support-channel"]
+    id: Literal["people", "billing", "integrations", "communications", "api-keys", "distribution", "accounts", "support-channel", "creative-engines"]
     scope: Literal["account", "organization"]
     tabs: NotRequired[list[str]]
     '\n    People only: the tabs this person may open inside it, in tab order (members, domain, single-sign-on).\n    '
 
 class GetStatusResultSettings(TypedDict):
     sections: list[GetStatusResultSettingsSectionsItem]
-    '\n    The settings this account and person may open, in menu order. A setting they cannot open is absent.\n    '
+    '\n    The settings this account and person may open, in menu order. A setting they cannot open is absent. support-channel opens from Help, and creative-engines is not drawn in the settings menu.\n    '
 
 class GetStatusResultSupportChannel(TypedDict):
     connected: bool

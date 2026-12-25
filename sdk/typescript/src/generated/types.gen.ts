@@ -15873,10 +15873,10 @@ export type GetStatusResponses = {
             };
             settings?: {
                 /**
-                 * The settings this account and person may open, in menu order. A setting they cannot open is absent.
+                 * The settings this account and person may open, in menu order. A setting they cannot open is absent. support-channel opens from Help, and creative-engines is not drawn in the settings menu.
                  */
                 sections: Array<{
-                    id: 'people' | 'billing' | 'integrations' | 'communications' | 'api-keys' | 'distribution' | 'accounts' | 'support-channel';
+                    id: 'people' | 'billing' | 'integrations' | 'communications' | 'api-keys' | 'distribution' | 'accounts' | 'support-channel' | 'creative-engines';
                     scope: 'account' | 'organization';
                     /**
                      * People only: the tabs this person may open inside it, in tab order (members, domain, single-sign-on).
@@ -61913,6 +61913,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
+            /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentMissionId?: string;
@@ -62648,6 +62652,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
@@ -63470,6 +63478,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
+            /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentMissionId?: string;
@@ -64202,6 +64214,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
+            /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentMissionId?: string;
@@ -64930,6 +64946,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
@@ -65662,6 +65682,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
@@ -66394,6 +66418,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
@@ -67290,6 +67318,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
@@ -68201,6 +68233,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
+            /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentMissionId?: string;
@@ -69026,6 +69062,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
+            /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentMissionId?: string;
@@ -69760,6 +69800,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
@@ -70496,6 +70540,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
@@ -71233,6 +71281,10 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
+            /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
             parentMissionId?: string;
@@ -71968,6 +72020,10 @@ export type SearchData = {
              * For kind mission: true keeps only the account-level Missions (no advertiser), false only those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both take it.
              */
             accountLevel?: boolean;
+            /**
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             */
+            mine?: true;
             /**
              * For kind mission: keeps the Missions of this account that are part of the Mission with this id (a prj_ id). The Mission’s own get lists all its parts, in every account of the organisation. Lists and grouped counts both take it.
              */
