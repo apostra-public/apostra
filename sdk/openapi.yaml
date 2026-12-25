@@ -155344,7 +155344,9 @@ components:
             - 'null'
         usedAmount:
           type: number
-          description: Committed media counted against the cap this cycle, in `currency`.
+          description: >-
+            Committed media counted against the cap this cycle, in `currency`. Leaves out synced campaigns with a
+            campaign-level or daily budget.
         reached:
           type: boolean
         cycleStart:

@@ -28773,7 +28773,7 @@ export type SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures = {
     monthlyAmount: number | null;
     currency: string | null;
     /**
-     * Committed media counted against the cap this cycle, in `currency`.
+     * Committed media counted against the cap this cycle, in `currency`. Leaves out synced campaigns with a campaign-level or daily budget.
      */
     usedAmount: number;
     reached: boolean;

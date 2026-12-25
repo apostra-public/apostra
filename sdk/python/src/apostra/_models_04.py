@@ -1162,7 +1162,7 @@ class SaveAdvertiserSuccessAdvertiserMediaBudgetCapFigures(TypedDict):
     '\n    The cap in `currency` per billing cycle; null when none is set.\n    '
     currency: str | None
     usedAmount: float
-    '\n    Committed media counted against the cap this cycle, in `currency`.\n    '
+    '\n    Committed media counted against the cap this cycle, in `currency`. Leaves out synced campaigns with a campaign-level or daily budget.\n    '
     reached: bool
     cycleStart: str
     cycleEnd: str
