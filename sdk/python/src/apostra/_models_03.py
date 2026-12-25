@@ -287,15 +287,35 @@ from ._models_02 import (
     GetSuccessObjectLastChangeSummary,
     GetSuccessObjectPaymentTerms,
     GetSuccessObjectPlanCurrent,
-    GetSuccessObjectPlanSuggestedPlanCommitmentMinor,
-    GetSuccessObjectPlanSuggestedPlanCurrency,
-    GetSuccessObjectPlanSuggestedPlanEntitlements,
-    GetSuccessObjectPlanSuggestedPlanEntitlementsValue as GetSuccessObjectPlanSuggestedPlanEntitlementsValue,
-    GetSuccessObjectPlanSuggestedPlanIncludedIus,
-    GetSuccessObjectPlanSuggestedPlanIuPriceMinor,
-    GetSuccessObjectPlanSuggestedPlanPlanId,
-    GetSuccessObjectPlanSuggestedPlanPlanName,
 )
+
+GetSuccessObjectPlanSuggestedPlanCommitmentMinor: TypeAlias = int
+
+GetSuccessObjectPlanSuggestedPlanCurrency: TypeAlias = str
+
+class GetSuccessObjectPlanSuggestedPlanEntitlementsCapacitiesItem(TypedDict):
+    target: Literal["COMPATIBILITY_WORKSPACE"]
+    unit: Literal["COUNT"]
+    limitCount: int
+
+class GetSuccessObjectPlanSuggestedPlanEntitlementsValue(TypedDict):
+    bundleName: str
+    features: list[str]
+    '\n    Feature keys the plan grants.\n    '
+    accountLimit: int | None
+    '\n    How many accounts the organization may hold, or null.\n    '
+    capacities: list[GetSuccessObjectPlanSuggestedPlanEntitlementsCapacitiesItem]
+    '\n    The bounded capacities the plan grants, each a target, a unit and a limit. Empty when the plan grants none.\n    '
+
+GetSuccessObjectPlanSuggestedPlanEntitlements: TypeAlias = "GetSuccessObjectPlanSuggestedPlanEntitlementsValue | None"
+
+GetSuccessObjectPlanSuggestedPlanIncludedIus: TypeAlias = int
+
+GetSuccessObjectPlanSuggestedPlanIuPriceMinor: TypeAlias = int
+
+GetSuccessObjectPlanSuggestedPlanPlanId: TypeAlias = str
+
+GetSuccessObjectPlanSuggestedPlanPlanName: TypeAlias = str
 
 class GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue(TypedDict):
     planId: GetSuccessObjectPlanSuggestedPlanPlanId
@@ -2477,6 +2497,8 @@ class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdver
     '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
     booking: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipBooking]
     '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
     sellersAsked: NotRequired[bool]
     '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
     through: NotRequired[str]
@@ -2527,7 +2549,7 @@ class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdver
     '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
     workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
     '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
-    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
     '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
     items: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipItems]
     '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '

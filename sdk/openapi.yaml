@@ -2139,6 +2139,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -2487,6 +2493,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -3910,6 +3917,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -4260,6 +4273,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -5551,6 +5565,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -5899,6 +5919,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -7177,6 +7198,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -7525,6 +7552,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -8804,6 +8832,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -9152,6 +9186,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -10438,6 +10473,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -10786,6 +10827,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -12071,6 +12113,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -13574,6 +13622,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -13915,6 +13969,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -15202,6 +15257,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -15544,6 +15605,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -16829,6 +16891,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -18335,6 +18403,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -19841,6 +19915,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -20182,6 +20262,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -21467,6 +21548,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -21809,6 +21896,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -23094,6 +23182,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -23442,6 +23536,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -24726,6 +24821,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -25074,6 +25175,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -26358,6 +26460,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -26706,6 +26814,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -27990,6 +28099,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -28338,6 +28453,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -29622,6 +29738,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -29970,6 +30092,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -31255,6 +31378,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -32761,6 +32890,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -34267,6 +34402,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -35773,6 +35914,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -36121,6 +36268,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -37405,6 +37553,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -38906,6 +39060,12 @@ paths:
                       required:
                         - proposals
                       additionalProperties: false
+                    planLineId:
+                      description: >-
+                        Mission only. With include ["lineOptions"], returns only this plan line's options. Use it to
+                        read the options a text read left out.
+                      type: string
+                      pattern: ^pln_[0-9a-f]{24}$
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -39254,6 +39414,7 @@ paths:
                           - canvas
                           - canvas_source
                           - canvas_versions
+                          - lineOptions
                           - lifecycle
                           - capacity
                           - roster
@@ -65002,11 +65163,11 @@ paths:
     post:
       operationId: save_buyer_agent
       summary: >-
-        Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access,
-        lifecycle state, or credential handoff.
+        Deprecated for your own buyer agents; use save_agent in your Agents account. Create a buyer agent, or with id
+        make one change: name, advertiser access, lifecycle state, or credential handoff.
       description: >-
-        Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access,
-        lifecycle state, or credential handoff.
+        Deprecated for your own buyer agents; use save_agent in your Agents account. Create a buyer agent, or with id
+        make one change: name, advertiser access, lifecycle state, or credential handoff.
       deprecated: true
       security:
         - apiKeyAuth: []

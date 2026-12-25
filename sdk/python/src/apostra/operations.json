@@ -1285,7 +1285,7 @@
         ]
       }
     ],
-    "summary": "Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff."
+    "summary": "Deprecated for your own buyer agents; use save_agent in your Agents account. Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff."
   },
   "save_buyer_operator": {
     "path": "/tools/save_buyer_operator",
