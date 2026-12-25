@@ -2540,7 +2540,7 @@ class SaveMissionInput(TypedDict):
     clientRequestId: NotRequired[SaveMissionRequestClientRequestId]
     '\n    Idempotency key for a create: repeating it returns the same Mission and conversation.\n    '
     name: NotRequired[str]
-    '\n    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".\n    '
+    '\n    Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Acme Outdoor — Q4 2027 Media Plan".\n    '
     objectives: NotRequired[str]
     '\n    What success is, in words, up to 2,000 characters (AdCP objectives).\n    '
     language: NotRequired[Literal["en", "de", "fr", "es", "pt", "it", "nl", "sv", "pl", "ja", "ko", "zh", "ar", "hi", "tr"] | None]
