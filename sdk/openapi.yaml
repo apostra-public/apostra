@@ -60759,11 +60759,11 @@ paths:
     post:
       operationId: save_agent
       summary: >-
-        Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys,
+        Register a Sales, Creative, Proposal or buyer Agent, or update an owned Agent: rename, certification buys,
         archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun
         (an owned agentId is never previewed). A connected agent is unverified as theirs.
       description: >-
-        Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys,
+        Register a Sales, Creative, Proposal or buyer Agent, or update an owned Agent: rename, certification buys,
         archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun
         (an owned agentId is never previewed). A connected agent is unverified as theirs.
       security:
@@ -60815,12 +60815,13 @@ paths:
                   minLength: 1
                   maxLength: 2000
                 kind:
-                  description: 'Agent kind to register: sales, creative or proposal.'
+                  description: 'Agent kind to register: sales, creative, proposal or buyer.'
                   type: string
                   enum:
                     - sales
                     - creative
                     - proposal
+                    - buyer
                 displayName:
                   description: Agent name.
                   type: string
@@ -61054,6 +61055,7 @@ paths:
                                   - SALES
                                   - CREATIVE
                                   - PROPOSAL
+                                  - BUYING
                               href:
                                 type: string
                               created:

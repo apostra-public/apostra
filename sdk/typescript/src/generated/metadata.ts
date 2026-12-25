@@ -1136,7 +1136,7 @@ export const operations = {
         ]
       }
     ],
-    "summary": "Register a Sales, Creative or Proposal Agent, or update an owned Agent: rename, allow certification buys, archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun (an owned agentId is never previewed). A connected agent is unverified as theirs."
+    "summary": "Register a Sales, Creative, Proposal or buyer Agent, or update an owned Agent: rename, certification buys, archive. To connect from a URL, send agentUrl with dryRun: true, show what was read, then send without dryRun (an owned agentId is never previewed). A connected agent is unverified as theirs."
   },
   "save_agent_record": {
     "path": "/tools/save_agent_record",
