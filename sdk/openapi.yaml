@@ -3280,6 +3280,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -3302,6 +3303,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -3816,6 +3818,7 @@ paths:
                               - session_event
                               - workspace_file
                               - prime_function
+                              - office
                         required:
                           - kind
                 - type: object
@@ -4946,6 +4949,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -4968,6 +4972,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -6583,6 +6588,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -6605,6 +6611,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -8208,6 +8215,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -8230,6 +8238,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -9833,6 +9842,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -9855,6 +9865,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -11466,6 +11477,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -11488,6 +11500,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -12965,6 +12978,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -12987,6 +13001,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -14591,6 +14606,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -14613,6 +14629,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -16218,6 +16235,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -16240,6 +16258,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -17722,6 +17741,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -17744,6 +17764,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -19226,6 +19247,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -19248,6 +19270,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -20850,6 +20873,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -20872,6 +20896,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -22475,6 +22500,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -22497,6 +22523,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -24105,6 +24132,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -24127,6 +24155,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -25735,6 +25764,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -25757,6 +25787,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -27365,6 +27396,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -27387,6 +27419,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -28995,6 +29028,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -29017,6 +29051,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -30626,6 +30661,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -30648,6 +30684,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -32130,6 +32167,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -32152,6 +32190,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -33634,6 +33673,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -33656,6 +33696,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -35138,6 +35179,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -35160,6 +35202,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -36768,6 +36811,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -36790,6 +36834,7 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -38272,6 +38317,7 @@ paths:
                             enum:
                               - audience
                               - advertiser_access
+                              - office
                         required:
                           - kind
                       then:
@@ -38294,6 +38340,1633 @@ paths:
                                     - notification_config
                                     - audience
                                     - advertiser_access
+                                    - office
+                                    - seller
+                              required:
+                                - kind
+                      then:
+                        required:
+                          - id
+                    - if:
+                        required:
+                          - version
+                      then:
+                        properties:
+                          kind:
+                            const: playbook
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - revision
+                      then:
+                        properties:
+                          kind:
+                            const: workspace_file
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: revisions
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: workspace_file
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - buyerAccountId
+                      then:
+                        properties:
+                          kind:
+                            const: media_buy
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - reportingStatusRequest
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: reporting_status
+                            required:
+                              - include
+                    - if:
+                        required:
+                          - advertiserId
+                      then:
+                        properties:
+                          kind:
+                            enum:
+                              - seller
+                              - event_source
+                              - creative
+                              - creative_format
+                              - creative_collection
+                              - catalog
+                              - audience
+                              - advertiser_access
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          kind:
+                            const: audience
+                        required:
+                          - kind
+                      then:
+                        required:
+                          - advertiserId
+                    - if:
+                        properties:
+                          kind:
+                            const: advertiser_access
+                        required:
+                          - kind
+                      then:
+                        required:
+                          - advertiserId
+                    - if:
+                        properties:
+                          kind:
+                            const: creative_format
+                        required:
+                          - kind
+                      then:
+                        allOf:
+                          - required:
+                              - advertiserId
+                          - allOf:
+                              - not:
+                                  required:
+                                    - sourceId
+                              - not:
+                                  required:
+                                    - include
+                    - if:
+                        anyOf:
+                          - required:
+                              - productQueryId
+                          - required:
+                              - productRevision
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: seller
+                            required:
+                              - kind
+                          - required:
+                              - advertiserId
+                          - properties:
+                              include:
+                                contains:
+                                  const: products
+                            required:
+                              - include
+                          - required:
+                              - productQueryId
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: products
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: seller
+                                required:
+                                  - kind
+                              - required:
+                                  - advertiserId
+                          - properties:
+                              kind:
+                                const: proposal
+                            required:
+                              - kind
+                          - properties:
+                              kind:
+                                const: media_buy
+                            required:
+                              - kind
+                    - if:
+                        required:
+                          - subscriptionsOffset
+                      then:
+                        properties:
+                          kind:
+                            const: notification_config
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - feedbackOffset
+                      then:
+                        properties:
+                          kind:
+                            const: rfp_turn
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - representationOffset
+                      then:
+                        properties:
+                          kind:
+                            const: rfp_turn
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - representationCursor
+                      then:
+                        properties:
+                          kind:
+                            const: rfp_turn
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - audienceOffset
+                      then:
+                        properties:
+                          kind:
+                            const: audience
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - proposalProductsCursor
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: proposal
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: products
+                            required:
+                              - include
+                    - not:
+                        allOf:
+                          - required:
+                              - representationCursor
+                          - required:
+                              - representationOffset
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: discounts
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: playbook
+                        required:
+                          - kind
+                    - if:
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: listing
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: discoveryCard
+                            required:
+                              - include
+                      then:
+                        properties:
+                          kind:
+                            const: seller
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: readiness
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: seller
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: teaching
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: seller
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: analytics
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: seller
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: demoEvaluation
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: seller
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: prebid
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: seller
+                        required:
+                          - kind
+                    - if:
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: decisionRecord
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: briefArtifact
+                            required:
+                              - include
+                      then:
+                        properties:
+                          kind:
+                            const: intelligence_run
+                        required:
+                          - kind
+                    - if:
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: poweredByAgent
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: testRuns
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: connectionContract
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: capabilities
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: creativeFormats
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: publisherProperties
+                            required:
+                              - include
+                      then:
+                        properties:
+                          kind:
+                            const: inventory_source
+                        required:
+                          - kind
+                    - if:
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: operating
+                            required:
+                              - include
+                          - properties:
+                              include:
+                                contains:
+                                  const: entitlements
+                            required:
+                              - include
+                      then:
+                        properties:
+                          kind:
+                            const: seller
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: certification
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: agent
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: accounts
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: advertiser
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: validationRuns
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: agent
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: webhookDeliveries
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: agent
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - validationRunId
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: agent
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: diagnostics
+                            required:
+                              - include
+                - type: object
+                  properties:
+                    kind:
+                      const: office
+                    id:
+                      not: {}
+                    window:
+                      description: 'For kind session_event: how much of the hit’s Session to read around it.'
+                      type: object
+                      properties:
+                        before:
+                          description: Events before the hit. Default 10.
+                          type: integer
+                          minimum: 0
+                          maximum: 40
+                        after:
+                          description: Events after the hit. Default 10.
+                          type: integer
+                          minimum: 0
+                          maximum: 40
+                      additionalProperties: false
+                    question:
+                      description: >-
+                        For kind session_event: the question the reader answers from the window. Without it the reader
+                        says what the window holds.
+                      type: string
+                      maxLength: 500
+                    cursor:
+                      description: 'For kind session_event: a reading’s cursor, to read the events it left out.'
+                      type: string
+                      minLength: 1
+                      maxLength: 2048
+                    after:
+                      description: >-
+                        For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the
+                        previous read. For a plan_step with include comments: commentsNextAfter.
+                      type: string
+                      minLength: 1
+                      maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
+                    sellersAsked:
+                      description: >-
+                        For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
+                        the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under
+                        another.
+                      type: boolean
+                    through:
+                      description: >-
+                        For kind session, with after: the snapshotThrough from the previous read, so new events do not
+                        shift the pages.
+                      type: string
+                      minLength: 1
+                      maxLength: 1024
+                    limit:
+                      description: 'For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.'
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                    threadStates:
+                      description: 'For a Mission conversation: keep only thread starts in these states.'
+                      minItems: 1
+                      maxItems: 32
+                      type: array
+                      items:
+                        type: string
+                        enum:
+                          - needs_you
+                          - evaluating
+                          - new
+                          - drafted
+                          - fixed
+                          - no_action_needed
+                    threadGroups:
+                      description: 'For a Mission conversation: keep only thread starts in these groups (a thread shows its group).'
+                      minItems: 1
+                      maxItems: 16
+                      type: array
+                      items:
+                        type: string
+                        enum:
+                          - needs_you
+                          - working
+                          - done
+                    openThreads:
+                      description: 'For a Mission conversation: keep only open threads.'
+                      type: boolean
+                      const: true
+                    eventKinds:
+                      description: >-
+                        For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one
+                        turn.
+                      minItems: 1
+                      maxItems: 11
+                      type: array
+                      items:
+                        type: string
+                        enum:
+                          - message
+                          - request
+                          - response
+                          - action
+                          - delivery
+                          - note
+                          - approval_decision
+                          - evidence_capture
+                          - amendment
+                          - system
+                          - turn_summary
+                    runsOf:
+                      description: >-
+                        For kind session: the id of a thread-starting event. Returns that thread's runs, 50 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    allRuns:
+                      description: >-
+                        For kind session: true returns every run across the Session's threads, 50 a page, instead of
+                        events; page with after. Not with runsOf.
+                      type: boolean
+                    runId:
+                      description: >-
+                        For kind session: a run id from a runs read. Returns that run's steps, oldest first, 25 a page,
+                        instead of events; page with after.
+                      type: string
+                      minLength: 1
+                      maxLength: 512
+                    buyerAccountId:
+                      description: >-
+                        For kind media_buy in a seller account: the campaign management account id, needed when the
+                        media-buy id alone is ambiguous across buyers.
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 9007199254740991
+                    memberAccountId:
+                      description: 'Required for kind member: the account the member belongs to, this account or a direct child.'
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 9007199254740991
+                    accountId:
+                      description: >-
+                        The Apostra accountId this call runs in, from get_status. On a member read without
+                        memberAccountId: deprecated, read as memberAccountId.
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 9007199254740991
+                    advertiserId:
+                      description: >-
+                        The owning advertiser id. Required for event_source, catalog, creative_format, audience,
+                        collection_list, and property_list (except a report read). creative and creative_collection take
+                        this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For
+                        seller, the advertiser to price include products for and read partnerStatus for, instead of the
+                        account.
+                      type: string
+                      pattern: ^[1-9]\d*$
+                    destination:
+                      type: object
+                      properties:
+                        channel:
+                          type: string
+                          enum:
+                            - display
+                            - olv
+                            - social
+                            - search
+                            - ctv
+                            - linear_tv
+                            - radio
+                            - streaming_audio
+                            - podcast
+                            - dooh
+                            - ooh
+                            - print
+                            - cinema
+                            - email
+                            - gaming
+                            - retail_media
+                            - influencer
+                            - affiliate
+                            - product_placement
+                            - sponsored_intelligence
+                          description: AdCP channel the asset would run on.
+                        countries:
+                          description: ISO country codes. Omit for worldwide.
+                          maxItems: 250
+                          type: array
+                          items:
+                            type: string
+                            pattern: ^[A-Z]{2}$
+                      required:
+                        - channel
+                      additionalProperties: false
+                      description: 'creative_asset: where it would run. Each row then carries permission.'
+                    reportId:
+                      description: >-
+                        For kind property_list with include report: the report id returned by a save_property_list
+                        check. No list id is needed.
+                      type: string
+                      minLength: 1
+                    identifierOffset:
+                      description: 'For kind property_list: where to start the next page of identifiers, from the previous read.'
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    identifierCategory:
+                      description: >-
+                        For kind property_list: which identifiers to page through: all (the default), unresolved, or
+                        registered.
+                      type: string
+                      enum:
+                        - all
+                        - unresolved
+                        - registered
+                    productQueryId:
+                      description: >-
+                        For kind seller with include products and advertiserId: the productQueryId from the previous
+                        read, to poll products that were still loading.
+                      type: string
+                      minLength: 1
+                      maxLength: 128
+                    productRevision:
+                      description: >-
+                        For kind seller, with productQueryId: the productRevision from the previous read, so only
+                        changes since then come back.
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    validationRunId:
+                      description: 'For kind agent with include diagnostics: one validation run id taken from validationRuns.'
+                      type: string
+                      format: uuid
+                      pattern: >-
+                        ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                    variantId:
+                      description: 'creative_session preview: a variants[].build_variant_id; omit for the saved draft.'
+                      type: string
+                      minLength: 1
+                    placement:
+                      description: >-
+                        Meta preview placement; the default is facebook_feed. A Creative is offered only the placements
+                        its format declares.
+                      type: string
+                      enum:
+                        - facebook_feed
+                        - instagram_feed
+                        - facebook_stories
+                        - instagram_stories
+                        - facebook_reels
+                        - instagram_reels
+                    pageId:
+                      description: >-
+                        creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account
+                        with several Pages and a Creative that keeps none.
+                      type: string
+                      minLength: 1
+                    sourceId:
+                      description: >-
+                        Which scope holds the object. Required for wholesale_product and modular_source work_item: the
+                        inventory source id from search. signal: the ad-server source; omit for a seller-catalog signal.
+                        creative, creative_collection, creative_session: the campaign id. creative_asset: the advertiser
+                        id.
+                      type: string
+                      minLength: 1
+                    workItemKind:
+                      description: >-
+                        Required for kind work_item: which queue holds it. plan_step is a campaign management account's
+                        plan step. modular_source also needs sourceId; the other queues take no sourceId.
+                      type: string
+                      enum:
+                        - creative_review
+                        - media_buy_approval
+                        - modular_source
+                        - contract_conflict
+                        - gam_cleanup
+                        - rfp_response
+                        - plan_step
+                    include:
+                      description: >-
+                        inventory_source:
+                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
+                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
+                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
+                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
+                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
+                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
+                        candidates. property_list: report
+                      type: array
+                      items:
+                        type: string
+                        enum:
+                          - diagnostics
+                          - adServerConnection
+                          - adServerStatus
+                          - syncHistory
+                          - sandboxAccount
+                          - modularReadiness
+                          - poweredByAgent
+                          - testRuns
+                          - feedTemplate
+                          - connectionContract
+                          - capabilities
+                          - creativeFormats
+                          - publisherProperties
+                          - mappingWorkspace
+                          - mediaBuys
+                          - proposals
+                          - creatives
+                          - recentActivity
+                          - deliverySummary
+                          - sourceIdentity
+                          - tracking
+                          - propertyLists
+                          - sellerScorecard
+                          - pulse
+                          - progress
+                          - testability
+                          - creativeCoverage
+                          - versions
+                          - discounts
+                          - rate_card
+                          - price_paid
+                          - effectiveOverlaySupport
+                          - approvalRouting
+                          - listing
+                          - identity
+                          - chatgpt
+                          - files
+                          - messaging
+                          - readiness
+                          - operating
+                          - entitlements
+                          - teaching
+                          - analytics
+                          - snapshots
+                          - demoEvaluation
+                          - prebid
+                          - commitmentRecord
+                          - scores
+                          - discoveryCard
+                          - booking
+                          - decisionRecord
+                          - briefArtifact
+                          - brief
+                          - products
+                          - evaluation
+                          - certification
+                          - validationRuns
+                          - webhookDeliveries
+                          - liveStatus
+                          - reporting_status
+                          - pendingChange
+                          - operations
+                          - accounts
+                          - brandProfile
+                          - publicDraft
+                          - presence
+                          - surfaceResults
+                          - library
+                          - authority
+                          - profile
+                          - chatAgent
+                          - paidResults
+                          - setup
+                          - inventory
+                          - preview
+                          - platform_preview
+                          - attachTargets
+                          - brandCheck
+                          - creativeFit
+                          - items
+                          - history
+                          - report
+                          - mediaBilling
+                          - usageDetail
+                          - pricing
+                          - contracts
+                          - paymentMethods
+                          - invoiceHistory
+                          - payouts
+                          - payable
+                          - reads
+                          - reasoning
+                          - answer
+                          - revisions
+                          - canvas
+                          - canvas_source
+                          - canvas_versions
+                          - lifecycle
+                          - capacity
+                          - roster
+                          - comments
+                          - source_access
+                          - rendition_blocks
+                          - visual_assets
+                          - extraction_diagnostics
+                          - composition_receipts
+                          - repeats
+                          - usage
+                          - rate_card_preview
+                          - avails_sheet_preview
+                          - product_sheet_preview
+                          - wholesale_pricing_preview
+                          - seller_account_feed_preview
+                    items:
+                      description: 'For kind catalog with include items: which items to return and the cursor for the next page.'
+                      type: object
+                      properties:
+                        filter:
+                          description: Filters for the catalog items page; every filter given must match.
+                          type: object
+                          properties:
+                            ids:
+                              description: Only catalog items with these exact AdCP item keys (e.g. hotel_id), up to 50.
+                              maxItems: 50
+                              type: array
+                              items:
+                                type: string
+                                minLength: 1
+                            gtins:
+                              description: Only catalog items with these exact product GTINs, up to 50.
+                              maxItems: 50
+                              type: array
+                              items:
+                                type: string
+                                minLength: 8
+                                maxLength: 14
+                            tags:
+                              description: Only catalog items carrying any of these tags.
+                              maxItems: 50
+                              type: array
+                              items:
+                                type: string
+                                minLength: 1
+                                maxLength: 64
+                            category:
+                              description: Only catalog items in exactly this category.
+                              type: string
+                              minLength: 1
+                              maxLength: 255
+                            text:
+                              description: Only catalog items whose text contains this phrase.
+                              type: string
+                              minLength: 1
+                              maxLength: 1000
+                          additionalProperties: false
+                        cursor:
+                          description: The cursor from the previous catalog items page.
+                          type: string
+                          minLength: 1
+                          maxLength: 128
+                      additionalProperties: false
+                    options:
+                      description: >-
+                        For kind material: which revision to read, paging for each collection, and selectors that narrow
+                        them.
+                      type: object
+                      properties:
+                        sourceRevision:
+                          description: Read this exact past source revision instead of the current one.
+                          type: integer
+                          exclusiveMinimum: 0
+                          maximum: 9007199254740991
+                        renditionRevision:
+                          description: Read this rendition of the source revision; omit for the active rendition.
+                          type: integer
+                          exclusiveMinimum: 0
+                          maximum: 9007199254740991
+                        pages:
+                          description: >-
+                            Paging for each collection in a material read. A candidates page needs no include; a page
+                            for any other collection applies only when you also request its matching include.
+                          type: object
+                          properties:
+                            candidates:
+                              description: >-
+                                Page through the extracted facts proposed for the playbook, rules, products, or seller
+                                profile. Default 25 rows; no include needed.
+                              $ref: '#/components/schemas/get_request_OptionsPagesCandidates'
+                            rendition_blocks:
+                              description: >-
+                                Page through extracted text blocks in reading order. Needs include rendition_blocks;
+                                default 50 rows.
+                              $ref: '#/components/schemas/get_request_OptionsPagesRenditionBlocks'
+                            visual_assets:
+                              description: Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.
+                              $ref: '#/components/schemas/get_request_OptionsPagesVisualAssets'
+                            extraction_diagnostics:
+                              description: >-
+                                Page through extraction warnings and errors. Needs include extraction_diagnostics;
+                                default 50 rows.
+                              $ref: '#/components/schemas/get_request_OptionsPagesExtractionDiagnostics'
+                            composition_receipts:
+                              description: >-
+                                Page through records of this material being used in RFP responses. Needs include
+                                composition_receipts; default 50 rows.
+                              $ref: '#/components/schemas/get_request_OptionsPagesCompositionReceipts'
+                            usage:
+                              description: >-
+                                Page through where this material was used. Needs include usage; at most 48 rows, sent to
+                                the app rather than to you.
+                              $ref: '#/components/schemas/get_request_OptionsPagesUsage'
+                            product_sheet:
+                              description: Page through the rows of a product-sheet preview. Needs include product_sheet_preview.
+                              $ref: '#/components/schemas/get_request_OptionsPagesProductSheet'
+                          additionalProperties: false
+                        select:
+                          description: >-
+                            Narrow the text blocks, images, and usage returned. A selector is ignored for collections it
+                            does not apply to.
+                          type: object
+                          properties:
+                            blockKinds:
+                              description: Keep only text blocks of these kinds, such as heading, table, or speaker_notes.
+                              maxItems: 9
+                              type: array
+                              items:
+                                type: string
+                                enum:
+                                  - heading
+                                  - paragraph
+                                  - list
+                                  - table
+                                  - caption
+                                  - speaker_notes
+                                  - ocr
+                                  - accessibility_text
+                                  - other
+                            unitId:
+                              description: Limit text blocks, images, and usage to one page, slide, or sheet by its unit ID.
+                              type: string
+                              minLength: 1
+                              maxLength: 80
+                            assetKinds:
+                              description: Keep only images of these kinds, such as photo, logo, or chart.
+                              maxItems: 8
+                              type: array
+                              items:
+                                type: string
+                                enum:
+                                  - photo
+                                  - illustration
+                                  - logo
+                                  - chart
+                                  - diagram
+                                  - screenshot
+                                  - background
+                                  - other
+                            reusePolicies:
+                              description: >-
+                                Keep only images whose reuse rights are any of these, for example allowed or
+                                requires_approval.
+                              maxItems: 4
+                              type: array
+                              items:
+                                type: string
+                                enum:
+                                  - allowed
+                                  - requires_approval
+                                  - prohibited
+                                  - unknown
+                            assetStatuses:
+                              description: Keep only images whose extraction finished as ready, degraded, or failed.
+                              maxItems: 3
+                              type: array
+                              items:
+                                type: string
+                                enum:
+                                  - ready
+                                  - degraded
+                                  - failed
+                          additionalProperties: false
+                      additionalProperties: false
+                    version:
+                      description: >-
+                        For kind playbook: read this past version with its content, for example to save it again as
+                        current. For business_rules, with businessRulesPolicy.
+                      type: integer
+                      minimum: 1
+                      maximum: 9007199254740991
+                    revision:
+                      description: 'For kind workspace_file: the revision to read, not the current one.'
+                      type: integer
+                      minimum: 1
+                      maximum: 9007199254740991
+                    businessRulesPolicy:
+                      description: 'For kind business_rules with version: the policy that numbers it.'
+                      type: string
+                      enum:
+                        - brief_acceptance
+                        - creative_policy
+                    subscriptionsOffset:
+                      description: >-
+                        For kind notification_config: where to start the next page of notification and agent event
+                        subscriptions, which come newest first.
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    connectionAccountsOffset:
+                      description: 'For kind connection: where to start the next page of provider accounts found on the connection.'
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    connectionMappingsOffset:
+                      description: 'For kind connection: where to start the next page of advertiser-to-account mappings.'
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    connectionAccountId:
+                      description: >-
+                        Required for kind connection with include inventory: the accounts[].id whose event sources and
+                        audiences to list.
+                      type: string
+                      pattern: ^[1-9]\d{0,18}$
+                    connectionInventoryOffset:
+                      description: 'For kind connection with include inventory: where to start the next page, 50 per page.'
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    connectionInventoryObjectType:
+                      description: 'For kind connection with include inventory: limit the page to seller audiences or event sources.'
+                      type: string
+                      enum:
+                        - audience
+                        - event_source
+                    connectionTarget:
+                      description: >-
+                        For kind connection: the seller or creative engine you expect this connection to reach. The read
+                        fails if it reaches another one.
+                      type: object
+                      properties:
+                        kind:
+                          type: string
+                          enum:
+                            - seller
+                            - creative_engine
+                          description: Whether the target is a seller or a creative engine.
+                        sellerAccountId:
+                          description: >-
+                            For kind seller: the seller's Account id. Not the seller object's id, which is a different
+                            number.
+                          type: integer
+                          exclusiveMinimum: 0
+                          maximum: 9007199254740991
+                        engineAccountId:
+                          description: >-
+                            For kind creative_engine: the engine's Account id. Not the engine object's id, which is a
+                            different number.
+                          type: integer
+                          exclusiveMinimum: 0
+                          maximum: 2147483647
+                      required:
+                        - kind
+                      additionalProperties: false
+                    feedbackOffset:
+                      description: 'For kind rfp_turn: where to start the next page of feedback, 20 per page.'
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    representationOffset:
+                      description: >-
+                        For kind rfp_turn: where to start the next page of representations, 50 per page. Not with
+                        representationCursor.
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    representationCursor:
+                      description: >-
+                        For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable.
+                        Not with representationOffset.
+                      type: string
+                      minLength: 1
+                      maxLength: 2048
+                    audienceOffset:
+                      description: 'For kind audience: where to start the next page of audiences, 50 per page; default 0.'
+                      type: integer
+                      minimum: 0
+                      maximum: 9007199254740991
+                    proposalProductsCursor:
+                      description: >-
+                        For kind proposal with include products: the cursor from the previous products page of the same
+                        proposal.
+                      type: string
+                      minLength: 1
+                      maxLength: 2048
+                    canvasSourceCursor:
+                      description: 'For include canvas_source: the nextCursor from the previous page of the same canvas.'
+                      type: string
+                      minLength: 1
+                      maxLength: 1024
+                  required:
+                    - kind
+                  additionalProperties: false
+                  allOf:
+                    - if:
+                        anyOf:
+                          - required:
+                              - after
+                          - required:
+                              - through
+                          - required:
+                              - limit
+                      then:
+                        properties:
+                          kind:
+                            const: session
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          kind:
+                            const: skill
+                        required:
+                          - kind
+                      then:
+                        not:
+                          required:
+                            - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: preview
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: brandCheck
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: creative
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: attachTargets
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: creative
+                            required:
+                              - kind
+                          - required:
+                              - advertiserId
+                    - if:
+                        properties:
+                          kind:
+                            const: catalog
+                        required:
+                          - kind
+                      then:
+                        required:
+                          - advertiserId
+                    - if:
+                        properties:
+                          items:
+                            properties:
+                              filter:
+                                required:
+                                  - status
+                            required:
+                              - filter
+                        required:
+                          - items
+                      then:
+                        properties:
+                          items:
+                            properties:
+                              filter:
+                                properties:
+                                  status:
+                                    const: approved
+                            required:
+                              - filter
+                        required:
+                          - items
+                    - if:
+                        required:
+                          - items
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: catalog
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: items
+                            required:
+                              - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: items
+                        required:
+                          - include
+                      then:
+                        properties:
+                          kind:
+                            const: catalog
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          kind:
+                            const: creative_session
+                        required:
+                          - kind
+                      then:
+                        not:
+                          required:
+                            - include
+                    - if:
+                        properties:
+                          kind:
+                            const: creative_session
+                        required:
+                          - kind
+                      then:
+                        not:
+                          allOf:
+                            - required:
+                                - sourceId
+                            - required:
+                                - advertiserId
+                    - if:
+                        properties:
+                          kind:
+                            const: creative_engine
+                        required:
+                          - kind
+                      then:
+                        not:
+                          required:
+                            - include
+                    - if:
+                        properties:
+                          kind:
+                            const: event_source
+                        required:
+                          - kind
+                      then:
+                        required:
+                          - advertiserId
+                    - if:
+                        required:
+                          - connectionTarget
+                      then:
+                        properties:
+                          kind:
+                            const: connection
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - connectionMappingsOffset
+                      then:
+                        properties:
+                          kind:
+                            const: connection
+                        required:
+                          - kind
+                    - if:
+                        required:
+                          - connectionAccountsOffset
+                      then:
+                        properties:
+                          kind:
+                            const: connection
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: inventory
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: connection
+                            required:
+                              - kind
+                          - required:
+                              - connectionAccountId
+                    - if:
+                        required:
+                          - connectionAccountId
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: connection
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: inventory
+                            required:
+                              - include
+                    - if:
+                        required:
+                          - connectionInventoryOffset
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: connection
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: inventory
+                            required:
+                              - include
+                    - if:
+                        required:
+                          - connectionInventoryObjectType
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: connection
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: inventory
+                            required:
+                              - include
+                    - if:
+                        properties:
+                          kind:
+                            const: wholesale_product
+                        required:
+                          - kind
+                      then:
+                        oneOf:
+                          - allOf:
+                              - required:
+                                  - sourceId
+                              - not:
+                                  required:
+                                    - advertiserId
+                          - allOf:
+                              - not:
+                                  required:
+                                    - sourceId
+                              - required:
+                                  - advertiserId
+                    - if:
+                        required:
+                          - options
+                      then:
+                        properties:
+                          kind:
+                            const: material
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          kind:
+                            enum:
+                              - creative_collection
+                              - creative
+                        required:
+                          - kind
+                      then:
+                        oneOf:
+                          - allOf:
+                              - required:
+                                  - sourceId
+                              - not:
+                                  required:
+                                    - advertiserId
+                          - allOf:
+                              - not:
+                                  required:
+                                    - sourceId
+                              - required:
+                                  - advertiserId
+                    - if:
+                        properties:
+                          kind:
+                            const: work_item
+                        required:
+                          - kind
+                      then:
+                        required:
+                          - workItemKind
+                    - if:
+                        properties:
+                          workItemKind:
+                            const: modular_source
+                        required:
+                          - workItemKind
+                      then:
+                        required:
+                          - sourceId
+                    - if:
+                        required:
+                          - queue
+                      then:
+                        properties:
+                          kind:
+                            const: work_item
+                        required:
+                          - kind
+                    - if:
+                        properties:
+                          workItemKind:
+                            const: modular_source
+                        required:
+                          - workItemKind
+                      then:
+                        not:
+                          required:
+                            - queue
+                    - if:
+                        allOf:
+                          - required:
+                              - queue
+                          - required:
+                              - status
+                      then:
+                        properties:
+                          status:
+                            const: pending
+                        required:
+                          - status
+                    - if:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: work_item
+                            required:
+                              - kind
+                          - not:
+                              properties:
+                                workItemKind:
+                                  const: modular_source
+                              required:
+                                - workItemKind
+                      then:
+                        not:
+                          required:
+                            - sourceId
+                    - if:
+                        properties:
+                          kind:
+                            enum:
+                              - audience
+                              - advertiser_access
+                              - office
+                        required:
+                          - kind
+                      then:
+                        not:
+                          required:
+                            - id
+                    - if:
+                        allOf:
+                          - not:
+                              properties:
+                                kind:
+                                  enum:
+                                    - source_options
+                                    - listing
+                                    - media_kit
+                                    - playbook
+                                    - business_rules
+                                    - coverage
+                                    - distribution
+                                    - notification_config
+                                    - audience
+                                    - advertiser_access
+                                    - office
                                     - seller
                               required:
                                 - kind
@@ -40297,6 +41970,7 @@ paths:
                               - account_relationship
                               - advertiser_access
                               - notification_config
+                              - office
                           object:
                             type: object
                             properties:

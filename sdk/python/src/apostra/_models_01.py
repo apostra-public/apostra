@@ -3723,6 +3723,56 @@ class GetInputKindMaterialWindow(TypedDict):
     after: NotRequired[int]
     '\n    Events after the hit. Default 10.\n    '
 
+class GetInputKindOfficeConnectionTarget(TypedDict):
+    kind: Literal["seller", "creative_engine"]
+    '\n    Whether the target is a seller or a creative engine.\n    '
+    sellerAccountId: NotRequired[int]
+    '\n    For kind seller: the seller\'s Account id. Not the seller object\'s id, which is a different number.\n    '
+    engineAccountId: NotRequired[int]
+    '\n    For kind creative_engine: the engine\'s Account id. Not the engine object\'s id, which is a different number.\n    '
+
+class GetInputKindOfficeDestination(TypedDict):
+    channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
+    '\n    AdCP channel the asset would run on.\n    '
+    countries: NotRequired[list[str]]
+    '\n    ISO country codes. Omit for worldwide.\n    '
+
+class GetInputKindOfficeItemsFilter(TypedDict):
+    ids: NotRequired[list[str]]
+    '\n    Only catalog items with these exact AdCP item keys (e.g. hotel_id), up to 50.\n    '
+    gtins: NotRequired[list[str]]
+    '\n    Only catalog items with these exact product GTINs, up to 50.\n    '
+    tags: NotRequired[list[str]]
+    '\n    Only catalog items carrying any of these tags.\n    '
+    category: NotRequired[str]
+    '\n    Only catalog items in exactly this category.\n    '
+    text: NotRequired[str]
+    '\n    Only catalog items whose text contains this phrase.\n    '
+
+class GetInputKindOfficeItems(TypedDict):
+    filter: NotRequired[GetInputKindOfficeItemsFilter]
+    '\n    Filters for the catalog items page; every filter given must match.\n    '
+    cursor: NotRequired[str]
+    '\n    The cursor from the previous catalog items page.\n    '
+
+class GetInputKindOfficeOptionsSelect(TypedDict):
+    blockKinds: NotRequired[list[Literal["heading", "paragraph", "list", "table", "caption", "speaker_notes", "ocr", "accessibility_text", "other"]]]
+    '\n    Keep only text blocks of these kinds, such as heading, table, or speaker_notes.\n    '
+    unitId: NotRequired[str]
+    '\n    Limit text blocks, images, and usage to one page, slide, or sheet by its unit ID.\n    '
+    assetKinds: NotRequired[list[Literal["photo", "illustration", "logo", "chart", "diagram", "screenshot", "background", "other"]]]
+    '\n    Keep only images of these kinds, such as photo, logo, or chart.\n    '
+    reusePolicies: NotRequired[list[Literal["allowed", "requires_approval", "prohibited", "unknown"]]]
+    '\n    Keep only images whose reuse rights are any of these, for example allowed or requires_approval.\n    '
+    assetStatuses: NotRequired[list[Literal["ready", "degraded", "failed"]]]
+    '\n    Keep only images whose extraction finished as ready, degraded, or failed.\n    '
+
+class GetInputKindOfficeWindow(TypedDict):
+    before: NotRequired[int]
+    '\n    Events before the hit. Default 10.\n    '
+    after: NotRequired[int]
+    '\n    Events after the hit. Default 10.\n    '
+
 class GetInputKindPrimeFunctionConnectionTarget(TypedDict):
     kind: Literal["seller", "creative_engine"]
     '\n    Whether the target is a seller or a creative engine.\n    '
@@ -4297,6 +4347,10 @@ class GetInputKindMaterialBookingNewCampaign(TypedDict):
     budget: GetRequestBookingNewCampaignBudget
     '\n    Total the campaign still to be made would hold.\n    '
 
+class GetInputKindOfficeBookingNewCampaign(TypedDict):
+    budget: GetRequestBookingNewCampaignBudget
+    '\n    Total the campaign still to be made would hold.\n    '
+
 class GetInputKindPrimeFunctionBookingNewCampaign(TypedDict):
     budget: GetRequestBookingNewCampaignBudget
     '\n    Total the campaign still to be made would hold.\n    '
@@ -4523,6 +4577,20 @@ class GetInputKindMaterialBooking(TypedDict):
     campaignId: NotRequired[str]
     '\n    The campaign these would be booked into.\n    '
     newCampaign: NotRequired[GetInputKindMaterialBookingNewCampaign]
+    '\n    Instead of campaignId: a campaign still to be made.\n    '
+
+class GetInputKindOfficeBookingProposalsItem(TypedDict):
+    proposalId: str
+    '\n    Id of a proposal that answers this RFP.\n    '
+    budget: NotRequired[GetRequestBookingProposalsItemBudget]
+    '\n    The amount to book, as save_media_buy\'s budget. Send one for a proposal that states no amount.\n    '
+
+class GetInputKindOfficeBooking(TypedDict):
+    proposals: list[GetInputKindOfficeBookingProposalsItem]
+    '\n    In the order you will book them.\n    '
+    campaignId: NotRequired[str]
+    '\n    The campaign these would be booked into.\n    '
+    newCampaign: NotRequired[GetInputKindOfficeBookingNewCampaign]
     '\n    Instead of campaignId: a campaign still to be made.\n    '
 
 class GetInputKindPrimeFunctionBookingProposalsItem(TypedDict):
@@ -6259,6 +6327,133 @@ class GetInputKindMaterial(TypedDict):
     connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
     '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
     connectionTarget: NotRequired[GetInputKindMaterialConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindOfficeOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindOfficeOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindOfficeOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindOfficeOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindOffice(TypedDict):
+    kind: Literal["office"]
+    window: NotRequired[GetInputKindOfficeWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindOfficeBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindOfficeDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindOfficeItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindOfficeOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindOfficeConnectionTarget]
     '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
     feedbackOffset: NotRequired[int]
     '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '

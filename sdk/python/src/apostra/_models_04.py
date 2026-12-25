@@ -6,6 +6,231 @@ from ._models_03 import (
     JsonValue,
 )
 
+class SaveAccountInputMediaPartnerLimitValue(TypedDict):
+    ownStorefronts: NotRequired[bool]
+    '\n    true limits the account to the Organization\'s own Storefronts, as a rule that follows them as they come and go.\n    '
+    sellerAccountIds: NotRequired[list[int]]
+    '\n    Seller Account ids the account may use, named as save_connection names sellers. At most 100.\n    '
+
+class SaveAccountInputPacingBandsValue(TypedDict):
+    farBehindBelow: float
+    '\n    Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.\n    '
+    behindBelow: float
+    '\n    Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be below aheadFrom.\n    '
+    aheadFrom: float
+    '\n    Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is on_pace.\n    '
+
+class SaveAccountInputSettings(TypedDict):
+    company: NotRequired[str]
+    '\n    Company label shown for this Account.\n    '
+
+class SaveAccountInput(TypedDict):
+    id: NotRequired[int]
+    '\n    Existing direct child Account id returned by search. Omit it to create a child Account.\n    '
+    accountId: NotRequired[int]
+    '\n    Apostra accountId this call runs in, from get_status. Without id or accountType: deprecated, read as id.\n    '
+    name: NotRequired[str]
+    '\n    Account name: the name of a new Account, or the new name of an existing one (needs reason, and website approval).\n    '
+    settings: NotRequired[SaveAccountInputSettings]
+    '\n    Safe display settings only, saved at once. Send it alone, not with another change.\n    '
+    organizationId: NotRequired[int]
+    '\n    The Organization to act in, when you are not in its Organization account. You must directly administer it, or be an Apostra platform operator. Omit it to act in this account.\n    '
+    isArchived: NotRequired[bool]
+    '\n    true archives the Account and false restores it, each after website approval. Needs id and reason; send it alone.\n    '
+    accountType: NotRequired[Literal["buyer", "seller", "developer"]]
+    '\n    Create only: the kind of the new Account. An Agents account owns agents.\n    '
+    sellingMode: NotRequired[Literal["listing", "storefront"]]
+    '\n    Create a seller as listing or storefront; get_status says what the plan allows. Not for other types.\n    '
+    operatingMode: NotRequired[Literal["LISTING_ONLY", "AGENTIC_MEDIA_COMPANY"]]
+    '\n    Deprecated; use sellingMode.\n    '
+    demoStorefront: NotRequired[Literal[True]]
+    '\n    Create only, a seller: a Demo Storefront (synthetic sample inventory, never charged). The Organization\'s direct administrator may, one at a time (get_status says if you can); so may a platform operator.\n    '
+    customerDomain: NotRequired[str | None]
+    '\n    Create only: the new Account domain, or null for none.\n    '
+    requireSpendApproval: NotRequired[bool]
+    '\n    With id of a campaign management account: whether new spend waits for website approval. true saves; false needs reason and approval. Send it alone.\n    '
+    autonomyPaused: NotRequired[bool]
+    '\n    With id of a campaign management account: true stops every Mission\'s lead at once, for anyone with write. false clears the account stop, for an administrator; it resumes no Mission. Send it alone, with only reason and dryRun.\n    '
+    pacingBands: NotRequired[SaveAccountInputPacingBandsValue | None]
+    '\n    With id of a campaign management account: the bands, in percent of the pacing index, that a buy\'s paceVerdict is judged against: under farBehindBelow is far_behind, under behindBelow is behind, under aheadFrom is on_pace, otherwise ahead. They must rise. null clears them: the defaults 85, 95 and 110 apply. Saves at once for an administrator. Send it alone, with only dryRun.\n    '
+    mediaPartnerLimit: NotRequired[SaveAccountInputMediaPartnerLimitValue | None]
+    '\n    With id of a campaign management account: the media partners it may use, set by an administrator of its Organization, never by the account\'s own administrators. { ownStorefronts, sellerAccountIds } sets or replaces the whole limit. null removes it. Saves at once. Send it alone, with only dryRun.\n    '
+    reason: NotRequired[str]
+    '\n    Why this change is needed, shown to the approver. Required to create, rename, archive, restore or turn spend approval off. Optional with autonomyPaused, kept with the stop.\n    '
+    dryRun: NotRequired[bool]
+    '\n    true checks the change and returns what would be requested, recording nothing. Send no idempotencyKey with it.\n    '
+    idempotencyKey: NotRequired[str]
+    '\n    Stable UUID for this change. Required unless dryRun; repeat the same call to see the approval outcome.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+
+class SaveAccountResultActionPreviewBlockersCampaignsItem(TypedDict):
+    campaignId: str
+    name: str
+    status: str | None
+
+class SaveAccountResultActionPreviewBlockersMediaBuysItem(TypedDict):
+    mediaBuyId: str
+    name: str
+    status: str
+    campaignId: str | None
+
+class SaveAccountResultActionPreviewBlockersStorefrontsItemSourcesItem(TypedDict):
+    sourceId: str
+    name: str
+    status: str
+
+class SaveAccountResultActionPreviewBlockersStorefrontsItem(TypedDict):
+    name: str
+    sources: list[SaveAccountResultActionPreviewBlockersStorefrontsItemSourcesItem]
+    sellerAccountId: NotRequired[int]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+
+class SaveAccountResultActionPreviewBlockers(TypedDict):
+    campaigns: list[SaveAccountResultActionPreviewBlockersCampaignsItem]
+    mediaBuys: list[SaveAccountResultActionPreviewBlockersMediaBuysItem]
+    storefronts: list[SaveAccountResultActionPreviewBlockersStorefrontsItem]
+    truncated: bool
+
+class SaveAccountResultActionPreview(TypedDict):
+    action: Literal["preview"]
+    change: Literal["create", "rename", "archive", "restore", "disable_spend_approval", "enable_spend_approval", "stop_autonomy", "clear_autonomy_stop", "set_pacing_bands", "clear_pacing_bands", "set_media_partner_limit", "clear_media_partner_limit"]
+    canRequest: bool
+    '\n    Whether the same call without dryRun would be recorded.\n    '
+    name: str
+    '\n    The proposed name for a create, and the current name of the Account otherwise.\n    '
+    id: NotRequired[str]
+    newName: NotRequired[str]
+    accountType: NotRequired[Literal["buyer", "seller", "developer"]]
+    sellingMode: NotRequired[Literal["listing", "storefront"] | None]
+    operatingMode: NotRequired[Literal["LISTING_ONLY", "AGENTIC_MEDIA_COMPANY"] | None]
+    consumesPaidWorkspace: NotRequired[bool]
+    missionsPaused: NotRequired[int]
+    '\n    A stop preview: how many active or draft Missions it would pause.\n    '
+    blockerReason: NotRequired[str | None]
+    campaignBlockers: NotRequired[int]
+    mediaBuyBlockers: NotRequired[int]
+    storefrontBlockers: NotRequired[int]
+    blockers: NotRequired[SaveAccountResultActionPreviewBlockers]
+    projectsPaused: NotRequired[int]
+    '\n    Deprecated: use missionsPaused.\n    '
+
+class SaveAccountSuccessAgentApproval(TypedDict):
+    id: str
+    '\n    Approval id.\n    '
+    kind: str
+    '\n    Kind of sensitive action, for example `buyer_child_account.create`.\n    '
+    state: Literal["pending", "executing", "succeeded", "failed", "rejected", "expired"]
+    '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
+    targetCustomerId: str
+    '\n    Account the action applies to.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
+    summary: str | None
+    '\n    What will happen, in one line. Null once the approval is final.\n    '
+    url: str
+    '\n    Page on our site where a signed-in person approves or rejects the request.\n    '
+    createdAt: str
+    expiresAt: str
+    decidedAt: str | None
+    completedAt: str | None
+    resultReference: dict[str, str | float | bool] | None
+    '\n    Reference to the result once succeeded.\n    '
+    failureCode: str | None
+    '\n    Reason code when the action failed.\n    '
+
+class SaveAccountSuccessAgentApprovalRequiredApproversItem(TypedDict):
+    name: str | None
+    email: str | None
+
+class SaveAccountSuccessAgentApprovalRequired(TypedDict):
+    action: Literal["approval_required"]
+    message: str
+    approval: SaveAccountSuccessAgentApproval
+    approvers: NotRequired[list[SaveAccountSuccessAgentApprovalRequiredApproversItem]]
+    '\n    The account\'s direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.\n    '
+
+SaveAccountSuccessAutonomyPaused: TypeAlias = bool
+
+SaveAccountSuccessMissionsPaused: TypeAlias = int
+
+SaveAccountSuccessProjectsPaused: TypeAlias = SaveAccountSuccessMissionsPaused
+
+class SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValueSetByValue(TypedDict):
+    id: str
+    name: str | None
+
+class SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValue(TypedDict):
+    ownStorefronts: bool
+    '\n    true limits the account to the Organization\'s own Storefronts, as a rule that follows them as they come and go.\n    '
+    sellerAccountIds: list[int]
+    '\n    The sellers the limit names, by seller Account id.\n    '
+    partnerCount: int
+    '\n    How many Storefronts the limit allows now: the named sellers plus the Organization’s own Storefronts when ownStorefronts is true.\n    '
+    setAt: str
+    '\n    When the limit was last set.\n    '
+    setBy: SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValueSetByValue | None
+    '\n    The Organization administrator who set it. null unless you administer the Organization.\n    '
+
+class SaveAccountSuccessSaveAccountObjectPacingBandsValue(TypedDict):
+    farBehindBelow: float
+    '\n    Percent of the pacing index below which a buy is far_behind. Must be below behindBelow.\n    '
+    behindBelow: float
+    '\n    Percent of the pacing index below which a buy is behind, from farBehindBelow up. Must be below aheadFrom.\n    '
+    aheadFrom: float
+    '\n    Percent of the pacing index from which a buy is ahead. Below it, from behindBelow up, a buy is on_pace.\n    '
+
+class SaveAccountSuccessSaveAccountObjectSettings(TypedDict):
+    company: str
+
+class SaveAccountSuccessSaveAccountObject(TypedDict):
+    id: str
+    name: str
+    company: str
+    accountType: Literal["buyer", "seller", "developer"]
+    enabled: bool
+    status: Literal["ACTIVE", "ARCHIVED"]
+    archivedAt: str | None
+    organizationId: str | None
+    '\n    The Organization the account sits in; null for a standalone account, one that sits in no Organization.\n    '
+    settings: SaveAccountSuccessSaveAccountObjectSettings
+    requireSpendApproval: bool | None
+    '\n    Whether new spend waits for website approval: a boolean on a campaign management account, null otherwise.\n    '
+    pacingBands: SaveAccountSuccessSaveAccountObjectPacingBandsValue | None
+    '\n    The bands, in percent of the pacing index, that paceVerdict is judged against. null means the defaults, 85, 95 and 110.\n    '
+    mediaPartnerLimit: SaveAccountSuccessSaveAccountObjectMediaPartnerLimitValue | None
+    '\n    The Organization limit on the media partners this account may use. null when it has none.\n    '
+
+class SaveAccountResultActionSaved(TypedDict):
+    action: Literal["saved"]
+    accessChanged: Literal[False]
+    lifecycleChanged: Literal[False]
+    object: SaveAccountSuccessSaveAccountObject
+    autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
+    '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
+    missionsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
+    '\n    With autonomyPaused: true, how many active or draft Missions this call paused.\n    '
+    projectsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
+    '\n    Deprecated: use missionsPaused.\n    '
+
+class SaveAccountResultActionUnchanged(TypedDict):
+    action: Literal["unchanged"]
+    accessChanged: Literal[False]
+    lifecycleChanged: Literal[False]
+    object: SaveAccountSuccessSaveAccountObject
+    autonomyPaused: NotRequired[SaveAccountSuccessAutonomyPaused]
+    '\n    With autonomyPaused: whether the account stop is on after this call.\n    '
+    missionsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
+    '\n    With autonomyPaused: true, how many active or draft Missions this call paused.\n    '
+    projectsPaused: NotRequired[SaveAccountSuccessMissionsPaused]
+    '\n    Deprecated: use missionsPaused.\n    '
+
+SaveAccountResult: TypeAlias = SaveAccountResultActionSaved | SaveAccountResultActionUnchanged | SaveAccountResultActionPreview | SaveAccountSuccessAgentApprovalRequired
+
+SaveAccountResultObject: TypeAlias = SaveAccountSuccessSaveAccountObject
+
+SaveAccountResultObjectSettings: TypeAlias = SaveAccountSuccessSaveAccountObjectSettings
+
 SaveAdvertiserAccessRequestAccessRequestId: TypeAlias = str
 
 class SaveAdvertiserAccessInputAccessRequest(TypedDict):
