@@ -48103,6 +48103,7 @@ paths:
                                     - distribution
                                     - accounts
                                     - support-channel
+                                    - creative-engines
                                 scope:
                                   type: string
                                   enum:
@@ -48121,7 +48122,8 @@ paths:
                               additionalProperties: false
                             description: >-
                               The settings this account and person may open, in menu order. A setting they cannot open
-                              is absent.
+                              is absent. support-channel opens from Help, and creative-engines is not drawn in the
+                              settings menu.
                         required:
                           - sections
                         additionalProperties: false
@@ -93675,6 +93677,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -95902,6 +95912,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -99008,6 +99026,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -101224,6 +101250,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -103439,6 +103473,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -105652,6 +105694,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -107874,6 +107924,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -111894,6 +111952,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -115873,6 +115939,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -118988,6 +119062,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -121214,6 +121296,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -123437,6 +123527,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -125660,6 +125758,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
@@ -127884,6 +127990,14 @@ paths:
                             those that belong to an advertiser. Not with advertiserId. Lists and grouped counts both
                             take it.
                           type: boolean
+                        mine:
+                          description: >-
+                            For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
+                            wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
+                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
+                            grouped counts both take it.
+                          type: boolean
+                          const: true
                         parentMissionId:
                           description: >-
                             For kind mission: keeps the Missions of this account that are part of the Mission with this
