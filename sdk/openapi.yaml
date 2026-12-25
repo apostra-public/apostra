@@ -89730,10 +89730,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -91957,10 +91957,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -94185,10 +94185,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -95063,10 +95063,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -97291,10 +97291,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -99500,10 +99500,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -101719,10 +101719,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -103935,10 +103935,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -106149,10 +106149,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -107042,10 +107042,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -107949,10 +107949,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -110175,10 +110175,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -111066,10 +111066,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -111928,10 +111928,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -114154,10 +114154,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -115043,10 +115043,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -117269,10 +117269,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -119492,10 +119492,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -121715,10 +121715,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
@@ -123939,10 +123939,10 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (page matches for query) or browse (app rows). seller:
-                        commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller
-                        media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery,
-                        assets (tag, click URL), brandCheck, creativeFit (filter.campaignId; fit per product). Buyer
+                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
+                        deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
+                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
                         filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
                         advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
