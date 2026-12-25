@@ -1113,6 +1113,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -1228,7 +1259,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -1473,6 +1504,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -1588,7 +1650,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'propertyClaims' | 'collections' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'propertyClaims' | 'collections' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -1804,6 +1866,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -1919,7 +2012,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -2131,6 +2224,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -2246,7 +2370,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -2459,6 +2583,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -2574,7 +2729,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -2791,6 +2946,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -2906,7 +3092,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -3121,6 +3307,37 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
+        /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
         /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
@@ -3447,6 +3664,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -3558,7 +3806,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -3775,6 +4023,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -3886,7 +4165,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -4102,6 +4381,37 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
+        /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
         /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
@@ -4431,6 +4741,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -4759,6 +5100,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -4870,7 +5242,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -5087,6 +5459,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -5198,7 +5601,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -5415,6 +5818,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -5530,7 +5964,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -5746,6 +6180,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -5861,7 +6326,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -6077,6 +6542,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -6192,7 +6688,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -6408,6 +6904,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -6523,7 +7050,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -6739,6 +7266,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -6854,7 +7412,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -7069,6 +7627,37 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
+        /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
         /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
@@ -7398,6 +7987,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -7725,6 +8345,37 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
+        /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
         /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
@@ -8054,6 +8705,37 @@ export type GetData = {
          */
         after?: string;
         /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
+        /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
         sellersAsked?: boolean;
@@ -8169,7 +8851,7 @@ export type GetData = {
         /**
          * inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report
          */
-        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
+        include?: Array<'diagnostics' | 'adServerConnection' | 'adServerStatus' | 'syncHistory' | 'sandboxAccount' | 'modularReadiness' | 'poweredByAgent' | 'testRuns' | 'feedTemplate' | 'connectionContract' | 'capabilities' | 'creativeFormats' | 'publisherProperties' | 'mappingWorkspace' | 'mediaBuys' | 'proposals' | 'creatives' | 'recentActivity' | 'deliverySummary' | 'sourceIdentity' | 'tracking' | 'propertyLists' | 'sellerScorecard' | 'pulse' | 'progress' | 'testability' | 'creativeCoverage' | 'versions' | 'discounts' | 'rate_card' | 'price_paid' | 'effectiveOverlaySupport' | 'approvalRouting' | 'listing' | 'identity' | 'chatgpt' | 'files' | 'messaging' | 'readiness' | 'operating' | 'entitlements' | 'teaching' | 'analytics' | 'snapshots' | 'demoEvaluation' | 'prebid' | 'commitmentRecord' | 'scores' | 'discoveryCard' | 'booking' | 'decisionRecord' | 'briefArtifact' | 'brief' | 'products' | 'evaluation' | 'certification' | 'validationRuns' | 'webhookDeliveries' | 'liveStatus' | 'reporting_status' | 'pendingChange' | 'operations' | 'accounts' | 'brandProfile' | 'publicDraft' | 'presence' | 'surfaceResults' | 'library' | 'authority' | 'profile' | 'chatAgent' | 'paidResults' | 'setup' | 'inventory' | 'preview' | 'platform_preview' | 'attachTargets' | 'brandCheck' | 'creativeFit' | 'items' | 'history' | 'report' | 'mediaBilling' | 'usageDetail' | 'pricing' | 'contracts' | 'paymentMethods' | 'invoiceHistory' | 'payouts' | 'payable' | 'reads' | 'reasoning' | 'answer' | 'revisions' | 'canvas' | 'canvas_source' | 'canvas_versions' | 'lifecycle' | 'capacity' | 'roster' | 'comments' | 'source_access' | 'rendition_blocks' | 'visual_assets' | 'extraction_diagnostics' | 'composition_receipts' | 'repeats' | 'usage' | 'rate_card_preview' | 'avails_sheet_preview' | 'product_sheet_preview' | 'wholesale_pricing_preview' | 'seller_account_feed_preview'>;
         /**
          * For kind catalog with include items: which items to return and the cursor for the next page.
          */
@@ -8384,6 +9066,37 @@ export type GetData = {
          * For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.
          */
         after?: string;
+        /**
+         * For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.
+         */
+        booking?: {
+            /**
+             * In the order you will book them.
+             */
+            proposals: Array<{
+                /**
+                 * Id of a proposal that answers this RFP.
+                 */
+                proposalId: string;
+                /**
+                 * The amount to book, as save_media_buy's budget. Send one for a proposal that states no amount.
+                 */
+                budget?: GetRequestBookingProposalsItemBudget;
+            }>;
+            /**
+             * The campaign these would be booked into.
+             */
+            campaignId?: string;
+            /**
+             * Instead of campaignId: a campaign still to be made.
+             */
+            newCampaign?: {
+                /**
+                 * Total the campaign still to be made would hold.
+                 */
+                budget: GetRequestBookingNewCampaignBudget;
+            };
+        };
         /**
          * For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.
          */
@@ -12668,6 +13381,28 @@ export type GetErrors = {
     503: V3ToolErrorResponse;
 };
 
+export type GetRequestBookingNewCampaignBudget = {
+    /**
+     * Money amount, more than zero.
+     */
+    total: number;
+    /**
+     * ISO 4217 currency code, such as USD.
+     */
+    currency: string;
+};
+
+export type GetRequestBookingProposalsItemBudget = {
+    /**
+     * Money amount, more than zero.
+     */
+    total: number;
+    /**
+     * ISO 4217 currency code, such as USD.
+     */
+    currency: string;
+};
+
 export type GetRequestOptionsPagesCandidates = {
     /**
      * nextCursor from the previous page of this same collection and selection; omit for the first page.
@@ -13437,6 +14172,51 @@ export type GetResponses = {
                     totalDestinations?: never;
                 };
                 stalledCancels?: Array<GetSuccessCampaignStalledCancel>;
+                /**
+                 * On a buyer_rfp with include booking. Nothing is reserved.
+                 */
+                booking?: {
+                    /**
+                     * Null when neither campaign input was sent.
+                     */
+                    campaign: {
+                        campaignId: string | null;
+                        name: string | null;
+                        budget: {
+                            total: number;
+                            currency: string;
+                            /**
+                             * Live buys as booked and ended buys as delivered, fees included.
+                             */
+                            committed: number;
+                            /**
+                             * total less committed.
+                             */
+                            remaining: number;
+                        } | null;
+                        blockers: Array<GetSuccessObjectBookingCampaignBlockersItem>;
+                    } | null;
+                    planLine: null;
+                    /**
+                     * The amounts asked for, or null while one is unknown.
+                     */
+                    total: GetSuccessObjectBookingTotal | null;
+                    /**
+                     * Every proposal would be booked in full.
+                     */
+                    fits: boolean;
+                    /**
+                     * A new campaign budget that would hold them all.
+                     */
+                    suggestedBudget?: GetSuccessObjectBookingSuggestedBudget;
+                    proposals: Array<{
+                        proposalId: string;
+                        amount: GetSuccessObjectBookingProposalsItemAmount | null;
+                        outcome: 'full' | 'shrunk' | 'refused';
+                        funded: GetSuccessObjectBookingProposalsItemFunded | null;
+                        blockers: Array<GetSuccessObjectBookingProposalsItemBlockersItem>;
+                    }>;
+                };
                 /**
                  * On a campaign, the plan line it is on (pln_…), or null while it is on none.
                  */
@@ -16406,6 +17186,36 @@ export type GetSuccessMediaBilling = {
 };
 
 export type GetSuccessObjectBalanceCurrency = string;
+
+export type GetSuccessObjectBookingCampaignBlockersItem = {
+    code: string;
+    message: string;
+};
+
+export type GetSuccessObjectBookingProposalsItemAmount = {
+    total: number;
+    currency: string;
+};
+
+export type GetSuccessObjectBookingProposalsItemBlockersItem = {
+    code: string;
+    message: string;
+};
+
+export type GetSuccessObjectBookingProposalsItemFunded = {
+    total: number;
+    currency: string;
+};
+
+export type GetSuccessObjectBookingSuggestedBudget = {
+    total: number;
+    currency: string;
+};
+
+export type GetSuccessObjectBookingTotal = {
+    total: number;
+    currency: string;
+};
 
 /**
  * The AdCP BrandRef; the brand noun id is domain or domain/brand_id.
@@ -46300,7 +47110,7 @@ export type SaveMediaBuyData = {
             };
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**
@@ -47283,7 +48093,7 @@ export type SaveMediaBuyData = {
             };
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**
@@ -47604,7 +48414,7 @@ export type SaveMediaBuyData = {
             bidPrice: number;
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Not together with products[].budget on the same line item: send one or the other.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**

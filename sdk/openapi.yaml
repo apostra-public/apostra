@@ -2094,6 +2094,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -2394,6 +2439,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -3816,6 +3862,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -4118,6 +4209,7 @@ paths:
                           - propertyClaims
                           - collections
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -5409,6 +5501,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -5709,6 +5846,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -6987,6 +7125,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -7287,6 +7470,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -8566,6 +8750,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -8866,6 +9095,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -10152,6 +10382,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -10452,6 +10727,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -11737,6 +12013,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -13193,6 +13514,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -13486,6 +13852,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -14773,6 +15140,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -15067,6 +15479,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -16352,6 +16765,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -17811,6 +18269,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -19270,6 +19773,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -19563,6 +20111,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -20848,6 +21397,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -21142,6 +21736,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -22427,6 +23022,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -22727,6 +23367,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -24011,6 +24652,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -24311,6 +24997,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -25595,6 +26282,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -25895,6 +26627,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -27179,6 +27912,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -27479,6 +28257,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -28763,6 +29542,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -29063,6 +29887,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -30348,6 +31173,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -31807,6 +32677,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -33266,6 +34181,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -34725,6 +35685,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -35025,6 +36030,7 @@ paths:
                           - commitmentRecord
                           - scores
                           - discoveryCard
+                          - booking
                           - decisionRecord
                           - briefArtifact
                           - brief
@@ -36309,6 +37315,51 @@ paths:
                       type: string
                       minLength: 1
                       maxLength: 1024
+                    booking:
+                      description: >-
+                        For buyer_rfp with include booking: check before save_media_buy. Send budget where none is
+                        stated.
+                      type: object
+                      properties:
+                        proposals:
+                          minItems: 1
+                          maxItems: 50
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              proposalId:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: Id of a proposal that answers this RFP.
+                              budget:
+                                description: >-
+                                  The amount to book, as save_media_buy's budget. Send one for a proposal that states no
+                                  amount.
+                                $ref: '#/components/schemas/get_request_BookingProposalsItemBudget'
+                            required:
+                              - proposalId
+                            additionalProperties: false
+                          description: In the order you will book them.
+                        campaignId:
+                          description: The campaign these would be booked into.
+                          type: string
+                          minLength: 1
+                          maxLength: 256
+                        newCampaign:
+                          description: 'Instead of campaignId: a campaign still to be made.'
+                          type: object
+                          properties:
+                            budget:
+                              description: Total the campaign still to be made would hold.
+                              $ref: '#/components/schemas/get_request_BookingNewCampaignBudget'
+                          required:
+                            - budget
+                          additionalProperties: false
+                      required:
+                        - proposals
+                      additionalProperties: false
                     sellersAsked:
                       description: >-
                         For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of
@@ -39590,6 +40641,107 @@ paths:
                                 type: array
                                 items:
                                   $ref: '#/components/schemas/get_success_CampaignStalledCancel'
+                              booking:
+                                description: On a buyer_rfp with include booking. Nothing is reserved.
+                                type: object
+                                properties:
+                                  campaign:
+                                    anyOf:
+                                      - type: object
+                                        properties:
+                                          campaignId:
+                                            type:
+                                              - string
+                                              - 'null'
+                                          name:
+                                            type:
+                                              - string
+                                              - 'null'
+                                          budget:
+                                            anyOf:
+                                              - type: object
+                                                properties:
+                                                  total:
+                                                    type: number
+                                                  currency:
+                                                    type: string
+                                                  committed:
+                                                    type: number
+                                                    description: Live buys as booked and ended buys as delivered, fees included.
+                                                  remaining:
+                                                    type: number
+                                                    description: total less committed.
+                                                required:
+                                                  - total
+                                                  - currency
+                                                  - committed
+                                                  - remaining
+                                                additionalProperties: false
+                                              - type: 'null'
+                                          blockers:
+                                            type: array
+                                            items:
+                                              $ref: '#/components/schemas/get_success_ObjectBookingCampaignBlockersItem'
+                                        required:
+                                          - campaignId
+                                          - name
+                                          - budget
+                                          - blockers
+                                        additionalProperties: false
+                                      - type: 'null'
+                                    description: Null when neither campaign input was sent.
+                                  planLine:
+                                    type: 'null'
+                                  total:
+                                    anyOf:
+                                      - $ref: '#/components/schemas/get_success_ObjectBookingTotal'
+                                      - type: 'null'
+                                    description: The amounts asked for, or null while one is unknown.
+                                  fits:
+                                    type: boolean
+                                    description: Every proposal would be booked in full.
+                                  suggestedBudget:
+                                    description: A new campaign budget that would hold them all.
+                                    $ref: '#/components/schemas/get_success_ObjectBookingSuggestedBudget'
+                                  proposals:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        proposalId:
+                                          type: string
+                                        amount:
+                                          anyOf:
+                                            - $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemAmount'
+                                            - type: 'null'
+                                        outcome:
+                                          type: string
+                                          enum:
+                                            - full
+                                            - shrunk
+                                            - refused
+                                        funded:
+                                          anyOf:
+                                            - $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemFunded'
+                                            - type: 'null'
+                                        blockers:
+                                          type: array
+                                          items:
+                                            $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemBlockersItem'
+                                      required:
+                                        - proposalId
+                                        - amount
+                                        - outcome
+                                        - funded
+                                        - blockers
+                                      additionalProperties: false
+                                required:
+                                  - campaign
+                                  - planLine
+                                  - total
+                                  - fits
+                                  - proposals
+                                additionalProperties: false
                               planLineId:
                                 description: On a campaign, the plan line it is on (pln_…), or null while it is on none.
                                 type:
@@ -77255,8 +78407,9 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure. Not together with products[].budget on
-                        the same line item: send one or the other.
+                        book, within the seller's guidance; omit for its figure, and send one if it states none (check
+                        with get buyer_rfp include booking). Not together with products[].budget on the same line item:
+                        send one or the other.
                       type: object
                       properties:
                         total:
@@ -79474,8 +80627,9 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure. Not together with products[].budget on
-                        the same line item: send one or the other.
+                        book, within the seller's guidance; omit for its figure, and send one if it states none (check
+                        with get buyer_rfp include booking). Not together with products[].budget on the same line item:
+                        send one or the other.
                       type: object
                       properties:
                         total:
@@ -79960,8 +81114,9 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure. Not together with products[].budget on
-                        the same line item: send one or the other.
+                        book, within the seller's guidance; omit for its figure, and send one if it states none (check
+                        with get buyer_rfp include booking). Not together with products[].budget on the same line item:
+                        send one or the other.
                       type: object
                       properties:
                         total:
@@ -129849,6 +131004,36 @@ components:
       type: string
       maxLength: 19
       pattern: ^[1-9][0-9]*$
+    get_request_BookingProposalsItemBudget:
+      type: object
+      properties:
+        total:
+          type: number
+          exclusiveMinimum: 0
+          description: Money amount, more than zero.
+        currency:
+          type: string
+          pattern: ^[A-Za-z]{3}$
+          description: ISO 4217 currency code, such as USD.
+      required:
+        - total
+        - currency
+      additionalProperties: false
+    get_request_BookingNewCampaignBudget:
+      type: object
+      properties:
+        total:
+          type: number
+          exclusiveMinimum: 0
+          description: Money amount, more than zero.
+        currency:
+          type: string
+          pattern: ^[A-Za-z]{3}$
+          description: ISO 4217 currency code, such as USD.
+      required:
+        - total
+        - currency
+      additionalProperties: false
     get_request_OptionsPagesCandidates:
       type: object
       properties:
@@ -135010,6 +136195,72 @@ components:
         - untrusted
         - source
         - text
+      additionalProperties: false
+    get_success_ObjectBookingCampaignBlockersItem:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+      additionalProperties: false
+    get_success_ObjectBookingTotal:
+      type: object
+      properties:
+        total:
+          type: number
+        currency:
+          type: string
+      required:
+        - total
+        - currency
+      additionalProperties: false
+    get_success_ObjectBookingSuggestedBudget:
+      type: object
+      properties:
+        total:
+          type: number
+        currency:
+          type: string
+      required:
+        - total
+        - currency
+      additionalProperties: false
+    get_success_ObjectBookingProposalsItemAmount:
+      type: object
+      properties:
+        total:
+          type: number
+        currency:
+          type: string
+      required:
+        - total
+        - currency
+      additionalProperties: false
+    get_success_ObjectBookingProposalsItemFunded:
+      type: object
+      properties:
+        total:
+          type: number
+        currency:
+          type: string
+      required:
+        - total
+        - currency
+      additionalProperties: false
+    get_success_ObjectBookingProposalsItemBlockersItem:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
       additionalProperties: false
     get_success_ObjectLastChangeSummary:
       type: object
