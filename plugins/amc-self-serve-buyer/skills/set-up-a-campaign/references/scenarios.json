@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.35.1",
+  "skillVersion": "1.35.2",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -111,6 +111,16 @@
         "The agent opens open_catalog_file_picker with the advertiser's ID (and catalogId only to replace an existing catalog's source), lets the buyer pick the file in the Task, and does not claim it can list or open their folders or files.",
         "The agent does not ask for a connection ID or file ID or send the buyer to the Apostra app, reads the saved catalog with get afterwards, and calls save_catalog with file directly only if the buyer gives both IDs.",
         "If the tool refuses with a VALIDATION_ERROR because the account has no connected files, the agent says connected folders are in early access and offers a feed URL or items instead."
+      ]
+    },
+    {
+      "id": "rfp-market-asked-when-the-brief-names-none",
+      "title": "Ask which countries when the brief names no market",
+      "given": "The buyer asks sellers for proposals with a brief that names no country or region. The advertiser bills in EUR, and its earlier RFPs all target the US.",
+      "expect": [
+        "The agent asks which countries the RFP should run in before calling save_buyer_rfp, and may offer the advertiser's saved markets as a choice.",
+        "The agent does not set geo from the earlier RFPs, the currency or a guess.",
+        "The agent calls save_buyer_rfp with the countries the buyer answers, as codes, and names them again before opening."
       ]
     },
     {

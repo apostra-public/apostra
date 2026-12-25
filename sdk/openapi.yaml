@@ -64036,7 +64036,10 @@ paths:
                             const: sponsored_intelligence
                     - type: 'null'
                 geo:
-                  description: ISO country and region codes, never names. null clears.
+                  description: >-
+                    The market the buyer named, as ISO codes. Never take it from past RFPs, campaigns, the advertiser or
+                    its currency. If none is named, ask before saving; you may offer the advertiser’s saved markets.
+                    Omit only if the buyer wants no market limit. null clears.
                   anyOf:
                     - $ref: '#/components/schemas/save_buyer_rfp_request_BuyerRfpGeo'
                     - type: 'null'

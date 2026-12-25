@@ -4229,7 +4229,7 @@ class SaveBuyerRfpInput(TypedDict):
     channels: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]] | None]
     '\n    AdCP media channels. null clears.\n    '
     geo: NotRequired[SaveBuyerRfpRequestBuyerRfpGeo | None]
-    '\n    ISO country and region codes, never names. null clears.\n    '
+    '\n    The market the buyer named, as ISO codes. Never take it from past RFPs, campaigns, the advertiser or its currency. If none is named, ask before saving; you may offer the advertiser’s saved markets. Omit only if the buyer wants no market limit. null clears.\n    '
     targetingOverlay: NotRequired[SaveBuyerRfpInputTargetingOverlayValue | None]
     '\n    AdCP targeting overlay sent to sellers, as save_campaign takes it: language, devices, demographics, metros, postal areas, excludes. Countries and regions go in geo. A save replaces it; null clears.\n    '
     answer: NotRequired[SaveBuyerRfpInputAnswer]
