@@ -1245,7 +1245,7 @@ class SaveCoverageInputDeclarePropertiesItem(TypedDict):
     property_type: NotRequired[Literal["website", "mobile_app", "ctv_app", "desktop_app", "dooh", "podcast", "radio", "streaming_audio"]]
     '\n    What kind of inventory this is.\n    '
     name: NotRequired[str]
-    '\n    The property as the seller names it, e.g. `The Verge`.\n    '
+    '\n    The property as the seller names it, e.g. `Example News`.\n    '
     identifiers: NotRequired[list[SaveCoverageInputDeclarePropertiesItemIdentifiersItem]]
     '\n    Typed identifiers: site domain, app bundle id, store id.\n    '
     tags: NotRequired[list[str]]

@@ -1700,11 +1700,11 @@ class GetStatusResultAgentValue(TypedDict):
     principalId: str
     displayName: str
     runningName: str
-    '\n    What a sentence calls the Prime, as opposed to a header or an avatar, which carry displayName: "DD Prime" while the Prime keeps its default name, and the name the account gave it once it renamed it. Customer text inside an untrusted-text fence.\n    '
+    '\n    What a sentence calls the Prime, as opposed to a header or an avatar, which carry displayName: "AO Prime" while the Prime keeps its default name, and the name the account gave it once it renamed it. Customer text inside an untrusted-text fence.\n    '
     hosting: Literal["on_demand", "always_on"]
     lifecycleState: Literal["active", "suspended", "retired"]
     shortName: str | None
-    '\n    The short name the Prime goes by in running text and its avatar ("DD"): the one the account set, else its initials. Null when the name has no letters. Running text says it with no apostrophe: "DD Prime".\n    '
+    '\n    The short name the Prime goes by in running text and its avatar ("AO"): the one the account set, else its initials. Null when the name has no letters. Running text says it with no apostrophe: "AO Prime".\n    '
     shortNameIsDefault: bool
     '\n    True while the short name is the default from the account name, so a screen offers no reset.\n    '
     logo: GetStatusResultAgentValueLogoValue | None

@@ -40825,12 +40825,12 @@ paths:
                                                   - city
                                               keyTemplate:
                                                 description: Optional campaign group key template
-                                                example: loetje-jobs-{{citySlug}}
+                                                example: acme-jobs-{{citySlug}}
                                                 type: string
                                                 minLength: 1
                                               nameTemplate:
                                                 description: Human-readable campaign name template
-                                                example: Loetje hiring - {{city}}
+                                                example: Acme hiring - {{city}}
                                                 type: string
                                                 minLength: 1
                                               budget:
@@ -40915,13 +40915,13 @@ paths:
                                                   description: >-
                                                     Stable creative asset cache key template. Assets with the same key
                                                     can reuse generated media.
-                                                  example: loetje-chef-{{jobCategorySlug}}
+                                                  example: acme-chef-{{jobCategorySlug}}
                                                 promptTemplate:
                                                   type: string
                                                   minLength: 1
                                                   description: Prompt template used by the creative generation path
                                                   example: >-
-                                                    Generate a chef working in a Loetje kitchen for a {{jobCategory}}
+                                                    Generate a chef working in an Acme kitchen for a {{jobCategory}}
                                                     hiring ad
                                                 groupBy:
                                                   default: []
@@ -46644,7 +46644,7 @@ paths:
                                 type: string
                                 description: >-
                                   What a sentence calls the Prime, as opposed to a header or an avatar, which carry
-                                  displayName: "DD Prime" while the Prime keeps its default name, and the name the
+                                  displayName: "AO Prime" while the Prime keeps its default name, and the name the
                                   account gave it once it renamed it. Customer text inside an untrusted-text fence.
                               hosting:
                                 type: string
@@ -46662,9 +46662,9 @@ paths:
                                   - type: string
                                   - type: 'null'
                                 description: >-
-                                  The short name the Prime goes by in running text and its avatar ("DD"): the one the
+                                  The short name the Prime goes by in running text and its avatar ("AO"): the one the
                                   account set, else its initials. Null when the name has no letters. Running text says
-                                  it with no apostrophe: "DD Prime".
+                                  it with no apostrophe: "AO Prime".
                               shortNameIsDefault:
                                 type: boolean
                                 description: >-
@@ -69211,7 +69211,7 @@ paths:
                           - radio
                           - streaming_audio
                       name:
-                        description: The property as the seller names it, e.g. `The Verge`.
+                        description: The property as the seller names it, e.g. `Example News`.
                         type: string
                         minLength: 1
                         maxLength: 512
@@ -82541,7 +82541,7 @@ paths:
                 name:
                   description: >-
                     Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what
-                    the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+                    the Mission is for, not its advertiser. "Q4 media plan", not "Acme Outdoor — Q4 2027 Media Plan".
                   type: string
                   minLength: 1
                   maxLength: 200
@@ -128841,7 +128841,7 @@ paths:
                 name:
                   description: >-
                     Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what
-                    the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+                    the Mission is for, not its advertiser. "Q4 media plan", not "Acme Outdoor — Q4 2027 Media Plan".
                   type: string
                   minLength: 1
                   maxLength: 200

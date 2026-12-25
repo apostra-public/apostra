@@ -15583,13 +15583,13 @@ export type GetStatusResponses = {
                 principalId: string;
                 displayName: string;
                 /**
-                 * What a sentence calls the Prime, as opposed to a header or an avatar, which carry displayName: "DD Prime" while the Prime keeps its default name, and the name the account gave it once it renamed it. Customer text inside an untrusted-text fence.
+                 * What a sentence calls the Prime, as opposed to a header or an avatar, which carry displayName: "AO Prime" while the Prime keeps its default name, and the name the account gave it once it renamed it. Customer text inside an untrusted-text fence.
                  */
                 runningName: string;
                 hosting: 'on_demand' | 'always_on';
                 lifecycleState: 'active' | 'suspended' | 'retired';
                 /**
-                 * The short name the Prime goes by in running text and its avatar ("DD"): the one the account set, else its initials. Null when the name has no letters. Running text says it with no apostrophe: "DD Prime".
+                 * The short name the Prime goes by in running text and its avatar ("AO"): the one the account set, else its initials. Null when the name has no letters. Running text says it with no apostrophe: "AO Prime".
                  */
                 shortName: string | null;
                 /**
@@ -38379,7 +38379,7 @@ export type SaveCoverageData = {
              */
             property_type?: 'website' | 'mobile_app' | 'ctv_app' | 'desktop_app' | 'dooh' | 'podcast' | 'radio' | 'streaming_audio';
             /**
-             * The property as the seller names it, e.g. `The Verge`.
+             * The property as the seller names it, e.g. `Example News`.
              */
             name?: string;
             /**
@@ -50118,7 +50118,7 @@ export type SaveMissionData = {
          */
         clientRequestId?: SaveMissionRequestClientRequestId;
         /**
-         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Acme Outdoor — Q4 2027 Media Plan".
          */
         name?: string;
         /**
@@ -55028,7 +55028,7 @@ export type SaveProjectData = {
          */
         clientRequestId?: SaveMissionRequestClientRequestId;
         /**
-         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Aviva — Q4 2027 Media Plan".
+         * Required to create. Up to 200 characters; propose at most 35, so the sidebar shows it whole: what the Mission is for, not its advertiser. "Q4 media plan", not "Acme Outdoor — Q4 2027 Media Plan".
          */
         name?: string;
         /**
