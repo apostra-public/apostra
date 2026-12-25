@@ -51129,13 +51129,13 @@ paths:
     post:
       operationId: open_creative_library
       summary: >-
-        Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a
-        campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such
-        as image, hosted video, or hosted audio, or a seller format.
+        Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a
+        creative collection by collectionId; with neither, it returns the choice for the person.
+        save_creative_collection creates one. The composer does not need a Creative Engine.
       description: >-
-        Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a
-        campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such
-        as image, hosted video, or hosted audio, or a seller format.
+        Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a
+        creative collection by collectionId; with neither, it returns the choice for the person.
+        save_creative_collection creates one. The composer does not need a Creative Engine.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -51202,6 +51202,11 @@ paths:
                     ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                 sessionId:
                   description: Editable Creative Session to resume in the composer.
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                collectionId:
+                  description: Creative collection to open in the composer.
                   type: string
                   minLength: 1
                   maxLength: 128
@@ -51372,6 +51377,110 @@ paths:
                                 type: string
                                 minLength: 1
                                 maxLength: 128
+                              composerChoice:
+                                oneOf:
+                                  - type: object
+                                    properties:
+                                      choose:
+                                        type: string
+                                        const: collection
+                                      collections:
+                                        maxItems: 50
+                                        type: array
+                                        items:
+                                          type: object
+                                          properties:
+                                            collectionId:
+                                              $ref: >-
+                                                #/components/schemas/open_creative_library_success_ParamsComposerChoiceCollectionsItemCollectionId
+                                            name:
+                                              type: string
+                                            campaignId:
+                                              $ref: >-
+                                                #/components/schemas/open_creative_library_success_ParamsComposerChoiceCollectionsItemCampaignId
+                                            sessionCount:
+                                              type: integer
+                                              minimum: 0
+                                              maximum: 9007199254740991
+                                            creativeCount:
+                                              type: integer
+                                              minimum: 0
+                                              maximum: 9007199254740991
+                                            updatedAt:
+                                              type: string
+                                              format: date-time
+                                              pattern: >-
+                                                ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                                          required:
+                                            - collectionId
+                                            - name
+                                            - sessionCount
+                                            - creativeCount
+                                            - updatedAt
+                                          additionalProperties: false
+                                      truncated:
+                                        type: boolean
+                                      campaignBrief:
+                                        type: string
+                                    required:
+                                      - choose
+                                      - collections
+                                      - truncated
+                                    additionalProperties: false
+                                  - type: object
+                                    properties:
+                                      choose:
+                                        type: string
+                                        const: draft
+                                      collection:
+                                        type: object
+                                        properties:
+                                          collectionId:
+                                            $ref: >-
+                                              #/components/schemas/open_creative_library_success_ParamsComposerChoiceCollectionCollectionId
+                                          name:
+                                            type: string
+                                          campaignId:
+                                            $ref: >-
+                                              #/components/schemas/open_creative_library_success_ParamsComposerChoiceCollectionCampaignId
+                                        required:
+                                          - collectionId
+                                          - name
+                                        additionalProperties: false
+                                      drafts:
+                                        maxItems: 50
+                                        type: array
+                                        items:
+                                          type: object
+                                          properties:
+                                            sessionId:
+                                              $ref: >-
+                                                #/components/schemas/open_creative_library_success_ParamsComposerChoiceDraftsItemSessionId
+                                            title:
+                                              type: string
+                                            format:
+                                              type: string
+                                            campaignId:
+                                              $ref: >-
+                                                #/components/schemas/open_creative_library_success_ParamsComposerChoiceDraftsItemCampaignId
+                                            updatedAt:
+                                              type: string
+                                              format: date-time
+                                              pattern: >-
+                                                ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                                          required:
+                                            - sessionId
+                                            - title
+                                            - updatedAt
+                                          additionalProperties: false
+                                      truncated:
+                                        type: boolean
+                                    required:
+                                      - choose
+                                      - collection
+                                      - drafts
+                                      - truncated
+                                    additionalProperties: false
                               creativeEnginesEligible:
                                 type: boolean
                             required:
@@ -150763,6 +150872,30 @@ components:
         - education
         - destination
         - app
+    open_creative_library_success_ParamsComposerChoiceCollectionsItemCollectionId:
+      type: string
+      minLength: 1
+      maxLength: 128
+    open_creative_library_success_ParamsComposerChoiceCollectionsItemCampaignId:
+      type: string
+      minLength: 1
+      maxLength: 128
+    open_creative_library_success_ParamsComposerChoiceCollectionCollectionId:
+      type: string
+      minLength: 1
+      maxLength: 128
+    open_creative_library_success_ParamsComposerChoiceCollectionCampaignId:
+      type: string
+      minLength: 1
+      maxLength: 128
+    open_creative_library_success_ParamsComposerChoiceDraftsItemSessionId:
+      type: string
+      minLength: 1
+      maxLength: 128
+    open_creative_library_success_ParamsComposerChoiceDraftsItemCampaignId:
+      type: string
+      minLength: 1
+      maxLength: 128
     open_variant_gallery_success_GallerySessionId:
       type: string
       minLength: 1

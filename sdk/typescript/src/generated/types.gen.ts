@@ -22433,6 +22433,10 @@ export type OpenCreativeLibraryData = {
          */
         sessionId?: string;
         /**
+         * Creative collection to open in the composer.
+         */
+        collectionId?: string;
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -22542,6 +22546,38 @@ export type OpenCreativeLibraryResponses = {
                 projectName?: string;
                 initialAction?: 'upload' | 'compose';
                 sessionId?: string;
+                composerChoice?: {
+                    choose: 'collection';
+                    collections: Array<{
+                        collectionId: OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCollectionId;
+                        name: string;
+                        campaignId?: OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCampaignId;
+                        sessionCount: number;
+                        creativeCount: number;
+                        updatedAt: string;
+                    }>;
+                    truncated: boolean;
+                    campaignBrief?: string;
+                    collection?: never;
+                    drafts?: never;
+                } | {
+                    choose: 'draft';
+                    collection: {
+                        collectionId: OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCollectionId;
+                        name: string;
+                        campaignId?: OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCampaignId;
+                    };
+                    drafts: Array<{
+                        sessionId: OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemSessionId;
+                        title: string;
+                        format?: string;
+                        campaignId?: OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemCampaignId;
+                        updatedAt: string;
+                    }>;
+                    truncated: boolean;
+                    collections?: never;
+                    campaignBrief?: never;
+                };
                 creativeEnginesEligible?: boolean;
             };
             openInBrowserUrl?: string;
@@ -22578,6 +22614,18 @@ export type OpenCreativeLibraryResponses = {
         error: null;
     };
 };
+
+export type OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCampaignId = string;
+
+export type OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCollectionId = string;
+
+export type OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCampaignId = string;
+
+export type OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCollectionId = string;
+
+export type OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemCampaignId = string;
+
+export type OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemSessionId = string;
 
 export type OpenDeveloperHomeData = {
     body: {
