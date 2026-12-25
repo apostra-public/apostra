@@ -36319,6 +36319,42 @@ export type SaveCampaignResponses = {
                         text: string;
                     };
                     /**
+                     * Draft buys only: each line whose seller set cancellation terms, as get shows it. Confirming the launch accepts these terms. A line that isn't here has no terms recorded, which doesn't mean cancelling is free.
+                     */
+                    products?: Array<{
+                        productId: string;
+                        lineItemRef?: string;
+                        cancellationPolicy: {
+                            notice_period: {
+                                interval: number;
+                                unit: 'seconds' | 'minutes' | 'hours' | 'days' | 'campaign';
+                                [key: string]: unknown;
+                            };
+                            cancellation_fee: {
+                                type: 'percent_remaining';
+                                rate: number;
+                                amount?: number;
+                                [key: string]: unknown;
+                            } | {
+                                type: 'full_commitment';
+                                rate?: number;
+                                amount?: number;
+                                [key: string]: unknown;
+                            } | {
+                                type: 'fixed_fee';
+                                rate?: number;
+                                amount: number;
+                                [key: string]: unknown;
+                            } | {
+                                type: 'none';
+                                rate?: number;
+                                amount?: number;
+                                [key: string]: unknown;
+                            };
+                            [key: string]: unknown;
+                        };
+                    }>;
+                    /**
                      * Click-URL macros that will not reach you filled. Launching is not blocked.
                      */
                     clickMacroLosses?: Array<SaveCampaignSuccessCampaignLaunchClickMacroLoss>;
@@ -36329,6 +36365,9 @@ export type SaveCampaignResponses = {
                      */
                     clickMacroCheckUnavailableReason?: 'seller_support_unknown' | 'check_failed';
                 }>;
+                /**
+                 * More media buys are staged than mediaBuys lists. Drafts among the rest may have cancellation terms that confirming accepts: read each with get (include: ["products"]) before you confirm.
+                 */
                 mediaBuysTruncated?: true;
                 combinedBudget: SaveCampaignSuccessLaunchCombinedBudget | null;
                 budgetsByCurrency?: Array<SaveCampaignSuccessLaunchBudgetsByCurrencyItem>;

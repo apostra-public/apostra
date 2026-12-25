@@ -5994,6 +5994,39 @@ class SaveCampaignResultActionPendingConfirmationLaunchBlockersItem(TypedDict):
     code: str
     message: str
 
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFixedFee(TypedDict):
+    type: Literal["fixed_fee"]
+    rate: NotRequired[float]
+    amount: float
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFullCommitment(TypedDict):
+    type: Literal["full_commitment"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeNone(TypedDict):
+    type: Literal["none"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypePercentRemaining(TypedDict):
+    type: Literal["percent_remaining"]
+    rate: float
+    amount: NotRequired[float]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyNoticePeriod(TypedDict):
+    interval: int
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicy(TypedDict):
+    notice_period: SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyNoticePeriod
+    cancellation_fee: SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypePercentRemaining | SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFullCommitment | SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFixedFee | SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeNone
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItem(TypedDict):
+    productId: str
+    lineItemRef: NotRequired[str]
+    cancellationPolicy: SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicy
+
 class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName(TypedDict):
     untrusted: Literal[True]
     source: Literal["seller"]
