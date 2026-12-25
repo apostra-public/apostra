@@ -16145,9 +16145,9 @@ export type GetSuccessBillingPayable = {
      */
     balances: Array<GetSuccessBillingPayableBalance>;
     /**
-     * A seller is paid within this many days of the buyer paying. Apostra promises no payout date.
+     * A seller is paid within this period of the buyer’s payment clearing. It is the period for a payment that clears now, from the Payment Operations Schedule in force; a new version applies to payments that clear from its effective date. Apostra promises no payout date.
      */
-    payoutWithinDaysOfBuyerPayment: number;
+    payoutPeriod: GetSuccessBillingPayoutPeriod;
 };
 
 export type GetSuccessBillingPayableBalance = {
@@ -16225,6 +16225,14 @@ export type GetSuccessBillingPayableMonth = {
      * The date the buyer must pay, `YYYY-MM-DD`: the last day of `month` plus the term’s days. It is the buyer’s date, not a payout date. Null for `prepay` or unknown terms.
      */
     buyerDueDate: string | null;
+};
+
+export type GetSuccessBillingPayoutPeriod = {
+    days: number;
+    /**
+     * Whether `days` counts calendar days or business days. Business days are US bank days in New York time.
+     */
+    dayType: 'calendar' | 'business';
 };
 
 export type GetSuccessBillingPendingApproval = {

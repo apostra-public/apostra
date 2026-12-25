@@ -2192,13 +2192,18 @@ class GetSuccessBillingPayableMonth(TypedDict):
     buyerDueDate: str | None
     '\n    The date the buyer must pay, `YYYY-MM-DD`: the last day of `month` plus the term’s days. It is the buyer’s date, not a payout date. Null for `prepay` or unknown terms.\n    '
 
+class GetSuccessBillingPayoutPeriod(TypedDict):
+    days: int
+    dayType: Literal["calendar", "business"]
+    '\n    Whether `days` counts calendar days or business days. Business days are US bank days in New York time.\n    '
+
 class GetSuccessBillingPayable(TypedDict):
     months: list[GetSuccessBillingPayableMonth]
     '\n    What buyers’ spend earned, one row per Seller account, buyer, brand, month, currency and payment terms, newest first, for the current month and the 12 before it. A payout never reduces a month.\n    '
     balances: list[GetSuccessBillingPayableBalance]
     '\n    What is still owed, per Seller account and currency. A payout reduces the balance.\n    '
-    payoutWithinDaysOfBuyerPayment: int
-    '\n    A seller is paid within this many days of the buyer paying. Apostra promises no payout date.\n    '
+    payoutPeriod: GetSuccessBillingPayoutPeriod
+    '\n    A seller is paid within this period of the buyer’s payment clearing. It is the period for a payment that clears now, from the Payment Operations Schedule in force; a new version applies to payments that clear from its effective date. Apostra promises no payout date.\n    '
 
 GetSuccessBillingPendingApprovalExpiresAt: TypeAlias = str
 
