@@ -237,11 +237,11 @@ class Apostra(SyncTransport):
         return cast(ResponseDetails[models.OpenCreativeEnginesPageResult], self._request_with_response("open_creative_engines_page", input, account_id=account_id, timeout=timeout))
 
     def open_creative_library(self, input: models.OpenCreativeLibraryInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.OpenCreativeLibraryResult:
-        "Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such as image, hosted video, or hosted audio, or a seller format."
+        "Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a creative collection by collectionId; with neither, it returns the choice for the person. save_creative_collection creates one. The composer does not need a Creative Engine."
         return cast("models.OpenCreativeLibraryResult", self._request("open_creative_library", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def open_creative_library_with_response(self, input: models.OpenCreativeLibraryInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.OpenCreativeLibraryResult]:
-        "Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such as image, hosted video, or hosted audio, or a seller format. Returns the data together with response headers and request ID."
+        "Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a creative collection by collectionId; with neither, it returns the choice for the person. save_creative_collection creates one. The composer does not need a Creative Engine. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenCreativeLibraryResult], self._request_with_response("open_creative_library", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     def open_developer_home(self, input: models.OpenDeveloperHomeInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenDeveloperHomeResult:
@@ -1070,11 +1070,11 @@ class AsyncApostra(AsyncTransport):
         return cast(ResponseDetails[models.OpenCreativeEnginesPageResult], await self._request_with_response("open_creative_engines_page", input, account_id=account_id, timeout=timeout))
 
     async def open_creative_library(self, input: models.OpenCreativeLibraryInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> models.OpenCreativeLibraryResult:
-        "Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such as image, hosted video, or hosted audio, or a seller format."
+        "Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a creative collection by collectionId; with neither, it returns the choice for the person. save_creative_collection creates one. The composer does not need a Creative Engine."
         return cast("models.OpenCreativeLibraryResult", await self._request("open_creative_library", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def open_creative_library_with_response(self, input: models.OpenCreativeLibraryInput, *, account_id: str | None = None, timeout: float | None = None, idempotency_key: str) -> ResponseDetails[models.OpenCreativeLibraryResult]:
-        "Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such as image, hosted video, or hosted audio, or a seller format. Returns the data together with response headers and request ID."
+        "Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a creative collection by collectionId; with neither, it returns the choice for the person. save_creative_collection creates one. The composer does not need a Creative Engine. Returns the data together with response headers and request ID."
         return cast(ResponseDetails[models.OpenCreativeLibraryResult], await self._request_with_response("open_creative_library", input, account_id=account_id, timeout=timeout, idempotency_key=idempotency_key))
 
     async def open_developer_home(self, input: models.OpenDeveloperHomeInput, *, account_id: str | None = None, timeout: float | None = None) -> models.OpenDeveloperHomeResult:

@@ -4463,6 +4463,8 @@ class OpenCreativeLibraryInput(TypedDict):
     '\n    Exact advertiser-owned asset to open in the Creative Library review.\n    '
     sessionId: NotRequired[str]
     '\n    Editable Creative Session to resume in the composer.\n    '
+    collectionId: NotRequired[str]
+    '\n    Creative collection to open in the composer.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -4485,6 +4487,50 @@ class OpenCreativeLibraryResultKindAsset(TypedDict):
     params: OpenCreativeLibraryResultKindAssetParams
     openInBrowserUrl: NotRequired[str]
 
+OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCampaignId: TypeAlias = str
+
+OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCollectionId: TypeAlias = str
+
+class OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseDraftCollection(TypedDict):
+    collectionId: OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCollectionId
+    name: str
+    campaignId: NotRequired[OpenCreativeLibrarySuccessParamsComposerChoiceCollectionCampaignId]
+
+OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCampaignId: TypeAlias = str
+
+OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCollectionId: TypeAlias = str
+
+class OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseCollectionCollectionsItem(TypedDict):
+    collectionId: OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCollectionId
+    name: str
+    campaignId: NotRequired[OpenCreativeLibrarySuccessParamsComposerChoiceCollectionsItemCampaignId]
+    sessionCount: int
+    creativeCount: int
+    updatedAt: str
+
+class OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseCollection(TypedDict):
+    choose: Literal["collection"]
+    collections: list[OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseCollectionCollectionsItem]
+    truncated: bool
+    campaignBrief: NotRequired[str]
+
+OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemCampaignId: TypeAlias = str
+
+OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemSessionId: TypeAlias = str
+
+class OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseDraftDraftsItem(TypedDict):
+    sessionId: OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemSessionId
+    title: str
+    format: NotRequired[str]
+    campaignId: NotRequired[OpenCreativeLibrarySuccessParamsComposerChoiceDraftsItemCampaignId]
+    updatedAt: str
+
+class OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseDraft(TypedDict):
+    choose: Literal["draft"]
+    collection: OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseDraftCollection
+    drafts: list[OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseDraftDraftsItem]
+    truncated: bool
+
 class OpenCreativeLibraryResultKindLibraryParams(TypedDict):
     advertiserId: str
     advertiserName: str
@@ -4497,6 +4543,7 @@ class OpenCreativeLibraryResultKindLibraryParams(TypedDict):
     projectName: NotRequired[str]
     initialAction: NotRequired[Literal["upload", "compose"]]
     sessionId: NotRequired[str]
+    composerChoice: NotRequired[OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseCollection | OpenCreativeLibraryResultKindLibraryParamsComposerChoiceChooseDraft]
     creativeEnginesEligible: NotRequired[bool]
 
 class OpenCreativeLibraryResultKindLibrary(TypedDict):

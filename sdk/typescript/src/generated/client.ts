@@ -711,14 +711,14 @@ export class Apostra extends Transport {
   /** Open the buyer Creative Engines Page. Optionally focus an engine, connection, or its secure setup control; the buyer starts setup in the Page, and this does not authorize a provider or start generation. Returns the data together with response headers and request ID. */
   openCreativeEnginesPageWithResponse(input: OpenCreativeEnginesPageInput, options?: RequestOptions): Promise<ResponseDetails<OpenCreativeEnginesPageResult>> { return this.requestDetailed("open_creative_engines_page", input, options) }
   /**
-   * Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such as image, hosted video, or hosted audio, or a seller format.
+   * Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a creative collection by collectionId; with neither, it returns the choice for the person. save_creative_collection creates one. The composer does not need a Creative Engine.
    *
    * @example
    * await client.openCreativeLibrary(input, { idempotencyKey: 'stable-key' })
    */
   openCreativeLibrary(input: OpenCreativeLibraryInput, options: WriteRequestOptions): Promise<OpenCreativeLibraryResult> { return this.request("open_creative_library", input, options) }
 
-  /** Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such as image, hosted video, or hosted audio, or a seller format. Returns the data together with response headers and request ID. */
+  /** Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a creative collection by collectionId; with neither, it returns the choice for the person. save_creative_collection creates one. The composer does not need a Creative Engine. Returns the data together with response headers and request ID. */
   openCreativeLibraryWithResponse(input: OpenCreativeLibraryInput, options: WriteRequestOptions): Promise<ResponseDetails<OpenCreativeLibraryResult>> { return this.requestDetailed("open_creative_library", input, options) }
   /**
    * Open My agents for this Agents account. Replaced by open_agents_page, which opens the same page.

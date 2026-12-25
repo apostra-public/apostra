@@ -636,7 +636,7 @@
         ]
       }
     ],
-    "summary": "Open Creative Library. Use search for a plain object answer. The composer can start from an advertiser or a campaign and does not need a Creative Engine. To save a draft, use exactly one format: a canonical format such as image, hosted video, or hosted audio, or a seller format."
+    "summary": "Open Creative Library. Use search for a plain object answer. The composer lens opens a draft by sessionId, or a creative collection by collectionId; with neither, it returns the choice for the person. save_creative_collection creates one. The composer does not need a Creative Engine."
   },
   "open_developer_home": {
     "path": "/tools/open_developer_home",
