@@ -1051,14 +1051,14 @@ export class Apostra extends Transport {
   /** Write seller AI Business Rules. Policy writes need an account admin; use policies. Approval auto, longer account terms under auto, or no Creative Policy under creative auto, needs acknowledgeNoHumanReview. Returns the data together with response headers and request ID. */
   saveBusinessRulesWithResponse(input: SaveBusinessRulesInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveBusinessRulesResult>> { return this.requestDetailed("save_business_rules", input, options) }
   /**
-   * Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff.
+   * Deprecated for your own buyer agents; use save_agent in your Agents account. Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff.
    *
    * @example
    * await client.saveBuyerAgent(input, { idempotencyKey: 'stable-key' })
    */
   saveBuyerAgent(input: SaveBuyerAgentInput, options: WriteRequestOptions): Promise<SaveBuyerAgentResult> { return this.request("save_buyer_agent", input, options) }
 
-  /** Deprecated; save_agent replaces it. Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff. Returns the data together with response headers and request ID. */
+  /** Deprecated for your own buyer agents; use save_agent in your Agents account. Create a buyer agent, or with id make one change: name, advertiser access, lifecycle state, or credential handoff. Returns the data together with response headers and request ID. */
   saveBuyerAgentWithResponse(input: SaveBuyerAgentInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveBuyerAgentResult>> { return this.requestDetailed("save_buyer_agent", input, options) }
   /**
    * Save buyer commercial identity. Read get_status; use identityContract:confirmed-v1 for preview and confirmation. Guide: /v3/identity-setup.
