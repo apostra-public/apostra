@@ -32945,7 +32945,7 @@ export type SaveBuyerRfpData = {
          */
         expectedRevision?: number;
         /**
-         * open sends the brief to eligible sellers: on a draft by rfpId, or on a create, which saves and sends in one call. closed closes an RFP.
+         * open sends the brief to eligible sellers: on a draft by rfpId, or on a create, which saves and sends in one call. closed closes an RFP. A saved draft’s openPreview says who opening it would ask now. When its askedTotal is 0, do not offer to send it: say why, from leftOut (empty when no Media Partner is turned on), and what would change that. A null openPreview does not mean nobody would be asked: it could not be worked out, or opening would refuse the draft as it stands, for example because it has no flight dates.
          */
         status?: 'open' | 'closed';
         /**
@@ -34149,7 +34149,7 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
         budgetRange: SaveBuyerRfpSuccessBuyerRfpBudgetRange;
     } | null;
     /**
-     * On get of a draft only: who opening it with no sellerIds would ask now, and who it would leave out and why. Not a promise: it can change before opening. Null when it cannot be worked out, or when opening would refuse the RFP as it stands (for example, it has no flight dates and a seller needs them).
+     * A draft only, on get and on a create, copy or change: who opening it with no sellerIds would ask now, and who it would leave out and why. Not a promise: it can change before opening. Null when it could not be worked out, or when opening would refuse the RFP as it stands (for example, it has no flight dates and a seller needs them). Absent on search.
      */
     openPreview?: {
         asked: Array<SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem>;
