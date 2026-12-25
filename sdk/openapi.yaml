@@ -176137,6 +176137,8 @@ components:
                       - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemPartners'
+                  url:
+                    $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemUrl'
                   planLineId:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemPlanLineId'
                   flight:
@@ -176153,6 +176155,7 @@ components:
                   - kind
                   - status
                   - partners
+                  - url
                   - planLineId
                   - flight
                   - paceVerdict
@@ -176205,6 +176208,8 @@ components:
                       - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemPartners'
+                  url:
+                    $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemUrl'
                   planLineId:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemPlanLineId'
                   flight:
@@ -176528,6 +176533,7 @@ components:
                   - isPaused
                   - campaign
                   - partners
+                  - url
                   - planLineId
                   - flight
                   - paceVerdict
@@ -176558,6 +176564,8 @@ components:
                       - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemPartners'
+                  url:
+                    $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemUrl'
                   planLineId:
                     $ref: '#/components/schemas/save_mission_success_ObjectAttachmentsItemPlanLineId'
                 required:
@@ -176567,6 +176575,7 @@ components:
                   - kind
                   - status
                   - partners
+                  - url
                   - planLineId
                 additionalProperties: false
               - type: object
@@ -177489,6 +177498,8 @@ components:
                       - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPartners'
+                  url:
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemUrl'
                   planLineId:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPlanLineId'
                   flight:
@@ -177505,6 +177516,7 @@ components:
                   - kind
                   - status
                   - partners
+                  - url
                   - planLineId
                   - flight
                   - paceVerdict
@@ -177557,6 +177569,8 @@ components:
                       - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPartners'
+                  url:
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemUrl'
                   planLineId:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPlanLineId'
                   flight:
@@ -177880,6 +177894,7 @@ components:
                   - isPaused
                   - campaign
                   - partners
+                  - url
                   - planLineId
                   - flight
                   - paceVerdict
@@ -177910,6 +177925,8 @@ components:
                       - type: 'null'
                   partners:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPartners'
+                  url:
+                    $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemUrl'
                   planLineId:
                     $ref: '#/components/schemas/save_mission_success_MissionAttachmentsItemPlanLineId'
                 required:
@@ -177919,6 +177936,7 @@ components:
                   - kind
                   - status
                   - partners
+                  - url
                   - planLineId
                 additionalProperties: false
               - type: object
@@ -178692,6 +178710,13 @@ components:
           - name
         additionalProperties: false
       description: The sellers involved. Empty when none is known, never missing.
+    save_mission_success_ObjectAttachmentsItemUrl:
+      anyOf:
+        - type: string
+        - type: 'null'
+      description: >-
+        The record's page in our own app, when it has one: an RFP's page, or the Campaigns page opened on a campaign or
+        on a media buy's campaign. Null when it has none (a media buy with no campaign) or you cannot read the record.
     save_mission_success_ObjectAttachmentsItemPlanLineId:
       anyOf:
         - type: string
@@ -180089,6 +180114,13 @@ components:
           - name
         additionalProperties: false
       description: The sellers involved. Empty when none is known, never missing.
+    save_mission_success_MissionAttachmentsItemUrl:
+      anyOf:
+        - type: string
+        - type: 'null'
+      description: >-
+        The record's page in our own app, when it has one: an RFP's page, or the Campaigns page opened on a campaign or
+        on a media buy's campaign. Null when it has none (a media buy with no campaign) or you cannot read the record.
     save_mission_success_MissionAttachmentsItemPlanLineId:
       anyOf:
         - type: string

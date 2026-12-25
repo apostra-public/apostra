@@ -2933,19 +2933,6 @@ class SaveMissionSuccessMissionAttachmentsItemKindAudience(TypedDict):
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["audience"]
 
-class SaveMissionSuccessMissionAttachmentsItemKindCampaign(TypedDict):
-    id: SaveMissionSuccessMissionAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
-    name: SaveMissionSuccessMissionAttachmentsItemName
-    relation: SaveMissionSuccessMissionAttachmentsItemRelation
-    kind: Literal["campaign"]
-    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
-    partners: SaveMissionSuccessMissionAttachmentsItemPartners
-    planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId
-    flight: SaveMissionSuccessMissionAttachmentsItemFlight
-    paceVerdict: SaveMissionSuccessMissionAttachmentsItemPaceVerdict
-    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
-
 class SaveMissionSuccessMissionAttachmentsItemKindCatalog(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
@@ -2988,6 +2975,22 @@ class SaveMissionSuccessMissionAttachmentsItemKindMaterial(TypedDict):
     relation: SaveMissionSuccessMissionAttachmentsItemRelation
     kind: Literal["material"]
 
+SaveMissionSuccessMissionAttachmentsItemUrl: TypeAlias = str | None
+
+class SaveMissionSuccessMissionAttachmentsItemKindCampaign(TypedDict):
+    id: SaveMissionSuccessMissionAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
+    name: SaveMissionSuccessMissionAttachmentsItemName
+    relation: SaveMissionSuccessMissionAttachmentsItemRelation
+    kind: Literal["campaign"]
+    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
+    partners: SaveMissionSuccessMissionAttachmentsItemPartners
+    url: SaveMissionSuccessMissionAttachmentsItemUrl
+    planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId
+    flight: SaveMissionSuccessMissionAttachmentsItemFlight
+    paceVerdict: SaveMissionSuccessMissionAttachmentsItemPaceVerdict
+    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
+
 class SaveMissionSuccessMissionAttachmentsItemKindMediaBuy(TypedDict):
     id: SaveMissionSuccessMissionAttachmentsItemId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
@@ -2998,6 +3001,7 @@ class SaveMissionSuccessMissionAttachmentsItemKindMediaBuy(TypedDict):
     isPaused: bool | None
     campaign: SaveMissionSuccessMissionAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveMissionSuccessMissionAttachmentsItemPartners
+    url: SaveMissionSuccessMissionAttachmentsItemUrl
     planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId
     flight: SaveMissionSuccessMissionAttachmentsItemFlight
     paceVerdict: SaveMissionSuccessMissionAttachmentsItemPaceVerdict
@@ -3015,6 +3019,7 @@ class SaveMissionSuccessMissionAttachmentsItemKindRfp(TypedDict):
     kind: Literal["rfp"]
     status: Literal["draft", "open", "closed"] | None
     partners: SaveMissionSuccessMissionAttachmentsItemPartners
+    url: SaveMissionSuccessMissionAttachmentsItemUrl
     planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId
 
 class SaveMissionSuccessMissionAttentionItem(TypedDict):
@@ -3910,19 +3915,6 @@ class SaveMissionSuccessObjectAttachmentsItemKindAudience(TypedDict):
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["audience"]
 
-class SaveMissionSuccessObjectAttachmentsItemKindCampaign(TypedDict):
-    id: SaveMissionSuccessObjectAttachmentsItemId
-    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
-    name: SaveMissionSuccessObjectAttachmentsItemName
-    relation: SaveMissionSuccessObjectAttachmentsItemRelation
-    kind: Literal["campaign"]
-    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
-    partners: SaveMissionSuccessObjectAttachmentsItemPartners
-    planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId
-    flight: SaveMissionSuccessObjectAttachmentsItemFlight
-    paceVerdict: SaveMissionSuccessObjectAttachmentsItemPaceVerdict
-    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
-
 class SaveMissionSuccessObjectAttachmentsItemKindCatalog(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
@@ -3965,6 +3957,22 @@ class SaveMissionSuccessObjectAttachmentsItemKindMaterial(TypedDict):
     relation: SaveMissionSuccessObjectAttachmentsItemRelation
     kind: Literal["material"]
 
+SaveMissionSuccessObjectAttachmentsItemUrl: TypeAlias = str | None
+
+class SaveMissionSuccessObjectAttachmentsItemKindCampaign(TypedDict):
+    id: SaveMissionSuccessObjectAttachmentsItemId
+    '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
+    name: SaveMissionSuccessObjectAttachmentsItemName
+    relation: SaveMissionSuccessObjectAttachmentsItemRelation
+    kind: Literal["campaign"]
+    status: Literal["DRAFT", "ACTIVE", "PAUSED", "ENDING", "COMPLETED", "CANCELED", "ARCHIVED"] | None
+    partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    url: SaveMissionSuccessObjectAttachmentsItemUrl
+    planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId
+    flight: SaveMissionSuccessObjectAttachmentsItemFlight
+    paceVerdict: SaveMissionSuccessObjectAttachmentsItemPaceVerdict
+    '\n    How it is pacing now, the same verdict `get_delivery` returns on its delivery goal. Null when it cannot be judged, for a paused media buy and for a campaign whose media buys are all paused.\n    '
+
 class SaveMissionSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     id: SaveMissionSuccessObjectAttachmentsItemId
     '\n    The id the read of that kind returns: a campaign id, buyer media buy id, RFP id, connection id, creative id, audience id, catalog id or creative collection id.\n    '
@@ -3975,6 +3983,7 @@ class SaveMissionSuccessObjectAttachmentsItemKindMediaBuy(TypedDict):
     isPaused: bool | None
     campaign: SaveMissionSuccessObjectAttachmentsItemKindMediaBuyCampaignValue | None
     partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    url: SaveMissionSuccessObjectAttachmentsItemUrl
     planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId
     flight: SaveMissionSuccessObjectAttachmentsItemFlight
     paceVerdict: SaveMissionSuccessObjectAttachmentsItemPaceVerdict
@@ -3992,6 +4001,7 @@ class SaveMissionSuccessObjectAttachmentsItemKindRfp(TypedDict):
     kind: Literal["rfp"]
     status: Literal["draft", "open", "closed"] | None
     partners: SaveMissionSuccessObjectAttachmentsItemPartners
+    url: SaveMissionSuccessObjectAttachmentsItemUrl
     planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId
 
 class SaveMissionSuccessObjectAttentionItem(TypedDict):

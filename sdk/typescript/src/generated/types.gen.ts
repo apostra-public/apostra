@@ -51449,6 +51449,7 @@ export type SaveMissionSuccessMission = {
         kind: 'campaign';
         status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
         partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        url: SaveMissionSuccessMissionAttachmentsItemUrl;
         planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessMissionAttachmentsItemFlight;
         /**
@@ -51475,6 +51476,7 @@ export type SaveMissionSuccessMission = {
             name: string | null;
         } | null;
         partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        url: SaveMissionSuccessMissionAttachmentsItemUrl;
         planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessMissionAttachmentsItemFlight;
         /**
@@ -51613,6 +51615,7 @@ export type SaveMissionSuccessMission = {
         kind: 'rfp';
         status: 'draft' | 'open' | 'closed' | null;
         partners: SaveMissionSuccessMissionAttachmentsItemPartners;
+        url: SaveMissionSuccessMissionAttachmentsItemUrl;
         planLineId: SaveMissionSuccessMissionAttachmentsItemPlanLineId;
         flight?: never;
         paceVerdict?: never;
@@ -51631,6 +51634,7 @@ export type SaveMissionSuccessMission = {
         kind: 'material';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -51649,6 +51653,7 @@ export type SaveMissionSuccessMission = {
         kind: 'connection';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -51667,6 +51672,7 @@ export type SaveMissionSuccessMission = {
         kind: 'exchange';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -51685,6 +51691,7 @@ export type SaveMissionSuccessMission = {
         kind: 'creative';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -51703,6 +51710,7 @@ export type SaveMissionSuccessMission = {
         kind: 'audience';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -51721,6 +51729,7 @@ export type SaveMissionSuccessMission = {
         kind: 'catalog';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -51739,6 +51748,7 @@ export type SaveMissionSuccessMission = {
         kind: 'creative_collection';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -52225,6 +52235,11 @@ export type SaveMissionSuccessMissionAttachmentsItemPlanLineId = string | null;
  * How the Mission relates to it: subject, request, response, evidence or outcome.
  */
 export type SaveMissionSuccessMissionAttachmentsItemRelation = 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
+
+/**
+ * The record's page in our own app, when it has one: an RFP's page, or the Campaigns page opened on a campaign or on a media buy's campaign. Null when it has none (a media buy with no campaign) or you cannot read the record.
+ */
+export type SaveMissionSuccessMissionAttachmentsItemUrl = string | null;
 
 export type SaveMissionSuccessMissionBounds = {
     flight: {
@@ -52839,6 +52854,7 @@ export type SaveMissionSuccessObject = {
         kind: 'campaign';
         status: 'DRAFT' | 'ACTIVE' | 'PAUSED' | 'ENDING' | 'COMPLETED' | 'CANCELED' | 'ARCHIVED' | null;
         partners: SaveMissionSuccessObjectAttachmentsItemPartners;
+        url: SaveMissionSuccessObjectAttachmentsItemUrl;
         planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessObjectAttachmentsItemFlight;
         /**
@@ -52865,6 +52881,7 @@ export type SaveMissionSuccessObject = {
             name: string | null;
         } | null;
         partners: SaveMissionSuccessObjectAttachmentsItemPartners;
+        url: SaveMissionSuccessObjectAttachmentsItemUrl;
         planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId;
         flight: SaveMissionSuccessObjectAttachmentsItemFlight;
         /**
@@ -53003,6 +53020,7 @@ export type SaveMissionSuccessObject = {
         kind: 'rfp';
         status: 'draft' | 'open' | 'closed' | null;
         partners: SaveMissionSuccessObjectAttachmentsItemPartners;
+        url: SaveMissionSuccessObjectAttachmentsItemUrl;
         planLineId: SaveMissionSuccessObjectAttachmentsItemPlanLineId;
         flight?: never;
         paceVerdict?: never;
@@ -53021,6 +53039,7 @@ export type SaveMissionSuccessObject = {
         kind: 'material';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -53039,6 +53058,7 @@ export type SaveMissionSuccessObject = {
         kind: 'connection';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -53057,6 +53077,7 @@ export type SaveMissionSuccessObject = {
         kind: 'exchange';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -53075,6 +53096,7 @@ export type SaveMissionSuccessObject = {
         kind: 'creative';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -53093,6 +53115,7 @@ export type SaveMissionSuccessObject = {
         kind: 'audience';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -53111,6 +53134,7 @@ export type SaveMissionSuccessObject = {
         kind: 'catalog';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -53129,6 +53153,7 @@ export type SaveMissionSuccessObject = {
         kind: 'creative_collection';
         status?: never;
         partners?: never;
+        url?: never;
         planLineId?: never;
         flight?: never;
         paceVerdict?: never;
@@ -53615,6 +53640,11 @@ export type SaveMissionSuccessObjectAttachmentsItemPlanLineId = string | null;
  * How the Mission relates to it: subject, request, response, evidence or outcome.
  */
 export type SaveMissionSuccessObjectAttachmentsItemRelation = 'subject' | 'request' | 'response' | 'evidence' | 'outcome';
+
+/**
+ * The record's page in our own app, when it has one: an RFP's page, or the Campaigns page opened on a campaign or on a media buy's campaign. Null when it has none (a media buy with no campaign) or you cannot read the record.
+ */
+export type SaveMissionSuccessObjectAttachmentsItemUrl = string | null;
 
 export type SaveMissionSuccessObjectBounds = {
     flight: {
