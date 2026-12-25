@@ -1691,18 +1691,10 @@ class GetStatusResultAccounts(TypedDict):
     nextCursor: NotRequired[str]
     results: list[GetStatusResultAccountsResultsItem]
 
-class GetStatusResultAgentHostingOnDemandAndAlwaysOnLogoSourceAgentAndBrandExpressions(TypedDict):
-    neutral: NotRequired[str]
-    thinking: NotRequired[str]
-    pleased: NotRequired[str]
-    concerned: NotRequired[str]
-
 class GetStatusResultAgentValueLogoValue(TypedDict):
     url: str
     source: Literal["agent", "brand"]
     '\n    `agent` is a logo the account uploaded for its Prime; `brand` is what the account\'s brand gives it until it uploads one: the brand\'s avatar when its neutral still has a link for this caller, otherwise the brand logo. A brand that has an avatar does not guarantee the avatar is the picture: an avatar that is only motion, or whose stills have no link yet, gives the brand logo.\n    '
-    expressions: NotRequired[GetStatusResultAgentHostingOnDemandAndAlwaysOnLogoSourceAgentAndBrandExpressions]
-    '\n    Present only when the Prime wears its brand\'s avatar: a short-lived link to each still the avatar holds, `neutral` being `url`. Private to the account\'s own screens.\n    '
 
 class GetStatusResultAgentValue(TypedDict):
     principalId: str

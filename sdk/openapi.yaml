@@ -46687,22 +46687,6 @@ paths:
                                           neutral still has a link for this caller, otherwise the brand logo. A brand
                                           that has an avatar does not guarantee the avatar is the picture: an avatar
                                           that is only motion, or whose stills have no link yet, gives the brand logo.
-                                      expressions:
-                                        description: >-
-                                          Present only when the Prime wears its brand's avatar: a short-lived link to
-                                          each still the avatar holds, `neutral` being `url`. Private to the account's
-                                          own screens.
-                                        type: object
-                                        properties:
-                                          neutral:
-                                            type: string
-                                          thinking:
-                                            type: string
-                                          pleased:
-                                            type: string
-                                          concerned:
-                                            type: string
-                                        additionalProperties: false
                                     required:
                                       - url
                                       - source

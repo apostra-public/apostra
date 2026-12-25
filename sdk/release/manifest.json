@@ -2031,7 +2031,6 @@
       "GetStatusResultAccountAgentAutonomy": "object",
       "GetStatusResultAccounts": "object",
       "GetStatusResultAccountsResultsItem": "object",
-      "GetStatusResultAgentHostingOnDemandAndAlwaysOnLogoSourceAgentAndBrandExpressions": "object",
       "GetStatusResultAgentValue": "object",
       "GetStatusResultAgentValueLogoValue": "object",
       "GetStatusResultAgents": "object",
