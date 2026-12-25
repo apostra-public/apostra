@@ -1402,8 +1402,8 @@ class SaveAgentInput(TypedDict):
     '\n    Product mode.\n    '
     reason: NotRequired[str]
     '\n    Reason for change.\n    '
-    kind: NotRequired[Literal["sales", "creative", "proposal"]]
-    '\n    Agent kind to register: sales, creative or proposal.\n    '
+    kind: NotRequired[Literal["sales", "creative", "proposal", "buyer"]]
+    '\n    Agent kind to register: sales, creative, proposal or buyer.\n    '
     displayName: NotRequired[str]
     '\n    Agent name.\n    '
     certificationRequested: NotRequired[bool]
@@ -1779,7 +1779,7 @@ class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHref
 class SaveAgentResultKindAgentWithObjectCreatedAndObjectDisplayNameAndObjectHrefAndObjectRoleObject(TypedDict):
     agentId: str
     displayName: str
-    role: Literal["SALES", "CREATIVE", "PROPOSAL"]
+    role: Literal["SALES", "CREATIVE", "PROPOSAL", "BUYING"]
     href: str
     created: bool
     stage: NotRequired[Literal["built", "connected", "tested", "certified", "listed"]]

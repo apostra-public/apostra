@@ -28846,9 +28846,9 @@ export type SaveAgentData = {
          */
         reason?: string;
         /**
-         * Agent kind to register: sales, creative or proposal.
+         * Agent kind to register: sales, creative, proposal or buyer.
          */
-        kind?: 'sales' | 'creative' | 'proposal';
+        kind?: 'sales' | 'creative' | 'proposal' | 'buyer';
         /**
          * Agent name.
          */
@@ -29288,7 +29288,7 @@ export type SaveAgentResponses = {
             object: {
                 agentId: string;
                 displayName: string;
-                role: 'SALES' | 'CREATIVE' | 'PROPOSAL';
+                role: 'SALES' | 'CREATIVE' | 'PROPOSAL' | 'BUYING';
                 href: string;
                 created: boolean;
                 stage?: 'built' | 'connected' | 'tested' | 'certified' | 'listed';
