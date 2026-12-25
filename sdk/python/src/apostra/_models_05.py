@@ -19,6 +19,7 @@ from ._models_04 import (
     SaveCampaignResultActionPendingApproval,
     SaveCampaignResultActionPendingConfirmationCampaign,
     SaveCampaignResultActionPendingConfirmationLaunchBlockersItem,
+    SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItem,
     SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName,
     SaveCampaignResultActionPendingConfirmationNextStep,
     SaveCampaignResultActionRestoredReadbackRequired,
@@ -185,6 +186,8 @@ class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItem(TypedDict):
     willStart: NotRequired[bool]
     budget: NotRequired[SaveCampaignSuccessLaunchMediaBuysItemBudget]
     sellerName: NotRequired[SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName]
+    products: NotRequired[list[SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItem]]
+    '\n    Draft buys only: each line whose seller set cancellation terms, as get shows it. Confirming the launch accepts these terms. A line that isn\'t here has no terms recorded, which doesn\'t mean cancelling is free.\n    '
     clickMacroLosses: NotRequired[list[SaveCampaignSuccessCampaignLaunchClickMacroLoss]]
     '\n    Click-URL macros that will not reach you filled. Launching is not blocked.\n    '
     clickMacroLossesTotal: NotRequired[int]
@@ -196,6 +199,7 @@ class SaveCampaignResultActionPendingConfirmationLaunch(TypedDict):
     mediaBuyCount: int
     mediaBuys: list[SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItem]
     mediaBuysTruncated: NotRequired[Literal[True]]
+    '\n    More media buys are staged than mediaBuys lists. Drafts among the rest may have cancellation terms that confirming accepts: read each with get (include: ["products"]) before you confirm.\n    '
     combinedBudget: SaveCampaignSuccessLaunchCombinedBudget | None
     budgetsByCurrency: NotRequired[list[SaveCampaignSuccessLaunchBudgetsByCurrencyItem]]
     iuCost: NotRequired[SaveCampaignSuccessIuCost]
