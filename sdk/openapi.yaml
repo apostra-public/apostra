@@ -131306,15 +131306,16 @@ components:
           items:
             $ref: '#/components/schemas/get_success_BillingPayableBalance'
           description: What is still owed, per Seller account and currency. A payout reduces the balance.
-        payoutWithinDaysOfBuyerPayment:
-          type: integer
-          minimum: -9007199254740991
-          maximum: 9007199254740991
-          description: A seller is paid within this many days of the buyer paying. Apostra promises no payout date.
+        payoutPeriod:
+          description: >-
+            A seller is paid within this period of the buyer’s payment clearing. It is the period for a payment that
+            clears now, from the Payment Operations Schedule in force; a new version applies to payments that clear from
+            its effective date. Apostra promises no payout date.
+          $ref: '#/components/schemas/get_success_BillingPayoutPeriod'
       required:
         - months
         - balances
-        - payoutWithinDaysOfBuyerPayment
+        - payoutPeriod
       additionalProperties: false
     get_success_BillingPayableMonth:
       type: object
@@ -131450,6 +131451,23 @@ components:
         - accountId
         - currency
         - owedMinor
+      additionalProperties: false
+    get_success_BillingPayoutPeriod:
+      type: object
+      properties:
+        days:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        dayType:
+          type: string
+          enum:
+            - calendar
+            - business
+          description: Whether `days` counts calendar days or business days. Business days are US bank days in New York time.
+      required:
+        - days
+        - dayType
       additionalProperties: false
     get_success_RfpTurnRequest:
       type: object
