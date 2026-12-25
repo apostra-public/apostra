@@ -4434,7 +4434,7 @@ class SaveBuyerRfpInput(TypedDict):
     expectedRevision: NotRequired[int]
     '\n    revision from the last read. Required with rfpId; a stale one is refused.\n    '
     status: NotRequired[Literal["open", "closed"]]
-    '\n    open sends the brief to eligible sellers: on a draft by rfpId, or on a create, which saves and sends in one call. closed closes an RFP.\n    '
+    '\n    open sends the brief to eligible sellers: on a draft by rfpId, or on a create, which saves and sends in one call. closed closes an RFP. A saved draft’s openPreview says who opening it would ask now. When its askedTotal is 0, do not offer to send it: say why, from leftOut (empty when no Media Partner is turned on), and what would change that. A null openPreview does not mean nobody would be asked: it could not be worked out, or opening would refuse the draft as it stands, for example because it has no flight dates.\n    '
     sellerIds: NotRequired[list[int]]
     '\n    Only with status open: Seller Account ids that narrow the accepted, eligible Media Partners asked.\n    '
     window: NotRequired[SaveBuyerRfpInputWindow]
@@ -4857,7 +4857,7 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     budgetSuggestion: NotRequired[SaveBuyerRfpSuccessBuyerRfpBudgetSuggestionValue | None]
     '\n    The band suggested from totalBudget: the total over the sellers asked, half to double each share. Null without a total or sellers.\n    '
     openPreview: NotRequired[SaveBuyerRfpSuccessBuyerRfpOpenPreviewValue | None]
-    '\n    On get of a draft only: who opening it with no sellerIds would ask now, and who it would leave out and why. Not a promise: it can change before opening. Null when it cannot be worked out, or when opening would refuse the RFP as it stands (for example, it has no flight dates and a seller needs them).\n    '
+    '\n    A draft only, on get and on a create, copy or change: who opening it with no sellerIds would ask now, and who it would leave out and why. Not a promise: it can change before opening. Null when it could not be worked out, or when opening would refuse the RFP as it stands (for example, it has no flight dates and a seller needs them). Absent on search.\n    '
     sellerCounts: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellerCounts | None]
     '\n    All sellers counted by stage. Null before opening.\n    '
 
