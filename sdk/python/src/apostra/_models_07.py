@@ -2924,7 +2924,7 @@ class SaveWorkItemInputStepsItem(TypedDict):
     decision: NotRequired[SaveWorkItemInputStepsItemDecision]
     '\n    A new decide step: the question, its options and the one you propose. Ask first (ifUnanswered wait) when the call is hard to undo or outside the limits. Otherwise make the call and save the step with status completed, your answer and ifUnanswered proposed, so a person can overrule it by answerBy.\n    '
     answer: NotRequired[SaveWorkItemInputStepsItemAnswer]
-    '\n    Answers a decide step, with status completed. Only a person answers a step already saved, and may answer again to change it. An agent sends answer only on a new step, for a call it made itself. Send a person\'s answer only in their own words or choice.\n    '
+    '\n    Answers a decide step, with status completed. Only a person answers a saved step, and only while its decision.availableActions lists answer or overrule. Their answer then stands; to change it, add a new step. An agent sends answer only on a new step, for a call it made itself. Send a person\'s answer only in their own words or choice.\n    '
     recordedAt: NotRequired[SaveWorkItemInputStepsItemRecordedAt]
     '\n    An answered decide step: where you recorded its answer, sent on its own with id. A company-scope answer is recorded only in the person\'s own words.\n    '
     status: NotRequired[Literal["completed", "cancelled"]]

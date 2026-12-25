@@ -61082,7 +61082,7 @@ export type SaveWorkItemData = {
                 }>;
             };
             /**
-             * Answers a decide step, with status completed. Only a person answers a step already saved, and may answer again to change it. An agent sends answer only on a new step, for a call it made itself. Send a person's answer only in their own words or choice.
+             * Answers a decide step, with status completed. Only a person answers a saved step, and only while its decision.availableActions lists answer or overrule. Their answer then stands; to change it, add a new step. An agent sends answer only on a new step, for a call it made itself. Send a person's answer only in their own words or choice.
              */
             answer?: {
                 /**
