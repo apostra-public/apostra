@@ -3164,7 +3164,7 @@ class SearchInputKindAdServerAdvertiser(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindAdServerTargetingDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3286,7 +3286,7 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindCreativeSessionWithFilterCampaignIdDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3330,7 +3330,7 @@ class SearchInputKindCreativeSessionWithFilterCampaignId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindCreativeWithFilterAndFilterCampaignIdDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3388,7 +3388,7 @@ class SearchInputKindEventSource(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindInventorySourceItemDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3442,7 +3442,7 @@ class SearchInputKindInventorySourceItem(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 class SearchInputKindProposalDestination(TypedDict):
     channel: Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]
@@ -3512,7 +3512,7 @@ class SearchInputKindTargetingValue(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchRequestAdcpCreativeStatus: TypeAlias = Literal["processing", "pending_review", "approved", "suspended", "rejected", "archived"]
 
@@ -3730,7 +3730,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter = TypedDict(
     "SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter",
@@ -3936,7 +3936,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDict(
     "SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter",
@@ -4142,7 +4142,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict)
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
     "SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter",
@@ -4342,7 +4342,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindAdServerTargetingFilter = TypedDict(
     "SearchInputKindAdServerTargetingFilter",
@@ -4549,7 +4549,7 @@ class SearchInputKindAdServerTargeting(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter = TypedDict(
     "SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionFilter",
@@ -4756,7 +4756,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndConversationAndBuyerAgentAndProjectAndDimensionAndSession: TypeAlias = SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession
 
@@ -4979,7 +4979,7 @@ class SearchInputKindBuyerRfp(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
     "SearchInputKindCreativeAssetAndCatalogFilter",
@@ -5186,7 +5186,7 @@ class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
     "SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter",
@@ -5392,7 +5392,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
     "SearchInputKindCreativeCollectionWithFilterCampaignIdFilter",
@@ -5598,7 +5598,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeFilter = TypedDict(
     "SearchInputKindCreativeFilter",
@@ -5804,7 +5804,7 @@ class SearchInputKindCreative(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindCreativeWithFilterAdvertiserId: TypeAlias = SearchInputKindCreative
 
@@ -6223,7 +6223,7 @@ class SearchInputKindProposal(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInputKindSourceAccountFilter = TypedDict(
     "SearchInputKindSourceAccountFilter",
@@ -6430,6 +6430,6 @@ class SearchInputKindSourceAccount(TypedDict):
     limit: NotRequired[int]
     '\n    Results per page, default 50. A value above a kind page maximum is capped to it.\n    '
     groupBy: NotRequired[str]
-    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
+    '\n    Count the kind by one field instead of listing it: each value with its count, no rows. Needs kind; only mission takes a cursor. limit caps values returned (at most 50). ask: askState, askType. creative, event_source, mission: advertiserId, account-wide without filter.advertiserId. creative_format: formatKind. inventory_source: status. seller: selected, partnerKind, channel, region (channel and region counts overlap).\n    '
 
 SearchInput: TypeAlias = "SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSession | SearchInputKindCreativeAssetAndCatalog | SearchInputKindEventSource | SearchInputKindProposal | SearchInputKindCreativeWithFilterAndFilterCampaignId | SearchInputKindCreative | SearchInputKindCreativeCollectionWithFilterCampaignId | SearchInputKindCreativeCollectionWithFilterAdvertiserId | SearchInputKindCreativeSessionWithFilterCampaignId | SearchInputKindCreativeSessionWithFilterAdvertiserId | SearchInputKindAdServerTargeting | SearchInputKindInventorySourceItem | SearchInputKindAdServerAdvertiser | SearchInputKindSourceAccount | SearchInputKindTargetingValue | SearchInputKindBuyerRfp | SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery | SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument | SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision | SearchInputDocsScopeCallerRelevantAndPublicResearch"
