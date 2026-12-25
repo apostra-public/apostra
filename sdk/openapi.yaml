@@ -65381,7 +65381,7 @@ paths:
                   maxLength: 255
                   pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$
                   description: Corporate domain of the organization operating this buyer account.
-                  example: northstar.media
+                  example: northstar.example
                 operator_unit:
                   description: >-
                     Short seller-visible code for this account, for example rce. Optional: the saved code stays, or one
