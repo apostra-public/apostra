@@ -1542,6 +1542,20 @@ class SaveCreativeCollectionInputAddMembersItem(TypedDict):
     label: NotRequired[str]
     '\n    Optional collection-specific label.\n    '
 
+class SaveCreativeCollectionInputCatalogsItem(TypedDict):
+    catalog_id: str
+    '\n    The catalog, from search catalog.\n    '
+    ids: NotRequired[list[str]]
+    '\n    Item keys in the catalog. Omit for the whole catalog.\n    '
+
+class SaveCreativeCollectionInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom(TypedDict):
+    formatKind: Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]
+    '\n    All formats of this kind.\n    '
+
+class SaveCreativeCollectionInputFormatsItemWithCreativeFormatId(TypedDict):
+    creativeFormatId: str
+    '\n    One seller\'s format, from search creative_format.\n    '
+
 class SaveCreativeCollectionInputRemoveMembersItem(TypedDict):
     memberType: Literal["creative", "asset"]
     '\n    Whether this member is a saved creative or an existing asset.\n    '
@@ -1565,6 +1579,12 @@ class SaveCreativeCollectionInputWithAdvertiserId(TypedDict):
     '\n    Archive or restore.\n    '
     parentId: NotRequired[str | None]
     '\n    Parent ID; null clears it.\n    '
+    catalogs: NotRequired[list[SaveCreativeCollectionInputCatalogsItem]]
+    '\n    Products to advertise, from catalogs of advertiserId. Replaces the list; [] clears it.\n    '
+    sellerAccountIds: NotRequired[list[int]]
+    '\n    Sellers to build for, with advertiserId. Replaces the list; [] clears it.\n    '
+    formats: NotRequired[list[SaveCreativeCollectionInputFormatsItemWithCreativeFormatId | SaveCreativeCollectionInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom]]
+    '\n    Formats to build, by preference, with advertiserId. Each must suit a chosen seller. Replaces the list; [] clears it.\n    '
     role: NotRequired[Literal["creative_library", "source_assets", "approved_set", "test_set"]]
     '\n    Attached campaign role; default creative_library.\n    '
     syncPolicy: NotRequired[Literal["manual", "auto_include_new_members"]]
@@ -1603,6 +1623,12 @@ class SaveCreativeCollectionInputWithCampaignId(TypedDict):
     '\n    Archive or restore.\n    '
     parentId: NotRequired[str | None]
     '\n    Parent ID; null clears it.\n    '
+    catalogs: NotRequired[list[SaveCreativeCollectionInputCatalogsItem]]
+    '\n    Products to advertise, from catalogs of advertiserId. Replaces the list; [] clears it.\n    '
+    sellerAccountIds: NotRequired[list[int]]
+    '\n    Sellers to build for, with advertiserId. Replaces the list; [] clears it.\n    '
+    formats: NotRequired[list[SaveCreativeCollectionInputFormatsItemWithCreativeFormatId | SaveCreativeCollectionInputFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom]]
+    '\n    Formats to build, by preference, with advertiserId. Each must suit a chosen seller. Replaces the list; [] clears it.\n    '
     role: NotRequired[Literal["creative_library", "source_assets", "approved_set", "test_set"]]
     '\n    Attached campaign role; default creative_library.\n    '
     syncPolicy: NotRequired[Literal["manual", "auto_include_new_members"]]
@@ -1633,6 +1659,16 @@ class SaveCreativeCollectionResultActionArchived(TypedDict):
 
 SaveCreativeCollectionSuccessAddedCount: TypeAlias = int
 
+class SaveCreativeCollectionSuccessCollectionCatalogsItem(TypedDict):
+    catalog_id: str
+    ids: NotRequired[list[str]]
+
+class SaveCreativeCollectionSuccessCollectionFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom(TypedDict):
+    formatKind: Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]
+
+class SaveCreativeCollectionSuccessCollectionFormatsItemWithCreativeFormatId(TypedDict):
+    creativeFormatId: str
+
 class SaveCreativeCollectionSuccessCollection(TypedDict):
     collectionId: str
     campaignId: NotRequired[str]
@@ -1643,6 +1679,9 @@ class SaveCreativeCollectionSuccessCollection(TypedDict):
     assetCount: int
     attachedCampaignCount: int
     updatedAt: str
+    catalogs: NotRequired[list[SaveCreativeCollectionSuccessCollectionCatalogsItem]]
+    sellerAccountIds: NotRequired[list[int]]
+    formats: NotRequired[list[SaveCreativeCollectionSuccessCollectionFormatsItemWithCreativeFormatId | SaveCreativeCollectionSuccessCollectionFormatsItemFormatKindImageAndHtml5AndDisplayTagAndImageCarouselAndVideoHostedAndVideoVastAndAudioHostedAndAudioVastAndAudioDaastAndSponsoredPlacementAndNativeInFeedAndResponsiveCreativeAndAgentPlacementAndSellerRenderedStatefulDisplayAndCoordinatedPlacementsAndCustom]]
 
 SaveCreativeCollectionSuccessRemovedCount: TypeAlias = int
 

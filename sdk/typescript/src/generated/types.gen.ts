@@ -38186,6 +38186,39 @@ export type SaveCreativeCollectionData = {
          */
         parentId?: string | null;
         /**
+         * Products to advertise, from catalogs of advertiserId. Replaces the list; [] clears it.
+         */
+        catalogs?: Array<{
+            /**
+             * The catalog, from search catalog.
+             */
+            catalog_id: string;
+            /**
+             * Item keys in the catalog. Omit for the whole catalog.
+             */
+            ids?: Array<string>;
+        }>;
+        /**
+         * Sellers to build for, with advertiserId. Replaces the list; [] clears it.
+         */
+        sellerAccountIds?: Array<number>;
+        /**
+         * Formats to build, by preference, with advertiserId. Each must suit a chosen seller. Replaces the list; [] clears it.
+         */
+        formats?: Array<{
+            /**
+             * One seller's format, from search creative_format.
+             */
+            creativeFormatId: string;
+            formatKind?: never;
+        } | {
+            /**
+             * All formats of this kind.
+             */
+            formatKind: 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom';
+            creativeFormatId?: never;
+        }>;
+        /**
          * Attached campaign role; default creative_library.
          */
         role?: 'creative_library' | 'source_assets' | 'approved_set' | 'test_set';
@@ -38394,6 +38427,18 @@ export type SaveCreativeCollectionSuccessCollection = {
     assetCount: number;
     attachedCampaignCount: number;
     updatedAt: string;
+    catalogs?: Array<{
+        catalog_id: string;
+        ids?: Array<string>;
+    }>;
+    sellerAccountIds?: Array<number>;
+    formats?: Array<{
+        creativeFormatId: string;
+        formatKind?: never;
+    } | {
+        formatKind: 'image' | 'html5' | 'display_tag' | 'image_carousel' | 'video_hosted' | 'video_vast' | 'audio_hosted' | 'audio_vast' | 'audio_daast' | 'sponsored_placement' | 'native_in_feed' | 'responsive_creative' | 'agent_placement' | 'seller_rendered_stateful_display' | 'coordinated_placements' | 'custom';
+        creativeFormatId?: never;
+    }>;
     [key: string]: unknown;
 };
 
