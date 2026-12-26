@@ -137698,19 +137698,24 @@ components:
                     - type: 'null'
                   description: The accepted terms for rolling included IUs over, or null when the plan does not roll over.
                 forecast:
-                  type: object
-                  properties:
-                    projectedIus:
-                      type: number
-                      description: A straight-line projection of the cycle’s total IUs.
-                    projectedOverageMinor:
-                      type: integer
-                      minimum: -9007199254740991
-                      maximum: 9007199254740991
-                  required:
-                    - projectedIus
-                    - projectedOverageMinor
-                  additionalProperties: false
+                  anyOf:
+                    - type: object
+                      properties:
+                        projectedIus:
+                          type: number
+                          description: A straight-line projection of the cycle’s total IUs.
+                        projectedOverageMinor:
+                          type: integer
+                          minimum: -9007199254740991
+                          maximum: 9007199254740991
+                      required:
+                        - projectedIus
+                        - projectedOverageMinor
+                      additionalProperties: false
+                    - type: 'null'
+                  description: >-
+                    Null when the plan has ended and another plan starts later in the cycle, because that plan’s terms
+                    will price the whole cycle.
               required:
                 - currency
                 - cycle
