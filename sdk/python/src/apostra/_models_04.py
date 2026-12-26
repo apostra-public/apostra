@@ -4522,22 +4522,28 @@ class SaveBuyerRfpSuccessBuyerRfpGeo(TypedDict):
     regions: NotRequired[list[str]]
     '\n    ISO 3166-2 subdivision codes, such as US-CA.\n    '
 
+SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemName: TypeAlias = str
+
 SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId: TypeAlias = int
 
 class SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem(TypedDict):
     sellerAccountId: NotRequired[SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId]
     '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
-    name: str
+    name: SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemName
+    askedCountries: list[str] | None
+    '\n    The RFP’s countries this seller would be asked about (ISO 3166-1 alpha-2, in the RFP’s order). Null only if the RFP names no countries.\n    '
+
+SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemName: TypeAlias = str
 
 SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId: TypeAlias = int
 
 class SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem(TypedDict):
     sellerAccountId: NotRequired[SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId]
     '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
-    name: str
+    name: SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemName
 
 class SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItem(TypedDict):
-    reason: Literal["wholesale_only", "not_available", "not_connected", "setup_needed", "channels", "not_turned_on", "no_account"]
+    reason: Literal["not_available", "wholesale_only", "channels", "markets", "no_account", "setup_needed", "not_turned_on", "not_connected"]
     message: str
     count: int
     sellers: list[SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem]
@@ -4832,7 +4838,10 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     '\n    The seller’s AdCP opportunity status; null when left out.\n    '
     closeReason: str | None
     responseDeadline: str | None
-    leftOutReason: Literal["wholesale_only"] | None
+    leftOutReason: Literal["wholesale_only", "markets"] | None
+    '\n    Why the seller was not asked: wholesale_only (it sells only off-the-shelf products) or markets (it sells in none of the RFP’s countries). Null if asked.\n    '
+    askedCountries: list[str] | None
+    '\n    The RFP’s countries this seller was asked about (ISO 3166-1 alpha-2, in the RFP’s order): those it sells in, which are the countries its request carries. Null if the seller was not asked or the RFP names no countries.\n    '
     outcome: SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue | None
     '\n    The round result; its status describes the seller’s answer, not the opportunity.\n    '
     question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | None

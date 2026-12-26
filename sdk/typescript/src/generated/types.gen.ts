@@ -33950,7 +33950,14 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
         status: 'open' | 'closed' | null;
         closeReason: string | null;
         responseDeadline: string | null;
-        leftOutReason: 'wholesale_only' | null;
+        /**
+         * Why the seller was not asked: wholesale_only (it sells only off-the-shelf products) or markets (it sells in none of the RFP’s countries). Null if asked.
+         */
+        leftOutReason: 'wholesale_only' | 'markets' | null;
+        /**
+         * The RFP’s countries this seller was asked about (ISO 3166-1 alpha-2, in the RFP’s order): those it sells in, which are the countries its request carries. Null if the seller was not asked or the RFP names no countries.
+         */
+        askedCountries: Array<string> | null;
         /**
          * The round result; its status describes the seller’s answer, not the opportunity.
          */
@@ -34186,13 +34193,29 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
      * A draft only, on get and on a create, copy or change: who opening it with no sellerIds would ask now, and who it would leave out and why. Not a promise: it can change before opening. Null when it could not be worked out, or when opening would refuse the RFP as it stands (for example, it has no flight dates and a seller needs them). Absent on search.
      */
     openPreview?: {
-        asked: Array<SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem>;
+        asked: Array<{
+            /**
+             * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
+             */
+            sellerAccountId?: SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId;
+            name: SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemName;
+            /**
+             * The RFP’s countries this seller would be asked about (ISO 3166-1 alpha-2, in the RFP’s order). Null only if the RFP names no countries.
+             */
+            askedCountries: Array<string> | null;
+        }>;
         askedTotal: number;
         leftOut: Array<{
-            reason: 'wholesale_only' | 'not_available' | 'not_connected' | 'setup_needed' | 'channels' | 'not_turned_on' | 'no_account';
+            reason: 'not_available' | 'wholesale_only' | 'channels' | 'markets' | 'no_account' | 'setup_needed' | 'not_turned_on' | 'not_connected';
             message: string;
             count: number;
-            sellers: Array<SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem>;
+            sellers: Array<{
+                /**
+                 * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
+                 */
+                sellerAccountId?: SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId;
+                name: SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemName;
+            }>;
         }>;
     } | null;
     /**
@@ -34242,23 +34265,11 @@ export type SaveBuyerRfpSuccessBuyerRfpGeo = {
     regions?: Array<string>;
 };
 
-export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItem = {
-    /**
-     * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
-     */
-    sellerAccountId?: SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId;
-    name: string;
-};
+export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemName = string;
 
 export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewAskedItemSellerAccountId = number;
 
-export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItem = {
-    /**
-     * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
-     */
-    sellerAccountId?: SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId;
-    name: string;
-};
+export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemName = string;
 
 export type SaveBuyerRfpSuccessBuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId = number;
 

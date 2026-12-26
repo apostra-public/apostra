@@ -161200,8 +161200,23 @@ components:
               leftOutReason:
                 anyOf:
                   - type: string
-                    const: wholesale_only
+                    enum:
+                      - wholesale_only
+                      - markets
                   - type: 'null'
+                description: >-
+                  Why the seller was not asked: wholesale_only (it sells only off-the-shelf products) or markets (it
+                  sells in none of the RFP’s countries). Null if asked.
+              askedCountries:
+                anyOf:
+                  - type: array
+                    items:
+                      type: string
+                  - type: 'null'
+                description: >-
+                  The RFP’s countries this seller was asked about (ISO 3166-1 alpha-2, in the RFP’s order): those it
+                  sells in, which are the countries its request carries. Null if the seller was not asked or the RFP
+                  names no countries.
               outcome:
                 anyOf:
                   - type: object
@@ -161742,6 +161757,7 @@ components:
               - closeReason
               - responseDeadline
               - leftOutReason
+              - askedCountries
               - outcome
               - question
               - stage
@@ -161785,7 +161801,26 @@ components:
                   maxItems: 50
                   type: array
                   items:
-                    $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItem'
+                    type: object
+                    properties:
+                      sellerAccountId:
+                        description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
+                        $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemSellerAccountId'
+                      name:
+                        $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemName'
+                      askedCountries:
+                        anyOf:
+                          - type: array
+                            items:
+                              type: string
+                          - type: 'null'
+                        description: >-
+                          The RFP’s countries this seller would be asked about (ISO 3166-1 alpha-2, in the RFP’s order).
+                          Null only if the RFP names no countries.
+                    required:
+                      - name
+                      - askedCountries
+                    additionalProperties: false
                 askedTotal:
                   type: integer
                   minimum: -9007199254740991
@@ -161798,13 +161833,14 @@ components:
                       reason:
                         type: string
                         enum:
-                          - wholesale_only
                           - not_available
-                          - not_connected
-                          - setup_needed
+                          - wholesale_only
                           - channels
-                          - not_turned_on
+                          - markets
                           - no_account
+                          - setup_needed
+                          - not_turned_on
+                          - not_connected
                       message:
                         type: string
                       count:
@@ -161815,7 +161851,18 @@ components:
                         maxItems: 20
                         type: array
                         items:
-                          $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItem'
+                          type: object
+                          properties:
+                            sellerAccountId:
+                              description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
+                              $ref: >-
+                                #/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId
+                            name:
+                              $ref: >-
+                                #/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemName
+                          required:
+                            - name
+                          additionalProperties: false
                     required:
                       - reason
                       - message
@@ -162337,28 +162384,18 @@ components:
       type: integer
       exclusiveMinimum: 0
       maximum: 9007199254740991
-    save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItem:
-      type: object
-      properties:
-        sellerAccountId:
-          description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
-          $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemSellerAccountId'
-        name:
-          type: string
-      required:
-        - name
-      additionalProperties: false
-    save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItem:
-      type: object
-      properties:
-        sellerAccountId:
-          description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
-          $ref: '#/components/schemas/save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId'
-        name:
-          type: string
-      required:
-        - name
-      additionalProperties: false
+    save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemSellerAccountId:
+      type: integer
+      exclusiveMinimum: 0
+      maximum: 9007199254740991
+    save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemName:
+      type: string
+    save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId:
+      type: integer
+      exclusiveMinimum: 0
+      maximum: 9007199254740991
+    save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemName:
+      type: string
     save_buyer_rfp_success_BuyerRfpBudgetRangeMin:
       type: number
       minimum: 0
@@ -162371,14 +162408,6 @@ components:
       type: number
       minimum: 0
       maximum: 1000000000000
-    save_buyer_rfp_success_BuyerRfpOpenPreviewAskedItemSellerAccountId:
-      type: integer
-      exclusiveMinimum: 0
-      maximum: 9007199254740991
-    save_buyer_rfp_success_BuyerRfpOpenPreviewLeftOutItemSellersItemSellerAccountId:
-      type: integer
-      exclusiveMinimum: 0
-      maximum: 9007199254740991
     save_campaign_request_CancellationTerms:
       type: object
       properties:
