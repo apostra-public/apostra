@@ -33285,6 +33285,15 @@ export type SaveBuyerRfpData = {
             text: string;
         };
         /**
+         * Send this RFP to one seller again, when its sellers[].availableActions lists ask_again. Send with rfpId only.
+         */
+        askAgain?: {
+            /**
+             * The seller to ask again: its Seller Account id, from sellers[].sellerAccountId.
+             */
+            sellerAccountId: number;
+        };
+        /**
          * Apostra accountId you are working in (from get_status). The write fails if the account has changed.
          */
         expectedAccountId?: number | string;
@@ -34127,6 +34136,10 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
          */
         stage: 'waiting' | 'replied' | 'accepted' | 'closed' | 'not_sent' | 'declined' | null;
         /**
+         * When Apostra will stop asking this seller again after it said it was temporarily unavailable. Null when no retry is running.
+         */
+        retryingUntil: string | null;
+        /**
          * When this seller last moved.
          */
         updatedAt: string;
@@ -34157,9 +34170,9 @@ export type SaveBuyerRfpSuccessBuyerRfp = {
          */
         proposalsTruncated: boolean;
         /**
-         * What you can do with this seller now. revise: refine_proposals revise will try it; the seller may still decline.
+         * What you can do with this seller now. revise: refine_proposals revise will try it; the seller may still decline. ask_again: save_buyer_rfp askAgain will send the RFP to this seller again after Apostra stopped asking it.
          */
-        availableActions: Array<'revise'>;
+        availableActions: Array<'revise' | 'ask_again'>;
     }>;
     sellersNextAfter?: string;
     totalBudget: SaveBuyerRfpSuccessBuyerRfpTotalBudget | null;
@@ -34365,7 +34378,7 @@ export type SaveBuyerRfpSuccessProposalRequestSellerError = {
     [key: string]: unknown;
 };
 
-export type SaveBuyerRfpSuccessSaveBuyerRfpAction = 'created' | 'duplicated' | 'updated' | 'opened' | 'closed' | 'answered';
+export type SaveBuyerRfpSuccessSaveBuyerRfpAction = 'created' | 'duplicated' | 'updated' | 'opened' | 'closed' | 'answered' | 'asked_again';
 
 export type SaveBuyerRfpSuccessSaveBuyerRfpNotSent = {
     reason: {

@@ -3853,6 +3853,10 @@ class SaveBuyerRfpInputAnswer(TypedDict):
     text: str
     '\n    Your answer, sent to that seller only. Up to 2,000 characters.\n    '
 
+class SaveBuyerRfpInputAskAgain(TypedDict):
+    sellerAccountId: int
+    '\n    The seller to ask again: its Seller Account id, from sellers[].sellerAccountId.\n    '
+
 class SaveBuyerRfpInputTargetingOverlayAgeRestriction(TypedDict):
     min: int
     '\n    Minimum age.\n    '
@@ -4474,6 +4478,8 @@ class SaveBuyerRfpInput(TypedDict):
     '\n    AdCP targeting overlay sent to sellers, as save_campaign takes it: language, devices, demographics, metros, postal areas, excludes. Countries and regions go in geo. A save replaces it; null clears.\n    '
     answer: NotRequired[SaveBuyerRfpInputAnswer]
     '\n    Answer one seller\'s open question on this RFP. Send with rfpId only.\n    '
+    askAgain: NotRequired[SaveBuyerRfpInputAskAgain]
+    '\n    Send this RFP to one seller again, when its sellers[].availableActions lists ask_again. Send with rfpId only.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -4833,6 +4839,8 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     '\n    Latest seller question; answer with save_buyer_rfp answer.\n    '
     stage: Literal["waiting", "replied", "accepted", "closed", "not_sent", "declined"] | None
     '\n    waiting, replied, accepted (bought from), closed, not_sent (never sent the brief), or declined (the seller refused the RFP). Null if left out.\n    '
+    retryingUntil: str | None
+    '\n    When Apostra will stop asking this seller again after it said it was temporarily unavailable. Null when no retry is running.\n    '
     updatedAt: str
     '\n    When this seller last moved.\n    '
     closeNotice: SaveBuyerRfpSuccessBuyerRfpSellersItemCloseNoticeValue | None
@@ -4843,8 +4851,8 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     '\n    This seller’s proposals on the RFP as one thread, oldest first.\n    '
     proposalsTruncated: bool
     '\n    True when the seller has more proposals than listed.\n    '
-    availableActions: list[Literal["revise"]]
-    '\n    What you can do with this seller now. revise: refine_proposals revise will try it; the seller may still decline.\n    '
+    availableActions: list[Literal["revise", "ask_again"]]
+    '\n    What you can do with this seller now. revise: refine_proposals revise will try it; the seller may still decline. ask_again: save_buyer_rfp askAgain will send the RFP to this seller again after Apostra stopped asking it.\n    '
 
 class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     rfpId: str
@@ -4876,7 +4884,7 @@ class SaveBuyerRfpSuccessBuyerRfp(TypedDict):
     sellerCounts: NotRequired[SaveBuyerRfpSuccessBuyerRfpSellerCounts | None]
     '\n    All sellers counted by stage. Null before opening.\n    '
 
-SaveBuyerRfpSuccessSaveBuyerRfpAction: TypeAlias = Literal["created", "duplicated", "updated", "opened", "closed", "answered"]
+SaveBuyerRfpSuccessSaveBuyerRfpAction: TypeAlias = Literal["created", "duplicated", "updated", "opened", "closed", "answered", "asked_again"]
 
 class SaveBuyerRfpSuccessSaveBuyerRfpNotSentNextArgumentsWindow(TypedDict):
     responseDeadline: str
