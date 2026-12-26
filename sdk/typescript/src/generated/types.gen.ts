@@ -19872,13 +19872,16 @@ export type GetSuccessUsageDetail = {
             capBasisPoints: number;
             expiresAfterBillingPeriods: number;
         } | null;
+        /**
+         * Null when the plan has ended and another plan starts later in the cycle, because that plan’s terms will price the whole cycle.
+         */
         forecast: {
             /**
              * A straight-line projection of the cycle’s total IUs.
              */
             projectedIus: number;
             projectedOverageMinor: number;
-        };
+        } | null;
     } | null;
     /**
      * IUs used this period by activity and by day, or null when the IU experience is unavailable. An organization with no accepted plan gets it with nothing charged when `notCharged` has rows or could not be read.

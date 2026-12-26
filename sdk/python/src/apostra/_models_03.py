@@ -1976,11 +1976,6 @@ class GetSuccessUsageDetailIuCycle(TypedDict):
     start: GetSuccessUsageDetailIuCycleStart
     end: GetSuccessUsageDetailIuCycleEnd
 
-class GetSuccessUsageDetailIuForecast(TypedDict):
-    projectedIus: float
-    '\n    A straight-line projection of the cycle’s total IUs.\n    '
-    projectedOverageMinor: int
-
 class GetSuccessUsageDetailIuOverage(TypedDict):
     ius: float
     '\n    IUs consumed beyond every bucket this cycle.\n    '
@@ -1991,6 +1986,13 @@ class GetSuccessUsageDetailIuOverage(TypedDict):
     warnAtMinor: int
     overWarnThreshold: bool
     overCap: bool
+
+class GetSuccessUsageDetailIuValueForecastValue(TypedDict):
+    projectedIus: float
+    '\n    A straight-line projection of the cycle’s total IUs.\n    '
+    projectedOverageMinor: int
+
+GetSuccessUsageDetailIuForecast: TypeAlias = GetSuccessUsageDetailIuValueForecastValue
 
 class GetSuccessUsageDetailIuValueRolloverPolicyValue(TypedDict):
     capBasisPoints: int
@@ -2006,7 +2008,8 @@ class GetSuccessUsageDetailIuValue(TypedDict):
     overage: GetSuccessUsageDetailIuOverage
     rolloverPolicy: GetSuccessUsageDetailIuValueRolloverPolicyValue | None
     '\n    The accepted terms for rolling included IUs over, or null when the plan does not roll over.\n    '
-    forecast: GetSuccessUsageDetailIuForecast
+    forecast: GetSuccessUsageDetailIuValueForecastValue | None
+    '\n    Null when the plan has ended and another plan starts later in the cycle, because that plan’s terms will price the whole cycle.\n    '
 
 class GetSuccessUsageDetail(TypedDict):
     iu: GetSuccessUsageDetailIuValue | None
