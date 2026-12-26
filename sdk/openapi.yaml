@@ -58835,6 +58835,22 @@ paths:
                     wait for their answer (All countries / All channels is valid). Send the answer in
                     brandCountries/channels and your proposal here; it is kept as evidence and never changes what is
                     saved.
+                excludedProducts:
+                  description: >-
+                    Products never to offer this advertiser; a buy that includes one is refused. Replaces the list; []
+                    clears. Send alone with advertiserId.
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      productId:
+                        type: string
+                        minLength: 1
+                        maxLength: 4096
+                        description: Product id as a proposal or product search gives it.
+                    required:
+                      - productId
+                    additionalProperties: false
                 sandbox:
                   description: 'Create only: true = test mode, no real spend. Omit = live. Permanent, cannot change after creation.'
                   type: boolean
@@ -155953,6 +155969,32 @@ components:
           description: >-
             The advertiser’s IU cap. An administrator reads the cap, the use and the cycle; anyone else reads only
             reached.
+        excludedProducts:
+          type: array
+          items:
+            type: object
+            properties:
+              productId:
+                type: string
+                description: The product id, as proposals and product search give it.
+              productName:
+                type:
+                  - string
+                  - 'null'
+              sellerAccountId:
+                description: 'The seller Account id: the Account that owns this seller. Send it as sellerAccountId.'
+                type: integer
+                exclusiveMinimum: 0
+                maximum: 9007199254740991
+              sellerName:
+                type:
+                  - string
+                  - 'null'
+            required:
+              - productId
+              - productName
+              - sellerName
+            additionalProperties: false
       required:
         - advertiserId
         - name

@@ -27269,6 +27269,15 @@ export type SaveAdvertiserData = {
             basis: string;
         };
         /**
+         * Products never to offer this advertiser; a buy that includes one is refused. Replaces the list; [] clears. Send alone with advertiserId.
+         */
+        excludedProducts?: Array<{
+            /**
+             * Product id as a proposal or product search gives it.
+             */
+            productId: string;
+        }>;
+        /**
          * Create only: true = test mode, no real spend. Omit = live. Permanent, cannot change after creation.
          */
         sandbox?: boolean;
@@ -28749,6 +28758,18 @@ export type SaveAdvertiserSuccessAdvertiser = {
      * The advertiser’s IU cap. An administrator reads the cap, the use and the cycle; anyone else reads only reached.
      */
     primeSpendingCap?: SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures | SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached;
+    excludedProducts?: Array<{
+        /**
+         * The product id, as proposals and product search give it.
+         */
+        productId: string;
+        productName: string | null;
+        /**
+         * The seller Account id: the Account that owns this seller. Send it as sellerAccountId.
+         */
+        sellerAccountId?: number;
+        sellerName: string | null;
+    }>;
     [key: string]: unknown;
 };
 

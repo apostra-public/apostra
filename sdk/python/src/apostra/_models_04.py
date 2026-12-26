@@ -419,6 +419,10 @@ class SaveAdvertiserInputCreativeFeaturesItem(TypedDict):
     definition: SaveAdvertiserInputCreativeFeaturesItemDefinition
     '\n    AdCP creative feature: feature_id, type, categories, description.\n    '
 
+class SaveAdvertiserInputExcludedProductsItem(TypedDict):
+    productId: str
+    '\n    Product id as a proposal or product search gives it.\n    '
+
 class SaveAdvertiserInputTrackingCustomMacrosItem(TypedDict):
     name: str
     '\n    Custom macro name in UPPER_SNAKE_CASE.\n    '
@@ -1009,6 +1013,8 @@ class SaveAdvertiserInput(TypedDict):
     '\n    AdCP channel preferences; [] = all channels. Required to create: a create without it is refused. On update, replaces them.\n    '
     footprintProposal: NotRequired[SaveAdvertiserInputFootprintProposal]
     '\n    Before creating an advertiser, or setting markets/channels on one that has none, propose the countries and channels the brand likely needs from what you know of it, show them to the buyer, and wait for their answer (All countries / All channels is valid). Send the answer in brandCountries/channels and your proposal here; it is kept as evidence and never changes what is saved.\n    '
+    excludedProducts: NotRequired[list[SaveAdvertiserInputExcludedProductsItem]]
+    '\n    Products never to offer this advertiser; a buy that includes one is refused. Replaces the list; [] clears. Send alone with advertiserId.\n    '
     sandbox: NotRequired[bool]
     '\n    Create only: true = test mode, no real spend. Omit = live. Permanent, cannot change after creation.\n    '
     isArchived: NotRequired[bool]
@@ -1150,6 +1156,14 @@ class SaveAdvertiserSuccessAdvertiserBrandIdentityValue(TypedDict):
     editingSupported: Literal[False]
     colors: NotRequired[SaveAdvertiserSuccessAdvertiserBrandIdentityGrantsAuthorityFalseColors]
 
+class SaveAdvertiserSuccessAdvertiserExcludedProductsItem(TypedDict):
+    productId: str
+    '\n    The product id, as proposals and product search give it.\n    '
+    productName: str | None
+    sellerAccountId: NotRequired[int]
+    '\n    The seller Account id: the Account that owns this seller. Send it as sellerAccountId.\n    '
+    sellerName: str | None
+
 class SaveAdvertiserSuccessAdvertiserIdentityChangeReceipt(TypedDict):
     auditLogId: str
     previousBrandLinkId: str
@@ -1206,6 +1220,7 @@ class SaveAdvertiserSuccessAdvertiser(TypedDict):
     '\n    The advertiser’s media budget cap. An administrator reads the cap, the committed media and the cycle; anyone else reads only reached.\n    '
     primeSpendingCap: NotRequired[SaveAdvertiserSuccessAdvertiserPrimeSpendingCapFigures | SaveAdvertiserSuccessAdvertiserPrimeSpendingCapReached]
     '\n    The advertiser’s IU cap. An administrator reads the cap, the use and the cycle; anyone else reads only reached.\n    '
+    excludedProducts: NotRequired[list[SaveAdvertiserSuccessAdvertiserExcludedProductsItem]]
 
 class SaveAdvertiserSuccessAgentApproval(TypedDict):
     id: str
