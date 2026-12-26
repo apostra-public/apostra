@@ -2522,7 +2522,7 @@ class SaveMissionInputLineOptionsItem(TypedDict):
     sellersConsidered: int
     '\n    How many sellers you judged to match this line. It can\'t be fewer than the distinct sellers in `options`.\n    '
     options: list[SaveMissionInputLineOptionsItemOptionsItem]
-    '\n    Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty list clears the options you are shown.\n    '
+    '\n    Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty shortlist clears the options you are shown.\n    '
 
 SaveMissionRequestSessionId: TypeAlias = str
 
@@ -2564,7 +2564,7 @@ class SaveMissionInput(TypedDict):
     bounds: NotRequired[SaveMissionInputBounds]
     '\n    The limits the lead may work inside. A revision that is not narrower in every field waits for an administrator to approve it on our site.\n    '
     lineOptions: NotRequired[list[SaveMissionInputLineOptionsItem]]
-    '\n    Edit only: the Prime\'s shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line\'s full list. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and sends nothing to any seller. Only the Mission\'s Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.\n    '
+    '\n    Edit only: the Prime\'s shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line\'s full shortlist. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and tells no seller about it. Only the Mission\'s Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.\n    '
     expectedRevision: NotRequired[int]
     '\n    Edit only, with bounds: the newest bounds revision from your last read of the Mission, pendingBounds.revision when one waits, else bounds.revision. If the Mission has moved to another revision since, the save is refused with CONFLICT and nothing changes; read the Mission again and retry. Omit it to save without the check.\n    '
     autonomyPaused: NotRequired[bool]
@@ -3266,6 +3266,13 @@ class SaveMissionSuccessMissionLineOptionsItemOptionsItemFit(TypedDict):
     source: Literal["apostra"]
     text: str
 
+class SaveMissionSuccessMissionLineOptionsItemOptionsItemProductsItemPricingOptionValue(TypedDict):
+    pricing_option_id: str
+    pricing_model: Literal["cpm", "vcpm", "cpc", "cpcv", "cpv", "cpp", "cpa", "revenue_share", "flat_rate", "time"]
+    currency: str
+    fixed_price: NotRequired[float]
+    floor_price: NotRequired[float]
+
 class SaveMissionSuccessMissionLineOptionsItemOptionsItemProductsItem(TypedDict):
     productId: str
     '\n    Qualified ID returned by discovery. Pass it unchanged.\n    '
@@ -3275,6 +3282,10 @@ class SaveMissionSuccessMissionLineOptionsItemOptionsItemProductsItem(TypedDict)
     '\n    Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.\n    '
     pricingOptionId: NotRequired[str]
     '\n    Returned Product pricing option ID. Pass unchanged when present.\n    '
+    pricingOption: SaveMissionSuccessMissionLineOptionsItemOptionsItemProductsItemPricingOptionValue | None
+    '\n    Read only. The seller\'s listed price for this pick: `pricing_option_id`, `pricing_model`, `currency`, and `fixed_price` or `floor_price`, whichever the option carries. If the pick names no pricing option, it\'s the product\'s first one. It\'s the price before any terms for your advertiser, never your price. `null` means there is no price guide here, not that the product is free: Apostra\'s copy of the seller\'s products doesn\'t have this product or pricing option (it never has a product the seller only answers live), the product has no published price, or the price couldn\'t be read in time. `save_media_buy` prices the real buy.\n    '
+    pricedAt: str | None
+    '\n    Read only. When Apostra last refreshed its copy of the seller\'s prices, as a date-time, or `null` when `pricingOption` is `null`. It can be earlier than the save. The price is refreshed only when the shortlist is saved again.\n    '
 
 class SaveMissionSuccessMissionLineOptionsItemOptionsItemSellerName(TypedDict):
     untrusted: Literal[True]
@@ -4197,6 +4208,13 @@ class SaveMissionSuccessObjectLineOptionsItemOptionsItemFit(TypedDict):
     source: Literal["apostra"]
     text: str
 
+class SaveMissionSuccessObjectLineOptionsItemOptionsItemProductsItemPricingOptionValue(TypedDict):
+    pricing_option_id: str
+    pricing_model: Literal["cpm", "vcpm", "cpc", "cpcv", "cpv", "cpp", "cpa", "revenue_share", "flat_rate", "time"]
+    currency: str
+    fixed_price: NotRequired[float]
+    floor_price: NotRequired[float]
+
 class SaveMissionSuccessObjectLineOptionsItemOptionsItemProductsItem(TypedDict):
     productId: str
     '\n    Qualified ID returned by discovery. Pass it unchanged.\n    '
@@ -4206,6 +4224,10 @@ class SaveMissionSuccessObjectLineOptionsItemOptionsItemProductsItem(TypedDict):
     '\n    Returned sales agent ID. Pass unchanged when present to preserve the selected seller route.\n    '
     pricingOptionId: NotRequired[str]
     '\n    Returned Product pricing option ID. Pass unchanged when present.\n    '
+    pricingOption: SaveMissionSuccessObjectLineOptionsItemOptionsItemProductsItemPricingOptionValue | None
+    '\n    Read only. The seller\'s listed price for this pick: `pricing_option_id`, `pricing_model`, `currency`, and `fixed_price` or `floor_price`, whichever the option carries. If the pick names no pricing option, it\'s the product\'s first one. It\'s the price before any terms for your advertiser, never your price. `null` means there is no price guide here, not that the product is free: Apostra\'s copy of the seller\'s products doesn\'t have this product or pricing option (it never has a product the seller only answers live), the product has no published price, or the price couldn\'t be read in time. `save_media_buy` prices the real buy.\n    '
+    pricedAt: str | None
+    '\n    Read only. When Apostra last refreshed its copy of the seller\'s prices, as a date-time, or `null` when `pricingOption` is `null`. It can be earlier than the save. The price is refreshed only when the shortlist is saved again.\n    '
 
 class SaveMissionSuccessObjectLineOptionsItemOptionsItemSellerName(TypedDict):
     untrusted: Literal[True]
@@ -5548,7 +5570,7 @@ class SaveProjectInputLineOptionsItem(TypedDict):
     sellersConsidered: int
     '\n    How many sellers you judged to match this line. It can\'t be fewer than the distinct sellers in `options`.\n    '
     options: list[SaveProjectInputLineOptionsItemOptionsItem]
-    '\n    Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty list clears the options you are shown.\n    '
+    '\n    Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty shortlist clears the options you are shown.\n    '
 
 class SaveProjectInputPlanStepsItemRepeat(TypedDict):
     on: list[Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]]

@@ -85089,10 +85089,10 @@ paths:
                 lineOptions:
                   description: >-
                     Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the
-                    options you are shown, so send a line's full list. Options of sellers you are not shown right now
-                    are kept after yours, count toward the caps and show again if the seller is listed again. An empty
-                    `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan
-                    revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the
+                    options you are shown, so send a line's full shortlist. Options of sellers you are not shown right
+                    now are kept after yours, count toward the caps and show again if the seller is listed again. An
+                    empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a
+                    plan revision and tells no seller about it. Only the Mission's Prime or a person who can edit the
                     Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of
                     the search that returned it. A shortlist you read back has none, so search again before you save it
                     again.
@@ -85185,7 +85185,7 @@ paths:
                           additionalProperties: false
                         description: >-
                           Your picks, best first; the order is kept. At most 20 options per line and 100 across the
-                          Mission, counting the options kept for sellers you are not shown right now. An empty list
+                          Mission, counting the options kept for sellers you are not shown right now. An empty shortlist
                           clears the options you are shown.
                     required:
                       - planLineId
@@ -131558,10 +131558,10 @@ paths:
                 lineOptions:
                   description: >-
                     Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the
-                    options you are shown, so send a line's full list. Options of sellers you are not shown right now
-                    are kept after yours, count toward the caps and show again if the seller is listed again. An empty
-                    `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan
-                    revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the
+                    options you are shown, so send a line's full shortlist. Options of sellers you are not shown right
+                    now are kept after yours, count toward the caps and show again if the seller is listed again. An
+                    empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a
+                    plan revision and tells no seller about it. Only the Mission's Prime or a person who can edit the
                     Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of
                     the search that returned it. A shortlist you read back has none, so search again before you save it
                     again.
@@ -131654,7 +131654,7 @@ paths:
                           additionalProperties: false
                         description: >-
                           Your picks, best first; the order is kept. At most 20 options per line and 100 across the
-                          Mission, counting the options kept for sellers you are not shown right now. An empty list
+                          Mission, counting the options kept for sellers you are not shown right now. An empty shortlist
                           clears the options you are shown.
                     required:
                       - planLineId
@@ -176969,8 +176969,74 @@ components:
                           pricingOptionId:
                             description: Returned Product pricing option ID. Pass unchanged when present.
                             type: string
+                          pricingOption:
+                            anyOf:
+                              - type: object
+                                properties:
+                                  pricing_option_id:
+                                    type: string
+                                    minLength: 1
+                                  pricing_model:
+                                    anyOf:
+                                      - type: string
+                                        const: cpm
+                                      - type: string
+                                        const: vcpm
+                                      - type: string
+                                        const: cpc
+                                      - type: string
+                                        const: cpcv
+                                      - type: string
+                                        const: cpv
+                                      - type: string
+                                        const: cpp
+                                      - type: string
+                                        const: cpa
+                                      - type: string
+                                        const: revenue_share
+                                      - type: string
+                                        const: flat_rate
+                                      - type: string
+                                        const: time
+                                  currency:
+                                    type: string
+                                    pattern: ^[A-Z]{3}$
+                                  fixed_price:
+                                    type: number
+                                    minimum: 0
+                                  floor_price:
+                                    type: number
+                                    minimum: 0
+                                required:
+                                  - pricing_option_id
+                                  - pricing_model
+                                  - currency
+                                additionalProperties: {}
+                              - type: 'null'
+                            description: >-
+                              Read only. The seller's listed price for this pick: `pricing_option_id`, `pricing_model`,
+                              `currency`, and `fixed_price` or `floor_price`, whichever the option carries. If the pick
+                              names no pricing option, it's the product's first one. It's the price before any terms for
+                              your advertiser, never your price. `null` means there is no price guide here, not that the
+                              product is free: Apostra's copy of the seller's products doesn't have this product or
+                              pricing option (it never has a product the seller only answers live), the product has no
+                              published price, or the price couldn't be read in time. `save_media_buy` prices the real
+                              buy.
+                          pricedAt:
+                            anyOf:
+                              - type: string
+                                format: date-time
+                                pattern: >-
+                                  ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                              - type: 'null'
+                            description: >-
+                              Read only. When Apostra last refreshed its copy of the seller's prices, as a date-time, or
+                              `null` when `pricingOption` is `null`. It can be earlier than the save. The price is
+                              refreshed only when the shortlist is saved again.
                         required:
                           - productId
+                          - pricingOption
+                          - pricedAt
                         additionalProperties: false
                     budget:
                       type:
@@ -178330,8 +178396,74 @@ components:
                           pricingOptionId:
                             description: Returned Product pricing option ID. Pass unchanged when present.
                             type: string
+                          pricingOption:
+                            anyOf:
+                              - type: object
+                                properties:
+                                  pricing_option_id:
+                                    type: string
+                                    minLength: 1
+                                  pricing_model:
+                                    anyOf:
+                                      - type: string
+                                        const: cpm
+                                      - type: string
+                                        const: vcpm
+                                      - type: string
+                                        const: cpc
+                                      - type: string
+                                        const: cpcv
+                                      - type: string
+                                        const: cpv
+                                      - type: string
+                                        const: cpp
+                                      - type: string
+                                        const: cpa
+                                      - type: string
+                                        const: revenue_share
+                                      - type: string
+                                        const: flat_rate
+                                      - type: string
+                                        const: time
+                                  currency:
+                                    type: string
+                                    pattern: ^[A-Z]{3}$
+                                  fixed_price:
+                                    type: number
+                                    minimum: 0
+                                  floor_price:
+                                    type: number
+                                    minimum: 0
+                                required:
+                                  - pricing_option_id
+                                  - pricing_model
+                                  - currency
+                                additionalProperties: {}
+                              - type: 'null'
+                            description: >-
+                              Read only. The seller's listed price for this pick: `pricing_option_id`, `pricing_model`,
+                              `currency`, and `fixed_price` or `floor_price`, whichever the option carries. If the pick
+                              names no pricing option, it's the product's first one. It's the price before any terms for
+                              your advertiser, never your price. `null` means there is no price guide here, not that the
+                              product is free: Apostra's copy of the seller's products doesn't have this product or
+                              pricing option (it never has a product the seller only answers live), the product has no
+                              published price, or the price couldn't be read in time. `save_media_buy` prices the real
+                              buy.
+                          pricedAt:
+                            anyOf:
+                              - type: string
+                                format: date-time
+                                pattern: >-
+                                  ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                              - type: 'null'
+                            description: >-
+                              Read only. When Apostra last refreshed its copy of the seller's prices, as a date-time, or
+                              `null` when `pricingOption` is `null`. It can be earlier than the save. The price is
+                              refreshed only when the shortlist is saved again.
                         required:
                           - productId
+                          - pricingOption
+                          - pricedAt
                         additionalProperties: false
                     budget:
                       type:
