@@ -93322,7 +93322,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -93833,8 +93835,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -95557,7 +95559,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -96068,8 +96072,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -98671,7 +98675,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -99182,8 +99188,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -100907,7 +100913,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -101406,8 +101414,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -103124,7 +103132,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -103629,8 +103639,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -105351,7 +105361,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -105850,8 +105862,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -107575,7 +107587,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -108080,8 +108094,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -111597,7 +111611,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -112108,8 +112124,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -115584,7 +115600,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -116095,8 +116113,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -118707,7 +118725,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -119218,8 +119238,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -120941,7 +120961,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -121452,8 +121474,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -123172,7 +123194,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -123683,8 +123707,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -125403,7 +125427,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -125914,8 +125940,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
@@ -127635,7 +127661,9 @@ paths:
                             - rfp_response
                             - plan_step
                         group:
-                          description: 'For plan steps: needs_you, working or done.'
+                          description: >-
+                            For plan steps: needs_you, working or done. A Prime asked which Missions need the person
+                            searches needs_you; the result says what that answer leaves out.
                           type: string
                           enum:
                             - needs_you
@@ -128146,8 +128174,8 @@ paths:
                           description: >-
                             For kind mission: keeps only your Missions, the ones you started, are in or follow, or that
                             wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is
-                            refused: tell the person their home page lists what's waiting under Needs you. Lists and
-                            grouped counts both take it.
+                            refused: to say which Missions need the person, search kind work_item with filter.group
+                            needs_you. Lists and grouped counts both take it.
                           type: boolean
                           const: true
                         parentMissionId:
