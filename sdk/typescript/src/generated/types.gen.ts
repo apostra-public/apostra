@@ -61772,7 +61772,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -62016,7 +62016,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -62512,7 +62512,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -62756,7 +62756,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -63337,7 +63337,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -63581,7 +63581,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -64077,7 +64077,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -64317,7 +64317,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -64810,7 +64810,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -65050,7 +65050,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -65546,7 +65546,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -65786,7 +65786,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -66282,7 +66282,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -66522,7 +66522,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -67178,7 +67178,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -67422,7 +67422,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -68092,7 +68092,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -68336,7 +68336,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -68921,7 +68921,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -69165,7 +69165,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -69660,7 +69660,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -69904,7 +69904,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -70400,7 +70400,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -70644,7 +70644,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -71140,7 +71140,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -71384,7 +71384,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
@@ -71880,7 +71880,7 @@ export type SearchData = {
              */
             workItemKind?: 'creative_review' | 'media_buy_approval' | 'modular_source' | 'contract_conflict' | 'gam_cleanup' | 'rfp_response' | 'plan_step';
             /**
-             * For plan steps: needs_you, working or done.
+             * For plan steps: needs_you, working or done. A Prime asked which Missions need the person searches needs_you; the result says what that answer leaves out.
              */
             group?: 'needs_you' | 'working' | 'done';
             /**
@@ -72124,7 +72124,7 @@ export type SearchData = {
              */
             accountLevel?: boolean;
             /**
-             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: tell the person their home page lists what's waiting under Needs you. Lists and grouped counts both take it.
+             * For kind mission: keeps only your Missions, the ones you started, are in or follow, or that wait on you (needsMe above 0). Needs the person's own sign-in or API key. A Prime in chat is refused: to say which Missions need the person, search kind work_item with filter.group needs_you. Lists and grouped counts both take it.
              */
             mine?: true;
             /**
