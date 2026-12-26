@@ -50937,7 +50937,7 @@ export type SaveMissionData = {
             custom_policies?: Array<unknown>;
         };
         /**
-         * Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line's full list. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.
+         * Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line's full shortlist. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and tells no seller about it. Only the Mission's Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.
          */
         lineOptions?: Array<{
             /**
@@ -50953,7 +50953,7 @@ export type SaveMissionData = {
              */
             sellersConsidered: number;
             /**
-             * Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty list clears the options you are shown.
+             * Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty shortlist clears the options you are shown.
              */
             options: Array<{
                 /**
@@ -51858,6 +51858,21 @@ export type SaveMissionSuccessMission = {
                  * Returned Product pricing option ID. Pass unchanged when present.
                  */
                 pricingOptionId?: string;
+                /**
+                 * Read only. The seller's listed price for this pick: `pricing_option_id`, `pricing_model`, `currency`, and `fixed_price` or `floor_price`, whichever the option carries. If the pick names no pricing option, it's the product's first one. It's the price before any terms for your advertiser, never your price. `null` means there is no price guide here, not that the product is free: Apostra's copy of the seller's products doesn't have this product or pricing option (it never has a product the seller only answers live), the product has no published price, or the price couldn't be read in time. `save_media_buy` prices the real buy.
+                 */
+                pricingOption: {
+                    pricing_option_id: string;
+                    pricing_model: 'cpm' | 'vcpm' | 'cpc' | 'cpcv' | 'cpv' | 'cpp' | 'cpa' | 'revenue_share' | 'flat_rate' | 'time';
+                    currency: string;
+                    fixed_price?: number;
+                    floor_price?: number;
+                    [key: string]: unknown;
+                } | null;
+                /**
+                 * Read only. When Apostra last refreshed its copy of the seller's prices, as a date-time, or `null` when `pricingOption` is `null`. It can be earlier than the save. The price is refreshed only when the shortlist is saved again.
+                 */
+                pricedAt: string | null;
             }>;
             budget: number | null;
             fit: {
@@ -53263,6 +53278,21 @@ export type SaveMissionSuccessObject = {
                  * Returned Product pricing option ID. Pass unchanged when present.
                  */
                 pricingOptionId?: string;
+                /**
+                 * Read only. The seller's listed price for this pick: `pricing_option_id`, `pricing_model`, `currency`, and `fixed_price` or `floor_price`, whichever the option carries. If the pick names no pricing option, it's the product's first one. It's the price before any terms for your advertiser, never your price. `null` means there is no price guide here, not that the product is free: Apostra's copy of the seller's products doesn't have this product or pricing option (it never has a product the seller only answers live), the product has no published price, or the price couldn't be read in time. `save_media_buy` prices the real buy.
+                 */
+                pricingOption: {
+                    pricing_option_id: string;
+                    pricing_model: 'cpm' | 'vcpm' | 'cpc' | 'cpcv' | 'cpv' | 'cpp' | 'cpa' | 'revenue_share' | 'flat_rate' | 'time';
+                    currency: string;
+                    fixed_price?: number;
+                    floor_price?: number;
+                    [key: string]: unknown;
+                } | null;
+                /**
+                 * Read only. When Apostra last refreshed its copy of the seller's prices, as a date-time, or `null` when `pricingOption` is `null`. It can be earlier than the save. The price is refreshed only when the shortlist is saved again.
+                 */
+                pricedAt: string | null;
             }>;
             budget: number | null;
             fit: {
@@ -55877,7 +55907,7 @@ export type SaveProjectData = {
             custom_policies?: Array<unknown>;
         };
         /**
-         * Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line's full list. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and sends nothing to any seller. Only the Mission's Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.
+         * Edit only: the Prime's shortlist of off-the-shelf options for each plan line. A save replaces the options you are shown, so send a line's full shortlist. Options of sellers you are not shown right now are kept after yours, count toward the caps and show again if the seller is listed again. An empty `options` clears the options you are shown. It spends nothing, needs no approval, is not a plan revision and tells no seller about it. Only the Mission's Prime or a person who can edit the Mission may send it. A line not in the plan is NOT_FOUND. Each pick carries the `productQueryId` of the search that returned it. A shortlist you read back has none, so search again before you save it again.
          */
         lineOptions?: Array<{
             /**
@@ -55893,7 +55923,7 @@ export type SaveProjectData = {
              */
             sellersConsidered: number;
             /**
-             * Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty list clears the options you are shown.
+             * Your picks, best first; the order is kept. At most 20 options per line and 100 across the Mission, counting the options kept for sellers you are not shown right now. An empty shortlist clears the options you are shown.
              */
             options: Array<{
                 /**
