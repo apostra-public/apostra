@@ -138377,10 +138377,12 @@ components:
             - type: 'null'
           description: >-
             The default payout details: the primary payee, or the older single payout-details row for an account with no
-            payee. Null when none are on file.
+            payee. Null when none are on file, and for an account paid through its organization.
         inherited:
           type: boolean
-          description: True when the account has no payout details of its own and shows its organization’s.
+          description: >-
+            True when the account has no payout details of its own and is paid through its organization’s. The
+            organization’s details are not shown to the account.
         accounts:
           description: 'An organization only: one row for each active Seller account under it.'
           type: array
@@ -138399,7 +138401,7 @@ components:
                   - 'null'
               inherited:
                 type: boolean
-                description: True when the account has no payout details of its own and shows its organization’s.
+                description: True when the account has no payout details of its own and is paid through its organization’s.
               onboardingStatus:
                 anyOf:
                   - type: string
