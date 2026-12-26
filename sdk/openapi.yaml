@@ -2360,6 +2360,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -2383,15 +2394,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -2498,6 +2509,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -3476,6 +3488,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -4138,6 +4195,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -4161,15 +4229,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -4278,6 +4346,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -5151,6 +5220,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -5786,6 +5900,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -5809,15 +5934,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -5924,6 +6049,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -6797,6 +6923,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -7419,6 +7590,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -7442,15 +7624,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -7557,6 +7739,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -8431,6 +8614,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -9053,6 +9281,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -9076,15 +9315,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -9191,6 +9430,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -10065,6 +10305,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -10694,6 +10979,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -10717,15 +11013,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -10832,6 +11128,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -11707,6 +12004,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -12334,6 +12676,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       not: {}
                     workItemKind:
@@ -13215,6 +13568,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -13836,6 +14234,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -13859,15 +14268,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -13974,6 +14383,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -14850,6 +15260,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -15478,6 +15933,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       not: {}
                     workItemKind:
@@ -15495,15 +15961,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -15610,6 +16076,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -16485,6 +16952,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -17112,6 +17624,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -17997,6 +18520,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -18624,6 +19192,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -19510,6 +20089,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -20129,6 +20753,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -20152,15 +20787,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -20267,6 +20902,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -21143,6 +21779,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -21769,6 +22450,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       not: {}
                     workItemKind:
@@ -21786,15 +22478,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -21901,6 +22593,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -22777,6 +23470,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -23403,6 +24141,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -23426,15 +24175,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -23541,6 +24290,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -24415,6 +25165,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -25042,6 +25837,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -25065,15 +25871,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -25180,6 +25986,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -26054,6 +26861,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -26681,6 +27533,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -26704,15 +27567,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -26819,6 +27682,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -27693,6 +28557,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -28320,6 +29229,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -28343,15 +29263,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -28458,6 +29378,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -29333,6 +30254,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -29959,6 +30925,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -29982,15 +30959,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -30097,6 +31074,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -30973,6 +31951,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -31599,6 +32622,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -32484,6 +33518,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -33111,6 +34190,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -33996,6 +35086,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -34623,6 +35758,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -35508,6 +36654,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -36135,6 +37326,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -36158,15 +37360,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -36273,6 +37475,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -37147,6 +38350,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -37774,6 +39022,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -38660,6 +39919,51 @@ paths:
                             required:
                               - kind
                     - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                    - if:
                         required:
                           - subscriptionsOffset
                       then:
@@ -39281,6 +40585,17 @@ paths:
                         with several Pages and a Creative that keeps none.
                       type: string
                       minLength: 1
+                    performanceObjective:
+                      description: >-
+                        Buyer wholesale_product with include performanceRecord, required: the objective past buys are
+                        ranked on. A proposal uses its brief's goal.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         Which scope holds the object. Required for wholesale_product and modular_source work_item: the
@@ -39304,15 +40619,15 @@ paths:
                         - plan_step
                     include:
                       description: >-
-                        inventory_source:
-                        diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
-                        seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions,
-                        discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns,
-                        diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy:
-                        products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief,
-                        products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection:
-                        inventory. catalog: items, history. material: source_access, repeats, options.pages keys but
-                        candidates. property_list: report
+                        inventory_source:diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate.
+                        seller: listing, identity, commitmentRecord, scores,products,snapshots.
+                        playbook:versions,discounts. business_rules: versions,approvalRouting.
+                        agent:certification,validationRuns,diagnostics.
+                        campaign:mediaBuys,creatives,tracking,propertyLists.
+                        media_buy:products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal:
+                        brief,products,versions,mediaBuys,performanceRecord(+products). advertiser:
+                        tracking,accounts,setup,canvas*. connection:inventory. catalog: items,history. material:
+                        source_access,repeats,options.pages keys but candidates. property_list:report
                       type: array
                       items:
                         type: string
@@ -39419,6 +40734,7 @@ paths:
                           - capacity
                           - roster
                           - comments
+                          - performanceRecord
                           - source_access
                           - rendition_blocks
                           - visual_assets
@@ -40292,6 +41608,51 @@ paths:
                                 const: media_buy
                             required:
                               - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        anyOf:
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: wholesale_product
+                                required:
+                                  - kind
+                              - required:
+                                  - performanceObjective
+                          - allOf:
+                              - properties:
+                                  kind:
+                                    const: proposal
+                                required:
+                                  - kind
+                              - properties:
+                                  include:
+                                    contains:
+                                      const: products
+                                required:
+                                  - include
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
                     - if:
                         required:
                           - subscriptionsOffset
@@ -92972,14 +94333,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -93005,6 +94366,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -94546,6 +95919,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -95211,14 +96610,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -95244,6 +96643,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -96788,6 +98199,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -97451,14 +98888,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -97484,6 +98921,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -97666,6 +99115,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -98329,14 +99804,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -98362,6 +99837,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -99910,6 +101397,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -100569,14 +102082,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -100602,6 +102115,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -102131,6 +103656,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -102790,14 +104341,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -102823,6 +104374,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -104362,6 +105925,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -105021,14 +106610,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -105054,6 +106643,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -106590,6 +108191,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -107249,14 +108876,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -107282,6 +108909,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -108824,6 +110463,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -109475,14 +111140,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -109508,6 +111173,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       not: {}
                     destination:
@@ -109717,6 +111394,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -110368,14 +112071,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -110401,6 +112104,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       not: {}
                     destination:
@@ -110612,6 +112327,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -111275,14 +113016,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -111308,6 +113049,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -112850,6 +114603,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -113513,14 +115292,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -113546,6 +115325,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -113741,6 +115532,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -114404,14 +116221,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -114437,6 +116254,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -114603,6 +116432,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -115266,14 +117121,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -115299,6 +117154,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -116845,6 +118712,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -117504,14 +119397,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -117537,6 +119430,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -117730,6 +119635,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
@@ -118393,14 +120324,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -118426,6 +120357,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -119974,6 +121917,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -120631,14 +122600,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -120664,6 +122633,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -122209,6 +124190,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -122866,14 +124873,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -122899,6 +124906,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -124444,6 +126463,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -125101,14 +127146,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -125134,6 +127179,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -126680,6 +128737,32 @@ paths:
                         properties:
                           include:
                             contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                    - if:
+                        properties:
+                          include:
+                            contains:
                               const: authoring
                         required:
                           - include
@@ -127337,14 +129420,14 @@ paths:
                       const: unit
                     include:
                       description: >-
-                        One of: material: evidence_matches (query) or browse (app rows). seller: commitmentRecord,
+                        One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord,
                         advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy:
                         deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag,
-                        click URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
+                        URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer
                         wholesale_product: executionReadiness; executionResources (filter.productId,
-                        filter.resourceKind); creativeFit (filter.assetId). Seller wholesale_product: price_paid. Buyer
-                        advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status;
-                        mapping). inventory_source_item: adServerMetadata (app only).
+                        filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product:
+                        price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft;
+                        reach, status; mapping). inventory_source_item: adServerMetadata (app).
                       type: array
                       items:
                         type: string
@@ -127370,6 +129453,18 @@ paths:
                           - delivery
                           - assets
                           - brandCheck
+                          - performanceRecord
+                    performanceObjective:
+                      description: >-
+                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
+                        wholesale_product.
+                      type: string
+                      enum:
+                        - clicks
+                        - views
+                        - completed_views
+                        - lead
+                        - impressions
                     sourceId:
                       description: >-
                         One source to read from, sent here at the top level and not as filter.sourceId. For a Library
@@ -128909,6 +131004,32 @@ paths:
                             const: wholesale_product
                         required:
                           - kind
+                    - if:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
+                        required:
+                          - performanceObjective
+                      then:
+                        properties:
+                          include:
+                            contains:
+                              const: performanceRecord
+                        required:
+                          - include
                     - if:
                         properties:
                           include:
