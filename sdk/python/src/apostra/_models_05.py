@@ -1,36 +1,1423 @@
 # Generated. Do not edit.
 from __future__ import annotations
 
-from typing import Literal, NotRequired, TypeAlias, TypedDict
+from typing import Literal, NotRequired, TypeAlias, TypedDict, Union
 from ._models_03 import (
     JsonValue,
 )
-from ._models_04 import (
-    SaveCampaignResultActionApprovalRequired,
-    SaveCampaignResultActionArchived,
-    SaveCampaignResultActionCreatedNextStepStatusNeedsInput,
-    SaveCampaignResultActionCreatedNextStepStatusReadyToolSaveBuyerRfp,
-    SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevision,
-    SaveCampaignResultActionCreatedNextStepStatusWholesaleCatalogue,
-    SaveCampaignResultActionCreatedReadbackRequired,
-    SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePauseRequested,
-    SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePaused,
-    SaveCampaignResultActionPauseRequestedPendingChange,
-    SaveCampaignResultActionPendingApproval,
-    SaveCampaignResultActionPendingConfirmationCampaign,
-    SaveCampaignResultActionPendingConfirmationLaunchBlockersItem,
-    SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItem,
-    SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName,
-    SaveCampaignResultActionPendingConfirmationNextStep,
-    SaveCampaignResultActionRestoredReadbackRequired,
-    SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumeRequested,
-    SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumed,
-    SaveCampaignResultActionResumeRequestedPendingChange,
-    SaveCampaignResultActionTestDesignPreview,
-    SaveCampaignResultCampaignCancellationPendingConfirmationMediaBuysItem,
-    SaveCampaignSuccessCampaign,
-    SaveCampaignSuccessCampaignLaunchClickMacroLoss,
-)
+
+class SaveCampaignInputAudienceConfig(TypedDict):
+    targetAudienceIds: NotRequired[list[str]]
+    '\n    Audience IDs to target. Can be empty when deleteMissing is true to remove all targeted audiences.\n    '
+    suppressAudienceIds: NotRequired[list[str]]
+    '\n    Audience IDs to suppress. Empty with deleteMissing: true clears suppressions.\n    '
+    deleteMissing: NotRequired[bool]
+    '\n    When true, replace each list. Otherwise, supplied IDs are added.\n    '
+
+class SaveCampaignInputAutonomy(TypedDict):
+    inventorySelection: NotRequired[Literal["manual", "propose", "automatic"]]
+    '\n    manual: human-driven; propose: agent drafts, waits for approval; automatic: agent acts.\n    '
+    rebriefing: NotRequired[Literal["manual", "propose", "automatic"]]
+    '\n    How the brief is updated: manual (human), propose (agent drafts), automatic (agent applies).\n    '
+
+class SaveCampaignInputBiddingKindCostPerCostPer(TypedDict):
+    amount: float
+    '\n    Cost per primary-goal result.\n    '
+    strength: Literal["cap", "target"]
+    '\n    cap or target.\n    '
+
+class SaveCampaignInputBiddingKindCostPer(TypedDict):
+    kind: Literal["cost_per"]
+    '\n    Apply a cost-per-result control.\n    '
+    cost_per: SaveCampaignInputBiddingKindCostPerCostPer
+    '\n    Average cost control.\n    '
+
+class SaveCampaignInputBiddingKindRoasRoas(TypedDict):
+    value: float
+    '\n    Return per unit spent.\n    '
+    strength: Literal["floor", "target"]
+    '\n    floor or target.\n    '
+
+class SaveCampaignInputBiddingKindRoas(TypedDict):
+    kind: Literal["roas"]
+    '\n    Apply a return-on-ad-spend control.\n    '
+    roas: SaveCampaignInputBiddingKindRoasRoas
+    '\n    Return on ad spend control.\n    '
+
+class SaveCampaignInputBudgetPeriodsItem(TypedDict):
+    budget_period_id: NotRequired[str]
+    '\n    Omit on a new period.\n    '
+    start: str
+    '\n    Inclusive.\n    '
+    end: str
+    '\n    Exclusive.\n    '
+    amount: float
+    '\n    Most to commit in the period. 0 stops it.\n    '
+
+class SaveCampaignInputBudget(TypedDict):
+    total: float
+    '\n    Total budget in the campaign currency; 0 for $0 media only.\n    '
+    currency: str
+    '\n    ISO 4217 currency code.\n    '
+    dailyCap: NotRequired[float]
+    '\n    Daily spend cap.\n    '
+    pacing: NotRequired[Literal["even", "asap", "front_loaded"]]
+    '\n    Delivery pacing strategy.\n    '
+    periods: NotRequired[list[SaveCampaignInputBudgetPeriodsItem]]
+    '\n    Windows inside the flight splitting the budget by time. Amounts total at most total. Send every existing period; none can be removed. Omit to keep.\n    '
+
+class SaveCampaignInputChannelGroupsItemKindCustomInventory(TypedDict):
+    channels: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]]]
+    '\n    AdCP media channels to include.\n    '
+    property_types: NotRequired[list[Literal["website", "mobile_app", "ctv_app", "desktop_app", "dooh", "podcast", "radio", "linear_tv", "streaming_audio", "ai_assistant"]]]
+    '\n    AdCP property types to include.\n    '
+    device_type: NotRequired[list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]]]
+    '\n    AdCP device types to include.\n    '
+    format_kinds: NotRequired[list[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]]
+    '\n    AdCP format kinds to include.\n    '
+
+class SaveCampaignInputFlightValue(TypedDict):
+    startAt: str
+    '\n    ISO 8601 date or datetime. A date-only start means 00:00:00 in flight.timezone or the advertiser timezone. Prefer a naive local datetime with flight.timezone (for example, 2026-10-01T09:00:00) and let the server resolve the IANA timezone. An offset-bearing value remains accepted and is normalized to UTC. A start up to five minutes before server time is accepted for caller-server clock skew; anything earlier is refused.\n    '
+    endAt: str
+    '\n    ISO 8601 date or datetime. A date-only end means 23:59:59 in flight.timezone or the advertiser timezone. Prefer a naive local datetime with flight.timezone; the server resolves it before storage. Must be after startAt.\n    '
+    timezone: NotRequired[str]
+    '\n    Optional IANA timezone used to resolve naive startAt and endAt values (for example, Australia/Sydney). With offset-bearing datetimes, it must match the offset at each exact instant. This input is never stored.\n    '
+
+class SaveCampaignInputFrequencyCapLevelMediaBuyConfigWindow(TypedDict):
+    interval: int
+    '\n    Positive whole-number window length.\n    '
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+    '\n    Window unit.\n    '
+
+class SaveCampaignInputFrequencyCapLevelMediaBuyConfig(TypedDict):
+    maxImpressions: int
+    '\n    Maximum impressions allowed in the window.\n    '
+    per: Literal["individuals", "households", "devices", "accounts", "cookies", "custom"]
+    '\n    Reach unit counted by the seller.\n    '
+    window: SaveCampaignInputFrequencyCapLevelMediaBuyConfigWindow
+    '\n    Counting window for the cap.\n    '
+
+class SaveCampaignInputFrequencyCapValue(TypedDict):
+    level: Literal["mediaBuy"]
+    '\n    Counter scope. Only mediaBuy is available.\n    '
+    config: SaveCampaignInputFrequencyCapLevelMediaBuyConfig
+    '\n    Seller-enforced AdCP 3.2 cap configuration.\n    '
+
+class SaveCampaignInputOperatorFeesItem(TypedDict):
+    kind: NotRequired[Literal["operator_fee"]]
+    '\n    AdCP adjustment kind. Optional; a read entry can be sent back.\n    '
+    name: str
+    '\n    The kind of fee. Always `operator_fee`.\n    '
+    rate: float
+    '\n    Decimal share of the campaign\'s gross budget: 0.02 for 2%.\n    '
+    beneficiary: NotRequired[str]
+    '\n    Account id of the operator organisation; must be the account\'s parent organisation, the default.\n    '
+
+class SaveCampaignInputTargetingOverlayAgeRestriction(TypedDict):
+    min: int
+    '\n    Minimum age.\n    '
+    verification_required: NotRequired[bool]
+    '\n    Require age verification.\n    '
+    accepted_methods: NotRequired[list[Literal["facial_age_estimation", "id_document", "digital_id", "credit_card", "world_id"]]]
+    '\n    Accepted age-verification methods.\n    '
+
+class SaveCampaignInputTargetingOverlayDaypartTargetsItem(TypedDict):
+    days: list[Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]]
+    '\n    Weekdays in this window.\n    '
+    start_hour: NotRequired[int]
+    '\n    Start hour.\n    '
+    end_hour: NotRequired[int]
+    '\n    End hour.\n    '
+    start_time: NotRequired[str]
+    '\n    Targeting value.\n    '
+    end_time: NotRequired[str]
+    '\n    Targeting value.\n    '
+    timezone: NotRequired[Literal["inventory_local"] | JsonValue]
+    '\n    IANA timezone.\n    '
+    label: NotRequired[str]
+    '\n    Optional display label.\n    '
+
+class SaveCampaignInputTargetingOverlayDemographicsGender(TypedDict):
+    values: list[Literal["female", "male", "non_binary"]]
+    '\n    Values in this system.\n    '
+    include_unknown: bool
+    '\n    Include unknown ages.\n    '
+
+class SaveCampaignInputTargetingOverlayGeoProximityItemGeometry(TypedDict):
+    type: Literal["Polygon", "MultiPolygon"]
+    '\n    Geometry type.\n    '
+    coordinates: list[JsonValue]
+    '\n    Geometry coordinates.\n    '
+
+class SaveCampaignInputTargetingOverlayGeoProximityItemRadius(TypedDict):
+    value: float
+    '\n    Value.\n    '
+    unit: Literal["km", "mi", "m"]
+    '\n    Unit.\n    '
+
+class SaveCampaignInputTargetingOverlayGeoProximityItemTravelTime(TypedDict):
+    value: float
+    '\n    Value.\n    '
+    unit: Literal["min", "hr"]
+    '\n    Unit.\n    '
+
+class SaveCampaignInputTargetingOverlayGeoProximityItem(TypedDict):
+    lat: NotRequired[float]
+    '\n    Latitude.\n    '
+    lng: NotRequired[float]
+    '\n    Longitude.\n    '
+    label: NotRequired[str]
+    '\n    Optional display label.\n    '
+    travel_time: NotRequired[SaveCampaignInputTargetingOverlayGeoProximityItemTravelTime]
+    '\n    Maximum travel time.\n    '
+    transport_mode: NotRequired[Literal["walking", "cycling", "driving", "public_transport"]]
+    '\n    Travel mode.\n    '
+    radius: NotRequired[SaveCampaignInputTargetingOverlayGeoProximityItemRadius]
+    '\n    Radius.\n    '
+    geometry: NotRequired[SaveCampaignInputTargetingOverlayGeoProximityItemGeometry]
+    '\n    Geographic boundary.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveCampaignInputTrackingMacroAdditionsItem(TypedDict):
+    paramKey: str
+    '\n    Query parameter key, for example utm_campaign.\n    '
+    value: str | None
+    '\n    Literal text, AdCP universal macros such as {CACHEBUSTER}, or Apostra extension macros, which AdCP does not define: CAMPAIGN_ID, TRACKING_TAG_ID, DATA_SET_ID, TACTIC_ID, SALES_AGENT_ID, ATTRIBUTION_TRACKING_ID. null suppresses the inherited key.\n    '
+
+class SaveCampaignRequestCampaignEventGoalCostPerTarget(TypedDict):
+    kind: Literal["cost_per"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveCampaignRequestCampaignEventGoalMaximizeValueTarget(TypedDict):
+    kind: Literal["maximize_value"]
+    '\n    Target kind.\n    '
+
+class SaveCampaignRequestCampaignEventGoalPerAdSpendTarget(TypedDict):
+    kind: Literal["per_ad_spend"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveCampaignRequestCampaignGoalDuration(TypedDict):
+    interval: int
+    '\n    Interval count.\n    '
+    unit: Literal["minutes", "hours", "days", "campaign"]
+    '\n    Interval unit.\n    '
+
+class SaveCampaignRequestCampaignGoalAttributionWindow(TypedDict):
+    post_click: SaveCampaignRequestCampaignGoalDuration
+    '\n    Click-through window.\n    '
+    post_view: NotRequired[SaveCampaignRequestCampaignGoalDuration]
+    '\n    View-through window.\n    '
+
+class SaveCampaignRequestCampaignGoalEventSource(TypedDict):
+    event_source_id: str
+    '\n    Configured event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Event to count.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Required when event_type is custom.\n    '
+    value_field: NotRequired[str]
+    '\n    custom_data field holding the value.\n    '
+    value_factor: NotRequired[float]
+    '\n    Multiplier for value_field.\n    '
+
+class SaveCampaignRequestCampaignEventGoal(TypedDict):
+    kind: Literal["event"]
+    '\n    Goal kind.\n    '
+    priority: NotRequired[int]
+    '\n    1 = highest; omitted uses array order.\n    '
+    event_sources: list[SaveCampaignRequestCampaignGoalEventSource]
+    '\n    Up to 10 event sources.\n    '
+    target: NotRequired[SaveCampaignRequestCampaignEventGoalCostPerTarget | SaveCampaignRequestCampaignEventGoalPerAdSpendTarget | SaveCampaignRequestCampaignEventGoalMaximizeValueTarget]
+    '\n    Omit to maximize conversions.\n    '
+    attribution_window: NotRequired[SaveCampaignRequestCampaignGoalAttributionWindow]
+    '\n    Omit for the seller default.\n    '
+
+class SaveCampaignRequestCampaignGoalVendor(TypedDict):
+    domain: str
+    '\n    Vendor\'s brand.json domain.\n    '
+    brand_id: NotRequired[str]
+    '\n    Brand within the domain.\n    '
+
+class SaveCampaignRequestCampaignMetricGoalCostPerTarget(TypedDict):
+    kind: Literal["cost_per"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveCampaignRequestCampaignMetricGoalThresholdRateTarget(TypedDict):
+    kind: Literal["threshold_rate"]
+    '\n    Target kind.\n    '
+    value: float
+    '\n    Target value.\n    '
+
+class SaveCampaignRequestCampaignMetricGoal(TypedDict):
+    kind: Literal["metric"]
+    '\n    Goal kind.\n    '
+    standard: NotRequired[Literal["mrc", "groupm"]]
+    '\n    Viewability standard for this goal.\n    '
+    view_duration_seconds: NotRequired[float]
+    '\n    Min seconds for completed_views.\n    '
+    priority: NotRequired[int]
+    '\n    1 = highest; omitted uses array order.\n    '
+    metric: Literal["clicks", "views", "completed_views", "viewed_seconds", "viewable_rate", "attention_seconds", "attention_score", "engagements", "follows", "saves", "profile_visits", "reach"]
+    '\n    Seller-tracked metric.\n    '
+    target: NotRequired[SaveCampaignRequestCampaignMetricGoalCostPerTarget | SaveCampaignRequestCampaignMetricGoalThresholdRateTarget]
+    '\n    Omit to maximize the metric.\n    '
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+
+SaveCampaignRequestCampaignTestDesignGeoArmGeoMetros: TypeAlias = "list[SaveCampaignRequestCampaignTestDesignGeoArmGeoMetrosItem]"
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+SaveCampaignRequestCampaignTestDesignGeoArmGeoPlaces: TypeAlias = "list[SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem | SaveCampaignRequestCampaignTestDesignGeoArmGeoPlacesItemWithSystem]"
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "zip", "zip_plus_four", "outward", "full", "fsa", "plz", "code_postal", "postcode", "cep", "pin", "custom", "us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreas: TypeAlias = "list[SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz | SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues]"
+
+class SaveCampaignRequestCampaignTestDesignGeoArm(TypedDict):
+    geo_countries: NotRequired[list[str]]
+    '\n    Country codes.\n    '
+    geo_regions: NotRequired[list[str]]
+    '\n    Subdivision codes.\n    '
+    geo_metros: NotRequired[SaveCampaignRequestCampaignTestDesignGeoArmGeoMetros]
+    geo_postal_areas: NotRequired[SaveCampaignRequestCampaignTestDesignGeoArmGeoPostalAreas]
+    geo_places: NotRequired[SaveCampaignRequestCampaignTestDesignGeoArmGeoPlaces]
+
+class SaveCampaignRequestCampaignTestDesignOutcome(TypedDict):
+    event_source_id: str
+    '\n    Configured event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Event to count.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Required when event_type is custom.\n    '
+
+class SaveCampaignRequestCampaignTestDesignKindAudienceHoldout(TypedDict):
+    kind: Literal["audience_holdout"]
+    '\n    Hold an audience out; added to suppressed audiences.\n    '
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome
+    holdoutAudienceId: str
+    '\n    Audience id of the holdout.\n    '
+
+class SaveCampaignRequestCampaignTestDesignKindGeoSplit(TypedDict):
+    kind: Literal["geo_split"]
+    '\n    Treatment becomes the geo targeting; control is excluded.\n    '
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome
+    treatment: SaveCampaignRequestCampaignTestDesignGeoArm
+    '\n    Areas that get the campaign: one geo field.\n    '
+    control: SaveCampaignRequestCampaignTestDesignGeoArm
+    '\n    Areas held out: same geo field, disjoint.\n    '
+
+class SaveCampaignRequestCampaignTestDesignKindPrePost(TypedDict):
+    kind: Literal["pre_post"]
+    '\n    Flight vs an equal baseline before it. Writes nothing.\n    '
+    outcome: SaveCampaignRequestCampaignTestDesignOutcome
+
+SaveCampaignRequestCampaignTestDesign: TypeAlias = "SaveCampaignRequestCampaignTestDesignKindPrePost | SaveCampaignRequestCampaignTestDesignKindAudienceHoldout | SaveCampaignRequestCampaignTestDesignKindGeoSplit"
+
+class SaveCampaignRequestCampaignVendorMetricGoal(TypedDict):
+    kind: Literal["vendor_metric"]
+    '\n    Goal kind.\n    '
+    metric_id: str
+    '\n    Vendor\'s metric id.\n    '
+    priority: NotRequired[int]
+    '\n    1 = highest; omitted uses array order.\n    '
+    vendor: SaveCampaignRequestCampaignGoalVendor
+    '\n    Measurement vendor that counts the metric.\n    '
+    target: NotRequired[SaveCampaignRequestCampaignMetricGoalThresholdRateTarget]
+    '\n    Minimum rate; omit to maximize. A cost goes in bidding.\n    '
+
+class SaveCampaignRequestCancellationTermsFee(TypedDict):
+    amount: float
+    currency: str
+
+class SaveCampaignRequestCancellationTerms(TypedDict):
+    effective_at: str
+    fee: NotRequired[SaveCampaignRequestCancellationTermsFee]
+    reason: NotRequired[str]
+
+class SaveCampaignInputMediaBuysItem(TypedDict):
+    mediaBuyId: str
+    '\n    A media buy the answer listed.\n    '
+    cancellationTerms: NotRequired[SaveCampaignRequestCancellationTerms]
+    '\n    The chosen option\'s cancellationTerms, for a buy that returned cancellationOptions.\n    '
+
+SaveCampaignRequestChannelGroupsItemChannelGroupId: TypeAlias = str
+
+SaveCampaignRequestChannelGroupsItemName: TypeAlias = str
+
+class SaveCampaignInputChannelGroupsItemKindCustom(TypedDict):
+    channelGroupId: SaveCampaignRequestChannelGroupsItemChannelGroupId
+    name: NotRequired[SaveCampaignRequestChannelGroupsItemName]
+    '\n    Buyer-facing label. Presets supply a default when omitted.\n    '
+    kind: Literal["custom"]
+    '\n    Supply custom AdCP inventory dimensions.\n    '
+    inventory: SaveCampaignInputChannelGroupsItemKindCustomInventory
+    '\n    Custom AdCP inventory dimensions. Values within a dimension are OR; populated dimensions are AND.\n    '
+
+class SaveCampaignInputChannelGroupsItemKindPreset(TypedDict):
+    channelGroupId: SaveCampaignRequestChannelGroupsItemChannelGroupId
+    name: NotRequired[SaveCampaignRequestChannelGroupsItemName]
+    '\n    Buyer-facing label. Presets supply a default when omitted.\n    '
+    kind: Literal["preset"]
+    '\n    Use a versioned inventory preset.\n    '
+    presetId: Literal["display", "olv", "mobile_web_display", "mobile_web_olv", "ctv"]
+    '\n    Versioned channel group preset to expand into AdCP inventory dimensions.\n    '
+    presetVersion: NotRequired[int]
+    '\n    Expected preset version. Omit to use the current version; a mismatch is rejected.\n    '
+
+class SaveCampaignRequestLabelWriteEntry(TypedDict):
+    dimension: str
+    '\n    Key of a dimension, such as audience or vertical.\n    '
+    values: list[str]
+    '\n    Value slugs; [] clears.\n    '
+
+SaveCampaignRequestTargetingOverlayBrowser: TypeAlias = list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]]
+
+SaveCampaignRequestTargetingOverlayBrowserExclude: TypeAlias = list[Literal["chrome", "safari", "firefox", "edge", "opera", "samsung_internet", "android_webview", "other", "unknown"]]
+
+SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedBases: TypeAlias = list[Literal["verified", "declared", "inferred"]]
+
+SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods: TypeAlias = list[Literal["facial_age_estimation", "id_document", "digital_id", "credit_card", "world_id"]]
+
+SaveCampaignRequestTargetingOverlayDemographicsAgeIncludeUnknown: TypeAlias = bool
+
+SaveCampaignRequestTargetingOverlayDemographicsAgeMax: TypeAlias = int
+
+class SaveCampaignInputTargetingOverlayDemographicsAgeKindMaximum(TypedDict):
+    kind: Literal["maximum"]
+    '\n    range=min+max, minimum=min, maximum=max.\n    '
+    max: SaveCampaignRequestTargetingOverlayDemographicsAgeMax
+    '\n    Maximum age.\n    '
+    include_unknown: SaveCampaignRequestTargetingOverlayDemographicsAgeIncludeUnknown
+    '\n    Include unknown ages.\n    '
+    accepted_bases: NotRequired[SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedBases]
+    '\n    Accepted age-data bases.\n    '
+    accepted_verification_methods: NotRequired[SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+    '\n    Methods.\n    '
+
+SaveCampaignRequestTargetingOverlayDemographicsAgeMin: TypeAlias = int
+
+class SaveCampaignInputTargetingOverlayDemographicsAgeKindMinimum(TypedDict):
+    kind: Literal["minimum"]
+    '\n    range=min+max, minimum=min, maximum=max.\n    '
+    min: SaveCampaignRequestTargetingOverlayDemographicsAgeMin
+    '\n    Minimum age.\n    '
+    include_unknown: SaveCampaignRequestTargetingOverlayDemographicsAgeIncludeUnknown
+    '\n    Include unknown ages.\n    '
+    accepted_bases: NotRequired[SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedBases]
+    '\n    Accepted age-data bases.\n    '
+    accepted_verification_methods: NotRequired[SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+    '\n    Methods.\n    '
+
+class SaveCampaignInputTargetingOverlayDemographicsAgeKindRange(TypedDict):
+    kind: Literal["range"]
+    '\n    range=min+max, minimum=min, maximum=max.\n    '
+    min: SaveCampaignRequestTargetingOverlayDemographicsAgeMin
+    '\n    Minimum age.\n    '
+    max: SaveCampaignRequestTargetingOverlayDemographicsAgeMax
+    '\n    Maximum age.\n    '
+    include_unknown: SaveCampaignRequestTargetingOverlayDemographicsAgeIncludeUnknown
+    '\n    Include unknown ages.\n    '
+    accepted_bases: NotRequired[SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedBases]
+    '\n    Accepted age-data bases.\n    '
+    accepted_verification_methods: NotRequired[SaveCampaignRequestTargetingOverlayDemographicsAgeAcceptedVerificationMethods]
+    '\n    Methods.\n    '
+
+class SaveCampaignInputTargetingOverlayDemographics(TypedDict):
+    age: NotRequired[SaveCampaignInputTargetingOverlayDemographicsAgeKindMinimum | SaveCampaignInputTargetingOverlayDemographicsAgeKindMaximum | SaveCampaignInputTargetingOverlayDemographicsAgeKindRange]
+    '\n    Age range.\n    '
+    gender: NotRequired[SaveCampaignInputTargetingOverlayDemographicsGender]
+    '\n    Targeting value.\n    '
+
+SaveCampaignRequestTargetingOverlayDevicePlatform: TypeAlias = list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]]
+
+SaveCampaignRequestTargetingOverlayDevicePlatformExclude: TypeAlias = list[Literal["ios", "android", "windows", "macos", "linux", "chromeos", "tvos", "tizen", "webos", "fire_os", "roku_os", "unknown"]]
+
+SaveCampaignRequestTargetingOverlayDeviceType: TypeAlias = list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]]
+
+SaveCampaignRequestTargetingOverlayDeviceTypeExclude: TypeAlias = list[Literal["desktop", "mobile", "tablet", "ctv", "dooh", "unknown"]]
+
+class SaveCampaignRequestTargetingOverlayGeoMetrosExcludeItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+
+SaveCampaignRequestTargetingOverlayGeoMetrosExclude: TypeAlias = "list[SaveCampaignRequestTargetingOverlayGeoMetrosExcludeItem]"
+
+class SaveCampaignRequestTargetingOverlayGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+
+SaveCampaignRequestTargetingOverlayGeoMetros: TypeAlias = "list[SaveCampaignRequestTargetingOverlayGeoMetrosItem]"
+
+class SaveCampaignRequestTargetingOverlayGeoPlacesExcludeItemWithSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPlacesExcludeItemWithoutSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+SaveCampaignRequestTargetingOverlayGeoPlacesExclude: TypeAlias = "list[SaveCampaignRequestTargetingOverlayGeoPlacesExcludeItemWithoutSystem | SaveCampaignRequestTargetingOverlayGeoPlacesExcludeItemWithSystem]"
+
+class SaveCampaignRequestTargetingOverlayGeoPlacesItemWithSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPlacesItemWithoutSystem(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Code system.\n    '
+    system_version: NotRequired[str]
+    '\n    Identifier-system version.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Place category.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+    value_labels: NotRequired[dict[str, str]]
+    '\n    Labels by value ID.\n    '
+    ext: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP extension values.\n    '
+
+SaveCampaignRequestTargetingOverlayGeoPlaces: TypeAlias = "list[SaveCampaignRequestTargetingOverlayGeoPlacesItemWithoutSystem | SaveCampaignRequestTargetingOverlayGeoPlacesItemWithSystem]"
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+SaveCampaignRequestTargetingOverlayGeoPostalAreasExclude: TypeAlias = "list[SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryUS | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryGB | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryCA | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryDEAndCHAndAT | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryFR | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryAU | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryBR | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryIN | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemCountryZA | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemSystemPostalCodeAndCustom | SaveCampaignRequestTargetingOverlayGeoPostalAreasExcludeItemWithSystemValues]"
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryAU(TypedDict):
+    country: Literal["AU"]
+    '\n    Country code.\n    '
+    system: Literal["postcode"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryBR(TypedDict):
+    country: Literal["BR"]
+    '\n    Country code.\n    '
+    system: Literal["cep"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryCA(TypedDict):
+    country: Literal["CA"]
+    '\n    Country code.\n    '
+    system: Literal["full", "fsa"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT(TypedDict):
+    country: Literal["DE", "CH", "AT"]
+    '\n    Country code.\n    '
+    system: Literal["plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryFR(TypedDict):
+    country: Literal["FR"]
+    '\n    Country code.\n    '
+    system: Literal["code_postal"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryGB(TypedDict):
+    country: Literal["GB"]
+    '\n    Country code.\n    '
+    system: Literal["outward", "full"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryIN(TypedDict):
+    country: Literal["IN"]
+    '\n    Country code.\n    '
+    system: Literal["pin"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryUS(TypedDict):
+    country: Literal["US"]
+    '\n    Country code.\n    '
+    system: Literal["zip", "zip_plus_four"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryZA(TypedDict):
+    country: Literal["ZA"]
+    '\n    Country code.\n    '
+    system: Literal["postal_code"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom(TypedDict):
+    country: str
+    '\n    Country code.\n    '
+    system: Literal["postal_code", "custom"]
+    '\n    Code system.\n    '
+
+class SaveCampaignRequestTargetingOverlayGeoPostalAreasItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Code system.\n    '
+    values: list[str]
+    '\n    Values in this system.\n    '
+
+SaveCampaignRequestTargetingOverlayGeoPostalAreas: TypeAlias = "list[SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryUS | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryGB | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryCA | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryDEAndCHAndAT | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryFR | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryAU | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryBR | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryIN | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemCountryZA | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlzSaveCampaignRequestTargetingOverlayGeoPostalAreasItemSystemPostalCodeAndCustom | SaveCampaignRequestTargetingOverlayGeoPostalAreasItemWithSystemValues]"
+
+class SaveCampaignInputTargetingOverlayValue(TypedDict):
+    geo_countries: NotRequired[list[str]]
+    '\n    Country codes.\n    '
+    geo_countries_exclude: NotRequired[list[str]]
+    '\n    Country codes.\n    '
+    geo_regions: NotRequired[list[str]]
+    '\n    Subdivision codes.\n    '
+    geo_regions_exclude: NotRequired[list[str]]
+    '\n    Subdivision codes.\n    '
+    geo_metros: NotRequired[SaveCampaignRequestTargetingOverlayGeoMetros]
+    geo_metros_exclude: NotRequired[SaveCampaignRequestTargetingOverlayGeoMetrosExclude]
+    geo_postal_areas: NotRequired[SaveCampaignRequestTargetingOverlayGeoPostalAreas]
+    geo_postal_areas_exclude: NotRequired[SaveCampaignRequestTargetingOverlayGeoPostalAreasExclude]
+    geo_places: NotRequired[SaveCampaignRequestTargetingOverlayGeoPlaces]
+    geo_places_exclude: NotRequired[SaveCampaignRequestTargetingOverlayGeoPlacesExclude]
+    geo_proximity: NotRequired[list[SaveCampaignInputTargetingOverlayGeoProximityItem]]
+    '\n    Location and radius groups.\n    '
+    language: NotRequired[list[str]]
+    '\n    Language codes to include.\n    '
+    device_type: NotRequired[SaveCampaignRequestTargetingOverlayDeviceType]
+    device_type_exclude: NotRequired[SaveCampaignRequestTargetingOverlayDeviceTypeExclude]
+    device_platform: NotRequired[SaveCampaignRequestTargetingOverlayDevicePlatform]
+    device_platform_exclude: NotRequired[SaveCampaignRequestTargetingOverlayDevicePlatformExclude]
+    browser: NotRequired[SaveCampaignRequestTargetingOverlayBrowser]
+    browser_exclude: NotRequired[SaveCampaignRequestTargetingOverlayBrowserExclude]
+    demographics: NotRequired[SaveCampaignInputTargetingOverlayDemographics]
+    '\n    Demographic criteria.\n    '
+    daypart_targets: NotRequired[list[SaveCampaignInputTargetingOverlayDaypartTargetsItem]]
+    '\n    Delivery windows.\n    '
+    age_restriction: NotRequired[SaveCampaignInputTargetingOverlayAgeRestriction]
+    '\n    Minimum audience age.\n    '
+    geo_value_labels: NotRequired[dict[str, str]]
+    '\n    Names by code; ignored on save.\n    '
+
+SaveCampaignRequestTrackingOverridesItemTrackerId: TypeAlias = str
+
+class SaveCampaignInputTrackingOverridesItem(TypedDict):
+    trackerId: SaveCampaignRequestTrackingOverridesItemTrackerId
+    '\n    Stable ID of an inherited advertiser tracker.\n    '
+    enabled: bool
+    '\n    Desired enabled state for the inherited tracker.\n    '
+
+SaveCampaignRequestTrackingTrackersItemTrackerId: TypeAlias = str
+
+class SaveCampaignInputTrackingTrackersItem(TypedDict):
+    trackerId: NotRequired[SaveCampaignRequestTrackingTrackersItemTrackerId]
+    '\n    Stable tracker ID returned by a prior read. Omit when creating.\n    '
+    name: str
+    '\n    Human-readable tracker name.\n    '
+    vendorName: NotRequired[str]
+    '\n    Measurement or tracking vendor name.\n    '
+    url: NotRequired[str]
+    '\n    Raw vendor URL. Required on create; omit with trackerId on update to keep the stored URL.\n    '
+    trackerType: Literal["impression", "click", "custom"]
+    '\n    Event that causes this tracker to fire.\n    '
+    customEventName: NotRequired[str]
+    '\n    Required when trackerType is custom.\n    '
+    enabled: NotRequired[bool]
+    '\n    Whether this tracker is enabled at its owning scope.\n    '
+    gvlVendorId: NotRequired[int]
+    '\n    IAB GVL vendor ID for TCF consent macro scoping (e.g. 550 for HappyDemics).\n    '
+    sourceDialect: NotRequired[Literal["adcp", "happydemics", "gam", "vast", "custom"]]
+    '\n    Declare only when trusted context identifies the dialect; otherwise omit for exact-origin detection.\n    '
+
+class SaveCampaignInputTracking(TypedDict):
+    expectedRevision: NotRequired[int]
+    '\n    Last-read campaignRevision. Rejects concurrent tracking updates.\n    '
+    trackers: NotRequired[list[SaveCampaignInputTrackingTrackersItem]]
+    '\n    Complete desired campaign-local tracker list.\n    '
+    overrides: NotRequired[list[SaveCampaignInputTrackingOverridesItem]]
+    '\n    Enable or disable inherited advertiser trackers by stable tracker ID.\n    '
+    macroAdditions: NotRequired[list[SaveCampaignInputTrackingMacroAdditionsItem]]
+    '\n    Campaign URL parameters. Same keys override advertiser values; null suppresses inheritance.\n    '
+    autoUtm: NotRequired[bool]
+    '\n    Whether Apostra adds its own UTM tags (utm_source, utm_medium, utm_campaign, utm_content) to this campaign\'s click URLs. Default true. false turns all four off and leaves the parameters you set alone.\n    '
+
+class SaveCampaignInput(TypedDict):
+    sponsoredBuyerCustomerId: NotRequired[str]
+    '\n    Server-issued self-serve buyer child scope from the Campaigns Page launch.\n    '
+    campaignId: NotRequired[str]
+    '\n    ID of the campaign to update. Omit to create a new one.\n    '
+    advertiserId: NotRequired[str]
+    '\n    Campaign advertiser. Required for create unless the Campaigns Page workspace selects one.\n    '
+    name: NotRequired[str]
+    '\n    Campaign name.\n    '
+    expectedRevision: NotRequired[int]
+    '\n    Revision from last get. Required to cancel; re-read and retry after a conflict.\n    '
+    brief: NotRequired[str | None]
+    '\n    Campaign brief: goal, audience, and promoted item. Null clears it; omit to leave it unchanged.\n    '
+    briefConfirmed: NotRequired[bool]
+    '\n    Send with brief, true once the buyer has seen that exact text and agreed to it.\n    '
+    flight: NotRequired[SaveCampaignInputFlightValue | None]
+    '\n    Flight window. Null clears it; omit to leave it unchanged.\n    '
+    budget: NotRequired[SaveCampaignInputBudget]
+    '\n    Campaign budget.\n    '
+    operatorFees: NotRequired[list[SaveCampaignInputOperatorFeesItem]]
+    '\n    Operator\'s fee on the campaign, AdCP adjustment fields: [{name: \'operator_fee\', rate: 0.02}] is 2% of gross budget, up to 0.49. [] clears. Only the operator organisation, when enabled; needs a budget. New media buys lock it.\n    '
+    frequencyCap: NotRequired[SaveCampaignInputFrequencyCapValue | None]
+    '\n    Per-seller AdCP 3.2 MediaBuy cap. Put a cap the buyer\'s brief asks for here. Null clears it: tell the buyer first. Draft only. Other levels are unavailable.\n    '
+    confirmLaunch: NotRequired[bool]
+    '\n    Use with desiredPhase: active. Omit = preview what will launch. true = execute.\n    '
+    sellerAccountIds: NotRequired[list[int]]
+    '\n    Seller Account ids, not seller object ids or platform IDs, which are different numbers. Unknown or inaccessible sellers are rejected and never omitted.\n    '
+    creativeIds: NotRequired[list[str]]
+    '\n    All creatives on this campaign; replaces membership, a missing id detaches. Omit to keep.\n    '
+    autonomy: NotRequired[SaveCampaignInputAutonomy]
+    '\n    Autonomy settings, persisted per campaign. Set one or both dimensions; omitted are unchanged.\n    '
+    desiredPhase: NotRequired[Literal["active", "canceled"]]
+    '\n    active: launch (with isPaused: true, paused). canceled: irreversible; cancels campaign and every live media buy. Guaranteed committed buys need operator approval and keep delivering until approved. To stop one buy, use save_media_buy with isCanceled: true; pause it with isPaused: true.\n    '
+    mediaBuys: NotRequired[list[SaveCampaignInputMediaBuysItem]]
+    '\n    With desiredPhase: canceled: confirms how each media buy stops. List every buy the answer listed; it never narrows what is canceled. Refused with NOT_IMPLEMENTED until Apostra turns it on.\n    '
+    isPaused: NotRequired[bool]
+    '\n    true to pause; false to reactivate (active campaigns). With desiredPhase: active, true launches paused.\n    '
+    isArchived: NotRequired[bool]
+    '\n    true archives; false restores an archived campaign with its preserved phase (send alone).\n    '
+    optimizationGoals: NotRequired[list[SaveCampaignRequestCampaignEventGoal | SaveCampaignRequestCampaignMetricGoal | SaveCampaignRequestCampaignVendorMetricGoal] | None]
+    '\n    Only when the buyer states a goal. Never infer from name or brief. Cost or return targets go in bidding. null clears.\n    '
+    bidding: NotRequired[SaveCampaignInputBiddingKindCostPer | SaveCampaignInputBiddingKindRoas | None]
+    '\n    AdCP bidding for the primary goal: one of cost_per or roas. null clears.\n    '
+    catalogId: NotRequired[str | None]
+    '\n    Advertiser catalog to bind to this campaign. Null clears the binding; omit to leave it unchanged.\n    '
+    idempotencyKey: NotRequired[str]
+    '\n    Required. Dedupes creates only; updates rely on expectedRevision.\n    '
+    planLineId: NotRequired[str]
+    '\n    Plan line of a Mission of this advertiser to put the new campaign on. A line holds one campaign. Set at create; an update can\'t change it.\n    '
+    tracking: NotRequired[SaveCampaignInputTracking]
+    '\n    Campaign trackers, advertiser overrides, and creative URL parameters.\n    '
+    targetingOverlay: NotRequired[SaveCampaignInputTargetingOverlayValue | None]
+    '\n    AdCP campaign targeting overlay.\n    '
+    channelGroups: NotRequired[list[SaveCampaignInputChannelGroupsItemKindPreset | SaveCampaignInputChannelGroupsItemKindCustom] | None]
+    '\n    Inventory execution groups. Use a preset or custom AdCP dimensions; null removes all groups.\n    '
+    audienceConfig: NotRequired[SaveCampaignInputAudienceConfig]
+    '\n    Audiences. deleteMissing: true replaces each list. A seller must take mapped audiences to launch.\n    '
+    testDesign: NotRequired[Union[SaveCampaignRequestCampaignTestDesign, None]]
+    '\n    Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.\n    '
+    preview: NotRequired[bool]
+    '\n    With testDesign: show the exact change; saves nothing. Returns confirmationToken.\n    '
+    confirmationToken: NotRequired[str]
+    '\n    With testDesign: token from preview, sent after the human confirms.\n    '
+    labels: NotRequired[list[SaveCampaignRequestLabelWriteEntry]]
+    '\n    Replace labels per dimension; empty values clears.\n    '
+    campaignPropertyListId: NotRequired[str | None]
+    '\n    Campaign\'s own advertiser-owned include list; narrows the advertiser\'s. Null clears only this.\n    '
+    campaignPropertyListExcludeId: NotRequired[str | None]
+    '\n    Campaign\'s own advertiser-owned exclude list; adds to the advertiser\'s. Null clears only this.\n    '
+    propertyListId: NotRequired[str | None]
+    '\n    Deprecated; use campaignPropertyListId. Null is refused.\n    '
+    expectedAccountId: NotRequired[int | str]
+    '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
+    accountId: NotRequired[int | str]
+    '\n    Apostra accountId this call runs in, from get_status.\n    '
+
+class SaveCampaignResultActionApprovalRequiredApproversItem(TypedDict):
+    name: str | None
+    email: str | None
+
+class SaveCampaignResultActionArchived(TypedDict):
+    serverTime: NotRequired[str]
+    action: Literal["archived"]
+    campaignId: str
+
+class SaveCampaignResultActionCreatedNextStepStatusNeedsInputNeedsItem(TypedDict):
+    what: Literal["market", "seller_choice"]
+    tool: Literal["save_campaign", "request_proposals"]
+
+class SaveCampaignResultActionCreatedNextStepStatusNeedsInput(TypedDict):
+    status: Literal["needs_input"]
+    needs: list[SaveCampaignResultActionCreatedNextStepStatusNeedsInputNeedsItem]
+    leadsTo: Literal["request_proposals", "save_buyer_rfp"]
+
+class SaveCampaignResultActionCreatedNextStepStatusReadyToolSaveBuyerRfp(TypedDict):
+    status: Literal["ready"]
+    tool: Literal["save_buyer_rfp"]
+
+class SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevisionArguments(TypedDict):
+    campaignId: str
+    expectedCampaignRevision: float
+
+class SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevision(TypedDict):
+    status: Literal["ready"]
+    tool: Literal["request_proposals"]
+    arguments: SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevisionArguments
+
+SaveCampaignResultActionCreatedNextStepStatusReady: TypeAlias = SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevision
+
+SaveCampaignResultActionCreatedNextStepStatusReadyArguments: TypeAlias = SaveCampaignResultActionCreatedNextStepStatusReadyWithArgumentsAndArgumentsCampaignIdAndArgumentsExpectedCampaignRevisionArguments
+
+class SaveCampaignResultActionCreatedNextStepStatusWholesaleCatalogue(TypedDict):
+    status: Literal["wholesale_catalogue"]
+    tool: Literal["search"]
+    leadsTo: Literal["save_media_buy"]
+
+class SaveCampaignResultActionCreatedReadbackRequired(TypedDict):
+    serverTime: NotRequired[str]
+    action: Literal["created_readback_required"]
+    campaignId: str
+    partialWrite: NotRequired[Literal[True]]
+    priorSteps: NotRequired[list[str]]
+
+class SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePauseRequested(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["pause_requested"]
+    pauseRequestedAt: NotRequired[str]
+    byHand: NotRequired[Literal[True]]
+
+class SaveCampaignResultActionPauseRequestedMediaBuysItemOutcomePaused(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["paused"]
+
+class SaveCampaignResultActionPauseRequestedPendingChange(TypedDict):
+    status: Literal["PAUSED"]
+    pendingAt: Literal["salesagent"]
+    pauseRequestedAt: NotRequired[str]
+
+class SaveCampaignResultActionPendingApproval(TypedDict):
+    serverTime: NotRequired[str]
+    action: Literal["pending_approval"]
+    campaignId: str
+    proposalCount: int
+    skippedTransitions: NotRequired[list[str]]
+
+class SaveCampaignResultActionPendingConfirmationCampaign(TypedDict):
+    campaignId: str
+    name: str
+    phase: str
+    revision: float
+
+class SaveCampaignResultActionPendingConfirmationLaunchBlockersItem(TypedDict):
+    code: str
+    message: str
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFixedFee(TypedDict):
+    type: Literal["fixed_fee"]
+    rate: NotRequired[float]
+    amount: float
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFullCommitment(TypedDict):
+    type: Literal["full_commitment"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeNone(TypedDict):
+    type: Literal["none"]
+    rate: NotRequired[float]
+    amount: NotRequired[float]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypePercentRemaining(TypedDict):
+    type: Literal["percent_remaining"]
+    rate: float
+    amount: NotRequired[float]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyNoticePeriod(TypedDict):
+    interval: int
+    unit: Literal["seconds", "minutes", "hours", "days", "campaign"]
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicy(TypedDict):
+    notice_period: SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyNoticePeriod
+    cancellation_fee: SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypePercentRemaining | SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFullCommitment | SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeFixedFee | SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicyCancellationFeeTypeNone
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItem(TypedDict):
+    productId: str
+    lineItemRef: NotRequired[str]
+    cancellationPolicy: SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemProductsItemCancellationPolicy
+
+class SaveCampaignResultActionPendingConfirmationLaunchMediaBuysItemSellerName(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
+
+class SaveCampaignResultActionPendingConfirmationNextStepArguments(TypedDict):
+    campaignId: str
+    desiredPhase: Literal["active"]
+    isPaused: NotRequired[Literal[True]]
+    confirmLaunch: Literal[True]
+    expectedRevision: float
+    idempotencyKey: str
+
+class SaveCampaignResultActionPendingConfirmationNextStep(TypedDict):
+    tool: Literal["save_campaign"]
+    arguments: SaveCampaignResultActionPendingConfirmationNextStepArguments
+    message: NotRequired[str]
+
+class SaveCampaignResultActionRestoredReadbackRequired(TypedDict):
+    serverTime: NotRequired[str]
+    action: Literal["restored_readback_required"]
+    campaignId: str
+    partialWrite: NotRequired[Literal[True]]
+    priorSteps: NotRequired[list[str]]
+
+class SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumeRequested(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["resume_requested"]
+    byHand: NotRequired[Literal[True]]
+
+class SaveCampaignResultActionResumeRequestedMediaBuysItemOutcomeResumed(TypedDict):
+    mediaBuyId: str
+    outcome: Literal["resumed"]
+
+class SaveCampaignResultActionResumeRequestedPendingChange(TypedDict):
+    status: Literal["ACTIVE"]
+    pendingAt: Literal["salesagent"]
+
+class SaveCampaignResultActionTestDesignPreviewChangesSuppressAudienceIds(TypedDict):
+    before: list[str]
+    after: list[str]
+
+class SaveCampaignResultActionTestDesignPreviewChangesTargetingOverlay(TypedDict):
+    before: dict[str, JsonValue]
+    after: dict[str, JsonValue]
+
+class SaveCampaignResultActionTestDesignPreviewChanges(TypedDict):
+    targetingOverlay: SaveCampaignResultActionTestDesignPreviewChangesTargetingOverlay
+    suppressAudienceIds: NotRequired[SaveCampaignResultActionTestDesignPreviewChangesSuppressAudienceIds]
+
+class SaveCampaignResultActionTestDesignPreviewSellersLeftOutItemSellerNameValue(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
+
+class SaveCampaignResultActionTestDesignPreviewSellersLeftOutItem(TypedDict):
+    sellerAccountId: int
+    sellerName: SaveCampaignResultActionTestDesignPreviewSellersLeftOutItemSellerNameValue | None
+    needs: list[str]
+    reason: str
+
+class SaveCampaignResultActionTestDesignPreview(TypedDict):
+    serverTime: NotRequired[str]
+    action: Literal["test_design_preview"]
+    campaignId: str
+    revision: int
+    testDesign: JsonValue | None
+    replaces: JsonValue | None
+    changes: SaveCampaignResultActionTestDesignPreviewChanges
+    proposalsPredateDesign: int
+    sellersLeftOut: list[SaveCampaignResultActionTestDesignPreviewSellersLeftOutItem]
+    sellersOmitted: int
+    confirmationToken: str
+    requiresConfirmation: Literal[True]
+    docs: str
+
+class SaveCampaignSuccessAgentApproval(TypedDict):
+    id: str
+    '\n    Approval id.\n    '
+    kind: str
+    '\n    Kind of sensitive action, for example `buyer_child_account.create`.\n    '
+    state: Literal["pending", "executing", "succeeded", "failed", "rejected", "expired"]
+    '\n    `pending` waits for a person; `executing` was approved and is running; `succeeded`, `failed`, `rejected` and `expired` are final.\n    '
+    targetCustomerId: str
+    '\n    Account the action applies to.\n    '
+    requiredRole: Literal["WRITE", "ADMIN", "SUPER_ADMIN"] | None
+    '\n    Role the approver must hold on the account. `WRITE` is write access: a member who can save changes. `ADMIN` is an administrator of the account.\n    '
+    summary: str | None
+    '\n    What will happen, in one line. Null once the approval is final.\n    '
+    url: str
+    '\n    Page on our site where a signed-in person approves or rejects the request.\n    '
+    createdAt: str
+    expiresAt: str
+    decidedAt: str | None
+    completedAt: str | None
+    resultReference: dict[str, str | float | bool] | None
+    '\n    Reference to the result once succeeded.\n    '
+    failureCode: str | None
+    '\n    Reason code when the action failed.\n    '
+
+class SaveCampaignResultActionApprovalRequired(TypedDict):
+    action: Literal["approval_required"]
+    message: str
+    approval: SaveCampaignSuccessAgentApproval
+    approvers: NotRequired[list[SaveCampaignResultActionApprovalRequiredApproversItem]]
+    '\n    The account\'s direct administrators who can approve, when the caller cannot (Apostra staff, or an agent or service token acting with no person present). email is null when no person is behind the call. Absent when the caller can approve; never empty.\n    '
+    serverTime: NotRequired[str]
+
+class SaveCampaignSuccessCampaignLaunchClickMacroLoss(TypedDict):
+    creativeId: str
+    macro: str
+    '\n    The macro name, without braces.\n    '
+    paramKey: NotRequired[str]
+    '\n    The click parameter the macro is in; absent when it is in the landing page URL.\n    '
+    source: Literal["landing_page", "creative", "campaign", "advertiser"]
+    '\n    Where to edit it.\n    '
+    reason: Literal["not_fillable", "seller_does_not_fill"]
+    '\n    not_fillable: nothing fills this macro. seller_does_not_fill: this buy\'s seller does not fill it.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignAppliedGeoExclude(TypedDict):
+    field: Literal["geo_countries_exclude", "geo_regions_exclude", "geo_metros_exclude", "geo_postal_areas_exclude", "geo_places_exclude"]
+    added: list[JsonValue]
+    present: list[JsonValue]
+
+class SaveCampaignSuccessCampaignTestDesignAppliedHoldout(TypedDict):
+    audienceId: str
+    addedByDesign: bool
+
+class SaveCampaignSuccessCampaignTestDesignApplied(TypedDict):
+    geoExclude: NotRequired[SaveCampaignSuccessCampaignTestDesignAppliedGeoExclude]
+    replacedGeo: NotRequired[dict[str, list[JsonValue]]]
+    otherGeoExclude: NotRequired[dict[str, list[JsonValue]]]
+    holdout: NotRequired[SaveCampaignSuccessCampaignTestDesignAppliedHoldout]
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItemValueLabels(TypedDict):
+    pass
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItem(TypedDict):
+    system: Literal["nielsen_dma", "uk_itl1", "uk_itl2", "eurostat_nuts2", "custom"]
+    '\n    Metro area classification system (e.g., \'nielsen_dma\', \'uk_itl2\')\n    '
+    values: list[str]
+    '\n    Metro codes within the system (e.g., [\'501\', \'602\'] for Nielsen DMAs)\n    '
+    value_labels: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItemValueLabels]
+    '\n    Optional human-readable diagnostic labels keyed by codes present in values (e.g., { "501": "New York" }). Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemExt(TypedDict):
+    pass
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemValueLabels(TypedDict):
+    pass
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"]
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Canonical place classification. Registered tokens have protocol-defined meanings. Catalog-specific classifications without a registered mapping MUST use an absolute HTTPS URI controlled by the vocabulary owner; consumers compare URI types as exact opaque strings.\n    '
+    values: list[str]
+    '\n    Stable place identifiers in the declared system. Display names are not valid targeting values.\n    '
+    value_labels: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemValueLabels]
+    '\n    Optional human-readable diagnostic labels keyed by identifiers present in values. Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.\n    '
+    ext: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemExt]
+    '\n    Extension object for optional parameters under an owner-controlled namespace (e.g., ext.gam, ext.roku). The reserved ext.adcp namespace is maintained by the AdCP Working Group and is limited to its documented bindings. Used for custom capabilities, partner-specific configuration, and features being proposed for standardization. Namespace support does not imply support for undocumented future bindings.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code containing the place.\n    '
+    system: Literal["geonames", "google_ads", "microsoft_ads"] | str
+    '\n    Collision-safe identifier namespace for geographic places. Registered tokens have protocol-defined semantics. Unregistered systems MUST use an absolute HTTPS URI controlled by the catalog owner; consumers compare URI systems as exact opaque strings.\n    '
+    system_version: NotRequired[str]
+    '\n    Optional exact catalog version from the seller\'s declared supported_versions. When omitted, the seller applies catalog.current_version and MUST echo that version on persisted package state.\n    '
+    place_type: Literal["airport", "borough", "city", "city_region", "commune", "county", "district", "municipality", "neighborhood", "post_town", "prefecture", "province", "quarter", "state", "territory", "ward"] | str
+    '\n    Canonical place classification. Registered tokens have protocol-defined meanings. Catalog-specific classifications without a registered mapping MUST use an absolute HTTPS URI controlled by the vocabulary owner; consumers compare URI types as exact opaque strings.\n    '
+    values: list[str]
+    '\n    Stable place identifiers in the declared system. Display names are not valid targeting values.\n    '
+    value_labels: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemValueLabels]
+    '\n    Optional human-readable diagnostic labels keyed by identifiers present in values. Extra keys are a conformance error. Labels are non-authoritative and MUST NOT be used to resolve or apply targeting.\n    '
+    ext: NotRequired[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemExt]
+    '\n    Extension object for optional parameters under an owner-controlled namespace (e.g., ext.gam, ext.roku). The reserved ext.adcp namespace is maintained by the AdCP Working Group and is limited to its documented bindings. Used for custom capabilities, partner-specific configuration, and features being proposed for standardization. Namespace support does not imply support for undocumented future bindings.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz(TypedDict):
+    country: str
+    '\n    ISO 3166-1 alpha-2 country code.\n    '
+    system: Literal["postal_code", "zip", "zip_plus_four", "outward", "full", "fsa", "plz", "code_postal", "postcode", "cep", "pin", "custom", "us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Country-local postal code system.\n    '
+    values: list[str]
+    '\n    Postal codes within the country and system.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues(TypedDict):
+    system: Literal["us_zip", "us_zip_plus_four", "gb_outward", "gb_full", "ca_fsa", "ca_full", "de_plz", "fr_code_postal", "au_postcode", "ch_plz", "at_plz"]
+    '\n    Deprecated country-fused postal code system (e.g., \'us_zip\', \'gb_outward\'). Prefer country + postal-system.\n    '
+    values: list[str]
+    '\n    Postal codes within the legacy system.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignGeoArm(TypedDict):
+    geo_countries: NotRequired[list[str]]
+    '\n    Restrict delivery to specific countries. ISO 3166-1 alpha-2 codes (e.g., \'US\', \'GB\', \'DE\').\n    '
+    geo_regions: NotRequired[list[str]]
+    '\n    Restrict delivery to exact canonical ISO 3166-2 subdivisions (states, provinces, regions, departments, or other subdivision categories). Unknown identifiers are invalid. At create or update, sellers MUST reject unsupported identifiers and MUST NOT silently widen, drop, or partially apply the list. During get_products, a seller may instead return a sparse, buyer-reviewable targeting_resolution modification for a valid but unsupported requested outcome. Exact internal translation preserves accepted identifiers in package readback.\n    '
+    geo_metros: NotRequired[list[SaveCampaignSuccessCampaignTestDesignGeoArmGeoMetrosItem]]
+    '\n    Restrict delivery to specific metro areas. Each entry specifies the classification system and target values. Seller must declare supported systems in get_adcp_capabilities.\n    '
+    geo_postal_areas: NotRequired[list[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemSystemPostalCodeAndZipAndZipPlusFourAndOutwardAndFullAndFsaAndPlzAndCodePostalAndPostcodeAndCepAndPinAndCustomAndUsZipAndUsZipPlusFourAndGbOutwardAndGbFullAndCaFsaAndCaFullAndDePlzAndFrCodePostalAndAuPostcodeAndChPlzAndAtPlz | SaveCampaignSuccessCampaignTestDesignGeoArmGeoPostalAreasItemWithSystemValues]]
+    '\n    Restrict delivery to specific postal areas. Prefer the native country + postal system form. The deprecated legacy country-fused postal-system tokens remain accepted for compatibility. Seller must declare supported systems in get_adcp_capabilities.\n    '
+    geo_places: NotRequired[list[SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithoutSystem | SaveCampaignSuccessCampaignTestDesignGeoArmGeoPlacesItemWithSystem]]
+    '\n    Restrict delivery to catalog-backed named places. Values MUST be stable identifiers in the declared system, not display names. Sellers must declare supported systems, countries, and place types in get_adcp_capabilities and reject unsupported entries rather than silently dropping them.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignOutcome(TypedDict):
+    event_source_id: str
+    '\n    Configured event source.\n    '
+    event_type: Literal["page_view", "view_content", "select_content", "select_item", "search", "share", "add_to_cart", "remove_from_cart", "viewed_cart", "add_to_wishlist", "initiate_checkout", "add_payment_info", "purchase", "refund", "lead", "qualify_lead", "close_convert_lead", "disqualify_lead", "complete_registration", "subscribe", "follow", "content_view", "watch_milestone", "start_trial", "app_install", "app_launch", "contact", "schedule", "donate", "submit_application", "custom"]
+    '\n    Event to count.\n    '
+    custom_event_name: NotRequired[str]
+    '\n    Required when event_type is custom.\n    '
+
+class SaveCampaignSuccessCampaignTestDesignReadKindAudienceHoldout(TypedDict):
+    kind: Literal["audience_holdout"]
+    '\n    Hold an audience out; added to suppressed audiences.\n    '
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome
+    holdoutAudienceId: str
+    '\n    Audience id of the holdout.\n    '
+    applied: SaveCampaignSuccessCampaignTestDesignApplied
+
+class SaveCampaignSuccessCampaignTestDesignReadKindGeoSplit(TypedDict):
+    kind: Literal["geo_split"]
+    '\n    Treatment becomes the geo targeting; control is excluded.\n    '
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome
+    treatment: SaveCampaignSuccessCampaignTestDesignGeoArm
+    '\n    Areas that get the campaign: one geo field.\n    '
+    control: SaveCampaignSuccessCampaignTestDesignGeoArm
+    '\n    Areas held out: same geo field, disjoint.\n    '
+    applied: SaveCampaignSuccessCampaignTestDesignApplied
+
+class SaveCampaignSuccessCampaignTestDesignReadKindPrePost(TypedDict):
+    kind: Literal["pre_post"]
+    '\n    Flight vs an equal baseline before it. Writes nothing.\n    '
+    outcome: SaveCampaignSuccessCampaignTestDesignOutcome
+    applied: SaveCampaignSuccessCampaignTestDesignApplied
+
+SaveCampaignSuccessCampaignTestDesignRead: TypeAlias = "SaveCampaignSuccessCampaignTestDesignReadKindPrePost | SaveCampaignSuccessCampaignTestDesignReadKindAudienceHoldout | SaveCampaignSuccessCampaignTestDesignReadKindGeoSplit"
+
+class SaveCampaignSuccessCampaign(TypedDict):
+    campaignId: str
+    advertiserId: str | None
+    name: str
+    phase: Literal["draft", "active", "ending", "completed", "canceled"]
+    revision: int
+    updatedAt: str
+    targetingOverlay: NotRequired[dict[str, JsonValue]]
+    '\n    AdCP TargetingOverlay (campaign subset); same shape as the save_campaign targetingOverlay input.\n    '
+    testDesign: NotRequired[SaveCampaignSuccessCampaignTestDesignRead]
+
+class SaveCampaignSuccessCancellationTermsFee(TypedDict):
+    amount: float
+    currency: str
+
+class SaveCampaignSuccessCancellationTerms(TypedDict):
+    effective_at: str
+    fee: NotRequired[SaveCampaignSuccessCancellationTermsFee]
+    reason: NotRequired[str]
+
+class SaveCampaignSuccessCancellationOption(TypedDict):
+    cancellationTerms: SaveCampaignSuccessCancellationTerms
+    feeFinal: NotRequired[bool]
+    '\n    With a fee: false while the amount is the most it can be, true once delivery is final.\n    '
+
+class SaveCampaignSuccessCancellationOptions(TypedDict):
+    withNotice: NotRequired[SaveCampaignSuccessCancellationOption]
+    '\n    Give notice now and run to effective_at with no fee. Absent when the notice would outlast the buy.\n    '
+    stopToday: SaveCampaignSuccessCancellationOption
+    '\n    Stop now and owe the fee.\n    '
+
+class SaveCampaignResultCampaignCancellationPendingConfirmationMediaBuysItem(TypedDict):
+    mediaBuyId: str
+    cancellationOptions: NotRequired[SaveCampaignSuccessCancellationOptions]
+    '\n    The ways to cancel this buy. Absent when it cancels as soon as the buyer confirms.\n    '
 
 class CampaignCancellationPendingConfirmation(TypedDict):
     serverTime: NotRequired[str]

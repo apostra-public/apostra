@@ -2,6 +2,3189 @@
 from __future__ import annotations
 
 from typing import Literal, NotRequired, TypeAlias, TypedDict
+from ._models_01 import (
+    GetInputKindAdvertiserAccessBooking,
+    GetInputKindAdvertiserAccessConnectionTarget,
+    GetInputKindAdvertiserAccessDestination,
+    GetInputKindAdvertiserAccessItems,
+    GetInputKindAdvertiserAccessOptionsSelect,
+    GetInputKindAdvertiserAccessWindow,
+    GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect,
+    GetInputKindAgentRecordBooking,
+    GetInputKindAgentRecordConnectionTarget,
+    GetInputKindAgentRecordDestination,
+    GetInputKindAgentRecordItems,
+    GetInputKindAgentRecordOptionsSelect,
+    GetInputKindAgentRecordWindow,
+    GetInputKindAudienceBooking,
+    GetInputKindAudienceConnectionTarget,
+    GetInputKindAudienceDestination,
+    GetInputKindAudienceItems,
+    GetInputKindAudienceOptionsSelect,
+    GetInputKindAudienceWindow,
+    GetInputKindBuyerRfpBooking,
+    GetInputKindBuyerRfpConnectionTarget,
+    GetInputKindBuyerRfpDestination,
+    GetInputKindBuyerRfpItems,
+    GetInputKindBuyerRfpOptionsSelect,
+    GetInputKindBuyerRfpWindow,
+    GetInputKindCatalogAndEventSourceBooking,
+    GetInputKindCatalogAndEventSourceConnectionTarget,
+    GetInputKindCatalogAndEventSourceDestination,
+    GetInputKindCatalogAndEventSourceItems,
+    GetInputKindCatalogAndEventSourceOptionsSelect,
+    GetInputKindCatalogAndEventSourceWindow,
+    GetInputKindConnectionBooking,
+    GetInputKindConnectionConnectionTarget,
+    GetInputKindConnectionDestination,
+    GetInputKindConnectionItems,
+    GetInputKindConnectionOptionsSelect,
+    GetInputKindConnectionWindow,
+    GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBooking,
+    GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdConnectionTarget,
+    GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdDestination,
+    GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdItems,
+    GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdOptionsSelect,
+    GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdWindow,
+    GetInputKindCreativeAndCreativeCollectionWithSourceIdBooking,
+    GetInputKindCreativeAndCreativeCollectionWithSourceIdConnectionTarget,
+    GetInputKindCreativeAndCreativeCollectionWithSourceIdDestination,
+    GetInputKindCreativeAndCreativeCollectionWithSourceIdItems,
+    GetInputKindCreativeAndCreativeCollectionWithSourceIdOptionsSelect,
+    GetInputKindCreativeAndCreativeCollectionWithSourceIdWindow,
+    GetInputKindCreativeEngineBooking,
+    GetInputKindCreativeEngineConnectionTarget,
+    GetInputKindCreativeEngineDestination,
+    GetInputKindCreativeEngineItems,
+    GetInputKindCreativeEngineOptionsSelect,
+    GetInputKindCreativeEngineWindow,
+    GetInputKindCreativeFormatBooking,
+    GetInputKindCreativeFormatConnectionTarget,
+    GetInputKindCreativeFormatDestination,
+    GetInputKindCreativeFormatItems,
+    GetInputKindCreativeFormatOptionsSelect,
+    GetInputKindCreativeFormatWindow,
+    GetInputKindCreativeSessionBooking,
+    GetInputKindCreativeSessionConnectionTarget,
+    GetInputKindCreativeSessionDestination,
+    GetInputKindCreativeSessionItems,
+    GetInputKindCreativeSessionOptionsSelect,
+    GetInputKindCreativeSessionWindow,
+    GetInputKindMaterialBooking,
+    GetInputKindMaterialConnectionTarget,
+    GetInputKindMaterialDestination,
+    GetInputKindMaterialItems,
+    GetInputKindMaterialOptionsSelect,
+    GetInputKindMaterialWindow,
+    GetInputKindOfficeBooking,
+    GetInputKindOfficeConnectionTarget,
+    GetInputKindOfficeDestination,
+    GetInputKindOfficeItems,
+    GetInputKindOfficeOptionsSelect,
+    GetInputKindOfficeWindow,
+    GetInputKindPrimeFunctionBooking,
+    GetInputKindPrimeFunctionConnectionTarget,
+    GetInputKindPrimeFunctionDestination,
+    GetInputKindPrimeFunctionItems,
+    GetInputKindPrimeFunctionOptionsSelect,
+    GetInputKindPrimeFunctionWindow,
+    GetInputKindProposalBooking,
+    GetInputKindProposalConnectionTarget,
+    GetInputKindProposalDestination,
+    GetInputKindProposalItems,
+    GetInputKindProposalOptionsSelect,
+    GetInputKindProposalWindow,
+    GetInputKindSellerBooking,
+    GetInputKindSellerConnectionTarget,
+    GetInputKindSellerDestination,
+    GetInputKindSellerItems,
+    GetInputKindSellerOptionsSelect,
+    GetInputKindSellerWindow,
+    GetInputKindSessionBooking,
+    GetInputKindSessionConnectionTarget,
+    GetInputKindSessionDestination,
+    GetInputKindSessionEventBooking,
+    GetInputKindSessionEventConnectionTarget,
+    GetInputKindSessionEventDestination,
+    GetInputKindSessionEventItems,
+    GetInputKindSessionEventOptionsSelect,
+    GetInputKindSessionEventWindow,
+    GetInputKindSessionItems,
+    GetInputKindSessionOptionsSelect,
+    GetInputKindSessionWindow,
+    GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBooking,
+    GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigConnectionTarget,
+    GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigDestination,
+    GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigItems,
+    GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsSelect,
+    GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigWindow,
+    GetInputKindWholesaleProductWithAdvertiserIdBooking,
+    GetInputKindWholesaleProductWithAdvertiserIdConnectionTarget,
+    GetInputKindWholesaleProductWithAdvertiserIdDestination,
+    GetInputKindWholesaleProductWithAdvertiserIdItems,
+    GetInputKindWholesaleProductWithAdvertiserIdOptionsSelect,
+    GetInputKindWholesaleProductWithAdvertiserIdWindow,
+    GetInputKindWholesaleProductWithSourceIdBooking,
+    GetInputKindWholesaleProductWithSourceIdConnectionTarget,
+    GetInputKindWholesaleProductWithSourceIdDestination,
+    GetInputKindWholesaleProductWithSourceIdItems,
+    GetInputKindWholesaleProductWithSourceIdOptionsSelect,
+    GetInputKindWholesaleProductWithSourceIdWindow,
+    GetInputKindWorkItemBooking,
+    GetInputKindWorkItemConnectionTarget,
+    GetInputKindWorkItemDestination,
+    GetInputKindWorkItemItems,
+    GetInputKindWorkItemOptionsSelect,
+    GetInputKindWorkItemWindow,
+    GetInputKindWorkspaceFileBooking,
+    GetInputKindWorkspaceFileConnectionTarget,
+    GetInputKindWorkspaceFileDestination,
+    GetInputKindWorkspaceFileItems,
+    GetInputKindWorkspaceFileOptionsSelect,
+    GetInputKindWorkspaceFileWindow,
+    GetRequestOptionsPagesCandidates,
+    GetRequestOptionsPagesCompositionReceipts,
+    GetRequestOptionsPagesExtractionDiagnostics,
+    GetRequestOptionsPagesProductSheet,
+    GetRequestOptionsPagesRenditionBlocks,
+    GetRequestOptionsPagesUsage,
+    GetRequestOptionsPagesVisualAssets,
+)
+
+class GetInputKindAdvertiserAccessOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindAdvertiserAccessOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindAdvertiserAccessOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindAdvertiserAccessOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindAdvertiserAccess(TypedDict):
+    kind: Literal["advertiser_access"]
+    window: NotRequired[GetInputKindAdvertiserAccessWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindAdvertiserAccessBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: str
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindAdvertiserAccessDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindAdvertiserAccessItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindAdvertiserAccessOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindAdvertiserAccessConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions
+
+GetInputKindAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptions
+
+GetInputKindAgentAndBuyerAgentAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages: TypeAlias = GetInputKindAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndAdvertiserAndAdvertiserGrantAndSignalAndAskAndConversationAndCampaignAndDimensionAndCreativeAssetAndMediaBuyAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipOptionsPages
+
+class GetInputKindAgentRecordOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindAgentRecordOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindAgentRecordOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindAgentRecordOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindAgentRecord(TypedDict):
+    kind: Literal["agent_record"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindAgentRecordWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindAgentRecordBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindAgentRecordDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindAgentRecordItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindAgentRecordOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindAgentRecordConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindAudienceOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindAudienceOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindAudienceOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindAudienceOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindAudience(TypedDict):
+    kind: Literal["audience"]
+    window: NotRequired[GetInputKindAudienceWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindAudienceBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: str
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindAudienceDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindAudienceItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindAudienceOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindAudienceConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindBuyerRfpOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindBuyerRfpOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindBuyerRfpOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindBuyerRfpOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindBuyerRfp(TypedDict):
+    kind: Literal["buyer_rfp"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindBuyerRfpWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindBuyerRfpBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindBuyerRfpDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindBuyerRfpItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindBuyerRfpOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindBuyerRfpConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindCatalogAndEventSourceOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindCatalogAndEventSourceOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindCatalogAndEventSourceOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindCatalogAndEventSourceOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindCatalogAndEventSource(TypedDict):
+    kind: Literal["catalog", "event_source"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCatalogAndEventSourceWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCatalogAndEventSourceBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: str
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindCatalogAndEventSourceDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindCatalogAndEventSourceItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindCatalogAndEventSourceOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindCatalogAndEventSourceConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindConnectionOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindConnectionOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindConnectionOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindConnectionOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindConnection(TypedDict):
+    kind: Literal["connection"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindConnectionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindConnectionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindConnectionDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindConnectionItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindConnectionOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindConnectionConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithAdvertiserId(TypedDict):
+    kind: Literal["creative", "creative_collection"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: str
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindCreativeAndCreativeCollectionWithAdvertiserIdConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithSourceIdOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithSourceIdOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindCreativeAndCreativeCollectionWithSourceId(TypedDict):
+    kind: Literal["creative", "creative_collection"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    destination: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindCreativeAndCreativeCollectionWithSourceIdConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindCreativeEngineOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindCreativeEngineOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindCreativeEngineOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindCreativeEngineOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindCreativeEngine(TypedDict):
+    kind: Literal["creative_engine"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeEngineWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeEngineBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindCreativeEngineDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindCreativeEngineItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindCreativeEngineOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindCreativeEngineConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindCreativeFormatOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindCreativeFormatOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindCreativeFormatOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindCreativeFormatOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindCreativeFormat(TypedDict):
+    kind: Literal["creative_format"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeFormatWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeFormatBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: str
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindCreativeFormatDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindCreativeFormatItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindCreativeFormatOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindCreativeFormatConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindCreativeSessionOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindCreativeSessionOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindCreativeSessionOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindCreativeSessionOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindCreativeSession(TypedDict):
+    kind: Literal["creative_session"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindCreativeSessionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindCreativeSessionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindCreativeSessionDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindCreativeSessionItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindCreativeSessionOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindCreativeSessionConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindMaterialOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindMaterialOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindMaterialOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindMaterialOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindMaterial(TypedDict):
+    kind: Literal["material"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindMaterialWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindMaterialBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindMaterialDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindMaterialItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindMaterialOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindMaterialConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindOfficeOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindOfficeOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindOfficeOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindOfficeOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindOffice(TypedDict):
+    kind: Literal["office"]
+    window: NotRequired[GetInputKindOfficeWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindOfficeBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindOfficeDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindOfficeItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindOfficeOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindOfficeConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindPrimeFunctionOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindPrimeFunctionOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindPrimeFunctionOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindPrimeFunctionOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindPrimeFunction(TypedDict):
+    kind: Literal["prime_function"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindPrimeFunctionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindPrimeFunctionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindPrimeFunctionDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindPrimeFunctionItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindPrimeFunctionOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindPrimeFunctionConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindProposalOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindProposalOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindProposalOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindProposalOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindProposal(TypedDict):
+    kind: Literal["proposal"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindProposalWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindProposalBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindProposalDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindProposalItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindProposalOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindProposalConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindSellerOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindSellerOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindSellerOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindSellerOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindSeller(TypedDict):
+    kind: Literal["seller"]
+    id: NotRequired[str]
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSellerWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSellerBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindSellerDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "propertyClaims", "collections", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindSellerItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindSellerOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindSellerConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindSessionEventOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindSessionEventOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindSessionEventOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindSessionEventOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindSessionEvent(TypedDict):
+    kind: Literal["session_event"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSessionEventWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSessionEventBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindSessionEventDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    items: NotRequired[GetInputKindSessionEventItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindSessionEventOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindSessionEventConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindSessionOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindSessionOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindSessionOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindSessionOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindSession(TypedDict):
+    kind: Literal["session"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSessionWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSessionBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindSessionDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindSessionItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindSessionOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindSessionConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfig(TypedDict):
+    kind: Literal["source_options", "listing", "media_kit", "playbook", "business_rules", "coverage", "distribution", "notification_config"]
+    id: NotRequired[str]
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+GetInputKindListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfig: TypeAlias = GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfig
+
+GetInputKindListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptions: TypeAlias = GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptions
+
+GetInputKindListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsPages: TypeAlias = GetInputKindSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndNotificationConfigOptionsPages
+
+class GetInputKindWholesaleProductWithAdvertiserIdOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindWholesaleProductWithAdvertiserIdOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindWholesaleProductWithAdvertiserId(TypedDict):
+    kind: Literal["wholesale_product"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: str
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindWholesaleProductWithAdvertiserIdConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindWholesaleProductWithSourceIdOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindWholesaleProductWithSourceIdOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindWholesaleProductWithSourceIdOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindWholesaleProductWithSourceIdOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindWholesaleProductWithSourceId(TypedDict):
+    kind: Literal["wholesale_product"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWholesaleProductWithSourceIdWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWholesaleProductWithSourceIdBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    destination: NotRequired[GetInputKindWholesaleProductWithSourceIdDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindWholesaleProductWithSourceIdItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindWholesaleProductWithSourceIdOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindWholesaleProductWithSourceIdConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+GetInputKindWholesaleProduct: TypeAlias = GetInputKindWholesaleProductWithSourceId
+
+GetInputKindWholesaleProductOptions: TypeAlias = GetInputKindWholesaleProductWithSourceIdOptions
+
+GetInputKindWholesaleProductOptionsPages: TypeAlias = GetInputKindWholesaleProductWithSourceIdOptionsPages
+
+class GetInputKindWorkItemOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindWorkItemOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindWorkItemOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindWorkItemOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindWorkItem(TypedDict):
+    kind: Literal["work_item"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWorkItemWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWorkItemBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindWorkItemDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindWorkItemItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindWorkItemOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindWorkItemConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
+
+class GetInputKindWorkspaceFileOptionsPages(TypedDict):
+    candidates: NotRequired[GetRequestOptionsPagesCandidates]
+    '\n    Page through the extracted facts proposed for the playbook, rules, products, or seller profile. Default 25 rows; no include needed.\n    '
+    rendition_blocks: NotRequired[GetRequestOptionsPagesRenditionBlocks]
+    '\n    Page through extracted text blocks in reading order. Needs include rendition_blocks; default 50 rows.\n    '
+    visual_assets: NotRequired[GetRequestOptionsPagesVisualAssets]
+    '\n    Page through extracted images. Needs include visual_assets; default 25 rows, at most 50.\n    '
+    extraction_diagnostics: NotRequired[GetRequestOptionsPagesExtractionDiagnostics]
+    '\n    Page through extraction warnings and errors. Needs include extraction_diagnostics; default 50 rows.\n    '
+    composition_receipts: NotRequired[GetRequestOptionsPagesCompositionReceipts]
+    '\n    Page through records of this material being used in RFP responses. Needs include composition_receipts; default 50 rows.\n    '
+    usage: NotRequired[GetRequestOptionsPagesUsage]
+    '\n    Page through where this material was used. Needs include usage; at most 48 rows, sent to the app rather than to you.\n    '
+    product_sheet: NotRequired[GetRequestOptionsPagesProductSheet]
+    '\n    Page through the rows of a product-sheet preview. Needs include product_sheet_preview.\n    '
+
+class GetInputKindWorkspaceFileOptions(TypedDict):
+    sourceRevision: NotRequired[int]
+    '\n    Read this exact past source revision instead of the current one.\n    '
+    renditionRevision: NotRequired[int]
+    '\n    Read this rendition of the source revision; omit for the active rendition.\n    '
+    pages: NotRequired[GetInputKindWorkspaceFileOptionsPages]
+    '\n    Paging for each collection in a material read. A candidates page needs no include; a page for any other collection applies only when you also request its matching include.\n    '
+    select: NotRequired[GetInputKindWorkspaceFileOptionsSelect]
+    '\n    Narrow the text blocks, images, and usage returned. A selector is ignored for collections it does not apply to.\n    '
+
+class GetInputKindWorkspaceFile(TypedDict):
+    kind: Literal["workspace_file"]
+    id: str
+    '\n    The id from search or an earlier result; never guess one. For skill, an exact id the user gave also works. A brand\'s id is its domain, or domain/brand_id. Omit it for singleton kinds, audience, and a property_list report read by reportId. A work_item also needs workItemKind.\n    '
+    window: NotRequired[GetInputKindWorkspaceFileWindow]
+    '\n    For kind session_event: how much of the hit’s Session to read around it.\n    '
+    question: NotRequired[str]
+    '\n    For kind session_event: the question the reader answers from the window. Without it the reader says what the window holds.\n    '
+    cursor: NotRequired[str]
+    '\n    For kind session_event: a reading’s cursor, to read the events it left out.\n    '
+    after: NotRequired[str]
+    '\n    For kind session: pageNextAfter or resumeAfter. For buyer_rfp: sellersNextAfter from the previous read. For a plan_step with include comments: commentsNextAfter.\n    '
+    booking: NotRequired[GetInputKindWorkspaceFileBooking]
+    '\n    For buyer_rfp with include booking: check before save_media_buy. Send budget where none is stated.\n    '
+    planLineId: NotRequired[str]
+    '\n    Mission only. With include ["lineOptions"], returns only this plan line\'s options. Use it to read the options a text read left out.\n    '
+    sellersAsked: NotRequired[bool]
+    '\n    For buyer_rfp: true lists only the sellers that were asked, false only the sellers left out of the RFP. Omit it to read every seller. Page with the same value: a cursor is refused under another.\n    '
+    through: NotRequired[str]
+    '\n    For kind session, with after: the snapshotThrough from the previous read, so new events do not shift the pages.\n    '
+    limit: NotRequired[int]
+    '\n    For kind session: events per page, default 50. For buyer_rfp: sellers per page, default 25.\n    '
+    threadStates: NotRequired[list[Literal["needs_you", "evaluating", "new", "drafted", "fixed", "no_action_needed"]]]
+    '\n    For a Mission conversation: keep only thread starts in these states.\n    '
+    threadGroups: NotRequired[list[Literal["needs_you", "working", "done"]]]
+    '\n    For a Mission conversation: keep only thread starts in these groups (a thread shows its group).\n    '
+    openThreads: NotRequired[Literal[True]]
+    '\n    For a Mission conversation: keep only open threads.\n    '
+    eventKinds: NotRequired[list[Literal["message", "request", "response", "action", "delivery", "note", "approval_decision", "evidence_capture", "amendment", "system", "turn_summary"]]]
+    '\n    For kind session: keep only events of these kinds. A `turn_summary` is what Prime did in one turn.\n    '
+    runsOf: NotRequired[str]
+    '\n    For kind session: the id of a thread-starting event. Returns that thread\'s runs, 50 a page, instead of events; page with after.\n    '
+    allRuns: NotRequired[bool]
+    '\n    For kind session: true returns every run across the Session\'s threads, 50 a page, instead of events; page with after. Not with runsOf.\n    '
+    runId: NotRequired[str]
+    '\n    For kind session: a run id from a runs read. Returns that run\'s steps, oldest first, 25 a page, instead of events; page with after.\n    '
+    buyerAccountId: NotRequired[int]
+    '\n    For kind media_buy in a seller account: the campaign management account id, needed when the media-buy id alone is ambiguous across buyers.\n    '
+    memberAccountId: NotRequired[int]
+    '\n    Required for kind member: the account the member belongs to, this account or a direct child.\n    '
+    accountId: NotRequired[int]
+    '\n    The Apostra accountId this call runs in, from get_status. On a member read without memberAccountId: deprecated, read as memberAccountId.\n    '
+    advertiserId: NotRequired[str]
+    '\n    The owning advertiser id. Required for event_source, catalog, creative_format, audience, collection_list, and property_list (except a report read). creative and creative_collection take this or a campaign sourceId, not both. Buyer wholesale_product: the one searched with. For seller, the advertiser to price include products for and read partnerStatus for, instead of the account.\n    '
+    destination: NotRequired[GetInputKindWorkspaceFileDestination]
+    '\n    creative_asset: where it would run. Each row then carries permission.\n    '
+    reportId: NotRequired[str]
+    '\n    For kind property_list with include report: the report id returned by a save_property_list check. No list id is needed.\n    '
+    identifierOffset: NotRequired[int]
+    '\n    For kind property_list: where to start the next page of identifiers, from the previous read.\n    '
+    identifierCategory: NotRequired[Literal["all", "unresolved", "registered"]]
+    '\n    For kind property_list: which identifiers to page through: all (the default), unresolved, or registered.\n    '
+    productQueryId: NotRequired[str]
+    '\n    For kind seller with include products and advertiserId: the productQueryId from the previous read, to poll products that were still loading.\n    '
+    productRevision: NotRequired[int]
+    '\n    For kind seller, with productQueryId: the productRevision from the previous read, so only changes since then come back.\n    '
+    validationRunId: NotRequired[str]
+    '\n    For kind agent with include diagnostics: one validation run id taken from validationRuns.\n    '
+    variantId: NotRequired[str]
+    '\n    creative_session preview: a variants[].build_variant_id; omit for the saved draft.\n    '
+    placement: NotRequired[Literal["facebook_feed", "instagram_feed", "facebook_stories", "instagram_stories", "facebook_reels", "instagram_reels"]]
+    '\n    Meta preview placement; the default is facebook_feed. A Creative is offered only the placements its format declares.\n    '
+    pageId: NotRequired[str]
+    '\n    creative platform_preview: the Meta Page to preview as, as on save_media_buy. For an account with several Pages and a Creative that keeps none.\n    '
+    workItemKind: NotRequired[Literal["creative_review", "media_buy_approval", "modular_source", "contract_conflict", "gam_cleanup", "rfp_response", "plan_step"]]
+    '\n    Required for kind work_item: which queue holds it. plan_step is a campaign management account\'s plan step. modular_source also needs sourceId; the other queues take no sourceId.\n    '
+    include: NotRequired[list[Literal["diagnostics", "adServerConnection", "adServerStatus", "syncHistory", "sandboxAccount", "modularReadiness", "poweredByAgent", "testRuns", "feedTemplate", "connectionContract", "capabilities", "creativeFormats", "publisherProperties", "mappingWorkspace", "mediaBuys", "proposals", "creatives", "recentActivity", "deliverySummary", "sourceIdentity", "tracking", "propertyLists", "sellerScorecard", "pulse", "progress", "testability", "creativeCoverage", "versions", "discounts", "rate_card", "price_paid", "effectiveOverlaySupport", "approvalRouting", "listing", "identity", "chatgpt", "files", "messaging", "readiness", "operating", "entitlements", "teaching", "analytics", "snapshots", "demoEvaluation", "prebid", "commitmentRecord", "scores", "discoveryCard", "booking", "decisionRecord", "briefArtifact", "brief", "products", "evaluation", "certification", "validationRuns", "webhookDeliveries", "liveStatus", "reporting_status", "pendingChange", "operations", "accounts", "brandProfile", "publicDraft", "presence", "surfaceResults", "library", "authority", "profile", "chatAgent", "paidResults", "setup", "inventory", "preview", "platform_preview", "attachTargets", "brandCheck", "creativeFit", "items", "history", "report", "mediaBilling", "usageDetail", "pricing", "contracts", "paymentMethods", "invoiceHistory", "payouts", "payable", "reads", "reasoning", "answer", "revisions", "canvas", "canvas_source", "canvas_versions", "lineOptions", "lifecycle", "capacity", "roster", "comments", "source_access", "rendition_blocks", "visual_assets", "extraction_diagnostics", "composition_receipts", "repeats", "usage", "rate_card_preview", "avails_sheet_preview", "product_sheet_preview", "wholesale_pricing_preview", "seller_account_feed_preview"]]]
+    '\n    inventory_source: diagnostics,adServerConnection,adServerStatus,syncHistory,sandboxAccount,modularReadiness,feedTemplate. seller: listing, identity, commitmentRecord, scores, products, snapshots. playbook: versions, discounts. business_rules: versions, approvalRouting. agent: certification, validationRuns, diagnostics. campaign: mediaBuys, creatives, tracking, propertyLists. media_buy: products,creatives,deliverySummary,liveStatus,reporting_status,tracking. proposal: brief, products, versions, mediaBuys. advertiser: tracking, accounts, setup, canvas*. connection: inventory. catalog: items, history. material: source_access, repeats, options.pages keys but candidates. property_list: report\n    '
+    items: NotRequired[GetInputKindWorkspaceFileItems]
+    '\n    For kind catalog with include items: which items to return and the cursor for the next page.\n    '
+    options: NotRequired[GetInputKindWorkspaceFileOptions]
+    '\n    For kind material: which revision to read, paging for each collection, and selectors that narrow them.\n    '
+    version: NotRequired[int]
+    '\n    For kind playbook: read this past version with its content, for example to save it again as current. For business_rules, with businessRulesPolicy.\n    '
+    revision: NotRequired[int]
+    '\n    For kind workspace_file: the revision to read, not the current one.\n    '
+    businessRulesPolicy: NotRequired[Literal["brief_acceptance", "creative_policy"]]
+    '\n    For kind business_rules with version: the policy that numbers it.\n    '
+    subscriptionsOffset: NotRequired[int]
+    '\n    For kind notification_config: where to start the next page of notification and agent event subscriptions, which come newest first.\n    '
+    connectionAccountsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of provider accounts found on the connection.\n    '
+    connectionMappingsOffset: NotRequired[int]
+    '\n    For kind connection: where to start the next page of advertiser-to-account mappings.\n    '
+    connectionAccountId: NotRequired[str]
+    '\n    Required for kind connection with include inventory: the accounts[].id whose event sources and audiences to list.\n    '
+    connectionInventoryOffset: NotRequired[int]
+    '\n    For kind connection with include inventory: where to start the next page, 50 per page.\n    '
+    connectionInventoryObjectType: NotRequired[Literal["audience", "event_source"]]
+    '\n    For kind connection with include inventory: limit the page to seller audiences or event sources.\n    '
+    connectionTarget: NotRequired[GetInputKindWorkspaceFileConnectionTarget]
+    '\n    For kind connection: the seller or creative engine you expect this connection to reach. The read fails if it reaches another one.\n    '
+    feedbackOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of feedback, 20 per page.\n    '
+    representationOffset: NotRequired[int]
+    '\n    For kind rfp_turn: where to start the next page of representations, 50 per page. Not with representationCursor.\n    '
+    representationCursor: NotRequired[str]
+    '\n    For kind rfp_turn: the representations cursor from the previous read, which keeps pages stable. Not with representationOffset.\n    '
+    audienceOffset: NotRequired[int]
+    '\n    For kind audience: where to start the next page of audiences, 50 per page; default 0.\n    '
+    proposalProductsCursor: NotRequired[str]
+    '\n    For kind proposal with include products: the cursor from the previous products page of the same proposal.\n    '
+    canvasSourceCursor: NotRequired[str]
+    '\n    For include canvas_source: the nextCursor from the previous page of the same canvas.\n    '
 
 class GetResultGetMaterialResultObjectListingProviderWebsiteAndRssAndYoutubeChannelListenLinksItem(TypedDict):
     platform: Literal["apple_podcasts", "spotify", "youtube", "web"]
@@ -3839,3 +7022,842 @@ GetSuccessObjectPlanSuggestedPlanIuPriceMinor: TypeAlias = int
 GetSuccessObjectPlanSuggestedPlanPlanId: TypeAlias = str
 
 GetSuccessObjectPlanSuggestedPlanPlanName: TypeAlias = str
+
+class GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue(TypedDict):
+    planId: GetSuccessObjectPlanSuggestedPlanPlanId
+    planName: GetSuccessObjectPlanSuggestedPlanPlanName
+    currency: GetSuccessObjectPlanSuggestedPlanCurrency
+    commitmentMinor: GetSuccessObjectPlanSuggestedPlanCommitmentMinor
+    includedIus: GetSuccessObjectPlanSuggestedPlanIncludedIus
+    iuPriceMinor: GetSuccessObjectPlanSuggestedPlanIuPriceMinor
+    entitlements: GetSuccessObjectPlanSuggestedPlanEntitlements
+    scopeIncluded: list[str]
+    '\n    What the plan covers, as short statements.\n    '
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue
+
+GetSuccessObjectPlanUpcomingAcceptedAt: TypeAlias = str
+
+GetSuccessObjectPlanUpcomingAtRenewalOn: TypeAlias = str
+
+class GetSuccessObjectPlanUpcomingAtRenewalValue(TypedDict):
+    on: GetSuccessObjectPlanUpcomingAtRenewalOn
+    '\n    When the current term ends and the renewal takes effect.\n    '
+    becomes: Literal["STANDARD", "SAME_PLAN", "ENDS"]
+    '\n    `STANDARD` when the renewal onto Standard is recorded, `SAME_PLAN` when the term renews on this same retired plan, `ENDS` when the plan ends at term end.\n    '
+
+GetSuccessObjectPlanUpcomingCommitmentMinor: TypeAlias = int
+
+GetSuccessObjectPlanUpcomingCurrency: TypeAlias = str
+
+class GetSuccessObjectPlanUpcomingEntitlementsCapacitiesItem(TypedDict):
+    target: Literal["COMPATIBILITY_WORKSPACE"]
+    unit: Literal["COUNT"]
+    limitCount: int
+
+class GetSuccessObjectPlanUpcomingEntitlementsValue(TypedDict):
+    bundleName: str
+    features: list[str]
+    '\n    Feature keys the plan grants.\n    '
+    accountLimit: int | None
+    '\n    How many accounts the organization may hold, or null.\n    '
+    capacities: list[GetSuccessObjectPlanUpcomingEntitlementsCapacitiesItem]
+    '\n    The bounded capacities the plan grants, each a target, a unit and a limit. Empty when the plan grants none.\n    '
+
+GetSuccessObjectPlanUpcomingEntitlements: TypeAlias = "GetSuccessObjectPlanUpcomingEntitlementsValue | None"
+
+GetSuccessObjectPlanUpcomingGovernedByEffectiveRateCardAdjustmentSource: TypeAlias = Literal["default", "discount", "direct", "promo", "referral"]
+
+class GetSuccessObjectPlanUpcomingGovernedByEffectiveRateCardValue(TypedDict):
+    version: str
+    visibility: Literal["PUBLIC", "PRIVATE"]
+    displayName: str
+    adjustmentSource: GetSuccessObjectPlanUpcomingGovernedByEffectiveRateCardAdjustmentSource
+    '\n    `default` for the published rates, `discount` for a corporate discount, `direct` for rates agreed directly, `promo` for a promotion code and `referral` for a referral code.\n    '
+    priceAdjustment: Literal["PERCENT", "PACKAGE"] | None
+    '\n    How the rate card adjusts prices: `PERCENT` by a discount in basis points, `PACKAGE` by package pricing. Null when it does not adjust the price.\n    '
+
+class GetSuccessObjectPlanUpcomingGovernedByProposalCustomizationPostureCUSTOMIZED(TypedDict):
+    posture: Literal["CUSTOMIZED"]
+    reason: str
+
+class GetSuccessObjectPlanUpcomingGovernedByProposalCustomizationPostureEXACT(TypedDict):
+    posture: Literal["EXACT"]
+
+class GetSuccessObjectPlanUpcomingGovernedByProposalRenewalKindAUTOMATIC(TypedDict):
+    kind: Literal["AUTOMATIC"]
+    renewalTermMonths: int
+    nonRenewalNoticeDays: int
+
+class GetSuccessObjectPlanUpcomingGovernedByProposalRenewalKindNOAUTOMATICRENEWAL(TypedDict):
+    kind: Literal["NO_AUTOMATIC_RENEWAL"]
+
+class GetSuccessObjectPlanUpcomingGovernedByProposalValue(TypedDict):
+    documentTitle: str
+    executiveSummary: str
+    '\n    The summary at the head of the proposal.\n    '
+    scopeIncluded: list[str]
+    scopeExclusions: list[str]
+    initialTermMonths: int
+    initialTermEndDate: str | None
+    '\n    The exact UTC date the initial term ends, when the proposal fixes one; null when the term is `initialTermMonths` long.\n    '
+    renewal: GetSuccessObjectPlanUpcomingGovernedByProposalRenewalKindNOAUTOMATICRENEWAL | GetSuccessObjectPlanUpcomingGovernedByProposalRenewalKindAUTOMATIC
+    '\n    What happens when the initial term ends: it renews on its own for the renewal term, or it does not renew.\n    '
+    customization: GetSuccessObjectPlanUpcomingGovernedByProposalCustomizationPostureEXACT | GetSuccessObjectPlanUpcomingGovernedByProposalCustomizationPostureCUSTOMIZED | None
+    '\n    Whether the proposal is the plan of the rate card as it is (`EXACT`) or changed from it (`CUSTOMIZED`, with the reason). Null for a proposal issued before this was recorded.\n    '
+    defaultPaymentOptionKey: str | None
+
+class GetSuccessObjectPlanUpcomingGovernedBy(TypedDict):
+    agreementKind: Literal["STANDARD_TOS", "CUSTOM_CONTRACT", "AAA"]
+    effectiveRateCard: GetSuccessObjectPlanUpcomingGovernedByEffectiveRateCardValue | None
+    proposal: GetSuccessObjectPlanUpcomingGovernedByProposalValue | None
+    '\n    The private proposal that governs the offer or the plan. Null for a public one, and for a read redacted for a service token.\n    '
+    termsUrl: str | None
+    '\n    The Terms of Service that govern it, for the standard Terms. Null for a custom contract.\n    '
+
+GetSuccessObjectPlanUpcomingIncludedIus: TypeAlias = int
+
+GetSuccessObjectPlanUpcomingIuPriceMinor: TypeAlias = int
+
+GetSuccessObjectPlanUpcomingLifecycle: TypeAlias = Literal["PENDING_FUNDING", "SCHEDULED", "ACTIVE", "BILLING_HOLD", "SUSPENDED", "EXPIRED", "SUPERSEDED", "PAID"]
+
+GetSuccessObjectPlanUpcomingPaymentOptionCurrency: TypeAlias = str
+
+class GetSuccessObjectPlanUpcomingPaymentOption(TypedDict):
+    optionKey: str
+    kind: Literal["MONTHLY", "TERM_PREPAY"]
+    displayName: str
+    currency: GetSuccessObjectPlanUpcomingPaymentOptionCurrency
+    amountMinor: int
+    '\n    The monthly amount for `MONTHLY`; the whole prepaid amount for `TERM_PREPAY`. Minor units of `currency`.\n    '
+    termMonths: int
+    paymentTermsDays: int
+    collectionMethods: list[Literal["ACH", "CARD", "INVOICE"]]
+
+GetSuccessObjectPlanUpcomingPlanId: TypeAlias = str
+
+GetSuccessObjectPlanUpcomingPlanName: TypeAlias = str
+
+class GetSuccessObjectPlanUpcomingSupportPackageValue(TypedDict):
+    kind: Literal["UNLIMITED_NAMED_SUPPORT", "NAMED_SUPPORT_PACKAGE"]
+    displayName: str
+    includedHoursPerMonth: float | None
+    '\n    The hours of support included each month, or null for unlimited named support.\n    '
+    additionalHourIus: float | None
+    '\n    The IU price of a further hour, for a package accepted before support became part of the plan. Null otherwise.\n    '
+
+GetSuccessObjectPlanUpcomingTermEnd: TypeAlias = str
+
+GetSuccessObjectPlanUpcomingTermStart: TypeAlias = str
+
+class GetSuccessObjectPlanUpcoming(TypedDict):
+    planId: GetSuccessObjectPlanUpcomingPlanId
+    planName: GetSuccessObjectPlanUpcomingPlanName
+    currency: GetSuccessObjectPlanUpcomingCurrency
+    commitmentMinor: GetSuccessObjectPlanUpcomingCommitmentMinor
+    includedIus: GetSuccessObjectPlanUpcomingIncludedIus
+    iuPriceMinor: GetSuccessObjectPlanUpcomingIuPriceMinor
+    entitlements: GetSuccessObjectPlanUpcomingEntitlements
+    listCommitmentMinor: int
+    '\n    The monthly commitment before any discount, minor units of `currency`.\n    '
+    listIuPriceMinor: int
+    '\n    The price of one IU beyond the included IUs before any discount, minor units.\n    '
+    discountBasisPoints: int
+    '\n    The discount already applied to this plan’s net prices, in basis points. 0 when none.\n    '
+    governedBy: GetSuccessObjectPlanUpcomingGovernedBy
+    supportPackage: GetSuccessObjectPlanUpcomingSupportPackageValue | None
+    '\n    The named support the plan includes, or null.\n    '
+    lifecycle: GetSuccessObjectPlanUpcomingLifecycle | None
+    '\n    `PENDING_FUNDING` until payment authority exists, `SCHEDULED` before the term starts, `ACTIVE` in force, `BILLING_HOLD` while a payment hold stands on the account (it limits no spend today), `SUSPENDED` while the contract is not in force, `EXPIRED` once the term ended, `SUPERSEDED` once a successor was accepted, and `PAID` for a paid plan that has no contract package. Null when none applies.\n    '
+    scopeIncluded: list[str]
+    '\n    What the plan covers, as short statements, when the rate card revision it was accepted on still lists them. Empty otherwise.\n    '
+    offerVersion: str
+    termStart: GetSuccessObjectPlanUpcomingTermStart
+    termEnd: GetSuccessObjectPlanUpcomingTermEnd
+    acceptedAt: GetSuccessObjectPlanUpcomingAcceptedAt
+    paymentOption: GetSuccessObjectPlanUpcomingPaymentOption | None
+    '\n    The payment option chosen at acceptance, or null for a plan accepted without one. Null too when the read is redacted for a service token.\n    '
+    custom: bool
+    '\n    True for a private contract rather than a public catalog plan.\n    '
+    retired: bool
+    '\n    True when the plan is one the one-plan model retired. The organization keeps it until it moves to Standard, and nothing offers it as a new choice.\n    '
+    canMoveToStandard: bool
+    '\n    True when the plan is retired and its billed terms match Standard\'s: no commitment, no included IUs, no private contract. Offer the move to Standard now only then; otherwise show the renewal line alone. Always false for a plan that is not retired and for `plan.upcoming`.\n    '
+    atRenewal: GetSuccessObjectPlanUpcomingAtRenewalValue | None
+    '\n    What happens to a retired plan when its term ends, decided by the server from the renewal facts, or null for a plan that is not retired or when the renewal cannot be told yet.\n    '
+
+class GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan(TypedDict):
+    current: GetSuccessObjectPlanCurrent | None
+    '\n    The plan in force.\n    '
+    upcoming: GetSuccessObjectPlanUpcoming | None
+    '\n    An accepted plan waiting for the current term to end, or null.\n    '
+    offer: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanOfferValue | None
+    '\n    The offer the organization may accept, or null when none applies.\n    '
+    renewal: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanRenewalValue | None
+    charges: Literal["card_monthly_usage"] | None
+    '\n    How the plan in force charges the organization, or null when the plan has no published description of it. `card_monthly_usage`: the Standard plan, which charges the card on file once a month for the IUs used. Show it as the plan’s charges and show nothing when it is null.\n    '
+    helpAvailable: bool
+    '\n    Whether a plan help request can be filed now.\n    '
+    showsChoices: bool
+    '\n    Whether the plan choices are on display, with no accepted successor and no ended plan awaiting renewal review: the organization is being asked to choose (`nextAction` says so), or it is on a plan and the offer holds a plan with another code it can switch to. Show the choices only when this is true.\n    '
+    setupGrant: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSetupGrantValue | None
+    '\n    The Storefront setup credit the organization holds, or null. Always null for an organization with no Storefront.\n    '
+    passThroughAvailable: bool
+    '\n    Whether the organization may continue on Listing with a third-party sales agent and no plan. Continuing is an offer response that declines the offer.\n    '
+    eligible: bool
+    '\n    Whether the organization may choose a plan now, for at least one of `eligibleWorkloads`.\n    '
+    eligibleWorkloads: list[Literal["BUYER", "STOREFRONT", "PARTNER", "DEVELOPER"]]
+    '\n    The workloads the organization may choose a plan for. Empty when `eligible` is false.\n    '
+    suggestedPlan: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanSuggestedPlanValue | None
+    '\n    The plan the chooser suggests to an organization with no plan in force, or null. It is only a suggestion: the organization is not on it and nothing is billed under it until it accepts a plan.\n    '
+    calibratingActivities: list[GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlanCalibratingActivitiesItem]
+    '\n    The activities whose IU price is still being set or measured, so no price is published for them yet. Empty when every activity is priced.\n    '
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetResultKindBillingWithObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanRenewalAndObjectPlanUpcomingAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlObjectPlan: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+
+GetSuccessObjectStandingHoldsItemCreatedAt: TypeAlias = str
+
+class GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem(TypedDict):
+    reason: str
+    createdAt: GetSuccessObjectStandingHoldsItemCreatedAt
+
+class GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding(TypedDict):
+    posture: Literal["PREPAY", "CREDIT"]
+    '\n    `PREPAY` when the organization must fund a balance to spend; `CREDIT` when it pays on terms.\n    '
+    mediaSpend: Literal["PREPAY", "CREDIT"] | None
+    '\n    How the organization pays for the media it buys: `posture` when the organization buys media, and null when it does not (a seller that only sells has no media spend). Show it as Media spend, and show nothing when it is null.\n    '
+    paysByInvoice: bool
+    '\n    True when the organization pays fees by invoice, not card; it is not asked to add a card.\n    '
+    holds: list[GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem]
+
+class GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject(TypedDict):
+    organization: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectOrganization
+    terms: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectTerms
+    paymentAuthority: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPaymentAuthority
+    paymentTerms: GetSuccessObjectPaymentTerms
+    '\n    The payment terms sellers are asked for on this organization’s behalf: the choice `save_billing` recorded, or net_60 when none has been chosen.\n    '
+    paymentTermsChosen: bool
+    '\n    `false` when no payment terms have been chosen and the `net_60` default applies.\n    '
+    payer: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPayer
+    '\n    The payer details printed on invoices (name, invoice emails, address, tax ID). Change them with `save_billing` `payer`; a direct administrator saves them on the call.\n    '
+    pendingApprovals: list[GetSuccessBillingPendingApproval]
+    '\n    The caller’s own payment terms, renewal, card setup, card removal, pay now, pay by invoice and payout details requests that are waiting for an administrator to approve them on our site, newest first. A payout details entry carries no bank data. Empty when there are none. Never another person’s.\n    '
+    standing: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+    balance: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectBalance
+    usage: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectUsage
+    primeSpendingCap: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPrimeSpendingCap
+    '\n    Most IUs the Prime may cause to be charged per billing cycle (`monthlyIus`; `isDefault` when unset), and `usedIus` this cycle. Change with save_billing primeSpendingCap.\n    '
+    payout: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPayout
+    permissions: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPermissions
+    plan: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectPlan
+    invoices: list[GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectInvoicesItem]
+    '\n    The most recent invoices, newest first, at most 10.\n    '
+    invoicesTruncated: bool
+    '\n    True when the organization has older invoices than listed.\n    '
+    nextAction: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectNextAction
+    setupProgress: GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectSetupProgressValue | None
+    '\n    Where the organization is in the four setup steps while `nextAction` is a setup action, decided on the server from the same facts as `nextAction`. Null when it is not mid-setup.\n    '
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStanding
+
+GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanUpcomingAndObjectStandingAndObjectStandingHoldsAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObjectStandingHoldsItem
+
+GetResultKindBillingWithObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPlanAndObjectPlanCurrentAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanRenewalAndObjectPlanUpcomingAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetResultKindBillingWithObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionTypeAndObjectOrganizationCustomerIdAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlObject: TypeAlias = GetResultKindBillingWithObjectBalanceAndObjectBalanceAvailableMinorAndObjectBalanceCurrencyAndObjectBalanceFundedMinorAndObjectBalanceOwedMinorAndObjectBalanceShowsAvailableAndObjectInvoicesAndObjectInvoicesTruncatedAndObjectNextActionAndObjectNextActionCanCompleteInChatAndObjectNextActionDocsUrlAndObjectNextActionMessageAndObjectNextActionSeverityAndObjectNextActionTypeAndObjectOrganizationCurrencyAndObjectOrganizationCustomerIdAndObjectOrganizationDisplayNameAndObjectOrganizationRolesAndObjectPayerAndObjectPayerAddressAndObjectPayerAddress2AndObjectPayerCcEmailsAndObjectPayerCityAndObjectPayerCompleteAndObjectPayerContactNameAndObjectPayerCountryAlpha2AndObjectPayerEmailAndObjectPayerMissingAndObjectPayerPhoneAndObjectPayerPostalCodeAndObjectPayerRedactedFieldsAndObjectPayerRegionAndObjectPayerTaxIdAndObjectPayerVisibilityAndObjectPaymentAuthorityAndObjectPaymentAuthorityExpiresAtAndObjectPaymentAuthoritySecureHandoffAndObjectPaymentAuthoritySecureHandoffAvailableAndObjectPaymentAuthoritySecureHandoffReasonAndObjectPaymentAuthorityStatusAndObjectPaymentAuthoritySubmissionAndObjectPaymentAuthorityVerifiedAndObjectPaymentTermsAndObjectPaymentTermsChosenAndObjectPayoutAndObjectPayoutOnboardingStatusAndObjectPayoutSetupRequiredAndObjectPendingApprovalsAndObjectPermissionsAndObjectPermissionsCanEditBillingInfoAndObjectPermissionsCanSetPayoutAndObjectPlanAndObjectPlanCalibratingActivitiesAndObjectPlanChargesAndObjectPlanCurrentAndObjectPlanEligibleAndObjectPlanEligibleWorkloadsAndObjectPlanHelpAvailableAndObjectPlanOfferAndObjectPlanPassThroughAvailableAndObjectPlanRenewalAndObjectPlanSetupGrantAndObjectPlanShowsChoicesAndObjectPlanSuggestedPlanAndObjectPlanUpcomingAndObjectPrimeSpendingCapAndObjectPrimeSpendingCapCycleEndAndObjectPrimeSpendingCapCycleStartAndObjectPrimeSpendingCapIsDefaultAndObjectPrimeSpendingCapMonthlyIusAndObjectPrimeSpendingCapUsedIusAndObjectSetupProgressAndObjectStandingAndObjectStandingHoldsAndObjectStandingMediaSpendAndObjectStandingPaysByInvoiceAndObjectStandingPostureAndObjectTermsAndObjectTermsAcceptanceRequiredAndObjectTermsAcceptedAtAndObjectTermsAcceptedVersionAndObjectTermsCanAcceptAndObjectTermsCurrentVersionAcceptedAndObjectTermsGovernedByExistingContractAndObjectTermsRequiredVersionAndObjectTermsUrlAndObjectUsageAndObjectUsageActivityIusAndObjectUsageUsedIusObject
+
+GetSuccessOperationDetailsItemDestinationSellerAccountId: TypeAlias = int
+
+class GetSuccessOperationDetailsItemDestinationSellerName(TypedDict):
+    untrusted: Literal[True]
+    source: Literal["seller"]
+    text: str
+
+GetSuccessOperationDetailsItemDestinationSellerRouteId: TypeAlias = str
+
+GetSuccessOperationDetailsItemDestinationUnassigned: TypeAlias = Literal[True]
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination(TypedDict):
+    sellerRouteId: NotRequired[GetSuccessOperationDetailsItemDestinationSellerRouteId]
+    unassigned: NotRequired[GetSuccessOperationDetailsItemDestinationUnassigned]
+    sellerAccountId: NotRequired[GetSuccessOperationDetailsItemDestinationSellerAccountId]
+    sellerName: NotRequired[GetSuccessOperationDetailsItemDestinationSellerName]
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem(TypedDict):
+    operationId: str
+    kind: str
+    state: Literal["pending", "blocked", "failed", "done", "closed"]
+    since: str
+    attempts: float
+    destination: GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+    nextAction: NotRequired[Literal["retry", "correct", "contactSupport"]]
+    blockedReason: NotRequired[str]
+    failedReason: NotRequired[str]
+    closedReason: NotRequired[str]
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigOperationDetailsItemDestination: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeOperationDetailsItemDestination
+
+class GetSuccessPaymentMethodsCardsItem(TypedDict):
+    id: str
+    '\n    The card’s id, the one a card removal names.\n    '
+    brand: str | None
+    last4: str | None
+    expiresMonth: int | None
+    expiresYear: int | None
+    status: Literal["pending_verification", "verified", "detached"]
+
+class GetSuccessPaymentMethods(TypedDict):
+    cards: list[GetSuccessPaymentMethodsCardsItem]
+    cardCollectionEnabled: bool
+    '\n    Whether the organization can add a card now. True wherever the card rail is set up, whether or not it already holds a card.\n    '
+
+class GetSuccessPayoutsAccountsItemPayeesItem(TypedDict):
+    entityName: str
+    currency: str
+    '\n    ISO 4217.\n    '
+    isPrimary: bool
+    beneficiaryName: str
+    addressLine1: str
+    addressLine2: str | None
+    city: str
+    region: str | None
+    postalCode: str
+    countryCode: str
+    '\n    ISO 3166-1 alpha-2.\n    '
+    accountNumberLast4: str
+    '\n    The last 4 characters of the account number or IBAN. The full value is never returned.\n    '
+    bankIdentifierType: Literal["FEDWIRE_ABA", "CHIPS_ABA", "SWIFT_BIC", "BANK_CODE"]
+    bankIdentifierLast4: str
+    '\n    The last 4 characters of the bank identifier (a routing number, a CHIPS number, a SWIFT-BIC or a local bank code), or an empty string when the identifier has 4 or fewer. The full value is never returned.\n    '
+    completedAt: str
+    createdAt: str
+    updatedAt: str
+
+class GetSuccessPayoutsAccountsItem(TypedDict):
+    accountId: int
+    name: str
+    company: str | None
+    inherited: bool
+    '\n    True when the account has no payout details of its own and is paid through its organization’s.\n    '
+    onboardingStatus: Literal["pending", "complete", "restricted"] | None
+    '\n    Payout onboarding status, or null for an account with no payout record.\n    '
+    payees: NotRequired[list[GetSuccessPayoutsAccountsItemPayeesItem]]
+    '\n    The account’s own payees. Present only when `inherited` is false.\n    '
+
+class GetSuccessPayoutsPayeesItem(TypedDict):
+    entityName: str
+    currency: str
+    '\n    ISO 4217.\n    '
+    isPrimary: bool
+    beneficiaryName: str
+    addressLine1: str
+    addressLine2: str | None
+    city: str
+    region: str | None
+    postalCode: str
+    countryCode: str
+    '\n    ISO 3166-1 alpha-2.\n    '
+    accountNumberLast4: str
+    '\n    The last 4 characters of the account number or IBAN. The full value is never returned.\n    '
+    bankIdentifierType: Literal["FEDWIRE_ABA", "CHIPS_ABA", "SWIFT_BIC", "BANK_CODE"]
+    bankIdentifierLast4: str
+    '\n    The last 4 characters of the bank identifier (a routing number, a CHIPS number, a SWIFT-BIC or a local bank code), or an empty string when the identifier has 4 or fewer. The full value is never returned.\n    '
+    completedAt: str
+    createdAt: str
+    updatedAt: str
+
+class GetSuccessPayoutsPayoutDetailsValue(TypedDict):
+    beneficiaryName: str
+    addressLine1: str
+    addressLine2: str | None
+    city: str
+    region: str | None
+    postalCode: str
+    countryCode: str
+    '\n    ISO 3166-1 alpha-2.\n    '
+    accountNumberLast4: str
+    '\n    The last 4 characters of the account number or IBAN. The full value is never returned.\n    '
+    bankIdentifierType: Literal["FEDWIRE_ABA", "CHIPS_ABA", "SWIFT_BIC", "BANK_CODE"]
+    bankIdentifierLast4: str
+    '\n    The last 4 characters of the bank identifier (a routing number, a CHIPS number, a SWIFT-BIC or a local bank code), or an empty string when the identifier has 4 or fewer. The full value is never returned.\n    '
+    completedAt: str
+
+class GetSuccessPayouts(TypedDict):
+    payees: list[GetSuccessPayoutsPayeesItem]
+    payoutDetails: GetSuccessPayoutsPayoutDetailsValue | None
+    '\n    The default payout details: the primary payee, or the older single payout-details row for an account with no payee. Null when none are on file, and for an account paid through its organization.\n    '
+    inherited: bool
+    '\n    True when the account has no payout details of its own and is paid through its organization’s. The organization’s details are not shown to the account.\n    '
+    accounts: NotRequired[list[GetSuccessPayoutsAccountsItem]]
+    '\n    An organization only: one row for each active Seller account under it.\n    '
+
+class GetSuccessPricingRatesItem(TypedDict):
+    source: Literal["standard", "custom", "inherited"]
+    '\n    Where this rate comes from, as `pricing.source`. An agreement with no seller fee for a billing type shows the Standard row, `standard`.\n    '
+    customerRole: Literal["BUYER", "SELLER"]
+    billingType: Literal["DECISIONED", "ROUTED"]
+    pricingType: Literal["MARGIN", "UNIT"]
+    feeRatePercent: float | None
+    '\n    The fee as a percentage of media, when `pricingType` is `MARGIN`.\n    '
+    unitPrice: float | None
+    '\n    The price per `unit`, in `currency`, when `pricingType` is `UNIT`.\n    '
+    unit: Literal["CPM", "RECORD", "FLAT_RATE"] | None
+    currency: str | None
+
+class GetSuccessPricing(TypedDict):
+    source: Literal["standard", "custom", "inherited"] | None
+    '\n    `standard` for the published rates, `custom` for rates agreed in a contract, `inherited` for the organization’s rates shown on an account. Null when no rate card is in force.\n    '
+    rates: list[GetSuccessPricingRatesItem]
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardDetailedCarouselImagesItemProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardDetailedHeroImageProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedHeroImageProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardDetailedHeroImageProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemDialect: TypeAlias = Literal["adcp", "iab_vast", "iab_daast", "vendor", "unknown"]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemEncoding(TypedDict):
+    kind: Literal["none", "rfc3986", "iab_vast_uri"]
+    depth: float
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemMappingStatus: TypeAlias = Literal["verified_universal", "dialect_defined", "unresolved"]
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemPerformedBy: TypeAlias = Literal["buyer", "creative_agent", "seller", "request_executor", "source_ad_server"]
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetDialect: TypeAlias = Literal["adcp", "iab_vast", "iab_daast", "vendor", "unknown"]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetEncoding(TypedDict):
+    kind: Literal["none", "rfc3986", "iab_vast_uri"]
+    depth: float
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetMappingStatus: TypeAlias = Literal["verified_universal", "dialect_defined", "unresolved"]
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetPerformedBy: TypeAlias = Literal["buyer", "creative_agent", "seller", "request_executor", "source_ad_server"]
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetUniversalSemantic: TypeAlias = Literal["MEDIA_BUY_ID", "PACKAGE_ID", "CREATIVE_ID", "CACHEBUSTER", "TIMESTAMP", "CLICK_URL", "GDPR", "GDPR_CONSENT", "ADDTL_CONSENT", "US_PRIVACY", "GPP_STRING", "GPP_SID", "IP_ADDRESS", "LIMIT_AD_TRACKING", "DEVICE_TYPE", "OS", "OS_VERSION", "DEVICE_MAKE", "DEVICE_MODEL", "USER_AGENT", "APP_BUNDLE", "APP_NAME", "COUNTRY", "REGION", "CITY", "ZIP", "DMA", "LAT", "LONG", "DEVICE_ID", "DEVICE_ID_TYPE", "DOMAIN", "PAGE_URL", "REFERRER", "KEYWORDS", "PLACEMENT_ID", "FOLD_POSITION", "AD_WIDTH", "AD_HEIGHT", "VIDEO_ID", "VIDEO_TITLE", "VIDEO_DURATION", "VIDEO_CATEGORY", "CONTENT_GENRE", "CONTENT_RATING", "PLAYER_WIDTH", "PLAYER_HEIGHT", "POD_POSITION", "POD_SIZE", "AD_BREAK_ID", "STATION_ID", "COLLECTION_NAME", "INSTALLMENT_ID", "AUDIO_DURATION", "TMPX", "IMPRESSION_ID", "AXEM", "CATALOG_ID", "SKU", "GTIN", "OFFERING_ID", "JOB_ID", "HOTEL_ID", "FLIGHT_ID", "VEHICLE_ID", "LISTING_ID", "STORE_ID", "PROGRAM_ID", "DESTINATION_ID", "CREATIVE_VARIANT_ID", "APP_ITEM_ID", "ITEM_NAME", "ITEM_DESCRIPTION", "ITEM_TAGLINE", "ITEM_PRICE", "ITEM_PRICE_CURRENCY"]
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget(TypedDict):
+    token: str
+    dialect: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetDialect
+    dialect_namespace: NotRequired[str]
+    dialect_revision: NotRequired[str]
+    dialect_semantic: str
+    mapping_status: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetMappingStatus
+    universal_semantic: NotRequired[GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetUniversalSemantic]
+    next_operation: Literal["resolve_value"]
+    performed_by: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetPerformedBy
+    encoding: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemTranslationTargetEncoding
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget
+
+GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemUniversalSemantic: TypeAlias = Literal["MEDIA_BUY_ID", "PACKAGE_ID", "CREATIVE_ID", "CACHEBUSTER", "TIMESTAMP", "CLICK_URL", "GDPR", "GDPR_CONSENT", "ADDTL_CONSENT", "US_PRIVACY", "GPP_STRING", "GPP_SID", "IP_ADDRESS", "LIMIT_AD_TRACKING", "DEVICE_TYPE", "OS", "OS_VERSION", "DEVICE_MAKE", "DEVICE_MODEL", "USER_AGENT", "APP_BUNDLE", "APP_NAME", "COUNTRY", "REGION", "CITY", "ZIP", "DMA", "LAT", "LONG", "DEVICE_ID", "DEVICE_ID_TYPE", "DOMAIN", "PAGE_URL", "REFERRER", "KEYWORDS", "PLACEMENT_ID", "FOLD_POSITION", "AD_WIDTH", "AD_HEIGHT", "VIDEO_ID", "VIDEO_TITLE", "VIDEO_DURATION", "VIDEO_CATEGORY", "CONTENT_GENRE", "CONTENT_RATING", "PLAYER_WIDTH", "PLAYER_HEIGHT", "POD_POSITION", "POD_SIZE", "AD_BREAK_ID", "STATION_ID", "COLLECTION_NAME", "INSTALLMENT_ID", "AUDIO_DURATION", "TMPX", "IMPRESSION_ID", "AXEM", "CATALOG_ID", "SKU", "GTIN", "OFFERING_ID", "JOB_ID", "HOTEL_ID", "FLIGHT_ID", "VEHICLE_ID", "LISTING_ID", "STORE_ID", "PROGRAM_ID", "DESTINATION_ID", "CREATIVE_VARIANT_ID", "APP_ITEM_ID", "ITEM_NAME", "ITEM_DESCRIPTION", "ITEM_TAGLINE", "ITEM_PRICE", "ITEM_PRICE_CURRENCY"]
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem(TypedDict):
+    declaration_id: str
+    token: str
+    dialect: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemDialect
+    dialect_namespace: NotRequired[str]
+    dialect_revision: NotRequired[str]
+    dialect_semantic: str
+    mapping_status: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemMappingStatus
+    universal_semantic: NotRequired[GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemUniversalSemantic]
+    operation: Literal["translate_to_native", "resolve_value", "preserve"]
+    performed_by: NotRequired[GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemPerformedBy]
+    translation_target: NotRequired[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemTranslationTarget]
+    location: GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItemLocation
+    encoding: GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetMacroDeclarationsItemEncoding
+    required: bool
+    unavailable_behavior: Literal["preserve", "omit_parameter", "dialect_sentinel", "reject"]
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeProductsItemProductCardDetailedReferenceAssetsItemAssetAssetTypeUrlMacroDeclarationsItem
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardDetailedReferenceAssetsItemAssetProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+class GetSuccessProductsItemProductCardImageProvenanceAiTool(TypedDict):
+    name: str
+    version: NotRequired[str]
+    provider: NotRequired[str]
+
+class GetSuccessProductsItemProductCardImageProvenanceC2pa(TypedDict):
+    manifest_url: str
+
+class GetSuccessProductsItemProductCardImageProvenanceDeclaredBy(TypedDict):
+    agent_url: NotRequired[str]
+    role: Literal["creator", "advertiser", "agency", "platform", "tool"]
+
+class GetSuccessProductsItemProductCardImageProvenanceEmbeddedProvenanceItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardImageProvenanceEmbeddedProvenanceItem(TypedDict):
+    method: Literal["manifest_wrapper", "provenance_markers"]
+    standard: NotRequired[str]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardImageProvenanceEmbeddedProvenanceItemVerifyAgent]
+    embedded_at: NotRequired[str]
+
+class GetSuccessProductsItemProductCardImageProvenanceVerificationItem(TypedDict):
+    verified_by: str
+    verified_time: NotRequired[str]
+    result: Literal["authentic", "ai_generated", "ai_modified", "inconclusive"]
+    confidence: NotRequired[float]
+    details_url: NotRequired[str]
+
+class GetSuccessProductsItemProductCardImageProvenanceWatermarksItemVerifyAgent(TypedDict):
+    agent_url: str
+    feature_id: NotRequired[str]
+
+class GetSuccessProductsItemProductCardImageProvenanceWatermarksItem(TypedDict):
+    media_type: Literal["audio", "image", "video", "text"]
+    provider: str
+    verify_agent: NotRequired[GetSuccessProductsItemProductCardImageProvenanceWatermarksItemVerifyAgent]
+    c2pa_action: NotRequired[Literal["c2pa.watermarked.bound", "c2pa.watermarked.unbound"]]
+    embedded_at: NotRequired[str]
+
+GetSuccessReportingStatusObligationsItemFeedPurpose: TypeAlias = Literal["pacing", "analytics", "billing"]
+
+GetSuccessReportingStatusObligationsItemHealth: TypeAlias = Literal["healthy", "waiting", "delayed", "action_required", "complete"]
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem(TypedDict):
+    reporting_obligation_id: str
+    delivery_config_id: str
+    delivery_config_version: int
+    feed_purpose: GetSuccessReportingStatusObligationsItemFeedPurpose
+    health: GetSuccessReportingStatusObligationsItemHealth
+    issue_ids: list[str]
+
+class GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus(TypedDict):
+    obligations: list[GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem]
+    obligationsOmitted: int
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndProjectAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatus: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatus
+
+GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndPropertyListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigReportingStatusObligationsItem: TypeAlias = GetResultKindAccountAndMemberAndAgentAndBuyerAgentAndMissionAndSkillAndInventorySourceAndMaterialAndWholesaleProductAndAdvertiserAndAdvertiserGrantAndBrandAndBrandSourceAndSignalAndWorkItemAndAskAndConversationAndSessionAndSellerAndSourceOptionsAndListingAndMediaKitAndPlaybookAndBusinessRulesAndCoverageAndDistributionAndConnectionAndCreativeEngineAndCreativeSessionAndCampaignAndCatalogAndEventSourceAndDimensionAndBuyerRfpAndAgentRecordAndSessionEventAndWorkspaceFileAndPrimeFunctionAndIntegrationAndPropertyListAndCollectionListAndCreativeAndCreativeFormatAndCreativeAssetAndCreativeCollectionAndMediaBuyAndProposalAndAudienceAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndDecisionAndApprovalAndAccountRelationshipAndAdvertiserAccessAndNotificationConfigAndOfficeReportingStatusObligationsItem
+
+class GetSuccessRfpTurnRequestBudgetKindThreeDecimal(TypedDict):
+    kind: Literal["three_decimal"]
+    amount: float
+    currency: str
+
+class GetSuccessRfpTurnRequestBudgetKindTwoDecimal(TypedDict):
+    kind: Literal["two_decimal"]
+    amount: float
+    currency: str
+
+class GetSuccessRfpTurnRequestBudgetKindZeroDecimal(TypedDict):
+    kind: Literal["zero_decimal"]
+    amount: int
+    currency: str
+
+GetSuccessRfpTurnRequestBudget: TypeAlias = GetSuccessRfpTurnRequestBudgetKindZeroDecimal | GetSuccessRfpTurnRequestBudgetKindTwoDecimal | GetSuccessRfpTurnRequestBudgetKindThreeDecimal
+
+class GetSuccessRfpTurnRequestConstraints(TypedDict):
+    format_kinds: NotRequired[list[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]]
+    productCount: NotRequired[int]
+    planRoles: NotRequired[list[str]]
+    measurementRequirements: NotRequired[list[Literal["brand_lift", "closed_loop_attribution", "sales_attribution"]]]
+    requiredInputs: NotRequired[list[str]]
+    requiredCreativeInputs: NotRequired[list[str]]
+    locale: NotRequired[str]
+    mustInclude: NotRequired[list[str]]
+
+class GetSuccessRfpTurnRequestDimensions(TypedDict):
+    channels: NotRequired[list[Literal["display", "olv", "social", "search", "ctv", "linear_tv", "radio", "streaming_audio", "podcast", "dooh", "ooh", "print", "cinema", "email", "gaming", "retail_media", "influencer", "affiliate", "product_placement", "sponsored_intelligence"]]]
+    format_kinds: NotRequired[list[Literal["image", "html5", "display_tag", "image_carousel", "video_hosted", "video_vast", "audio_hosted", "audio_vast", "audio_daast", "sponsored_placement", "native_in_feed", "responsive_creative", "agent_placement", "seller_rendered_stateful_display", "coordinated_placements", "custom"]]]
+    productCount: NotRequired[int]
+    planRoles: NotRequired[list[str]]
+    audience: NotRequired[str]
+    creativeInputs: NotRequired[list[str]]
+
+class GetSuccessRfpTurnRequestFlight(TypedDict):
+    start: str
+    end: str
+
+class GetSuccessRfpTurnRequest(TypedDict):
+    brief: str
+    budget: NotRequired[GetSuccessRfpTurnRequestBudgetKindZeroDecimal | GetSuccessRfpTurnRequestBudgetKindTwoDecimal | GetSuccessRfpTurnRequestBudgetKindThreeDecimal]
+    flight: NotRequired[GetSuccessRfpTurnRequestFlight]
+    dimensions: NotRequired[GetSuccessRfpTurnRequestDimensions]
+    constraints: NotRequired[GetSuccessRfpTurnRequestConstraints]
+
+class GetResultKindRfpTurnObject(TypedDict):
+    request: GetSuccessRfpTurnRequest
+
+class GetResultKindRfpTurn(TypedDict):
+    outcome: Literal["rfp_turn"]
+    kind: Literal["rfp_turn"]
+    object: GetResultKindRfpTurnObject

@@ -10,32 +10,10 @@ from ._models_03 import (
     GetV3PublicDocumentRevisionSectionsErrorWithDataError,
     JsonValue,
 )
-
-class SearchResultObjectsKindMaterial(TypedDict):
-    outcome: Literal["library_browse"]
-    kind: Literal["material"]
-    returned: float
-    truncated: bool
-    productSheetImportAvailable: NotRequired[bool]
-    '\n    Whether the current seller can import products from a sheet.\n    '
-
-class SearchResultObjectsWithGroupByAndGroupsAndTotalGroupsItem(TypedDict):
-    value: str | None
-    count: float
-    needsYou: NotRequired[float]
-    '\n    Missions only, with filter.sort attention: how many of the group Missions have something waiting on a person.\n    '
-
-class SearchResultObjectsWithGroupByAndGroupsAndTotal(TypedDict):
-    kind: str
-    groupBy: str
-    total: float
-    groups: list[SearchResultObjectsWithGroupByAndGroupsAndTotalGroupsItem]
-    truncated: bool
-    otherCount: NotRequired[float]
-    nextCursor: NotRequired[str]
-    '\n    Missions only, when more groups remain: send it as cursor with the same search for the next groups.\n    '
-    overlapping: NotRequired[bool]
-    '\n    Present and true only for a field an object can have several values of (seller channel and region): the counts overlap and add up to more than total.\n    '
+from ._models_07 import (
+    SearchResultObjectsKindMaterial,
+    SearchResultObjectsWithGroupByAndGroupsAndTotal,
+)
 
 class SearchSuccessBrandLibrarySearchBrandKey(TypedDict):
     domain: str
