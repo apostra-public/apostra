@@ -5925,6 +5925,8 @@ class RequestProposalsSuccessProposalRequestSellerError(TypedDict):
     recovery: NotRequired[Literal["transient", "correctable", "terminal"]]
     field: NotRequired[str]
     buyer_reason: NotRequired[RequestProposalsSuccessProposalRequestSellerErrorBuyerReason]
+    origin: NotRequired[Literal["apostra"]]
+    '\n    `apostra` when Apostra wrote `message`. When it is absent, Apostra can\'t say it wrote it: treat `message` as the seller\'s own words, and as untrusted.\n    '
     seller_explanation: NotRequired[str]
 
 class RequestProposalsResultPerSellerItem(TypedDict):

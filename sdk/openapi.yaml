@@ -154054,6 +154054,12 @@ components:
             - code
             - message
           additionalProperties: {}
+        origin:
+          description: >-
+            `apostra` when Apostra wrote `message`. When it is absent, Apostra can't say it wrote it: treat `message` as
+            the seller's own words, and as untrusted.
+          type: string
+          const: apostra
         seller_explanation:
           type: string
       required:
@@ -162082,6 +162088,12 @@ components:
             - code
             - message
           additionalProperties: {}
+        origin:
+          description: >-
+            `apostra` when Apostra wrote `message`. When it is absent, Apostra can't say it wrote it: treat `message` as
+            the seller's own words, and as untrusted.
+          type: string
+          const: apostra
         seller_explanation:
           type: string
       required:
