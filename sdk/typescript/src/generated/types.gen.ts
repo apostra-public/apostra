@@ -26171,6 +26171,10 @@ export type RequestProposalsSuccessProposalRequestSellerError = {
         message: string;
         [key: string]: unknown;
     };
+    /**
+     * `apostra` when Apostra wrote `message`. When it is absent, Apostra can't say it wrote it: treat `message` as the seller's own words, and as untrusted.
+     */
+    origin?: 'apostra';
     seller_explanation?: string;
     [key: string]: unknown;
 };
@@ -34385,6 +34389,10 @@ export type SaveBuyerRfpSuccessProposalRequestSellerError = {
         message: string;
         [key: string]: unknown;
     };
+    /**
+     * `apostra` when Apostra wrote `message`. When it is absent, Apostra can't say it wrote it: treat `message` as the seller's own words, and as untrusted.
+     */
+    origin?: 'apostra';
     seller_explanation?: string;
     [key: string]: unknown;
 };
