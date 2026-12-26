@@ -66381,6 +66381,20 @@ paths:
                     - questionId
                     - text
                   additionalProperties: false
+                askAgain:
+                  description: >-
+                    Send this RFP to one seller again, when its sellers[].availableActions lists ask_again. Send with
+                    rfpId only.
+                  type: object
+                  properties:
+                    sellerAccountId:
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 9007199254740991
+                      description: 'The seller to ask again: its Seller Account id, from sellers[].sellerAccountId.'
+                  required:
+                    - sellerAccountId
+                  additionalProperties: false
                 expectedAccountId:
                   description: Apostra accountId you are working in (from get_status). The write fails if the account has changed.
                   anyOf:
@@ -161027,6 +161041,7 @@ components:
         - opened
         - closed
         - answered
+        - asked_again
     save_buyer_rfp_success_BuyerRfp:
       type: object
       properties:
@@ -161595,6 +161610,13 @@ components:
                 description: >-
                   waiting, replied, accepted (bought from), closed, not_sent (never sent the brief), or declined (the
                   seller refused the RFP). Null if left out.
+              retryingUntil:
+                anyOf:
+                  - type: string
+                  - type: 'null'
+                description: >-
+                  When Apostra will stop asking this seller again after it said it was temporarily unavailable. Null
+                  when no retry is running.
               updatedAt:
                 type: string
                 description: When this seller last moved.
@@ -161653,9 +161675,11 @@ components:
                   type: string
                   enum:
                     - revise
+                    - ask_again
                 description: >-
                   What you can do with this seller now. revise: refine_proposals revise will try it; the seller may
-                  still decline.
+                  still decline. ask_again: save_buyer_rfp askAgain will send the RFP to this seller again after Apostra
+                  stopped asking it.
             required:
               - name
               - status
@@ -161665,6 +161689,7 @@ components:
               - outcome
               - question
               - stage
+              - retryingUntil
               - updatedAt
               - closeNotice
               - sessionId
