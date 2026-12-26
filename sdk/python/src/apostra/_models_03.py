@@ -730,7 +730,7 @@ class GetSuccessPayoutsAccountsItem(TypedDict):
     name: str
     company: str | None
     inherited: bool
-    '\n    True when the account has no payout details of its own and shows its organization’s.\n    '
+    '\n    True when the account has no payout details of its own and is paid through its organization’s.\n    '
     onboardingStatus: Literal["pending", "complete", "restricted"] | None
     '\n    Payout onboarding status, or null for an account with no payout record.\n    '
     payees: NotRequired[list[GetSuccessPayoutsAccountsItemPayeesItem]]
@@ -777,9 +777,9 @@ class GetSuccessPayoutsPayoutDetailsValue(TypedDict):
 class GetSuccessPayouts(TypedDict):
     payees: list[GetSuccessPayoutsPayeesItem]
     payoutDetails: GetSuccessPayoutsPayoutDetailsValue | None
-    '\n    The default payout details: the primary payee, or the older single payout-details row for an account with no payee. Null when none are on file.\n    '
+    '\n    The default payout details: the primary payee, or the older single payout-details row for an account with no payee. Null when none are on file, and for an account paid through its organization.\n    '
     inherited: bool
-    '\n    True when the account has no payout details of its own and shows its organization’s.\n    '
+    '\n    True when the account has no payout details of its own and is paid through its organization’s. The organization’s details are not shown to the account.\n    '
     accounts: NotRequired[list[GetSuccessPayoutsAccountsItem]]
     '\n    An organization only: one row for each active Seller account under it.\n    '
 

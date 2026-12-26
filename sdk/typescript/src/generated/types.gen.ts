@@ -18318,7 +18318,7 @@ export type GetSuccessPaymentMethods = {
 export type GetSuccessPayouts = {
     payees: Array<GetSuccessPayoutsPayeesItem>;
     /**
-     * The default payout details: the primary payee, or the older single payout-details row for an account with no payee. Null when none are on file.
+     * The default payout details: the primary payee, or the older single payout-details row for an account with no payee. Null when none are on file, and for an account paid through its organization.
      */
     payoutDetails: {
         beneficiaryName: string;
@@ -18343,7 +18343,7 @@ export type GetSuccessPayouts = {
         completedAt: string;
     } | null;
     /**
-     * True when the account has no payout details of its own and shows its organization’s.
+     * True when the account has no payout details of its own and is paid through its organization’s. The organization’s details are not shown to the account.
      */
     inherited: boolean;
     /**
@@ -18354,7 +18354,7 @@ export type GetSuccessPayouts = {
         name: string;
         company: string | null;
         /**
-         * True when the account has no payout details of its own and shows its organization’s.
+         * True when the account has no payout details of its own and is paid through its organization’s.
          */
         inherited: boolean;
         /**
