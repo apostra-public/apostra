@@ -48111,8 +48111,10 @@ paths:
                                     - organization
                                 tabs:
                                   description: >-
-                                    People only: the tabs this person may open inside it, in tab order (members, domain,
-                                    single-sign-on).
+                                    The tabs this person may open inside it, in tab order. people: members, domain,
+                                    single-sign-on. integrations: ad-platforms (ad platforms and measurement),
+                                    file-sources, tool-servers. communications: messaging-apps, alerts. accounts:
+                                    operating-mode, data-co-op, archive.
                                   type: array
                                   items:
                                     type: string
