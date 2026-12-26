@@ -2048,7 +2048,7 @@ class GetStatusResultSettingsSectionsItem(TypedDict):
     id: Literal["people", "billing", "integrations", "communications", "api-keys", "distribution", "accounts", "support-channel", "creative-engines"]
     scope: Literal["account", "organization"]
     tabs: NotRequired[list[str]]
-    '\n    People only: the tabs this person may open inside it, in tab order (members, domain, single-sign-on).\n    '
+    '\n    The tabs this person may open inside it, in tab order. people: members, domain, single-sign-on. integrations: ad-platforms (ad platforms and measurement), file-sources, tool-servers. communications: messaging-apps, alerts. accounts: operating-mode, data-co-op, archive.\n    '
 
 class GetStatusResultSettings(TypedDict):
     sections: list[GetStatusResultSettingsSectionsItem]
