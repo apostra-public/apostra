@@ -93636,7 +93636,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -95873,7 +95875,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -98989,7 +98993,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -101215,7 +101221,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -103440,7 +103448,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -105663,7 +105673,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -107895,7 +107907,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -111925,7 +111939,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -115914,7 +115930,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -119039,7 +119057,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -121275,7 +121295,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -123508,7 +123530,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -125741,7 +125765,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array
@@ -127975,7 +128001,9 @@ paths:
                             minLength: 1
                             maxLength: 64
                         collectionIds:
-                          description: 'creative and creative_asset: items in these advertiser collections.'
+                          description: >-
+                            creative and creative_asset: items in these advertiser collections, or in any collection
+                            inside them.
                           minItems: 1
                           maxItems: 50
                           type: array

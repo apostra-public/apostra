@@ -61920,7 +61920,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -62660,7 +62660,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -63485,7 +63485,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -64221,7 +64221,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -64954,7 +64954,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -65690,7 +65690,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -66426,7 +66426,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -67326,7 +67326,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -68240,7 +68240,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -69069,7 +69069,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -69808,7 +69808,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -70548,7 +70548,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -71288,7 +71288,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
@@ -72028,7 +72028,7 @@ export type SearchData = {
              */
             tags?: Array<string>;
             /**
-             * creative and creative_asset: items in these advertiser collections.
+             * creative and creative_asset: items in these advertiser collections, or in any collection inside them.
              */
             collectionIds?: Array<string>;
             /**
