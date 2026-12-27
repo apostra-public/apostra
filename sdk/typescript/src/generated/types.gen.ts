@@ -39730,7 +39730,7 @@ export type SaveCreativeCollectionData = {
          */
         syncPolicy?: 'manual' | 'auto_include_new_members';
         /**
-         * Attach to the campaign; default true on create.
+         * Attach to the campaign; default true on create. A Mission with no collection takes its campaign's new one too.
          */
         attachToCampaign?: boolean;
         /**
@@ -41102,7 +41102,7 @@ export type SaveCreativeSessionData = {
             connectionId: string;
         };
         /**
-         * With a draft: the advertiser's creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its campaign's collection and a Library session starts its own, named from the brief.
+         * With a draft: the advertiser's creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its Mission's collection, or its campaign's outside one, and a Library session starts its own, named from the brief. Needed when the Mission has several.
          */
         collectionId?: string;
         /**

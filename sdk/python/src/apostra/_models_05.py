@@ -2981,7 +2981,7 @@ class SaveCreativeCollectionInputWithAdvertiserId(TypedDict):
     syncPolicy: NotRequired[Literal["manual", "auto_include_new_members"]]
     '\n    Campaign member sync; default manual.\n    '
     attachToCampaign: NotRequired[bool]
-    '\n    Attach to the campaign; default true on create.\n    '
+    '\n    Attach to the campaign; default true on create. A Mission with no collection takes its campaign\'s new one too.\n    '
     addMembers: NotRequired[list[SaveCreativeCollectionInputAddMembersItem]]
     '\n    Saved creatives or existing assets added after create/update.\n    '
     removeMembers: NotRequired[list[SaveCreativeCollectionInputRemoveMembersItem]]
@@ -3025,7 +3025,7 @@ class SaveCreativeCollectionInputWithCampaignId(TypedDict):
     syncPolicy: NotRequired[Literal["manual", "auto_include_new_members"]]
     '\n    Campaign member sync; default manual.\n    '
     attachToCampaign: NotRequired[bool]
-    '\n    Attach to the campaign; default true on create.\n    '
+    '\n    Attach to the campaign; default true on create. A Mission with no collection takes its campaign\'s new one too.\n    '
     addMembers: NotRequired[list[SaveCreativeCollectionInputAddMembersItem]]
     '\n    Saved creatives or existing assets added after create/update.\n    '
     removeMembers: NotRequired[list[SaveCreativeCollectionInputRemoveMembersItem]]
@@ -4000,7 +4000,7 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     engine: NotRequired[SaveCreativeSessionInputEngine]
     '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
     collectionId: NotRequired[str]
-    '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its campaign\'s collection and a Library session starts its own, named from the brief.\n    '
+    '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its Mission\'s collection, or its campaign\'s outside one, and a Library session starts its own, named from the brief. Needed when the Mission has several.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
     '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
@@ -4034,7 +4034,7 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     engine: NotRequired[SaveCreativeSessionInputEngine]
     '\n    Leave unset unless the buyer names a connected engine. The server chooses a compatible connected or Apostra-funded engine.\n    '
     collectionId: NotRequired[str]
-    '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its campaign\'s collection and a Library session starts its own, named from the brief.\n    '
+    '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its Mission\'s collection, or its campaign\'s outside one, and a Library session starts its own, named from the brief. Needed when the Mission has several.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
     '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
