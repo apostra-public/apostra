@@ -967,6 +967,8 @@ class SaveMediaBuyInputKindProposal(TypedDict):
     kind: Literal["proposal"]
     fromProposalId: str
     '\n    sfp1: qualified Proposal ID from request_proposals to accept into a new DRAFT media buy.\n    '
+    expectedProposalVersion: NotRequired[int]
+    '\n    With fromProposalId: the proposal `version` you showed the buyer. If the seller has changed the proposal since, nothing is booked (REVISION_CONFLICT). Left out, it books the seller\'s current version, whatever that says.\n    '
     campaignId: NotRequired[str]
     '\n    Campaign to place the media buy under. Required for explicit creation.\n    '
     channelGroupId: NotRequired[str]
@@ -974,7 +976,7 @@ class SaveMediaBuyInputKindProposal(TypedDict):
     products: NotRequired[list[SaveMediaBuyInputKindProposalProductsItem]]
     '\n    Bids for the proposal\'s auction products. Omit when none needs one.\n    '
     budget: NotRequired[SaveMediaBuyInputKindProposalBudget]
-    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.\n    '
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Required when the proposal has amountRequired: ask the buyer, never make one up. Not together with products[].budget on the same line item: send one or the other.\n    '
     daily_budget_cap: NotRequired[float]
     '\n    Create only: hard daily spend ceiling in the buy\'s currency, at most its total budget. A seller that cannot apply it refuses the buy.\n    '
     budget_cap_timezone: NotRequired[str]
@@ -1494,7 +1496,7 @@ class SaveMediaBuyInputKindCreate(TypedDict):
     '\n    The seller\'s Account id. Not the seller object\'s id, which is a different number. Required for explicit creation.\n    '
     products: list[SaveMediaBuyInputKindCreateProductsItem]
     budget: NotRequired[SaveMediaBuyInputKindCreateBudget]
-    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.\n    '
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Required when the proposal has amountRequired: ask the buyer, never make one up. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindCreateBudgetAllocationModeFixed | SaveMediaBuyInputKindCreateBudgetAllocationModeSellerOptimized]
     '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`. A buy created with no allocation reads back without it, which means `fixed`.\n    '
     daily_budget_cap: NotRequired[float]
@@ -1692,7 +1694,7 @@ class SaveMediaBuyInputKindUpdate(TypedDict):
     '\n    channelGroupId for a new buy. Required when campaign has channelGroups; invalid on updates.\n    '
     products: NotRequired[list[SaveMediaBuyInputKindUpdateProductsItem]]
     budget: NotRequired[SaveMediaBuyInputKindUpdateBudget]
-    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.\n    '
+    '\n    Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller\'s guidance; omit for its figure. Required when the proposal has amountRequired: ask the buyer, never make one up. Not together with products[].budget on the same line item: send one or the other.\n    '
     budgetAllocation: NotRequired[SaveMediaBuyInputKindUpdateBudgetAllocationModeFixed | SaveMediaBuyInputKindUpdateBudgetAllocationModeSellerOptimized]
     '\n    fixed = per-package budgets; seller_optimized = shared campaign budget, only on a seller that declares seller_optimized_budget. Ask if unclear; required when both modes are supported. The buy reads back with the same `budgetAllocation`. A buy created with no allocation reads back without it, which means `fixed`.\n    '
     daily_budget_cap: NotRequired[float]

@@ -47803,7 +47803,7 @@ export type SaveMediaBuyData = {
             };
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Required when the proposal has amountRequired: ask the buyer, never make one up. Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**
@@ -48093,6 +48093,7 @@ export type SaveMediaBuyData = {
         mediaBuyId?: never;
         name?: never;
         fromProposalId?: never;
+        expectedProposalVersion?: never;
     } | {
         kind: 'update';
         /**
@@ -48786,7 +48787,7 @@ export type SaveMediaBuyData = {
             };
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Required when the proposal has amountRequired: ask the buyer, never make one up. Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**
@@ -49079,12 +49080,17 @@ export type SaveMediaBuyData = {
         accountId?: number | string;
         sellerAccountId?: never;
         fromProposalId?: never;
+        expectedProposalVersion?: never;
     } | {
         kind: 'proposal';
         /**
          * sfp1: qualified Proposal ID from request_proposals to accept into a new DRAFT media buy.
          */
         fromProposalId: string;
+        /**
+         * With fromProposalId: the proposal `version` you showed the buyer. If the seller has changed the proposal since, nothing is booked (REVISION_CONFLICT). Left out, it books the seller's current version, whatever that says.
+         */
+        expectedProposalVersion?: number;
         /**
          * Campaign to place the media buy under. Required for explicit creation.
          */
@@ -49107,7 +49113,7 @@ export type SaveMediaBuyData = {
             bidPrice: number;
         }>;
         /**
-         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure, and send one if it states none (check with get buyer_rfp include booking). Not together with products[].budget on the same line item: send one or the other.
+         * Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to book, within the seller's guidance; omit for its figure. Required when the proposal has amountRequired: ask the buyer, never make one up. Not together with products[].budget on the same line item: send one or the other.
          */
         budget?: {
             /**
