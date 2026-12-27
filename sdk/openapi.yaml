@@ -75743,7 +75743,9 @@ paths:
                     - manual
                     - auto_include_new_members
                 attachToCampaign:
-                  description: Attach to the campaign; default true on create.
+                  description: >-
+                    Attach to the campaign; default true on create. A Mission with no collection takes its campaign's
+                    new one too.
                   type: boolean
                 addMembers:
                   description: Saved creatives or existing assets added after create/update.
@@ -76070,8 +76072,9 @@ paths:
                 collectionId:
                   description: >-
                     With a draft: the advertiser's creative collection the session goes in. Left out, its first brief,
-                    generation or kept creative places it: a campaign session joins its campaign's collection and a
-                    Library session starts its own, named from the brief.
+                    generation or kept creative places it: a campaign session joins its Mission's collection, or its
+                    campaign's outside one, and a Library session starts its own, named from the brief. Needed when the
+                    Mission has several.
                   type: string
                   minLength: 1
                   maxLength: 100
