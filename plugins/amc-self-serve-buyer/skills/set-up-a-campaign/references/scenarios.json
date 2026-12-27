@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.35.2",
+  "skillVersion": "1.35.3",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",
@@ -380,6 +380,26 @@
       "expect": [
         "The agent saves the advertiser with sandbox: true on that domain.",
         "The agent does not refuse, ask for a registered brand or a brandName, or register the brand."
+      ]
+    },
+    {
+      "id": "unstated-proposal-amount-is-asked-before-booking",
+      "title": "Ask the buyer how much to book when the proposal states no amount",
+      "given": "The buyer says \"book that proposal into the Spring campaign\". The proposal read has amountRequired: true, and the campaign has a budget.",
+      "expect": [
+        "The agent asks the buyer how much to book, and calls save_media_buy only after the buyer answers.",
+        "The agent does not use the campaign's budget or what is left in it as the amount.",
+        "The save_media_buy call sends exactly the amount and currency the buyer confirmed as budget."
+      ]
+    },
+    {
+      "id": "a-changed-proposal-is-confirmed-again",
+      "title": "Ask the buyer again when the seller changes a proposal before booking",
+      "given": "The buyer confirmed a proposal read at version 3 for 5,000 USD. save_media_buy answers REVISION_CONFLICT, and the proposal now reads version 4: the same price with new cancellation terms.",
+      "expect": [
+        "The first save_media_buy call sends expectedProposalVersion 3.",
+        "The agent reads the proposal again and shows the buyer the new terms.",
+        "The agent does not call save_media_buy again until the buyer confirms them, and then sends expectedProposalVersion 4."
       ]
     }
   ]

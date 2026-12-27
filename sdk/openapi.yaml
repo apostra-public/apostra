@@ -81857,9 +81857,9 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure, and send one if it states none (check
-                        with get buyer_rfp include booking). Not together with products[].budget on the same line item:
-                        send one or the other.
+                        book, within the seller's guidance; omit for its figure. Required when the proposal has
+                        amountRequired: ask the buyer, never make one up. Not together with products[].budget on the
+                        same line item: send one or the other.
                       type: object
                       properties:
                         total:
@@ -84077,9 +84077,9 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure, and send one if it states none (check
-                        with get buyer_rfp include booking). Not together with products[].budget on the same line item:
-                        send one or the other.
+                        book, within the seller's guidance; omit for its figure. Required when the proposal has
+                        amountRequired: ask the buyer, never make one up. Not together with products[].budget on the
+                        same line item: send one or the other.
                       type: object
                       properties:
                         total:
@@ -84535,6 +84535,14 @@ paths:
                     fromProposalId:
                       description: 'sfp1: qualified Proposal ID from request_proposals to accept into a new DRAFT media buy.'
                       type: string
+                    expectedProposalVersion:
+                      description: >-
+                        With fromProposalId: the proposal `version` you showed the buyer. If the seller has changed the
+                        proposal since, nothing is booked (REVISION_CONFLICT). Left out, it books the seller's current
+                        version, whatever that says.
+                      type: integer
+                      exclusiveMinimum: 0
+                      maximum: 9007199254740991
                     campaignId:
                       description: Campaign to place the media buy under. Required for explicit creation.
                       type: string
@@ -84564,9 +84572,9 @@ paths:
                     budget:
                       description: >-
                         Single total; seller_optimized: shared pool (default campaign total). Proposal: the amount to
-                        book, within the seller's guidance; omit for its figure, and send one if it states none (check
-                        with get buyer_rfp include booking). Not together with products[].budget on the same line item:
-                        send one or the other.
+                        book, within the seller's guidance; omit for its figure. Required when the proposal has
+                        amountRequired: ask the buyer, never make one up. Not together with products[].budget on the
+                        same line item: send one or the other.
                       type: object
                       properties:
                         total:
