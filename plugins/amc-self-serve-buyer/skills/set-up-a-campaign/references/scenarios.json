@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "set-up-a-campaign",
-  "skillVersion": "1.35.3",
+  "skillVersion": "1.35.4",
   "scenarios": [
     {
       "id": "conversion-source-before-campaign",

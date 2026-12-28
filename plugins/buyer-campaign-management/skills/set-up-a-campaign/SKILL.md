@@ -85,7 +85,8 @@ Build a grounded draft campaign from the user's brief and, when requested, stage
 
 - Never stage a media buy without the user's explicit selection, or without the confirmation step 8 asks for. Do not launch the campaign in this skill.
 - Never open or close an RFP, or run a `request_proposals` round, without the buyer's go-ahead for that exact action, and never run the round when RFPs are on for the account.
-- Offer only the RFP actions this skill names. If the buyer asks for another (changing an open RFP, negotiating with a seller, waiting for later answers), say it is not available yet and point to the page's "What is not here yet".
+- Send a counter-offer only when the proposal's `availableActions` lists `revise`. When it doesn't, or a revise is refused because the seller can't take one, tell the buyer this seller can't take a counter-offer here yet, without giving a reason: offer to book the proposal as it stands if it lists `book`, or to decline it or start a new RFP.
+- Offer only the RFP actions this skill names. If the buyer asks for another (changing an open RFP, waiting for later answers), say it is not available yet and point to the page's "What is not here yet".
 - Never stage a media buy or launch while a readiness blocker is open. Drafting an advertiser and a campaign is allowed while one is.
 - Never fabricate IDs, prices, formats, availability, delivery forecasts, audience sizes, event-source health, or performance claims.
 - Never say a campaign is running, booked, or delivering while its phase is `draft`.
