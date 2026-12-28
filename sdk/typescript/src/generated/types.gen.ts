@@ -16153,7 +16153,7 @@ export type GetStatusResponses = {
                 logo: {
                     url: string;
                     /**
-                     * `agent` is a logo the account uploaded for its Prime; `brand` is what the account's brand gives it until it uploads one: the brand's avatar when its neutral still has a link for this caller, otherwise the brand logo. A brand that has an avatar does not guarantee the avatar is the picture: an avatar that is only motion, or whose stills have no link yet, gives the brand logo.
+                     * `agent` is a logo the account uploaded for its Prime; `brand` is what the account's brand gives it until it uploads one: the brand's avatar when its still has a link for this caller, otherwise the brand logo. A brand that has an avatar does not guarantee the avatar is the picture: an avatar with no still, or whose still has no link here, gives the brand logo.
                      */
                     source: 'agent' | 'brand';
                 } | null;
@@ -16238,30 +16238,7 @@ export type GetStatusResponses = {
                     secondary?: GetStatusSuccessBrandIdentityColorsSecondary | Array<GetStatusSuccessBrandIdentityColorsSecondaryItem>;
                 };
                 iconUrl?: string;
-                avatar?: {
-                    provider: 'apostra';
-                    avatar_id: string;
-                    settings: {
-                        /**
-                         * Drawn by Apostra from a description or an image, or the image uploaded as it is.
-                         */
-                        origin: 'generated' | 'uploaded';
-                        motion?: GetStatusSuccessBrandAvatarMotion;
-                        /**
-                         * The avatar's own spoken voice. With none, Talk mode's default voice is used.
-                         */
-                        voice?: {
-                            /**
-                             * Google Cloud Text-to-Speech.
-                             */
-                            provider: 'google';
-                            /**
-                             * A voice from the allowed list.
-                             */
-                            voice_id: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi';
-                        };
-                    };
-                };
+                avatar?: GetStatusSuccessBrandAvatar;
                 fonts?: {
                     primary: {
                         /**
@@ -16518,7 +16495,50 @@ export type GetStatusSuccessAgentsResultsItemStuckOnNextActionArguments = {
     [key: string]: string | boolean | Array<string>;
 };
 
-export type GetStatusSuccessBrandAvatarMotion = {
+export type GetStatusSuccessBrandAvatar = {
+    /**
+     * Apostra holds it.
+     */
+    provider: 'apostra';
+    /**
+     * The avatar set, which fixes where its files are stored.
+     */
+    avatar_id: string;
+    settings: GetStatusSuccessBrandAvatarSettings;
+};
+
+export type GetStatusSuccessBrandAvatarClips = {
+    /**
+     * One clip for each state.
+     */
+    kind: 'clips';
+    /**
+     * 4 seconds. It repeats.
+     */
+    idle: GetStatusSuccessBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    listening: GetStatusSuccessBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    thinking: GetStatusSuccessBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    talking: GetStatusSuccessBrandAvatarFile;
+    /**
+     * 3 seconds or less. It plays once.
+     */
+    reacting: GetStatusSuccessBrandAvatarFile;
+    /**
+     * Optional. A second idle clip, so the repeat is less obvious.
+     */
+    idleB?: GetStatusSuccessBrandAvatarFile;
+};
+
+export type GetStatusSuccessBrandAvatarFigureLoops = {
     /**
      * A figure the app draws from loops it ships, one per state.
      */
@@ -16527,6 +16547,46 @@ export type GetStatusSuccessBrandAvatarMotion = {
      * Which set of loops the app draws: lowercase letters, digits and hyphens.
      */
     set: string;
+};
+
+export type GetStatusSuccessBrandAvatarFile = {
+    /**
+     * The full-size file.
+     */
+    url?: string;
+    /**
+     * A small copy, 128 × 128, for places that show the character small.
+     */
+    smallUrl?: string;
+};
+
+export type GetStatusSuccessBrandAvatarMotion = GetStatusSuccessBrandAvatarClips | GetStatusSuccessBrandAvatarFigureLoops;
+
+/**
+ * How the avatar looks and sounds.
+ */
+export type GetStatusSuccessBrandAvatarSettings = {
+    /**
+     * The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are left out.
+     */
+    still?: GetStatusSuccessBrandAvatarFile;
+    /**
+     * The moving character: a clip for each state. The links work for about 15 minutes, so read again for new ones. Over MCP, the links are left out.
+     */
+    motion?: GetStatusSuccessBrandAvatarMotion;
+    /**
+     * The avatar's own spoken voice. With none, Talk mode's default voice is used.
+     */
+    voice?: {
+        /**
+         * Google Cloud Text-to-Speech.
+         */
+        provider: 'google';
+        /**
+         * A voice from the allowed list.
+         */
+        voice_id: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi';
+    };
 };
 
 export type GetStatusSuccessBrandIdentityColorsPrimary = string;
@@ -28363,7 +28423,7 @@ export type SaveAdvertiserRequestAdvertiserBrandProfileStated = {
         name?: string;
     }>;
     /**
-     * The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with save_brand; null clears the whole stated layer.
+     * The voice can change here, and leaving the avatar out removes it.
      */
     avatar?: SaveAdvertiserRequestBrandAvatar;
     /**
@@ -28500,20 +28560,44 @@ export type SaveAdvertiserRequestBrandAvatar = {
      */
     provider: 'apostra';
     /**
-     * The avatar set, which fixes where its images are stored.
+     * The avatar set, which fixes where its files are stored.
      */
     avatar_id: string;
     settings: SaveAdvertiserRequestBrandAvatarSettings;
 };
 
-export type SaveAdvertiserRequestBrandAvatarImage = {
+export type SaveAdvertiserRequestBrandAvatarClips = {
     /**
-     * A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.
+     * One clip for each state.
      */
-    url: string;
+    kind: 'clips';
+    /**
+     * 4 seconds. It repeats.
+     */
+    idle: SaveAdvertiserRequestBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    listening: SaveAdvertiserRequestBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    thinking: SaveAdvertiserRequestBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    talking: SaveAdvertiserRequestBrandAvatarFile;
+    /**
+     * 3 seconds or less. It plays once.
+     */
+    reacting: SaveAdvertiserRequestBrandAvatarFile;
+    /**
+     * Optional. A second idle clip, so the repeat is less obvious.
+     */
+    idleB?: SaveAdvertiserRequestBrandAvatarFile;
 };
 
-export type SaveAdvertiserRequestBrandAvatarMotion = {
+export type SaveAdvertiserRequestBrandAvatarFigureLoops = {
     /**
      * A figure the app draws from loops it ships, one per state.
      */
@@ -28524,39 +28608,31 @@ export type SaveAdvertiserRequestBrandAvatarMotion = {
     set: string;
 };
 
+export type SaveAdvertiserRequestBrandAvatarFile = {
+    /**
+     * The full-size file.
+     */
+    url?: string;
+    /**
+     * A small copy, 128 × 128, for places that show the character small.
+     */
+    smallUrl?: string;
+};
+
+export type SaveAdvertiserRequestBrandAvatarMotion = SaveAdvertiserRequestBrandAvatarClips | SaveAdvertiserRequestBrandAvatarFigureLoops;
+
 /**
- * How the avatar is drawn and spoken: its origin, motion, expressions and voice.
+ * How the avatar looks and sounds.
  */
 export type SaveAdvertiserRequestBrandAvatarSettings = {
     /**
-     * Drawn by Apostra from a description or an image, or the image uploaded as it is.
+     * The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are left out.
      */
-    origin: 'generated' | 'uploaded';
+    still?: SaveAdvertiserRequestBrandAvatarFile;
     /**
-     * A moving figure the app draws in place of stills. With a motion, the stills are optional.
+     * The moving character: a clip for each state. The links work for about 15 minutes, so read again for new ones. Over MCP, the links are left out.
      */
     motion?: SaveAdvertiserRequestBrandAvatarMotion;
-    /**
-     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
-     */
-    expressions?: {
-        /**
-         * The resting expression. Required unless the avatar has a motion.
-         */
-        neutral?: SaveAdvertiserRequestBrandAvatarImage;
-        /**
-         * While a turn is running.
-         */
-        thinking?: SaveAdvertiserRequestBrandAvatarImage;
-        /**
-         * When something lands well.
-         */
-        pleased?: SaveAdvertiserRequestBrandAvatarImage;
-        /**
-         * When there is a problem to report.
-         */
-        concerned?: SaveAdvertiserRequestBrandAvatarImage;
-    };
     /**
      * The avatar's own spoken voice. With none, Talk mode's default voice is used.
      */
@@ -31475,7 +31551,7 @@ export type SaveBrandRequestAdvertiserBrandProfileStated = {
         name?: string;
     }>;
     /**
-     * The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with save_brand; null clears the whole stated layer.
+     * The voice can change here, and leaving the avatar out removes it.
      */
     avatar?: SaveBrandRequestBrandAvatar;
     /**
@@ -31612,20 +31688,44 @@ export type SaveBrandRequestBrandAvatar = {
      */
     provider: 'apostra';
     /**
-     * The avatar set, which fixes where its images are stored.
+     * The avatar set, which fixes where its files are stored.
      */
     avatar_id: string;
     settings: SaveBrandRequestBrandAvatarSettings;
 };
 
-export type SaveBrandRequestBrandAvatarImage = {
+export type SaveBrandRequestBrandAvatarClips = {
     /**
-     * A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.
+     * One clip for each state.
      */
-    url: string;
+    kind: 'clips';
+    /**
+     * 4 seconds. It repeats.
+     */
+    idle: SaveBrandRequestBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    listening: SaveBrandRequestBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    thinking: SaveBrandRequestBrandAvatarFile;
+    /**
+     * 4 seconds. It repeats.
+     */
+    talking: SaveBrandRequestBrandAvatarFile;
+    /**
+     * 3 seconds or less. It plays once.
+     */
+    reacting: SaveBrandRequestBrandAvatarFile;
+    /**
+     * Optional. A second idle clip, so the repeat is less obvious.
+     */
+    idleB?: SaveBrandRequestBrandAvatarFile;
 };
 
-export type SaveBrandRequestBrandAvatarMotion = {
+export type SaveBrandRequestBrandAvatarFigureLoops = {
     /**
      * A figure the app draws from loops it ships, one per state.
      */
@@ -31636,39 +31736,31 @@ export type SaveBrandRequestBrandAvatarMotion = {
     set: string;
 };
 
+export type SaveBrandRequestBrandAvatarFile = {
+    /**
+     * The full-size file.
+     */
+    url?: string;
+    /**
+     * A small copy, 128 × 128, for places that show the character small.
+     */
+    smallUrl?: string;
+};
+
+export type SaveBrandRequestBrandAvatarMotion = SaveBrandRequestBrandAvatarClips | SaveBrandRequestBrandAvatarFigureLoops;
+
 /**
- * How the avatar is drawn and spoken: its origin, motion, expressions and voice.
+ * How the avatar looks and sounds.
  */
 export type SaveBrandRequestBrandAvatarSettings = {
     /**
-     * Drawn by Apostra from a description or an image, or the image uploaded as it is.
+     * The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are left out.
      */
-    origin: 'generated' | 'uploaded';
+    still?: SaveBrandRequestBrandAvatarFile;
     /**
-     * A moving figure the app draws in place of stills. With a motion, the stills are optional.
+     * The moving character: a clip for each state. The links work for about 15 minutes, so read again for new ones. Over MCP, the links are left out.
      */
     motion?: SaveBrandRequestBrandAvatarMotion;
-    /**
-     * The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
-     */
-    expressions?: {
-        /**
-         * The resting expression. Required unless the avatar has a motion.
-         */
-        neutral?: SaveBrandRequestBrandAvatarImage;
-        /**
-         * While a turn is running.
-         */
-        thinking?: SaveBrandRequestBrandAvatarImage;
-        /**
-         * When something lands well.
-         */
-        pleased?: SaveBrandRequestBrandAvatarImage;
-        /**
-         * When there is a problem to report.
-         */
-        concerned?: SaveBrandRequestBrandAvatarImage;
-    };
     /**
      * The avatar's own spoken voice. With none, Talk mode's default voice is used.
      */

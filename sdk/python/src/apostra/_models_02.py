@@ -5007,7 +5007,7 @@ class GetStatusResultAccounts(TypedDict):
 class GetStatusResultAgentValueLogoValue(TypedDict):
     url: str
     source: Literal["agent", "brand"]
-    '\n    `agent` is a logo the account uploaded for its Prime; `brand` is what the account\'s brand gives it until it uploads one: the brand\'s avatar when its neutral still has a link for this caller, otherwise the brand logo. A brand that has an avatar does not guarantee the avatar is the picture: an avatar that is only motion, or whose stills have no link yet, gives the brand logo.\n    '
+    '\n    `agent` is a logo the account uploaded for its Prime; `brand` is what the account\'s brand gives it until it uploads one: the brand\'s avatar when its still has a link for this caller, otherwise the brand logo. A brand that has an avatar does not guarantee the avatar is the picture: an avatar with no still, or whose still has no link here, gives the brand logo.\n    '
 
 class GetStatusResultAgentValue(TypedDict):
     principalId: str
@@ -5064,12 +5064,6 @@ class GetStatusResultBlockersItem(TypedDict):
     why: NotRequired[str]
     effect: NotRequired[str]
     fix: NotRequired[str]
-
-class GetStatusResultBrandIdentityAvatarSettingsVoice(TypedDict):
-    provider: Literal["google"]
-    '\n    Google Cloud Text-to-Speech.\n    '
-    voice_id: Literal["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]
-    '\n    A voice from the allowed list.\n    '
 
 class GetStatusResultBrandIdentityBrandRef(TypedDict):
     domain: str
@@ -5342,23 +5336,62 @@ class GetStatusResultAgents(TypedDict):
     truncated: bool
     results: list[GetStatusResultAgentsResultsItem]
 
-class GetStatusSuccessBrandAvatarMotion(TypedDict):
+class GetStatusSuccessBrandAvatarFigureLoops(TypedDict):
     kind: Literal["figure_loops"]
     '\n    A figure the app draws from loops it ships, one per state.\n    '
     set: str
     '\n    Which set of loops the app draws: lowercase letters, digits and hyphens.\n    '
 
-class GetStatusResultBrandIdentityAvatarSettings(TypedDict):
-    origin: Literal["generated", "uploaded"]
-    '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
+class GetStatusSuccessBrandAvatarFile(TypedDict):
+    url: NotRequired[str]
+    '\n    The full-size file.\n    '
+    smallUrl: NotRequired[str]
+    '\n    A small copy, 128 × 128, for places that show the character small.\n    '
+
+class GetStatusSuccessBrandAvatarClips(TypedDict):
+    kind: Literal["clips"]
+    '\n    One clip for each state.\n    '
+    idle: GetStatusSuccessBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    listening: GetStatusSuccessBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    thinking: GetStatusSuccessBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    talking: GetStatusSuccessBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    reacting: GetStatusSuccessBrandAvatarFile
+    '\n    3 seconds or less. It plays once.\n    '
+    idleB: NotRequired[GetStatusSuccessBrandAvatarFile]
+    '\n    Optional. A second idle clip, so the repeat is less obvious.\n    '
+
+GetStatusSuccessBrandAvatarMotion: TypeAlias = "GetStatusSuccessBrandAvatarClips | GetStatusSuccessBrandAvatarFigureLoops"
+
+class GetStatusSuccessBrandAvatarSettingsVoice(TypedDict):
+    provider: Literal["google"]
+    '\n    Google Cloud Text-to-Speech.\n    '
+    voice_id: Literal["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]
+    '\n    A voice from the allowed list.\n    '
+
+class GetStatusSuccessBrandAvatarSettings(TypedDict):
+    still: NotRequired[GetStatusSuccessBrandAvatarFile]
+    '\n    The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are left out.\n    '
     motion: NotRequired[GetStatusSuccessBrandAvatarMotion]
-    voice: NotRequired[GetStatusResultBrandIdentityAvatarSettingsVoice]
+    '\n    The moving character: a clip for each state. The links work for about 15 minutes, so read again for new ones. Over MCP, the links are left out.\n    '
+    voice: NotRequired[GetStatusSuccessBrandAvatarSettingsVoice]
     '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
 
-class GetStatusResultBrandIdentityAvatar(TypedDict):
+class GetStatusSuccessBrandAvatar(TypedDict):
     provider: Literal["apostra"]
+    '\n    Apostra holds it.\n    '
     avatar_id: str
-    settings: GetStatusResultBrandIdentityAvatarSettings
+    '\n    The avatar set, which fixes where its files are stored.\n    '
+    settings: GetStatusSuccessBrandAvatarSettings
+
+GetStatusResultBrandIdentityAvatar: TypeAlias = GetStatusSuccessBrandAvatar
+
+GetStatusResultBrandIdentityAvatarSettings: TypeAlias = GetStatusSuccessBrandAvatarSettings
+
+GetStatusResultBrandIdentityAvatarSettingsVoice: TypeAlias = GetStatusSuccessBrandAvatarSettingsVoice
 
 GetStatusSuccessBrandIdentityColorsPrimary: TypeAlias = str
 
@@ -5382,7 +5415,7 @@ class GetStatusResultBrandIdentity(TypedDict):
     editingSupported: Literal[False]
     colors: NotRequired[GetStatusResultBrandIdentityColors]
     iconUrl: NotRequired[str]
-    avatar: NotRequired[GetStatusResultBrandIdentityAvatar]
+    avatar: NotRequired[GetStatusSuccessBrandAvatar]
     fonts: NotRequired[GetStatusResultBrandIdentityFonts]
 
 class GetStatusSuccessBuyerSetupCommercial(TypedDict):
