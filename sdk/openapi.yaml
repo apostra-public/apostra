@@ -163360,8 +163360,10 @@ components:
                   - type: 'null'
                 description: >-
                   The RFP’s countries this seller was asked about (ISO 3166-1 alpha-2, in the RFP’s order): those it
-                  sells in, which are the countries its request carries. Null if the seller was not asked or the RFP
-                  names no countries.
+                  sells in, which are the countries its request carries. A request still queued or being sent lists what
+                  it will carry, so a list alone does not prove dispatch. Null if the seller was not asked, the RFP
+                  names no countries, or Apostra has no record of what the seller was asked (unknown, not all of the
+                  RFP’s countries).
               outcome:
                 anyOf:
                   - type: object
