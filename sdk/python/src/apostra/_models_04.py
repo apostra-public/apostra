@@ -4618,7 +4618,7 @@ class SaveBuyerRfpSuccessBuyerRfpSellersItem(TypedDict):
     leftOutReason: Literal["wholesale_only", "markets"] | None
     '\n    Why the seller was not asked: wholesale_only (it sells only off-the-shelf products) or markets (it sells in none of the RFP’s countries). Null if asked.\n    '
     askedCountries: list[str] | None
-    '\n    The RFP’s countries this seller was asked about (ISO 3166-1 alpha-2, in the RFP’s order): those it sells in, which are the countries its request carries. Null if the seller was not asked or the RFP names no countries.\n    '
+    '\n    The RFP’s countries this seller was asked about (ISO 3166-1 alpha-2, in the RFP’s order): those it sells in, which are the countries its request carries. A request still queued or being sent lists what it will carry, so a list alone does not prove dispatch. Null if the seller was not asked, the RFP names no countries, or Apostra has no record of what the seller was asked (unknown, not all of the RFP’s countries).\n    '
     outcome: SaveBuyerRfpSuccessBuyerRfpSellersItemOutcomeValue | None
     '\n    The round result; its status describes the seller’s answer, not the opportunity.\n    '
     question: SaveBuyerRfpSuccessBuyerRfpSellerQuestion | None
