@@ -645,25 +645,35 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStatedVoice(TypedDict):
 
 SaveAdvertiserInputBrandProfileStatedVoice: TypeAlias = SaveAdvertiserRequestAdvertiserBrandProfileStatedVoice
 
-class SaveAdvertiserRequestBrandAvatarImage(TypedDict):
-    url: str
-    '\n    A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.\n    '
-
-class SaveAdvertiserRequestBrandAvatarMotion(TypedDict):
+class SaveAdvertiserRequestBrandAvatarFigureLoops(TypedDict):
     kind: Literal["figure_loops"]
     '\n    A figure the app draws from loops it ships, one per state.\n    '
     set: str
     '\n    Which set of loops the app draws: lowercase letters, digits and hyphens.\n    '
 
-class SaveAdvertiserRequestBrandAvatarSettingsExpressions(TypedDict):
-    neutral: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
-    '\n    The resting expression. Required unless the avatar has a motion.\n    '
-    thinking: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
-    '\n    While a turn is running.\n    '
-    pleased: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
-    '\n    When something lands well.\n    '
-    concerned: NotRequired[SaveAdvertiserRequestBrandAvatarImage]
-    '\n    When there is a problem to report.\n    '
+class SaveAdvertiserRequestBrandAvatarFile(TypedDict):
+    url: NotRequired[str]
+    '\n    The full-size file.\n    '
+    smallUrl: NotRequired[str]
+    '\n    A small copy, 128 × 128, for places that show the character small.\n    '
+
+class SaveAdvertiserRequestBrandAvatarClips(TypedDict):
+    kind: Literal["clips"]
+    '\n    One clip for each state.\n    '
+    idle: SaveAdvertiserRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    listening: SaveAdvertiserRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    thinking: SaveAdvertiserRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    talking: SaveAdvertiserRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    reacting: SaveAdvertiserRequestBrandAvatarFile
+    '\n    3 seconds or less. It plays once.\n    '
+    idleB: NotRequired[SaveAdvertiserRequestBrandAvatarFile]
+    '\n    Optional. A second idle clip, so the repeat is less obvious.\n    '
+
+SaveAdvertiserRequestBrandAvatarMotion: TypeAlias = "SaveAdvertiserRequestBrandAvatarClips | SaveAdvertiserRequestBrandAvatarFigureLoops"
 
 class SaveAdvertiserRequestBrandAvatarSettingsVoice(TypedDict):
     provider: Literal["google"]
@@ -672,12 +682,10 @@ class SaveAdvertiserRequestBrandAvatarSettingsVoice(TypedDict):
     '\n    A voice from the allowed list.\n    '
 
 class SaveAdvertiserRequestBrandAvatarSettings(TypedDict):
-    origin: Literal["generated", "uploaded"]
-    '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
+    still: NotRequired[SaveAdvertiserRequestBrandAvatarFile]
+    '\n    The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are left out.\n    '
     motion: NotRequired[SaveAdvertiserRequestBrandAvatarMotion]
-    '\n    A moving figure the app draws in place of stills. With a motion, the stills are optional.\n    '
-    expressions: NotRequired[SaveAdvertiserRequestBrandAvatarSettingsExpressions]
-    '\n    The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.\n    '
+    '\n    The moving character: a clip for each state. The links work for about 15 minutes, so read again for new ones. Over MCP, the links are left out.\n    '
     voice: NotRequired[SaveAdvertiserRequestBrandAvatarSettingsVoice]
     '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
 
@@ -685,7 +693,7 @@ class SaveAdvertiserRequestBrandAvatar(TypedDict):
     provider: Literal["apostra"]
     '\n    Apostra holds it.\n    '
     avatar_id: str
-    '\n    The avatar set, which fixes where its images are stored.\n    '
+    '\n    The avatar set, which fixes where its files are stored.\n    '
     settings: SaveAdvertiserRequestBrandAvatarSettings
 
 class SaveAdvertiserRequestAdvertiserBrandProfileStated(TypedDict):
@@ -706,7 +714,7 @@ class SaveAdvertiserRequestAdvertiserBrandProfileStated(TypedDict):
     pages: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
     avatar: NotRequired[SaveAdvertiserRequestBrandAvatar]
-    '\n    The brand\'s avatar in four expressions, with the avatar\'s own voice. Saved on the brand record with save_brand; null clears the whole stated layer.\n    '
+    '\n    The voice can change here, and leaving the avatar out removes it.\n    '
     logos: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedLogo | SaveAdvertiserRequestAdvertiserBrandProfileStatedMark]]
     '\n    The brand\'s logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit\'s logo.\n    '
     assets: NotRequired[list[SaveAdvertiserRequestAdvertiserBrandProfileStatedAsset]]
@@ -2572,25 +2580,35 @@ class SaveBrandRequestAdvertiserBrandProfileStatedVoice(TypedDict):
     donts: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedVoiceDontsItem]]
     '\n    Voice rules to avoid.\n    '
 
-class SaveBrandRequestBrandAvatarImage(TypedDict):
-    url: str
-    '\n    A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back, even after it has expired.\n    '
-
-class SaveBrandRequestBrandAvatarMotion(TypedDict):
+class SaveBrandRequestBrandAvatarFigureLoops(TypedDict):
     kind: Literal["figure_loops"]
     '\n    A figure the app draws from loops it ships, one per state.\n    '
     set: str
     '\n    Which set of loops the app draws: lowercase letters, digits and hyphens.\n    '
 
-class SaveBrandRequestBrandAvatarSettingsExpressions(TypedDict):
-    neutral: NotRequired[SaveBrandRequestBrandAvatarImage]
-    '\n    The resting expression. Required unless the avatar has a motion.\n    '
-    thinking: NotRequired[SaveBrandRequestBrandAvatarImage]
-    '\n    While a turn is running.\n    '
-    pleased: NotRequired[SaveBrandRequestBrandAvatarImage]
-    '\n    When something lands well.\n    '
-    concerned: NotRequired[SaveBrandRequestBrandAvatarImage]
-    '\n    When there is a problem to report.\n    '
+class SaveBrandRequestBrandAvatarFile(TypedDict):
+    url: NotRequired[str]
+    '\n    The full-size file.\n    '
+    smallUrl: NotRequired[str]
+    '\n    A small copy, 128 × 128, for places that show the character small.\n    '
+
+class SaveBrandRequestBrandAvatarClips(TypedDict):
+    kind: Literal["clips"]
+    '\n    One clip for each state.\n    '
+    idle: SaveBrandRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    listening: SaveBrandRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    thinking: SaveBrandRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    talking: SaveBrandRequestBrandAvatarFile
+    '\n    4 seconds. It repeats.\n    '
+    reacting: SaveBrandRequestBrandAvatarFile
+    '\n    3 seconds or less. It plays once.\n    '
+    idleB: NotRequired[SaveBrandRequestBrandAvatarFile]
+    '\n    Optional. A second idle clip, so the repeat is less obvious.\n    '
+
+SaveBrandRequestBrandAvatarMotion: TypeAlias = "SaveBrandRequestBrandAvatarClips | SaveBrandRequestBrandAvatarFigureLoops"
 
 class SaveBrandRequestBrandAvatarSettingsVoice(TypedDict):
     provider: Literal["google"]
@@ -2599,12 +2617,10 @@ class SaveBrandRequestBrandAvatarSettingsVoice(TypedDict):
     '\n    A voice from the allowed list.\n    '
 
 class SaveBrandRequestBrandAvatarSettings(TypedDict):
-    origin: Literal["generated", "uploaded"]
-    '\n    Drawn by Apostra from a description or an image, or the image uploaded as it is.\n    '
+    still: NotRequired[SaveBrandRequestBrandAvatarFile]
+    '\n    The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are left out.\n    '
     motion: NotRequired[SaveBrandRequestBrandAvatarMotion]
-    '\n    A moving figure the app draws in place of stills. With a motion, the stills are optional.\n    '
-    expressions: NotRequired[SaveBrandRequestBrandAvatarSettingsExpressions]
-    '\n    The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as it is carries neutral alone. Leave expressions out to keep the images this avatar already has.\n    '
+    '\n    The moving character: a clip for each state. The links work for about 15 minutes, so read again for new ones. Over MCP, the links are left out.\n    '
     voice: NotRequired[SaveBrandRequestBrandAvatarSettingsVoice]
     '\n    The avatar\'s own spoken voice. With none, Talk mode\'s default voice is used.\n    '
 
@@ -2612,7 +2628,7 @@ class SaveBrandRequestBrandAvatar(TypedDict):
     provider: Literal["apostra"]
     '\n    Apostra holds it.\n    '
     avatar_id: str
-    '\n    The avatar set, which fixes where its images are stored.\n    '
+    '\n    The avatar set, which fixes where its files are stored.\n    '
     settings: SaveBrandRequestBrandAvatarSettings
 
 class SaveBrandRequestAdvertiserBrandProfileStated(TypedDict):
@@ -2633,7 +2649,7 @@ class SaveBrandRequestAdvertiserBrandProfileStated(TypedDict):
     pages: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedPagesItem]]
     '\n    Official pages.\n    '
     avatar: NotRequired[SaveBrandRequestBrandAvatar]
-    '\n    The brand\'s avatar in four expressions, with the avatar\'s own voice. Saved on the brand record with save_brand; null clears the whole stated layer.\n    '
+    '\n    The voice can change here, and leaving the avatar out removes it.\n    '
     logos: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedLogo | SaveBrandRequestAdvertiserBrandProfileStatedMark]]
     '\n    The brand\'s logos: Library images by id, and at most one square mark by url with variant icon. The first Library logo that is not a mark is the kit\'s logo.\n    '
     assets: NotRequired[list[SaveBrandRequestAdvertiserBrandProfileStatedAsset]]

@@ -49884,9 +49884,9 @@ paths:
                                         description: >-
                                           `agent` is a logo the account uploaded for its Prime; `brand` is what the
                                           account's brand gives it until it uploads one: the brand's avatar when its
-                                          neutral still has a link for this caller, otherwise the brand logo. A brand
-                                          that has an avatar does not guarantee the avatar is the picture: an avatar
-                                          that is only motion, or whose stills have no link yet, gives the brand logo.
+                                          still has a link for this caller, otherwise the brand logo. A brand that has
+                                          an avatar does not guarantee the avatar is the picture: an avatar with no
+                                          still, or whose still has no link here, gives the brand logo.
                                     required:
                                       - url
                                       - source
@@ -50112,79 +50112,7 @@ paths:
                           iconUrl:
                             type: string
                           avatar:
-                            type: object
-                            properties:
-                              provider:
-                                type: string
-                                const: apostra
-                              avatar_id:
-                                type: string
-                              settings:
-                                type: object
-                                properties:
-                                  origin:
-                                    type: string
-                                    enum:
-                                      - generated
-                                      - uploaded
-                                    description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
-                                  motion:
-                                    $ref: '#/components/schemas/get_status_success_BrandAvatarMotion'
-                                  voice:
-                                    type: object
-                                    properties:
-                                      provider:
-                                        type: string
-                                        const: google
-                                        description: Google Cloud Text-to-Speech.
-                                      voice_id:
-                                        type: string
-                                        enum:
-                                          - Achernar
-                                          - Achird
-                                          - Algenib
-                                          - Algieba
-                                          - Alnilam
-                                          - Aoede
-                                          - Autonoe
-                                          - Callirrhoe
-                                          - Charon
-                                          - Despina
-                                          - Enceladus
-                                          - Erinome
-                                          - Fenrir
-                                          - Gacrux
-                                          - Iapetus
-                                          - Kore
-                                          - Laomedeia
-                                          - Leda
-                                          - Orus
-                                          - Puck
-                                          - Pulcherrima
-                                          - Rasalgethi
-                                          - Sadachbia
-                                          - Sadaltager
-                                          - Schedar
-                                          - Sulafat
-                                          - Umbriel
-                                          - Vindemiatrix
-                                          - Zephyr
-                                          - Zubenelgenubi
-                                        description: A voice from the allowed list.
-                                        example: Laomedeia
-                                    required:
-                                      - provider
-                                      - voice_id
-                                    additionalProperties: false
-                                    description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
-                                required:
-                                  - origin
-                                additionalProperties: false
-                            required:
-                              - provider
-                              - avatar_id
-                              - settings
-                            additionalProperties: false
+                            $ref: '#/components/schemas/get_status_success_BrandAvatar'
                           fonts:
                             type: object
                             properties:
@@ -154490,7 +154418,138 @@ components:
       required:
         - steps
       additionalProperties: {}
+    get_status_success_BrandAvatar:
+      type: object
+      properties:
+        provider:
+          type: string
+          const: apostra
+          description: Apostra holds it.
+        avatar_id:
+          type: string
+          pattern: ^[a-z0-9][a-z0-9-]{5,63}$
+          description: The avatar set, which fixes where its files are stored.
+        settings:
+          $ref: '#/components/schemas/get_status_success_BrandAvatarSettings'
+      required:
+        - provider
+        - avatar_id
+        - settings
+      additionalProperties: false
+    get_status_success_BrandAvatarSettings:
+      type: object
+      properties:
+        still:
+          description: >-
+            The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are
+            left out.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarFile'
+        motion:
+          description: >-
+            The moving character: a clip for each state. The links work for about 15 minutes, so read again for new
+            ones. Over MCP, the links are left out.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarMotion'
+        voice:
+          type: object
+          properties:
+            provider:
+              type: string
+              const: google
+              description: Google Cloud Text-to-Speech.
+            voice_id:
+              type: string
+              enum:
+                - Achernar
+                - Achird
+                - Algenib
+                - Algieba
+                - Alnilam
+                - Aoede
+                - Autonoe
+                - Callirrhoe
+                - Charon
+                - Despina
+                - Enceladus
+                - Erinome
+                - Fenrir
+                - Gacrux
+                - Iapetus
+                - Kore
+                - Laomedeia
+                - Leda
+                - Orus
+                - Puck
+                - Pulcherrima
+                - Rasalgethi
+                - Sadachbia
+                - Sadaltager
+                - Schedar
+                - Sulafat
+                - Umbriel
+                - Vindemiatrix
+                - Zephyr
+                - Zubenelgenubi
+              description: A voice from the allowed list.
+              example: Laomedeia
+          required:
+            - provider
+            - voice_id
+          additionalProperties: false
+          description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
+      additionalProperties: false
+      description: How the avatar looks and sounds.
+    get_status_success_BrandAvatarFile:
+      type: object
+      properties:
+        url:
+          description: The full-size file.
+          type: string
+          maxLength: 2048
+          format: uri
+        smallUrl:
+          description: A small copy, 128 × 128, for places that show the character small.
+          type: string
+          maxLength: 2048
+          format: uri
+      additionalProperties: false
     get_status_success_BrandAvatarMotion:
+      oneOf:
+        - $ref: '#/components/schemas/get_status_success_BrandAvatarClips'
+        - $ref: '#/components/schemas/get_status_success_BrandAvatarFigureLoops'
+    get_status_success_BrandAvatarClips:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: clips
+          description: One clip for each state.
+        idle:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarFile'
+        listening:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarFile'
+        thinking:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarFile'
+        talking:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarFile'
+        reacting:
+          description: 3 seconds or less. It plays once.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarFile'
+        idleB:
+          description: Optional. A second idle clip, so the repeat is less obvious.
+          $ref: '#/components/schemas/get_status_success_BrandAvatarFile'
+      required:
+        - kind
+        - idle
+        - listening
+        - thinking
+        - talking
+        - reacting
+      additionalProperties: false
+    get_status_success_BrandAvatarFigureLoops:
       type: object
       properties:
         kind:
@@ -157292,9 +157351,7 @@ components:
               - platform
             additionalProperties: false
         avatar:
-          description: >-
-            The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with
-            save_brand; null clears the whole stated layer.
+          description: The voice can change here, and leaving the avatar out removes it.
           $ref: '#/components/schemas/save_advertiser_request_BrandAvatar'
         logos:
           description: >-
@@ -157371,7 +157428,7 @@ components:
         avatar_id:
           type: string
           pattern: ^[a-z0-9][a-z0-9-]{5,63}$
-          description: The avatar set, which fixes where its images are stored.
+          description: The avatar set, which fixes where its files are stored.
         settings:
           $ref: '#/components/schemas/save_advertiser_request_BrandAvatarSettings'
       required:
@@ -157382,34 +157439,16 @@ components:
     save_advertiser_request_BrandAvatarSettings:
       type: object
       properties:
-        origin:
-          type: string
-          enum:
-            - generated
-            - uploaded
-          description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
-        motion:
-          description: A moving figure the app draws in place of stills. With a motion, the stills are optional.
-          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarMotion'
-        expressions:
+        still:
           description: >-
-            The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as
-            it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
-          type: object
-          properties:
-            neutral:
-              description: The resting expression. Required unless the avatar has a motion.
-              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
-            thinking:
-              description: While a turn is running.
-              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
-            pleased:
-              description: When something lands well.
-              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
-            concerned:
-              description: When there is a problem to report.
-              $ref: '#/components/schemas/save_advertiser_request_BrandAvatarImage'
-          additionalProperties: false
+            The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are
+            left out.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFile'
+        motion:
+          description: >-
+            The moving character: a clip for each state. The links work for about 15 minutes, so read again for new
+            ones. Over MCP, the links are left out.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarMotion'
         voice:
           type: object
           properties:
@@ -157457,11 +157496,60 @@ components:
             - voice_id
           additionalProperties: false
           description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
-      required:
-        - origin
       additionalProperties: false
-      description: 'How the avatar is drawn and spoken: its origin, motion, expressions and voice.'
+      description: How the avatar looks and sounds.
+    save_advertiser_request_BrandAvatarFile:
+      type: object
+      properties:
+        url:
+          description: The full-size file.
+          type: string
+          maxLength: 2048
+          format: uri
+        smallUrl:
+          description: A small copy, 128 × 128, for places that show the character small.
+          type: string
+          maxLength: 2048
+          format: uri
+      additionalProperties: false
     save_advertiser_request_BrandAvatarMotion:
+      oneOf:
+        - $ref: '#/components/schemas/save_advertiser_request_BrandAvatarClips'
+        - $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFigureLoops'
+    save_advertiser_request_BrandAvatarClips:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: clips
+          description: One clip for each state.
+        idle:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFile'
+        listening:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFile'
+        thinking:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFile'
+        talking:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFile'
+        reacting:
+          description: 3 seconds or less. It plays once.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFile'
+        idleB:
+          description: Optional. A second idle clip, so the repeat is less obvious.
+          $ref: '#/components/schemas/save_advertiser_request_BrandAvatarFile'
+      required:
+        - kind
+        - idle
+        - listening
+        - thinking
+        - talking
+        - reacting
+      additionalProperties: false
+    save_advertiser_request_BrandAvatarFigureLoops:
       type: object
       properties:
         kind:
@@ -157476,19 +157564,6 @@ components:
       required:
         - kind
         - set
-      additionalProperties: false
-    save_advertiser_request_BrandAvatarImage:
-      type: object
-      properties:
-        url:
-          type: string
-          maxLength: 2048
-          format: uri
-          description: >-
-            A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back,
-            even after it has expired.
-      required:
-        - url
       additionalProperties: false
     save_advertiser_request_AdvertiserBrandProfileStatedLogo:
       type: object
@@ -160677,9 +160752,7 @@ components:
               - platform
             additionalProperties: false
         avatar:
-          description: >-
-            The brand's avatar in four expressions, with the avatar's own voice. Saved on the brand record with
-            save_brand; null clears the whole stated layer.
+          description: The voice can change here, and leaving the avatar out removes it.
           $ref: '#/components/schemas/save_brand_request_BrandAvatar'
         logos:
           description: >-
@@ -160756,7 +160829,7 @@ components:
         avatar_id:
           type: string
           pattern: ^[a-z0-9][a-z0-9-]{5,63}$
-          description: The avatar set, which fixes where its images are stored.
+          description: The avatar set, which fixes where its files are stored.
         settings:
           $ref: '#/components/schemas/save_brand_request_BrandAvatarSettings'
       required:
@@ -160767,34 +160840,16 @@ components:
     save_brand_request_BrandAvatarSettings:
       type: object
       properties:
-        origin:
-          type: string
-          enum:
-            - generated
-            - uploaded
-          description: Drawn by Apostra from a description or an image, or the image uploaded as it is.
-        motion:
-          description: A moving figure the app draws in place of stills. With a motion, the stills are optional.
-          $ref: '#/components/schemas/save_brand_request_BrandAvatarMotion'
-        expressions:
+        still:
           description: >-
-            The avatar in each expression. Neutral is required unless the avatar has a motion; an uploaded image used as
-            it is carries neutral alone. Leave expressions out to keep the images this avatar already has.
-          type: object
-          properties:
-            neutral:
-              description: The resting expression. Required unless the avatar has a motion.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-            thinking:
-              description: While a turn is running.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-            pleased:
-              description: When something lands well.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-            concerned:
-              description: When there is a problem to report.
-              $ref: '#/components/schemas/save_brand_request_BrandAvatarImage'
-          additionalProperties: false
+            The still picture. The link works for about 15 minutes, so read again for a new one. Over MCP, the links are
+            left out.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarFile'
+        motion:
+          description: >-
+            The moving character: a clip for each state. The links work for about 15 minutes, so read again for new
+            ones. Over MCP, the links are left out.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarMotion'
         voice:
           type: object
           properties:
@@ -160842,11 +160897,60 @@ components:
             - voice_id
           additionalProperties: false
           description: The avatar's own spoken voice. With none, Talk mode's default voice is used.
-      required:
-        - origin
       additionalProperties: false
-      description: 'How the avatar is drawn and spoken: its origin, motion, expressions and voice.'
+      description: How the avatar looks and sounds.
+    save_brand_request_BrandAvatarFile:
+      type: object
+      properties:
+        url:
+          description: The full-size file.
+          type: string
+          maxLength: 2048
+          format: uri
+        smallUrl:
+          description: A small copy, 128 × 128, for places that show the character small.
+          type: string
+          maxLength: 2048
+          format: uri
+      additionalProperties: false
     save_brand_request_BrandAvatarMotion:
+      oneOf:
+        - $ref: '#/components/schemas/save_brand_request_BrandAvatarClips'
+        - $ref: '#/components/schemas/save_brand_request_BrandAvatarFigureLoops'
+    save_brand_request_BrandAvatarClips:
+      type: object
+      properties:
+        kind:
+          type: string
+          const: clips
+          description: One clip for each state.
+        idle:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarFile'
+        listening:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarFile'
+        thinking:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarFile'
+        talking:
+          description: 4 seconds. It repeats.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarFile'
+        reacting:
+          description: 3 seconds or less. It plays once.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarFile'
+        idleB:
+          description: Optional. A second idle clip, so the repeat is less obvious.
+          $ref: '#/components/schemas/save_brand_request_BrandAvatarFile'
+      required:
+        - kind
+        - idle
+        - listening
+        - thinking
+        - talking
+        - reacting
+      additionalProperties: false
+    save_brand_request_BrandAvatarFigureLoops:
       type: object
       properties:
         kind:
@@ -160861,19 +160965,6 @@ components:
       required:
         - kind
         - set
-      additionalProperties: false
-    save_brand_request_BrandAvatarImage:
-      type: object
-      properties:
-        url:
-          type: string
-          maxLength: 2048
-          format: uri
-          description: >-
-            A private image. A read gives a link that works for about 15 minutes. To keep the image, send the link back,
-            even after it has expired.
-      required:
-        - url
       additionalProperties: false
     save_brand_request_AdvertiserBrandProfileStatedLogo:
       type: object
