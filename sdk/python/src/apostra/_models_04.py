@@ -655,7 +655,7 @@ class SaveAdvertiserRequestBrandAvatarFile(TypedDict):
     url: NotRequired[str]
     '\n    The full-size file.\n    '
     smallUrl: NotRequired[str]
-    '\n    A small copy, 128 × 128, for places that show the character small.\n    '
+    '\n    A small copy, 256 × 256, for places that show the character small.\n    '
 
 class SaveAdvertiserRequestBrandAvatarClips(TypedDict):
     kind: Literal["clips"]
@@ -2590,7 +2590,7 @@ class SaveBrandRequestBrandAvatarFile(TypedDict):
     url: NotRequired[str]
     '\n    The full-size file.\n    '
     smallUrl: NotRequired[str]
-    '\n    A small copy, 128 × 128, for places that show the character small.\n    '
+    '\n    A small copy, 256 × 256, for places that show the character small.\n    '
 
 class SaveBrandRequestBrandAvatarClips(TypedDict):
     kind: Literal["clips"]
