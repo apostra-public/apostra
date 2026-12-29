@@ -16555,7 +16555,7 @@ export type GetStatusSuccessBrandAvatarFile = {
      */
     url?: string;
     /**
-     * A small copy, 128 × 128, for places that show the character small.
+     * A small copy, 256 × 256, for places that show the character small.
      */
     smallUrl?: string;
 };
@@ -28614,7 +28614,7 @@ export type SaveAdvertiserRequestBrandAvatarFile = {
      */
     url?: string;
     /**
-     * A small copy, 128 × 128, for places that show the character small.
+     * A small copy, 256 × 256, for places that show the character small.
      */
     smallUrl?: string;
 };
@@ -31742,7 +31742,7 @@ export type SaveBrandRequestBrandAvatarFile = {
      */
     url?: string;
     /**
-     * A small copy, 128 × 128, for places that show the character small.
+     * A small copy, 256 × 256, for places that show the character small.
      */
     smallUrl?: string;
 };

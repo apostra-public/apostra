@@ -154507,7 +154507,7 @@ components:
           maxLength: 2048
           format: uri
         smallUrl:
-          description: A small copy, 128 × 128, for places that show the character small.
+          description: A small copy, 256 × 256, for places that show the character small.
           type: string
           maxLength: 2048
           format: uri
@@ -157507,7 +157507,7 @@ components:
           maxLength: 2048
           format: uri
         smallUrl:
-          description: A small copy, 128 × 128, for places that show the character small.
+          description: A small copy, 256 × 256, for places that show the character small.
           type: string
           maxLength: 2048
           format: uri
@@ -160908,7 +160908,7 @@ components:
           maxLength: 2048
           format: uri
         smallUrl:
-          description: A small copy, 128 × 128, for places that show the character small.
+          description: A small copy, 256 × 256, for places that show the character small.
           type: string
           maxLength: 2048
           format: uri
