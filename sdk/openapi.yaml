@@ -43838,106 +43838,144 @@ paths:
                                 items:
                                   $ref: '#/components/schemas/get_success_CampaignStalledCancel'
                               booking:
-                                description: On a buyer_rfp with include booking. Nothing is reserved.
-                                type: object
-                                properties:
-                                  campaign:
-                                    anyOf:
-                                      - type: object
-                                        properties:
-                                          campaignId:
-                                            type:
-                                              - string
-                                              - 'null'
-                                          name:
-                                            type:
-                                              - string
-                                              - 'null'
-                                          budget:
-                                            anyOf:
-                                              - type: object
-                                                properties:
-                                                  total:
-                                                    type: number
-                                                  currency:
-                                                    type: string
-                                                  committed:
-                                                    type: number
-                                                    description: Live buys as booked and ended buys as delivered, fees included.
-                                                  remaining:
-                                                    type: number
-                                                    description: total less committed.
-                                                required:
-                                                  - total
-                                                  - currency
-                                                  - committed
-                                                  - remaining
-                                                additionalProperties: false
-                                              - type: 'null'
-                                          blockers:
-                                            type: array
-                                            items:
-                                              $ref: '#/components/schemas/get_success_ObjectBookingCampaignBlockersItem'
-                                        required:
-                                          - campaignId
-                                          - name
-                                          - budget
-                                          - blockers
-                                        additionalProperties: false
-                                      - type: 'null'
-                                    description: Null when neither campaign input was sent.
-                                  planLine:
-                                    type: 'null'
-                                  total:
-                                    anyOf:
-                                      - $ref: '#/components/schemas/get_success_ObjectBookingTotal'
-                                      - type: 'null'
-                                    description: The amounts asked for, or null while one is unknown.
-                                  fits:
-                                    type: boolean
-                                    description: Every proposal would be booked in full.
-                                  suggestedBudget:
-                                    description: A new campaign budget that would hold them all.
-                                    $ref: '#/components/schemas/get_success_ObjectBookingSuggestedBudget'
-                                  proposals:
-                                    type: array
-                                    items:
-                                      type: object
-                                      properties:
-                                        proposalId:
+                                description: >-
+                                  On a buyer_rfp with include booking, what booking would draft; nothing is reserved. On
+                                  a media_buy, whether it still matches the booking.
+                                anyOf:
+                                  - type: object
+                                    properties:
+                                      campaign:
+                                        anyOf:
+                                          - type: object
+                                            properties:
+                                              campaignId:
+                                                type:
+                                                  - string
+                                                  - 'null'
+                                              name:
+                                                type:
+                                                  - string
+                                                  - 'null'
+                                              budget:
+                                                anyOf:
+                                                  - type: object
+                                                    properties:
+                                                      total:
+                                                        type: number
+                                                      currency:
+                                                        type: string
+                                                      committed:
+                                                        type: number
+                                                        description: >-
+                                                          Live buys as booked and ended buys as delivered, fees
+                                                          included.
+                                                      remaining:
+                                                        type: number
+                                                        description: total less committed.
+                                                    required:
+                                                      - total
+                                                      - currency
+                                                      - committed
+                                                      - remaining
+                                                    additionalProperties: false
+                                                  - type: 'null'
+                                              blockers:
+                                                type: array
+                                                items:
+                                                  $ref: '#/components/schemas/get_success_ObjectBookingCampaignBlockersItem'
+                                            required:
+                                              - campaignId
+                                              - name
+                                              - budget
+                                              - blockers
+                                            additionalProperties: false
+                                          - type: 'null'
+                                        description: Null when neither campaign input was sent.
+                                      planLine:
+                                        type: 'null'
+                                      total:
+                                        anyOf:
+                                          - $ref: '#/components/schemas/get_success_ObjectBookingTotal'
+                                          - type: 'null'
+                                        description: The amounts asked for, or null while one is unknown.
+                                      fits:
+                                        type: boolean
+                                        description: Every proposal would be booked in full.
+                                      suggestedBudget:
+                                        description: A new campaign budget that would hold them all.
+                                        $ref: '#/components/schemas/get_success_ObjectBookingSuggestedBudget'
+                                      proposals:
+                                        type: array
+                                        items:
+                                          type: object
+                                          properties:
+                                            proposalId:
+                                              type: string
+                                            amount:
+                                              anyOf:
+                                                - $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemAmount'
+                                                - type: 'null'
+                                            outcome:
+                                              type: string
+                                              enum:
+                                                - full
+                                                - shrunk
+                                                - refused
+                                            funded:
+                                              anyOf:
+                                                - $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemFunded'
+                                                - type: 'null'
+                                            blockers:
+                                              type: array
+                                              items:
+                                                $ref: >-
+                                                  #/components/schemas/get_success_ObjectBookingProposalsItemBlockersItem
+                                          required:
+                                            - proposalId
+                                            - amount
+                                            - outcome
+                                            - funded
+                                            - blockers
+                                          additionalProperties: false
+                                    required:
+                                      - campaign
+                                      - planLine
+                                      - total
+                                      - fits
+                                      - proposals
+                                    additionalProperties: false
+                                  - type: object
+                                    properties:
+                                      status:
+                                        anyOf:
+                                          - type: string
+                                            enum:
+                                              - within
+                                              - outside
+                                          - type: 'null'
+                                      asOf:
+                                        type:
+                                          - string
+                                          - 'null'
+                                      since:
+                                        type: string
+                                      fieldPaths:
+                                        type: array
+                                        items:
                                           type: string
-                                        amount:
-                                          anyOf:
-                                            - $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemAmount'
-                                            - type: 'null'
-                                        outcome:
+                                      fieldPathsTruncated:
+                                        type: boolean
+                                        const: true
+                                      financial:
+                                        type: boolean
+                                      narrowerPaths:
+                                        type: array
+                                        items:
                                           type: string
-                                          enum:
-                                            - full
-                                            - shrunk
-                                            - refused
-                                        funded:
-                                          anyOf:
-                                            - $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemFunded'
-                                            - type: 'null'
-                                        blockers:
-                                          type: array
-                                          items:
-                                            $ref: '#/components/schemas/get_success_ObjectBookingProposalsItemBlockersItem'
-                                      required:
-                                        - proposalId
-                                        - amount
-                                        - outcome
-                                        - funded
-                                        - blockers
-                                      additionalProperties: false
-                                required:
-                                  - campaign
-                                  - planLine
-                                  - total
-                                  - fits
-                                  - proposals
-                                additionalProperties: false
+                                    required:
+                                      - status
+                                      - asOf
+                                    additionalProperties: false
                               planLineId:
                                 description: On a campaign, the plan line it is on (pln_…), or null while it is on none.
                                 type:
