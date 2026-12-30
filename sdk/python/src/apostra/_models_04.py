@@ -797,7 +797,7 @@ class SaveAdvertiserInput(TypedDict):
     footprintProposal: NotRequired[SaveAdvertiserInputFootprintProposal]
     '\n    Before creating an advertiser, or setting markets/channels on one that has none, propose the countries and channels the brand likely needs from what you know of it, show them to the buyer, and wait for their answer (All countries / All channels is valid). Send the answer in brandCountries/channels and your proposal here; it is kept as evidence and never changes what is saved.\n    '
     excludedProducts: NotRequired[list[SaveAdvertiserInputExcludedProductsItem]]
-    '\n    Products never to offer this advertiser; a buy that includes one is refused. Replaces the list; [] clears. Send alone with advertiserId.\n    '
+    '\n    Products never to book for this advertiser; launching a buy that includes one is refused. Proposals and searches may still show them. Replaces the list; [] clears. Send alone with advertiserId.\n    '
     sandbox: NotRequired[bool]
     '\n    Create only: true = test mode, no real spend. Omit = live. Permanent, cannot change after creation.\n    '
     isArchived: NotRequired[bool]

@@ -10164,7 +10164,7 @@ export type GetDeliveryData = {
             with: 'format';
         };
         /**
-         * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).
+         * With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking). campaign_delivery takes sort_by spend: rows rank within each currency before paging.
          */
         sort?: {
             /**
@@ -27453,7 +27453,7 @@ export type SaveAdvertiserData = {
             basis: string;
         };
         /**
-         * Products never to offer this advertiser; a buy that includes one is refused. Replaces the list; [] clears. Send alone with advertiserId.
+         * Products never to book for this advertiser; launching a buy that includes one is refused. Proposals and searches may still show them. Replaces the list; [] clears. Send alone with advertiserId.
          */
         excludedProducts?: Array<{
             /**
