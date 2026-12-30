@@ -14724,7 +14724,7 @@ export type GetResponses = {
                 };
                 stalledCancels?: Array<GetSuccessCampaignStalledCancel>;
                 /**
-                 * On a buyer_rfp with include booking. Nothing is reserved.
+                 * On a buyer_rfp with include booking, what booking would draft; nothing is reserved. On a media_buy, whether it still matches the booking.
                  */
                 booking?: {
                     /**
@@ -14767,6 +14767,27 @@ export type GetResponses = {
                         funded: GetSuccessObjectBookingProposalsItemFunded | null;
                         blockers: Array<GetSuccessObjectBookingProposalsItemBlockersItem>;
                     }>;
+                    status?: never;
+                    asOf?: never;
+                    since?: never;
+                    fieldPaths?: never;
+                    fieldPathsTruncated?: never;
+                    financial?: never;
+                    narrowerPaths?: never;
+                } | {
+                    status: 'within' | 'outside' | null;
+                    asOf: string | null;
+                    since?: string;
+                    fieldPaths?: Array<string>;
+                    fieldPathsTruncated?: true;
+                    financial?: boolean;
+                    narrowerPaths?: Array<string>;
+                    campaign?: never;
+                    planLine?: never;
+                    total?: never;
+                    fits?: never;
+                    suggestedBudget?: never;
+                    proposals?: never;
                 };
                 /**
                  * On a campaign, the plan line it is on (pln_…), or null while it is on none.
