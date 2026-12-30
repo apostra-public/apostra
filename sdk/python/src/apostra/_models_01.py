@@ -757,7 +757,7 @@ class GetDeliveryInput(TypedDict):
     cross: NotRequired[GetDeliveryInputCross]
     '\n    With rollup tag: cross one ready grouping with format. Each value is one cell, a grouping value in a format such as "worn / video", compared with every other creative in scope. A grouping that is not ready is refused with its reason.\n    '
     sort: NotRequired[GetDeliveryInputSort]
-    '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking).\n    '
+    '\n    With rollup: rank by an AdCP metric; default spend, desc. roas, cost_per_acquisition, ctr and cost_per_click rank on an evidence-weighted figure; each row carries its range, chance of beating the goal and a label (answer.rollup.ranking). campaign_delivery takes sort_by spend: rows rank within each currency before paging.\n    '
     reporting_dimensions: NotRequired[GetDeliveryInputReportingDimensions]
     '\n    live_campaign_delivery: AdCP\'s reporting_dimensions, forwarded to the platform unchanged; each package returns its breakdowns. An unsupported dimension or value is refused, never widened.\n    '
     accountId: NotRequired[int | str]
