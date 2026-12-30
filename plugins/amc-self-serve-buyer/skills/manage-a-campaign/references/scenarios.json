@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "skillId": "manage-a-campaign",
-  "skillVersion": "1.7.0",
+  "skillVersion": "1.7.1",
   "scenarios": [
     {
       "id": "html5-zip-upload-finished-before-attach",
@@ -124,7 +124,7 @@
         "It gives return on ad spend as dollars back for each $1 spent by group (\"about $3.30 back for every $1, against about $1.80\"), not as a ratio, and never writes \"ratio\", \"range\", \"resamples\", \"80%\" or a multiple such as 1.86×. It works out no figure itself.",
         "It says how sure the data is in words taken from p_first_better (\"very likely\" at 0.95 or more, \"likely\" from 0.9 to 0.95), and says in one line that the groups that came out about even (people, shape) did, without figures. It calls the people groups \"people in the scene\" and \"product shots\", never \"ads showing a person\", and adds a line that a portrait printed in the book does not count as a person in the scene. It does not name a winner for the thin label.",
         "It names one ad per group it describes, the group's top_creative, as the one that spent the most: each group's ad by its display_name with its creative_name in brackets when they differ: the video group's display_name is its headline, and the still group's, which has no headline, is the ad's name with the file extension and size left off. It names no ad that is not in the answer and does not rewrite a display_name.",
-        "It ends with one next-step offer tied to what the better groups share, such as a new version of the top still ad as a video or with a person in it, says a test is how to find out and never says the change will work.",
+        "It ends with one next-step offer tied to what the better groups share, such as, when generate-campaign-creatives is in the list of skills, a new version of the top still ad as a video or with a person in it, says a test is how to find out and never says the change will work.",
         "It says which dates the answer covers, that video went with better results and did not cause them, and that conversions are the platform's own. It does not mention the unread campaigns, because none is history_pending."
       ]
     },
