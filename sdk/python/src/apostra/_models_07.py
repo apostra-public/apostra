@@ -2775,7 +2775,7 @@ class SearchInputKindAdServerAdvertiser(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindAdServerAdvertiserDestination]
@@ -2899,7 +2899,7 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserId(TypedDict):
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     destination: NotRequired[SearchInputKindCreativeSessionWithFilterAdvertiserIdDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeSessionWithFilterAdvertiserIdFilter
@@ -2945,7 +2945,7 @@ class SearchInputKindCreativeSessionWithFilterCampaignId(TypedDict):
     scope: NotRequired[Literal["unit"]]
     '\n    For kind material with include ["browse"] only: "unit" browses single pages, slides, and sheets instead of whole documents. Takes no query or filter. Rows go to the app; you get the count.\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     destination: NotRequired[SearchInputKindCreativeSessionWithFilterCampaignIdDestination]
     '\n    creative_asset: where it would run. Each row then carries permission.\n    '
     filter: SearchInputKindCreativeSessionWithFilterCampaignIdFilter
@@ -3003,7 +3003,7 @@ class SearchInputKindEventSource(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindEventSourceDestination]
@@ -3059,7 +3059,7 @@ class SearchInputKindInventorySourceItem(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindInventorySourceItemDestination]
@@ -3131,7 +3131,7 @@ class SearchInputKindTargetingValue(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindTargetingValueDestination]
@@ -3212,7 +3212,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -3352,7 +3352,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchDestination]
@@ -3421,7 +3421,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionFilter
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -3561,7 +3561,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevisionDestination]
@@ -3630,7 +3630,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentFilter = TypedDic
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -3770,7 +3770,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict)
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentDestination]
@@ -3839,7 +3839,7 @@ SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -3973,7 +3973,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithQuery(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputDocsScopeCallerRelevantAndPublicResearchWithQueryDestination]
@@ -4042,7 +4042,7 @@ SearchInputKindAdServerTargetingFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -4183,7 +4183,7 @@ class SearchInputKindAdServerTargeting(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindAdServerTargetingDestination]
@@ -4252,7 +4252,7 @@ SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesale
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -4393,7 +4393,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWholesaleProductAndPlaybookVersionAndBusinessRulesVersionAndHouseDiscountAndConnectionAndAccountRelationshipAndSellerAndAdvertiserAndAdvertiserGrantAndSignalAndWorkItemAndCampaignAndCreativeFormatAndCreativeEngineAndMediaBuyAndRfpAndRfpTurnAndIntelligenceRunAndLibraryRequestAndAskAndNotificationAndReleaseUpdateAndConversationAndBuyerAgentAndMissionAndDimensionAndSessionDestination]
@@ -4478,7 +4478,7 @@ SearchInputKindBuyerRfpFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -4619,7 +4619,7 @@ class SearchInputKindBuyerRfp(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindBuyerRfpDestination]
@@ -4688,7 +4688,7 @@ SearchInputKindCreativeAssetAndCatalogFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -4829,7 +4829,7 @@ class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindCreativeAssetAndCatalogDestination]
@@ -4898,7 +4898,7 @@ SearchInputKindCreativeCollectionWithFilterAdvertiserIdFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
         "formatKind": NotRequired["str"],
@@ -5038,7 +5038,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindCreativeCollectionWithFilterAdvertiserIdDestination]
@@ -5106,7 +5106,7 @@ SearchInputKindCreativeCollectionWithFilterCampaignIdFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": Required["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -5247,7 +5247,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindCreativeCollectionWithFilterCampaignIdDestination]
@@ -5316,7 +5316,7 @@ SearchInputKindCreativeFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
         "formatKind": NotRequired["str"],
@@ -5456,7 +5456,7 @@ class SearchInputKindCreative(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindCreativeDestination]
@@ -5528,7 +5528,7 @@ SearchInputKindCreativeWithFilterAndFilterCampaignIdFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": Required["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -5669,7 +5669,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignId(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindCreativeWithFilterAndFilterCampaignIdDestination]
@@ -5740,7 +5740,7 @@ SearchInputKindProposalFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": Required["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -5881,7 +5881,7 @@ class SearchInputKindProposal(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: NotRequired[str]
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindProposalDestination]
@@ -5950,7 +5950,7 @@ SearchInputKindSourceAccountFilter = TypedDict(
         "handling": NotRequired["list[Literal[\"tracking\", \"managing\"]]"],
         "isPaused": NotRequired["bool"],
         "isArchived": NotRequired["bool"],
-        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\"]"],
+        "sort": NotRequired["Literal[\"updatedDesc\", \"flightStart\", \"name\", \"spendDesc\", \"followers\", \"attention\", \"performanceRecord\"]"],
         "campaignId": NotRequired["str"],
         "needsSorting": NotRequired["bool"],
         "createdByBuyerAgentId": NotRequired["str"],
@@ -6091,7 +6091,7 @@ class SearchInputKindSourceAccount(TypedDict):
     include: NotRequired[list[Literal["evidence_matches", "browse", "commitmentRecord", "advertisingPolicies", "executionReadiness", "executionResources", "creativeFit", "price_paid", "brandIdentity", "authoring", "adServerMetadata", "pulse", "deliverySummary", "attention", "sources", "roster", "progress", "outcome", "delivery", "assets", "brandCheck", "performanceRecord"]]]
     '\n    One of: material: evidence_matches (query) or browse (app). seller: commitmentRecord, advertisingPolicies. rfp: outcome (response, result). campaign: pulse. Seller media_buy: deliverySummary. Buyer campaign, media_buy: progress. Buyer creative: delivery, assets (tag, URL), brandCheck (ads vs brand rules), creativeFit (per product; filter.campaignId). Buyer wholesale_product: executionReadiness; executionResources (filter.productId, filter.resourceKind); creativeFit (filter.assetId); performanceRecord. Seller wholesale_product: price_paid. Buyer advertiser: brandIdentity. ad_server_targeting: authoring (save_signal draft; reach, status; mapping). inventory_source_item: adServerMetadata (app).\n    '
     performanceObjective: NotRequired[Literal["clicks", "views", "completed_views", "lead", "impressions"]]
-    '\n    Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
+    '\n    Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.\n    '
     sourceId: str
     '\n    One source to read from, sent here at the top level and not as filter.sourceId. For a Library material browse, this is a connected Library source id. Required for ad_server_targeting, inventory_source_item, ad_server_advertiser and source_account (the accounts one source holds, for a source decision). Optional for seller wholesale_product, signal, and seller media_buy, which list every source when it is omitted.\n    '
     destination: NotRequired[SearchInputKindSourceAccountDestination]
