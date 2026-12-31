@@ -3809,6 +3809,8 @@ class SearchSuccessSearchWholesaleProductPageOutput(TypedDict):
     results: SearchSuccessSearchWholesaleProductPageOutputResults
     outcome: Literal["page_wholesale_product"]
     kind: Literal["wholesale_product"]
+    order: NotRequired[Literal["sampled"]]
+    '\n    The results are sorted by a draw from each record (filter.sort performanceRecord), not strictly ranked. Absent, they are in the normal order.\n    '
 
 SearchSuccessSearchWholesaleProductPageOutputValue: TypeAlias = JsonValue
 

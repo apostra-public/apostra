@@ -61919,7 +61919,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -62147,9 +62147,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -62663,7 +62663,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -62891,9 +62891,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -63407,7 +63407,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -63496,7 +63496,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -63724,9 +63724,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -64240,7 +64240,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -64464,9 +64464,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -64977,7 +64977,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -65205,9 +65205,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * For Buyer material or library_request: whether the assignment needs sorting.
              */
@@ -65717,7 +65717,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -65941,9 +65941,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -66457,7 +66457,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -66685,9 +66685,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * For Buyer material or library_request: whether the assignment needs sorting.
              */
@@ -67189,7 +67189,7 @@ export type SearchData = {
          */
         scope?: 'unit';
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -67273,7 +67273,7 @@ export type SearchData = {
          */
         scope?: 'unit';
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -67365,7 +67365,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -67593,9 +67593,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -68109,7 +68109,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -68210,7 +68210,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -68291,7 +68291,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -68519,9 +68519,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -69035,7 +69035,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -69128,7 +69128,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -69356,9 +69356,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -69871,7 +69871,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -70099,9 +70099,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -70615,7 +70615,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -70843,9 +70843,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -71359,7 +71359,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -71587,9 +71587,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -72103,7 +72103,7 @@ export type SearchData = {
          */
         include?: Array<'evidence_matches' | 'browse' | 'commitmentRecord' | 'advertisingPolicies' | 'executionReadiness' | 'executionResources' | 'creativeFit' | 'price_paid' | 'brandIdentity' | 'authoring' | 'adServerMetadata' | 'pulse' | 'deliverySummary' | 'attention' | 'sources' | 'roster' | 'progress' | 'outcome' | 'delivery' | 'assets' | 'brandCheck' | 'performanceRecord'>;
         /**
-         * Required with include performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
+         * Required with include performanceRecord or filter.sort performanceRecord: the objective past buys are ranked on. Buyer wholesale_product.
          */
         performanceObjective?: 'clicks' | 'views' | 'completed_views' | 'lead' | 'impressions';
         /**
@@ -72331,9 +72331,9 @@ export type SearchData = {
              */
             isArchived?: boolean;
             /**
-             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Others: not applied yet.
+             * Seller (campaign management account): name, the default, or followers (refused until creator data exists). No sort: best claim first with property, best match with query. Seller media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs performanceObjective), a sample of past results, so not a strict ranking; it changes daily. With none to compare, the normal order stays. Others: not applied yet.
              */
-            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention';
+            sort?: 'updatedDesc' | 'flightStart' | 'name' | 'spendDesc' | 'followers' | 'attention' | 'performanceRecord';
             /**
              * Campaign id. Proposal takes this or rfpId. creative, creative_collection, and creative_session take this or advertiserId, not both. Buyer media_buy needs one. creative_format: with advertiserId, only that campaign's formats.
              */
@@ -77242,7 +77242,11 @@ export type SearchSuccessSearchWholesaleProductPageOutput = {
     results: SearchSuccessSearchWholesaleProductPageOutputResults;
     outcome: 'page_wholesale_product';
     kind: 'wholesale_product';
-    [key: string]: SearchSuccessSearchWholesaleProductPageOutputValue | SearchSuccessSearchWholesaleProductPageOutputTotal | SearchSuccessSearchWholesaleProductPageOutputTotalLowerBound | SearchSuccessSearchWholesaleProductPageOutputReturned | SearchSuccessSearchWholesaleProductPageOutputHasMore | SearchSuccessSearchWholesaleProductPageOutputTruncated | SearchSuccessSearchWholesaleProductPageOutputNextCursor | SearchSuccessSearchWholesaleProductPageOutputResults | 'page_wholesale_product' | 'wholesale_product' | undefined;
+    /**
+     * The results are sorted by a draw from each record (filter.sort performanceRecord), not strictly ranked. Absent, they are in the normal order.
+     */
+    order?: 'sampled';
+    [key: string]: SearchSuccessSearchWholesaleProductPageOutputValue | SearchSuccessSearchWholesaleProductPageOutputTotal | SearchSuccessSearchWholesaleProductPageOutputTotalLowerBound | SearchSuccessSearchWholesaleProductPageOutputReturned | SearchSuccessSearchWholesaleProductPageOutputHasMore | SearchSuccessSearchWholesaleProductPageOutputTruncated | SearchSuccessSearchWholesaleProductPageOutputNextCursor | SearchSuccessSearchWholesaleProductPageOutputResults | 'page_wholesale_product' | 'wholesale_product' | 'sampled' | undefined;
 };
 
 export type SearchSuccessSearchWholesaleProductPageOutputHasMore = boolean;

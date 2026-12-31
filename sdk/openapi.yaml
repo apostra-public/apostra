@@ -94347,8 +94347,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -94890,7 +94890,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -94899,6 +94901,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -95914,15 +95917,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -96624,8 +96656,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -97167,7 +97199,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -97176,6 +97210,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -98194,15 +98229,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -98902,8 +98966,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -99110,15 +99174,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -99818,8 +99911,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -100361,7 +100454,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -100370,6 +100465,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -101388,15 +101484,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -102096,8 +102221,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -102627,7 +102752,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -102636,6 +102763,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -103647,15 +103775,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -104355,8 +104512,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -104898,7 +105055,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -104907,6 +105066,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
                           type: boolean
@@ -105916,15 +106076,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -106624,8 +106813,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -107155,7 +107344,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -107164,6 +107355,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -108182,15 +108374,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -108890,8 +109111,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -109433,7 +109654,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -109442,6 +109665,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         needsSorting:
                           description: 'For Buyer material or library_request: whether the assignment needs sorting.'
                           type: boolean
@@ -110454,15 +110678,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -111154,8 +111407,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -111385,15 +111638,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -112085,8 +112367,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -112322,15 +112604,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -113030,8 +113341,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -113573,7 +113884,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -113582,6 +113895,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -114598,15 +114912,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -115306,8 +115649,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -115527,15 +115870,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -116235,8 +116607,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -116427,15 +116799,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -117135,8 +117536,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -117678,7 +118079,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -117687,6 +118090,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -118703,15 +119107,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -119411,8 +119844,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -119630,15 +120063,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -120338,8 +120800,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -120881,7 +121343,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -120890,6 +121354,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -121908,15 +122373,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -122614,8 +123108,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -123157,7 +123651,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -123166,6 +123662,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -124181,15 +124678,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -124887,8 +125413,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -125430,7 +125956,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -125439,6 +125967,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -126454,15 +126983,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -127160,8 +127718,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -127703,7 +128261,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -127712,6 +128272,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -128728,15 +129289,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -129434,8 +130024,8 @@ paths:
                           - performanceRecord
                     performanceObjective:
                       description: >-
-                        Required with include performanceRecord: the objective past buys are ranked on. Buyer
-                        wholesale_product.
+                        Required with include performanceRecord or filter.sort performanceRecord: the objective past
+                        buys are ranked on. Buyer wholesale_product.
                       type: string
                       enum:
                         - clicks
@@ -129977,7 +130567,9 @@ paths:
                             Seller (campaign management account): name, the default, or followers (refused until creator
                             data exists). No sort: best claim first with property, best match with query. Seller
                             media_buy or Mission: attention (needs you first). Seller media_buy: updatedDesc (newest
-                            submit, review or send; not delivery). Others: not applied yet.
+                            submit, review or send; not delivery). Buyer wholesale_product: performanceRecord (needs
+                            performanceObjective), a sample of past results, so not a strict ranking; it changes daily.
+                            With none to compare, the normal order stays. Others: not applied yet.
                           type: string
                           enum:
                             - updatedDesc
@@ -129986,6 +130578,7 @@ paths:
                             - spendDesc
                             - followers
                             - attention
+                            - performanceRecord
                         campaignId:
                           description: >-
                             Campaign id. Proposal takes this or rfpId. creative, creative_collection, and
@@ -130999,15 +131592,44 @@ paths:
                           - required:
                               - performanceObjective
                     - if:
+                        properties:
+                          filter:
+                            properties:
+                              sort:
+                                const: performanceRecord
+                            required:
+                              - sort
+                        required:
+                          - filter
+                      then:
+                        allOf:
+                          - properties:
+                              kind:
+                                const: wholesale_product
+                            required:
+                              - kind
+                          - required:
+                              - performanceObjective
+                    - if:
                         required:
                           - performanceObjective
                       then:
-                        properties:
-                          include:
-                            contains:
-                              const: performanceRecord
-                        required:
-                          - include
+                        anyOf:
+                          - properties:
+                              include:
+                                contains:
+                                  const: performanceRecord
+                            required:
+                              - include
+                          - properties:
+                              filter:
+                                properties:
+                                  sort:
+                                    const: performanceRecord
+                                required:
+                                  - sort
+                            required:
+                              - filter
                     - if:
                         properties:
                           include:
@@ -191100,6 +191722,12 @@ components:
         kind:
           type: string
           const: wholesale_product
+        order:
+          description: >-
+            The results are sorted by a draw from each record (filter.sort performanceRecord), not strictly ranked.
+            Absent, they are in the normal order.
+          type: string
+          const: sampled
       required:
         - results
         - outcome
