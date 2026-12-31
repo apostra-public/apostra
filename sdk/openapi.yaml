@@ -85821,13 +85821,13 @@ paths:
     post:
       operationId: save_mission
       summary: >-
-        Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change:
-        details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
-        Wider bounds return approval_required. reallocation_threshold is a money amount.
+        Create a campaign management account Mission (omit id), sending any bounds and planSteps in that one call; or
+        with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow,
+        canvas, canvasDraft. Wider bounds return approval_required.
       description: >-
-        Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change:
-        details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
-        Wider bounds return approval_required. reallocation_threshold is a money amount.
+        Create a campaign management account Mission (omit id), sending any bounds and planSteps in that one call; or
+        with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow,
+        canvas, canvasDraft. Wider bounds return approval_required.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
@@ -133044,9 +133044,9 @@ paths:
         Deprecated: save_project is the former name of save_mission and runs the same operation. Use save_mission.
 
 
-        Create a campaign management account Mission (omit id; planSteps saves its plan), or with id one change:
-        details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft.
-        Wider bounds return approval_required. reallocation_threshold is a money amount.
+        Create a campaign management account Mission (omit id), sending any bounds and planSteps in that one call; or
+        with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow,
+        canvas, canvasDraft. Wider bounds return approval_required.
       security:
         - apiKeyAuth: []
         - m2mOAuth:
