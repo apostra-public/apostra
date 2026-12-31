@@ -68954,7 +68954,7 @@ paths:
                       type: boolean
                   additionalProperties: false
                 testDesign:
-                  description: Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.
+                  description: Test design; null clears. Needs preview then confirmationToken; locked once a buy is launched.
                   anyOf:
                     - $ref: '#/components/schemas/save_campaign_request_CampaignTestDesign'
                     - type: 'null'

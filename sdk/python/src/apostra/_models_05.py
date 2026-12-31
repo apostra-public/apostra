@@ -1011,7 +1011,7 @@ class SaveCampaignInput(TypedDict):
     audienceConfig: NotRequired[SaveCampaignInputAudienceConfig]
     '\n    Audiences. deleteMissing: true replaces each list. A seller must take mapped audiences to launch.\n    '
     testDesign: NotRequired[Union[SaveCampaignRequestCampaignTestDesign, None]]
-    '\n    Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.\n    '
+    '\n    Test design; null clears. Needs preview then confirmationToken; locked once a buy is launched.\n    '
     preview: NotRequired[bool]
     '\n    With testDesign: show the exact change; saves nothing. Returns confirmationToken.\n    '
     confirmationToken: NotRequired[str]

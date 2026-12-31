@@ -35295,7 +35295,7 @@ export type SaveCampaignData = {
             deleteMissing?: boolean;
         };
         /**
-         * Test design; null clears. Needs preview then confirmationToken; locked once a buy leaves draft.
+         * Test design; null clears. Needs preview then confirmationToken; locked once a buy is launched.
          */
         testDesign?: SaveCampaignRequestCampaignTestDesign | null;
         /**
