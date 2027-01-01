@@ -41182,11 +41182,11 @@ export type SaveCreativeSessionData = {
         };
     } & {
         /**
-         * Campaign that owns the session. Or send advertiserId.
+         * Campaign that owns the session. Every call sends this or advertiserId.
          */
         campaignId?: string;
         /**
-         * Advertiser Library that owns the session. Or send campaignId.
+         * Advertiser Library that owns the session. Every call sends this or campaignId.
          */
         advertiserId?: string;
         /**
@@ -41194,7 +41194,7 @@ export type SaveCreativeSessionData = {
          */
         sessionId?: string;
         /**
-         * Required for a draft or updateDraft; optional for selecting or approving.
+         * Required for a draft, updateDraft, or approving and saving in one call; optional for selecting or approving.
          */
         idempotencyKey?: string;
         /**
@@ -41219,7 +41219,7 @@ export type SaveCreativeSessionData = {
          */
         collectionId?: string;
         /**
-         * Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size and video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief (AdCP VideoBrief).
+         * In request: format_kind (image, video_hosted or audio_hosted) and creative_brief.prompt (exact user brief). Named scenes or concepts: variant_axis {dimension:"scene", values}, no variant_count. Bare count: variant_count. Size, video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief.
          */
         draft?: {
             /**
@@ -41391,7 +41391,7 @@ export type SaveCreativeSessionData = {
             partial_success?: boolean;
         };
         /**
-         * Edit a composer draft's slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.
+         * Edit a composer draft's slots. Send it with sessionId, campaignId or advertiserId, expectedRevision and idempotencyKey. Slots not named keep their value.
          */
         updateDraft?: {
             /**
@@ -41433,7 +41433,7 @@ export type SaveCreativeSessionData = {
          */
         expectedRevision?: number;
         /**
-         * Finalise the exact approved output into a Creative. Send it with sessionId only. Or send it beside approvedVariantId, with sessionId, expectedRevision and idempotencyKey, to approve that output and save it in one call.
+         * Finalise the exact approved output into a Creative. Send it with sessionId and campaignId or advertiserId. Or send it beside approvedVariantId, with sessionId, campaignId or advertiserId, expectedRevision and idempotencyKey, to approve that output and save it in one call.
          */
         finalization?: {
             /**
@@ -41458,7 +41458,7 @@ export type SaveCreativeSessionData = {
             destination?: 'campaign' | 'library';
         };
         /**
-         * Save the Creative composer's draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId only. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.
+         * Save the Creative composer's draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId and campaignId or advertiserId. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.
          */
         finalizeToLibrary?: true;
         /**

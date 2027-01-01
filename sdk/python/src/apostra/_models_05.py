@@ -3986,15 +3986,15 @@ class SaveCreativeSessionInputDraft(TypedDict):
 
 class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     draft: NotRequired[SaveCreativeSessionInputDraft]
-    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size and video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief (AdCP VideoBrief).\n    '
+    '\n    In request: format_kind (image, video_hosted or audio_hosted) and creative_brief.prompt (exact user brief). Named scenes or concepts: variant_axis {dimension:"scene", values}, no variant_count. Bare count: variant_count. Size, video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief.\n    '
     campaignId: NotRequired[str]
-    '\n    Campaign that owns the session. Or send advertiserId.\n    '
+    '\n    Campaign that owns the session. Every call sends this or advertiserId.\n    '
     advertiserId: str
-    '\n    Advertiser Library that owns the session. Or send campaignId.\n    '
+    '\n    Advertiser Library that owns the session. Every call sends this or campaignId.\n    '
     sessionId: NotRequired[str]
     '\n    Creative Session identifier. Required unless saving a draft.\n    '
     idempotencyKey: NotRequired[str]
-    '\n    Required for a draft or updateDraft; optional for selecting or approving.\n    '
+    '\n    Required for a draft, updateDraft, or approving and saving in one call; optional for selecting or approving.\n    '
     sessionGeneration: NotRequired[str]
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
@@ -4002,7 +4002,7 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     collectionId: NotRequired[str]
     '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its Mission\'s collection, or its campaign\'s outside one, and a Library session starts its own, named from the brief. Needed when the Mission has several.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
-    '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
+    '\n    Edit a composer draft\'s slots. Send it with sessionId, campaignId or advertiserId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
     '\n    Exact generated output to select. On a composer draft it also fills the draft\'s slots from that concept.\n    '
     approvedVariantId: NotRequired[str]
@@ -4010,9 +4010,9 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
     expectedRevision: NotRequired[int]
     '\n    Session revision being changed. Required to updateDraft, select or approve.\n    '
     finalization: NotRequired[SaveCreativeSessionInputFinalization]
-    '\n    Finalise the exact approved output into a Creative. Send it with sessionId only. Or send it beside approvedVariantId, with sessionId, expectedRevision and idempotencyKey, to approve that output and save it in one call.\n    '
+    '\n    Finalise the exact approved output into a Creative. Send it with sessionId and campaignId or advertiserId. Or send it beside approvedVariantId, with sessionId, campaignId or advertiserId, expectedRevision and idempotencyKey, to approve that output and save it in one call.\n    '
     finalizeToLibrary: NotRequired[Literal[True]]
-    '\n    Save the Creative composer\'s draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId only. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.\n    '
+    '\n    Save the Creative composer\'s draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId and campaignId or advertiserId. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
@@ -4020,15 +4020,15 @@ class SaveCreativeSessionInputWithAdvertiserId(TypedDict):
 
 class SaveCreativeSessionInputWithCampaignId(TypedDict):
     draft: NotRequired[SaveCreativeSessionInputDraft]
-    '\n    Copy exact user brief to request.creative_brief.prompt. Named scenes or concepts: request.variant_axis {dimension:"scene", values}, no variant_count. Bare count: request.variant_count. Size and video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief (AdCP VideoBrief).\n    '
+    '\n    In request: format_kind (image, video_hosted or audio_hosted) and creative_brief.prompt (exact user brief). Named scenes or concepts: variant_axis {dimension:"scene", values}, no variant_count. Bare count: variant_count. Size, video length: request.params {width, height, duration_ms_exact}; pacing: request.video_brief.\n    '
     campaignId: str
-    '\n    Campaign that owns the session. Or send advertiserId.\n    '
+    '\n    Campaign that owns the session. Every call sends this or advertiserId.\n    '
     advertiserId: NotRequired[str]
-    '\n    Advertiser Library that owns the session. Or send campaignId.\n    '
+    '\n    Advertiser Library that owns the session. Every call sends this or campaignId.\n    '
     sessionId: NotRequired[str]
     '\n    Creative Session identifier. Required unless saving a draft.\n    '
     idempotencyKey: NotRequired[str]
-    '\n    Required for a draft or updateDraft; optional for selecting or approving.\n    '
+    '\n    Required for a draft, updateDraft, or approving and saving in one call; optional for selecting or approving.\n    '
     sessionGeneration: NotRequired[str]
     '\n    Lifecycle id from the last response, checked with updateDraft or selectedVariantId.\n    '
     engine: NotRequired[SaveCreativeSessionInputEngine]
@@ -4036,7 +4036,7 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     collectionId: NotRequired[str]
     '\n    With a draft: the advertiser\'s creative collection the session goes in. Left out, its first brief, generation or kept creative places it: a campaign session joins its Mission\'s collection, or its campaign\'s outside one, and a Library session starts its own, named from the brief. Needed when the Mission has several.\n    '
     updateDraft: NotRequired[SaveCreativeSessionInputUpdateDraft]
-    '\n    Edit a composer draft\'s slots. Send it with sessionId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
+    '\n    Edit a composer draft\'s slots. Send it with sessionId, campaignId or advertiserId, expectedRevision and idempotencyKey. Slots not named keep their value.\n    '
     selectedVariantId: NotRequired[str]
     '\n    Exact generated output to select. On a composer draft it also fills the draft\'s slots from that concept.\n    '
     approvedVariantId: NotRequired[str]
@@ -4044,9 +4044,9 @@ class SaveCreativeSessionInputWithCampaignId(TypedDict):
     expectedRevision: NotRequired[int]
     '\n    Session revision being changed. Required to updateDraft, select or approve.\n    '
     finalization: NotRequired[SaveCreativeSessionInputFinalization]
-    '\n    Finalise the exact approved output into a Creative. Send it with sessionId only. Or send it beside approvedVariantId, with sessionId, expectedRevision and idempotencyKey, to approve that output and save it in one call.\n    '
+    '\n    Finalise the exact approved output into a Creative. Send it with sessionId and campaignId or advertiserId. Or send it beside approvedVariantId, with sessionId, campaignId or advertiserId, expectedRevision and idempotencyKey, to approve that output and save it in one call.\n    '
     finalizeToLibrary: NotRequired[Literal[True]]
-    '\n    Save the Creative composer\'s draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId only. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.\n    '
+    '\n    Save the Creative composer\'s draft to the advertiser Library as a complete ad: the image and every filled copy slot, no campaign attached. Send it with sessionId and campaignId or advertiserId. An incomplete ad is refused with the missing slots named; saving again with unchanged slots returns the same Creative.\n    '
     expectedAccountId: NotRequired[int | str]
     '\n    Apostra accountId you are working in (from get_status). The write fails if the account has changed.\n    '
     accountId: NotRequired[int | str]
