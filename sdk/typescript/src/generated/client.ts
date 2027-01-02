@@ -1291,14 +1291,14 @@ export class Apostra extends Transport {
   /** Create a campaign management account Mission (omit id), sending any bounds and planSteps in that one call; or with id one change: details, attach/detach, parentMissionId, bounds, autonomyPaused (stop), isArchived, follow, canvas, canvasDraft. Wider bounds return approval_required. Returns the data together with response headers and request ID. */
   saveMissionWithResponse(input: SaveMissionInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveMissionResult>> { return this.requestDetailed("save_mission", input, options) }
   /**
-   * Create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices.
+   * Turn a notice on or off for yourself (notificationPreference), or create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices.
    *
    * @example
    * await client.saveNotificationConfig(input, { idempotencyKey: 'stable-key' })
    */
   saveNotificationConfig(input: SaveNotificationConfigInput, options: WriteRequestOptions): Promise<SaveNotificationConfigResult> { return this.request("save_notification_config", input, options) }
 
-  /** Create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices. Returns the data together with response headers and request ID. */
+  /** Turn a notice on or off for yourself (notificationPreference), or create or update a notification subscription. Omit subscriptionId to create; managed subscriptions permit only mutable fields. Use save_integration for credentials when needed. removePushDeviceId removes one of your own push devices. Returns the data together with response headers and request ID. */
   saveNotificationConfigWithResponse(input: SaveNotificationConfigInput, options: WriteRequestOptions): Promise<ResponseDetails<SaveNotificationConfigResult>> { return this.requestDetailed("save_notification_config", input, options) }
   /**
    * Write selling guidance. `active` turns Playbook prose and its optional seller note into proposed Lessons; the active Playbook is unchanged. `pricing` replaces facts. `discounts` sets or removes brand/operator rules. `limits` sets what your proposal agent may offer. Halves never roll back each other.
