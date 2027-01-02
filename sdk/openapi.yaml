@@ -94371,7 +94371,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -96710,7 +96712,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -99022,7 +99026,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -99967,7 +99973,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -102277,7 +102285,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -104568,7 +104578,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -106869,7 +106881,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -109167,7 +109181,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -111463,7 +111479,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -112423,7 +112441,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -113397,7 +113417,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -115705,7 +115727,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -116663,7 +116687,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -117592,7 +117618,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -119900,7 +119928,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -120856,7 +120886,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -123166,7 +123198,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -125471,7 +125505,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -127776,7 +127812,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:
@@ -130082,7 +130120,9 @@ paths:
                       type: string
                       minLength: 1
                     section:
-                      description: One section of an agreement revision. Needs both document and revision.
+                      description: >-
+                        One section of an agreement revision, by the section ID its docs hit shows, not its heading.
+                        Needs both document and revision.
                       type: string
                       minLength: 1
                     asOf:

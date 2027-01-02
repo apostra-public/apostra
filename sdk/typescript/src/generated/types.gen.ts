@@ -61916,7 +61916,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -62660,7 +62660,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -63404,7 +63404,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -63493,7 +63493,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -64237,7 +64237,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -64974,7 +64974,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -65714,7 +65714,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -66454,7 +66454,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -67190,7 +67190,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -67274,7 +67274,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -67362,7 +67362,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -68106,7 +68106,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -68207,7 +68207,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -68288,7 +68288,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -69032,7 +69032,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -69125,7 +69125,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -69869,7 +69869,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -70613,7 +70613,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -71357,7 +71357,7 @@ export type SearchData = {
          */
         revision: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
@@ -72101,7 +72101,7 @@ export type SearchData = {
          */
         revision?: string;
         /**
-         * One section of an agreement revision. Needs both document and revision.
+         * One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.
          */
         section?: string;
         /**
