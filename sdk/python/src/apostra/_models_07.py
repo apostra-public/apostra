@@ -2760,7 +2760,7 @@ class SearchInputKindAdServerAdvertiser(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -2886,7 +2886,7 @@ class SearchInputKindCreativeSessionWithFilterAdvertiserId(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -2932,7 +2932,7 @@ class SearchInputKindCreativeSessionWithFilterCampaignId(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -2988,7 +2988,7 @@ class SearchInputKindEventSource(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -3044,7 +3044,7 @@ class SearchInputKindInventorySourceItem(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -3116,7 +3116,7 @@ class SearchInputKindTargetingValue(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -3338,7 +3338,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearch(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -3547,7 +3547,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocumentAndRevision
     revision: str
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -3756,7 +3756,7 @@ class SearchInputDocsScopeCallerRelevantAndPublicResearchWithDocument(TypedDict)
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -4168,7 +4168,7 @@ class SearchInputKindAdServerTargeting(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -4378,7 +4378,7 @@ class SearchInputKindAgentAndSkillAndInventorySourceAndMaterialAndCoverageAndWho
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -4604,7 +4604,7 @@ class SearchInputKindBuyerRfp(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -4814,7 +4814,7 @@ class SearchInputKindCreativeAssetAndCatalog(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -5023,7 +5023,7 @@ class SearchInputKindCreativeCollectionWithFilterAdvertiserId(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -5232,7 +5232,7 @@ class SearchInputKindCreativeCollectionWithFilterCampaignId(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -5441,7 +5441,7 @@ class SearchInputKindCreative(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -5654,7 +5654,7 @@ class SearchInputKindCreativeWithFilterAndFilterCampaignId(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -5866,7 +5866,7 @@ class SearchInputKindProposal(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
@@ -6076,7 +6076,7 @@ class SearchInputKindSourceAccount(TypedDict):
     revision: NotRequired[str]
     '\n    The exact revision of an agreement docs hit, read together with its document. Docs only.\n    '
     section: NotRequired[str]
-    '\n    One section of an agreement revision. Needs both document and revision.\n    '
+    '\n    One section of an agreement revision, by the section ID its docs hit shows, not its heading. Needs both document and revision.\n    '
     asOf: NotRequired[str]
     '\n    The time to evaluate docs at; defaults to now. When continuing an agreement read with cursor, send the same asOf again.\n    '
     sources: NotRequired[list[Literal["objects", "docs", "specs"]]]
